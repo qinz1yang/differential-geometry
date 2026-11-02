@@ -4,12 +4,13 @@ import DifferentialGeometry.Geometry.Geodesic.FiniteMetric.SmoothSpray
 import DifferentialGeometry.Geometry.Geodesic.Flow.VelocityLift
 import DifferentialGeometry.Geometry.Metric.Distance.Basic
 import DifferentialGeometry.Geometry.Metric.TensorInner.Tangent.NormDiamond
+import DifferentialGeometry.Geometry.Geodesic.InjectivityRadius
 
 set_option autoImplicit false
 
 noncomputable section
 
-open Bundle Set Filter Function
+open Bundle Set Filter Function Manifold
 open scoped Manifold ContDiff Topology
 
 namespace DifferentialGeometry.Geometry.Riemannian.Geodesic
@@ -188,6 +189,8 @@ theorem geodesicFlowDomain_eq_univ_of_riemannianEDistOf (g : SmoothRiemannianMet
 
 variable [T2Space (TangentBundle I M)]
 
+attribute [-instance] DifferentialGeometry.Tensor0SBundle.tangentSpaceNormedAddCommGroup
+  DifferentialGeometry.Tensor0SBundle.tangentSpaceNormedSpace
 theorem eq_of_pullback_geodesic_loop (g : SmoothRiemannianMetric I M)
     (hmetric : ∀ a b : M, riemannianEDistOf g a b = ENNReal.ofReal (dist a b))
     {F : E → M} {U : Set E} (hU : IsOpen U) (hF : ContMDiffOn 𝓘(ℝ, E) I 2 F U)
@@ -233,105 +236,98 @@ theorem eq_of_pullback_geodesic_loop (g : SmoothRiemannianMetric I M)
   have hcont : ContinuousOn (fun s => F (γ₁ s)) J := fun s hs =>
     ((hF.continuousOn.continuousAt (hU.mem_nhds (hγ₁U s hs))).comp
       (hγ₁d s hs).continuousAt).continuousWithinAt
-  have hic := isMIntegralCurveOn_velocityLift g isOpen_Ioo hgeo hcont
-  rw [← ContMDiffRiemannianMetric.geodesicSpray_eq_geodesicVectorField_fun g] at hic
-  set c₁ : ℝ → M := fun s => F (γ₁ s) with hc₁_def
-  set P : TangentBundle I M := velocityLift (I := I) c₁ 0 with hP_def
-  have h0J : (0 : ℝ) ∈ J := ⟨by norm_num, by norm_num⟩
-  have heq : EqOn (g.geodesicFlow P) (velocityLift (I := I) c₁) J :=
-    hic.eqOn_maximalIntegralCurve
-      ((g.contMDiff_geodesicSpray (r := ⊤)).of_le (by exact_mod_cast le_top)) h0J rfl
-  have hpos : EqOn (fun s => (g.geodesicFlow P s).proj) c₁ J := fun s hs => by
-    change (g.geodesicFlow P s).proj = (velocityLift (I := I) c₁ s).proj
-    rw [heq hs]
+  let _ : RiemannianBundle (TangentSpace I : M → Type _) := ⟨g.toRiemannianMetric⟩
   have hγc : ContinuousOn γ (Icc 0 1) := fun t ht => (hγ t ht).2.1.continuousWithinAt
-  have hc₁c : ContinuousOn c₁ (Icc (-(1 / 2) : ℝ) (1 / 2)) := by
-    have hmaps : MapsTo (fun s : ℝ => s + 1 / 2) (Icc (-(1 / 2) : ℝ) (1 / 2)) (Icc 0 1) :=
-      fun s hs => ⟨by linarith [hs.1], by linarith [hs.2]⟩
-    have h1 : ContinuousOn γ₁ (Icc (-(1 / 2) : ℝ) (1 / 2)) :=
-      hγc.comp (continuousOn_id.add continuousOn_const) hmaps
-    exact hF.continuousOn.comp h1 fun s hs => (hγ _ (hmaps hs)).1
-  have hflowc : ContinuousOn (fun s => (g.geodesicFlow P s).proj)
-      (Icc (-(1 / 2) : ℝ) (1 / 2)) := fun s _ =>
-    (g.hasMFDerivAt_geodesicFlow_proj (r := ⊤) le_top (hdomP P s)).continuousAt.continuousWithinAt
-  have hpos' := hpos.of_subset_closure hflowc hc₁c Ioo_subset_Icc_self
-    (by rw [closure_Ioo (by norm_num)])
-  have hend0 : (g.geodesicFlow P (-(1 / 2))).proj = F (γ 0) := by
-    refine (hpos' (show (-(1 / 2) : ℝ) ∈ Icc (-(1 / 2) : ℝ) (1 / 2) from
-      ⟨le_rfl, by norm_num⟩)).trans ?_
-    change F (γ (-(1 / 2) + 1 / 2)) = F (γ 0)
-    norm_num
-  have hend1 : (g.geodesicFlow P (1 / 2)).proj = F (γ 1) := by
-    refine (hpos' (show (1 / 2 : ℝ) ∈ Icc (-(1 / 2) : ℝ) (1 / 2) from
-      ⟨by norm_num, le_rfl⟩)).trans ?_
-    change F (γ (1 / 2 + 1 / 2)) = F (γ 1)
-    norm_num
-  have hexpEq : ∀ τ : ℝ, Exponential.expMap g P.proj (τ • P.snd) =
-      (g.geodesicFlow P τ).proj := by
-    intro τ
-    have h1 := g.expMap_smul_eq_proj_geodesicFlow (r := ⊤) le_top P.proj P.snd τ (hdomP _ _)
-    have h2 := ContMDiffRiemannianMetric.proj_geodesicFlow_eq_maximalGeodesic g P.proj
-      (τ • P.snd) (t := 1) (hdomP _ _)
-    rw [Exponential.expMap_def, ← h2]
-    exact h1
-  have hP : P.proj = F (γ (1 / 2)) := by
-    change F (γ (0 + 1 / 2)) = F (γ (1 / 2))
-    rw [zero_add]
-  have hsnd : ∀ s ∈ J, ((velocityLift (I := I) c₁ s).snd : E) =
-      mfderiv 𝓘(ℝ, E) I F (γ₁ s) (γ₁' s) := fun s hs =>
-    mfderiv_comp_curve_apply_one hU hF (hγ₁U s hs) (hγ₁d s hs)
-  have hspeed' : g.inner P.proj P.snd P.snd < (2 * ι) ^ 2 := by
-    have h := hsnd 0 h0J
-    change (g.inner (F (γ₁ 0)) : E →L[ℝ] E →L[ℝ] ℝ) (velocityLift (I := I) c₁ 0).snd
-      (velocityLift (I := I) c₁ 0).snd < _
-    rw [h]
-    change pullbackMetricCoefficients g F (γ (0 + 1 / 2)) (γ' (0 + 1 / 2))
-      (γ' (0 + 1 / 2)) < _
-    rw [zero_add]
+  have hgeo0 : IsGeodesicOn g (fun t => F (γ t)) (Ioo (0 : ℝ) 1) := by
+    intro t ht
+    refine hasGeodesicEquationAt_comp_of_pullback g hU hF hinj (γ' := γ')
+      (hγ t (Ioo_subset_Icc_self ht)).1 ?_ ?_
+    · filter_upwards [isOpen_Ioo.mem_nhds ht] with r hr
+      exact (hγ r (Ioo_subset_Icc_self hr)).2.1.hasDerivAt (Icc_mem_nhds hr.1 hr.2)
+    · exact (hγ t (Ioo_subset_Icc_self ht)).2.2.hasDerivAt (Icc_mem_nhds ht.1 ht.2)
+  have hcont0 : ContinuousOn (fun t => F (γ t)) (Icc (0 : ℝ) 1) :=
+    hF.continuousOn.comp hγc fun t ht => (hγ t ht).1
+  have hmid : (1 / 2 : ℝ) ∈ Ioo (0 : ℝ) 1 := ⟨by norm_num, by norm_num⟩
+  have hγmid := hγ (1 / 2) (Ioo_subset_Icc_self hmid)
+  have hsnd0 : mfderiv 𝓘(ℝ, ℝ) I (fun t => F (γ t)) (1 / 2) (1 : ℝ) =
+      mfderiv 𝓘(ℝ, E) I F (γ (1 / 2)) (γ' (1 / 2)) :=
+    mfderiv_comp_curve_apply_one hU hF hγmid.1
+      (hγmid.2.1.hasDerivAt (Icc_mem_nhds hmid.1 hmid.2))
+  have hspeed0 : g.inner (F (γ (1 / 2)))
+      (mfderiv 𝓘(ℝ, ℝ) I (fun t => F (γ t)) (1 / 2) (1 : ℝ))
+      (mfderiv 𝓘(ℝ, ℝ) I (fun t => F (γ t)) (1 / 2) (1 : ℝ)) < (2 * ι) ^ 2 := by
+    rw [hsnd0]
+    change pullbackMetricCoefficients g F (γ (1 / 2)) (γ' (1 / 2)) (γ' (1 / 2)) < _
     exact hspeed
-  rw [← hP] at hexp
-  have hmem : ∀ a : ℝ, a ^ 2 = 1 / 4 →
-      a • P.snd ∈ {v : TangentSpace I P.proj | Real.sqrt (g.inner P.proj v v) < ι} := by
-    intro a ha
-    change Real.sqrt (g.inner P.proj (a • P.snd) (a • P.snd)) < ι
-    rw [ContMDiffRiemannianMetric.inner_smul_self_smul (r := ⊤) g, ha, Real.sqrt_lt' hι]
-    nlinarith [hspeed']
-  have hsame := hexp (hmem (-(1 / 2)) (by norm_num)) (hmem (1 / 2) (by norm_num))
-    (by
-      change Exponential.expMap g P.proj ((-(1 / 2) : ℝ) • P.snd) =
-        Exponential.expMap g P.proj ((1 / 2 : ℝ) • P.snd)
-      rw [hexpEq, hexpEq, hend0, hend1, hloop])
-  have hw0 : P.snd = 0 := by
-    have h1 : ((-(1 / 2) : ℝ) - 1 / 2) • P.snd = 0 := by
-      rw [sub_smul]
-      exact sub_eq_zero.mpr hsame
-    rcases smul_eq_zero.mp h1 with h | h
-    · norm_num at h
-    · exact h
-  have hP0 : P = (⟨P.proj, 0⟩ : TangentBundle I M) := by
-    change (⟨P.proj, P.snd⟩ : TangentBundle I M) = ⟨P.proj, 0⟩
-    rw [hw0]
-  have hz : ∀ s ∈ J, γ₁' s = 0 := by
-    intro s hs
-    have h := heq hs
-    rw [hP0] at h
-    have h3 : (⟨P.proj, 0⟩ : TangentBundle I M) = velocityLift (I := I) c₁ s :=
-      (g.geodesicFlow_zeroSection (r := ⊤) le_top P.proj s).symm.trans h
-    have h2 := congrArg (fun q : TangentBundle I M => (q.snd : E)) h3
-    simp only at h2
-    rw [hsnd s hs] at h2
-    apply hinj _ (hγ₁U s hs)
-    rw [← h2]
-    exact (ContinuousLinearMap.map_zero _).symm
+  have hnorm0 : IsMetricNorm (I := I) (M := M) g :=
+    isMetricNorm_of_riemannianBundle (I := I) (M := M) g
+  have hC1 : ContMDiffOn 𝓘(ℝ, ℝ) I 1 (fun t => F (γ t)) (Ioo (0 : ℝ) 1) :=
+    HopfRinow.isGeodesicOn_contMDiffOn_one g isOpen_Ioo hgeo0
+      (hcont0.mono Ioo_subset_Icc_self)
+  have hspeedSq : ∀ t ∈ Ioo (0 : ℝ) 1,
+      g.inner (F (γ t)) (mfderiv 𝓘(ℝ, ℝ) I (fun s => F (γ s)) t (1 : ℝ))
+        (mfderiv 𝓘(ℝ, ℝ) I (fun s => F (γ s)) t (1 : ℝ)) =
+      g.inner (F (γ (1 / 2)))
+        (mfderiv 𝓘(ℝ, ℝ) I (fun s => F (γ s)) (1 / 2) (1 : ℝ))
+        (mfderiv 𝓘(ℝ, ℝ) I (fun s => F (γ s)) (1 / 2) (1 : ℝ)) := by
+    intro t ht
+    exact (HopfRinow.isGeodesicOn_speedSq_const g (t₀ := 1 / 2) (t₁ := t)
+      isOpen_Ioo hgeo0 hC1 (fun r hr =>
+        ⟨(lt_min (by norm_num) ht.1).trans_le hr.1,
+          hr.2.trans_lt (max_lt (by norm_num) ht.2)⟩)).symm
+  have hconst : ∀ t ∈ Ioo (0 : ℝ) 1,
+      ‖mfderiv 𝓘(ℝ, ℝ) I (fun s => F (γ s)) t (1 : ℝ)‖ₑ =
+        ENNReal.ofReal (Real.sqrt (g.inner (F (γ (1 / 2)))
+          (mfderiv 𝓘(ℝ, ℝ) I (fun s => F (γ s)) (1 / 2) (1 : ℝ))
+          (mfderiv 𝓘(ℝ, ℝ) I (fun s => F (γ s)) (1 / 2) (1 : ℝ)))) := by
+    intro t ht
+    exact (hnorm0 _ _).trans (congrArg ENNReal.ofReal
+      (congrArg Real.sqrt (hspeedSq t ht)))
+  have hsqrt_lt : Real.sqrt (g.inner (F (γ (1 / 2)))
+      (mfderiv 𝓘(ℝ, ℝ) I (fun s => F (γ s)) (1 / 2) (1 : ℝ))
+      (mfderiv 𝓘(ℝ, ℝ) I (fun s => F (γ s)) (1 / 2) (1 : ℝ))) < 2 * ι := by
+    rw [Real.sqrt_lt' (by positivity : (0 : ℝ) < 2 * ι)]
+    exact hspeed0
+  have hlen0 : pathELength I (fun t => F (γ t)) 0 1 < ENNReal.ofReal (2 * ι) := by
+    rw [pathELength_eq_of_const_speed_Ioo (I := I) (γ := fun t => F (γ t))
+      (a := 0) (b := 1)
+      (c := Real.sqrt (g.inner (F (γ (1 / 2)))
+        (mfderiv 𝓘(ℝ, ℝ) I (fun s => F (γ s)) (1 / 2) (1 : ℝ))
+        (mfderiv 𝓘(ℝ, ℝ) I (fun s => F (γ s)) (1 / 2) (1 : ℝ))))
+      (Real.sqrt_nonneg _) hconst]
+    have harg : Real.sqrt (g.inner (F (γ (1 / 2)))
+        (mfderiv 𝓘(ℝ, ℝ) I (fun s => F (γ s)) (1 / 2) (1 : ℝ))
+        (mfderiv 𝓘(ℝ, ℝ) I (fun s => F (γ s)) (1 / 2) (1 : ℝ))) * (1 - 0) =
+        Real.sqrt (g.inner (F (γ (1 / 2)))
+          (mfderiv 𝓘(ℝ, ℝ) I (fun s => F (γ s)) (1 / 2) (1 : ℝ))
+          (mfderiv 𝓘(ℝ, ℝ) I (fun s => F (γ s)) (1 / 2) (1 : ℝ))) := by
+      ring
+    rw [harg]
+    exact (ENNReal.ofReal_lt_ofReal_iff (by positivity : (0 : ℝ) < 2 * ι)).mpr hsqrt_lt
+  have hallF := eq_of_geodesic_loop_of_length_lt_two_mul_injectivity_radius g hmetric
+    hgeo0 hcont0 hloop hι hexp hlen0
   have hzero : EqOn γ' (fun _ => (0 : E)) (Ioo (0 : ℝ) 1) := by
-    intro τ hτ
-    have h := hz (τ - 1 / 2) ⟨by linarith [hτ.1], by linarith [hτ.2]⟩
-    simpa only [hγ₁'_def, sub_add_cancel] using h
-  have hγ'c : ContinuousOn γ' (Icc 0 1) := fun t ht => (hγ t ht).2.2.continuousWithinAt
+    intro t ht
+    have htIcc : t ∈ Icc (0 : ℝ) 1 := Ioo_subset_Icc_self ht
+    have hloc : (fun s => F (γ s)) =ᶠ[𝓝 t] (fun _ => F (γ (1 / 2))) := by
+      filter_upwards [isOpen_Ioo.mem_nhds ht] with s hs
+      exact hallF s (Ioo_subset_Icc_self hs)
+    have hder : mfderiv 𝓘(ℝ, ℝ) I (fun s => F (γ s)) t (1 : ℝ) = 0 := by
+      rw [hloc.mfderiv_eq, mfderiv_const]
+      rfl
+    have hsndt : mfderiv 𝓘(ℝ, ℝ) I (fun s => F (γ s)) t (1 : ℝ) =
+        mfderiv 𝓘(ℝ, E) I F (γ t) (γ' t) :=
+      mfderiv_comp_curve_apply_one hU hF (hγ t htIcc).1
+        ((hγ t htIcc).2.1.hasDerivAt (Icc_mem_nhds ht.1 ht.2))
+    rw [hsndt] at hder
+    exact (hinj (γ t) (hγ t htIcc).1) (hder.trans (map_zero _).symm)
+  have hγ'c : ContinuousOn γ' (Icc (0 : ℝ) 1) := fun t ht =>
+    (hγ t ht).2.2.continuousWithinAt
   have hzeroI := hzero.of_subset_closure hγ'c continuousOn_const Ioo_subset_Icc_self
     (by rw [closure_Ioo (by norm_num)])
   have hmvt := norm_image_sub_le_of_norm_deriv_le_segment' (f := γ) (C := 0)
-    (fun t ht => (hγ t ht).2.1) (fun t ht => by rw [hzeroI (Ico_subset_Icc_self ht), norm_zero])
+    (fun t ht => (hγ t ht).2.1)
+    (fun t ht => by rw [hzeroI (Ico_subset_Icc_self ht), norm_zero])
     1 ⟨zero_le_one, le_rfl⟩
   rw [zero_mul, norm_le_zero_iff, sub_eq_zero] at hmvt
   exact hmvt.symm

@@ -48,16 +48,16 @@ abbrev OrientedDiffeomorph (M : ClosedOrientedManifold.{u} n)
       𝓘(ℝ, EuclideanSpace ℝ (Fin n))⟯ N.Carrier //
     f.preservesOrientation M.orientation N.orientation}
 
-def OrientedDiffeomorph.refl (M : ClosedOrientedManifold.{u} n) :
+protected def OrientedDiffeomorph.refl (M : ClosedOrientedManifold.{u} n) :
     OrientedDiffeomorph M M :=
   ⟨Diffeomorph.refl _ _ ∞, Diffeomorph.preservesOrientation_refl M.orientation⟩
 
-def OrientedDiffeomorph.symm {M : ClosedOrientedManifold.{u} n}
+protected def OrientedDiffeomorph.symm {M : ClosedOrientedManifold.{u} n}
     {N : ClosedOrientedManifold.{v} n} (f : OrientedDiffeomorph M N) :
     OrientedDiffeomorph N M :=
   ⟨f.1.symm, Diffeomorph.preservesOrientation_symm f.2⟩
 
-def OrientedDiffeomorph.trans {M : ClosedOrientedManifold.{u} n}
+protected def OrientedDiffeomorph.trans {M : ClosedOrientedManifold.{u} n}
     {N : ClosedOrientedManifold.{v} n} {P : ClosedOrientedManifold.{w} n}
     (f : OrientedDiffeomorph M N) (g : OrientedDiffeomorph N P) :
     OrientedDiffeomorph M P :=

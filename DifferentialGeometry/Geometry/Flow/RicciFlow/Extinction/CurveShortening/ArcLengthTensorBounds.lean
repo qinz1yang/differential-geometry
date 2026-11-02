@@ -1,6 +1,7 @@
 import DifferentialGeometry.Geometry.Flow.RicciFlow.Extinction.CurveShortening.IteratedDerivatives
 import DifferentialGeometry.Geometry.Flow.RicciFlow.Extinction.CurveShortening.TensorDerivatives
 import DifferentialGeometry.Geometry.Metric.SolutionBasic
+import DifferentialGeometry.Geometry.Curve.TensorJetBounds
 
 noncomputable section
 open Bundle Manifold Set
@@ -180,9 +181,68 @@ theorem exists_iterated_ds_tensor_unitTangent_bound (c : CurveMap M)
     ∃ C : ℝ, 0 < C ∧ ∀ x t, t ∈ J →
       |(c.ds g)^[m] (fun y τ => A τ (c.lift y τ)
         (fun _ => c.unitTangent g y τ)) x t| ≤ C := by
-  obtain ⟨C, hC⟩ := exists_iterated_ds_tensorTangentJet_bound c g hc hi A hambient hjets m 0 (fun _ => 0)
-  refine ⟨max 1 C, zero_lt_one.trans_le (le_max_left _ _), fun x t ht => ?_⟩
-  exact (hC x t ht).trans (le_max_right _ _)
+  have hiter : ∀ (m : ℕ) (V : c.Field (I := I)) (x t : ℝ),
+      c.iteratedDs g m V x t =
+        DifferentialGeometry.Geometry.Curve.iteratedDs (g t) (fun y => c.lift y t) m
+          (fun y => V y t) x := by
+    intro m
+    induction m with
+    | zero =>
+      intro V x t
+      rfl
+    | succ m ih =>
+      intro V x t
+      rw [CurveMap.iteratedDs]
+      rw [DifferentialGeometry.Geometry.Curve.iteratedDs]
+      rw [Function.iterate_succ_apply', Function.iterate_succ_apply']
+      have hDs : c.Ds g ((c.Ds g)^[m] V) x t =
+          DifferentialGeometry.Geometry.Curve.Ds (g t) (fun y => c.lift y t)
+            (fun y => (c.Ds g)^[m] V y t) x := rfl
+      rw [hDs]
+      rw [show (fun y => (c.Ds g)^[m] V y t) =
+          (DifferentialGeometry.Geometry.Curve.Ds (g t) (fun y => c.lift y t))^[m]
+            (fun y => V y t) from funext (fun y => ih V y t)]
+  have hds_iter : ∀ (m : ℕ) (f : ℝ → ℝ → ℝ) (x t : ℝ),
+      (c.ds g)^[m] f x t =
+        (DifferentialGeometry.Geometry.Curve.ds (g t) (fun y => c.lift y t))^[m]
+          (fun y => f y t) x := by
+    intro m
+    induction m with
+    | zero =>
+      intro f x t
+      rfl
+    | succ m ih =>
+      intro f x t
+      simp only [Function.iterate_succ_apply']
+      change (c.speed g x t)⁻¹ * deriv (fun y => (c.ds g)^[m] f y t) x =
+        (DifferentialGeometry.Geometry.Curve.speed (g t) (fun y => c.lift y t) x)⁻¹ *
+          deriv (fun y =>
+            (DifferentialGeometry.Geometry.Curve.ds (g t) (fun z => c.lift z t))^[m]
+              (fun z => f z t) y) x
+      rw [funext (fun y => ih f y t)]
+      rfl
+  have hunit : ∀ (t y : ℝ), c.unitTangent g y t =
+      DifferentialGeometry.Geometry.Curve.unitTangent (g t) (fun z => c.lift z t) y :=
+    fun t y => rfl
+  have hjets' : ∀ j, ∃ C : ℝ, ∀ x t, t ∈ J →
+      Real.sqrt (DifferentialGeometry.Geometry.Curve.normSq (g t) (fun y => c.lift y t)
+        (DifferentialGeometry.Geometry.Curve.iteratedDs (g t) (fun y => c.lift y t) j
+          (fun y => DifferentialGeometry.Geometry.Curve.unitTangent (g t)
+            (fun z => c.lift z t) y)) x) ≤ C := by
+    intro j
+    obtain ⟨C, hC⟩ := hjets j
+    refine ⟨C, fun x t ht => ?_⟩
+    simpa only [hiter, hunit, CurveMap.normSq,
+      DifferentialGeometry.Geometry.Curve.normSq] using hC x t ht
+  obtain ⟨C, hC, hbound⟩ :=
+    DifferentialGeometry.Geometry.Curve.TensorJetBounds.exists_iterated_ds_tensor_unitTangent_bound
+      g (fun x t => c.lift x t) (J := J)
+      (fun t ht => contMDiffOn_univ.mp (c.space_slice_contMDiffOn J hc t ht))
+      (fun t ht x => hi x t ht) A hambient hjets' m
+  refine ⟨C, hC, fun x t ht => ?_⟩
+  rw [hds_iter m (fun y τ => A τ (c.lift y τ)
+    (fun _ => c.unitTangent g y τ)) x t]
+  simpa only [hunit] using hbound x t ht
 
 theorem exists_iterated_ds_ricciTangent_bound (c : CurveMap M)
     (G : SolutionFamily (I := I) (M := M)) {J : Set ℝ}

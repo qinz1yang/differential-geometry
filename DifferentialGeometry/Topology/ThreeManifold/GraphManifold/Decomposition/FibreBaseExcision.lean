@@ -122,6 +122,7 @@ import Mathlib.Topology.UniformSpace.Ascoli
 import Mathlib.Topology.UniformSpace.Dini
 import Mathlib.Topology.UniformSpace.OfCompactT2
 import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition.FibreBaseWithBoundaryExcision
+import DifferentialGeometry.Topology.Manifold.BallComplement
 
 set_option autoImplicit false
 
@@ -741,23 +742,9 @@ theorem exists_fibreBaseExcision_data (F : CircleFibration C ⊤)
         b (γ p) = β (ULift.up ((1 + p.2.val 0 / 2 : ℝ) • (p.1 : ℂ)))) ∧
       (SurfaceModel.model B.kind).boundary B.Carrier =
         range (fun t : Circle => γ (t, halfZero)) := by
-  let c := excisionBallChart F hc β hβ
-  let B := puncturedSurface c
-  let b := puncturedInclusion F hc β hβ
-  let γ := punctureCollar c
-  refine ⟨B, b, γ, rfl, puncturedInclusion_range F hc β hβ, ?_, ?_,
-    puncturedInclusion_derivative F hc β hβ, punctureCollar_source c, ?_,
-    punctureCollar_boundary c⟩
-  · exact (closedBaseDiffeomorph F hc).contMDiff.comp
-      (punctureAtlas c).contMDiff_subtype_val
-  · exact (closedBaseDiffeomorph F hc).toHomeomorph.isEmbedding.comp
-      _root_.Topology.IsEmbedding.subtypeVal
-  · intro p hp
-    change closedBaseDiffeomorph F hc (punctureCollar c p).val = _
-    rw [punctureCollar_val c p hp]
-    change β (planeCoordinates.{u}
-      (planeCoordinates.{u}.symm (ULift.up ((1 + p.2.val 0 / 2 : ℝ) • (p.1 : ℂ))))) = _
-    rw [Diffeomorph.apply_symm_apply]
+  obtain ⟨B, b, γ, hk, hr, hse, hbij, hγs, hγ, hb⟩ :=
+    DifferentialGeometry.Topology.exists_fibreBaseExcision_of_closedBase F hc β hβ
+  exact ⟨B, b, γ, hk, hr, hse.contMDiff, hse.isEmbedding, hbij, hγs, hγ, hb⟩
 
 theorem exists_fibreBaseExcision_of_source (F : CircleFibration C ⊤) (hc : C.kind = .closed)
     (β : PartialDiffeomorph 𝓘(ℝ, ℂ) (SurfaceModel.model F.base.kind)
@@ -776,20 +763,7 @@ theorem exists_fibreBaseExcision_of_source (F : CircleFibration C ⊤) (hc : C.k
         b (γ p) = β (ULift.up ((1 + p.2.val 0 / 2 : ℝ) • (p.1 : ℂ)))) ∧
       (SurfaceModel.model B.kind).boundary B.Carrier =
         range (fun t : Circle => γ (t, halfZero)) := by
-  let c := excisionBallChart F hc β hβ
-  let B := puncturedSurface c
-  let b := puncturedInclusion F hc β hβ
-  let γ := punctureCollar c
-  refine ⟨B, b, γ, rfl, puncturedInclusion_range F hc β hβ, ?_,
-    puncturedInclusion_derivative F hc β hβ, punctureCollar_source c, ?_,
-    punctureCollar_boundary c⟩
-  · exact punctureEmbedding_surface F.base (punctureAtlas c) (closedBaseDiffeomorph F hc)
-  · intro p hp
-    change closedBaseDiffeomorph F hc (punctureCollar c p).val = _
-    rw [punctureCollar_val c p hp]
-    change β (planeCoordinates.{u}
-      (planeCoordinates.{u}.symm (ULift.up ((1 + p.2.val 0 / 2 : ℝ) • (p.1 : ℂ))))) = _
-    rw [Diffeomorph.apply_symm_apply]
+  exact DifferentialGeometry.Topology.exists_fibreBaseExcision_of_closedBase F hc β hβ
 
 theorem exists_fibreBaseExcision (F : CircleFibration C ⊤) (hc : C.kind = .closed)
     (β : PartialDiffeomorph 𝓘(ℝ, ℂ) (SurfaceModel.model F.base.kind)
@@ -812,3 +786,5 @@ theorem exists_fibreBaseExcision (F : CircleFibration C ⊤) (hc : C.kind = .clo
   exact (And.intro hβI (exists_fibreBaseExcision_of_source F hc β hβ)).2
 
 end DifferentialGeometry.Topology.ThreeManifold.GraphManifold.CircleFibration
+
+end

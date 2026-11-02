@@ -1,6 +1,7 @@
 import DifferentialGeometry.Geometry.Collapse.CircleFiberLocalModel
 import DifferentialGeometry.Geometry.Metric.Approximation.KleinerLottApproximation
 import DifferentialGeometry.Geometry.Collapse.FiniteSurface.VerticalSegment
+import DifferentialGeometry.Geometry.Metric.Approximation.Enclosure
 
 set_option autoImplicit false
 
@@ -24,38 +25,14 @@ theorem circleFiberBundle_enclosures {M Y : Type*} [MetricSpace M] [MetricSpace 
     (∀ x ∈ ball q 200, ‖η x‖ < 100 → x ∈ ball q 102) ∧
       (∀ x ∈ ball q 200, η x = 0 → x ∈ ball q 2) := by
   have hβpos := F.error_pos
-  have hball : ∀ x ∈ ball q 200, x ∈ ball q β⁻¹ := by
-    intro x hx
-    have h200 : (200 : ℝ) ≤ β⁻¹ := by
-      rw [le_inv_comm₀ (by norm_num) hβpos]
-      linarith
-    exact _root_.Metric.ball_subset_ball h200 hx
-  have hq : q ∈ ball q β⁻¹ := mem_ball_self (inv_pos.mpr hβpos)
-  have key : ∀ x ∈ ball q 200, ∀ s c : ℝ, 0 < c → ‖η x‖ + 1 / 10 ≤ s → s ^ 2 + 1 ≤ c ^ 2 →
-      dist x q < c + 1 / 200 := by
-    intro x hx s c hc hs hsc
-    have hdist := F.distortion x (hball x hx) q hq
-    rw [F.basepoint, dist_withLp_two_prod] at hdist
-    simp only [WithLp.toLp_fst, WithLp.toLp_snd, dist_zero_right] at hdist
-    have hfst : ‖(F.toFun x).fst‖ < s := by
-      have h1 := norm_sub_norm_le (F.toFun x).fst (η x)
-      rw [norm_sub_rev] at h1
-      have h2 := hclose x hx
-      linarith
-    have hsnd := hres x hx
-    have hsq : ‖(F.toFun x).fst‖ ^ 2 + dist (F.toFun x).snd a ^ 2 < c ^ 2 := by
-      have h0 : 0 ≤ ‖(F.toFun x).fst‖ := norm_nonneg _
-      have h0' : 0 ≤ dist (F.toFun x).snd a := dist_nonneg
-      nlinarith
-    have hsqrt := (Real.sqrt_lt' hc).mpr hsq
-    have habs := (abs_le.mp hdist).1
+  have hR : (200 : ℝ) ≤ β⁻¹ := by
+    rw [le_inv_comm₀ (by norm_num) hβpos]
     linarith
+  have h := GC.MetricGeometry.dist_lt_of_kleinerLottApprox_enclosure
+    (R := 200) (S := 1) (e := 1 / 10) F hβ hR hres hclose
   refine ⟨fun x hx h100 => ?_, fun x hx h0 => ?_⟩
-  · have := key x hx (100 + 1 / 10) 101 (by norm_num) (by linarith) (by norm_num)
-    exact mem_ball.mpr (by linarith)
-  · have := key x hx (1 / 10) (3 / 2) (by norm_num) (by rw [h0, norm_zero]; norm_num)
-      (by norm_num)
-    exact mem_ball.mpr (by linarith)
+  · exact mem_ball.mpr (by linarith [h.1 x hx 100 h100, hβpos, hβ])
+  · exact mem_ball.mpr (by linarith [h.2 x hx h0, hβpos, hβ])
 
 theorem exists_cutoff_of_enclosure {E H M : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
     [TopologicalSpace H] {I : ModelWithCorners ℝ E H} [TopologicalSpace M] [T2Space M]

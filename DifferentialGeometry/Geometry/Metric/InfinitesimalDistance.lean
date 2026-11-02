@@ -127,6 +127,41 @@ theorem metric_differential_le_of_edist_le
 
 end Comparison
 
+theorem _root_.DifferentialGeometry.inner_mfderiv_le_of_eventually_edist_le
+    {H' : Type*} [TopologicalSpace H'] {J : ModelWithCorners ℝ E H'}
+    {N : Type*} [TopologicalSpace N] [ChartedSpace H' N] [IsManifold J ∞ N]
+    [J.Boundaryless] [T2Space (TangentBundle J N)]
+    (g : SmoothRiemannianMetric I M) (h : SmoothRiemannianMetric J N)
+    {u : E → M} {v : E → N} {x : E}
+    (hu : MDifferentiableAt 𝓘(ℝ, E) I u x)
+    (hv : MDifferentiableAt 𝓘(ℝ, E) J v x)
+    (hbound : ∀ᶠ y in 𝓝 x,
+      riemannianEDistOf h (v x) (v y) ≤ riemannianEDistOf g (u x) (u y))
+    (z : E) :
+    h.inner (v x) (mfderiv 𝓘(ℝ, E) J v x z) (mfderiv 𝓘(ℝ, E) J v x z) ≤
+      g.inner (u x) (mfderiv 𝓘(ℝ, E) I u x z) (mfderiv 𝓘(ℝ, E) I u x z) := by
+  have hray : Tendsto (fun t : ℝ => x + t⁻¹ • z) atTop (𝓝 x) := by
+    simpa only [zero_smul, add_zero] using
+      (tendsto_const_nhds (x := x)).add
+        ((tendsto_inv_atTop_zero : Tendsto (fun t : ℝ => t⁻¹) atTop (𝓝 0)).smul
+          (tendsto_const_nhds (x := z)))
+  have hlocal := (hu.continuousAt.tendsto.comp hray).eventually
+    (eventually_riemannianEDistOf_eq_normal_norm g (u x))
+  have hsqrt : Real.sqrt (h.inner (v x)
+      (mfderiv 𝓘(ℝ, E) J v x z) (mfderiv 𝓘(ℝ, E) J v x z)) ≤
+      Real.sqrt (g.inner (u x)
+        (mfderiv 𝓘(ℝ, E) I u x z) (mfderiv 𝓘(ℝ, E) I u x z)) := by
+    apply le_of_tendsto_of_tendsto
+      (tendsto_riemannianEDistOf_ray h hv z)
+      (tendsto_riemannianEDistOf_ray g hu z)
+    filter_upwards [hray.eventually hbound, hlocal] with t ht hfin
+    have htop : riemannianEDistOf g (u x) (u (x + t⁻¹ • z)) ≠ ⊤ := by
+      dsimp only [Function.comp_apply] at hfin
+      rw [hfin]
+      exact ENNReal.ofReal_ne_top
+    exact mul_le_mul_of_nonneg_left (ENNReal.toReal_mono htop ht) (abs_nonneg t)
+  exact (Real.sqrt_le_sqrt_iff (metric_inner_self_nonneg g _ _)).mp hsqrt
+
 end DifferentialGeometry.Geometry
 
 end

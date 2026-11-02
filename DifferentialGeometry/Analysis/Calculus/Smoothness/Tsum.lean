@@ -5,8 +5,13 @@ import Mathlib.Analysis.Calculus.ContDiff.Operations
 import Mathlib.Analysis.Calculus.IteratedDeriv.Lemmas
 import Mathlib.Analysis.Normed.Group.FunctionSeries
 import Mathlib.Analysis.SpecificLimits.Normed
+import Mathlib.Analysis.Calculus.ContDiff.Bounds
+import Mathlib.Analysis.Calculus.TangentCone.Prod
+import Mathlib.Analysis.SpecialFunctions.Pow.Real
+import Mathlib.Tactic.IntervalCases
 
 open Set Filter Topology
+open scoped ContDiff
 
 namespace DifferentialGeometry
 
@@ -310,6 +315,342 @@ theorem contDiffOn_Icc_tsum_pow_div_factorial :
   exact contDiffOn_tsum_Icc (by norm_num) hf hsumm_v h'f
 
 end Icc
+
+
+namespace Calculus
+
+private theorem abs_le_sqrt_rpow {ρ : ℝ} (hρ : 1 ≤ ρ) (m : ℕ) {v C : ℝ}
+    (h : ρ ^ (m : ℝ) * v ^ 2 ≤ C) :
+    |v| ≤ Real.sqrt C * ρ ^ (-((m : ℝ) / 2)) := by
+  have hρpos : 0 < ρ := lt_of_lt_of_le zero_lt_one hρ
+  set W : ℝ := ρ ^ ((m : ℝ) / 2) with hW_def
+  have hW_pos : 0 < W := Real.rpow_pos_of_pos hρpos _
+  have hW_sq : W ^ 2 = ρ ^ (m : ℝ) := by
+    rw [hW_def, ← Real.rpow_natCast (ρ ^ ((m : ℝ) / 2)) 2,
+      ← Real.rpow_mul hρpos.le]
+    congr 1
+    push_cast
+    ring
+  have hC_nn : 0 ≤ C := le_trans (by positivity) h
+  have habs : |v| ≤ Real.sqrt C / W := by
+    rw [le_div_iff₀ hW_pos]
+    have hsq : (|v| * W) ^ 2 ≤ (Real.sqrt C) ^ 2 := by
+      rw [Real.sq_sqrt hC_nn, mul_pow, sq_abs, hW_sq, mul_comm]
+      exact h
+    nlinarith [Real.sqrt_nonneg C, hsq, mul_nonneg (abs_nonneg v) hW_pos.le,
+      sq_nonneg (|v| * W - Real.sqrt C)]
+  rw [Real.rpow_neg hρpos.le]
+  rw [div_eq_mul_inv] at habs
+  rwa [← hW_def]
+
+private theorem summable_sqrt_mul_rpow {ι : Type*} {ρ : ι → ℝ}
+    (hρ : ∀ i, 1 ≤ ρ i) (p : ℝ)
+    (C : ι → ℝ) (hC : Summable C) (hC_nn : ∀ i, 0 ≤ C i)
+    (htail : Summable fun i => ρ i ^ (-p)) :
+    Summable fun i => Real.sqrt (C i) * ρ i ^ (-(p / 2)) := by
+  have hbase : ∀ i, 0 < ρ i := fun i => lt_of_lt_of_le zero_lt_one (hρ i)
+  have hw_sq : ∀ i, (ρ i ^ (-(p / 2))) ^ 2 = ρ i ^ (-p) := by
+    intro i
+    rw [← Real.rpow_natCast (ρ i ^ (-(p / 2))) 2,
+      ← Real.rpow_mul (hbase i).le]
+    congr 1
+    push_cast
+    ring
+  have hbound : ∀ i,
+      Real.sqrt (C i) * ρ i ^ (-(p / 2)) ≤
+        (C i + ρ i ^ (-p)) / 2 := by
+    intro i
+    have h : Real.sqrt (C i) * ρ i ^ (-(p / 2)) ≤
+        (Real.sqrt (C i) ^ 2 + (ρ i ^ (-(p / 2))) ^ 2) / 2 := by
+      nlinarith [sq_nonneg (Real.sqrt (C i) - ρ i ^ (-(p / 2)))]
+    rw [Real.sq_sqrt (hC_nn i), hw_sq i] at h
+    exact h
+  exact Summable.of_nonneg_of_le
+    (fun i => mul_nonneg (Real.sqrt_nonneg _)
+      (Real.rpow_nonneg (hbase i).le _))
+    hbound ((hC.add htail).div_const 2)
+
+private lemma continuousLinearMap_iteratedFDeriv_le
+    {F : Type*} [NormedAddCommGroup F] [NormedSpace ℝ F]
+    {G : Type*} [NormedAddCommGroup G] [NormedSpace ℝ G]
+    (L : F →L[ℝ] G) (i : ℕ) (hi : 1 ≤ i) (x : F) :
+    ‖iteratedFDeriv ℝ i (fun y => L y) x‖ ≤ (‖L‖ + 1) ^ i := by
+  rcases Nat.lt_or_ge i 2 with hlt | hge
+  · interval_cases i
+    rw [norm_iteratedFDeriv_one, ContinuousLinearMap.fderiv]
+    simp only [pow_one]
+    linarith [norm_nonneg L]
+  · obtain ⟨j, rfl⟩ : ∃ j, i = (j + 1) + 1 := ⟨i - 2, by omega⟩
+    have hz : ‖iteratedFDeriv ℝ ((j + 1) + 1) (fun y => L y) x‖ = 0 := by
+      rw [← norm_iteratedFDeriv_fderiv]
+      have hfd : fderiv ℝ (fun y => L y) = fun _ : F => (L : F →L[ℝ] G) := by
+        funext y
+        exact ContinuousLinearMap.fderiv L
+      rw [hfd, iteratedFDeriv_const_of_ne (by omega) (L : F →L[ℝ] G)]
+      simp
+    rw [hz]
+    positivity
+
+private lemma iteratedFDerivWithin_fst_le
+    {X : Type*} [NormedAddCommGroup X] [NormedSpace ℝ X]
+    (f : ℝ → ℝ) {U : Set ℝ} {N : WithTop ℕ∞}
+    (hU : IsOpen U) (hf : ContDiffOn ℝ N f U)
+    {A : Set ℝ} {B : Set X} (hAU : A ⊆ U)
+    (hUD : UniqueDiffOn ℝ (A ×ˢ B))
+    (n : ℕ) (hn : (n : WithTop ℕ∞) ≤ N)
+    (q : ℝ × X) (hq : q ∈ A ×ˢ B)
+    (C : ℝ) (hC : ∀ j ≤ n, ‖iteratedDeriv j f q.1‖ ≤ C) :
+    ‖iteratedFDerivWithin ℝ n (fun y : ℝ × X => f y.1)
+        (A ×ˢ B) q‖ ≤
+      (n.factorial : ℝ) * C *
+        (‖ContinuousLinearMap.fst ℝ ℝ X‖ + 1) ^ n := by
+  classical
+  let L : (ℝ × X) →L[ℝ] ℝ := ContinuousLinearMap.fst ℝ ℝ X
+  have hmaps : Set.MapsTo (fun y : ℝ × X => y.1) (A ×ˢ B) U :=
+    fun y hy => hAU hy.1
+  have hbound := norm_iteratedFDerivWithin_comp_le
+    (g := f) (f := fun y : ℝ × X => y.1)
+    (n := n) (s := A ×ˢ B) (t := U) (x := q) (N := N)
+    hf ((contDiff_fst (𝕜 := ℝ)).of_le le_top).contDiffOn hn
+    hU.uniqueDiffOn hUD hmaps hq (C := C) (D := ‖L‖ + 1)
+    (fun j hj => by
+      rw [iteratedFDerivWithin_of_isOpen j hU (hmaps hq),
+        norm_iteratedFDeriv_eq_norm_iteratedDeriv]
+      exact hC j hj)
+    (fun j hj _ => by
+      have heq : iteratedFDerivWithin ℝ j (fun y : ℝ × X => y.1)
+          (A ×ˢ B) q =
+          iteratedFDeriv ℝ j (fun y : ℝ × X => y.1) q :=
+        iteratedFDerivWithin_eq_iteratedFDeriv hUD
+          ((contDiff_fst (𝕜 := ℝ)).contDiffAt.of_le le_top) hq
+      rw [heq]
+      exact continuousLinearMap_iteratedFDeriv_le L j hj q)
+  change ‖iteratedFDerivWithin ℝ n (fun y : ℝ × X => f y.1)
+      (A ×ˢ B) q‖ ≤
+    (n.factorial : ℝ) * C *
+      (‖ContinuousLinearMap.fst ℝ ℝ X‖ + 1) ^ n at hbound
+  exact hbound
+
+private lemma iteratedFDerivWithin_snd_le
+    {X : Type*} [NormedAddCommGroup X] [NormedSpace ℝ X]
+    (f : X → ℝ) {O : Set X} (hO : IsOpen O)
+    (hf : ContDiffOn ℝ ∞ f O)
+    {A : Set ℝ} {B : Set X} (hBO : B ⊆ O)
+    (hUD : UniqueDiffOn ℝ (A ×ˢ B))
+    (n : ℕ) (q : ℝ × X) (hq : q ∈ A ×ˢ B)
+    (C : ℝ) (hC : ∀ j ≤ n, ‖iteratedFDerivWithin ℝ j f O q.2‖ ≤ C) :
+    ‖iteratedFDerivWithin ℝ n (fun y : ℝ × X => f y.2)
+        (A ×ˢ B) q‖ ≤
+      (n.factorial : ℝ) * C *
+        (‖ContinuousLinearMap.snd ℝ ℝ X‖ + 1) ^ n := by
+  classical
+  let L : (ℝ × X) →L[ℝ] X := ContinuousLinearMap.snd ℝ ℝ X
+  have hmaps : Set.MapsTo (fun y : ℝ × X => y.2) (A ×ˢ B) O :=
+    fun y hy => hBO hy.2
+  have hbound := norm_iteratedFDerivWithin_comp_le
+    (g := f) (f := fun y : ℝ × X => y.2)
+    (n := n) (s := A ×ˢ B) (t := O) (x := q) (N := (∞ : WithTop ℕ∞))
+    hf ((contDiff_snd (𝕜 := ℝ)).contDiffOn) (by exact_mod_cast le_top)
+    hO.uniqueDiffOn hUD hmaps hq (C := C) (D := ‖L‖ + 1)
+    (fun j hj => hC j hj)
+    (fun j hj _ => by
+      have heq : iteratedFDerivWithin ℝ j (fun y : ℝ × X => y.2)
+          (A ×ˢ B) q =
+          iteratedFDeriv ℝ j (fun y : ℝ × X => y.2) q :=
+        iteratedFDerivWithin_eq_iteratedFDeriv hUD
+          ((contDiff_snd (𝕜 := ℝ)).contDiffAt.of_le le_top) hq
+      rw [heq]
+      exact continuousLinearMap_iteratedFDeriv_le L j hj q)
+  change ‖iteratedFDerivWithin ℝ n (fun y : ℝ × X => f y.2)
+      (A ×ˢ B) q‖ ≤
+    (n.factorial : ℝ) * C *
+      (‖ContinuousLinearMap.snd ℝ ℝ X‖ + 1) ^ n at hbound
+  exact hbound
+
+theorem exists_summable_iteratedFDerivWithin_mul
+    {ι X : Type*} [NormedAddCommGroup X] [NormedSpace ℝ X]
+    {a b : ℝ} (hab : a < b) (n : ℕ)
+    {f : ι → ℝ → ℝ} {ψ : ι → X → ℝ} {ρ : ι → ℝ}
+    {U : Set ℝ} (hU : IsOpen U) (hIccU : Set.Icc a b ⊆ U)
+    (hf : ∀ i, ContDiffOn ℝ (n : ℕ) (f i) U)
+    (hmass : ∀ j : ℕ, j ≤ n → ∀ m : ℕ,
+      ∃ Cm : ι → ℝ, Summable Cm ∧
+        ∀ i t, t ∈ Set.Icc a b →
+          ρ i ^ (m : ℝ) * (iteratedDeriv j (f i) t) ^ 2 ≤ Cm i)
+    (hρ : ∀ i, 1 ≤ ρ i)
+    (htail : ∃ p : ℝ, 0 < p ∧ Summable fun i => ρ i ^ (-p))
+    {O B : Set X} (hO : IsOpen O)
+    (hψ : ∀ i, ContDiffOn ℝ ∞ (ψ i) O)
+    (hBuniq : UniqueDiffOn ℝ B) (hBO : B ⊆ O)
+    (Csp : ℝ) (pSp : ℕ) (hCsp : 0 ≤ Csp)
+    (hsp : ∀ m : ℕ, m ≤ n →
+      ∀ i y, y ∈ B →
+        ‖iteratedFDerivWithin ℝ m (ψ i) O y‖ ≤ Csp * ρ i ^ pSp) :
+    ∃ v : ι → ℝ, Summable v ∧
+      ∀ i q, q ∈ Set.Icc a b ×ˢ B →
+        ‖iteratedFDerivWithin ℝ n
+            (fun z : ℝ × X => f i z.1 * ψ i z.2)
+            (Set.Icc a b ×ˢ B) q‖ ≤ v i := by
+  classical
+  set s : Set (ℝ × X) := Set.Icc a b ×ˢ B with hs_def
+  have hUD : UniqueDiffOn ℝ s := (uniqueDiffOn_Icc hab).prod hBuniq
+  obtain ⟨pTail, hpTail, htailSum⟩ := htail
+  obtain ⟨m0 : ℕ, hm0⟩ := exists_nat_gt (2 * (pSp : ℝ) + pTail)
+  set qTail : ℝ := (m0 : ℝ) / 2 - (pSp : ℝ) with hqTail_def
+  have hp_half_lt : pTail / 2 < qTail := by
+    rw [hqTail_def]
+    linarith only [hm0]
+  have htail_q : Summable (fun i => ρ i ^ (-(2 * qTail))) := by
+    refine Summable.of_nonneg_of_le
+      (fun i => Real.rpow_nonneg (lt_of_lt_of_le zero_lt_one (hρ i)).le _) ?_ htailSum
+    intro i
+    have hbase : (1 : ℝ) ≤ ρ i := hρ i
+    exact Real.rpow_le_rpow_of_exponent_le hbase (by linarith only [hp_half_lt])
+  have htime : ∀ j : ℕ,
+      ∃ Cm : ι → ℝ,
+        j ≤ n → Summable Cm ∧
+          ∀ i t, t ∈ Set.Icc a b →
+            ρ i ^ (m0 : ℝ) * (iteratedDeriv j (f i) t) ^ 2 ≤ Cm i := by
+    intro j
+    by_cases hj : j ≤ n
+    · obtain ⟨Cm, hCm, hCm_bound⟩ := hmass j hj m0
+      exact ⟨Cm, fun _ => ⟨hCm, hCm_bound⟩⟩
+    · exact ⟨fun _ => 0, fun h => absurd h hj⟩
+  choose Cmf hCmf using htime
+  have hCm_nn : ∀ j : ℕ, j ≤ n → ∀ i, 0 ≤ Cmf j i := by
+    intro j hj i
+    have h := (hCmf j hj).2 i a (Set.left_mem_Icc.mpr hab.le)
+    exact le_trans (mul_nonneg (Real.rpow_nonneg
+      (lt_of_lt_of_le zero_lt_one (hρ i)).le _) (sq_nonneg _)) h
+  have htime_pt : ∀ j : ℕ, j ≤ n → ∀ i t, t ∈ Set.Icc a b →
+      |iteratedDeriv j (f i) t| ≤
+        Real.sqrt (Cmf j i) * ρ i ^ (-((m0 : ℝ) / 2)) := by
+    intro j hj i t ht
+    exact abs_le_sqrt_rpow (hρ i) m0 ((hCmf j hj).2 i t ht)
+  have hsqrt_sum : ∀ j : ℕ, j ≤ n →
+      Summable (fun i => Real.sqrt (Cmf j i) * ρ i ^ (-qTail)) := by
+    intro j hj
+    have hsum := summable_sqrt_mul_rpow (ρ := ρ) hρ (2 * qTail)
+      (Cmf j) (hCmf j hj).1 (hCm_nn j hj) htail_q
+    simpa only [mul_div_cancel_left₀ qTail (by norm_num : (2 : ℝ) ≠ 0)] using hsum
+  set Dfst : ℝ := ‖ContinuousLinearMap.fst ℝ ℝ X‖ + 1 with hDfst_def
+  set Dsnd : ℝ := ‖ContinuousLinearMap.snd ℝ ℝ X‖ + 1 with hDsnd_def
+  set Kfun : ℕ → ℝ := fun j =>
+    (n.choose j : ℝ) * (j.factorial : ℝ) * ((n - j).factorial : ℝ) *
+      Dfst ^ j * Dsnd ^ (n - j) * Csp with hKfun_def
+  set wfun : ι → ℝ := fun i => ρ i ^ (-qTail) with hwfun_def
+  set termf : ℕ → ι → ℝ :=
+    fun j i => Kfun j *
+      ((∑ k ∈ Finset.range (j + 1), Real.sqrt (Cmf k i)) * wfun i)
+    with htermf_def
+  have hterm_sum : ∀ j : ℕ, j ≤ n → Summable (termf j) := by
+    intro j hj
+    refine Summable.mul_left (Kfun j) ?_
+    have heq :
+        (fun i => (∑ k ∈ Finset.range (j + 1), Real.sqrt (Cmf k i)) * wfun i) =
+        (fun i => ∑ k ∈ Finset.range (j + 1),
+          Real.sqrt (Cmf k i) * wfun i) := by
+      funext i
+      rw [Finset.sum_mul]
+    rw [heq]
+    exact summable_sum (fun k hk => by
+      rw [hwfun_def]
+      exact hsqrt_sum k
+        (le_trans (Nat.lt_succ_iff.mp (Finset.mem_range.mp hk)) hj))
+  refine ⟨fun i => ∑ j ∈ Finset.range (n + 1), termf j i, ?_, ?_⟩
+  · exact summable_sum (fun j hj => hterm_sum j
+      (Nat.lt_succ_iff.mp (Finset.mem_range.mp hj)))
+  · intro i q hq
+    have hqt : q.1 ∈ Set.Icc a b := hq.1
+    have hqB : q.2 ∈ B := hq.2
+    have hbase_pos : 0 < ρ i := lt_of_lt_of_le zero_lt_one (hρ i)
+    have htime_cd : ContDiffOn ℝ (n : ℕ)
+        (fun z : ℝ × X => f i z.1) s :=
+      (hf i).comp contDiffOn_fst (fun z hz => hIccU hz.1)
+    have hspace_cd : ContDiffOn ℝ (n : ℕ)
+        (fun z : ℝ × X => ψ i z.2) s := by
+      refine ((hψ i).of_le (by exact_mod_cast le_top)).comp contDiffOn_snd ?_
+      exact fun z hz => hBO hz.2
+    have hleib := norm_iteratedFDerivWithin_mul_le
+      htime_cd hspace_cd hUD hq (by exact_mod_cast le_rfl)
+    refine hleib.trans ?_
+    change _ ≤ ∑ j ∈ Finset.range (n + 1), termf j i
+    refine Finset.sum_le_sum (fun j hj => ?_)
+    have hjn : j ≤ n := Nat.lt_succ_iff.mp (Finset.mem_range.mp hj)
+    set Ssqrt : ℝ := ∑ k ∈ Finset.range (j + 1), Real.sqrt (Cmf k i)
+      with hSsqrt_def
+    set Ctime : ℝ := Ssqrt * ρ i ^ (-((m0 : ℝ) / 2))
+      with hCtime_def
+    have hCtime_nn : 0 ≤ Ctime := by
+      rw [hCtime_def]
+      exact mul_nonneg (Finset.sum_nonneg (fun k _ => Real.sqrt_nonneg _))
+        (Real.rpow_nonneg hbase_pos.le _)
+    have hfst := iteratedFDerivWithin_fst_le (X := X) (f i) hU (hf i) hIccU hUD
+      j (by exact_mod_cast hjn) q hq Ctime (fun k hk => by
+        rw [Real.norm_eq_abs]
+        refine (htime_pt k (le_trans hk hjn) i q.1 hqt).trans ?_
+        rw [hCtime_def, hSsqrt_def]
+        exact mul_le_mul_of_nonneg_right
+          (Finset.single_le_sum (fun l _ => Real.sqrt_nonneg (Cmf l i))
+            (Finset.mem_range.mpr (by omega)))
+          (Real.rpow_nonneg hbase_pos.le _))
+    set Cspace : ℝ := Csp * ρ i ^ pSp with hCspace_def
+    have hCspace_nn : 0 ≤ Cspace := by
+      rw [hCspace_def]
+      exact mul_nonneg hCsp (pow_nonneg hbase_pos.le pSp)
+    have hsnd := iteratedFDerivWithin_snd_le (X := X) (ψ i) hO (hψ i) hBO hUD
+      (n - j) q hq Cspace (fun k hk => by
+        rw [hCspace_def]
+        exact hsp k (by omega) i q.2 hqB)
+    have hprod :
+        ‖iteratedFDerivWithin ℝ j (fun z : ℝ × X => f i z.1) s q‖ *
+            ‖iteratedFDerivWithin ℝ (n - j) (fun z : ℝ × X => ψ i z.2) s q‖ ≤
+          ((j.factorial : ℝ) * Ctime * Dfst ^ j) *
+            (((n - j).factorial : ℝ) * Cspace * Dsnd ^ (n - j)) := by
+      exact mul_le_mul hfst hsnd (norm_nonneg _) (by positivity)
+    have hchoose : 0 ≤ (n.choose j : ℝ) := by positivity
+    have hcollapse :
+        ρ i ^ (-((m0 : ℝ) / 2)) * ρ i ^ pSp =
+          ρ i ^ (-qTail) := by
+      rw [← Real.rpow_natCast (ρ i) pSp, ← Real.rpow_add hbase_pos]
+      congr 1
+      rw [hqTail_def, neg_sub, sub_eq_add_neg]
+      exact add_comm _ _
+    calc
+      (n.choose j : ℝ) *
+            ‖iteratedFDerivWithin ℝ j (fun z : ℝ × X => f i z.1) s q‖ *
+            ‖iteratedFDerivWithin ℝ (n - j) (fun z : ℝ × X => ψ i z.2) s q‖
+          = (n.choose j : ℝ) *
+              (‖iteratedFDerivWithin ℝ j (fun z : ℝ × X => f i z.1) s q‖ *
+              ‖iteratedFDerivWithin ℝ (n - j)
+                (fun z : ℝ × X => ψ i z.2) s q‖) := by
+            exact mul_assoc _ _ _
+      _ ≤ (n.choose j : ℝ) *
+            (((j.factorial : ℝ) * Ctime * Dfst ^ j) *
+              (((n - j).factorial : ℝ) * Cspace * Dsnd ^ (n - j))) :=
+        mul_le_mul_of_nonneg_left hprod hchoose
+      _ = termf j i := by
+        simp only [htermf_def, hKfun_def, hCtime_def, hCspace_def,
+          hSsqrt_def, hwfun_def]
+        calc
+          (n.choose j : ℝ) *
+                (((j.factorial : ℝ) *
+                    ((∑ k ∈ Finset.range (j + 1), Real.sqrt (Cmf k i)) *
+                      ρ i ^ (-((m0 : ℝ) / 2))) * Dfst ^ j) *
+                  (((n - j).factorial : ℝ) *
+                    (Csp * ρ i ^ pSp) * Dsnd ^ (n - j))) =
+              ((n.choose j : ℝ) * (j.factorial : ℝ) *
+                  ((n - j).factorial : ℝ) * Dfst ^ j * Dsnd ^ (n - j) * Csp) *
+                ((∑ k ∈ Finset.range (j + 1), Real.sqrt (Cmf k i)) *
+                  (ρ i ^ (-((m0 : ℝ) / 2)) * ρ i ^ pSp)) := by
+            ac_rfl
+          _ = ((n.choose j : ℝ) * (j.factorial : ℝ) *
+                  ((n - j).factorial : ℝ) * Dfst ^ j * Dsnd ^ (n - j) * Csp) *
+                ((∑ k ∈ Finset.range (j + 1), Real.sqrt (Cmf k i)) *
+                  ρ i ^ (-qTail)) := by
+            rw [hcollapse]
+
+end Calculus
 
 end Analysis
 

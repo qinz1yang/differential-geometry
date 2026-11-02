@@ -9,6 +9,7 @@ import Mathlib.Topology.TietzeExtension
 import DifferentialGeometry.Topology.Morse.Handle.Middle.Geometry.MiddleWhitney.CircleStrip
 import DifferentialGeometry.Topology.Morse.Handle.Middle.Geometry.MiddleWhitney.DiameterStrip
 import DifferentialGeometry.Topology.Morse.Handle.Middle.Geometry.MiddleWhitney.LevelFieldArc
+import DifferentialGeometry.Topology.Manifold.Gluing.LocalEmbedding
 
 set_option autoImplicit false
 set_option linter.unusedSectionVars false
@@ -37,83 +38,128 @@ theorem glue_whitneyCollars (D : GradientLikeStrip I f a b crit) {p q : M} (hp :
     ∃ (N : Set (Fin 2 → ℝ)) (ψ₀ : (Fin 2 → ℝ) → M), K ⊆ N ∧
       D.IsWhitneyCollar c hp hq ε x₁ x₂ N ψ₀ := by
   classical
-  obtain ⟨ψ₀, hψ₀A, hψ₀B, hψ₀n⟩ : ∃ ψ₀ : (Fin 2 → ℝ) → M, (∀ y ∈ A, ψ₀ y = ψA y) ∧
-      (∀ y ∈ B, ψ₀ y = ψB y) ∧ (∀ y, y ∉ A → ψ₀ y = ψB y) := by
-    refine ⟨fun y => if y ∈ A then ψA y else ψB y, fun y hy => by simp [hy], ?_,
-      fun y hy => by simp [hy]⟩
+  let ψ₀ : (Fin 2 → ℝ) → M := fun y => if y ∈ A then ψA y else ψB y
+  have hψ₀A : EqOn ψ₀ ψA A := by
+    intro y hy
+    simp [ψ₀, hy]
+  have hψ₀B : EqOn ψ₀ ψB B := by
     intro y hy
     by_cases hyA : y ∈ A
-    · simp only [hyA, ite_true]
-      exact hAB ⟨hyA, hy⟩
-    · simp [hyA]
-  have hloc : ∀ y ∈ A ∪ B, ∃ (N' : Set (Fin 2 → ℝ)) (ψ' : (Fin 2 → ℝ) → M),
-      D.IsWhitneyCollar c hp hq ε x₁ x₂ N' ψ' ∧ y ∈ N' ∧ ψ₀ =ᶠ[𝓝 y] ψ' ∧ ψ₀ y = ψ' y := by
-    rintro y (hy | hy)
-    · exact ⟨NA, ψA, hA, hANA hy, Filter.eventually_of_mem (hAo.mem_nhds hy) hψ₀A, hψ₀A y hy⟩
-    · exact ⟨NB, ψB, hB, hBNB hy, Filter.eventually_of_mem (hBo.mem_nhds hy) hψ₀B, hψ₀B y hy⟩
-  have hW : IsOpen (A ∪ B) := hAo.union hBo
-  have hsmooth : ContMDiffOn 𝓘(ℝ, Fin 2 → ℝ) I ∞ ψ₀ (A ∪ B) := by
+    · simp [ψ₀, hyA, hAB ⟨hyA, hy⟩]
+    · simp [ψ₀, hyA]
+  have hAemb : IsLocalEmbeddingOn I ψA A :=
+    ⟨hA.smooth.mono hANA, hA.inj.mono hANA,
+      fun y hy => hA.immersion y (hANA hy)⟩
+  have hBemb : IsLocalEmbeddingOn I ψB B :=
+    ⟨hB.smooth.mono hBNB, hB.inj.mono hBNB,
+      fun y hy => hB.immersion y (hBNB hy)⟩
+  obtain ⟨U, ψ, hUo, hKU, hψemb, hψA, hψB⟩ :=
+    exists_localEmbedding_of_union (d := 2) (n := n) hAo hBo hAemb hBemb hAB hK hKAB hsep
+  let N : Set (Fin 2 → ℝ) := U ∩ (A ∪ B)
+  have hNopen : IsOpen N := hUo.inter (hAo.union hBo)
+  have hKN : K ⊆ N := fun y hy => ⟨hKU hy, hKAB hy⟩
+  have hNU : N ⊆ U := inter_subset_left
+  have hNAB : N ⊆ A ∪ B := inter_subset_right
+  have hψ₀ψ : EqOn ψ₀ ψ N := by
     intro y hy
-    obtain ⟨N', ψ', hC, hyN, hev, -⟩ := hloc y hy
-    exact ((hC.smooth.contMDiffAt (hC.isOpen_N.mem_nhds hyN)).congr_of_eventuallyEq
-      hev).contMDiffWithinAt
-  have hmf : ∀ y ∈ A ∪ B, Function.Injective (mfderiv 𝓘(ℝ, Fin 2 → ℝ) I ψ₀ y) := by
+    rcases hy.2 with hyA | hyB
+    · exact (hψ₀A hyA).trans (hψA ⟨hy.1, hyA⟩).symm
+    · exact (hψ₀B hyB).trans (hψB ⟨hy.1, hyB⟩).symm
+  have hsmooth : ContMDiffOn 𝓘(ℝ, Fin 2 → ℝ) I ∞ ψ₀ N :=
+    (hψemb.1.mono hNU).congr fun y hy => hψ₀ψ hy
+  have himm : ∀ y ∈ N, Function.Injective (mfderiv 𝓘(ℝ, Fin 2 → ℝ) I ψ₀ y) := by
     intro y hy
-    obtain ⟨N', ψ', hC, hyN, hev, -⟩ := hloc y hy
+    have hev : ψ₀ =ᶠ[𝓝 y] ψ := by
+      filter_upwards [hNopen.mem_nhds hy] with z hz
+      exact hψ₀ψ hz
     rw [hev.mfderiv_eq]
-    exact hC.immersion y hyN
-  have hinjK : InjOn ψ₀ K := by
+    exact hψemb.2.2 y (hNU hy)
+  have hinj : InjOn ψ₀ N := by
     intro y hy y' hy' h
-    by_cases hyA : y ∈ A <;> by_cases hy'A : y' ∈ A
-    · rw [hψ₀A y hyA, hψ₀A y' hy'A] at h
-      exact hA.inj (hANA hyA) (hANA hy'A) h
-    · have hy'B : y' ∈ B := (hKAB hy').resolve_left hy'A
-      rw [hψ₀A y hyA, hψ₀B y' hy'B] at h
-      exact hsep y ⟨hy, hyA⟩ y' ⟨hy', hy'B⟩ h
-    · have hyB : y ∈ B := (hKAB hy).resolve_left hyA
-      rw [hψ₀B y hyB, hψ₀A y' hy'A] at h
-      exact (hsep y' ⟨hy', hy'A⟩ y ⟨hy, hyB⟩ h.symm).symm
-    · have hyB : y ∈ B := (hKAB hy).resolve_left hyA
-      have hy'B : y' ∈ B := (hKAB hy').resolve_left hy'A
-      rw [hψ₀B y hyB, hψ₀B y' hy'B] at h
-      exact hB.inj (hBNB hyB) (hBNB hy'B) h
-  obtain ⟨U, hUo, hKU, hUW, hUinj, hUimm⟩ := exists_injOn_nhds_of_immersion (I := I) hW
-    (hsmooth.of_le (by norm_num)) hK hKAB (fun y hy => hmf y (hKAB hy)) hinjK
-  have hcorner₁ : ψ₀ ![-1, 0] = x₁ := by
-    by_cases h : (![-1, 0] : Fin 2 → ℝ) ∈ A
-    · rw [hψ₀A _ h]; exact hA.corner₁
-    · rw [hψ₀n _ h]; exact hB.corner₁
-  have hcorner₂ : ψ₀ ![1, 0] = x₂ := by
-    by_cases h : (![1, 0] : Fin 2 → ℝ) ∈ A
-    · rw [hψ₀A _ h]; exact hA.corner₂
-    · rw [hψ₀n _ h]; exact hB.corner₂
-  refine ⟨U, ψ₀, hKU, ?_⟩
-  exact
-    { isOpen_N := hUo
-      smooth := hsmooth.mono hUW
-      immersion := hUimm
-      inj := hUinj
-      level := fun y hy => by
-        obtain ⟨N', ψ', hC, hyN, -, he⟩ := hloc y (hUW hy)
-        rw [he]; exact hC.level y hyN
-      memA := fun y hy => by
-        obtain ⟨N', ψ', hC, hyN, -, he⟩ := hloc y (hUW hy)
-        rw [he]; exact hC.memA y hyN
-      memB := fun y hy => by
-        obtain ⟨N', ψ', hC, hyN, -, he⟩ := hloc y (hUW hy)
-        rw [he]; exact hC.memB y hyN
-      transA := fun y hy h1 => by
-        obtain ⟨N', ψ', hC, hyN, hev, -⟩ := hloc y (hUW hy)
-        have hev' : (fun y => D.leftCoord q hq ε (ψ₀ y)) =ᶠ[𝓝 y]
-            (fun y => D.leftCoord q hq ε (ψ' y)) := hev.mono fun z hz => by simp only [hz]
-        rw [hev'.fderiv_eq]; exact hC.transA y hyN h1
-      transB := fun y hy h1 => by
-        obtain ⟨N', ψ', hC, hyN, hev, -⟩ := hloc y (hUW hy)
-        have hev' : (fun y => D.rightCoord p hp ε (ψ₀ y)) =ᶠ[𝓝 y]
-            (fun y => D.rightCoord p hp ε (ψ' y)) := hev.mono fun z hz => by simp only [hz]
-        rw [hev'.fderiv_eq]; exact hC.transB y hyN h1
-      corner₁ := hcorner₁
-      corner₂ := hcorner₂ }
+    apply hψemb.2.1 (hNU hy) (hNU hy')
+    rwa [← hψ₀ψ hy, ← hψ₀ψ hy']
+  refine ⟨N, ψ₀, hKN, ?_⟩
+  refine
+    { isOpen_N := hNopen
+      smooth := hsmooth
+      immersion := himm
+      inj := hinj
+      level := ?_
+      memA := ?_
+      memB := ?_
+      transA := ?_
+      transB := ?_
+      corner₁ := ?_
+      corner₂ := ?_ }
+  · intro y hy
+    by_cases hyA : y ∈ A
+    · rw [hψ₀A hyA]
+      exact hA.level y (hANA hyA)
+    · have hyB : y ∈ B := hy.2.resolve_left hyA
+      rw [hψ₀B hyB]
+      exact hB.level y (hBNB hyB)
+  · intro y hy
+    by_cases hyA : y ∈ A
+    · rw [hψ₀A hyA]
+      exact hA.memA y (hANA hyA)
+    · have hyB : y ∈ B := hy.2.resolve_left hyA
+      rw [hψ₀B hyB]
+      exact hB.memA y (hBNB hyB)
+  · intro y hy
+    by_cases hyA : y ∈ A
+    · rw [hψ₀A hyA]
+      exact hA.memB y (hANA hyA)
+    · have hyB : y ∈ B := hy.2.resolve_left hyA
+      rw [hψ₀B hyB]
+      exact hB.memB y (hBNB hyB)
+  · intro y hy h1
+    by_cases hyA : y ∈ A
+    · have hev : ψ₀ =ᶠ[𝓝 y] ψA := by
+        filter_upwards [hAo.mem_nhds hyA] with z hz
+        exact hψ₀A hz
+      have hev' : (fun y => D.leftCoord q hq ε (ψ₀ y)) =ᶠ[𝓝 y]
+          (fun y => D.leftCoord q hq ε (ψA y)) := hev.mono fun z hz => by simp only [hz]
+      rw [hev'.fderiv_eq]
+      exact hA.transA y (hANA hyA) h1
+    · have hyB : y ∈ B := hy.2.resolve_left hyA
+      have hev : ψ₀ =ᶠ[𝓝 y] ψB := by
+        filter_upwards [hBo.mem_nhds hyB] with z hz
+        by_cases hzA : z ∈ A
+        · rw [hψ₀A hzA, hAB ⟨hzA, hz⟩]
+        · exact hψ₀B hz
+      have hev' : (fun y => D.leftCoord q hq ε (ψ₀ y)) =ᶠ[𝓝 y]
+          (fun y => D.leftCoord q hq ε (ψB y)) := hev.mono fun z hz => by simp only [hz]
+      rw [hev'.fderiv_eq]
+      exact hB.transA y (hBNB hyB) h1
+  · intro y hy h1
+    by_cases hyA : y ∈ A
+    · have hev : ψ₀ =ᶠ[𝓝 y] ψA := by
+        filter_upwards [hAo.mem_nhds hyA] with z hz
+        exact hψ₀A hz
+      have hev' : (fun y => D.rightCoord p hp ε (ψ₀ y)) =ᶠ[𝓝 y]
+          (fun y => D.rightCoord p hp ε (ψA y)) := hev.mono fun z hz => by simp only [hz]
+      rw [hev'.fderiv_eq]
+      exact hA.transB y (hANA hyA) h1
+    · have hyB : y ∈ B := hy.2.resolve_left hyA
+      have hev : ψ₀ =ᶠ[𝓝 y] ψB := by
+        filter_upwards [hBo.mem_nhds hyB] with z hz
+        by_cases hzA : z ∈ A
+        · rw [hψ₀A hzA, hAB ⟨hzA, hz⟩]
+        · exact hψ₀B hz
+      have hev' : (fun y => D.rightCoord p hp ε (ψ₀ y)) =ᶠ[𝓝 y]
+          (fun y => D.rightCoord p hp ε (ψB y)) := hev.mono fun z hz => by simp only [hz]
+      rw [hev'.fderiv_eq]
+      exact hB.transB y (hBNB hyB) h1
+  · by_cases h : (![-1, 0] : Fin 2 → ℝ) ∈ A
+    · rw [hψ₀A h]
+      exact hA.corner₁
+    · rw [show ψ₀ ![-1, 0] = ψB ![-1, 0] by simp [ψ₀, h]]
+      exact hB.corner₁
+  · by_cases h : (![1, 0] : Fin 2 → ℝ) ∈ A
+    · rw [hψ₀A h]
+      exact hA.corner₂
+    · rw [show ψ₀ ![1, 0] = ψB ![1, 0] by simp [ψ₀, h]]
+      exact hB.corner₂
 
 theorem whitneyStrips_separated (D : GradientLikeStrip I f a b crit) {p q : M} (hp : p ∈ crit)
     (hq : q ∈ crit) {ℓ : ℕ} {ε c : ℝ} {x₁ x₂ : M} {U₁ U₂ : Set (Fin (n - 1) → ℝ)}

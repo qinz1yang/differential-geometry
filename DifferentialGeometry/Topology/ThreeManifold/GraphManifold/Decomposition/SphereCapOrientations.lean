@@ -3,6 +3,7 @@ import DifferentialGeometry.Topology.Manifold.Orientation.TopForm
 import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition.SphereCapTransitions
 import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.CarrierSurgeryOrientation
 import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.FibreCoordinate
+import DifferentialGeometry.Topology.Manifold.PartialDiffeomorph.OrientationSign
 
 set_option autoImplicit false
 
@@ -201,24 +202,23 @@ private theorem exists_sphereCapPatchSourceSign
         Orientation.map (Fin 3) (carrierSurgeryPatchTangentEquiv d hp)
         (O.orientation p) = ON.orientation (d p) := by
   let U : Opens M := ⟨d.source, d.open_source⟩
-  let : PreconnectedSpace U := isPreconnected_iff_preconnectedSpace.mp hpre
-  obtain ⟨P, hP⟩ := exists_sphereCapPatchPullback d OS.dimension_eq ON
-  have hc : Fintype.card (Fin 3) = Module.finrank ℝ E := by
-    simpa using OS.dimension_eq.symm
-  rcases Orientation.eq_or_eq_neg (P.orientation p0) (OS.orientation p0.val) hc with hp | hp
-  · have he : P = OS.restrictOpen U := ManifoldOrientation.eq_of_eq_at P
-      (OS.restrictOpen U) p0 hp
-    refine ⟨OS, Or.inl rfl, fun p hp => ?_⟩
-    have h := hP ⟨p, hp⟩
-    rw [he] at h
-    exact h
-  · have he : P = (OS.restrictOpen U).opposite := ManifoldOrientation.eq_of_eq_at P
-      (OS.restrictOpen U).opposite p0 hp
-    refine ⟨OS.opposite, Or.inr rfl, fun p hp => ?_⟩
-    have h := hP ⟨p, hp⟩
-    rw [he] at h
-    exact h
-
+  have hbij : ∀ p : U, Function.Bijective
+      (mfderiv I J (fun q : U => d q.val) p) := by
+    intro p
+    rw [DifferentialGeometry.mfderiv_restrict_open]
+    exact (carrierSurgeryPatchTangentEquiv d p.property).bijective
+  obtain ⟨O, hO, hmap⟩ := DifferentialGeometry.PartialDiffeomorph.exists_manifoldOrientation_eq_or_opposite (I := I) (J := J)
+    d OS ON OS.dimension_eq hbij hpre p0.val p0.property
+  refine ⟨O, hO, fun p hp => ?_⟩
+  have hL : (differentialEquivOfBijective I J (fun q : U => d q.val) hbij
+      ⟨p, hp⟩).toLinearEquiv = carrierSurgeryPatchTangentEquiv d hp := by
+    apply LinearEquiv.ext
+    intro v
+    change mfderiv I J (fun q : U => d q.val) ⟨p, hp⟩ v = mfderiv I J d p v
+    rw [DifferentialGeometry.mfderiv_restrict_open]
+    rfl
+  rw [← hL]
+  exact hmap ⟨p, hp⟩
 set_option backward.isDefEq.respectTransparency false in
 private theorem exists_sphereCapPatchTargetSign
     (d : PartialDiffeomorph I J M N ∞) (OS : ManifoldOrientation I M 3)
@@ -229,28 +229,23 @@ private theorem exists_sphereCapPatchTargetSign
         Orientation.map (Fin 3) (carrierSurgeryPatchTangentEquiv d hp)
         (OS.orientation p) = O.orientation (d p) := by
   let U : Opens M := ⟨d.source, d.open_source⟩
-  let : PreconnectedSpace U := isPreconnected_iff_preconnectedSpace.mp hpre
-  obtain ⟨P, hP⟩ := exists_sphereCapPatchPullback d OS.dimension_eq ON
-  have hc : Fintype.card (Fin 3) = Module.finrank ℝ E := by
-    simpa using OS.dimension_eq.symm
-  rcases Orientation.eq_or_eq_neg (P.orientation p0) (OS.orientation p0.val) hc with hp | hp
-  · have he : P = OS.restrictOpen U := ManifoldOrientation.eq_of_eq_at P
-      (OS.restrictOpen U) p0 hp
-    refine ⟨ON, Or.inl rfl, fun p hp => ?_⟩
-    have h := hP ⟨p, hp⟩
-    rw [he] at h
-    exact h
-  · have he : P = (OS.restrictOpen U).opposite := ManifoldOrientation.eq_of_eq_at P
-      (OS.restrictOpen U).opposite p0 hp
-    refine ⟨ON.opposite, Or.inr rfl, fun p hp => ?_⟩
-    have h := hP ⟨p, hp⟩
-    change Orientation.map (Fin 3) (carrierSurgeryPatchTangentEquiv d hp)
-      (P.orientation ⟨p, hp⟩) = ON.orientation (d p) at h
-    rw [he, ManifoldOrientation.opposite_orientation,
-      ManifoldOrientation.restrictOpen_orientation, Orientation.map_neg] at h
-    exact (neg_neg (Orientation.map (Fin 3) (carrierSurgeryPatchTangentEquiv d hp)
-      (OS.orientation p))).symm.trans (congrArg Neg.neg h)
-
+  have hbij : ∀ p : U, Function.Bijective
+      (mfderiv I J (fun q : U => d q.val) p) := by
+    intro p
+    rw [DifferentialGeometry.mfderiv_restrict_open]
+    exact (carrierSurgeryPatchTangentEquiv d p.property).bijective
+  obtain ⟨O, hO, hmap⟩ := DifferentialGeometry.PartialDiffeomorph.exists_manifoldOrientation_target_eq_or_opposite (I := I) (J := J)
+    d OS ON OS.dimension_eq hbij hpre p0.val p0.property
+  refine ⟨O, hO, fun p hp => ?_⟩
+  have hL : (differentialEquivOfBijective I J (fun q : U => d q.val) hbij
+      ⟨p, hp⟩).toLinearEquiv = carrierSurgeryPatchTangentEquiv d hp := by
+    apply LinearEquiv.ext
+    intro v
+    change mfderiv I J (fun q : U => d q.val) ⟨p, hp⟩ v = mfderiv I J d p v
+    rw [DifferentialGeometry.mfderiv_restrict_open]
+    rfl
+  rw [← hL]
+  exact hmap ⟨p, hp⟩
 end PatchSigns
 
 local instance sphereCapOrientationSpherePreconnected : PreconnectedSpace ClosureSphere.{u} := by

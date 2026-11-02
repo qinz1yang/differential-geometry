@@ -3,6 +3,7 @@ import DifferentialGeometry.Geometry.Flow.RicciFlow.Extinction.CurveShortening.P
 import DifferentialGeometry.Geometry.Flow.RicciFlow.Solution.Descent
 import DifferentialGeometry.Geometry.Flow.RicciFlow.Solution.ProductLine
 import DifferentialGeometry.Geometry.Metric.SolutionBasic
+import DifferentialGeometry.Geometry.Flow.RicciFlow.Product.Background
 
 noncomputable section
 open Bundle Manifold Set
@@ -56,27 +57,19 @@ theorem exists_quotientProduct_ricciBackground_on_regular [I.Boundaryless]
   intro lambda hlambda
   let _ := A.charts
   let _ := A.smoothManifold
-  let P := S.prod (SolutionOn.const (DifferentialGeometry.scaleMetric (I := 𝓘(ℝ, ℝ))
-    (lambda ^ 2) (pow_pos hlambda 2) (DifferentialGeometry.euclideanMetric (E := ℝ))) D')
-  have hP : DifferentialGeometry.RicciFlow.IsSolutionOn P :=
-    isSolutionOn_prod_scaleMetric_euclideanMetric S hS (lambda ^ 2) (pow_pos hlambda 2)
-  have hpj : ContMDiffOn (𝓘(ℝ, ℝ).prod (I.prod 𝓘(ℝ, ℝ)))
-      ((I.prod 𝓘(ℝ, ℝ)).prod 𝓘(ℝ, (E × ℝ) →L[ℝ] (E × ℝ) →L[ℝ] ℝ)) ∞
-      (fun p : ℝ × (M × ℝ) => (⟨p.2, (P.family.metric p.1).inner p.2⟩ :
-        TotalSpace ((E × ℝ) →L[ℝ] (E × ℝ) →L[ℝ] ℝ)
-          (fun x => TangentSpace (I.prod 𝓘(ℝ, ℝ)) x →L[ℝ]
-            TangentSpace (I.prod 𝓘(ℝ, ℝ)) x →L[ℝ] ℝ)))
-      (D'.carrier ×ˢ univ) := fun p hp =>
-    (hP.smoothMetric.metricCLMSmoothAt (D.regular_isOpen.mem_nhds hp.1)).contMDiffWithinAt
-  have hd := isSolutionOn_descendedMetric P hP (productCoverProjection (M := M))
-    (isLocalDiffeomorph_productCoverProjection A) (surjective_productCoverProjection (M := M))
-    hD hpj (fun t => metricFiberCompatible_coverProductMetric A (B.family.metric t) lambda hlambda)
+  have hd := DifferentialGeometry.PDE.RicciFlow.isSolutionOn_quotientProduct
+    (I := I) (M := M) (N := M × Surgery.Topology.Circle) S hS
+    (productCoverProjection (M := M)) (isLocalDiffeomorph_productCoverProjection A)
+    (surjective_productCoverProjection (M := M)) lambda hlambda hD (fun _ h => h)
+    (fun t => metricFiberCompatible_coverProductMetric A (B.family.metric t) lambda hlambda)
   let Bhat : RicciBackground (I := I.prod 𝓘(ℝ, ℝ)) (M := M × Surgery.Topology.Circle) D' a b := {
     family := quotientProductFamily A B.family lambda hlambda
     smooth := hd.smoothMetric
     lt := B.lt
     regular := B.regular
-    equation := hd
+    equation := by
+      simpa only [S, SolutionOn.family_metric, quotientProductFamily, quotientProductMetric,
+        coverProductMetric] using hd
     B₀ := B.B₀
     B₁ := B.B₁
     B₂ := B.B₂

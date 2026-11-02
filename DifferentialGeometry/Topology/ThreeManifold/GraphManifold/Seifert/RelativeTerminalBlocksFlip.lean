@@ -13,7 +13,7 @@ namespace DifferentialGeometry.Topology.ThreeManifold.Seifert.RelativeNormalizat
 
 variable {Q : ConnectedClosedOrientedManifold.{u} 3} (σ : MixedStage Q)
 
-def flip (φ : Fin σ.toTorus.pairing.count → Bool) : MixedStage Q where
+protected def flip (φ : Fin σ.toTorus.pairing.count → Bool) : MixedStage Q where
   toTorus := σ.toTorus.flipSeams φ
   prot := σ.prot
   frozen := σ.frozen
@@ -43,7 +43,7 @@ theorem kind_flip (i : Fin σ.toTorus.components.count) : (σ.flip φ).kind i = 
 theorem seamPiece_flip (j : Fin σ.toTorus.pairing.count) (b : Bool) :
     (σ.flip φ).seamPiece j b = σ.seamPiece j (b ^^ φ j) := by
   cases b <;> by_cases h : φ j = true <;>
-    simp [seamPiece, flip, TorusPresentation.flipSeams, TorusPresentation.flipLeftPiece,
+    simp [seamPiece, MixedStage.flip, TorusPresentation.flipSeams, TorusPresentation.flipLeftPiece,
       TorusPresentation.flipRightPiece, h]
 
 theorem hostPiece_flip (j : Fin σ.toTorus.pairing.count) (b : Bool) :

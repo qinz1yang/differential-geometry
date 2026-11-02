@@ -86,20 +86,20 @@ theorem interiorAtlasDiffeomorph_symm_apply (x : M) :
     (interiorAtlasDiffeomorph I n).symm x = x := rfl
 
 omit [BoundarylessManifold I M] in
-def intrinsicInterior (hn : n ≠ 0) : TopologicalSpace.Opens M :=
+protected def intrinsicInterior (hn : n ≠ 0) : TopologicalSpace.Opens M :=
   ⟨I.interior M, I.isOpen_interior hn⟩
 
 omit [BoundarylessManifold I M] in
 instance boundarylessManifold_intrinsicInterior (hn : n ≠ 0) :
-    BoundarylessManifold I (intrinsicInterior I n hn (M := M)) where
+    BoundarylessManifold I (Manifold.intrinsicInterior I n hn (M := M)) where
   isInteriorPoint' x := I.isInteriorPoint_iff_isInteriorPoint_val.mpr x.property
 
 omit [BoundarylessManifold I M] in
 theorem contMDiff_intrinsicInterior_val (hn : n ≠ 0) :
-    let _ := interiorChartedSpace I n (M := intrinsicInterior I n hn (M := M))
+    let _ := interiorChartedSpace I n (M := Manifold.intrinsicInterior I n hn (M := M))
     ContMDiff 𝓘(𝕜, E) I n
-      (Subtype.val : intrinsicInterior I n hn (M := M) → M) := by
-  let U := intrinsicInterior I n hn (M := M)
+      (Subtype.val : Manifold.intrinsicInterior I n hn (M := M) → M) := by
+  let U := Manifold.intrinsicInterior I n hn (M := M)
   let _ := interiorChartedSpace I n (M := U)
   exact (contMDiff_subtype_val (I := I) (U := U)).comp
     (contMDiff_interiorAtlas_id I n (M := U))

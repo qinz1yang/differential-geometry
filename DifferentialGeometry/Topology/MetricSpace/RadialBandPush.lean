@@ -283,5 +283,26 @@ theorem exists_radialBandPush_family {P Q : ℝ × E → ℝ} (ha : 0 < a) (hPc 
       continuous_invFun := hg.comp (continuous_const.prodMk continuous_id) }
   exact ⟨σ, hf, hg, fun _ _ => ⟨rfl, rfl⟩⟩
 
+theorem exists_radial_band_push_homeomorph {a b : ℝ} (ha : 0 < a) (hab : a < b)
+    {P Q : E → ℝ} (hPc : Continuous P) (hQc : Continuous Q)
+    (hP : ∀ x, a < P x ∧ P x < b) (hQ : ∀ x, a < Q x ∧ Q x < b) :
+    ∃ σ : E ≃ₜ E, (∀ x, σ x = radialBandPush a b P Q x) ∧
+      (∀ x, σ.symm x = radialBandPush a b Q P x) ∧
+      Set.EqOn σ id {x | a < ‖x‖ ∧ ‖x‖ < b}ᶜ := by
+  have hb : 0 < b := lt_trans ha hab
+  clear hb
+  obtain ⟨σ, -, -, hσ⟩ := exists_radialBandPush_family (a := a) (b := b)
+    (P := fun z : ℝ × E => P z.2) (Q := fun z : ℝ × E => Q z.2)
+    ha (hPc.comp continuous_snd) (hQc.comp continuous_snd)
+    (fun z => hP z.2) (fun z => hQ z.2)
+  refine ⟨σ 0, fun x => (hσ 0 x).1, fun x => (hσ 0 x).2, ?_⟩
+  intro x hx
+  rw [(hσ 0 x).1]
+  have hx' : ¬ (a < ‖x‖ ∧ ‖x‖ < b) := hx
+  by_cases hxa : a < ‖x‖
+  · exact radialBandPush_of_le_norm (fun u => (hP u).2)
+      (le_of_not_gt fun hxb => hx' ⟨hxa, hxb⟩)
+  · exact radialBandPush_of_norm_le (fun u => (hP u).1) (le_of_not_gt hxa)
+
 end Topology
 end DifferentialGeometry

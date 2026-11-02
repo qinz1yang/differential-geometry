@@ -2,6 +2,7 @@ import DifferentialGeometry.Geometry.Connection.ChartFrame.RicciIdentitySmoothFr
 import DifferentialGeometry.Geometry.Connection.ChartTensorNabla.Agreement.TensorSectionMDifferentiability
 import DifferentialGeometry.Geometry.Connection.TensorNabla.TensorRS.Basic
 import DifferentialGeometry.Geometry.Metric.TensorInner.Tensor0S.Bundle.InnerProduct
+import DifferentialGeometry.Analysis.InnerProductSpace.Parseval
 
 open DifferentialGeometry.Geometry.Curvature
 
@@ -205,24 +206,31 @@ private lemma orthonormal_expansion
     (v : TangentSpace I x) :
     v = ∑ a : Fin (Module.finrank ℝ E), g.inner x v (frame a) • frame a := by
   classical
-  conv_lhs => rw [← frame.sum_repr v]
-  refine Finset.sum_congr rfl (fun a _ => ?_)
-  congr 1
-  have hv : g.inner x v (frame a) =
-      ∑ b : Fin (Module.finrank ℝ E),
-        frame.repr v b * g.inner x (frame b) (frame a) := by
-    conv_lhs => rw [show v = ∑ b : Fin (Module.finrank ℝ E),
-      frame.repr v b • frame b from (frame.sum_repr v).symm]
-    rw [map_sum, sum_apply]
-    refine Finset.sum_congr rfl (fun b _ => ?_)
-    rw [ContinuousLinearMap.map_smul, smul_apply, smul_eq_mul]
-  rw [hv]
-  rw [Finset.sum_eq_single a]
-  · rw [horth a a, ite_eq_left rfl, mul_one]
-  · intro b _ hba
-    rw [horth b a, ite_eq_right (by simpa [eq_comm] using hba), mul_zero]
-  · intro hb
-    exact absurd (Finset.mem_univ a) hb
+  let _ : FiniteDimensional ℝ (TangentSpace I x) :=
+    frame.finiteDimensional_of_finite
+  let cd : InnerProductSpace.Core ℝ (TangentSpace I x) := g.toRiemannianMetric.toCore x
+  have hc : ContinuousAt (fun z : TangentSpace I x => cd.inner z z) 0 :=
+    g.toRiemannianMetric.continuousAt x
+  have hbnd : Bornology.IsVonNBounded ℝ {z : TangentSpace I x |
+      RCLike.re (cd.inner z z) < 1} :=
+    g.toRiemannianMetric.isVonNBounded x
+  let nag : NormedAddCommGroup (TangentSpace I x) :=
+    cd.toNormedAddCommGroupOfTopology hc hbnd
+  let ips : InnerProductSpace ℝ (TangentSpace I x) :=
+    InnerProductSpace.ofCoreOfTopology cd hc hbnd
+  have hinner_eq : ∀ u v : TangentSpace I x, (inner ℝ u v : ℝ) = g.inner x u v :=
+    fun u v => rfl
+  have horth' : ∀ i j, inner ℝ (frame i) (frame j) = if i = j then (1 : ℝ) else 0 := by
+    intro i j
+    rw [hinner_eq]
+    exact horth i j
+  have h := DifferentialGeometry.Analysis.InnerProductSpace.orthonormal_expansion
+    (V := TangentSpace I x) (e := fun a => frame a) horth' v
+  calc
+    v = ∑ a : Fin (Module.finrank ℝ E), inner ℝ (frame a) v • frame a := h.symm
+    _ = ∑ a : Fin (Module.finrank ℝ E), g.inner x v (frame a) • frame a := by
+      refine Finset.sum_congr rfl (fun a _ => ?_)
+      rw [hinner_eq, g.symm x (frame a) v]
 
 omit [CompleteSpace E] [NeZero (Module.finrank ℝ E)] [T2Space M]
     [BoundarylessManifold I M] in

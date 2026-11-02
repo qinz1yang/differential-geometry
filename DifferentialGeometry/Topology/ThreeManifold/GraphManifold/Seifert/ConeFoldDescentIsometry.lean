@@ -218,7 +218,7 @@ theorem coe_logPoint_wallOneLift (p : ModelCoordinates) :
   rw [wallOneLift_apply, coe_logPoint_mobiusLogMap, coe_glOfDet_smul, coe_logPoint_foldFlip]
   simp only [wallOneMatrix, Matrix.of_apply, Matrix.cons_val', Matrix.cons_val_zero,
     Matrix.cons_val_one, Matrix.empty_val', Matrix.cons_val_fin_one]
-  simp only [refl]
+  simp only [ConeShape.refl]
   push_cast
   ring
 
@@ -249,7 +249,7 @@ theorem coe_logPoint_wallTwoLift (hσ : σ.θ₂ = 0) (t : ℝ) (p : ModelCoordi
   rw [wallTwoLift_apply, coe_logPoint_mobiusLogMap, coe_glOfDet_smul, coe_logPoint_foldFlip]
   simp only [wallTwoMatrix, Matrix.of_apply, Matrix.cons_val', Matrix.cons_val_zero,
     Matrix.cons_val_one, Matrix.empty_val', Matrix.cons_val_fin_one]
-  simp only [refl, σ.cusp_centre hσ]
+  simp only [ConeShape.refl, σ.cusp_centre hσ]
   set z : ℂ := (logPoint p : ℂ)
   have hz : 0 < z.im := logPoint_im_pos p
   have h1 : (1 : ℂ) * -conj z + 1 / 4 ≠ 0 := by

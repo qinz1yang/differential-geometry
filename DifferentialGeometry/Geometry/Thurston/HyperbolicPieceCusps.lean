@@ -2,6 +2,8 @@ import Mathlib.Topology.Homotopy.Product
 import DifferentialGeometry.Geometry.Thurston.HyperbolicPieceCover
 import DifferentialGeometry.Geometry.Thurston.HyperbolicPieceEnds
 import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.TerminalUnionPrimeRegions
+import DifferentialGeometry.Topology.Covering.CompactLift
+import DifferentialGeometry.Topology.Covering.DeckMonodromy
 
 set_option autoImplicit false
 
@@ -20,65 +22,25 @@ variable {N : Type*} [TopologicalSpace N] {p : E3 → N}
 
 omit [TopologicalSpace N] in
 theorem smul_connectedComponentIn (g : coveringDeckGroup p) (W : Set N) (e : E3) :
-    g • connectedComponentIn (p ⁻¹' W) e = connectedComponentIn (p ⁻¹' W) (g • e) := by
-  change (coveringDeckGroupHomeomorph g) '' connectedComponentIn (p ⁻¹' W) e =
-    connectedComponentIn (p ⁻¹' W) ((coveringDeckGroupHomeomorph g) e)
-  have hHmap : ∀ x : E3, p ((coveringDeckGroupHomeomorph g) x) = p x :=
-    fun x => coveringDeckGroup_map (p := p) g x
-  have hHmap_symm : ∀ x : E3, p ((coveringDeckGroupHomeomorph g).symm x) = p x := by
-    intro x
-    simpa only [(coveringDeckGroupHomeomorph g).apply_symm_apply] using
-      (hHmap ((coveringDeckGroupHomeomorph g).symm x)).symm
-  by_cases he : e ∈ p ⁻¹' W
-  · have hpre : (coveringDeckGroupHomeomorph g) '' (p ⁻¹' W) = p ⁻¹' W := by
-      ext y
-      constructor
-      · rintro ⟨z, hz, rfl⟩
-        simpa only [Set.mem_preimage, hHmap] using hz
-      · intro hy
-        refine ⟨(coveringDeckGroupHomeomorph g).symm y, ?_,
-          (coveringDeckGroupHomeomorph g).apply_symm_apply y⟩
-        simpa only [Set.mem_preimage, hHmap_symm] using hy
-    simpa only [hpre] using (coveringDeckGroupHomeomorph g).image_connectedComponentIn he
-  · have he' : (coveringDeckGroupHomeomorph g) e ∉ p ⁻¹' W := by
-      simpa only [Set.mem_preimage, hHmap] using he
-    rw [connectedComponentIn_eq_empty he, connectedComponentIn_eq_empty he', Set.image_empty]
+    g • connectedComponentIn (p ⁻¹' W) e = connectedComponentIn (p ⁻¹' W) (g • e) :=
+  DifferentialGeometry.Topology.IsCoveringMap.smul_connectedComponentIn g W e
 
 omit [TopologicalSpace N] in
 theorem smul_connectedComponentIn_eq_self_iff (g : coveringDeckGroup p) (W : Set N) {e : E3}
     (he : e ∈ p ⁻¹' W) :
     g • connectedComponentIn (p ⁻¹' W) e = connectedComponentIn (p ⁻¹' W) e ↔
-      g • e ∈ connectedComponentIn (p ⁻¹' W) e := by
-  rw [smul_connectedComponentIn]
-  constructor
-  · intro h
-    rw [← h]
-    exact mem_connectedComponentIn (by
-      change p (g • e) ∈ W
-      rw [coveringDeckGroup_map (p := p)]
-      exact he)
-  · intro h
-    exact (connectedComponentIn_eq h).symm
+      g • e ∈ connectedComponentIn (p ⁻¹' W) e :=
+  DifferentialGeometry.Topology.IsCoveringMap.smul_connectedComponentIn_eq_self_iff g W he
 
 theorem liftPath_mem_connectedComponentIn (hp : IsCoveringMap p) {x y : N} (γ : Path x y)
     {W : Set N} (hγ : ∀ t, γ t ∈ W) (e : E3) (he : γ 0 = p e) (t : I) :
-    hp.liftPath γ e he t ∈ connectedComponentIn (p ⁻¹' W) e := by
-  have hsub : range (hp.liftPath γ e he) ⊆ p ⁻¹' W := by
-    rintro _ ⟨s, rfl⟩
-    change (p ∘ hp.liftPath γ e he) s ∈ W
-    rw [hp.liftPath_lifts]
-    exact hγ s
-  have h0 : e ∈ range (hp.liftPath γ e he) := ⟨0, hp.liftPath_zero _ _ _⟩
-  exact (isPreconnected_range (hp.liftPath γ e he).continuous).subset_connectedComponentIn h0
-    hsub ⟨t, rfl⟩
+    hp.liftPath γ e he t ∈ connectedComponentIn (p ⁻¹' W) e :=
+  DifferentialGeometry.Topology.IsCoveringMap.liftPath_mem_connectedComponentIn hp γ hγ e he t
 
 theorem monodromy_val_of_lift (hp : IsCoveringMap p) {x y : N} (γ : Path x y) (e : p ⁻¹' {x})
     (δ : C(I, E3)) (hδ : p ∘ δ = γ) (hδ0 : δ 0 = e) :
-    (hp.monodromy (Path.Homotopic.Quotient.mk γ) e : E3) = δ 1 := by
-  have h := (hp.eq_liftPath_iff' (γ := (γ : C(I, N))) (e := (e : E3))
-    (γ_0 := γ.source.trans e.2.symm)).mpr ⟨hδ, hδ0⟩
-  rw [h]
-  rfl
+    (hp.monodromy (Path.Homotopic.Quotient.mk γ) e : E3) = δ 1 :=
+  DifferentialGeometry.Topology.IsCoveringMap.monodromy_val_of_lift hp γ e δ hδ hδ0
 
 section Collar
 
@@ -192,12 +154,8 @@ theorem mem_range_collarDeckHom (e : p ⁻¹' {φ (t₀, s₀)}) (g : coveringDe
 
 theorem range_collarDeckHom (e : p ⁻¹' {φ (t₀, s₀)}) :
     (collarDeckHom hp hsurj hφ s₀ t₀ e).range =
-      MulAction.stabilizer (coveringDeckGroup p) (connectedComponentIn (p ⁻¹' range φ) e) := by
-  ext g
-  constructor
-  · rintro ⟨a, rfl⟩
-    exact collarDeckHom_mem_stabilizer hp hsurj hφ s₀ t₀ e a
-  · exact mem_range_collarDeckHom hp hsurj hφ s₀ t₀ e g
+      MulAction.stabilizer (coveringDeckGroup p) (connectedComponentIn (p ⁻¹' range φ) e) :=
+  DifferentialGeometry.Topology.IsCoveringMap.range_collarDeckHom hp hsurj hφ s₀ t₀ e
 
 end Collar
 
@@ -482,17 +440,8 @@ theorem cuspPiece_type [T2Space N] (k : κ) (hclosed : IsClosed (φ k '' collarH
 
 include hp hsurj in
 theorem exists_compact_lift [T2Space N] {K : Set N} (hK : IsCompact K) :
-    ∃ F : Set E3, IsCompact F ∧ F.Nonempty ∧ K ⊆ p '' F := by
-  choose e he using hsurj
-  obtain ⟨t, -, hcov⟩ := hK.elim_nhds_subcover (fun x => p '' Metric.ball (e x) 1)
-    (fun x _ => (hp.isLocalHomeomorph.isOpenMap _ Metric.isOpen_ball).mem_nhds
-      ⟨e x, Metric.mem_ball_self one_pos, he x⟩)
-  refine ⟨insert 0 (⋃ x ∈ t, Metric.closedBall (e x) 1), ?_, insert_nonempty _ _, ?_⟩
-  · exact (t.finite_toSet.isCompact_biUnion fun x _ => isCompact_closedBall _ _).insert 0
-  · intro y hy
-    obtain ⟨x, hxt, hyx⟩ := mem_iUnion₂.mp (hcov hy)
-    obtain ⟨z, hz, rfl⟩ := hyx
-    exact ⟨z, Or.inr (mem_iUnion₂.mpr ⟨x, hxt, Metric.ball_subset_closedBall hz⟩), rfl⟩
+    ∃ F : Set E3, IsCompact F ∧ F.Nonempty ∧ K ⊆ p '' F :=
+  DifferentialGeometry.Topology.IsCoveringMap.exists_compact_lift_of_locallyCompact hp hsurj hK
 
 def collarStabilizerEquiv (k : κ)
     (hinj : Function.Injective (FundamentalGroup.map (collarTorus (hφ k) s₀) t₀)) :

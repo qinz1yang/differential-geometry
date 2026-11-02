@@ -14,7 +14,7 @@ variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimension
   {M : Type*} [TopologicalSpace M] [ChartedSpace E M] [IsManifold 𝓘(ℝ, E) ∞ M]
   [CompactSpace M] [T3Space M] [Nonempty M] [PreconnectedSpace M] {n : ℕ}
 
-theorem classWidth_metric_relative_error
+theorem abs_classWidth_sub_le
     (g h : SmoothRiemannianMetric 𝓘(ℝ, E) M) {δ : ℝ} (hδ : 0 < δ) (hδ1 : δ < 1)
     (hlo : ∀ (x : M) (v : TangentSpace 𝓘(ℝ, E) x), (1 - δ) * g.inner x v v ≤ h.inner x v v)
     (hhi : ∀ (x : M) (v : TangentSpace 𝓘(ℝ, E) x), h.inner x v v ≤ (1 + δ) * g.inner x v v)
@@ -34,6 +34,20 @@ theorem classWidth_metric_relative_error
   have hl' := (le_div_iff₀ hpos).mp hl
   rw [abs_le]
   constructor <;> linarith only [hu, hl']
+
+theorem classWidth_metric_relative_error
+    (g h : SmoothRiemannianMetric 𝓘(ℝ, E) M) {δ : ℝ} (hδ : 0 < δ) (hδ1 : δ < 1)
+    (hlo : ∀ (x : M) (v : TangentSpace 𝓘(ℝ, E) x), (1 - δ) * g.inner x v v ≤ h.inner x v v)
+    (hhi : ∀ (x : M) (v : TangentSpace 𝓘(ℝ, E) x), h.inner x v v ≤ (1 + δ) * g.inner x v v)
+    (e : M → EuclideanSpace ℝ (Fin n))
+    (he : ContMDiff 𝓘(ℝ, E) 𝓘(ℝ, EuclideanSpace ℝ (Fin n)) ∞ e)
+    (hemb : _root_.Topology.IsEmbedding e)
+    (hi : ∀ p, Injective (mfderiv 𝓘(ℝ, E) 𝓘(ℝ, EuclideanSpace ℝ (Fin n)) e p))
+    (ξ : loopFamilyClass M) :
+    |classWidth h e (he.of_le (by exact_mod_cast le_top)) hemb ξ -
+      classWidth g e (he.of_le (by exact_mod_cast le_top)) hemb ξ| ≤
+        δ * classWidth g e (he.of_le (by exact_mod_cast le_top)) hemb ξ := by
+  exact abs_classWidth_sub_le g h hδ hδ1 hlo hhi e he hemb hi ξ
 
 theorem continuous_classWidth_metric_family {T : Type*} [TopologicalSpace T]
     (G : T → SmoothRiemannianMetric 𝓘(ℝ, E) M)
@@ -60,7 +74,7 @@ theorem continuous_classWidth_metric_family {T : Type*} [TopologicalSpace T]
     change δ * (2 * (W + 1)) ≤ ε at hb
     linarith only [hb, hδ, hε]
   filter_upwards [eventually_metric_quad_bounds G hG t₀ hδ] with t ht
-  have hb := classWidth_metric_relative_error (G t₀) (G t) hδ hδ1
+  have hb := abs_classWidth_sub_le (G t₀) (G t) hδ hδ1
     (fun x v => (ht x v).1) (fun x v => (ht x v).2) e he hemb hi ξ
   rw [Real.dist_eq]
   exact hb.trans_lt hδW

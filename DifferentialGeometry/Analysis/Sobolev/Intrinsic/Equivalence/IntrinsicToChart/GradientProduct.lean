@@ -5,6 +5,7 @@ import DifferentialGeometry.Analysis.Sobolev.Manifold.Measure.UniformChartCompar
 import DifferentialGeometry.Geometry.Metric.TensorInner.Tangent.Riemannian
 import DifferentialGeometry.Geometry.Operator.Gradient.Basic
 import DifferentialGeometry.Geometry.Metric.PointwiseInner.Bounds
+import DifferentialGeometry.Geometry.Operator.Gradient.Product
 
 open DifferentialGeometry.Geometry.Operator
 
@@ -44,72 +45,7 @@ lemma gradFun_mul_pointwise
       (fun y : M => ρ y * u y) x =
     ρ x • DifferentialGeometry.Geometry.Operator.gradFun (I := I) g u x +
     u x • DifferentialGeometry.Geometry.Operator.gradFun (I := I) g ρ x := by
-  classical
-  apply DifferentialGeometry.Geometry.Operator.metricFlatLinear_injective
-    (I := I) g x
-  ext v
-  change g.inner x
-      (DifferentialGeometry.Geometry.Operator.gradFun (I := I) g
-        (fun y : M => ρ y * u y) x) v =
-    g.inner x
-      (ρ x • DifferentialGeometry.Geometry.Operator.gradFun (I := I) g u x +
-        u x • DifferentialGeometry.Geometry.Operator.gradFun (I := I) g ρ x) v
-  rw [DifferentialGeometry.Geometry.Operator.inner_gradFun (I := I) g _ x v]
-  have h_fun_eq : (fun y : M => ρ y * u y) = ρ * u := by funext y; rfl
-  set d_ρ : TangentSpace I x →L[ℝ] ℝ := mfderiv I 𝓘(ℝ, ℝ) ρ x with hd_ρ_def
-  set d_u : TangentSpace I x →L[ℝ] ℝ := mfderiv I 𝓘(ℝ, ℝ) u x with hd_u_def
-  have h_mfderiv_mul : mfderiv I 𝓘(ℝ, ℝ) (fun y : M => ρ y * u y) x v =
-      ρ x * d_u v + u x * d_ρ v := by
-    rw [h_fun_eq]
-    have h_ρ_at : HasMFDerivAt I 𝓘(ℝ, ℝ) ρ x d_ρ := hρ.hasMFDerivAt
-    have h_u_at : HasMFDerivAt I 𝓘(ℝ, ℝ) u x d_u := hu.hasMFDerivAt
-    have hAt : HasMFDerivAt I 𝓘(ℝ, ℝ) (ρ * u) x
-        ((ρ x • d_u + u x • d_ρ : TangentSpace I x →L[ℝ] ℝ)) :=
-      h_ρ_at.mul h_u_at
-    rw [hAt.mfderiv]
-    change ((ρ x • d_u + u x • d_ρ : TangentSpace I x →L[ℝ] ℝ)) v =
-        ρ x * d_u v + u x * d_ρ v
-    rw [add_apply, smul_apply,
-        smul_apply]
-    simp [smul_eq_mul]
-  rw [h_mfderiv_mul]
-  symm
-  have h1 : (g.inner x)
-      (ρ x • DifferentialGeometry.Geometry.Operator.gradFun (I := I) g u x +
-       u x • DifferentialGeometry.Geometry.Operator.gradFun (I := I) g ρ x) =
-      (g.inner x) (ρ x • DifferentialGeometry.Geometry.Operator.gradFun
-        (I := I) g u x) +
-      (g.inner x) (u x • DifferentialGeometry.Geometry.Operator.gradFun
-        (I := I) g ρ x) :=
-    (g.inner x).map_add _ _
-  change ((g.inner x)
-      (ρ x • DifferentialGeometry.Geometry.Operator.gradFun (I := I) g u x +
-       u x • DifferentialGeometry.Geometry.Operator.gradFun (I := I) g ρ x)) v =
-    ρ x * d_u v + u x * d_ρ v
-  rw [h1]
-  rw [show (((g.inner x) (ρ x • DifferentialGeometry.Geometry.Operator.gradFun
-      (I := I) g u x)) + ((g.inner x) (u x •
-      DifferentialGeometry.Geometry.Operator.gradFun (I := I) g ρ x))) v =
-      ((g.inner x) (ρ x • DifferentialGeometry.Geometry.Operator.gradFun
-        (I := I) g u x)) v +
-      ((g.inner x) (u x • DifferentialGeometry.Geometry.Operator.gradFun
-        (I := I) g ρ x)) v from rfl]
-  rw [(g.inner x).map_smul, (g.inner x).map_smul]
-  rw [show (ρ x • (g.inner x) (DifferentialGeometry.Geometry.Operator.gradFun
-        (I := I) g u x)) v = ρ x • ((g.inner x)
-        (DifferentialGeometry.Geometry.Operator.gradFun (I := I) g u x)) v from rfl]
-  rw [show (u x • (g.inner x) (DifferentialGeometry.Geometry.Operator.gradFun
-        (I := I) g ρ x)) v = u x • ((g.inner x)
-        (DifferentialGeometry.Geometry.Operator.gradFun (I := I) g ρ x)) v from rfl]
-  simp only [smul_eq_mul]
-  rw [show ((g.inner x) (DifferentialGeometry.Geometry.Operator.gradFun
-        (I := I) g u x)) v = d_u v from by
-    rw [hd_u_def]
-    exact DifferentialGeometry.Geometry.Operator.inner_gradFun (I := I) g u x v]
-  rw [show ((g.inner x) (DifferentialGeometry.Geometry.Operator.gradFun
-        (I := I) g ρ x)) v = d_ρ v from by
-    rw [hd_ρ_def]
-    exact DifferentialGeometry.Geometry.Operator.inner_gradFun (I := I) g ρ x v]
+  exact DifferentialGeometry.Geometry.Operator.gradFun_mul (I := I) g hρ hu
 
 lemma exists_continuous_sup_of_compactSpace
     [CompactSpace M]
@@ -117,11 +53,10 @@ lemma exists_continuous_sup_of_compactSpace
     ∃ C : ℝ, 0 ≤ C ∧ ∀ x, f x ≤ C := by
   by_cases hM : Nonempty M
   · obtain ⟨x₀⟩ := hM
-    have hrange : IsCompact (Set.range f) := isCompact_range hf
-    obtain ⟨C, hC_le⟩ := hrange.bddAbove
-    refine ⟨C, ?_, fun x => hC_le ⟨x, rfl⟩⟩
-    exact le_trans (hf_nn x₀) (hC_le ⟨x₀, rfl⟩)
-  · refine ⟨0, le_refl _, fun x => (hM ⟨x⟩).elim⟩
+    obtain ⟨x, -, hmax⟩ := (isCompact_univ (X := M)).exists_isMaxOn
+      ⟨x₀, Set.mem_univ x₀⟩ hf.continuousOn
+    exact ⟨f x, hf_nn x, fun y => hmax (Set.mem_univ y)⟩
+  · exact ⟨0, le_refl _, fun x => (hM ⟨x⟩).elim⟩
 
 private lemma chartAtlasPOU_le_one
     [T2Space M] [SigmaCompactSpace M] (α : M) (x : M) :
@@ -179,8 +114,8 @@ lemma sqrt_g_inner_gradFun_pou_mul_le
     ρ.contMDiff.mdifferentiable (by simp) x
   have hu_diff : MDifferentiableAt I 𝓘(ℝ, ℝ) u x :=
     hu.mdifferentiable (by simp) x
-  have h_grad_eq := gradFun_mul_pointwise (I := I) g (ρ := (ρ : M → ℝ)) (u := u)
-    (x := x) hρ_diff hu_diff
+  have h_grad_eq := DifferentialGeometry.Geometry.Operator.gradFun_mul (I := I) g
+    (ρ := (ρ : M → ℝ)) (u := u) (x := x) hρ_diff hu_diff
   rw [h_grad_eq]
   set gu : TangentSpace I x :=
     DifferentialGeometry.Geometry.Operator.gradFun (I := I) g u x with hgu_def

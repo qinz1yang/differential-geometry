@@ -202,7 +202,7 @@ theorem leviCivita_chartFrame_self_chartCoord_pullback_contDiffOn_chartTarget
         (fun y : EuclideanSpace ℝ (Fin (Module.finrank ℝ E)) =>
           (extChartAt I α).symm ((toEuclidean (E := E)).symm y))
         (chartTargetEuclid (I := I) (M := M) α) :=
-    contMDiffOn_chart_symm (I := I) (M := M) α
+    MetricExtension.contMDiffOn_chart_symm (I := I) (M := M) α
   have h_coord :=
     leviCivita_chartFrame_self_coordProj_contMDiffOn (I := I) (M := M) g α i m
   have h_maps :

@@ -1,4 +1,5 @@
 import DifferentialGeometry.External.CanonicalTopology.Topology.Homology.SphereTopHomology
+import DifferentialGeometry.Analysis.InnerProductSpace.ULift
 
 noncomputable section
 
@@ -12,12 +13,8 @@ namespace DifferentialGeometry.Topology
 abbrev liftedSphereSpace (n : ℕ) := ULift.{u} (EuclideanSpace ℝ (Fin (n + 2)))
 
 instance liftedSphereSpaceInnerProductSpace (n : ℕ) :
-    InnerProductSpace ℝ (liftedSphereSpace.{u} n) where
-  inner x y := inner ℝ x.down y.down
-  norm_sq_eq_re_inner x := norm_sq_eq_re_inner x.down
-  conj_inner_symm x y := inner_conj_symm x.down y.down
-  add_left x y z := inner_add_left x.down y.down z.down
-  smul_left x y r := inner_smul_left x.down y.down r
+    InnerProductSpace ℝ (liftedSphereSpace.{u} n) :=
+  ULift.innerProductSpace
 
 theorem liftedSphereSpace_finrank (n : ℕ) : finrank ℝ (liftedSphereSpace.{u} n) = n + 2 :=
   (ULift.moduleEquiv : liftedSphereSpace.{u} n ≃ₗ[ℝ]

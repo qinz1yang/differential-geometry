@@ -49,6 +49,8 @@ import DifferentialGeometry.Geometry.Flow.RicciFlow.Preservation.Pinching.TraceF
 import DifferentialGeometry.Geometry.Flow.RicciFlow.Evolution.Curvature.Derivatives.Commutator.FirstTermBound
 import DifferentialGeometry.Geometry.Metric.SolutionBasic
 import DifferentialGeometry.Analysis.ODE.DiniComparison
+import DifferentialGeometry.Analysis.Calculus.DiniComparison
+import DifferentialGeometry.Analysis.ODE.Gronwall.ExponentialComparison
 
 noncomputable section
 
@@ -59,6 +61,204 @@ open DifferentialGeometry.Geometry.Curvature
 namespace DifferentialGeometry.RicciFlow.Extinction.CurveShortening
 
 open Surgery.Topology
+private theorem integral_slope_ge {g : ℝ → ℝ} {a b x : ℝ} (hg : ContinuousOn g (Icc a b))
+    (hx : x ∈ Icc a b) (hxb : x < b) {ε : ℝ} (hε : 0 < ε) :
+    ∃ δ > 0, ∀ h ∈ Ioo (0 : ℝ) δ, x + h ≤ b →
+      g x - ε ≤ h⁻¹ * ∫ y in x..(x + h), g y := by
+  obtain ⟨δ, hδpos, hδ⟩ := (Metric.continuousWithinAt_iff.mp (hg x hx)) ε hε
+  refine ⟨min δ (b - x), lt_min hδpos (sub_pos.mpr hxb), ?_⟩
+  intro h hh hB
+  have hh0 : 0 < h := hh.1
+  have hδ₁ : h < δ := lt_of_lt_of_le hh.2 (min_le_left _ _)
+  have hδ₂ : h < b - x := lt_of_lt_of_le hh.2 (min_le_right _ _)
+  have hz : x + h ≤ b := by linarith
+  have hxle : x ≤ x + h := by linarith
+  have hsub : Icc x (x + h) ⊆ Icc a b := by
+    intro y hy
+    exact ⟨le_trans hx.1 hy.1, le_trans hy.2 hz⟩
+  have hgi : IntervalIntegrable g volume x (x + h) := by
+    have hcont : ContinuousOn g (uIcc x (x + h)) := by
+      rw [uIcc_of_le hxle]
+      exact hg.mono hsub
+    exact hcont.intervalIntegrable
+  have hci : IntervalIntegrable (fun _ : ℝ => g x - ε) volume x (x + h) := intervalIntegrable_const
+  have hle : ∀ y ∈ Icc x (x + h), g x - ε ≤ g y := by
+    intro y hy
+    have hyd : dist y x < δ := by
+      rw [Real.dist_eq, abs_of_nonneg (by linarith [hy.1])]
+      linarith [hy.2]
+    have hyε : dist (g y) (g x) < ε := hδ (hsub hy) hyd
+    rw [Real.dist_eq, abs_lt] at hyε
+    linarith [hyε.1]
+  have hconst : (∫ y in x..(x + h), (fun _ : ℝ => g x - ε) y) = h * (g x - ε) := by
+    rw [intervalIntegral.integral_const, smul_eq_mul]
+    ring
+  have hineq : h * (g x - ε) ≤ ∫ y in x..(x + h), g y := by
+    rw [← hconst]
+    exact intervalIntegral.integral_mono_on hxle hci hgi hle
+  calc g x - ε = h⁻¹ * (h * (g x - ε)) := by field_simp
+    _ ≤ h⁻¹ * ∫ y in x..(x + h), g y :=
+      mul_le_mul_of_nonneg_left hineq (inv_nonneg.mpr hh0.le)
+
+private theorem sub_sub_sub_swap (a b c d : ℝ) : (a - b) - (c - d) = (a - c) - (b - d) := by
+  ring
+
+private theorem inv_mul_sub (t a c : ℝ) : t⁻¹ * (a - c) = a * t⁻¹ - c * t⁻¹ := by
+  ring
+
+private theorem slope_neg_eq (f : ℝ → ℝ) (x z : ℝ) : slope (-f) x z = - slope f x z := by
+  simp only [slope, Pi.neg_apply, vsub_eq_sub, smul_eq_mul]
+  ring
+
+private theorem slope_eq_div (f : ℝ → ℝ) (x z : ℝ) : slope f x z = (f z - f x) / (z - x) := by
+  rw [slope, smul_eq_mul, vsub_eq_sub, div_eq_mul_inv, mul_comm]
+
+private theorem exists_delta_of_eventually_sdiff {P : ℝ → Prop} {a b x : ℝ}
+    (h : ∀ᶠ z in 𝓝[Icc a b \ {x}] x, P z) (hax : a ≤ x) :
+    ∃ δ > 0, ∀ h' ∈ Ioo (0 : ℝ) δ, x + h' ≤ b → P (x + h') := by
+  rw [eventually_nhdsWithin_iff] at h
+  obtain ⟨B, hB, hsub⟩ := Filter.eventually_iff_exists_mem.mp h
+  obtain ⟨δ, hδpos, hball⟩ := Metric.mem_nhds_iff.mp hB
+  refine ⟨δ, hδpos, fun h' hh' hb => hsub (x + h') (hball ?_) ?_⟩
+  · rw [Metric.mem_ball, Real.dist_eq, add_sub_cancel_left, abs_of_pos hh'.1]
+    exact hh'.2
+  · refine ⟨⟨by linarith [hh'.1], hb⟩, ?_⟩
+    simp only [Set.mem_singleton_iff]
+    linarith [hh'.1]
+
+private theorem exp_integral_deriv_bound {rho : ℝ → ℝ} {s t x : ℝ}
+    (hrho : ContinuousOn rho (Icc s t)) (hx : x ∈ Ioo s t) {ε : ℝ} (hε : 0 < ε) :
+    ∃ δ > 0, ∀ h ∈ Ioo (0 : ℝ) δ, x + h ≤ t →
+      |(Real.exp (∫ w in s..(x + h), rho w) - Real.exp (∫ w in s..x, rho w)) / h
+        - Real.exp (∫ w in s..x, rho w) * rho x| < ε := by
+  have hxIcc : x ∈ Icc s t := ⟨hx.1.le, hx.2.le⟩
+  have hix : IntervalIntegrable rho volume s x := by
+    have hcont : ContinuousOn rho (uIcc s x) := by
+      rw [uIcc_of_le hx.1.le]
+      exact hrho.mono (Icc_subset_Icc le_rfl hx.2.le)
+    exact hcont.intervalIntegrable
+  have hFTC : HasDerivWithinAt (fun u => ∫ w in s..u, rho w) (rho x) (Icc s t) x := by
+    have := Fact.mk hxIcc
+    exact intervalIntegral.integral_hasDerivWithinAt_right (s := Icc s t) (t := Icc s t) hix
+      (hrho.stronglyMeasurableAtFilter_nhdsWithin measurableSet_Icc x) (hrho x hxIcc)
+  have hφ : HasDerivWithinAt (fun u => Real.exp (∫ w in s..u, rho w))
+      (Real.exp (∫ w in s..x, rho w) * rho x) (Icc s t) x := hFTC.exp
+  have hup := hφ.limsup_slope_le
+    (r := Real.exp (∫ w in s..x, rho w) * rho x + ε) (by linarith)
+  have hdn := hφ.neg.limsup_slope_le
+    (r := -(Real.exp (∫ w in s..x, rho w) * rho x) + ε) (by linarith)
+  have hev : ∀ᶠ z in 𝓝[Icc s t \ {x}] x,
+      |(Real.exp (∫ w in s..z, rho w) - Real.exp (∫ w in s..x, rho w)) / (z - x)
+        - Real.exp (∫ w in s..x, rho w) * rho x| < ε := by
+    filter_upwards [hup, hdn, self_mem_nhdsWithin] with z hzup hzdn hzS
+    have hzx : z ≠ x := by
+      have h1 := hzS.2
+      simpa only [Set.mem_singleton_iff] using h1
+    rw [slope_neg_eq] at hzdn
+    rw [slope_eq_div] at hzup hzdn
+    rw [abs_lt]
+    exact ⟨by linarith, by linarith⟩
+  obtain ⟨δ, hδpos, hδ⟩ := exists_delta_of_eventually_sdiff
+    (P := fun z => |(Real.exp (∫ w in s..z, rho w) - Real.exp (∫ w in s..x, rho w)) / (z - x)
+      - Real.exp (∫ w in s..x, rho w) * rho x| < ε) hev hx.1.le
+  refine ⟨δ, hδpos, fun h hh hb => ?_⟩
+  simpa only [add_sub_cancel_left] using hδ h hh hb
+
+private theorem areaExpansion (h φz φx Az Ax Iz Ix P : ℝ) (hIP : Iz - Ix = P) :
+    ((φz * Az - Iz) - (φx * Ax - Ix)) * h⁻¹ =
+      φz * ((Az - Ax) / h) + Ax * ((φz - φx) / h) - P * h⁻¹ := by
+  have h1 : (φz * Az - Iz) - (φx * Ax - Ix) = (φz * Az - φx * Ax) - (Iz - Ix) := by ring
+  rw [h1, hIP]
+  ring
+
+private theorem area_comparison_error_bound
+    (z φ a r f B K ε target p q j : ℝ)
+    (hB : B = -r * a + f) (hK : K = |φ| + |B| + |a| + 1)
+    (hK1 : 1 ≤ K) (hKpos : 0 < K) (hεpos : 0 < ε)
+    (hε1 : ε ≤ 1) (hε2 : ε ≤ target / (10 * K)) (htarget : 0 < target)
+    (hz : 0 ≤ z) (hS : p ≤ B + ε) (hφdist : |z - φ| ≤ ε)
+    (hder : |q - φ * r| ≤ ε) (hIge : φ * f - ε ≤ j) :
+    z * p + a * q - j ≤ target := by
+  have hterm1 : z * p ≤ φ * (B + ε) + ε * |B + ε| := by
+    have herr : (z - φ) * (B + ε) ≤ ε * |B + ε| := by
+      calc (z - φ) * (B + ε) ≤ |(z - φ) * (B + ε)| := le_abs_self _
+        _ = |z - φ| * |B + ε| := abs_mul _ _
+        _ ≤ ε * |B + ε| := mul_le_mul_of_nonneg_right hφdist (abs_nonneg _)
+    calc z * p ≤ z * (B + ε) := mul_le_mul_of_nonneg_left hS hz
+      _ = φ * (B + ε) + (z - φ) * (B + ε) := by ring
+      _ ≤ φ * (B + ε) + ε * |B + ε| := add_le_add le_rfl herr
+  have hterm2 : a * q ≤ a * (φ * r) + |a| * ε := by
+    have herr : a * (q - φ * r) ≤ |a| * ε := by
+      calc a * (q - φ * r) ≤ |a * (q - φ * r)| := le_abs_self _
+        _ = |a| * |q - φ * r| := abs_mul _ _
+        _ ≤ |a| * ε := mul_le_mul_of_nonneg_left hder (abs_nonneg _)
+    calc a * q = a * (φ * r) + a * (q - φ * r) := by ring
+      _ ≤ a * (φ * r) + |a| * ε := add_le_add le_rfl herr
+  have htotal : z * p + a * q - j ≤ φ * ε + ε * |B + ε| + |a| * ε + ε := by
+    calc z * p + a * q - j
+        ≤ (φ * (B + ε) + ε * |B + ε|) + (a * (φ * r) + |a| * ε) - (φ * f - ε) :=
+          sub_le_sub (add_le_add hterm1 hterm2) hIge
+      _ = φ * ε + ε * |B + ε| + |a| * ε + ε := by rw [hB]; ring
+  have h4 : φ ≤ K := by
+    rw [hK]
+    have h1 := abs_nonneg B
+    have h2 := abs_nonneg a
+    have h3 : φ ≤ |φ| := le_abs_self φ
+    linarith only [h1, h2, h3]
+  have h5 : |B + ε| ≤ K := by
+    rw [hK]
+    have h1 : |B + ε| ≤ |B| + |ε| := abs_add_le B ε
+    have h2 : |ε| = ε := abs_of_pos hεpos
+    have h3 := abs_nonneg φ
+    have h4 := abs_nonneg a
+    linarith only [h1, h2, h3, h4, hε1]
+  have h6 : |a| ≤ K := by
+    rw [hK]
+    have h1 := abs_nonneg φ
+    have h2 := abs_nonneg B
+    linarith only [h1, h2]
+  have hKε : K * ε ≤ target / 10 := by
+    rw [mul_comm]
+    apply (le_div_iff₀ hKpos).mp
+    simpa only [div_mul_eq_div_div] using hε2
+  have heps : ε ≤ K * ε := le_mul_of_one_le_left hεpos.le hK1
+  have h4' : φ * ε ≤ K * ε := mul_le_mul_of_nonneg_right h4 hεpos.le
+  have h5' : ε * |B + ε| ≤ ε * K := mul_le_mul_of_nonneg_left h5 hεpos.le
+  have h6' : |a| * ε ≤ K * ε := mul_le_mul_of_nonneg_right h6 hεpos.le
+  calc z * p + a * q - j ≤ φ * ε + ε * |B + ε| + |a| * ε + ε := htotal
+    _ ≤ K * ε + K * ε + K * ε + K * ε :=
+      add_le_add (add_le_add (add_le_add h4' (h5'.trans_eq (mul_comm ε K))) h6') heps
+    _ ≤ target / 10 + target / 10 + target / 10 + target / 10 :=
+      add_le_add (add_le_add (add_le_add hKε hKε) hKε) hKε
+    _ ≤ target := by linarith only [htarget]
+
+private theorem le_integral_of_dini_right {f g : ℝ → ℝ} {a b : ℝ} (hab : a ≤ b)
+    (hf : ContinuousOn f (Icc a b)) (hg : ContinuousOn g (Icc a b))
+    (h : ∀ x ∈ Ico a b, ∀ ε > 0, ∃ δ > 0, ∀ h' ∈ Ioo (0 : ℝ) δ, x + h' ≤ b →
+      (f (x + h') - f x) / h' ≤ g x + ε) :
+    f b - f a ≤ ∫ x in a..b, g x :=
+  DifferentialGeometry.Analysis.sub_le_integral_of_upper_slope_bound_off_finset
+    hab hf hg ∅ (fun x hx _ ε hε => h x ⟨hx.1.le, hx.2⟩ ε hε)
+
+private theorem le_of_dini_interior {C : ℝ → ℝ} {a b : ℝ} (hab : a ≤ b)
+    (hC : ContinuousOn C (Icc a b))
+    (h : ∀ x ∈ Ioo a b, ∀ ε > 0, ∃ δ > 0, ∀ h' ∈ Ioo (0 : ℝ) δ, x + h' ≤ b →
+      (C (x + h') - C x) / h' ≤ ε) :
+    C b ≤ C a := by
+  have hmain := DifferentialGeometry.Analysis.sub_le_integral_of_upper_slope_bound_off_finset
+    (f := C) (g := fun _ : ℝ => 0) hab hC continuousOn_const ∅
+    (fun x hx _ ε hε => by simpa using h x hx ε hε)
+  simpa using hmain
+
+private theorem le_of_dini_off_finset : ∀ (n : ℕ) (a b : ℝ) (C : ℝ → ℝ) (E : Finset ℝ),
+    a ≤ b → ContinuousOn C (Icc a b) → E.card ≤ n →
+    (∀ x ∈ Ioo a b, x ∉ E → ∀ ε > 0, ∃ δ > 0, ∀ h' ∈ Ioo (0 : ℝ) δ, x + h' ≤ b →
+      (C (x + h') - C x) / h' ≤ ε) → C b ≤ C a := by
+  intro n a b C E hab hC hcard h
+  have hmain := DifferentialGeometry.Analysis.sub_le_integral_of_upper_slope_bound_off_finset
+    (f := C) (g := fun _ : ℝ => 0) hab hC continuousOn_const E
+    (fun x hx hxE ε hε => by simpa using h x hx hxE ε hε)
+  simpa using hmain
 
 private theorem exists_integral_ratio_bounds {rho : ℝ → ℝ} {a b t : ℝ}
     (hrho : ContinuousOn rho (Icc a b)) (ht : t ∈ Ico a b) {η : ℝ} (hη : 0 < η) :
@@ -274,98 +474,9 @@ private theorem exists_slope_le_of_exp_integral_comparison {A rho F : ℝ → �
         A s + ∫ v in s..u, Real.exp (∫ w in s..v, rho w) * F v)
     {t : ℝ} (ht : t ∈ Ico a b) {ε : ℝ} (hε : 0 < ε) :
     ∃ δ > 0, ∀ h ∈ Ioo (0 : ℝ) δ, t + h ≤ b →
-      (A (t + h) - A t) / h ≤ -rho t * A t + F t + ε := by
-  have htb : t ≤ b := ht.2.le
-  have htIcc : t ∈ Icc a b := ⟨ht.1, htb⟩
-  set R : ℝ := |rho t| + 1 with hR
-  have hRpos : 0 < R := by rw [hR]; positivity
-  set η : ℝ := min (ε / (3 * (|A t| + 1))) (min (ε / (3 * R)) 1) with hη
-  have hA1pos : 0 < |A t| + 1 := by positivity
-  have hηA : η ≤ ε / (3 * (|A t| + 1)) := by
-    rw [hη]
-    exact min_le_left _ _
-  have hηR : η ≤ ε / (3 * R) := by
-    rw [hη]
-    exact le_trans (min_le_right _ _) (min_le_left _ _)
-  have hη1 : η ≤ 1 := by
-    rw [hη]
-    exact le_trans (min_le_right _ _) (min_le_right _ _)
-  have hηpos : 0 < η := by
-    rw [hη]
-    have h1 : 0 < ε / (3 * (|A t| + 1)) := div_pos hε (by linarith)
-    have h2 : 0 < ε / (3 * R) := div_pos hε (by linarith)
-    exact lt_min h1 (lt_min h2 one_pos)
-  obtain ⟨δ₁, hδ₁pos, hδ₁⟩ := exists_exp_integral_slope_bound hrho ht (η := η) hηpos
-  obtain ⟨δ₂, hδ₂pos, hδ₂⟩ :=
-    exists_exp_integral_product_slope_bound hrho hF ht (ε := ε / 3) (by linarith)
-  obtain ⟨δ₃, hδ₃pos, hδ₃⟩ := (Metric.continuousWithinAt_iff.mp (hA.continuousWithinAt htIcc)) η hηpos
-  refine ⟨min (min δ₁ δ₂) δ₃, lt_min (lt_min hδ₁pos hδ₂pos) hδ₃pos, ?_⟩
-  intro h hh hb
-  have hh0 : 0 < h := hh.1
-  have hδ₁h : h < δ₁ := lt_of_lt_of_le hh.2 (le_trans (min_le_left _ _) (min_le_left _ _))
-  have hδ₂h : h < δ₂ := lt_of_lt_of_le hh.2 (le_trans (min_le_left _ _) (min_le_right _ _))
-  have hδ₃h : h < δ₃ := lt_of_lt_of_le hh.2 (min_le_right _ _)
-  have hth : t ≤ t + h := by linarith
-  have htIcc' : t + h ∈ Icc a b := ⟨by linarith [ht.1], hb⟩
-  set u : ℝ := ∫ w in t..(t + h), rho w with hu
-  set P : ℝ := ∫ w in t..(t + h), Real.exp (∫ z in t..w, rho z) * F w with hP
-  have hratio : |(Real.exp u - 1) / h - rho t| ≤ η := by
-    have h := hδ₁ h ⟨hh.1, hδ₁h⟩ hb
-    rwa [← hu] at h
-  have hprod : |h⁻¹ * P - F t| ≤ ε / 3 := by
-    have h := hδ₂ h ⟨hh.1, hδ₂h⟩ hb
-    rwa [← hP] at h
-  have hAdist : |A (t + h) - A t| < η := by
-    have h := hδ₃ htIcc' (by rw [Real.dist_eq, add_sub_cancel_left, abs_of_pos hh0]; exact hδ₃h)
-    rwa [Real.dist_eq] at h
-  have hAineq : |A (t + h)| ≤ |A t| + 1 := by
-    have h2 : |A (t + h)| ≤ |A t| + |A (t + h) - A t| := by
-      calc |A (t + h)| = |A t + (A (t + h) - A t)| := congrArg abs (by ring)
-        _ ≤ |A t| + |A (t + h) - A t| := abs_add_le _ _
-    linarith [h2, hAdist, hη1]
-  have hineq := hint t htIcc (t + h) ⟨hth, hb⟩
-  have hle : (Real.exp u * A (t + h) - A t) / h ≤ P / h := by
-    rw [div_le_div_iff_of_pos_right hh0]
-    rw [hP, hu]
-    linarith [hineq]
-  have hPle : P / h ≤ F t + ε / 3 := by
-    have h6 := (abs_le.mp hprod).2
-    have h2 : h⁻¹ * P = P / h := by rw [div_eq_mul_inv, mul_comm]
-    linarith [h6, h2.le, h2.ge]
-  have hsplit : (A (t + h) - A t) / h
-      = (Real.exp u * A (t + h) - A t) / h - ((Real.exp u - 1) / h) * A (t + h) := by
-    rw [div_mul_eq_mul_div, ← sub_div]
-    ring
-  have htail : -(((Real.exp u - 1) / h) * A (t + h))
-      ≤ -rho t * A t + |rho t| * η + η * (|A t| + 1) := by
-    have h1 : -(((Real.exp u - 1) / h) - rho t) * A (t + h)
-        ≤ |((Real.exp u - 1) / h) - rho t| * |A (t + h)| := neg_mul_le_abs_mul _ _
-    have h2 : |((Real.exp u - 1) / h) - rho t| * |A (t + h)| ≤ η * |A (t + h)| :=
-      mul_le_mul_of_nonneg_right hratio (abs_nonneg _)
-    have h3 : η * |A (t + h)| ≤ η * (|A t| + 1) :=
-      mul_le_mul_of_nonneg_left hAineq hηpos.le
-    have h4 : -rho t * (A (t + h) - A t) ≤ |rho t| * η := by
-      have h5 : -rho t * (A (t + h) - A t) ≤ |rho t| * |A (t + h) - A t| := neg_mul_le_abs_mul _ _
-      have h6 : |rho t| * |A (t + h) - A t| ≤ |rho t| * η :=
-        mul_le_mul_of_nonneg_left hAdist.le (abs_nonneg _)
-      linarith [h5, h6]
-    have h7 : -(((Real.exp u - 1) / h) * A (t + h))
-        = -rho t * A (t + h) + (-(((Real.exp u - 1) / h) - rho t) * A (t + h)) := by ring
-    have h8 : -rho t * A (t + h) = -rho t * A t + (-rho t * (A (t + h) - A t)) := by ring
-    linarith [h1, h2, h3, h4, h7.le, h7.ge, h8.le, h8.ge]
-  have hnum1 : |rho t| * η ≤ ε / 3 := by
-    have h1 : R * η ≤ R * (ε / (3 * R)) := mul_le_mul_of_nonneg_left hηR hRpos.le
-    have h2 : R * (ε / (3 * R)) = ε / 3 := by field_simp
-    have h3 : |rho t| ≤ R := by rw [hR]; linarith [abs_nonneg (rho t)]
-    have h4 : |rho t| * η ≤ R * η := mul_le_mul_of_nonneg_right h3 hηpos.le
-    linarith [h1, h2.le, h2.ge, h4]
-  have hnum2 : η * (|A t| + 1) ≤ ε / 3 := by
-    have h1 : (|A t| + 1) * η ≤ (|A t| + 1) * (ε / (3 * (|A t| + 1))) :=
-      mul_le_mul_of_nonneg_left hηA hA1pos.le
-    have h2 : (|A t| + 1) * (ε / (3 * (|A t| + 1))) = ε / 3 := by field_simp
-    linarith [h1, h2.le, h2.ge]
-  have h1 := hsplit.le
-  linarith [h1, hle, hPle, htail, hnum1, hnum2]
+      (A (t + h) - A t) / h ≤ -rho t * A t + F t + ε :=
+  DifferentialGeometry.Analysis.ODE.exists_upper_slope_bound_of_exp_integral_comparison
+    hA hrho hF hint ht hε
 
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
     [FiniteDimensional ℝ E] [CompleteSpace E]
@@ -676,6 +787,18 @@ theorem rfs_csf_slope_le_of_window_comparison (B : RicciBackground (I := I) (M :
         (curveOfLoopFamily γ).areaError B.family.metric (Icc a b) t + ε := by ring
   exact (hδ h hh hb).trans_eq h2
 
+omit hBoundary hT2 hCompact hNonempty in
+theorem rfs_csf_area_comparison_ode (A rho F : ℝ → ℝ) (s t : ℝ) (hst : s ≤ t)
+    (hA : ContinuousOn A (Icc s t)) (hrho : ContinuousOn rho (Icc s t))
+    (hF : ContinuousOn F (Icc s t)) (exceptional : Finset ℝ)
+    (hDini : ∀ v ∈ Ico s t, v ∉ exceptional → ∀ ε > 0, ∃ δ > 0,
+      ∀ h ∈ Ioo (0 : ℝ) δ, v + h ≤ t →
+        (A (v + h) - A v) / h ≤ -rho v * A v + F v + ε) :
+    Real.exp (∫ w in s..t, rho w) * A t ≤ A s +
+      ∫ v in s..t, Real.exp (∫ w in s..v, rho w) * F v :=
+  DifferentialGeometry.Analysis.ODE.exp_integral_comparison_iff_upper_slope_bound
+    hst hA hrho hF exceptional hDini
+
 omit hCompact hNonempty [SigmaCompactSpace M] in
 theorem continuousOn_loopFamily_areaError (B : RicciBackground (I := I) (M := M) D a b)
     (γ : ℝ → ContinuousFreeLoop M)
@@ -742,7 +865,7 @@ theorem rfs_csf_immersed_area_of_continuousOn_leastArea_of_slope
           (-2 * Real.pi + (curveOfLoopFamily γ).areaError B.family.metric (Icc a b) v) + ε := by
       ring
     linarith [h1, h2.le, h2.ge]
-  have hmain := Analysis.ODE.area_comparison_ode (A := loopFamilyLeastArea B.family.metric γ)
+  have hmain := rfs_csf_area_comparison_ode (A := loopFamilyLeastArea B.family.metric γ)
     (rho := fun v => scalarMinimum B.family v / 2)
     (F := fun v => -2 * Real.pi + (curveOfLoopFamily γ).areaError B.family.metric (Icc a b) v)
     s t hst hA' hrho hF' (∅ : Finset ℝ) hDini

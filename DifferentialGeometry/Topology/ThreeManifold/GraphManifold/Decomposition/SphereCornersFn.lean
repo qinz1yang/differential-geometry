@@ -3,6 +3,7 @@ import Mathlib.Analysis.Calculus.Deriv.Inv
 import Mathlib.Analysis.Calculus.Deriv.Pow
 import Mathlib.Analysis.Calculus.Deriv.Add
 import Mathlib.Analysis.Calculus.ContDiff.Operations
+import DifferentialGeometry.Geometry.Coordinates.StereographicHeight
 
 set_option autoImplicit false
 
@@ -33,7 +34,10 @@ def circEndVal : Bool → ℝ
   | true => 4
 
 def circQ (q : ℝ) : ℝ :=
-  2 * √((1 + q) / (1 - q))
+  stereographicHeightInv 2 q
+
+theorem circQ_eq_sqrt (q : ℝ) :
+    2 * √((1 + q) / (1 - q)) = circQ q := rfl
 
 def circCornerInv : Bool → Bool → ℝ → ℝ
   | false, false, s => √(1 + 1 / 16 * s)
@@ -70,17 +74,13 @@ theorem contDiff_circHeight : ContDiff ℝ ∞ circHeight := by
     fun t => by positivity
 
 theorem circQ_sq {q : ℝ} (hq : q ∈ Ioo (-1 : ℝ) 1) : circQ q ^ 2 = 4 * ((1 + q) / (1 - q)) := by
-  have h1 : 0 < 1 - q := by linarith [hq.2]
-  have hz : 0 ≤ (1 + q) / (1 - q) := div_nonneg (by linarith [hq.1]) h1.le
-  rw [circQ, mul_pow, Real.sq_sqrt hz]
-  norm_num
+  rw [circQ]
+  have h := stereographicHeightInv_sq 2 q hq
+  norm_num at h
+  exact h
 
 theorem circQ_pos {q : ℝ} (hq : q ∈ Ioo (-1 : ℝ) 1) : 0 < circQ q := by
-  have h1 : 0 < 1 - q := by linarith [hq.2]
-  have hz : 0 < (1 + q) / (1 - q) := div_pos (by linarith [hq.1]) h1
-  rw [circQ]
-  have := Real.sqrt_pos.2 hz
-  positivity
+  simpa [circQ] using stereographicHeightInv_pos 2 q (by norm_num) hq
 
 theorem circHeight_circQ {q : ℝ} (hq : q ∈ Ioo (-1 : ℝ) 1) : circHeight (circQ q) = q := by
   have h1 : 1 - q ≠ 0 := by linarith [hq.2]
@@ -98,7 +98,7 @@ theorem circQ_circHeight {t : ℝ} (ht : 0 < t) : circQ (circHeight t) = t := by
     rw [circHeight]
     field_simp
     ring
-  rw [circQ, hz, Real.sqrt_sq (by positivity)]
+  rw [circQ, stereographicHeightInv_apply, hz, Real.sqrt_sq (by positivity)]
   ring
 
 theorem circQ_mem_wide {q : ℝ} (h1 : -15 / 17 < q) (h2 : q < 15 / 17) :
@@ -116,15 +116,12 @@ theorem circQ_mem_wide {q : ℝ} (h1 : -15 / 17 < q) (h2 : q < 15 / 17) :
   have hs2 : √((1 + q) / (1 - q)) < 4 := by
     rw [Real.sqrt_lt' (by norm_num)]
     linarith
-  rw [circQ]
+  rw [circQ, stereographicHeightInv_apply]
   constructor <;> linarith
 
 theorem contDiffAt_circQ {q : ℝ} (hq : q ∈ Ioo (-1 : ℝ) 1) : ContDiffAt ℝ ∞ circQ q := by
-  have h1 : 1 - q ≠ 0 := by linarith [hq.2]
-  have hz : (1 + q) / (1 - q) ≠ 0 := div_ne_zero (by linarith [hq.1]) h1
-  unfold circQ
-  exact contDiffAt_const.mul
-    (((contDiffAt_const.add contDiffAt_id).div (contDiffAt_const.sub contDiffAt_id) h1).sqrt hz)
+  change ContDiffAt ℝ ∞ (stereographicHeightInv 2) q
+  exact contDiffAt_stereographicHeightInv 2 q hq
 
 theorem hasDerivAt_circSlack (a σ : Bool) {t : ℝ} (ht : 0 < t) :
     HasDerivAt (circSlack a σ) (circSlackDeriv a σ t) t := by

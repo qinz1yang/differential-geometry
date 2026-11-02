@@ -1,5 +1,6 @@
 import DifferentialGeometry.Geometry.Collapse.DistanceSmoothing.GlobalSmoothing
 import DifferentialGeometry.Geometry.Collapse.DistanceSmoothing.LocalApproximation
+import DifferentialGeometry.Analysis.InnerProductSpace.ChordAngle
 
 set_option autoImplicit false
 
@@ -77,17 +78,16 @@ omit [NeZero (Module.finrank ℝ E)] [I.Boundaryless] [SigmaCompactSpace M]
 theorem sqrt_inner_sub_le_arccos (g : SmoothRiemannianMetric I M) {q : M}
     {v v' : TangentSpace I q} (hv : g.inner q v v = 1) (hv' : g.inner q v' v' = 1) :
     Real.sqrt (g.inner q (v - v') (v - v')) ≤ Real.arccos (g.inner q v v') := by
-  have hcs := abs_inner_le_sqrt_mul_sqrt g q v v'
-  rw [hv, hv', Real.sqrt_one, mul_one] at hcs
-  have hcos : Real.cos (Real.arccos (g.inner q v v')) = g.inner q v v' :=
-    Real.cos_arccos (abs_le.mp hcs).1 (abs_le.mp hcs).2
-  have hexp : g.inner q (v - v') (v - v') = 2 - 2 * g.inner q v v' := by
-    simp only [map_sub, sub_apply, hv, hv', g.symm q v' v]
-    ring
-  have hbound := Real.one_sub_sq_div_two_le_cos (x := Real.arccos (g.inner q v v'))
-  rw [hcos] at hbound
-  rw [Real.sqrt_le_left (Real.arccos_nonneg _), hexp]
-  linarith
+  have _ : FiniteDimensional ℝ E := inferInstance
+  have h := DifferentialGeometry.Analysis.InnerProductSpace.sqrt_bilin_self_sub_le_arccos
+    (H := (g.inner q).toBilinForm)
+    (fun x y => by
+      rw [ContinuousLinearMap.toBilinForm_apply, ContinuousLinearMap.toBilinForm_apply]
+      exact g.symm q x y)
+    (fun x => metric_inner_self_nonneg g q x)
+    (by rw [ContinuousLinearMap.toBilinForm_apply]; exact hv)
+    (by rw [ContinuousLinearMap.toBilinForm_apply]; exact hv')
+  simpa only [ContinuousLinearMap.toBilinForm_apply] using h
 
 theorem exists_localized_distance_smoothing_of_arccos (g : SmoothRiemannianMetric I M)
     (hEnorm : IsMetricNorm g) {ε : ℝ} (hε : 0 < ε) {Y U C : Set M} (hY : IsClosed Y)

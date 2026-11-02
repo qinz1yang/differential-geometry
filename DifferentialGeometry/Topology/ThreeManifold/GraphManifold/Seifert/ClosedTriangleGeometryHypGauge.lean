@@ -1,4 +1,5 @@
 import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.ClosedTriangleGeometryHypScrews
+import DifferentialGeometry.Analysis.Complex.Cayley
 
 set_option autoImplicit false
 
@@ -120,55 +121,38 @@ theorem screwAt_universalSL2_two_gaugeU (hm : ConnectionModel.universalSL2.baseC
   have e : -ℓ * q / ((p : ℕ) : ℝ) = -(ℓ * q / ((p : ℕ) : ℝ)) := by ring
   linarith
 
-def cayInv (w : ℂ) : ℂ := (1 - I * w) / (w - I)
+def cayInv (w : ℂ) : ℂ := Complex.cayleyInv w
 
-theorem cayInv_cay {Z : ℂ} (hZ : 0 < Z.im) : cayInv (cay Z) = Z := by
-  have h1 := add_I_ne_zero hZ
-  unfold cayInv cay
-  have hn : 1 - I * ((I * Z + 1) / (Z + I)) = 2 * Z / (Z + I) := by
-    rw [eq_div_iff h1, sub_mul, mul_assoc, div_mul_cancel₀ _ h1]
-    linear_combination (-Z) * I_sq
-  have hd : (I * Z + 1) / (Z + I) - I = 2 / (Z + I) := by
-    rw [eq_div_iff h1, sub_mul, div_mul_cancel₀ _ h1]
-    linear_combination (-1 : ℂ) * I_sq
-  rw [hn, hd, div_div_div_cancel_right₀ h1]
-  ring
+theorem cayInv_cay {Z : ℂ} (hZ : 0 < Z.im) : cayInv (cay Z) = Z :=
+  Complex.cayleyInv_cayley (add_I_ne_zero hZ)
 
 theorem cayInv_im {w : ℂ} (hw : w ≠ I) :
-    (cayInv w).im = (1 - normSq w) / normSq (w - I) := by
-  have hn : normSq (w - I) ≠ 0 := (normSq_pos.mpr (sub_ne_zero.mpr hw)).ne'
-  unfold cayInv
-  rw [div_eq_mul_inv, mul_im, inv_re, inv_im]
-  simp only [sub_re, sub_im, one_re, one_im, mul_re, mul_im, I_re, I_im, normSq_apply]
-  field_simp
-  ring
+    (cayInv w).im = (1 - normSq w) / normSq (w - I) :=
+  Complex.cayleyInv_im hw
 
 theorem ne_I_of_norm_lt {w : ℂ} (hw : ‖w‖ < 1) : w ≠ I := by
   rintro rfl
   simp at hw
 
-theorem cayInv_im_pos {w : ℂ} (hw : ‖w‖ < 1) : 0 < (cayInv w).im := by
-  rw [cayInv_im (ne_I_of_norm_lt hw)]
-  have h1 : normSq w < 1 := by
-    rw [normSq_eq_norm_sq]; nlinarith [norm_nonneg w]
-  exact div_pos (by linarith) (normSq_pos.mpr (sub_ne_zero.mpr (ne_I_of_norm_lt hw)))
+theorem cayInv_im_pos {w : ℂ} (hw : ‖w‖ < 1) : 0 < (cayInv w).im :=
+  Complex.cayleyInv_im_pos hw
 
-def gauge (v : ModelCoordinates) (w : ℂ) : ℝ := gaugeU v (cayInv w)
+protected def gauge (v : ModelCoordinates) (w : ℂ) : ℝ := gaugeU v (cayInv w)
 
-theorem gauge_hb (v x : ModelCoordinates) : gauge v (hb x) = gaugeU v (uhp x) := by
-  rw [gauge, hb_eq_cay_uhp 0 x, cayInv_cay (uhp_im_pos x)]
+theorem gauge_hb (v x : ModelCoordinates) : Hyp.gauge v (hb x) = gaugeU v (uhp x) := by
+  rw [Hyp.gauge, hb_eq_cay_uhp 0 x, cayInv_cay (uhp_im_pos x)]
 
 theorem recentre_symm_universalSL2_two_gauge
     (hm : ConnectionModel.universalSL2.baseCurvature ≤ 0)
     (v y : ModelCoordinates) :
-    (recentre .universalSL2 hm v).symm y 2 = y 2 - gauge v (hb y) := by
+    (recentre .universalSL2 hm v).symm y 2 = y 2 - Hyp.gauge v (hb y) := by
   rw [gauge_hb]
   exact recentre_symm_universalSL2_two hm v y
 
 theorem screwAt_universalSL2_two_gauge (hm : ConnectionModel.universalSL2.baseCurvature ≤ 0)
     (v : ModelCoordinates) (p : ℕ+) (q : ℤ) (ℓ : ℝ) (x : ModelCoordinates) :
     screwAt .universalSL2 hm v p q ℓ x 2 = x 2 - ℓ * q / p +
-      gauge v (hb (screwAt .universalSL2 hm v p q ℓ x)) - gauge v (hb x) := by
+      Hyp.gauge v (hb (screwAt .universalSL2 hm v p q ℓ x)) - Hyp.gauge v (hb x) := by
   rw [gauge_hb, gauge_hb]
   exact screwAt_universalSL2_two_gaugeU hm v p q ℓ x
 
@@ -180,7 +164,7 @@ theorem gaugeU_uhp_self (v : ModelCoordinates) (hv : v 2 = 0) : gaugeU v (uhp v)
   rw [gaugeU, h, hv]
   simp [gam]
 
-theorem gauge_hb_self (v : ModelCoordinates) (hv : v 2 = 0) : gauge v (hb v) = 0 := by
+theorem gauge_hb_self (v : ModelCoordinates) (hv : v 2 = 0) : Hyp.gauge v (hb v) = 0 := by
   rw [gauge_hb, gaugeU_uhp_self v hv]
 
 theorem contDiffAt_gam {Z : ℂ} (hZ : Z.im + 1 ≠ 0) : ContDiffAt ℝ ∞ gam Z := by
@@ -188,17 +172,11 @@ theorem contDiffAt_gam {Z : ℂ} (hZ : Z.im + 1 ≠ 0) : ContDiffAt ℝ ∞ gam 
     reCLM.contDiff.contDiffAt.div (imCLM.contDiff.contDiffAt.add contDiffAt_const) hZ
   exact contDiffAt_const.mul (Real.contDiff_arctan.contDiffAt.comp Z h)
 
-theorem contDiffAt_cayInv {w : ℂ} (hw : w ≠ I) : ContDiffAt ℝ ∞ cayInv w := by
-  have h1 : ContDiffAt ℝ ∞ (fun u : ℂ => 1 - I * u) w :=
-    contDiffAt_const.sub (contDiffAt_const.mul contDiffAt_id)
-  have h2 : ContDiffAt ℝ ∞ (fun u : ℂ => u - I) w := contDiffAt_id.sub contDiffAt_const
-  have h := h1.mul (h2.inv (sub_ne_zero.mpr hw))
-  have e : cayInv = fun u : ℂ => (1 - I * u) * (u - I)⁻¹ := funext fun u => div_eq_mul_inv _ _
-  rw [e]
-  exact h
+theorem contDiffAt_cayInv {w : ℂ} (hw : w ≠ I) : ContDiffAt ℝ ∞ cayInv w :=
+  Complex.contDiffAt_cayleyInv hw
 
 theorem contDiffOn_gauge (v : ModelCoordinates) :
-    ContDiffOn ℝ ∞ (gauge v) {w | ‖w‖ < 1} := by
+    ContDiffOn ℝ ∞ (Hyp.gauge v) {w | ‖w‖ < 1} := by
   intro w hw
   have hw' : ‖w‖ < 1 := hw
   have hZ := cayInv_im_pos hw'

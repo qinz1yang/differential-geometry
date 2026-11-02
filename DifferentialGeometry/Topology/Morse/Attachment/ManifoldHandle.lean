@@ -5848,15 +5848,15 @@ theorem continuous_modelHandleMapRawSymm {n k : ℕ} (hk : k ≤ n) (ε r : ℝ)
         refine Continuous.inv₀ ?_ (fun y => ?_)
         · exact Real.continuous_sqrt.comp (by
             have hnorm : Continuous (fun y : MorseModel n => ‖posPart hk y‖) :=
-              continuous_norm.comp (continuous_posPart hk)
+              continuous_norm.comp (CellAttachment.continuous_posPart hk)
             have hpow : Continuous (fun y : MorseModel n => ‖posPart hk y‖ ^ 2) := hnorm.pow 2
             exact (continuous_const.add hpow : Continuous (fun y : MorseModel n =>
               2 * ε + ‖posPart hk y‖ ^ 2)))
         · exact ne_of_gt (by positivity : 0 < Real.sqrt (2 * ε + ‖posPart hk y‖ ^ 2))
-      exact hsqrt.smul (continuous_negPart hk))
+      exact hsqrt.smul (CellAttachment.continuous_negPart hk))
   · exact (continuous_closedCellClamp (n - k)).comp (by
       have hscalar : Continuous (fun _ : MorseModel n => (r⁻¹ : ℝ)) := continuous_const
-      exact hscalar.smul (continuous_posPart hk))
+      exact hscalar.smul (CellAttachment.continuous_posPart hk))
 
 theorem modelHandleMapRawSymm_map {n k : ℕ} (hk : k ≤ n) (ε r : ℝ)
     (hε : 0 < ε) (hr : 0 < r) (y : MorseModel n) (hy : y ∈ modelHandle hk ε r) :
@@ -6148,15 +6148,15 @@ theorem continuous_morseBeltCellMapClamped {m k : ℕ} (hk : k ≤ m + 1) (c ε 
           refine Continuous.inv₀ ?_ (fun y => ?_)
           · exact Real.continuous_sqrt.comp (by
               have hnorm : Continuous (fun y : MorseModel (m + 1) => ‖posPart hk y‖) :=
-                continuous_norm.comp (continuous_posPart hk)
+                continuous_norm.comp (CellAttachment.continuous_posPart hk)
               have hpow : Continuous (fun y : MorseModel (m + 1) => ‖posPart hk y‖ ^ 2) := hnorm.pow 2
               exact (continuous_const.add hpow : Continuous (fun y : MorseModel (m + 1) =>
                 2 * ε + ‖posPart hk y‖ ^ 2)))
           · exact ne_of_gt (by positivity : 0 < Real.sqrt (2 * ε + ‖posPart hk y‖ ^ 2))
-        exact hsqrt.smul (continuous_negPart hk))
+        exact hsqrt.smul (CellAttachment.continuous_negPart hk))
     · exact (continuous_closedCellClamp (m + 1 - k)).comp (by
         have hscalar : Continuous (fun _ : MorseModel (m + 1) => (r⁻¹ : ℝ)) := continuous_const
-        exact hscalar.smul (continuous_posPart hk))
+        exact hscalar.smul (CellAttachment.continuous_posPart hk))
   have hmain : Continuous (fun y : {y' : morseUpperSublevel hk c r // y' ∈ morseBeltImage hk c ε r data} =>
       Handle.cell (morseAttachingEmbedding hk c ε r data hε (le_of_lt hεr'))
         (modelHandleMapRawSymm hk ε r (y.1 : MorseModel (m + 1)))) := by
@@ -6850,7 +6850,7 @@ theorem continuous_morseBeltCellMapExt {m k : ℕ} (hk : k ≤ m + 1) (c ε r : 
               (y.1 : MorseModel (m + 1)) ∈ modelHandle hk ε r} := by
             have hcl : IsClosed (modelHandle hk ε r : Set (MorseModel (m + 1))) := by
               rw [modelHandle_eq_inter hk c ε r (le_of_lt hr)]
-              exact IsClosed.inter (isClosed_le (continuous_norm.comp (continuous_posPart hk)) continuous_const)
+              exact IsClosed.inter (isClosed_le (continuous_norm.comp (CellAttachment.continuous_posPart hk)) continuous_const)
                 (isClosed_le continuous_const
                   (CellAttachment.contDiff_morseNormalForm (m := ∞) hk c).continuous)
             exact hcl.preimage (continuous_subtype_val.comp continuous_subtype_val)
@@ -7365,15 +7365,15 @@ theorem continuousOn_morseHandleAdjunctionInv_cell {m k : ℕ} (hk : k ≤ m + 1
                 refine Continuous.inv₀ ?_ (fun y => ?_)
                 · exact Real.continuous_sqrt.comp (by
                     have hnorm : Continuous (fun y : MorseModel (m + 1) => ‖posPart hk y‖) :=
-                      continuous_norm.comp (continuous_posPart hk)
+                      continuous_norm.comp (CellAttachment.continuous_posPart hk)
                     have hpow : Continuous (fun y : MorseModel (m + 1) => ‖posPart hk y‖ ^ 2) := hnorm.pow 2
                     exact (continuous_const.add hpow : Continuous (fun y : MorseModel (m + 1) =>
                       2 * ε + ‖posPart hk y‖ ^ 2)))
                 · exact ne_of_gt (by positivity : 0 < Real.sqrt (2 * ε + ‖posPart hk y‖ ^ 2))
-              exact hsqrt.smul (continuous_negPart hk))
+              exact hsqrt.smul (CellAttachment.continuous_negPart hk))
           · exact (continuous_closedCellClamp (m + 1 - k)).comp (by
               have hscalar : Continuous (fun _ : MorseModel (m + 1) => (r⁻¹ : ℝ)) := continuous_const
-              exact hscalar.smul (continuous_posPart hk))
+              exact hscalar.smul (CellAttachment.continuous_posPart hk))
         exact hraw.comp hχ)
   have hg : Continuous g := by
     dsimp [g]
@@ -7837,7 +7837,7 @@ theorem continuous_morseCollarTopLevel {m k : ℕ} (hk : k ≤ m + 1) (c ε r : 
       hsymm.comp continuous_subtype_val.continuousAt
     have h2 : ContinuousAt (fun y : LevelSetSpace f (c - ε) =>
         ‖posPart hk (data.χ.symm y.1)‖ ^ 2) x := by
-      exact ((continuous_norm.continuousAt.comp (continuous_posPart hk).continuousAt).comp h1).pow 2
+      exact ((continuous_norm.continuousAt.comp (CellAttachment.continuous_posPart hk).continuousAt).comp h1).pow 2
     have hf : ContinuousAt (fun y : LevelSetSpace f (c - ε) =>
         (r ^ 2 - ‖posPart hk (data.χ.symm y.1)‖ ^ 2) / 2) x := by
       exact (continuousAt_const.sub h2).div continuousAt_const (by norm_num : (2 : ℝ) ≠ 0)
@@ -12539,7 +12539,7 @@ theorem isOpen_morseChartCoreBallImage {m k : ℕ} (hk : k ≤ m + 1) (c : ℝ)
   let U : Set (MorseModel (m + 1)) :=
     data.χ.source ∩ {y : MorseModel (m + 1) | ‖negPart hk y‖ < data.R / 2}
   have hUopen : IsOpen U :=
-    data.χ.open_source.inter (isOpen_lt (continuous_norm.comp (continuous_negPart hk)) continuous_const)
+    data.χ.open_source.inter (isOpen_lt (continuous_norm.comp (CellAttachment.continuous_negPart hk)) continuous_const)
   have hUsub : U ⊆ data.χ.source := Set.inter_subset_left
   have himg : data.χ '' U = morseChartCoreBallImage hk c data := by
     ext x
@@ -13898,7 +13898,7 @@ theorem contMDiffOn_morseCapRoundedLowerRound {m k : ℕ} (hk : k ≤ m + 1) (c 
       exact (data.χ.continuousOn_invFun z hztgt).continuousAt
         (IsOpen.mem_nhds data.χ.open_target hztgt)
     have hcontNeg : Continuous (fun y : MorseModel (m + 1) => ‖negPart hk y‖ ^ 2) :=
-      (continuous_norm.comp (continuous_negPart hk)).pow 2
+      (continuous_norm.comp (CellAttachment.continuous_negPart hk)).pow 2
     have hcomp : ContinuousAt (fun w : M => ‖negPart hk (data.χ.symm w)‖ ^ 2) z :=
       hcontNeg.continuousAt.comp hcontSymm
     have hpre : (fun w : M => ‖negPart hk (data.χ.symm w)‖ ^ 2) ⁻¹'
@@ -14152,7 +14152,7 @@ theorem contMDiff_morseCapRoundedLowerRoundGlobal {m k : ℕ} (hk : k ≤ m + 1)
       exact (data.χ.continuousOn_invFun z hztgt).continuousAt
         (IsOpen.mem_nhds data.χ.open_target hztgt)
     have hcontNeg : Continuous (fun y : MorseModel (m + 1) => ‖negPart hk y‖ ^ 2) :=
-      (continuous_norm.comp (continuous_negPart hk)).pow 2
+      (continuous_norm.comp (CellAttachment.continuous_negPart hk)).pow 2
     have hcomp : ContinuousAt (fun w : M => ‖negPart hk (data.χ.symm w)‖ ^ 2) z :=
       hcontNeg.continuousAt.comp hcontSymm
     have hpre : (fun w : M => ‖negPart hk (data.χ.symm w)‖ ^ 2) ⁻¹'
@@ -14356,7 +14356,7 @@ theorem contMDiffOn_morseCapRoundedLowerUnround {m k : ℕ} (hk : k ≤ m + 1) (
       exact (data.χ.continuousOn_invFun z hztgt).continuousAt
         (IsOpen.mem_nhds data.χ.open_target hztgt)
     have hcontNeg : Continuous (fun y : MorseModel (m + 1) => ‖negPart hk y‖ ^ 2) :=
-      (continuous_norm.comp (continuous_negPart hk)).pow 2
+      (continuous_norm.comp (CellAttachment.continuous_negPart hk)).pow 2
     have hcomp : ContinuousAt (fun w : M => ‖negPart hk (data.χ.symm w)‖ ^ 2) z :=
       hcontNeg.continuousAt.comp hcontSymm
     have hpre : (fun w : M => ‖negPart hk (data.χ.symm w)‖ ^ 2) ⁻¹'
@@ -15170,7 +15170,7 @@ theorem continuousOn_morseSharpUnionRound {m k : ℕ} (hk : k ≤ m + 1) (c ε r
       exact (data.χ.continuousOn_invFun x hxtgt).continuousAt
         (IsOpen.mem_nhds data.χ.open_target hxtgt)
     have hnormCont : Continuous (fun y : MorseModel (m + 1) => ‖negPart hk y‖) :=
-      continuous_norm.comp (continuous_negPart hk)
+      continuous_norm.comp (CellAttachment.continuous_negPart hk)
     have hcomp : ContinuousAt (fun y : M => ‖negPart hk (data.χ.symm y)‖) x :=
       hnormCont.continuousAt.comp hcontSymm
     have hpre : (fun y : M => ‖negPart hk (data.χ.symm y)‖) ⁻¹' (Set.Iio (data.R / 2)) ∈
@@ -15391,7 +15391,7 @@ theorem continuousOn_morseSharpUnionUnround {m k : ℕ} (hk : k ≤ m + 1) (c ε
         exact (data.χ.continuousOn_invFun x hxtgt).continuousAt
           (IsOpen.mem_nhds data.χ.open_target hxtgt)
       have hnormCont : Continuous (fun y : MorseModel (m + 1) => ‖negPart hk y‖) :=
-        continuous_norm.comp (continuous_negPart hk)
+        continuous_norm.comp (CellAttachment.continuous_negPart hk)
       have hcomp : ContinuousAt (fun y : M => ‖negPart hk (data.χ.symm y)‖) x :=
         hnormCont.continuousAt.comp hcontSymm
       have hpre : (fun y : M => ‖negPart hk (data.χ.symm y)‖) ⁻¹' (Set.Iio (data.R / 2)) ∈
@@ -17470,7 +17470,7 @@ theorem morseRoundedFunction_no_critical_at_level {m k : ℕ} (hk : k ≤ m + 1)
             CellAttachment.modelRoundedFunction hk c ε r δ R₀ R₁ w =
               (fun w : MorseModel (m + 1) => morseNormalForm hk c w + ε) w) (nhds y) := by
           have hcontNorm' : Continuous (fun w : MorseModel (m + 1) => ‖negPart hk w‖) := by
-            simpa [Function.comp_def] using (continuous_norm.comp (continuous_negPart hk))
+            simpa [Function.comp_def] using (continuous_norm.comp (CellAttachment.continuous_negPart hk))
           have hcont : Continuous (fun w : MorseModel (m + 1) => ‖negPart hk w‖ ^ 2) :=
             hcontNorm'.pow 2
           have hopen : IsOpen {w : MorseModel (m + 1) |

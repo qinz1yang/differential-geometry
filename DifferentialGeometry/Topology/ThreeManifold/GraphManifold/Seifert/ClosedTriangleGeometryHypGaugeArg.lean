@@ -130,17 +130,8 @@ theorem gam_eq_neg_arg {Z : ℂ} (hZ : 0 < Z.im + 1) : gam Z = -2 * arg (1 - I *
   rw [arg_eq_arctan_of_re_pos (by rw [hre]; exact hZ), hre, him, neg_div, Real.arctan_neg, gam]
   ring
 
-theorem cay_cayInv {w : ℂ} (hw : w ≠ I) : cay (cayInv w) = w := by
-  have h1 : w - I ≠ 0 := sub_ne_zero.mpr hw
-  unfold cay cayInv
-  have hn : I * ((1 - I * w) / (w - I)) + 1 = 2 * w / (w - I) := by
-    rw [eq_div_iff h1, add_mul, mul_assoc, div_mul_cancel₀ _ h1]
-    linear_combination (-w) * I_sq
-  have hd : (1 - I * w) / (w - I) + I = 2 / (w - I) := by
-    rw [eq_div_iff h1, add_mul, div_mul_cancel₀ _ h1]
-    linear_combination (-1 : ℂ) * I_sq
-  rw [hn, hd, div_div_div_cancel_right₀ h1]
-  ring
+theorem cay_cayInv {w : ℂ} (hw : w ≠ I) : cay (cayInv w) = w :=
+  Complex.cayley_cayleyInv hw
 
 theorem gauge_ratio (v : ModelCoordinates) {Z : ℂ} (hZ : 0 < Z.im) :
     (1 - I * ((Z - hypShiftB v) / hypShiftA v)) * (1 - I * uhp v) =
@@ -204,8 +195,8 @@ theorem gaugeU_eq_hypGauge (v : ModelCoordinates) (hv : v 2 = 0) {Z : ℂ} (hZ :
   linarith only [key]
 
 theorem gauge_eq_hypGauge (v : ModelCoordinates) (hv : v 2 = 0) {w : ℂ} (hw : ‖w‖ < 1) :
-    gauge v w = hypGauge (hb v) w := by
-  rw [gauge, gaugeU_eq_hypGauge v hv (cayInv_im_pos hw), cay_cayInv (ne_I_of_norm_lt hw)]
+    Hyp.gauge v w = hypGauge (hb v) w := by
+  rw [Hyp.gauge, gaugeU_eq_hypGauge v hv (cayInv_im_pos hw), cay_cayInv (ne_I_of_norm_lt hw)]
 
 theorem screwAt_universalSL2_two_centre
     (hm : ConnectionModel.universalSL2.baseCurvature ≤ 0)

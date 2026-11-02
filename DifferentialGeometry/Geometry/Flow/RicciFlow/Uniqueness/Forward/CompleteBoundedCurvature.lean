@@ -1,6 +1,7 @@
 import DifferentialGeometry.Geometry.Curvature.Bounds.RicciOperatorNorm
 import DifferentialGeometry.Geometry.Flow.RicciFlow.Solution.Restriction
 import DifferentialGeometry.Geometry.Flow.RicciFlow.Uniqueness.Forward.Noncompact
+import DifferentialGeometry.Geometry.Curvature.Bounds.RicciQuadraticForm
 
 set_option autoImplicit false
 
@@ -8,8 +9,8 @@ noncomputable section
 
 namespace DifferentialGeometry.RicciFlow
 
-open Bundle Manifold MeasureTheory Set DifferentialGeometry.Tensor0SBundle
-open scoped Manifold Topology ContDiff BigOperators
+open Bundle _root_.Manifold MeasureTheory Set DifferentialGeometry.Tensor0SBundle
+open scoped _root_.Manifold _root_.Topology ContDiff BigOperators
 
 open DifferentialGeometry.Integral.Measure
 open DifferentialGeometry.Geometry.Curvature
@@ -126,52 +127,30 @@ theorem metric_ricci_bound_of_curvature_bound
   have hC_nonneg : 0 ≤ C :=
     mul_nonneg (sq_nonneg _) (Real.sqrt_nonneg _)
   refine ⟨C, rfl, hC_nonneg, fun x v => ?_⟩
-  obtain ⟨basis, hON⟩ :=
-    DifferentialGeometry.Tensor0SBundle.exists_orthonormal_basis (I := I) g x
-  have hinv : MetricInverseInBasis (I := I) g x basis
-      (identityInvMetric (Idx := Fin (Module.finrank Real (TangentSpace I x)))) := by
-    have h := metricInverseInBasis_of_orthonormal (I := I) g basis hON
-    intro i j
-    simpa [identityInvMetric, diagonalInvMetric] using h i j
-  let D := metricCurvatureSections (I := I) (M := M) g
-  have hLower :
-      Rm04LowersRm13At (I := I) g x
-        (metricRm13 (I := I) (M := M) g x)
-        (metricRm04 (I := I) (M := M) g x) :=
-    rm04LowersRm13At_of_realizes
-      (I := I) g (metricCov (I := I) (M := M) g)
-      (metricRm13 (I := I) (M := M) g)
-      (metricRm04 (I := I) (M := M) g)
-      D.rm13Realizes D.rm04Realizes x
-  have htrace : ∀ i j,
-      metricRicciAt (I := I) (M := M) g x
-          (vec2 (I := I) (basis i) (basis j)) =
-        ∑ a, metricRm04At (I := I) (M := M) g x
-          (vec4 (I := I) (basis a) (basis i) (basis j) (basis a)) := by
-    intro i j
-    simpa using
-      (ricci_apply_eq_sum_riemannCurvature_diag_of_orthonormal
-        (I := I) (M := M) g basis
-        (metricRicci (I := I) (M := M) g)
-        (metricRm13 (I := I) (M := M) g)
-        (metricRm04 (I := I) (M := M) g)
-        D.ricciRealizes hLower hON i j)
-  have hunit : ∀ u : TangentSpace I x, g.inner x u u = 1 →
-      |metricRicciAt (I := I) (M := M) g x (vec2 (I := I) u u)| ≤ C := by
-    intro u hu
-    have hraw := ricci_unitQuad_le_of_trace (I := I) g basis hON hinv
-      (metricRicciAt (I := I) (M := M) g x)
-      (metricRm04At (I := I) (M := M) g x) htrace u hu
-    calc
-      _ ≤ (Module.finrank Real (TangentSpace I x) : Real) ^ 2 *
+  have hric := abs_ricciTensor_le_finrank_sq_mul_sqrt_normSq
+    (I := I) (M := M) (g := g) (x := x) v v
+  have hvv : 0 ≤ g.inner x v v :=
+    DifferentialGeometry.metric_inner_self_nonneg g x v
+  have hsqrt : Real.sqrt (normSq0S (I := I) g x 4
+      (metricRm04At (I := I) g x)) ≤ Real.sqrt K := Real.sqrt_le_sqrt (hRm x)
+  calc
+    |metricRicciAt (I := I) g x (vec2 (I := I) v v)| ≤
+        (Module.finrank Real E : Real) ^ 2 *
           Real.sqrt (normSq0S (I := I) g x 4
-            (metricRm04At (I := I) (M := M) g x)) := hraw
-      _ ≤ (Module.finrank Real (TangentSpace I x) : Real) ^ 2 * Real.sqrt K := by
-        exact mul_le_mul_of_nonneg_left (Real.sqrt_le_sqrt (hRm x)) (sq_nonneg _)
-      _ = C := by rfl
-  have hall := tensor02_quadForm_abs_le_of_unit_bound
-    (I := I) g (metricRicciAt (I := I) (M := M) g x) hunit v
-  exact hall
+            (metricRm04At (I := I) g x)) *
+            Real.sqrt (g.inner x v v) * Real.sqrt (g.inner x v v) := hric
+    _ = (Module.finrank Real E : Real) ^ 2 *
+          Real.sqrt (normSq0S (I := I) g x 4
+            (metricRm04At (I := I) g x)) *
+            (Real.sqrt (g.inner x v v) * Real.sqrt (g.inner x v v)) := by ring
+    _ = (Module.finrank Real E : Real) ^ 2 *
+          Real.sqrt (normSq0S (I := I) g x 4
+            (metricRm04At (I := I) g x)) * g.inner x v v := by
+      rw [Real.mul_self_sqrt hvv]
+    _ ≤ (Module.finrank Real E : Real) ^ 2 * Real.sqrt K * g.inner x v v := by
+      apply mul_le_mul_of_nonneg_right _ hvv
+      exact mul_le_mul_of_nonneg_left hsqrt (sq_nonneg _)
+    _ = C * g.inner x v v := rfl
 
 omit [SigmaCompactSpace M] [NoncompactSpace M] in
 theorem ricci_bound_of_curvature_bound

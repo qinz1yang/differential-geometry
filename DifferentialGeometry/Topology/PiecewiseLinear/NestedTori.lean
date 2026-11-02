@@ -12,6 +12,7 @@ import DifferentialGeometry.Topology.FundamentalGroup.Retraction
 import DifferentialGeometry.Topology.Homotopy.ConvexProduct
 import DifferentialGeometry.Topology.PiecewiseLinear.Moise308NestedShell
 import DifferentialGeometry.Topology.PiecewiseLinear.ToroidalShell
+import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.Topology.Manifold.ToroidalShell
 
 open Set Topology
 open scoped ContinuousMap
@@ -249,8 +250,10 @@ theorem not_nullhomotopic_inclusion_of_nested_tori
   have hclosed₂ : IsClosed S₂ := (isCompact_of_isTopologicalSolidTorus hS₂).isClosed
   let i₁₂ : C(S₁, S₂) :=
     ⟨Set.inclusion (h₁₂.trans interior_subset), continuous_inclusion _⟩
+  obtain ⟨φ, hfront, hback⟩ := hshell
   obtain ⟨eShell, heShell⟩ :=
-    homotopyEquiv_inclusion_of_isToroidalShell hclosed₁ hclosed₂ h₁₂ hshell
+    DifferentialGeometry.Topology.homotopyEquiv_inclusion_of_isShell
+      hclosed₁ hclosed₂ h₁₂ φ hfront hback
   obtain ⟨x⟩ := (isConnected_of_isTopologicalSolidTorus hS₁).nonempty.to_subtype
   have hi₁₂ : Function.Injective (FundamentalGroup.map i₁₂ x) :=
     (DifferentialGeometry.Topology.bijective_fundamentalGroup_map_of_homotopyEquiv_leftInverse

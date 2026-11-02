@@ -21,7 +21,7 @@ namespace DifferentialGeometry.RicciFlow.LongTime
 
 universe u
 
-theorem LocalKappaWideFwdSupply.congr {P : OrientedThreeStage.{u}} {g : P.Metric}
+protected theorem LocalKappaWideFwdSupply.congr {P : OrientedThreeStage.{u}} {g : P.Metric}
     {F : DifferentialGeometry.RicciFlow.Surgery.RawSurgery P g} {δ δ' : ℝ → ℝ} {α α' : ℝ → ℝ → ℝ} {nr nr' : ℝ → ℝ}
     (h : LocalKappaWideFwdSupply F δ α nr)
     (hδ : ∀ s, 0 ≤ s → δ s = δ' s) (hα : ∀ A s, 0 ≤ s → α A s = α' A s)

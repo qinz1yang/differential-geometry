@@ -2,6 +2,7 @@ import Mathlib.Analysis.InnerProductSpace.Dual
 import DifferentialGeometry.Geometry.Metric.Euclidean
 import DifferentialGeometry.Geometry.Metric.Product
 import DifferentialGeometry.Geometry.Metric.Pullback.Immersion
+import DifferentialGeometry.Geometry.Exponential.Retraction
 
 noncomputable section
 
@@ -79,9 +80,8 @@ theorem contMDiff_retractionGraph
     (hr : ContMDiffOn 𝓘(ℝ, F) I ∞ r U) :
     ContMDiff 𝓘(ℝ, F) (I.prod 𝓘(ℝ, F)) ∞
       (fun x : U => retractionGraph e r x) := by
-  have hR : ContMDiff 𝓘(ℝ, F) I ∞ (fun x : U => r x) :=
-    hr.comp_contMDiff contMDiff_subtype_val (fun x => x.2)
-  exact hR.prodMk (contMDiff_subtype_val.sub (he.comp hR))
+  have h := retractionGraphMap_contMDiff (I := I) he hr
+  simpa only [retractionGraph, retractionGraphMap] using h
 
 theorem injective_mfderiv_retractionGraph
     {e : M → F} (he : ContMDiff I 𝓘(ℝ, F) ∞ e)
@@ -89,21 +89,9 @@ theorem injective_mfderiv_retractionGraph
     (hr : ContMDiffOn 𝓘(ℝ, F) I ∞ r U) (x : U) :
     Function.Injective (mfderiv 𝓘(ℝ, F) (I.prod 𝓘(ℝ, F))
       (fun x : U => retractionGraph e r x) x) := by
-  let p : M × F → F := fun y => e y.1 + y.2
-  have hp : ContMDiff (I.prod 𝓘(ℝ, F)) 𝓘(ℝ, F) ∞ p :=
-    (he.comp contMDiff_fst).add contMDiff_snd
-  have hG := contMDiff_retractionGraph he hr
-  have hcomp : p ∘ (fun x : U => retractionGraph e r x) = Subtype.val := by
-    funext x
-    change e (r x) + ((x : F) - e (r x)) = x
-    abel
-  have hd := mfderiv_comp x (hp.mdifferentiable (by simp) _) (hG.mdifferentiable (by simp) x)
-  rw [hcomp, mfderiv_subtype_val] at hd
-  intro v w hvw
-  have hv := DFunLike.congr_fun hd v
-  have hw := DFunLike.congr_fun hd w
-  exact hv.trans ((congrArg (mfderiv (I.prod 𝓘(ℝ, F)) 𝓘(ℝ, F) p
-    (retractionGraph e r x)) hvw).trans hw.symm)
+  have h := retractionGraphMap_injective_mfderiv (I := I) he hr x
+  dsimp only [retractionGraph, retractionGraphMap] at h ⊢
+  exact h
 
 end DifferentialGeometry.Geometry.Riemannian
 
@@ -133,6 +121,14 @@ variable {E F H M : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
   [FiniteDimensional ℝ F] [TopologicalSpace H] {I : ModelWithCorners ℝ E H}
   [TopologicalSpace M] [ChartedSpace H M] [IsManifold I ∞ M] [T2Space M]
 
+private theorem retractionMetric_eq_ofRetraction
+    (g : SmoothRiemannianMetric I M)
+    {e : M → F} (he : ContMDiff I 𝓘(ℝ, F) ∞ e)
+    {r : F → M} {U : TopologicalSpace.Opens F}
+    (hr : ContMDiffOn 𝓘(ℝ, F) I ∞ r U) :
+    retractionMetric g he hr = retractionMetricOfRetraction g he hr := by
+  rfl
+
 theorem retractionMetric_inner_map
     (g : SmoothRiemannianMetric I M)
     {e : M → F} (he : ContMDiff I 𝓘(ℝ, F) ∞ e)
@@ -142,50 +138,11 @@ theorem retractionMetric_inner_map
     (p : M) (v w : TangentSpace I p) :
     (retractionMetric g he hr).inner ⟨e p, hEU (mem_range_self p)⟩
       (mfderiv I 𝓘(ℝ, F) e p v) (mfderiv I 𝓘(ℝ, F) e p w) = g.inner p v w := by
-  let j : M → U := fun q => ⟨e q, hEU (mem_range_self q)⟩
-  let G : U → M × F := fun x => retractionGraph e r x
-  have hG : ContMDiff 𝓘(ℝ, F) (I.prod 𝓘(ℝ, F)) ∞ G :=
-    contMDiff_retractionGraph he hr
-  have hcomp : G ∘ j = (fun q : M => (q, (0 : F))) := by
-    funext q
-    apply Prod.ext
-    · change r (e q) = q
-      exact hleft q
-    · change e q - e (r (e q)) = 0
-      rw [hleft q]
-      exact sub_self _
-  have hder := mfderiv_comp p
-      (hG.mdifferentiableAt (by simp))
-      ((MDifferentiableAt.subtypeVal_comp_iff (I := I) (J := 𝓘(ℝ, F)) j p).mp
-        (he.mdifferentiableAt (by simp)))
-  have hder' : mfderiv I (I.prod 𝓘(ℝ, F)) (G ∘ j) p =
-      (mfderiv 𝓘(ℝ, F) (I.prod 𝓘(ℝ, F)) G (j p)).comp
-        (mfderiv I 𝓘(ℝ, F) (fun q => e q) p) := by
-    rw [← mfderiv_subtypeVal_comp j p] at hder
-    exact hder
-  have hpoint (z : TangentSpace I p) :
-      mfderiv 𝓘(ℝ, F) (I.prod 𝓘(ℝ, F)) G (j p)
-        (mfderiv I 𝓘(ℝ, F) (fun q => e q) p z) = (z, 0) := by
-    have hz := DFunLike.congr_fun hder' z
-    rw [hcomp] at hz
-    rw [mfderiv_prod_left] at hz
-    exact hz.symm
-  change (g.prod (euclideanMetric (E := F))).inner (G (j p))
-    (mfderiv 𝓘(ℝ, F) (I.prod 𝓘(ℝ, F)) G (j p)
-      (mfderiv I 𝓘(ℝ, F) e p v))
-    (mfderiv 𝓘(ℝ, F) (I.prod 𝓘(ℝ, F)) G (j p)
-      (mfderiv I 𝓘(ℝ, F) e p w)) = _
-  rw [hpoint v, hpoint w]
-  have hpG : G (j p) = (p, 0) := congrFun hcomp p
-  change (g.prod (euclideanMetric (E := F))).inner (G (j p))
-    (show E × F from (v, 0)) (show E × F from (w, 0)) = _
-  rw [hpG]
-  have hprod := SmoothRiemannianMetric.prod_inner g (euclideanMetric (E := F)) (p, 0)
-    (show TangentSpace (I.prod 𝓘(ℝ, F)) (p, (0 : F)) from (v, 0))
-    (show TangentSpace (I.prod 𝓘(ℝ, F)) (p, (0 : F)) from (w, 0))
-  apply hprod.trans
-  change g.inner p v w + (euclideanMetric (E := F)).inner 0 0 0 = g.inner p v w
-  rw [map_zero, add_zero]
+  obtain ⟨gF, hgF, hmap⟩ :=
+    (exists_isometric_immersion_of_retraction (I := I) he hr).2.2 g hEU hleft
+  subst gF
+  rw [retractionMetric_eq_ofRetraction]
+  exact hmap p v w
 
 theorem retractionMetric_inner_comp
     {E' H' N : Type*} [NormedAddCommGroup E'] [NormedSpace ℝ E']

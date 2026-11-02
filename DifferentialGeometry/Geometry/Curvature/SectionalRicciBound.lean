@@ -1,6 +1,8 @@
 import DifferentialGeometry.Geometry.Comparison.BonnetMyers.LengthBound
 import DifferentialGeometry.Geometry.Comparison.Variation.PerpendicularFrame.Basic
 import DifferentialGeometry.Geometry.Curvature.SectionalOrthonormalization
+import DifferentialGeometry.Geometry.Comparison.RadialHessianLowerBound
+import DifferentialGeometry.Geometry.Comparison.Volume.LocalRicci
 
 noncomputable section
 open Bundle Manifold Set
@@ -68,6 +70,19 @@ theorem ricciBoundedBelow_of_orthonormal_sectional_bound
       apply Finset.sum_congr rfl
       intro i _
       rw [eq_inner_riem, g.symm]
+
+namespace Riemannian
+
+open VolumeComparison
+
+theorem ricciBoundedBelowOn_of_sectionalBoundedBelowAt
+    (g : SmoothRiemannianMetric I M) {S : Set M} {K : ℝ}
+    (hsec : ∀ q ∈ S, SectionalBoundedBelowAt g q K) :
+    ricciBoundedBelowOn g S (((Module.finrank ℝ E - 1 : ℕ) : ℝ) * K) := by
+  intro q hq v
+  exact ricci_lower_of_sectionalBoundedBelowAt g q (hsec q hq) v
+
+end Riemannian
 
 theorem HasPositiveSectionalCurvature.exists_positive_ricci_bound [CompactSpace M]
     {g : SmoothRiemannianMetric I M} (hg : HasPositiveSectionalCurvature g)

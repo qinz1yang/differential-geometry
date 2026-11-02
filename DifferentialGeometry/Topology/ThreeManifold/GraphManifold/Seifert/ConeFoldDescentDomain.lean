@@ -143,11 +143,11 @@ private theorem continuousAt_refl_of_im_pos {z : ℂ} (hz : 0 < z.im) (i : Fin 3
     exact continuousAt_const.add (continuousAt_const.div
       (continuous_conj.continuousAt.sub continuousAt_const) (σ.conj_centre_ne hz))
 
-theorem re_refl_zero (z : ℂ) : (σ.refl 0 z).re = -z.re := by simp [refl]
+theorem re_refl_zero (z : ℂ) : (σ.refl 0 z).re = -z.re := by simp [ConeShape.refl]
 
-theorem im_refl_zero (z : ℂ) : (σ.refl 0 z).im = z.im := by simp [refl]
+theorem im_refl_zero (z : ℂ) : (σ.refl 0 z).im = z.im := by simp [ConeShape.refl]
 
-theorem re_refl_one (z : ℂ) : (σ.refl 1 z).re = 2 * σ.width - z.re := by simp [refl]
+theorem re_refl_one (z : ℂ) : (σ.refl 1 z).re = 2 * σ.width - z.re := by simp [ConeShape.refl]
 
 private theorem vertexOne_circle : (σ.width - σ.centre) ^ 2 + σ.vertexOne.im ^ 2 = 1 / 16 := by
   rw [vertexOne_im]

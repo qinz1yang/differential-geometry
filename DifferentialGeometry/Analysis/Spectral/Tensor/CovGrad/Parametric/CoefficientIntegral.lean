@@ -4,6 +4,7 @@ import Mathlib.Analysis.Calculus.ContDiff.Comp
 import DifferentialGeometry.Analysis.Spectral.Tensor.CovGrad.OperatorField.Calculus.Covariant
 import DifferentialGeometry.Analysis.Spectral.Tensor.CovGrad.UnitModel
 import DifferentialGeometry.Geometry.Connection.MetricCompatibility.Tensor.Lowering
+import DifferentialGeometry.Analysis.Integration.ParametricIntegral
 
 open DifferentialGeometry.Analysis.Spectral
 open DifferentialGeometry.Geometry.Curvature
@@ -67,61 +68,10 @@ private theorem contDiffAt_param_aux :
       (_hSI : Set.uIcc a b ⊆ S) (y₀ : H) (_hy₀ : y₀ ∈ U)
       (_hG : ContDiffOn ℝ ∞ G (U ×ˢ S)),
     ContDiffAt ℝ (n : WithTop ℕ∞) (fun y => ∫ t in a..b, G (y, t)) y₀ := by
-  intro n
-  induction n with
-  | zero =>
-    intro F _ _ _ G U hU a b S hS hSI y₀ hy₀ hG
-    have hGc := hG.continuousOn
-    have hopen : IsOpen (U ×ˢ S) := hU.prod hS
-    rw [show ((0 : ℕ) : WithTop ℕ∞) = 0 from rfl, contDiffAt_zero]
-    refine ⟨U, hU.mem_nhds hy₀, fun y hy => ?_⟩
-    apply ContinuousAt.continuousWithinAt
-    obtain ⟨C, hCbound⟩ := tube_bound G U hU a b S hSI y hy hGc
-    apply intervalIntegral.continuousAt_of_dominated_interval (bound := fun _ => C)
-    · filter_upwards [hU.mem_nhds hy] with y' hy'
-      exact ((slice_continuousOn G U hU S hS hGc y' hy').mono
-        (fun t ht => hSI (Set.uIoc_subset_uIcc ht))).aestronglyMeasurable measurableSet_uIoc
-    · filter_upwards [hCbound] with y' hy' using ae_of_all _ (fun t ht => hy' t ht)
-    · exact intervalIntegrable_const
-    · refine ae_of_all _ (fun t ht => ?_)
-      exact (hGc.continuousAt (hopen.mem_nhds ⟨hy, hSI (Set.uIoc_subset_uIcc ht)⟩)).comp
-        (by fun_prop)
-  | succ k ih =>
-    intro F _ _ _ G U hU a b S hS hSI y₀ hy₀ hG
-    have hopen : IsOpen (U ×ˢ S) := hU.prod hS
-    have hGc := hG.continuousOn
-    set Gp : H × ℝ → (H →L[ℝ] F) := fun p => fderiv ℝ (fun z => G (z, p.2)) p.1 with hGpdef
-    have hGp_cd : ContDiffOn ℝ ∞ Gp (U ×ˢ S) := fderiv_fst_contDiffOn G U hU S hS hG
-    have hGpc := hGp_cd.continuousOn
-    rw [show ((k + 1 : ℕ) : WithTop ℕ∞) = (k : WithTop ℕ∞) + 1 by push_cast; ring,
-      contDiffAt_succ_iff_hasFDerivAt]
-    refine ⟨fun y => ∫ t in a..b, Gp (y, t), ⟨U, hU.mem_nhds hy₀, fun y hy => ?_⟩,
-      ih Gp U hU a b S hS hSI y₀ hy₀ hGp_cd⟩
-    obtain ⟨C, hCbound⟩ := tube_bound Gp U hU a b S hSI y hy hGpc
-    set s : Set H := {y' | ∀ t ∈ Ι a b, ‖Gp (y', t)‖ ≤ C} ∩ U with hsdef
-    have hsnhds : s ∈ 𝓝 y := Filter.inter_mem hCbound (hU.mem_nhds hy)
-    have hsU : s ⊆ U := Set.inter_subset_right
-    have hIcc : (∀ t ∈ Ι a b, t ∈ S) := fun t ht => hSI (Set.uIoc_subset_uIcc ht)
-    apply hasFDerivAt_integral_of_dominated_of_fderiv_le'' (μ := volume)
-      (F := fun y t => G (y, t)) (F' := fun y t => Gp (y, t)) (bound := fun _ => C)
-      (x₀ := y) (s := s) (a := a) (b := b) hsnhds
-      ?_ ?_ ?_ ?_ intervalIntegrable_const ?_
-    · filter_upwards [hU.mem_nhds hy] with y' hy'
-      exact ((slice_continuousOn G U hU S hS hGc y' hy').mono
-        (fun t ht => hSI (Set.uIoc_subset_uIcc ht))).aestronglyMeasurable measurableSet_uIoc
-    · exact ((slice_continuousOn G U hU S hS hGc y hy).mono hSI).intervalIntegrable
-    · exact ((slice_continuousOn Gp U hU S hS hGpc y hy).mono
-        (fun t ht => hSI (Set.uIoc_subset_uIcc ht))).aestronglyMeasurable measurableSet_uIoc
-    · rw [ae_restrict_iff' measurableSet_uIoc]
-      exact ae_of_all _ (fun t ht y' hy' => hy'.1 t ht)
-    · rw [ae_restrict_iff' measurableSet_uIoc]
-      refine ae_of_all _ (fun t ht y' hy' => ?_)
-      have hmem : ((y', t) : H × ℝ) ∈ U ×ˢ S := ⟨hsU hy', hIcc t ht⟩
-      have hgAt : ContDiffAt ℝ ∞ G ((y', t) : H × ℝ) :=
-        hG.contDiffAt (hopen.mem_nhds hmem)
-      have hslice : ContDiffAt ℝ ∞ (fun z => G (z, t)) y' :=
-        hgAt.comp₂ contDiffAt_id contDiffAt_const
-      exact (hslice.differentiableAt (by simp)).hasFDerivAt
+  intro n F _ _ _ G U hU a b S hS hSI y₀ hy₀ hG
+  have _hproper : ProperSpace H := FiniteDimensional.proper ℝ H
+  exact (DifferentialGeometry.Analysis.contDiffOn_intervalIntegral hU hS hSI hG).contDiffAt
+    (hU.mem_nhds hy₀) |>.of_le (by simp)
 
 private theorem contDiffAt_param {F : Type u} [NormedAddCommGroup F] [NormedSpace ℝ F]
     [CompleteSpace F] (G : H × ℝ → F) (U : Set H) (hU : IsOpen U)

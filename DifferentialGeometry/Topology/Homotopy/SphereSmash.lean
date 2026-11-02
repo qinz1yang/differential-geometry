@@ -1,20 +1,440 @@
 import Mathlib.Analysis.Calculus.FDeriv.Basic
 import Mathlib.Data.Fin.VecNotation
 import DifferentialGeometry.Topology.LoopSpace.FreeLoopClass
+import Mathlib.Topology.Compactification.OnePoint.Sphere
 
 noncomputable section
 open Set Filter
 open scoped Topology unitInterval Manifold ContDiff
+
+namespace DifferentialGeometry.Topology
+open DifferentialGeometry.RicciFlow.Surgery.Topology
+
+class PointedSpace (X : Type*) [TopologicalSpace X] where
+  point : X
+
+instance (X : Type*) [TopologicalSpace X] : PointedSpace (OnePoint X) where
+  point := OnePoint.infty
+
+@[simp] theorem pointedSpace_onePoint_point (X : Type*) [TopologicalSpace X] :
+    (PointedSpace.point : OnePoint X) = OnePoint.infty := rfl
+
+def smashWedge (X Y : Type*) [TopologicalSpace X] [TopologicalSpace Y]
+    [PointedSpace X] [PointedSpace Y] : Set (X × Y) :=
+  {p | p.1 = PointedSpace.point ∨ p.2 = PointedSpace.point}
+
+private def smashRel (X Y : Type*) [TopologicalSpace X] [TopologicalSpace Y]
+    [PointedSpace X] [PointedSpace Y] (a b : X × Y) : Prop :=
+  a = b ∨ (a ∈ smashWedge X Y ∧ b ∈ smashWedge X Y)
+
+private theorem smashRel_refl (X Y : Type*) [TopologicalSpace X] [TopologicalSpace Y]
+    [PointedSpace X] [PointedSpace Y] (a : X × Y) : smashRel X Y a a :=
+  Or.inl rfl
+
+private theorem smashRel_symm (X Y : Type*) [TopologicalSpace X] [TopologicalSpace Y]
+    [PointedSpace X] [PointedSpace Y] {a b : X × Y} (h : smashRel X Y a b) :
+    smashRel X Y b a := by
+  rcases h with rfl | h
+  · exact Or.inl rfl
+  · exact Or.inr ⟨h.2, h.1⟩
+
+private theorem smashRel_trans (X Y : Type*) [TopologicalSpace X] [TopologicalSpace Y]
+    [PointedSpace X] [PointedSpace Y] {a b c : X × Y}
+    (hab : smashRel X Y a b) (hbc : smashRel X Y b c) : smashRel X Y a c := by
+  rcases hab with rfl | hab
+  · exact hbc
+  rcases hbc with rfl | hbc
+  · exact Or.inr hab
+  · exact Or.inr ⟨hab.1, hbc.2⟩
+
+private def smashSetoid (X Y : Type*) [TopologicalSpace X] [TopologicalSpace Y]
+    [PointedSpace X] [PointedSpace Y] : Setoid (X × Y) where
+  r := smashRel X Y
+  iseqv := ⟨smashRel_refl X Y, fun h => smashRel_symm X Y h,
+    fun h1 h2 => smashRel_trans X Y h1 h2⟩
+
+def SmashProduct (X Y : Type*) [TopologicalSpace X] [TopologicalSpace Y]
+    [PointedSpace X] [PointedSpace Y] : Type _ :=
+  Quotient (smashSetoid X Y)
+
+instance (X Y : Type*) [TopologicalSpace X] [TopologicalSpace Y]
+    [PointedSpace X] [PointedSpace Y] : TopologicalSpace (SmashProduct X Y) :=
+  inferInstanceAs (TopologicalSpace (Quotient (smashSetoid X Y)))
+
+instance (X Y : Type*) [TopologicalSpace X] [TopologicalSpace Y]
+    [PointedSpace X] [PointedSpace Y] [CompactSpace X] [CompactSpace Y] :
+    CompactSpace (SmashProduct X Y) :=
+  inferInstanceAs (CompactSpace (Quotient (smashSetoid X Y)))
+
+def smashMk (X Y : Type*) [TopologicalSpace X] [TopologicalSpace Y]
+    [PointedSpace X] [PointedSpace Y] : C(X × Y, SmashProduct X Y) :=
+  ⟨Quotient.mk _, continuous_quotient_mk'⟩
+
+theorem smashMk_eq (X Y : Type*) [TopologicalSpace X] [TopologicalSpace Y]
+    [PointedSpace X] [PointedSpace Y] {p q : X × Y}
+    (h : p = q ∨ (p ∈ smashWedge X Y ∧ q ∈ smashWedge X Y)) :
+    smashMk X Y p = smashMk X Y q :=
+  Quotient.sound h
+
+variable {A B : Type*} [TopologicalSpace A] [TopologicalSpace B]
+  [T2Space A] [T2Space B] [WeaklyLocallyCompactSpace A] [WeaklyLocallyCompactSpace B]
+  [Inhabited A] [Inhabited B]
+
+private def pointVal (X : Type*) [TopologicalSpace X] [Inhabited X] (x : OnePoint X) : X :=
+  x.elim default id
+
+private theorem continuousAt_pointVal (X : Type*) [TopologicalSpace X] [Inhabited X]
+    (x : X) : ContinuousAt (pointVal X) (↑x) := by
+  rw [OnePoint.continuousAt_coe]
+  exact continuousAt_id
+
+private def onePointProdMap : OnePoint A × OnePoint B → OnePoint (A × B) :=
+  fun p => p.1.elim OnePoint.infty (fun a => p.2.elim OnePoint.infty (fun b => ↑(a, b)))
+
+omit [T2Space A] [T2Space B] [WeaklyLocallyCompactSpace A] [WeaklyLocallyCompactSpace B] [Inhabited A] [Inhabited B] in
+private theorem eventually_finite_left {x : OnePoint A} (hx : x ≠ OnePoint.infty) (y : OnePoint B) :
+    ∀ᶠ p : OnePoint A × OnePoint B in 𝓝 (x, y), p.1 ≠ OnePoint.infty := by
+  have hopen : IsOpen ({OnePoint.infty}ᶜ : Set (OnePoint A)) :=
+    isOpen_compl_iff.mpr (OnePoint.isClosed_infty (X := A))
+  have hpre : IsOpen (Prod.fst ⁻¹' ({OnePoint.infty}ᶜ : Set (OnePoint A))) :=
+    hopen.preimage (continuous_fst : Continuous (Prod.fst : OnePoint A × OnePoint B → OnePoint A))
+  exact hpre.mem_nhds (by simpa using hx)
+
+omit [T2Space A] [T2Space B] [WeaklyLocallyCompactSpace A] [WeaklyLocallyCompactSpace B] [Inhabited A] [Inhabited B] in
+private theorem eventually_finite_right (x : OnePoint A) {y : OnePoint B} (hy : y ≠ OnePoint.infty) :
+    ∀ᶠ p : OnePoint A × OnePoint B in 𝓝 (x, y), p.2 ≠ OnePoint.infty := by
+  have hopen : IsOpen ({OnePoint.infty}ᶜ : Set (OnePoint B)) :=
+    isOpen_compl_iff.mpr (OnePoint.isClosed_infty (X := B))
+  have hpre : IsOpen (Prod.snd ⁻¹' ({OnePoint.infty}ᶜ : Set (OnePoint B))) :=
+    hopen.preimage (continuous_snd : Continuous (Prod.snd : OnePoint A × OnePoint B → OnePoint B))
+  exact hpre.mem_nhds (by simpa using hy)
+
+omit [TopologicalSpace A] [TopologicalSpace B] [T2Space A] [T2Space B] [WeaklyLocallyCompactSpace A] [WeaklyLocallyCompactSpace B] in
+private theorem onePointProdMap_mem_left (s : Set (A × B)) {p1 : OnePoint A} {p2 : OnePoint B}
+    (hp1 : p1 ∈ ((↑) '' (Prod.fst '' s)ᶜ ∪ {OnePoint.infty} : Set (OnePoint A))) :
+    onePointProdMap (p1, p2) ∈ ((↑) '' sᶜ ∪ {OnePoint.infty} : Set (OnePoint (A × B))) := by
+  simp only [onePointProdMap]
+  rcases eq_or_ne p1 OnePoint.infty with rfl | hp1'
+  · simp
+  · obtain ⟨a, ha⟩ := OnePoint.ne_infty_iff_exists.mp hp1'
+    rw [← ha]
+    have ha' : a ∉ Prod.fst '' s := by
+      rcases hp1 with ⟨x, hx, hxa⟩ | hinf
+      · have hxa' : (↑x : OnePoint A) = ↑a := hxa.trans ha.symm
+        rw [OnePoint.coe_eq_coe] at hxa'
+        rw [hxa'] at hx
+        exact hx
+      · rw [Set.mem_singleton_iff] at hinf
+        exact (hp1' hinf).elim
+    rcases eq_or_ne p2 OnePoint.infty with rfl | hp2'
+    · simp
+    · obtain ⟨b, hb⟩ := OnePoint.ne_infty_iff_exists.mp hp2'
+      rw [← hb]
+      apply Or.inl
+      exact ⟨(a, b), by
+        intro hmem
+        exact ha' ⟨(a, b), hmem, rfl⟩, rfl⟩
+
+omit [TopologicalSpace A] [TopologicalSpace B] [T2Space A] [T2Space B] [WeaklyLocallyCompactSpace A] [WeaklyLocallyCompactSpace B] in
+private theorem onePointProdMap_mem_right (s : Set (A × B)) {p1 : OnePoint A} {p2 : OnePoint B}
+    (hp2 : p2 ∈ ((↑) '' (Prod.snd '' s)ᶜ ∪ {OnePoint.infty} : Set (OnePoint B))) :
+    onePointProdMap (p1, p2) ∈ ((↑) '' sᶜ ∪ {OnePoint.infty} : Set (OnePoint (A × B))) := by
+  simp only [onePointProdMap]
+  rcases eq_or_ne p1 OnePoint.infty with rfl | hp1'
+  · simp
+  · obtain ⟨a, ha⟩ := OnePoint.ne_infty_iff_exists.mp hp1'
+    rw [← ha]
+    rcases eq_or_ne p2 OnePoint.infty with rfl | hp2'
+    · simp
+    · obtain ⟨b, hb⟩ := OnePoint.ne_infty_iff_exists.mp hp2'
+      rw [← hb]
+      have hb' : b ∉ Prod.snd '' s := by
+        rcases hp2 with ⟨x, hx, hxb⟩ | hinf
+        · have hxb' : (↑x : OnePoint B) = ↑b := hxb.trans hb.symm
+          rw [OnePoint.coe_eq_coe] at hxb'
+          rw [hxb'] at hx
+          exact hx
+        · rw [Set.mem_singleton_iff] at hinf
+          exact (hp2' hinf).elim
+      apply Or.inl
+      exact ⟨(a, b), by
+        intro hmem
+        exact hb' ⟨(a, b), hmem, rfl⟩, rfl⟩
+
+omit [WeaklyLocallyCompactSpace A] [WeaklyLocallyCompactSpace B] in
+private theorem continuous_onePointProdMap : Continuous (onePointProdMap (A := A) (B := B)) := by
+  rw [continuous_iff_continuousAt]
+  rintro ⟨x, y⟩
+  induction x using OnePoint.rec with
+  | infty =>
+    induction y using OnePoint.rec with
+    | infty =>
+      change Tendsto onePointProdMap (𝓝 ((OnePoint.infty : OnePoint A), (OnePoint.infty : OnePoint B)))
+        (𝓝 (OnePoint.infty : OnePoint (A × B)))
+      rw [OnePoint.hasBasis_nhds_infty.tendsto_right_iff]
+      intro s hs
+      have hfstc : IsCompact (Prod.fst '' s) := hs.2.image continuous_fst
+      have hfstcl : IsClosed (Prod.fst '' s) := hfstc.isClosed
+      have hnb : ((↑) '' (Prod.fst '' s)ᶜ ∪ {OnePoint.infty} : Set (OnePoint A)) ∈ 𝓝 (OnePoint.infty : OnePoint A) :=
+        OnePoint.hasBasis_nhds_infty.mem_iff.mpr
+          ⟨Prod.fst '' s, ⟨hfstcl, hfstc⟩, subset_rfl⟩
+      have hprod : ((↑) '' (Prod.fst '' s)ᶜ ∪ {OnePoint.infty} : Set (OnePoint A)) ×ˢ
+          (univ : Set (OnePoint B)) ∈ 𝓝 ((OnePoint.infty : OnePoint A), (OnePoint.infty : OnePoint B)) := by
+        rw [nhds_prod_eq]
+        exact prod_mem_prod hnb univ_mem
+      exact mem_of_superset hprod fun p hp => onePointProdMap_mem_left s hp.1
+    | coe b =>
+      change Tendsto onePointProdMap (𝓝 ((OnePoint.infty : OnePoint A), (↑b : OnePoint B)))
+        (𝓝 (OnePoint.infty : OnePoint (A × B)))
+      rw [OnePoint.hasBasis_nhds_infty.tendsto_right_iff]
+      intro s hs
+      have hfstc : IsCompact (Prod.fst '' s) := hs.2.image continuous_fst
+      have hfstcl : IsClosed (Prod.fst '' s) := hfstc.isClosed
+      have hnb : ((↑) '' (Prod.fst '' s)ᶜ ∪ {OnePoint.infty} : Set (OnePoint A)) ∈ 𝓝 (OnePoint.infty : OnePoint A) :=
+        OnePoint.hasBasis_nhds_infty.mem_iff.mpr
+          ⟨Prod.fst '' s, ⟨hfstcl, hfstc⟩, subset_rfl⟩
+      have hprod : ((↑) '' (Prod.fst '' s)ᶜ ∪ {OnePoint.infty} : Set (OnePoint A)) ×ˢ
+          (univ : Set (OnePoint B)) ∈ 𝓝 ((OnePoint.infty : OnePoint A), (↑b : OnePoint B)) := by
+        rw [nhds_prod_eq]
+        exact prod_mem_prod hnb univ_mem
+      exact mem_of_superset hprod fun p hp => onePointProdMap_mem_left s hp.1
+  | coe a =>
+    induction y using OnePoint.rec with
+    | infty =>
+      change Tendsto onePointProdMap (𝓝 ((↑a : OnePoint A), (OnePoint.infty : OnePoint B)))
+        (𝓝 (OnePoint.infty : OnePoint (A × B)))
+      rw [OnePoint.hasBasis_nhds_infty.tendsto_right_iff]
+      intro s hs
+      have hsndc : IsCompact (Prod.snd '' s) := hs.2.image continuous_snd
+      have hsndcl : IsClosed (Prod.snd '' s) := hsndc.isClosed
+      have hnb : ((↑) '' (Prod.snd '' s)ᶜ ∪ {OnePoint.infty} : Set (OnePoint B)) ∈ 𝓝 (OnePoint.infty : OnePoint B) :=
+        OnePoint.hasBasis_nhds_infty.mem_iff.mpr
+          ⟨Prod.snd '' s, ⟨hsndcl, hsndc⟩, subset_rfl⟩
+      have hprod : (univ : Set (OnePoint A)) ×ˢ
+          ((↑) '' (Prod.snd '' s)ᶜ ∪ {OnePoint.infty} : Set (OnePoint B)) ∈
+          𝓝 ((↑a : OnePoint A), (OnePoint.infty : OnePoint B)) := by
+        rw [nhds_prod_eq]
+        exact prod_mem_prod univ_mem hnb
+      exact mem_of_superset hprod fun p hp => onePointProdMap_mem_right s hp.2
+    | coe b =>
+      change Tendsto onePointProdMap (𝓝 ((↑a : OnePoint A), (↑b : OnePoint B)))
+        (𝓝 (↑(a, b) : OnePoint (A × B)))
+      have hfin : Tendsto (fun p : OnePoint A × OnePoint B =>
+          (pointVal A p.1, pointVal B p.2)) (𝓝 ((↑a : OnePoint A), (↑b : OnePoint B)))
+          (𝓝 (a, b)) :=
+        (continuousAt_pointVal A a).prodMap' (continuousAt_pointVal B b)
+      have hsome : Tendsto (fun q : A × B => (↑q : OnePoint (A × B))) (𝓝 (a, b))
+          (𝓝 (↑(a, b) : OnePoint (A × B))) := OnePoint.continuous_coe.continuousAt
+      have hcomp := hsome.comp hfin
+      refine hcomp.congr' ?_
+      filter_upwards [eventually_finite_left (A := A) (B := B) (x := (↑a))
+          (OnePoint.coe_ne_infty a) (y := (↑b)),
+        eventually_finite_right (A := A) (B := B) (x := (↑a)) (y := (↑b))
+          (OnePoint.coe_ne_infty b)] with p hp1 hp2
+      simp only [Function.comp_apply, onePointProdMap]
+      cases h1 : p.1 with
+      | infty => exact absurd h1 hp1
+      | coe a' =>
+        cases h2 : p.2 with
+        | infty => exact absurd h2 hp2
+        | coe b' => simp [pointVal]
+
+omit [T2Space A] [T2Space B] [WeaklyLocallyCompactSpace A] [WeaklyLocallyCompactSpace B] [Inhabited A] [Inhabited B] in
+private theorem onePointProdMap_of_mem_wedge {p : OnePoint A × OnePoint B}
+    (hp : p ∈ smashWedge (OnePoint A) (OnePoint B)) : onePointProdMap p = OnePoint.infty := by
+  rcases p with ⟨p1, p2⟩
+  rcases hp with h1 | h2
+  · cases p1 with
+    | infty => rfl
+    | coe a => exact absurd h1 (by simp)
+  · cases p1 with
+    | infty => rfl
+    | coe a =>
+      cases p2 with
+      | infty => rfl
+      | coe b => exact absurd h2 (by simp)
+
+omit [T2Space A] [T2Space B] [WeaklyLocallyCompactSpace A] [WeaklyLocallyCompactSpace B] in
+private theorem onePointProdMap_of_not_mem_wedge {p : OnePoint A × OnePoint B}
+    (hp : p ∉ smashWedge (OnePoint A) (OnePoint B)) :
+    onePointProdMap p = ↑(pointVal A p.1, pointVal B p.2) := by
+  rcases p with ⟨p1, p2⟩
+  have h1 : p1 ≠ OnePoint.infty := fun h => hp (Or.inl h)
+  have h2 : p2 ≠ OnePoint.infty := fun h => hp (Or.inr h)
+  cases p1 with
+  | infty => exact absurd rfl h1
+  | coe a =>
+    cases p2 with
+    | infty => exact absurd rfl h2
+    | coe b => simp [onePointProdMap, pointVal]
+
+omit [T2Space A] [T2Space B] [WeaklyLocallyCompactSpace A] [WeaklyLocallyCompactSpace B] in
+private theorem eq_pointVal_of_not_mem_wedge {p : OnePoint A × OnePoint B}
+    (hp : p ∉ smashWedge (OnePoint A) (OnePoint B)) :
+    p = ((↑(pointVal A p.1) : OnePoint A), (↑(pointVal B p.2) : OnePoint B)) := by
+  rcases p with ⟨p1, p2⟩
+  have h1 : p1 ≠ OnePoint.infty := fun h => hp (Or.inl h)
+  have h2 : p2 ≠ OnePoint.infty := fun h => hp (Or.inr h)
+  cases p1 with
+  | infty => exact absurd rfl h1
+  | coe a =>
+    cases p2 with
+    | infty => exact absurd rfl h2
+    | coe b => simp [pointVal]
+
+private def onePointSmashToProd : SmashProduct (OnePoint A) (OnePoint B) → OnePoint (A × B) :=
+  Quotient.lift onePointProdMap (by
+    intro p q hpq
+    rcases hpq with rfl | ⟨hp, hq⟩
+    · rfl
+    · rw [onePointProdMap_of_mem_wedge hp, onePointProdMap_of_mem_wedge hq])
+
+omit [WeaklyLocallyCompactSpace A] [WeaklyLocallyCompactSpace B] in
+private theorem continuous_onePointSmashToProd : Continuous (onePointSmashToProd (A := A) (B := B)) :=
+  continuous_onePointProdMap.quotient_lift _
+
+omit [T2Space A] [T2Space B] [WeaklyLocallyCompactSpace A] [WeaklyLocallyCompactSpace B] in
+private theorem onePointSmashToProd_injective :
+    Function.Injective (onePointSmashToProd (A := A) (B := B)) := by
+  intro x y hxy
+  induction x using Quotient.inductionOn with
+  | h p =>
+    induction y using Quotient.inductionOn with
+    | h q =>
+      change onePointProdMap p = onePointProdMap q at hxy
+      by_cases hp : p ∈ smashWedge (OnePoint A) (OnePoint B)
+      · by_cases hq : q ∈ smashWedge (OnePoint A) (OnePoint B)
+        · exact Quotient.sound (Or.inr ⟨hp, hq⟩)
+        · rw [onePointProdMap_of_mem_wedge hp, onePointProdMap_of_not_mem_wedge hq] at hxy
+          exact absurd hxy (by simp)
+      · by_cases hq : q ∈ smashWedge (OnePoint A) (OnePoint B)
+        · rw [onePointProdMap_of_not_mem_wedge hp, onePointProdMap_of_mem_wedge hq] at hxy
+          exact absurd hxy.symm (by simp)
+        · rw [onePointProdMap_of_not_mem_wedge hp, onePointProdMap_of_not_mem_wedge hq] at hxy
+          have hpair : (pointVal A p.1, pointVal B p.2) =
+              (pointVal A q.1, pointVal B q.2) := OnePoint.coe_eq_coe.mp hxy
+          have hpair' : ((↑(pointVal A p.1) : OnePoint A), (↑(pointVal B p.2) : OnePoint B)) =
+              ((↑(pointVal A q.1) : OnePoint A), (↑(pointVal B q.2) : OnePoint B)) := by
+            rw [Prod.mk.injEq] at hpair ⊢
+            exact ⟨congrArg some hpair.1, congrArg some hpair.2⟩
+          rw [eq_pointVal_of_not_mem_wedge hp, eq_pointVal_of_not_mem_wedge hq]
+          exact Quotient.sound (Or.inl hpair')
+
+omit [T2Space A] [T2Space B] [WeaklyLocallyCompactSpace A] [WeaklyLocallyCompactSpace B] [Inhabited A] [Inhabited B] in
+private theorem onePointSmashToProd_surjective :
+    Function.Surjective (onePointSmashToProd (A := A) (B := B)) := by
+  intro z
+  induction z using OnePoint.rec with
+  | infty => exact ⟨Quotient.mk _ (OnePoint.infty, OnePoint.infty), onePointProdMap_of_mem_wedge (Or.inl rfl)⟩
+  | coe p =>
+    exact ⟨Quotient.mk _ ((↑p.1 : OnePoint A), (↑p.2 : OnePoint B)), rfl⟩
+
+def onePointSmashProdHomeomorph :
+    SmashProduct (OnePoint A) (OnePoint B) ≃ₜ OnePoint (A × B) :=
+  Continuous.homeoOfEquivCompactToT2
+    (f := Equiv.ofBijective onePointSmashToProd
+      ⟨onePointSmashToProd_injective, onePointSmashToProd_surjective⟩)
+    continuous_onePointSmashToProd
+
+section Congr
+
+variable {X X' Y Y' : Type*} [TopologicalSpace X] [TopologicalSpace X']
+  [TopologicalSpace Y] [TopologicalSpace Y']
+  [PointedSpace X] [PointedSpace X'] [PointedSpace Y] [PointedSpace Y']
+
+private def smashMap (e : C(X, X')) (f : C(Y, Y'))
+    (he : e PointedSpace.point = PointedSpace.point)
+    (hf : f PointedSpace.point = PointedSpace.point) :
+    C(SmashProduct X Y, SmashProduct X' Y') :=
+  ⟨Quotient.lift (fun p => smashMk X' Y' (e p.1, f p.2)) (by
+      intro p q hpq
+      rcases hpq with rfl | ⟨hp, hq⟩
+      · rfl
+      · apply smashMk_eq
+        right
+        constructor
+        · rcases hp with h | h
+          · left; rw [h]; exact he
+          · right; rw [h]; exact hf
+        · rcases hq with h | h
+          · left; rw [h]; exact he
+          · right; rw [h]; exact hf), by
+    have hcont : Continuous fun p : X × Y => smashMk X' Y' (e p.1, f p.2) :=
+      (smashMk X' Y').continuous.comp
+        ((e.continuous.comp continuous_fst).prodMk (f.continuous.comp continuous_snd))
+    exact hcont.quotient_lift _⟩
+
+def smashCongr (e : X ≃ₜ X') (f : Y ≃ₜ Y')
+    (he : e PointedSpace.point = PointedSpace.point)
+    (hf : f PointedSpace.point = PointedSpace.point) :
+    SmashProduct X Y ≃ₜ SmashProduct X' Y' where
+  toFun := smashMap ⟨e, e.continuous⟩ ⟨f, f.continuous⟩ he hf
+  invFun := smashMap ⟨e.symm, e.symm.continuous⟩ ⟨f.symm, f.symm.continuous⟩
+    (by rw [← he]; exact e.symm_apply_apply _)
+    (by rw [← hf]; exact f.symm_apply_apply _)
+  left_inv x := by
+    induction x using Quotient.inductionOn with
+    | h p =>
+      apply Quotient.sound
+      left
+      exact Prod.ext (e.symm_apply_apply p.1) (f.symm_apply_apply p.2)
+  right_inv x := by
+    induction x using Quotient.inductionOn with
+    | h p =>
+      apply Quotient.sound
+      left
+      exact Prod.ext (e.apply_symm_apply p.1) (f.apply_symm_apply p.2)
+  continuous_toFun := (smashMap ⟨e, e.continuous⟩ ⟨f, f.continuous⟩ he hf).continuous
+  continuous_invFun :=
+    (smashMap ⟨e.symm, e.symm.continuous⟩ ⟨f.symm, f.symm.continuous⟩ _ _).continuous
+
+end Congr
+
+noncomputable def sphereBase (m : ℕ) : Sphere m :=
+  (onePointEquivSphereOfFinrankEq (V := EuclideanSpace ℝ (Fin m)) (ι := Fin (m + 1))
+    (by simp)) OnePoint.infty
+
+noncomputable instance pointedSphere (m : ℕ) : PointedSpace (Sphere m) where
+  point := sphereBase m
+
+noncomputable def sphereOnePointHomeomorph (m : ℕ) :
+    Sphere m ≃ₜ OnePoint (EuclideanSpace ℝ (Fin m)) :=
+  (onePointEquivSphereOfFinrankEq (V := EuclideanSpace ℝ (Fin m)) (ι := Fin (m + 1))
+    (by simp)).symm
+
+theorem sphereOnePointHomeomorph_point (m : ℕ) :
+    sphereOnePointHomeomorph m (PointedSpace.point : Sphere m) = OnePoint.infty := by
+  change (onePointEquivSphereOfFinrankEq (V := EuclideanSpace ℝ (Fin m)) (ι := Fin (m + 1))
+    (by simp)).symm
+      ((onePointEquivSphereOfFinrankEq (V := EuclideanSpace ℝ (Fin m)) (ι := Fin (m + 1))
+        (by simp)) OnePoint.infty) = OnePoint.infty
+  exact Homeomorph.symm_apply_apply _ _
+
+theorem sphere_smash_sphere_homeomorph (m n : ℕ) :
+    Nonempty (SmashProduct (Sphere m) (Sphere n) ≃ₜ Sphere (m + n)) := by
+  refine ⟨?_⟩
+  exact (smashCongr (sphereOnePointHomeomorph m) (sphereOnePointHomeomorph n)
+      (sphereOnePointHomeomorph_point m) (sphereOnePointHomeomorph_point n)).trans
+    ((onePointSmashProdHomeomorph (A := EuclideanSpace ℝ (Fin m))
+        (B := EuclideanSpace ℝ (Fin n))).trans
+      ((Homeomorph.onePointCongr
+          (EuclideanSpace.finAddEquivProd (𝕜 := ℝ) (n := m) (m := n)).toHomeomorph.symm).trans
+        (onePointEquivSphereOfFinrankEq (V := EuclideanSpace ℝ (Fin (m + n)))
+          (ι := Fin (m + n + 1)) (by simp))))
+
+
+end DifferentialGeometry.Topology
+
 namespace DifferentialGeometry.RicciFlow.Surgery.Topology
 
 private def smashSphereNorth : Sphere 2 :=
   ⟨EuclideanSpace.single 2 1, by
     simp [Sphere, PiLp.norm_single]⟩
 
-def sphereCircleWedge : Set (Sphere 2 × Circle) :=
+def sphereCircleWedge : Set (Sphere 2 × Topology.Circle) :=
   {p | p.1 = smashSphereNorth ∨ p.2 = 0}
 
-def sphereCircleSmashSetoid : Setoid (Sphere 2 × Circle) where
+def sphereCircleSmashSetoid : Setoid (Sphere 2 × Topology.Circle) where
   r a b := a = b ∨ (a ∈ sphereCircleWedge ∧ b ∈ sphereCircleWedge)
   iseqv := by
     constructor
@@ -33,14 +453,14 @@ def sphereCircleSmashSetoid : Setoid (Sphere 2 × Circle) where
 
 abbrev SphereCircleSmash := Quotient sphereCircleSmashSetoid
 
-def sphereCircleSmashQuotient : C(Sphere 2 × Circle, SphereCircleSmash) :=
+def sphereCircleSmashQuotient : C(Sphere 2 × Topology.Circle, SphereCircleSmash) :=
   ⟨Quotient.mk _, continuous_quotient_mk'⟩
 
 def sphereCircleSmashBase : SphereCircleSmash :=
   sphereCircleSmashQuotient (smashSphereNorth, 0)
 
-def cubeSphereCircleParameter : C(I^(Fin 3), Sphere 2 × Circle) where
-  toFun z := (sphereCubeParameter ![z 0, z 1], ((z 2 : ℝ) : Circle))
+def cubeSphereCircleParameter : C(I^(Fin 3), Sphere 2 × Topology.Circle) where
+  toFun z := (sphereCubeParameter ![z 0, z 1], ((z 2 : ℝ) : Topology.Circle))
   continuous_toFun := by
     apply Continuous.prodMk
     · exact sphereCubeParameter.continuous.comp (by fun_prop)
@@ -901,12 +1321,12 @@ private lemma sp_threeParameter_fiber (a b : I^(Fin 3)) :
     · rfl
     · rw [sp_threeCubeParameter_eq_north a ha, sp_threeCubeParameter_eq_north b hb]
 
-private lemma sp_mem_wedge_iff (p : Sphere 2 × Circle) :
+private lemma sp_mem_wedge_iff (p : Sphere 2 × Topology.Circle) :
     p ∈ sphereCircleWedge ↔ p.1 = smashSphereNorth ∨ p.2 = 0 := by
   simp only [sphereCircleWedge, Set.mem_ofPred_eq]
 
 private lemma sp_circle_coe_eq_zero_iff {t : ℝ} (h0 : 0 ≤ t) (h1 : t ≤ 1) :
-    (t : Circle) = 0 ↔ t = 0 ∨ t = 1 := by
+    (t : Topology.Circle) = 0 ↔ t = 0 ∨ t = 1 := by
   constructor
   · intro h
     by_cases ht : t = 1
@@ -915,22 +1335,22 @@ private lemma sp_circle_coe_eq_zero_iff {t : ℝ} (h0 : 0 ≤ t) (h1 : t ≤ 1) 
       have hmem : t ∈ Ico (0 : ℝ) 1 := ⟨h0, lt_of_le_of_ne h1 ht⟩
       exact (AddCircle.coe_eq_zero_iff_of_mem_Ico (p := (1 : ℝ)) hmem).mp h
   · rintro (rfl | rfl)
-    · exact (AddCircle.coe_zero (p := (1 : ℝ)) : ((0 : ℝ) : Circle) = 0)
-    · exact (AddCircle.coe_period (p := (1 : ℝ)) : ((1 : ℝ) : Circle) = 0)
+    · exact (AddCircle.coe_zero (p := (1 : ℝ)) : ((0 : ℝ) : Topology.Circle) = 0)
+    · exact (AddCircle.coe_period (p := (1 : ℝ)) : ((1 : ℝ) : Topology.Circle) = 0)
 
 private lemma sp_circle_coe_inj {t s : ℝ} (ht : t ∈ Icc 0 1) (hs : s ∈ Icc 0 1)
-    (h : (t : Circle) = (s : Circle)) :
+    (h : (t : Topology.Circle) = (s : Topology.Circle)) :
     t = s ∨ (t = 0 ∧ s = 1) ∨ (t = 1 ∧ s = 0) := by
   by_cases ht1 : t = 1
   · subst ht1
-    have hper : ((1 : ℝ) : Circle) = 0 := AddCircle.coe_period (p := (1 : ℝ))
+    have hper : ((1 : ℝ) : Topology.Circle) = 0 := AddCircle.coe_period (p := (1 : ℝ))
     rw [hper] at h
     rcases (sp_circle_coe_eq_zero_iff hs.1 hs.2).mp h.symm with h' | h'
     · exact Or.inr (Or.inr ⟨rfl, h'⟩)
     · exact Or.inl h'.symm
   · by_cases hs1 : s = 1
     · subst hs1
-      have hper : ((1 : ℝ) : Circle) = 0 := AddCircle.coe_period (p := (1 : ℝ))
+      have hper : ((1 : ℝ) : Topology.Circle) = 0 := AddCircle.coe_period (p := (1 : ℝ))
       rw [hper] at h
       rcases (sp_circle_coe_eq_zero_iff ht.1 ht.2).mp h with h' | h'
       · exact Or.inr (Or.inl ⟨h', rfl⟩)
@@ -953,19 +1373,19 @@ private lemma sp_smash_boundary_wedge (z : I^(Fin 3)) (hz : z ∈ Cube.boundary 
     rw [h2, h3]
     exact sphereCubeVector_eq_north_of_mem_boundary _ h
   · right
-    change ((z 2 : ℝ) : Circle) = 0
+    change ((z 2 : ℝ) : Topology.Circle) = 0
     rw [h]
-    exact (AddCircle.coe_zero (p := (1 : ℝ)) : ((0 : ℝ) : Circle) = 0)
+    exact (AddCircle.coe_zero (p := (1 : ℝ)) : ((0 : ℝ) : Topology.Circle) = 0)
   · right
-    change ((z 2 : ℝ) : Circle) = 0
+    change ((z 2 : ℝ) : Topology.Circle) = 0
     rw [h]
-    exact (AddCircle.coe_period (p := (1 : ℝ)) : ((1 : ℝ) : Circle) = 0)
+    exact (AddCircle.coe_period (p := (1 : ℝ)) : ((1 : ℝ) : Topology.Circle) = 0)
 
 private lemma sp_smash_boundary_eq (z w : I^(Fin 3)) (hz : z ∈ Cube.boundary (Fin 3))
     (hw : w ∈ Cube.boundary (Fin 3)) : smashCubeParameter z = smashCubeParameter w := by
-  have h1 : (cubeSphereCircleParameter z : Sphere 2 × Circle) ∈ sphereCircleWedge :=
+  have h1 : (cubeSphereCircleParameter z : Sphere 2 × Topology.Circle) ∈ sphereCircleWedge :=
     sp_smash_boundary_wedge z hz
-  have h2 : (cubeSphereCircleParameter w : Sphere 2 × Circle) ∈ sphereCircleWedge :=
+  have h2 : (cubeSphereCircleParameter w : Sphere 2 × Topology.Circle) ∈ sphereCircleWedge :=
     sp_smash_boundary_wedge w hw
   have h3 : Quotient.mk sphereCircleSmashSetoid (cubeSphereCircleParameter z) =
       Quotient.mk sphereCircleSmashSetoid (cubeSphereCircleParameter w) :=
@@ -986,7 +1406,7 @@ private lemma sp_smash_fiber (a b : I^(Fin 3)) :
     rcases h' with heq | ⟨hwa, hwb⟩
     · have h1 : sphereCubeParameter ![a 0, a 1] = sphereCubeParameter ![b 0, b 1] :=
         congrArg Prod.fst heq
-      have h2 : ((a 2 : ℝ) : Circle) = ((b 2 : ℝ) : Circle) := congrArg Prod.snd heq
+      have h2 : ((a 2 : ℝ) : Topology.Circle) = ((b 2 : ℝ) : Topology.Circle) := congrArg Prod.snd heq
       have hv : sphereCubeVector ![a 0, a 1] = sphereCubeVector ![b 0, b 1] := by
         have hh := congrArg (fun y : Sphere 2 => (y : ThreeSpace)) h1
         have h4 : ((sphereCubeParameter ![a 0, a 1] : Sphere 2) : ThreeSpace) =
@@ -1050,7 +1470,7 @@ private lemma sp_smash_rep (y : SphereCircleSmash) :
       refine Prod.ext ?_ ?_
       · change sphereCubeParameter ![z 0, z 1] = x.1
         rw [hpair, hz]
-      · change ((tt : I) : Circle) = x.2
+      · change ((tt : I) : Topology.Circle) = x.2
         rw [htt]
         exact htc
     rw [← hx]
@@ -1082,7 +1502,7 @@ theorem exists_unique_standardSmashHomeomorph :
     refine Prod.ext ?_ ?_
     · change sphereCubeParameter ![z 0, z 1] = p
       rw [hpair, hz]
-    · change ((tt : I) : Circle) = c
+    · change ((tt : I) : Topology.Circle) = c
       rw [htt]
       exact htc
   have h₁ : Topology.IsQuotientMap smashCubeParameter := by

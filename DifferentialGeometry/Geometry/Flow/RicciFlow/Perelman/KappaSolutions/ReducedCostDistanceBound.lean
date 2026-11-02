@@ -2,6 +2,7 @@ import Mathlib.Analysis.SpecialFunctions.Integrals.Basic
 import Mathlib.MeasureTheory.Integral.IntervalIntegral.Basic
 import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.KappaSolutions.ReducedCostDistanceGrowth
 import DifferentialGeometry.Geometry.Neck.ModelWitness
+import DifferentialGeometry.Analysis.Calculus.WeightedDerivativeBound
 
 set_option autoImplicit false
 noncomputable section
@@ -227,8 +228,6 @@ theorem reducedCostDistanceEikonal_of_distanceGrowth
     h hF hdim x a b htau hle hfar
   let U : ℝ → ℝ := fun s => (Real.sqrt tau)⁻¹ *
     (riemannianEDistOf (F.S.base.metric (-(tau * s))) (gamma₁ s) (gamma₂ s)).toReal
-  have hftc : (∫ s in (0 : ℝ)..1, speed s) = U 1 - U 0 :=
-    intervalIntegral.integral_eq_sub_of_hasDerivAt_of_le (by norm_num) hcont hderiv hint
   have hU0 : U 0 = 0 := by
     dsimp only [U]
     rw [mul_zero, neg_zero, h0₁, h0₂, riemannianEDistOf_self, ENNReal.toReal_zero, mul_zero]
@@ -236,24 +235,55 @@ theorem reducedCostDistanceEikonal_of_distanceGrowth
       (riemannianEDistOf (F.S.base.metric (-tau)) a b).toReal := by
     dsimp only [U]
     rw [mul_one, h1₁, h1₂]
-  have hnormsq : U 1 ≤ ∫ s in (0 : ℝ)..1, |speed s| := by
-    have hval : U 1 = ∫ s in (0 : ℝ)..1, speed s := by rw [hftc, hU0, sub_zero]
-    rw [hval]
-    calc (∫ s in (0 : ℝ)..1, speed s) ≤ |∫ s in (0 : ℝ)..1, speed s| := le_abs_self _
-      _ ≤ ∫ s in (0 : ℝ)..1, |speed s| :=
-          intervalIntegral.norm_integral_le_integral_norm (μ := volume)
-            (f := speed) (a := 0) (b := 1) (by norm_num : (0 : ℝ) ≤ 1)
-  have hmono : (∫ s in (0 : ℝ)..1, |speed s|) ≤
+  have hcoef : 4 + 2 * ((Module.finrank ℝ E : ℝ) - 1) + Real.sqrt 3 =
+      8 + Real.sqrt 3 := by
+    rw [hdim]
+    norm_num
+  have hle : |U 1 - U 0| ≤
       ∫ s in (0 : ℝ)..1,
         ((4 + 2 * ((Module.finrank ℝ E : ℝ) - 1) + Real.sqrt 3) * s ^ (-(3 / 4) : ℝ) +
           4 * Real.sqrt 3 * s ^ (-(1 / 4) : ℝ) + 3 * s ^ ((1 / 4) : ℝ)) *
           Real.sqrt (redLength F.S 0 x b tau + 1) +
         Real.sqrt 3 * s ^ (-(3 / 4) : ℝ) *
           Real.sqrt (redLength F.S 0 x a tau + 1) :=
-    intervalIntegral.integral_mono_on_of_le_Ioo (μ := volume) (a := 0) (b := 1)
-      (by norm_num) hint.abs intervalIntegrable_reducedCostDistanceGrowthIntegrand
+    DifferentialGeometry.Analysis.WeightedDerivativeBound.abs_sub_le_integral_of_abs_deriv_le
+      hcont hderiv hint intervalIntegrable_reducedCostDistanceGrowthIntegrand
       (fun s hs => hbound s ⟨hs.1, hs.2.le⟩)
-  simpa only [hU1] using hnormsq.trans hmono
+  have hUle : U 1 ≤
+      ∫ s in (0 : ℝ)..1,
+        ((4 + 2 * ((Module.finrank ℝ E : ℝ) - 1) + Real.sqrt 3) * s ^ (-(3 / 4) : ℝ) +
+          4 * Real.sqrt 3 * s ^ (-(1 / 4) : ℝ) + 3 * s ^ ((1 / 4) : ℝ)) *
+          Real.sqrt (redLength F.S 0 x b tau + 1) +
+        Real.sqrt 3 * s ^ (-(3 / 4) : ℝ) *
+          Real.sqrt (redLength F.S 0 x a tau + 1) := by
+    calc U 1 = U 1 - U 0 := by rw [hU0, sub_zero]
+      _ ≤ |U 1 - U 0| := le_abs_self _
+      _ ≤ _ := hle
+  have hIntEq :
+      (∫ s in (0 : ℝ)..1,
+        ((4 + 2 * ((Module.finrank ℝ E : ℝ) - 1) + Real.sqrt 3) * s ^ (-(3 / 4) : ℝ) +
+          4 * Real.sqrt 3 * s ^ (-(1 / 4) : ℝ) + 3 * s ^ ((1 / 4) : ℝ)) *
+          Real.sqrt (redLength F.S 0 x b tau + 1) +
+        Real.sqrt 3 * s ^ (-(3 / 4) : ℝ) *
+          Real.sqrt (redLength F.S 0 x a tau + 1)) =
+      growthMajor * Real.sqrt (redLength F.S 0 x b tau + 1) +
+        growthMinor * Real.sqrt (redLength F.S 0 x a tau + 1) := by
+    rw [show (fun s : ℝ =>
+        ((4 + 2 * ((Module.finrank ℝ E : ℝ) - 1) + Real.sqrt 3) * s ^ (-(3 / 4) : ℝ) +
+          4 * Real.sqrt 3 * s ^ (-(1 / 4) : ℝ) + 3 * s ^ ((1 / 4) : ℝ)) *
+          Real.sqrt (redLength F.S 0 x b tau + 1) +
+        Real.sqrt 3 * s ^ (-(3 / 4) : ℝ) *
+          Real.sqrt (redLength F.S 0 x a tau + 1)) =
+        fun s : ℝ =>
+        ((8 + Real.sqrt 3) * s ^ (-(3 / 4) : ℝ) +
+          4 * Real.sqrt 3 * s ^ (-(1 / 4) : ℝ) + 3 * s ^ ((1 / 4) : ℝ)) *
+          Real.sqrt (redLength F.S 0 x b tau + 1) +
+        Real.sqrt 3 * s ^ (-(3 / 4) : ℝ) *
+          Real.sqrt (redLength F.S 0 x a tau + 1) by
+      funext s
+      rw [hcoef]]
+    exact integral_growthIntegrand_dimThree
+  simpa only [hU1, hIntEq] using hUle
 
 private theorem scalar_nonneg_of_ancient {kappa : ℝ} (hF : IsAncientKappaSolution kappa F)
     {tau : ℝ} :

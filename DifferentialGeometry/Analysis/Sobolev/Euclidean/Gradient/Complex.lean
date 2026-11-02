@@ -4,6 +4,7 @@ import Mathlib.MeasureTheory.Measure.Lebesgue.EqHaar
 import Mathlib.MeasureTheory.Function.LpSpace.Complete
 import DifferentialGeometry.Analysis.Integration.Measure.EuclideanPlane
 import DifferentialGeometry.Analysis.Sobolev.Euclidean.Gradient.Columns
+import DifferentialGeometry.Analysis.Sobolev.Euclidean.CoordinateTransition.LinearIsometry
 
 noncomputable section
 
@@ -14,48 +15,65 @@ namespace DifferentialGeometry.Analysis.Sobolev.Euclidean
 
 local notation "V" => EuclideanSpace ℝ (Fin 2)
 
+private theorem exists_restrict_lp_columns_closedBall
+    {F : Type*} [NormedAddCommGroup F] [NormedSpace ℝ F]
+    {Ω : Set V} {b : ℝ} (hball : Metric.closedBall (0 : V) b ⊆ Ω)
+    {D : Fin 2 → ℕ → ℂ → F} {G : Fin 2 → ℂ → F}
+    {B : Fin 2 → ℕ →
+      Lp F 2 (volume.restrict (Complex.orthonormalBasisOneI.repr ⁻¹' Ω))}
+    {B₀ : Fin 2 →
+      Lp F 2 (volume.restrict (Complex.orthonormalBasisOneI.repr ⁻¹' Ω))}
+    (hB : ∀ j n, (B j n : ℂ → F) =ᵐ[volume.restrict
+      (Complex.orthonormalBasisOneI.repr ⁻¹' Ω)] D j n)
+    (hB₀ : ∀ j, (B₀ j : ℂ → F) =ᵐ[volume.restrict
+      (Complex.orthonormalBasisOneI.repr ⁻¹' Ω)] G j)
+    (hweak : ∀ j (L : Lp F 2
+        (volume.restrict (Complex.orthonormalBasisOneI.repr ⁻¹' Ω)) →L[ℝ] ℝ),
+      Tendsto (fun n => L (B j n)) atTop (𝓝 (L (B₀ j)))) :
+    ∃ (C : Fin 2 → ℕ →
+        Lp F 2 (volume.restrict (Metric.closedBall (0 : ℂ) b)))
+      (C₀ : Fin 2 →
+        Lp F 2 (volume.restrict (Metric.closedBall (0 : ℂ) b))),
+      (∀ j n, (C j n : ℂ → F) =ᵐ[
+        volume.restrict (Metric.closedBall (0 : ℂ) b)] D j n) ∧
+      (∀ j, (C₀ j : ℂ → F) =ᵐ[
+        volume.restrict (Metric.closedBall (0 : ℂ) b)] G j) ∧
+      ∀ j (L : Lp F 2 (volume.restrict (Metric.closedBall (0 : ℂ) b)) →L[ℝ] ℝ),
+        Tendsto (fun n => L (C j n)) atTop (𝓝 (L (C₀ j))) := by
+  classical
+  let T : ℂ ≃ₗᵢ[ℝ] V := Complex.orthonormalBasisOneI.repr
+  have hsub : Metric.closedBall (0 : ℂ) b ⊆ T ⁻¹' Ω := by
+    intro z hz
+    rw [Set.mem_preimage]
+    apply hball
+    rw [Metric.mem_closedBall] at hz ⊢
+    simpa only [T, dist_zero_right, LinearIsometryEquiv.norm_map] using hz
+  let hle : volume.restrict (Metric.closedBall (0 : ℂ) b) ≤
+      (1 : ℝ≥0∞) • volume.restrict (T ⁻¹' Ω) :=
+    by simpa only [one_smul] using Measure.restrict_mono_set volume hsub
+  let R : Lp F 2 (volume.restrict (T ⁻¹' Ω)) →L[ℝ]
+      Lp F 2 (volume.restrict (Metric.closedBall (0 : ℂ) b)) :=
+    Lp.LpToLpOfMeasureLeSMul (E := F) (p := 2)
+      (by simp : (1 : ℝ≥0∞) ≠ ∞) hle
+  have hR (X : Lp F 2 (volume.restrict (T ⁻¹' Ω))) :
+      (R X : ℂ → F) =ᵐ[volume.restrict (Metric.closedBall (0 : ℂ) b)] X :=
+    Lp.coeFn_LpToLpOfMeasureLeSMul (E := F) (p := 2)
+      (by simp : (1 : ℝ≥0∞) ≠ ∞) hle X
+  refine ⟨fun j n => R (B j n), fun j => R (B₀ j), ?_, ?_, ?_⟩
+  · intro j n
+    filter_upwards [hR (B j n),
+      ae_mono (Measure.restrict_mono_set volume hsub) (hB j n)] with z hz hb
+    exact hz.trans hb
+  · intro j
+    filter_upwards [hR (B₀ j),
+      ae_mono (Measure.restrict_mono_set volume hsub) (hB₀ j)] with z hz hb
+    exact hz.trans hb
+  · intro j L
+    exact hweak j (L.comp R)
+
 section Normed
 
 variable {F : Type*} [NormedAddCommGroup F] [NormedSpace ℝ F]
-
-private def complexColumnRestriction {Ω : Set V} {b : ℝ}
-    (hball : Metric.closedBall (0 : V) b ⊆ Ω) :
-    Lp F 2 (volume.restrict Ω) →L[ℝ]
-      Lp F 2 (volume.restrict (Metric.closedBall (0 : ℂ) b)) :=
-  (Lp.compMeasurePreservingₗᵢ ℝ Complex.orthonormalBasisOneI.repr
-    (measurePreserving_complex_plane_repr_closedBall b)).toContinuousLinearMap.comp
-    (Lp.LpToLpOfMeasureLeSMul (E := F) (p := 2)
-      (by simp : (1 : ℝ≥0∞) ≠ ∞)
-      (by simpa only [one_smul] using Measure.restrict_mono_set volume hball))
-
-private theorem complexColumnRestriction_coeFn {Ω : Set V} {b : ℝ}
-    (hball : Metric.closedBall (0 : V) b ⊆ Ω) (A : Lp F 2 (volume.restrict Ω)) :
-    (complexColumnRestriction hball A : ℂ → F) =ᵐ[
-      volume.restrict (Metric.closedBall (0 : ℂ) b)]
-      (fun z => A (Complex.orthonormalBasisOneI.repr z)) := by
-  let hle : volume.restrict (Metric.closedBall (0 : V) b) ≤ (1 : ℝ≥0∞) • volume.restrict Ω :=
-    by simpa only [one_smul] using Measure.restrict_mono_set volume hball
-  let R : Lp F 2 (volume.restrict Ω) →L[ℝ]
-      Lp F 2 (volume.restrict (Metric.closedBall (0 : V) b)) :=
-    Lp.LpToLpOfMeasureLeSMul (by simp : (1 : ℝ≥0∞) ≠ ∞) hle
-  have hR : (R A : V → F) =ᵐ[volume.restrict (Metric.closedBall (0 : V) b)] A :=
-    Lp.coeFn_LpToLpOfMeasureLeSMul (by simp : (1 : ℝ≥0∞) ≠ ∞) hle A
-  have hcomp := Lp.coeFn_compMeasurePreserving (R A)
-    (measurePreserving_complex_plane_repr_closedBall b)
-  have hrep := (measurePreserving_complex_plane_repr_closedBall b).quasiMeasurePreserving.ae hR
-  exact hcomp.trans hrep
-
-private theorem fderiv_comp_plane_repr_symm
-    (U : ℂ → F) (z : ℂ) (j : Fin 2) :
-    fderiv ℝ (U ∘ Complex.orthonormalBasisOneI.repr.symm)
-      (Complex.orthonormalBasisOneI.repr z) (EuclideanSpace.single j 1) =
-      fderiv ℝ U z (Complex.orthonormalBasisOneI j) := by
-  erw [Complex.orthonormalBasisOneI.repr.symm.toContinuousLinearEquiv.comp_right_fderiv]
-  simp only [ContinuousLinearMap.comp_apply, LinearIsometryEquiv.coe_coe'',
-    OrthonormalBasis.repr_symm_single]
-  change fderiv ℝ U (Complex.orthonormalBasisOneI.repr.symm
-    (Complex.orthonormalBasisOneI.repr z)) (Complex.orthonormalBasisOneI j) = _
-  rw [LinearIsometryEquiv.symm_apply_apply]
 
 theorem exists_complex_lp_columns_of_tendsto_dual
     {Ω : Set V} {b : ℝ} (hball : Metric.closedBall (0 : V) b ⊆ Ω)
@@ -76,20 +94,50 @@ theorem exists_complex_lp_columns_of_tendsto_dual
         (fun z => G j (Complex.orthonormalBasisOneI.repr z))) ∧
       ∀ j (L : Lp F 2 (volume.restrict (Metric.closedBall (0 : ℂ) b)) →L[ℝ] ℝ),
         Tendsto (fun n => L (B j n)) atTop (𝓝 (L (B₀ j))) := by
-  let T := complexColumnRestriction (F := F) hball
-  refine ⟨fun j n => T (A j n), fun j => T (A₀ j), ?_, ?_, ?_⟩
-  · intro j n
-    have hsource := ae_mono (Measure.restrict_mono_set volume hball) (hA j n)
-    have hpull :=
-      (measurePreserving_complex_plane_repr_closedBall b).quasiMeasurePreserving.ae hsource
-    filter_upwards [complexColumnRestriction_coeFn hball (A j n), hpull] with z hz hs
-    exact hz.trans (hs.trans (fderiv_comp_plane_repr_symm (U n) z j))
-  · intro j
-    have hsource := ae_mono (Measure.restrict_mono_set volume hball) (hA₀ j)
-    exact (complexColumnRestriction_coeFn hball (A₀ j)).trans
-      ((measurePreserving_complex_plane_repr_closedBall b).quasiMeasurePreserving.ae hsource)
-  · intro j L
-    exact hweak j (L.comp T)
+  classical
+  let T : ℂ ≃ₗᵢ[ℝ] V := Complex.orthonormalBasisOneI.repr
+  let f : ℕ → V → F := fun n => U n ∘ T.symm
+  have hTb : ∀ j : Fin 2,
+      T (Complex.orthonormalBasisOneI j) =
+        (EuclideanSpace.basisFun (Fin 2) ℝ) j := by
+    intro j
+    simpa only [EuclideanSpace.basisFun_apply] using
+      Complex.orthonormalBasisOneI.repr_self j
+  have hA' : ∀ j n, (A j n : V → F) =ᵐ[volume.restrict Ω]
+      (fun x => fderiv ℝ (f n) x
+        ((EuclideanSpace.basisFun (Fin 2) ℝ) j)) := by
+    intro j n
+    simpa only [f, T, EuclideanSpace.basisFun_apply] using hA j n
+  obtain ⟨B, B₀, hB, hB₀, hweakB⟩ :=
+    exists_lp_columns_comp_linearIsometry
+      (E := ℂ) (E' := V) (F := F)
+      (b := Complex.orthonormalBasisOneI)
+      (b' := EuclideanSpace.basisFun (Fin 2) ℝ)
+      (f := f) (A := A) (A₀ := A₀)
+      T hTb hA' hweak
+  have hcomp (n : ℕ) : f n ∘ T = U n := by
+    funext z
+    simp only [f, T, Function.comp_apply, LinearIsometryEquiv.symm_apply_apply]
+  have hB' : ∀ j n, (B j n : ℂ → F) =ᵐ[
+      volume.restrict (T ⁻¹' Ω)] (fun z => fderiv ℝ (U n) z
+        (Complex.orthonormalBasisOneI j)) := by
+    intro j n
+    simpa only [hcomp n] using hB j n
+  have hT : MeasurePreserving T volume volume :=
+    LinearIsometryEquiv.measurePreserving T
+  have hTΩ : MeasurePreserving T (volume.restrict (T ⁻¹' Ω))
+      (volume.restrict Ω) :=
+    hT.restrict_preimage_emb T.toHomeomorph.measurableEmbedding Ω
+  have hB₀' : ∀ j, (B₀ j : ℂ → F) =ᵐ[volume.restrict (T ⁻¹' Ω)]
+      (fun z => G j (T z)) := by
+    intro j
+    have hpull := hTΩ.quasiMeasurePreserving.ae (hA₀ j)
+    filter_upwards [hB₀ j, hpull] with z hz hg
+    exact hz.trans hg
+  exact exists_restrict_lp_columns_closedBall
+    (D := fun j n z => fderiv ℝ (U n) z (Complex.orthonormalBasisOneI j))
+    (G := fun j z => G j (T z))
+    hball hB' hB₀' hweakB
 
 end Normed
 
@@ -118,14 +166,39 @@ theorem exists_complex_lp_gradient_columns_of_tendsto_inner
           (fun i => (hv i).weakGrad (Complex.orthonormalBasisOneI.repr z) j))) ∧
       ∀ j (L : Lp F 2 (volume.restrict (Metric.closedBall (0 : ℂ) b)) →L[ℝ] ℝ),
         Tendsto (fun n => L (B j n)) atTop (𝓝 (L (B₀ j))) := by
-  have hf (n : ℕ) : LipschitzWith (K n)
-      (U n ∘ Complex.orthonormalBasisOneI.repr.symm) := by
-    simpa only [mul_one] using
-      (hU n).comp Complex.orthonormalBasisOneI.repr.symm.isometry.lipschitzWith
-  obtain ⟨A, A₀, hA, hA₀, hAw⟩ := exists_lp_gradient_columns_of_tendsto_inner
-    (fun n => U n ∘ Complex.orthonormalBasisOneI.repr.symm) v hs hv K hf hrep hweak
-  exact exists_complex_lp_columns_of_tendsto_dual hball U
-    (fun j x => WithLp.toLp 2 (fun i => (hv i).weakGrad x j)) A A₀ hA hA₀ hAw
+  classical
+  let T : ℂ ≃ₗᵢ[ℝ] V := Complex.orthonormalBasisOneI.repr
+  let f : ℕ → V → F := fun n => U n ∘ T.symm
+  have hTb : ∀ j : Fin 2,
+      T (Complex.orthonormalBasisOneI j) = EuclideanSpace.single j 1 :=
+    fun j => Complex.orthonormalBasisOneI.repr_self j
+  have hLip : ∀ n, LipschitzWith (K n) (f n) := by
+    intro n
+    simpa only [f, mul_one] using
+      (hU n).comp T.symm.isometry.lipschitzWith
+  obtain ⟨B, B₀, hB, hB₀, hweakB⟩ :=
+    exists_lp_gradient_columns_comp_linearIsometry
+      (E := ℂ) (ι := ι)
+      (b := Complex.orthonormalBasisOneI)
+      (f := f) (v := v)
+      T hTb K hs hv hLip hrep hweak
+  have hcomp (n : ℕ) : f n ∘ T = U n := by
+    funext z
+    simp only [f, T, Function.comp_apply, LinearIsometryEquiv.symm_apply_apply]
+  have hB' : ∀ j n, (B j n : ℂ → F) =ᵐ[volume.restrict (T ⁻¹' Ω)]
+      (fun z => fderiv ℝ (U n) z (Complex.orthonormalBasisOneI j)) := by
+    intro j n
+    simpa only [hcomp n] using hB j n
+  have hB₀' : ∀ j, (B₀ j : ℂ → F) =ᵐ[volume.restrict (T ⁻¹' Ω)]
+      (fun z => WithLp.toLp 2
+        (fun i => (hv i).weakGrad (T z) j)) := by
+    intro j
+    simpa only [T] using hB₀ j
+  exact exists_restrict_lp_columns_closedBall
+    (D := fun j n z => fderiv ℝ (U n) z (Complex.orthonormalBasisOneI j))
+    (G := fun j z => WithLp.toLp 2
+      (fun i => (hv i).weakGrad (T z) j))
+    hball hB' hB₀' hweakB
 
 end DifferentialGeometry.Analysis.Sobolev.Euclidean
 
@@ -153,6 +226,7 @@ theorem exists_complex_lp_columns_tendsto_of_tendsto_eLpNorm
       (∀ j n, (B j n : ℂ → F) =ᵐ[volume.restrict (Metric.closedBall (0 : ℂ) b)]
         (fun z => fderiv ℝ (U n) z (Complex.orthonormalBasisOneI j))) ∧
       ∀ j, Tendsto (B j) atTop (𝓝 (B₀ j)) := by
+  classical
   borelize F
   let μ : Measure ℂ := volume.restrict (Metric.closedBall (0 : ℂ) b)
   let : IsFiniteMeasure μ :=
@@ -165,16 +239,19 @@ theorem exists_complex_lp_columns_tendsto_of_tendsto_eLpNorm
       ((K n : ℝ) * ‖Complex.orthonormalBasisOneI j‖)
     exact Eventually.of_forall fun z => ((fderiv ℝ (U n) z).le_opNorm _).trans
       (mul_le_mul_of_nonneg_right (norm_fderiv_le_of_lipschitz ℝ (hU n)) (norm_nonneg _))
-  let B (j : Fin 2) (n : ℕ) : Lp F 2 μ := (hD j n).toLp (D j n)
-  have hB (j : Fin 2) (n : ℕ) : (B j n : ℂ → F) =ᵐ[μ] D j n := (hD j n).coeFn_toLp
-  refine ⟨B, hB, fun j => ?_⟩
-  apply (Lp.tendsto_Lp_iff_tendsto_eLpNorm' (B j) (B₀ j)).mpr
-  have h := hstrong j
-  rw [restrict_ball_eq_restrict_closedBall_complex b] at h
-  have heq (n : ℕ) : eLpNorm (⇑(B j n) - ⇑(B₀ j)) 2 μ =
-      eLpNorm (fun z => D j n z - G j z) 2 μ :=
-    eLpNorm_congr_ae ((hB j n).sub (hB₀ j))
-  simpa only [heq] using h
+  let A (j : Fin 2) (n : ℕ) : Lp F 2 μ := (hD j n).toLp (D j n)
+  have hA (j : Fin 2) (n : ℕ) : (A j n : ℂ → F) =ᵐ[μ] D j n :=
+    (hD j n).coeFn_toLp
+  have hstrong' (j : Fin 2) : Tendsto (fun n => eLpNorm
+      (fun z => D j n z - G j z) 2 μ) atTop (𝓝 0) := by
+    have h := hstrong j
+    rw [restrict_ball_eq_restrict_closedBall_complex b] at h
+    exact h
+  refine ⟨A, ?_, ?_⟩
+  · intro j n
+    simpa only [D] using hA j n
+  · intro j
+    exact tendsto_lp_of_tendsto_eLpNorm (hA j) (hB₀ j) (hstrong' j)
 
 end DifferentialGeometry.Analysis.Sobolev.Euclidean
 

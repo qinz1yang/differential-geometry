@@ -1,6 +1,7 @@
 import Mathlib.LinearAlgebra.Finsupp.LinearCombination
 import DifferentialGeometry.Geometry.Exponential.Flat.EuclideanAxis
 import DifferentialGeometry.Geometry.Thurston.FlatCircleDesc
+import DifferentialGeometry.Topology.Covering.LatticeCovector
 
 set_option autoImplicit false
 
@@ -86,87 +87,7 @@ theorem exists_cyclicAffine_integerCovector
       (∀ γ : G, ∀ v : V, ell (γ.val.linearIsometryEquiv v) = ell v) ∧
       (∀ γ : G, ∃ m : ℤ, ell (γ.val 0) = m) ∧
       ∀ v ∈ affineTranslationModule G, ∃ m : ℤ, ell v = m := by
-  classical
-  let instFintype : Fintype ι := Fintype.ofFinite ι
-  let A := g.val.linearIsometryEquiv
-  obtain ⟨x, q, hx, hq⟩ := exists_affineAxis_point g.val
-  have hq0 : q ≠ 0 := by
-    intro heq
-    exact hfree x (by simpa [heq] using hx)
-  obtain ⟨i, hi⟩ : ∃ i, b.coord i q ≠ 0 := by
-    by_contra! hzero
-    apply hq0
-    apply b.repr.injective
-    ext i
-    simpa [Basis.coord_apply] using hzero i
-  let ell0 := cyclicCoordinate b i A p
-  have hinv (v : V) : ell0 (A v) = ell0 v :=
-    cyclicCoordinate_invariant b i A p horder v
-  have hlin (γ : G) (v : V) : ell0 (γ.val.linearIsometryEquiv v) = ell0 v := by
-    obtain ⟨k, hk⟩ := hcyclic γ
-    rw [hk]
-    exact invariant_zpow ell0 A hinv k v
-  have hpq (k : ℕ) : (A ^ k) q = q := by
-    induction k with
-    | zero => rfl
-    | succ k ih => rw [pow_succ']; change A ((A ^ k) q) = q; rw [ih]; exact hq
-  have heq : ell0 q = (p : ℝ) * b.coord i q := by
-    rw [cyclicCoordinate_apply]
-    simp_rw [hpq]
-    simp
-  have hp0 : (p : ℝ) ≠ 0 := by exact_mod_cast hp.ne'
-  have he0 : ell0 q ≠ 0 := by rw [heq]; exact mul_ne_zero hp0 hi
-  have hint (v : V) (hv : v ∈ affineTranslationModule G) :
-      ∃ m : ℤ, ell0 v = m := by
-    have hmem (k : ℕ) : (A ^ k) v ∈ affineTranslationModule G := by
-      induction k with
-      | zero => exact hv
-      | succ k ih =>
-        rw [pow_succ']
-        exact affineTranslationModule_linear_mem G g ih
-    choose m hm using fun k : Fin p =>
-      basis_coord_integer b i (hb.symm ▸ hmem k.val)
-    refine ⟨∑ k : Fin p, m k, ?_⟩
-    rw [cyclicCoordinate_apply, ← Fin.sum_univ_eq_sum_range]
-    simp_rw [hm]
-    norm_cast
-  have hpow (γ : G) : (γ.val ^ p).linearIsometryEquiv = 1 := by
-    change affineLinearHom (γ.val ^ p) = 1
-    rw [map_pow]
-    change γ.val.linearIsometryEquiv ^ p = 1
-    obtain ⟨k, hk⟩ := hcyclic γ
-    rw [hk, ← zpow_natCast, ← zpow_mul, Int.mul_comm, zpow_mul, zpow_natCast, horder]
-    simp
-  have htrans (γ : G) : (γ.val ^ p) 0 ∈ affineTranslationModule G := by
-    change AffineIsometryEquiv.constVAdd ℝ V ((γ.val ^ p) 0) ∈ G
-    have he : AffineIsometryEquiv.constVAdd ℝ V ((γ.val ^ p) 0) = γ.val ^ p := by
-      ext v
-      change (γ.val ^ p) 0 + v = (γ.val ^ p) v
-      have hv := affineIsometry_apply (γ.val ^ p) v
-      rw [hpow] at hv
-      simpa [add_comm] using hv.symm
-    rw [he]
-    exact G.pow_mem γ.property p
-  let ell : V →L[ℝ] ℝ := (p : ℝ) • ell0
-  refine ⟨ell, ?_, ?_, ?_, ?_⟩
-  · apply LinearMap.surjective_iff_ne_zero.mpr
-    intro hzero
-    have hz : ell q = 0 := congrArg (fun f : V →ₗ[ℝ] ℝ => f q) hzero
-    exact (mul_ne_zero hp0 he0) hz
-  · intro γ v
-    change (p : ℝ) * ell0 (γ.val.linearIsometryEquiv v) = (p : ℝ) * ell0 v
-    rw [hlin]
-  · intro γ
-    obtain ⟨m, hm⟩ := hint _ (htrans γ)
-    refine ⟨m, ?_⟩
-    change (p : ℝ) * ell0 (γ.val 0) = m
-    exact (affine_power_coordinate ell0 γ.val (hlin γ) p).symm.trans hm
-  · intro v hv
-    obtain ⟨m, hm⟩ := hint v hv
-    refine ⟨(p : ℤ) * m, ?_⟩
-    change (p : ℝ) * ell0 v = _
-    rw [hm]
-    norm_cast
+  exact DifferentialGeometry.Topology.Covering.exists_invariant_integer_covector G b hb g hfree p hp horder hcyclic
 
 end DifferentialGeometry.Geometry.FlatSurface
 
@@ -191,7 +112,8 @@ theorem exists_circleSubmersion_of_cyclicAffineCover (W : CompactCarrier)
       (∀ z, Surjective (mfderiv W.model (𝓡 1) F z)) ∧
       ∀ x, F (p x) = AddCircle.diffeomorphCircle (ell x : AddCircle (1 : ℝ)) := by
   obtain ⟨ell, hel, hlin, hint, _hlat⟩ :=
-    Geometry.FlatSurface.exists_cyclicAffine_integerCovector G b hb g hfree n hn horder hcyclic
+    DifferentialGeometry.Topology.Covering.exists_invariant_integer_covector
+      G b hb g hfree n hn horder hcyclic
   obtain ⟨F, hF, hFs, hFd, hFe⟩ :=
     exists_circleSubmersion_of_affineDeckCoordinate W G p hp hs hrel ell hel hlin hint
   exact ⟨ell, F, hel, hF, hFs, hFd, hFe⟩

@@ -93,7 +93,7 @@ theorem expMapIntrinsic_surjective_on_closedBall_of_ediam_le
 
 attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
   Tensor0SBundle.tangentSpaceNormedSpace in
-theorem isCompact_univ
+protected theorem isCompact_univ
     {M : Type*}
     {I : ModelWithCorners ℝ E H} [I.Boundaryless]
     [TopologicalSpace M] [ChartedSpace H M] [IsManifold I ∞ M]
@@ -141,7 +141,7 @@ theorem bonnet_myers_compactSpace_of_ricci_bound
     (hRic : RicciBoundedBelow (I := I) g (((Module.finrank ℝ E : ℝ) - 1) * K))
     (hEnorm : IsMetricNorm (I := I) (M := M) g) :
     CompactSpace M :=
-  isCompact_univ_iff.mp (isCompact_univ (E := E) g hdim hK hRic hEnorm)
+  isCompact_univ_iff.mp (BonnetMyers.isCompact_univ (E := E) g hdim hK hRic hEnorm)
 attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
   Tensor0SBundle.tangentSpaceNormedSpace in
 theorem bonnet_myers_compactSpace_of_complete_metric

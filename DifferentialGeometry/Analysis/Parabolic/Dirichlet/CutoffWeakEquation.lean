@@ -50,8 +50,8 @@ private theorem integrable_fixed_density_tensor_terms
     (0, EuclideanSpace.single j 1))] using
     integrable_tensor_mul_lp hτ hψ (hdηr j) (hP j)
 
-open Bundle Manifold
-open scoped ContDiff Manifold NNReal
+open Bundle _root_.Manifold
+open scoped ContDiff _root_.Manifold NNReal
 
 open DifferentialGeometry.Analysis.Laplacian.WithBoundary.Dirichlet
 open DifferentialGeometry.Analysis.Laplacian

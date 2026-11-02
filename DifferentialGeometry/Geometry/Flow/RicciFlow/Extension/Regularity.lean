@@ -9,6 +9,10 @@ import DifferentialGeometry.Geometry.Flow.RicciFlow.Solution.Basic
 import DifferentialGeometry.Geometry.Metric.Family.ConnectionRegularity
 import DifferentialGeometry.Geometry.Metric.Family.Continuity
 import DifferentialGeometry.Geometry.Metric.SolutionBasic
+import Mathlib.Tactic.Linter.Style
+import DifferentialGeometry.Analysis.Calculus.PartialDerivative.Parameter
+import DifferentialGeometry.Analysis.Matrix.SmoothInverse
+import DifferentialGeometry.Geometry.Curvature.Coordinates.MetricJet.CoordRiemann
 
 open DifferentialGeometry.Tensor.RicciIdentity
 open DifferentialGeometry.Tensor.RSTensor
@@ -91,69 +95,21 @@ private lemma contOn_partial_iteratedFDeriv_of_contDiffOn
     (hF : ContDiffOn ℝ ∞ F U) (k : ℕ) :
     ContinuousOn
       (fun q : ℝ × E => iteratedFDeriv ℝ k (fun z : E => F (q.1, z)) q.2) U := by
-  classical
-  have hUniq : UniqueDiffOn ℝ U := hUopen.uniqueDiffOn
-  have hfull : ContinuousOn (fun q : ℝ × E => iteratedFDeriv ℝ k F q) U := by
-    refine (hF.continuousOn_iteratedFDerivWithin (m := k) (by exact_mod_cast le_top)
-      hUniq).congr ?_
-    intro q hq
-    exact (iteratedFDerivWithin_of_isOpen k hUopen hq).symm
-  have hslice : ∀ q ∈ U,
-      iteratedFDeriv ℝ k (fun z : E => F (q.1, z)) q.2
-        = (iteratedFDeriv ℝ k F q).compContinuousLinearMap
-            (fun _ : Fin k => ContinuousLinearMap.inr ℝ ℝ E) := by
-    intro q hq
-    obtain ⟨t, y⟩ := q
-    set inrE : E →L[ℝ] ℝ × E := ContinuousLinearMap.inr ℝ ℝ E with hinrE
-    set s' : Set (ℝ × E) := (fun p : ℝ × E => p + ((t, 0) : ℝ × E)) ⁻¹' U with hs'def
-    have hs'_open : IsOpen s' := hUopen.preimage (by fun_prop)
-    have hsl_open : IsOpen ((fun z : E => ((t, z) : ℝ × E)) ⁻¹' U) :=
-      hUopen.preimage (by fun_prop)
-    have hy_sl : y ∈ (fun z : E => ((t, z) : ℝ × E)) ⁻¹' U := hq
-    have hpre : inrE ⁻¹' s' = (fun z : E => ((t, z) : ℝ × E)) ⁻¹' U := by
-      ext z
-      simp only [hs'def, hinrE, Set.mem_preimage, ContinuousLinearMap.inr_apply,
-        Prod.mk_add_mk, add_zero, zero_add]
-    have hfun : (fun z : E => F (t, z)) = (fun p : ℝ × E => F (p + (t, 0))) ∘ inrE := by
-      ext z
-      simp only [hinrE, Function.comp_apply, ContinuousLinearMap.inr_apply,
-        Prod.mk_add_mk, add_zero, zero_add]
-    have hGcd : ContDiffOn ℝ ∞ (fun p : ℝ × E => F (p + (t, 0))) s' :=
-      hF.comp (by fun_prop) (fun p hp => hp)
-    have hxs' : inrE y ∈ s' := by
-      simp only [hs'def, hinrE, Set.mem_preimage, ContinuousLinearMap.inr_apply,
-        Prod.mk_add_mk, add_zero, zero_add]; exact hq
-    have hcr := ContinuousLinearMap.iteratedFDerivWithin_comp_right inrE hGcd
-      hs'_open.uniqueDiffOn (by rw [hpre]; exact hsl_open.uniqueDiffOn) hxs'
-      (i := k) (by exact_mod_cast le_top)
-    rw [hpre] at hcr
-    have htr : iteratedFDerivWithin ℝ k (fun p : ℝ × E => F (p + (t, 0))) s' (inrE y)
-        = iteratedFDerivWithin ℝ k F U (t, y) := by
-      have hpt : inrE y = ((0, y) : ℝ × E) := by
-        simp only [hinrE, ContinuousLinearMap.inr_apply]
-      rw [hpt, iteratedFDerivWithin_comp_add_right k ((t, 0) : ℝ × E) ((0, y) : ℝ × E)]
-      congr 1
-      · ext p
-        simp only [hs'def, Set.mem_vadd_set, Set.mem_preimage]
-        constructor
-        · rintro ⟨r, hr, rfl⟩
-          rw [vadd_eq_add, add_comm (t, 0) r]; exact hr
-        · intro hp
-          refine ⟨p - (t, 0), ?_, ?_⟩
-          · simpa using hp
-          · rw [vadd_eq_add]; abel
-      · simp
-    rw [hfun, ← iteratedFDerivWithin_of_isOpen k hsl_open hy_sl, hcr, htr,
-      iteratedFDerivWithin_of_isOpen k hUopen hq]
-  have hcomp : ContinuousOn
-      (fun q : ℝ × E => (iteratedFDeriv ℝ k F q).compContinuousLinearMap
-        (fun _ : Fin k => ContinuousLinearMap.inr ℝ ℝ E)) U := by
-    refine ((ContinuousMultilinearMap.compContinuousLinearMapL
-      (fun _ : Fin k => ContinuousLinearMap.inr ℝ ℝ E)).continuous.comp_continuousOn
-      hfull).congr ?_
-    intro q _
-    simp [ContinuousMultilinearMap.compContinuousLinearMapL_apply]
-  exact hcomp.congr (fun q hq => hslice q hq)
+  rw [hUopen.continuousOn_iff]
+  intro q hq
+  obtain ⟨P, Q, hPopen, hqP, hQopen, hqQ, hPQ⟩ :=
+    mem_nhds_prod_iff'.mp (hUopen.mem_nhds hq)
+  have hF' : ContDiffOn ℝ ∞ F (P ×ˢ Q) := hF.mono hPQ
+  let G : ℝ → E → ℝ := fun t z => F (t, z)
+  have hG : ContDiffOn ℝ ∞ (Function.uncurry G) (P ×ˢ Q) := by
+    change ContDiffOn ℝ ∞ (fun p : ℝ × E => F p) (P ×ˢ Q)
+    exact hF'
+  have hcont : ContDiffOn ℝ ∞
+      (fun p : ℝ × E => iteratedFDeriv ℝ k (G p.1) p.2) (P ×ˢ Q) :=
+    DifferentialGeometry.Analysis.spatial_iteratedFDeriv_contDiffOn hQopen hG k
+  have hnhds : P ×ˢ Q ∈ nhds q :=
+    prod_mem_nhds (hPopen.mem_nhds hqP) (hQopen.mem_nhds hqQ)
+  simpa only [G] using hcont.continuousOn.continuousAt hnhds
 
 omit [NeZero (Module.finrank ℝ E)] in
 private lemma partialDeriv_jointContDiffOn {G : ℝ × E → ℝ} {U : Set (ℝ × E)}
@@ -198,28 +154,30 @@ private lemma partialDeriv_set {G : ℝ × E → ℝ} {J : Set ℝ} {V : Set E}
   intro q _
   rfl
 
+omit [FiniteDimensional ℝ E] [NeZero (Module.finrank ℝ E)] in
+private lemma spatialJet_set
+    {F : Type*} [NormedAddCommGroup F] [NormedSpace ℝ F]
+    {G : ℝ → E → F} {J : Set ℝ} {V : Set E}
+    (hJ : UniqueDiffOn ℝ J) (hV : IsOpen V)
+    (hG : ContDiffOn ℝ ∞ (Function.uncurry G) (J ×ˢ V)) (k : ℕ) (hk : k ≤ 2) :
+    ContDiffOn ℝ ∞
+      (Function.uncurry (fun t y => iteratedFDeriv ℝ k (G t) y)) (J ×ˢ V) := by
+  have _hJ : UniqueDiffOn ℝ J := hJ
+  have _hk : k ≤ 2 := hk
+  exact DifferentialGeometry.Analysis.spatial_iteratedFDeriv_contDiffOn hV hG k
+
 private lemma matrixDet_contDiffOn {n : ℕ} {s : Set ℝ}
     (N : ℝ → Matrix (Fin n) (Fin n) ℝ)
     (hN : ∀ a b : Fin n, ContDiffOn ℝ ∞ (fun t : ℝ => N t a b) s) :
     ContDiffOn ℝ ∞ (fun t : ℝ => (N t).det) s := by
-  classical
-  simp_rw [Matrix.det_apply]
-  refine ContDiffOn.sum (fun σ _ => ?_)
-  exact ContDiffOn.const_smul (Equiv.Perm.sign σ) (contDiffOn_prod (fun i _ => hN (σ i) i))
+  exact DifferentialGeometry.Analysis.contDiffOn_matrix_det hN
 
 private lemma matrixAdjugate_contDiffOn {n : ℕ} {s : Set ℝ}
     (N : ℝ → Matrix (Fin n) (Fin n) ℝ)
     (hN : ∀ a b : Fin n, ContDiffOn ℝ ∞ (fun t : ℝ => N t a b) s) (k l : Fin n) :
     ContDiffOn ℝ ∞ (fun t : ℝ => (N t).adjugate k l) s := by
-  classical
-  simp_rw [Matrix.adjugate_apply]
-  refine matrixDet_contDiffOn _ (fun a b => ?_)
-  rcases eq_or_ne a l with h | h
-  · subst h
-    simp only [Matrix.updateRow_self]
-    exact contDiffOn_const
-  · simp only [Matrix.updateRow_ne h]
-    exact hN a b
+  exact DifferentialGeometry.Analysis.contDiffOn_matrix_adjugate_entry hN k l
+
 
 omit [CompactSpace M] [NeZero (Module.finrank ℝ E)] [BoundarylessManifold I M] [I.Boundaryless]
   [T2Space M] [SigmaCompactSpace M] in
@@ -471,26 +429,6 @@ omit [CompactSpace M]
   [I.Boundaryless]
   [T2Space M]
   [SigmaCompactSpace M] in
-theorem chartGramOnE_jointContDiffOn
-    (g : ℝ → SmoothRiemannianMetric I M) (a b : ℝ) (α : M)
-    (hsmooth : ∀ (x₀ : M) (i j : Fin (Module.finrank ℝ E)),
-      ContMDiffOn (𝓘(ℝ, ℝ).prod I) 𝓘(ℝ) ∞
-        (fun p : ℝ × M =>
-          DifferentialGeometry.Tensor.Coordinates.chartGramMatrix (I := I) (g p.1) x₀ p.2 i j)
-        (Set.Ioo a b ×ˢ (trivializationAt E (TangentSpace I) x₀).baseSet))
-    (i j : Fin (Module.finrank ℝ E)) :
-    ContDiffOn ℝ ∞
-      (fun p : ℝ × E =>
-        DifferentialGeometry.Geometry.Operator.chartGramOnE (I := I) (g p.1) α i j p.2)
-      (Set.Ioo a b ×ˢ interior ((extChartAt I α).target)) :=
-  chartGramOnE_set (I := I) g (Set.Ioo a b) α hsmooth i j
-
-omit [CompactSpace M]
-  [NeZero (Module.finrank ℝ E)]
-  [BoundarylessManifold I M]
-  [I.Boundaryless]
-  [T2Space M]
-  [SigmaCompactSpace M] in
 theorem chartGram_jet_set
     (g : ℝ → SmoothRiemannianMetric I M) (J : Set ℝ) (hJ : UniqueDiffOn ℝ J) (α : M)
     (hsmooth : ∀ (x₀ : M) (i j : Fin (Module.finrank ℝ E)),
@@ -507,7 +445,7 @@ theorem chartGram_jet_set
           (DifferentialGeometry.Geometry.Operator.chartGramOnE (I := I) (g q.1) α i j)
           (extChartAt I α q.2)) Sp := by
   have hF := chartGramOnE_set (I := I) g J α hsmooth i j
-  have hcore := (MetricFamilySmoothOn.spatialJet_contDiffOn
+  have hcore := (spatialJet_set
     (G := fun t y => DifferentialGeometry.Geometry.Operator.chartGramOnE (I := I) (g t) α i j y)
     hJ isOpen_interior hF k hk).continuousOn
   have hΨcont : ContinuousOn (fun q : ℝ × M => (q.1, extChartAt I α q.2)) Sp :=
@@ -769,34 +707,6 @@ theorem ricciCont_interior_of_chartGram [I.Boundaryless]
     DifferentialGeometry.Geometry.Curvature.tensor0SFamilyContinuousOnSet (I := I) (M := M) 2
       (Set.Ioo a b) (fun t x => metricRicciAt (I := I) (g t) x) :=
   ricciCont_of_joint (I := I) g (Set.Ioo a b) isOpen_Ioo.uniqueDiffOn hsmooth
-
-omit [CompactSpace M] in
-omit [NeZero (Module.finrank ℝ E)]
-  [I.Boundaryless]
-  [SigmaCompactSpace M] in
-theorem coord_eq [I.Boundaryless]
-    (g : SmoothRiemannianMetric I M) (x₀ : M)
-    (idx : Fin 4 → Fin (Module.finrank ℝ E)) {x : M}
-    (hx : x ∈ chartLeviCivitaGoodSet (I := I) x₀) :
-    DifferentialGeometry.Geometry.Curvature.metricRm04At (I := I) g x
-        (fun k : Fin 4 => DifferentialGeometry.Tensor.Coordinates.chartBasisVecFiber (I := I) x₀ (idx k) x)
-      = ∑ l : Fin (Module.finrank ℝ E),
-          chartRiemannTensor (I := I) g x₀ (idx 2) (idx 0) (idx 1) l (extChartAt I x₀ x) *
-            DifferentialGeometry.Tensor.Coordinates.chartGramMatrix (I := I) g x₀ x (idx 3) l := by
-  have hcov := leviCivita_contMDiffCovariantDerivativeLocally (I := I) g
-  have hvec : (fun k : Fin 4 => DifferentialGeometry.Tensor.Coordinates.chartBasisVecFiber (I := I) x₀ (idx k) x)
-      = DifferentialGeometry.Geometry.Curvature.vec4
-          (DifferentialGeometry.Tensor.Coordinates.chartBasisVecFiber (I := I) x₀ (idx 0) x)
-          (DifferentialGeometry.Tensor.Coordinates.chartBasisVecFiber (I := I) x₀ (idx 1) x)
-          (DifferentialGeometry.Tensor.Coordinates.chartBasisVecFiber (I := I) x₀ (idx 2) x)
-          (DifferentialGeometry.Tensor.Coordinates.chartBasisVecFiber (I := I) x₀ (idx 3) x) := by
-    funext k; fin_cases k <;> rfl
-  rw [hvec, metricRm04At_eq_riemannCurvature04At,
-    CovariantDerivative.riemannCurvature04At_apply_const,
-    connectionRiemannCurvatureField_tangentConst_eq_riemannOp (cov := LeviCivita (I := I) g) (hcov := hcov),
-    riemannOp_chartBasisVec_alpha_eq (I := I) g x₀ (idx 2) (idx 0) (idx 1) hx, map_sum]
-  refine Finset.sum_congr rfl (fun l _ => ?_)
-  rw [map_smul, smul_eq_mul, ← DifferentialGeometry.Tensor.Coordinates.chartGramMatrix_apply]
 
 omit [CompactSpace M] in
 omit [I.Boundaryless]

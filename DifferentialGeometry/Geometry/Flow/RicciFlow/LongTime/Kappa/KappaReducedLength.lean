@@ -2,6 +2,7 @@ import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Kappa.KappaBallVolu
 import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Kappa.KappaSeedPatch
 import DifferentialGeometry.Topology.ThreeManifold.EventData
 import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.ReducedVolume.BallVolumeLowerBound
+import DifferentialGeometry.Analysis.Calculus.Derivative.UpperSupport
 
 set_option autoImplicit false
 
@@ -199,51 +200,37 @@ theorem le_of_upper_support_band {f : ℝ → ℝ} {a b c : ℝ}
         HasDerivWithinAt φ d (Ioi t) t ∧ d < 0) :
     ∀ t ∈ Icc a b, f t ≤ c := by
   intro t ht
-  refine le_of_forall_pos_le_add fun δ hδ => ?_
-  set δ' := min δ (1 / 2) with hδ'
-  have hδ'pos : 0 < δ' := lt_min hδ (by norm_num)
-  have hδ'1 : δ' < 1 := (min_le_right δ (1 / 2)).trans_lt (by norm_num)
-  suffices h : f t ≤ c + δ' from h.trans (by linarith [min_le_left δ (1 / 2)])
-  let S : Set ℝ := {r | f r ≤ c + δ'}
-  have hs_closed : IsClosed (S ∩ Icc a b) := by
-    have hconst : ContinuousOn (fun _ : ℝ => c + δ') (Icc a b) := continuousOn_const
-    change IsClosed {x | f x ≤ c + δ' ∧ x ∈ Icc a b}
-    simpa only [and_comm] using isClosed_Icc.isClosed_le hf hconst
-  have ha_s : a ∈ S := by
-    change f a ≤ c + δ'
-    linarith only [ha, hδ'pos]
-  have hs_all : Icc a b ⊆ S := by
-    apply hs_closed.Icc_subset_of_forall_exists_gt ha_s
-    rintro x ⟨hx_s, hx⟩ y hxy
-    change f x ≤ c + δ' at hx_s
-    rcases hx_s.lt_or_eq with hx_lt | hx_eq
-    · have hnear : ∀ᶠ z in 𝓝[Icc a b] x, f z < c + δ' :=
-        hf x (Ico_subset_Icc_self hx) (Iio_mem_nhds hx_lt)
-      have hright : ∀ᶠ z in 𝓝[>] x, f z < c + δ' :=
-        nhdsWithin_le_of_mem (Icc_mem_nhdsGT_of_mem hx) hnear
-      obtain ⟨z, hz_lt, hz_mem⟩ := (hright.and (Ioc_mem_nhdsGT (show x < y from hxy))).exists
-      exact ⟨z, ⟨show z ∈ S from hz_lt.le, hz_mem⟩⟩
-    · obtain ⟨φ, d, hφ_eq, hupper, hφ_deriv, hd_neg⟩ :=
-        hsupport x hx (by rw [hx_eq]; linarith only [hδ'pos])
-          (by rw [hx_eq]; linarith only [hδ'1])
-      have hslope : ∀ᶠ z in 𝓝[>] x, slope φ x z < 0 :=
-        ((hasDerivWithinAt_iff_tendsto_slope' (lt_irrefl x)).mp hφ_deriv).eventually_lt_const
-          hd_neg
-      have hφ_lt : ∀ᶠ z in 𝓝[>] x, φ z < φ x := by
-        filter_upwards [hslope, self_mem_nhdsWithin] with z hz_slope hxz
-        rw [slope_def_field] at hz_slope
-        have hdiff : φ z - φ x < 0 := by
-          simpa only [zero_mul] using (div_lt_iff₀ (sub_pos.mpr hxz)).mp hz_slope
-        exact sub_lt_zero.mp hdiff
-      have hright : ∀ᶠ z in 𝓝[>] x, f z < c + δ' := by
-        filter_upwards [hupper, hφ_lt] with z hle hlt
-        calc
-          f z ≤ φ z := hle
-          _ < φ x := hlt
-          _ = c + δ' := hφ_eq.trans hx_eq
-      obtain ⟨z, hz_lt, hz_mem⟩ := (hright.and (Ioc_mem_nhdsGT (show x < y from hxy))).exists
-      exact ⟨z, ⟨show z ∈ S from hz_lt.le, hz_mem⟩⟩
-  exact hs_all ht
+  let g : ℝ → ℝ := fun z => min (f z) (c + 1)
+  have hg : ContinuousOn g (Icc a t) :=
+    continuous_min.comp_continuousOn
+      ((hf.mono (Icc_subset_Icc_right ht.2)).prodMk continuousOn_const)
+  have hga : g a ≤ c := (min_le_left _ _).trans (by simpa using ha)
+  have hgs : ∀ s ∈ Ico a t, c + 0 * (s - a) < g s →
+      ∃ φ : ℝ → ℝ, ∃ d : ℝ, φ s = g s ∧ g ≤ᶠ[𝓝[>] s] φ ∧
+        HasDerivWithinAt φ d (Ioi s) s ∧ d ≤ 0 := by
+    intro s hs hgs
+    have hcs : c < g s := by simpa using hgs
+    by_cases hfs : f s < c + 1
+    · have hgs_eq : g s = f s := min_eq_left hfs.le
+      have hcsf : c < f s := by simpa [hgs_eq] using hcs
+      obtain ⟨φ, d, hφ, hupper, hφd, hd⟩ :=
+        hsupport s ⟨hs.1, lt_of_lt_of_le hs.2 ht.2⟩ hcsf hfs
+      refine ⟨φ, d, hφ.trans hgs_eq.symm, ?_, hφd, hd.le⟩
+      filter_upwards [hupper] with z hz
+      exact (min_le_left _ _).trans hz
+    · have hge : c + 1 ≤ f s := le_of_not_gt hfs
+      refine ⟨fun _ => c + 1, 0, ?_, ?_, ?_, le_rfl⟩
+      · change c + 1 = min (f s) (c + 1)
+        exact (min_eq_right hge).symm
+      · exact Eventually.of_forall fun z => min_le_right _ _
+      · exact hasDerivWithinAt_const s (Ioi s) (c + 1)
+  have hbound : g t ≤ c := by
+    simpa using DifferentialGeometry.le_of_forall_upper_support_deriv_le
+      (f := g) (a := a) (b := t) (K := c) (η := 0) ht.1 hg hga hgs
+  by_contra hfc
+  have hftc : c < f t := lt_of_not_ge hfc
+  have hgt : c < g t := lt_min hftc (by linarith)
+  linarith
 
 theorem clockSlice_val (R : RetainedCoreHistory.{u}) (t : Icc (0 : ℝ) R.toHistory.horizon)
     {v : ℝ} (h : 0 ≤ (t : ℝ) - v ^ 2) : (clockSlice R t v : ℝ) = (t : ℝ) - v ^ 2 := by
@@ -327,37 +314,81 @@ private theorem normalizedEndpoint_of_upperSupport_C11Q {N : ℝ → ℝ} {v₀ 
     N v₁ < 7 / 2 := by
   have hv₁pos : 0 < v₁ := hv₀pos.trans hv₀lt
   set η : ℝ := 1 / (2 * v₁) with hη
-  have hηpos : 0 < η := by positivity
+  have hηpos : 0 < η := by rw [hη]; positivity
   have hηv : η * v₁ = 1 / 2 := by rw [hη]; field_simp
-  have hband : ∀ v ∈ Icc v₀ v₁, N v - η * (v - v₀) ≤ N v₀ :=
-    le_of_upper_support_band (f := fun v => N v - η * (v - v₀))
-      (a := v₀) (b := v₁) (c := N v₀)
-      ((hcont.mono fun z hz => ⟨hv₀pos.trans_le hz.1, hz.2⟩).sub
-        (continuousOn_const.mul (continuousOn_id.sub continuousOn_const)))
-      (by simp only [sub_self, mul_zero, sub_zero, le_refl])
-      (by
-        intro t' ht' _ hhi
-        have ht'pos : 0 < t' := hv₀pos.trans_le ht'.1
-        have hNt' : N t' < 4 := by
-          have h1 : η * (t' - v₀) ≤ 1 / 2 := by
-            rw [← hηv]
-            exact mul_le_mul_of_nonneg_left
-              ((sub_le_self _ hv₀pos.le).trans ht'.2.le) hηpos.le
-          change N t' - η * (t' - v₀) < N v₀ + 1 at hhi
-          linarith only [hhi, h1, hNv₀]
-        obtain ⟨ψ, d, hψ, hNψ, hψd, hdε⟩ :=
-          hsupport t' ⟨ht'pos, ht'.2⟩ hNt' (η / 2) (by positivity)
-        refine ⟨fun z => ψ z - η * (z - v₀), d - η * 1,
-          by simp only [hψ], ?_, ?_, by linarith only [hdε, hηpos]⟩
-        · filter_upwards [hNψ] with z hz
-          exact sub_le_sub_right hz _
-        · exact hψd.sub (((hasDerivWithinAt_id t' (Ioi t')).sub_const v₀).const_mul η))
-  have h := hband v₁ ⟨hv₀lt.le, le_rfl⟩
-  change N v₁ - η * (v₁ - v₀) ≤ N v₀ at h
-  have h1 : η * (v₁ - v₀) ≤ 1 / 2 := by
-    rw [← hηv]
-    exact mul_le_mul_of_nonneg_left (sub_le_self _ hv₀pos.le) hηpos.le
-  linarith only [h, h1, hNv₀]
+  let B : ℝ → ℝ := fun t => N v₀ + η * (t - v₀)
+  let g : ℝ → ℝ := fun t => min (N t) (B t + 1 / 2)
+  have hNcont : ContinuousOn N (Icc v₀ v₁) :=
+    hcont.mono (fun z hz => ⟨hv₀pos.trans_le hz.1, hz.2⟩)
+  have hBcont : ContinuousOn B (Icc v₀ v₁) := by
+    dsimp [B]
+    fun_prop
+  have hgcont : ContinuousOn g (Icc v₀ v₁) := by
+    dsimp [g]
+    exact continuous_min.comp_continuousOn (hNcont.prodMk (hBcont.add continuousOn_const))
+  have hga : g v₀ ≤ N v₀ := by
+    dsimp [g, B]
+    simp
+  have hgs : ∀ t ∈ Ico v₀ v₁, N v₀ + η * (t - v₀) < g t →
+      ∃ φ : ℝ → ℝ, ∃ d : ℝ, φ t = g t ∧ g ≤ᶠ[𝓝[>] t] φ ∧
+        HasDerivWithinAt φ d (Ioi t) t ∧ d ≤ η := by
+    intro t ht hBt
+    have htIoo : t ∈ Ioo 0 v₁ := ⟨hv₀pos.trans_le ht.1, ht.2⟩
+    by_cases hNlt : N t < B t + 1 / 2
+    · have hgs_eq : g t = N t := by
+        dsimp [g]
+        exact min_eq_left hNlt.le
+      have hN4 : N t < 4 := by
+        have hBle : B t ≤ 2 + 1 / 2 := by
+          dsimp [B]
+          have htv : η * (t - v₀) ≤ 1 / 2 := by
+            calc η * (t - v₀) ≤ η * (v₁ - v₀) :=
+                  mul_le_mul_of_nonneg_left (by linarith [ht.2]) hηpos.le
+              _ ≤ η * v₁ :=
+                  mul_le_mul_of_nonneg_left (by linarith [hv₀pos]) hηpos.le
+              _ = 1 / 2 := hηv
+          linarith [hNv₀]
+        linarith
+      obtain ⟨ψ, d, hψ, hNψ, hψd, hd⟩ :=
+        hsupport t htIoo hN4 (η / 2) (by positivity)
+      refine ⟨ψ, d, hψ.trans hgs_eq.symm, ?_, hψd, by linarith⟩
+      filter_upwards [hNψ] with z hz
+      exact (min_le_left _ _).trans hz
+    · have hNge : B t + 1 / 2 ≤ N t := le_of_not_gt hNlt
+      have hgs_eq : g t = B t + 1 / 2 := by
+        dsimp [g]
+        exact min_eq_right hNge
+      have hBderiv : HasDerivWithinAt B η (Ioi t) t := by
+        dsimp [B]
+        have h1 : HasDerivWithinAt (fun z : ℝ => z - v₀) 1 (Ioi t) t :=
+          (hasDerivWithinAt_id t (Ioi t)).sub_const v₀
+        have h2 : HasDerivWithinAt (fun z : ℝ => η * (z - v₀)) η (Ioi t) t := by
+          simpa using h1.const_mul η
+        exact h2.const_add (N v₀)
+      refine ⟨fun z => B z + 1 / 2, η, hgs_eq.symm, ?_, ?_, le_rfl⟩
+      · exact Eventually.of_forall fun z => min_le_right _ _
+      · exact hBderiv.add_const (1 / 2)
+  have hbound : g v₁ ≤ B v₁ :=
+    DifferentialGeometry.le_of_forall_upper_support_deriv_le
+      (f := g) (a := v₀) (b := v₁) (K := N v₀) (η := η)
+      hv₀lt.le hgcont hga (by simpa [B] using hgs)
+  have hmin : min (N v₁) (B v₁ + 1 / 2) ≤ B v₁ := by
+    simpa [g] using hbound
+  have hNle : N v₁ ≤ B v₁ := by
+    rcases le_or_gt (N v₁) (B v₁) with h | h
+    · exact h
+    · rcases le_or_gt (B v₁ + 1 / 2) (N v₁) with hge | hlt
+      · rw [min_eq_right hge] at hmin
+        linarith
+      · rw [min_eq_left hlt.le] at hmin
+        linarith
+  have hBle : B v₁ ≤ 2 + 1 / 2 := by
+    dsimp [B]
+    have htv : η * (v₁ - v₀) ≤ 1 / 2 := by
+      rw [← hηv]
+      exact mul_le_mul_of_nonneg_left (by linarith [hv₀pos]) hηpos.le
+    linarith [hNv₀]
+  linarith
 
 theorem boundedReducedLength_of_maxPrinciple {P : OrientedThreeStage.{u}} {g : P.Metric}
     {F : DifferentialGeometry.RicciFlow.Surgery.RawSurgery P g} {δ : ℝ → ℝ} {α : ℝ → ℝ → ℝ} {nr C₂ Λ : ℝ → ℝ}

@@ -1,6 +1,7 @@
 import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryBcg07RowBGR
 import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryCuspBaseEquationOBD
 import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryCuspExitOBD
+import DifferentialGeometry.Topology.Maps.Proper.FibreNeighborhood
 
 set_option autoImplicit false
 
@@ -35,19 +36,46 @@ theorem exists_open_fibre_subset_of_proper [MetricSpace Y] {f : X → Y} {U : Se
     (hproper : ∀ Kc ⊆ Bs, IsCompact Kc → IsCompact (U ∩ f ⁻¹' Kc)) {N : Set X} (hN : IsOpen N)
     {y₀ : Y} (hy₀ : y₀ ∈ Bs) (hfib : U ∩ f ⁻¹' {y₀} ⊆ N) :
     ∃ O : Set Y, IsOpen O ∧ y₀ ∈ O ∧ ∀ q ∈ U, f q ∈ O → q ∈ N := by
-  have hcl := isClosed_relImage_of_proper hcont himg hproper hN.isClosed_compl
-  obtain ⟨t, ht, hteq⟩ := isClosed_induced_iff.mp hcl
   have hmaps : ∀ q ∈ U, f q ∈ Bs := fun q hq => himg ▸ mem_image_of_mem f hq
-  refine ⟨tᶜ, ht.isOpen_compl, fun hy => ?_, fun q hq hqO => ?_⟩
-  · have hmem : (⟨y₀, hy₀⟩ : Bs) ∈ Subtype.val ⁻¹' t := hy
-    rw [hteq] at hmem
-    obtain ⟨q, ⟨hqN, hqU⟩, hqy⟩ := hmem
-    exact hqN (hfib ⟨hqU, hqy⟩)
-  · by_contra hqN
-    have hmem : (⟨f q, hmaps q hq⟩ : Bs) ∈ Subtype.val ⁻¹' (f '' (Nᶜ ∩ U)) :=
-      ⟨q, ⟨hqN, hq⟩, rfl⟩
-    rw [← hteq] at hmem
-    exact hqO hmem
+  let g : U → Bs := fun q => ⟨f q, hmaps q.1 q.2⟩
+  have hgc : Continuous g := (continuousOn_iff_continuous_domRestrict.mp hcont).subtype_mk _
+  have hgp : IsProperMap g := by
+    refine isProperMap_iff_isCompact_preimage.mpr ⟨hgc, fun K hK => ?_⟩
+    have hK' : IsCompact (Subtype.val '' K) := hK.image continuous_subtype_val
+    have hc := hproper _ (Subtype.coe_image_subset _ _) hK'
+    rw [Topology.IsEmbedding.subtypeVal.isCompact_iff]
+    convert hc using 1
+    ext q
+    constructor
+    · rintro ⟨q', hq', rfl⟩
+      exact ⟨q'.2, g q', hq', rfl⟩
+    · rintro ⟨hqU, z, hzK, hz⟩
+      refine ⟨⟨q, hqU⟩, ?_, rfl⟩
+      have : g ⟨q, hqU⟩ = z := Subtype.ext hz.symm
+      change g ⟨q, hqU⟩ ∈ K
+      rw [this]
+      exact hzK
+  have hN' : IsOpen {q : U | (q : X) ∈ N} := hN.preimage continuous_subtype_val
+  have hfib' : g ⁻¹' {⟨y₀, hy₀⟩} ⊆ {q : U | (q : X) ∈ N} := by
+    rintro ⟨q, hqU⟩ hq
+    exact hfib ⟨hqU, congrArg Subtype.val hq⟩
+  obtain ⟨Osub, hOsub, hyOsub, hOsubN⟩ :=
+    DifferentialGeometry.Topology.exists_isOpen_fibre_subset_of_isClosedMap
+      hgp.isClosedMap hN' hfib'
+  obtain ⟨O, hO, hOpre⟩ := isOpen_induced_iff.mp hOsub
+  refine ⟨O, hO, ?_, ?_⟩
+  · change (⟨y₀, hy₀⟩ : Bs) ∈ Subtype.val ⁻¹' O
+    rw [hOpre]
+    exact hyOsub
+  · intro q hqU hqO
+    have hqOsub : (⟨f q, hmaps q hqU⟩ : Bs) ∈ Osub := by
+      rw [← hOpre]
+      exact hqO
+    have hgq : g ⟨q, hqU⟩ = ⟨f q, hmaps q hqU⟩ := Subtype.ext rfl
+    exact hOsubN (by
+      change g ⟨q, hqU⟩ ∈ Osub
+      rw [hgq]
+      exact hqOsub)
 
 theorem relImage_iff_of_local_sublevel {f : X → Y} {U : Set X} {Bs : Set Y}
     (himg : f '' U = Bs) {A Cs M N : Set X} (hM : M = (interior (A ∪ Cs))ᶜ) (hN : IsOpen N)

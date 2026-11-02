@@ -42,7 +42,7 @@ theorem chartFrameNormGlobalSmoothCoordMatrix_pullback_contDiffOn_chartTarget
   classical
   refine (contMDiffOn_iff_contDiffOn).mp
     ((chartFrameNormGlobalSmoothCoordMatrix_contMDiffOn (I := I) (M := M) g α i k).comp
-      (contMDiffOn_chart_symm (I := I) (M := M) α) ?_)
+      (MetricExtension.contMDiffOn_chart_symm (I := I) (M := M) α) ?_)
   intro y hy
   change (extChartAt I α).symm ((toEuclidean (E := E)).symm y) ∈
     (chartAt H α).source
@@ -78,11 +78,8 @@ private lemma coordMatrixOnEuclid_contDiffOn
 omit [FiniteDimensional ℝ E] [NeZero (Module.finrank ℝ E)] [IsManifold I ∞ M] in
 private lemma mvfderiv_apply_scalar
     (f : M → ℝ) {x : M} (v : TangentSpace I x) :
-    mvfderiv (I := I) f x v = mfderiv I 𝓘(ℝ, ℝ) f x v := by
-  simp only [mvfderiv, ContinuousLinearMap.comp_apply,
-    ContinuousLinearEquiv.coe_coe]
-  simp only [NormedSpace.fromTangentSpace]
-  rfl
+    mvfderiv (I := I) f x v = mfderiv I 𝓘(ℝ, ℝ) f x v :=
+  DifferentialGeometry.Analysis.Sobolev.Chart.mvfderiv_apply_scalar (I := I) f v
 
 omit [NeZero (Module.finrank ℝ E)] [IsManifold I ∞ M] in
 private lemma partialDeriv_scalarOnE_eq_euclidPartial_pulled

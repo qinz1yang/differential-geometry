@@ -26,6 +26,27 @@ open DifferentialGeometry.Geometry.Riemannian.Geodesic
 open DifferentialGeometry.Geometry.Riemannian.CovariantDerivativeAlong
 open DifferentialGeometry.Geometry.Riemannian.AlongCurve
 
+namespace DifferentialGeometry.Geometry
+
+variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimensional ℝ E]
+  {H : Type*} [TopologicalSpace H] {I : ModelWithCorners ℝ E H}
+  {M : Type*} [TopologicalSpace M] [ChartedSpace H M] [IsManifold I ∞ M]
+
+noncomputable def chartSecondFundamentalForm
+    {A : Type*} [NormedAddCommGroup A] [NormedSpace ℝ A] [FiniteDimensional ℝ A]
+    (U : TopologicalSpace.Opens A) (F : A → M)
+    (g : SmoothRiemannianMetric I M)
+    (h : SmoothRiemannianMetric 𝓘(ℝ, A) U)
+    (x : U) (X Y : A) : TangentSpace I (F x) := by
+  have a : TangentSpace I (F x) := by
+    simpa only [zero_smul, add_zero] using
+      covDerivAlong g (fun t : ℝ => F ((x : A) + t • X))
+        (fun t => mfderiv 𝓘(ℝ, A) I F ((x : A) + t • X) Y) 0
+  exact a - mfderiv 𝓘(ℝ, A) I F x
+    ((metricCov h) (fun _ : U => Y) x X)
+
+end DifferentialGeometry.Geometry
+
 namespace DifferentialGeometry.RicciFlow.Extinction.CurveShortening
 
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
@@ -37,14 +58,18 @@ def immersionSecondFundamental {m : ℕ} (U : TopologicalSpace.Opens (EuclideanS
     (F : EuclideanSpace ℝ (Fin m) → M)
     (g : SmoothRiemannianMetric I M)
     (h : SmoothRiemannianMetric 𝓘(ℝ, EuclideanSpace ℝ (Fin m)) U)
-    (x : U) (X Y : EuclideanSpace ℝ (Fin m)) : TangentSpace I (F x) := by
-  have a : TangentSpace I (F x) := by
-    simpa only [zero_smul, add_zero] using
-      covDerivAlong g (fun t : ℝ => F ((x : EuclideanSpace ℝ (Fin m)) + t • X))
-        (fun t => mfderiv 𝓘(ℝ, EuclideanSpace ℝ (Fin m)) I F
-          ((x : EuclideanSpace ℝ (Fin m)) + t • X) Y) 0
-  exact a - mfderiv 𝓘(ℝ, EuclideanSpace ℝ (Fin m)) I F x
-    ((metricCov h) (fun _ : U => Y) x X)
+    (x : U) (X Y : EuclideanSpace ℝ (Fin m)) : TangentSpace I (F x) :=
+  DifferentialGeometry.Geometry.chartSecondFundamentalForm U F g h x X Y
+
+omit [CompleteSpace E] in
+theorem immersionSecondFundamental_eq_chartSecondFundamentalForm
+    {m : ℕ} (U : TopologicalSpace.Opens (EuclideanSpace ℝ (Fin m)))
+    (F : EuclideanSpace ℝ (Fin m) → M)
+    (g : SmoothRiemannianMetric I M)
+    (h : SmoothRiemannianMetric 𝓘(ℝ, EuclideanSpace ℝ (Fin m)) U)
+    (x : U) (X Y : EuclideanSpace ℝ (Fin m)) :
+    immersionSecondFundamental U F g h x X Y =
+      DifferentialGeometry.Geometry.chartSecondFundamentalForm U F g h x X Y := rfl
 
 end DifferentialGeometry.RicciFlow.Extinction.CurveShortening
 
@@ -290,7 +315,9 @@ theorem immersionSecondFundamental_chartCoord
           (mfderiv 𝓘(ℝ, EuclideanSpace ℝ (Fin m)) I F x
             ((metricCov (I := 𝓘(ℝ, EuclideanSpace ℝ (Fin m))) (M := U) h
               (fun _ : U => Y) x) X)) := by
-    rw [immersionSecondFundamental, map_sub]
+    rw [immersionSecondFundamental]
+    delta DifferentialGeometry.Geometry.chartSecondFundamentalForm
+    rw [map_sub]
     congr 1
   rw [hmap, hcov, hsrc]
 

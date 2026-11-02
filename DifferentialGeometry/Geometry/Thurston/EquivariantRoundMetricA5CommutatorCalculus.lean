@@ -278,7 +278,7 @@ theorem zero {w m k : ℕ} : IterCovCtl g ρ J U w m (fun _ => (0 : TF k)) := by
   rw [h0]
   simp
 
-theorem congr {w m k : ℕ} {A B : ℝ → TF k} (hA : IterCovCtl g ρ J U w m A)
+protected theorem congr {w m k : ℕ} {A B : ℝ → TF k} (hA : IterCovCtl g ρ J U w m A)
     (h : ∀ t ∈ J, A t = B t) : IterCovCtl g ρ J U w m B := by
   intro p
   obtain ⟨K, hK⟩ := hA p

@@ -30,7 +30,7 @@ theorem hasDerivAt (ε : ℝ) (p v w : E) (t : ℝ) :
   · simp only [one_smul, smul_sub, sub_smul]
     abel
 
-theorem deriv (ε : ℝ) (p v w : E) (t : ℝ) :
+protected theorem deriv (ε : ℝ) (p v w : E) (t : ℝ) :
     _root_.deriv (smoothCorner ε p v w) t =
       (1 - _root_.deriv (fun x => Real.smoothMax ε x 0) t) • v +
         _root_.deriv (fun x => Real.smoothMax ε x 0) t • w :=
@@ -38,7 +38,7 @@ theorem deriv (ε : ℝ) (p v w : E) (t : ℝ) :
 
 theorem deriv_mem_segment (ε : ℝ) (p v w : E) (t : ℝ) :
     _root_.deriv (smoothCorner ε p v w) t ∈ segment ℝ v w := by
-  rw [deriv, segment_eq_image_lineMap]
+  rw [smoothCorner.deriv, segment_eq_image_lineMap]
   exact ⟨_, Real.smoothMax.deriv_left_mem_Icc ε t 0, AffineMap.lineMap_apply_module _ _ _⟩
 
 theorem norm_deriv_sub_le (ε : ℝ) (p v w q : E) {r : ℝ}
@@ -65,7 +65,7 @@ theorem eq_right {ε t : ℝ} (hε : 0 < ε) (ht : ε ≤ t) (p v w : E) :
     simpa only [sub_zero, abs_of_nonneg ht0] using ht), max_eq_left ht0, smul_sub]
   abel
 
-theorem norm_sub_le {ε : ℝ} (hε : 0 < ε) (p v w : E) (t : ℝ) :
+protected theorem norm_sub_le {ε : ℝ} (hε : 0 < ε) (p v w : E) (t : ℝ) :
     ‖smoothCorner ε p v w t - (if t ≤ 0 then p + t • v else p + t • w)‖ ≤
       ε * ‖w - v‖ := by
   have hid : smoothCorner ε p v w t -
@@ -98,7 +98,7 @@ theorem strictMono_comp (ε : ℝ) (p v w : E) (L : E →L[ℝ] ℝ)
   change 0 < _root_.deriv (L ∘ smoothCorner ε p v w) t
   rw [(L.hasFDerivAt.comp_hasDerivAt t (hasDerivAt ε p v w t)).deriv]
   have hmem := deriv_mem_segment ε p v w t
-  rw [deriv] at hmem
+  rw [smoothCorner.deriv] at hmem
   exact ((convex_Ioi (0 : ℝ)).linear_preimage L.toLinearMap).segment_subset hv hw hmem
 
 theorem injective (ε : ℝ) (p v w : E) (L : E →L[ℝ] ℝ)

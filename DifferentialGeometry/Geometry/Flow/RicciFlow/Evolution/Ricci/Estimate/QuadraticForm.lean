@@ -1,6 +1,7 @@
 import DifferentialGeometry.Geometry.Curvature.Bounds.RicciOperatorNorm
 import DifferentialGeometry.Geometry.Flow.RicciFlow.Solution.Basic
 import DifferentialGeometry.Geometry.Metric.SolutionBasic
+import DifferentialGeometry.Geometry.Curvature.Bounds.RicciQuadraticForm
 
 open DifferentialGeometry.RicciFlow
 open DifferentialGeometry.Geometry.Curvature
@@ -13,7 +14,7 @@ namespace DifferentialGeometry.RicciFlow
 
 open Bundle DifferentialGeometry.Tensor0SBundle
 
-open scoped Manifold ContDiff BigOperators
+open scoped _root_.Manifold ContDiff BigOperators
 
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace Real E]
 variable [FiniteDimensional Real E] [CompleteSpace E]
@@ -35,48 +36,36 @@ theorem ricci_quadratic_form_bound_of_solution_curvature_bound
     |ricciTensor (I := I) (S.base.metric t) x v v| ≤
       (Module.finrank Real E : Real) ^ 2 * Real.sqrt C *
         (S.base.metric t).inner x v v := by
-  let n := Module.finrank Real (TangentSpace I x)
-  obtain ⟨basis, hON⟩ :=
-    DifferentialGeometry.Tensor0SBundle.exists_orthonormal_basis (I := I) (S.base.metric t) x
-  have hcomp : ∀ i j : Fin n,
-      |S.ricciAt t x (vec2 (I := I) (basis i) (basis j))| ≤
-        (n : Real) * Real.sqrt C := by
-    intro i j
-    calc
-      |S.ricciAt t x (vec2 (I := I) (basis i) (basis j))| =
-          |metricRicciAt (I := I) (S.base.metric t) x
-            (vec2 (I := I) (basis i) (basis j))| := rfl
-      _ ≤ (n : Real) *
-          Real.sqrt
-            (normSq0S (I := I) (S.base.metric t) x 4
-              (metricRm04At (I := I) (S.base.metric t) x)) :=
-        by
-          simpa only [n, Fintype.card_fin] using
-            metricRicciComp_le (I := I) (S.base.metric t) basis hON i j
-      _ ≤ (n : Real) * Real.sqrt C := by
-        apply mul_le_mul_of_nonneg_left _ (Nat.cast_nonneg n)
-        apply Real.sqrt_le_sqrt
-        simpa only [SolutionFamily.rm04, metricRm04_apply] using hcurv
-  have hunit : ∀ u : TangentSpace I x,
-      (S.base.metric t).inner x u u = 1 →
-        |S.ricciAt t x (vec2 (I := I) u u)| ≤
-          (n : Real) ^ 2 * Real.sqrt C := by
-    intro u hu
-    have h :=
-      ricci_unitSphere_le_of_componentBound
-        (I := I) (S.base.metric t) (S.ricciAt t x) basis hON
-        (R := (n : Real) * Real.sqrt C)
-        (mul_nonneg (Nat.cast_nonneg n) (Real.sqrt_nonneg C))
-        hcomp u hu
-    nlinarith
-  have hray :=
-    tensor02_quadForm_abs_le_of_unit_bound
-      (I := I) (S.base.metric t) (S.ricciAt t x) hunit v
-  change
-    |S.ricciAt t x (vec2 (I := I) v v)| ≤
-      (Module.finrank Real E : Real) ^ 2 * Real.sqrt C *
-        (S.base.metric t).inner x v v at hray
   rw [← metricRicciAt_apply_eq_ricciTensor]
-  exact hray
+  have hric := abs_ricciTensor_le_finrank_sq_mul_sqrt_normSq
+    (I := I) (M := M) (g := S.base.metric t) (x := x) v v
+  have hvv : 0 ≤ (S.base.metric t).inner x v v :=
+    DifferentialGeometry.metric_inner_self_nonneg (S.base.metric t) x v
+  have hsqrt : Real.sqrt (normSq0S (I := I) (S.base.metric t) x 4
+      (metricRm04At (I := I) (S.base.metric t) x)) ≤ Real.sqrt C := by
+    apply Real.sqrt_le_sqrt
+    simpa only [SolutionFamily.rm04, metricRm04_apply] using hcurv
+  calc
+    |metricRicciAt (I := I) (M := M) (S.base.metric t) x
+        (vec2 (I := I) v v)| ≤
+        (Module.finrank Real E : Real) ^ 2 *
+          Real.sqrt (normSq0S (I := I) (S.base.metric t) x 4
+            (metricRm04At (I := I) (S.base.metric t) x)) *
+            Real.sqrt ((S.base.metric t).inner x v v) *
+              Real.sqrt ((S.base.metric t).inner x v v) := hric
+    _ = (Module.finrank Real E : Real) ^ 2 *
+          Real.sqrt (normSq0S (I := I) (S.base.metric t) x 4
+            (metricRm04At (I := I) (S.base.metric t) x)) *
+            (Real.sqrt ((S.base.metric t).inner x v v) *
+              Real.sqrt ((S.base.metric t).inner x v v)) := by ring
+    _ = (Module.finrank Real E : Real) ^ 2 *
+          Real.sqrt (normSq0S (I := I) (S.base.metric t) x 4
+            (metricRm04At (I := I) (S.base.metric t) x)) *
+            (S.base.metric t).inner x v v := by
+      rw [Real.mul_self_sqrt hvv]
+    _ ≤ (Module.finrank Real E : Real) ^ 2 * Real.sqrt C *
+          (S.base.metric t).inner x v v := by
+      apply mul_le_mul_of_nonneg_right _ hvv
+      exact mul_le_mul_of_nonneg_left hsqrt (sq_nonneg _)
 
 end DifferentialGeometry.RicciFlow

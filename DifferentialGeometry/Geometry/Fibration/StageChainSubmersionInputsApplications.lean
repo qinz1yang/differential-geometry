@@ -1,4 +1,5 @@
 import DifferentialGeometry.Geometry.Fibration.StageChainSubmersionInputs
+import DifferentialGeometry.Analysis.LinearAlgebra.Rank
 
 set_option autoImplicit false
 
@@ -20,7 +21,7 @@ attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
 theorem surjective_of_rank_le_id :
     Surjective ((LinearMap.id : ℝ² →ₗ[ℝ] ℝ²) ∘ₗ (LinearMap.id : ℝ² →ₗ[ℝ] ℝ²) ∘ₗ
       (LinearMap.id : ℝ² →ₗ[ℝ] ℝ²)) := by
-  refine surjective_of_rank_le LinearMap.id LinearMap.id ⊤ le_top LinearMap.id
+  refine DifferentialGeometry.Analysis.surjective_of_rank_le LinearMap.id LinearMap.id ⊤ le_top LinearMap.id
     (fun a _ b _ h => h) (finrank_top ℝ ℝ²) ?_
   rw [LinearMap.id_comp, LinearMap.range_id, finrank_top]
 

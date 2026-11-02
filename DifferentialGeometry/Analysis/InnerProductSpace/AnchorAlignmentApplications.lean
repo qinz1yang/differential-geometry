@@ -1,4 +1,5 @@
 import DifferentialGeometry.Analysis.InnerProductSpace.AnchorAlignment
+import DifferentialGeometry.Analysis.InnerProductSpace.IsometryStability
 
 set_option autoImplicit false
 
@@ -11,7 +12,7 @@ variable {E : Type*} [NormedAddCommGroup E] [InnerProductSpace ℝ E] [FiniteDim
 theorem exists_linearIsometryEquiv_eqOn_of_isometry_ball {a : ℝ} (ha : 0 < a) (f : E → E)
     (h0 : f 0 = 0) (hiso : ∀ v w, ‖v‖ < 2 * a → ‖w‖ < 2 * a → ‖f v - f w‖ = ‖v - w‖) :
     ∃ Q : E ≃ₗᵢ[ℝ] E, ∀ v, ‖v‖ ≤ a → f v = Q v := by
-  obtain ⟨Q, hQ⟩ := exists_linearIsometryEquiv_anchor_alignment ha le_rfl (by simpa using ha.le)
+  obtain ⟨Q, hQ⟩ := exists_linearIsometryEquiv_close_of_distortion_le ha le_rfl (by simpa using ha.le)
     f h0 (fun v w hv hw => by rw [hiso v w hv hw, sub_self, abs_zero])
   exact ⟨Q, fun v hv => sub_eq_zero.mp (norm_le_zero_iff.mp (by simpa using hQ v hv))⟩
 
@@ -41,7 +42,7 @@ theorem exists_sign_of_anchor_alignment_real {a δ : ℝ} (ha : 0 < a) (hδ : 0 
     (hδa : 20 * δ ≤ a) (f : ℝ → ℝ) (h0 : f 0 = 0)
     (hdist : ∀ v w, |v| < 2 * a → |w| < 2 * a → |(|f v - f w| - |v - w|)| ≤ δ) :
     ∃ σ : ℝ, (σ = 1 ∨ σ = -1) ∧ ∀ v, |v| ≤ a → |f v - σ * v| ≤ 24 * δ := by
-  obtain ⟨Q, hQ⟩ := exists_linearIsometryEquiv_anchor_alignment (E := ℝ) ha hδ
+  obtain ⟨Q, hQ⟩ := exists_linearIsometryEquiv_close_of_distortion_le (E := ℝ) ha hδ
     (by simpa using hδa) f h0 (fun v w hv hw => by simpa using hdist v w hv hw)
   have hQv : ∀ v : ℝ, Q v = Q 1 * v := fun v => by
     rw [mul_comm, ← smul_eq_mul, ← map_smul, smul_eq_mul, mul_one]

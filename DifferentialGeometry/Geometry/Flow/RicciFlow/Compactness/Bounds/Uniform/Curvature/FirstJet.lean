@@ -18,6 +18,9 @@ import DifferentialGeometry.Geometry.Metric.DeTurck.ConnectionDifference.Basic
 import DifferentialGeometry.Topology.Equicontinuity
 import DifferentialGeometry.Topology.Manifold.OpenEmbedding
 import DifferentialGeometry.Geometry.Curvature.Bounds.LowJets
+import DifferentialGeometry.Geometry.Curvature.Bounds.MetricDerivatives
+import DifferentialGeometry.Geometry.Curvature.CurvatureOperator.ConnectionDifference.FirstDerivativeDecomposition
+import DifferentialGeometry.Geometry.Flow.RicciFlow.Compactness.Bounds.CovariantDerivative.Tail
 
 open DifferentialGeometry.SmoothRiemannianMetric
   (abs_metric_inner_le_sqrt_metric_quadratic)
@@ -90,187 +93,13 @@ theorem nablaRm_split
           (extSec1 (I := I) x D) (extSec1 (I := I) x X)
           (extSec1 (I := I) x Y) (extSec1 (I := I) x Z) x +
         nablaRiemannOp (I := I) gBase x D X Y Z := by
-  classical
-  let Ds := extSec1 (I := I) x D
-  let Xs := extSec1 (I := I) x X
-  let Ys := extSec1 (I := I) x Y
-  let Zs := extSec1 (I := I) x Z
-  let covB := LeviCivita (I := I) gBase
-  let cov₀ := LeviCivita (I := I) g₀
-  let Rsec : Π p : M, TangentSpace I p := fun p =>
-    connectionRiemannCurvatureField (I := I) cov₀
-      (fun q : M => Xs q) (fun q : M => Ys q) (fun q : M => Zs q) p
-  have hcov₀ : CovariantDerivative.ContMDiffCovariantDerivativeLocally
-      (I := I) (E := E) (M := M) cov₀ (∞ : WithTop ℕ∞) := by
-    dsimp only [cov₀]
-    rw [LeviCivita_eq_leviCivitaConnectionOfMetric]
-    exact leviCivitaConnectionOfMetric_contMDiffCovariantDerivativeLocally
-      (I := I) (M := M) g₀
-  have hR : ContMDiff I (I.prod 𝓘(ℝ, E)) (∞ : WithTop ℕ∞) (T% Rsec) :=
-    fun p => by
-      simpa [Rsec] using
-        CovariantDerivative.curvField_contMDiffAt
-          (I := I) cov₀ hcov₀ Xs Ys Zs p
-  have houter0 := DeTurck.connectionDifference_apply (I := I) g₀ gBase
-    ((hR x).mdifferentiableAt (by simp)) (Ds x)
-  have hX0 := DeTurck.connectionDifference_apply (I := I) g₀ gBase
-    (Xs.contMDiff.contMDiffAt.mdifferentiableAt (by simp)) (Ds x)
-  have hY0 := DeTurck.connectionDifference_apply (I := I) g₀ gBase
-    (Ys.contMDiff.contMDiffAt.mdifferentiableAt (by simp)) (Ds x)
-  have hZ0 := DeTurck.connectionDifference_apply (I := I) g₀ gBase
-    (Zs.contMDiff.contMDiffAt.mdifferentiableAt (by simp)) (Ds x)
-  have houter :
-      cov₀.toFun Rsec x (Ds x) =
-        covB.toFun Rsec x (Ds x) +
-          DeTurck.connectionDifference (I := I) g₀ gBase x (Rsec x) (Ds x) := by
-    have h := (sub_eq_iff_eq_add).mp houter0.symm
-    simpa [covB, cov₀, add_comm] using h
-  have hX :
-      covApply cov₀ (fun p => Ds p) (fun p => Xs p) x =
-        covApply covB (fun p => Ds p) (fun p => Xs p) x +
-          DeTurck.connectionDifference (I := I) g₀ gBase x (Xs x) (Ds x) := by
-    have h := (sub_eq_iff_eq_add).mp hX0.symm
-    simpa [covApply, covB, cov₀, add_comm] using h
-  have hY :
-      covApply cov₀ (fun p => Ds p) (fun p => Ys p) x =
-        covApply covB (fun p => Ds p) (fun p => Ys p) x +
-          DeTurck.connectionDifference (I := I) g₀ gBase x (Ys x) (Ds x) := by
-    have h := (sub_eq_iff_eq_add).mp hY0.symm
-    simpa [covApply, covB, cov₀, add_comm] using h
-  have hZ :
-      covApply cov₀ (fun p => Ds p) (fun p => Zs p) x =
-        covApply covB (fun p => Ds p) (fun p => Zs p) x +
-          DeTurck.connectionDifference (I := I) g₀ gBase x (Zs x) (Ds x) := by
-    have h := (sub_eq_iff_eq_add).mp hZ0.symm
-    simpa [covApply, covB, cov₀, add_comm] using h
-  have houterRaw :
-      (LeviCivita (I := I) g₀).toFun
-          (fun p : M =>
-            connectionRiemannCurvatureField (I := I) (LeviCivita (I := I) g₀)
-              (fun q : M => Xs q) (fun q : M => Ys q) (fun q : M => Zs q) p)
-          x (Ds x) =
-        (LeviCivita (I := I) gBase).toFun
-            (fun p : M =>
-              connectionRiemannCurvatureField (I := I) (LeviCivita (I := I) g₀)
-                (fun q : M => Xs q) (fun q : M => Ys q) (fun q : M => Zs q) p)
-            x (Ds x) +
-          DeTurck.connectionDifference (I := I) g₀ gBase x
-            (connectionRiemannCurvatureField (I := I) (LeviCivita (I := I) g₀)
-              (fun q : M => Xs q) (fun q : M => Ys q) (fun q : M => Zs q) x)
-            (Ds x) := by
-    simpa [covB, cov₀, Rsec] using houter
-  have hconn :
-      curvCovDerivOpAt (I := I) cov₀ Ds Xs Ys Zs x -
-          mixedCurvDeriv (I := I) gBase g₀ Ds Xs Ys Zs x =
-        curvConnAt (I := I) gBase g₀ x D X Y Z := by
-    let : NormedAddCommGroup
-        (TangentSpace I x →L[ℝ] TangentSpace I x) :=
-      ContinuousLinearMap.toNormedAddCommGroup
-    let : NormedAddCommGroup
-        (TangentSpace I x →L[ℝ]
-          TangentSpace I x →L[ℝ] TangentSpace I x) :=
-      ContinuousLinearMap.toNormedAddCommGroup
-    have hDX₀ : ContMDiff I (I.prod 𝓘(ℝ, E)) (∞ : WithTop ℕ∞)
-        (T% (covApply cov₀ (fun p => Ds p) (fun p => Xs p))) :=
-      covApply_contMDiff (cov := cov₀) Ds.contMDiff Xs.contMDiff
-    have hDY₀ : ContMDiff I (I.prod 𝓘(ℝ, E)) (∞ : WithTop ℕ∞)
-        (T% (covApply cov₀ (fun p => Ds p) (fun p => Ys p))) :=
-      covApply_contMDiff (cov := cov₀) Ds.contMDiff Ys.contMDiff
-    have hDZ₀ : ContMDiff I (I.prod 𝓘(ℝ, E)) (∞ : WithTop ℕ∞)
-        (T% (covApply cov₀ (fun p => Ds p) (fun p => Zs p))) :=
-      covApply_contMDiff (cov := cov₀) Ds.contMDiff Zs.contMDiff
-    have hDXB : ContMDiff I (I.prod 𝓘(ℝ, E)) (∞ : WithTop ℕ∞)
-        (T% (covApply covB (fun p => Ds p) (fun p => Xs p))) :=
-      covApply_contMDiff (cov := covB) Ds.contMDiff Xs.contMDiff
-    have hDYB : ContMDiff I (I.prod 𝓘(ℝ, E)) (∞ : WithTop ℕ∞)
-        (T% (covApply covB (fun p => Ds p) (fun p => Ys p))) :=
-      covApply_contMDiff (cov := covB) Ds.contMDiff Ys.contMDiff
-    have hDZB : ContMDiff I (I.prod 𝓘(ℝ, E)) (∞ : WithTop ℕ∞)
-        (T% (covApply covB (fun p => Ds p) (fun p => Zs p))) :=
-      covApply_contMDiff (cov := covB) Ds.contMDiff Zs.contMDiff
-    have hRop_of
-        (A B C : (p : M) → TangentSpace I p)
-        (hA : ContMDiff I (I.prod 𝓘(ℝ, E)) (∞ : WithTop ℕ∞) (T% A))
-        (hB : ContMDiff I (I.prod 𝓘(ℝ, E)) (∞ : WithTop ℕ∞) (T% B))
-        (hC : ContMDiff I (I.prod 𝓘(ℝ, E)) (∞ : WithTop ℕ∞) (T% C)) :
-        connectionRiemannCurvatureField (I := I) cov₀ A B C x =
-          riemannOp (cov := cov₀) x (A x) (B x) (C x) := by
-      change riemannSec cov₀ A B C x =
-        riemannOp (cov := cov₀) x (A x) (B x) (C x)
-      exact (riemannOp_apply_smooth (cov := cov₀) hA hB hC).symm
-    have hRXYZ := hRop_of (fun p => Xs p) (fun p => Ys p) (fun p => Zs p)
-      Xs.contMDiff Ys.contMDiff Zs.contMDiff
-    have hRDX₀ := hRop_of
-      (fun p => cov₀.toFun (fun q => Xs q) p (Ds p))
-      (fun p => Ys p) (fun p => Zs p)
-      (by simpa only [covApply] using hDX₀) Ys.contMDiff Zs.contMDiff
-    have hRDXB := hRop_of
-      (fun p => covB.toFun (fun q => Xs q) p (Ds p))
-      (fun p => Ys p) (fun p => Zs p)
-      (by simpa only [covApply] using hDXB) Ys.contMDiff Zs.contMDiff
-    have hRDY₀ := hRop_of
-      (fun p => Xs p) (fun p => cov₀.toFun (fun q => Ys q) p (Ds p))
-      (fun p => Zs p) Xs.contMDiff
-      (by simpa only [covApply] using hDY₀) Zs.contMDiff
-    have hRDYB := hRop_of
-      (fun p => Xs p) (fun p => covB.toFun (fun q => Ys q) p (Ds p))
-      (fun p => Zs p) Xs.contMDiff
-      (by simpa only [covApply] using hDYB) Zs.contMDiff
-    have hRDZ₀ := hRop_of
-      (fun p => Xs p) (fun p => Ys p)
-      (fun p => cov₀.toFun (fun q => Zs q) p (Ds p))
-      Xs.contMDiff Ys.contMDiff (by simpa only [covApply] using hDZ₀)
-    have hRDZB := hRop_of
-      (fun p => Xs p) (fun p => Ys p)
-      (fun p => covB.toFun (fun q => Zs q) p (Ds p))
-      Xs.contMDiff Ys.contMDiff (by simpa only [covApply] using hDZB)
-    have hXRaw :
-        cov₀.toFun (fun p => Xs p) x (Ds x) =
-          covB.toFun (fun p => Xs p) x (Ds x) +
-            DeTurck.connectionDifference (I := I) g₀ gBase x (Xs x) (Ds x) := by
-      simpa only [covApply] using hX
-    have hYRaw :
-        cov₀.toFun (fun p => Ys p) x (Ds x) =
-          covB.toFun (fun p => Ys p) x (Ds x) +
-            DeTurck.connectionDifference (I := I) g₀ gBase x (Ys x) (Ds x) := by
-      simpa only [covApply] using hY
-    have hZRaw :
-        cov₀.toFun (fun p => Zs p) x (Ds x) =
-          covB.toFun (fun p => Zs p) x (Ds x) +
-            DeTurck.connectionDifference (I := I) g₀ gBase x (Zs x) (Ds x) := by
-      simpa only [covApply] using hZ
-    unfold curvCovDerivOpAt mixedCurvDeriv curvConnAt
-    simp only [cov₀]
-    rw [houterRaw, hRXYZ, hRDX₀, hRDXB, hRDY₀, hRDYB, hRDZ₀, hRDZB]
-    rw [hXRaw, hYRaw, hZRaw]
-    simp only [map_add, add_apply]
-    simp only [Ds, Xs, Ys, Zs, cov₀, extSec1_apply]
-    abel
-  have hpal := mixed_sub_eq_pal (I := I) gBase g₀ Ds Xs Ys Zs x
-  have h₀ := nablaRiemannOp_eq (I := I) g₀ Ds Xs Ys Zs x
-  have hB := nablaRiemannOp_eq (I := I) gBase Ds Xs Ys Zs x
-  have hB' :
-      curvCovDerivOpAt (I := I) covB Ds Xs Ys Zs x =
-        nablaRiemannOp (I := I) gBase x (Ds x) (Xs x) (Ys x) (Zs x) := by
-    dsimp only [covB]
-    rw [LeviCivita_eq_leviCivitaConnectionOfMetric]
-    exact hB.symm
-  simpa [Ds, Xs, Ys, Zs, covB, cov₀] using
-    calc
-      nablaRiemannOp (I := I) g₀ x (Ds x) (Xs x) (Ys x) (Zs x) =
-          curvCovDerivOpAt (I := I) cov₀ Ds Xs Ys Zs x := by
-            dsimp only [cov₀]
-            rw [LeviCivita_eq_leviCivitaConnectionOfMetric]
-            exact h₀
-      _ = (curvCovDerivOpAt (I := I) cov₀ Ds Xs Ys Zs x -
-            mixedCurvDeriv (I := I) gBase g₀ Ds Xs Ys Zs x) +
-          (mixedCurvDeriv (I := I) gBase g₀ Ds Xs Ys Zs x -
-            curvCovDerivOpAt (I := I) covB Ds Xs Ys Zs x) +
-          curvCovDerivOpAt (I := I) covB Ds Xs Ys Zs x := by abel
-      _ = curvConnAt (I := I) gBase g₀ x D X Y Z +
-          covDerivPalatini (I := I) gBase g₀ Ds Xs Ys Zs x +
-          nablaRiemannOp (I := I) gBase x (Ds x) (Xs x) (Ys x) (Zs x) := by
-            rw [hconn, hpal, hB']
+  have h := nablaRiemannOp_eq_base_add_palatini_add_connectionDifference (I := I) gBase g₀ x
+    (extSec1 (I := I) x D) (extSec1 (I := I) x X)
+    (extSec1 (I := I) x Y) (extSec1 (I := I) x Z)
+  simp only [extSec1_apply] at h
+  rw [h]
+  simp only [curvConnAt]
+  abel
 
 omit [NeZero (Module.finrank ℝ E)] [CompactSpace M] [I.Boundaryless] [BoundarylessManifold I M] [SigmaCompactSpace M] in
 private theorem jet1_eval (g : SmoothRiemannianMetric I M) (x : M)
@@ -948,12 +777,37 @@ theorem uniformRmJetOne
         Real.sqrt (normSq0S (I := I) g₀ x 5
           (iterCov (I := I) g₀ 4
             (metricRm04 (I := I) (M := M) g₀) 1 x)) ≤ K := by
+  have _ : I.Boundaryless := inferInstance
+  have _ : SigmaCompactSpace M := inferInstance
+  let B : ℝ := Λ * Real.sqrt (Module.finrank ℝ E : ℝ)
+  have hB0 : 0 ≤ B := by
+    dsimp [B]
+    exact mul_nonneg (le_trans zero_le_one hΛ) (Real.sqrt_nonneg _)
+  have hsqrt : 1 ≤ Real.sqrt (Module.finrank ℝ E : ℝ) := by
+    have hn0 : 0 < Module.finrank ℝ E := Nat.pos_of_ne_zero (NeZero.ne _)
+    have hn : (1 : ℝ) ≤ (Module.finrank ℝ E : ℝ) := by
+      exact_mod_cast (Nat.succ_le_of_lt hn0)
+    simpa using Real.sqrt_le_sqrt hn
+  have hEq : MetricUniformEquivalentOn (I := I) Set.univ gBase g₀ Λ :=
+    ⟨hΛ, fun x _ v => hcomp x v⟩
+  have hjet0 : MetricCovDerivOrderBoundOn (I := I) Set.univ 0 g₀ gBase B := by
+    dsimp [B]
+    exact covOrder_zero_le (I := I) (K := Set.univ) (g := g₀) (gRef := gBase) hEq
   obtain ⟨C, hC0, hC⟩ :=
-    uniformRmOpOne (I := I) (M := M) gBase g₀
-      hΛ hcomp hjet1 hjet2 hjet3
-  refine ⟨Real.sqrt ((Module.finrank ℝ E : ℝ) ^ 5) * C, by positivity, ?_⟩
+    exists_pos_bound_intrinsic_curvature_derivative_on_compact_of_metric_jets
+      (I := I) (M := M) gBase (K := Set.univ) isCompact_univ 1 Λ B hΛ hB0
+  refine ⟨C, le_of_lt hC0, ?_⟩
   intro x
-  exact jet1_norm_le (I := I) (M := M) g₀ hC0 hC x
+  exact hC g₀ x (Set.mem_univ x) (fun v => hcomp x v) (by
+    intro s hs
+    interval_cases s
+    · exact hjet0 x (Set.mem_univ x)
+    · exact (hjet1 x (Set.mem_univ x)).trans
+        (le_mul_of_one_le_right (le_trans zero_le_one hΛ) hsqrt)
+    · exact (hjet2 x (Set.mem_univ x)).trans
+        (le_mul_of_one_le_right (le_trans zero_le_one hΛ) hsqrt)
+    · exact (hjet3 x (Set.mem_univ x)).trans
+        (le_mul_of_one_le_right (le_trans zero_le_one hΛ) hsqrt))
 
 omit [NeZero (Module.finrank ℝ E)] [SigmaCompactSpace M] in
 theorem uniformRmSecOne_of

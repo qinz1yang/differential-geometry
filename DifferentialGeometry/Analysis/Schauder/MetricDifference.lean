@@ -2,6 +2,7 @@ import Mathlib.Analysis.Calculus.MeanValue
 import Mathlib.Topology.MetricSpace.HolderNorm
 import DifferentialGeometry.Analysis.Schauder.Holder.Basic
 import DifferentialGeometry.Analysis.Sobolev.Tensor.MetricDifference
+import DifferentialGeometry.Analysis.Calculus.HolderInterpolation
 
 open DifferentialGeometry.Geometry.Curvature
 open DifferentialGeometry.Geometry.Connection
@@ -38,27 +39,6 @@ private local instance iterFDerivTargetNormedSpace (m : ℕ) :
       (ContinuousMultilinearMap ℝ (fun _ : Fin m => EuclN) ℝ) :=
   ContinuousMultilinearMap.normedSpace
 
-omit [FiniteDimensional ℝ E] [NeZero (Module.finrank ℝ E)] in
-private theorem iteratedFDeriv_lipschitz
-    {m : ℕ} {u : EuclN → ℝ} (hu : ContDiff ℝ (⊤ : ℕ∞) u)
-    {C : ℝ} (hC : 0 ≤ C)
-    (hnext : ∀ x : EuclN, ‖iteratedFDeriv ℝ (m + 1) u x‖ ≤ C) :
-    LipschitzWith ⟨C, hC⟩ (iteratedFDeriv ℝ m u) := by
-  let f : EuclN →
-      ContinuousMultilinearMap ℝ (fun _ : Fin m => EuclN) ℝ :=
-    iteratedFDeriv ℝ m u
-  refine @lipschitzWith_of_nnnorm_fderiv_le
-    ℝ (ContinuousMultilinearMap ℝ (fun _ : Fin m => EuclN) ℝ)
-    _ _ (iterFDerivTargetNormedAddCommGroup m)
-    (iterFDerivTargetNormedSpace m) EuclN _ _ f ⟨C, hC⟩ ?_ ?_
-  · exact hu.differentiable_iteratedFDeriv
-      (WithTop.coe_lt_coe.mpr (ENat.natCast_lt_top m))
-  · intro x
-    change ‖fderiv ℝ f x‖ ≤ C
-    dsimp only [f]
-    rw [norm_fderiv_iteratedFDeriv]
-    exact hnext x
-
 omit [BoundarylessManifold I M] in
 theorem metricDifference_c2_holder_half_uniform_bound
     {ι : Type*}
@@ -82,7 +62,7 @@ theorem metricDifference_c2_holder_half_uniform_bound
   classical
   obtain ⟨Cjet, hCjet, hjet⟩ :=
     metricDifference_chart_derivative_uniform_bound (I := I) (M := M) gBase gSeq B hbdd
-  let Cα : ℝ≥0 := 2 * ⟨Cjet, hCjet⟩
+  let Cα : ℝ≥0 := max (2 * ⟨Cjet, hCjet⟩) ⟨Cjet, hCjet⟩
   refine ⟨Cjet, hCjet, Cα, ?_⟩
   intro α k Jdx
   let u : EuclN → ℝ :=
@@ -94,20 +74,21 @@ theorem metricDifference_c2_holder_half_uniform_bound
     exact tensorChartComp_contDiff (I := I) (M := M) gBase 0 2
       (metricDifferenceCcTensor (I := I) (M := M) gBase (gSeq k))
       α (![] : Fin 0 → Fin (Module.finrank ℝ E)) Jdx
-  have hlip := iteratedFDeriv_lipschitz (m := 2) hu hCjet (fun y => by
-    simpa only [u] using hjet α k Jdx 3 (by omega) y)
+  have hu3 : ContDiff ℝ (2 + 1) u := hu.of_le (by simp)
+  have hholder :=
+    DifferentialGeometry.Analysis.Calculus.holderWith_iteratedFDeriv_of_norm_le
+      (m := 2) hu3 (C := ⟨Cjet, hCjet⟩) (M := ⟨Cjet, hCjet⟩)
+      (α := (1 / 2 : ℝ≥0))
+      (fun y => by
+        change ‖iteratedFDeriv ℝ 3 u y‖ ≤ Cjet
+        simpa only [u] using hjet α k Jdx 3 (by omega) y)
+      (fun y => by
+        change ‖iteratedFDeriv ℝ 2 u y‖ ≤ Cjet
+        simpa only [u] using hjet α k Jdx 2 (by omega) y)
+      (by norm_num) (by norm_num)
   refine ⟨?_, ?_⟩
   · intro j hj y
     simpa only [u] using hjet α k Jdx j (hj.trans (by omega)) y
-  · have h2 := fun y => hjet α k Jdx 2 (by omega) y
-    have hzero : HolderWith Cα 0 (iteratedFDeriv ℝ 2 u) :=
-      DifferentialGeometry.Analysis.Schauder.holderWith_zero_of_norm_le (B := ⟨Cjet, hCjet⟩) h2
-    have hmono : ⟨Cjet, hCjet⟩ ≤ 2 * (⟨Cjet, hCjet⟩ : ℝ≥0) :=
-      le_mul_of_one_le_left bot_le one_le_two
-    have hone : HolderWith Cα 1 (iteratedFDeriv ℝ 2 u) :=
-      hlip.holderWith.mono hmono
-    have hhalf0 : (0 : ℝ≥0) ≤ 1 / 2 := bot_le
-    have hhalf1 : (1 / 2 : ℝ≥0) ≤ 1 := by norm_num
-    simpa only [max_self] using hzero.of_le_of_le hone hhalf0 hhalf1
+  · simpa only [Cα, u] using hholder
 
 end DifferentialGeometry.RicciFlow

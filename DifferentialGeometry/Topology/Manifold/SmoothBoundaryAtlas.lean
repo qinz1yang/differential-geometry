@@ -105,7 +105,7 @@ theorem isBoundaryPoint_iff (x : K) :
   rw [chart, OpenPartialHomeomorph.restrictSubtypes_apply _ _ _ _ _ _ _ (C.mem_source x)]
   exact eq_comm
 
-theorem contMDiff_subtype_val :
+protected theorem contMDiff_subtype_val :
     letI := C.toChartedSpace
     ContMDiff (modelWithCornersEuclideanHalfSpace n) I ∞ (Subtype.val : K → M) := by
   let : ChartedSpace (EuclideanHalfSpace n) K := C.toChartedSpace

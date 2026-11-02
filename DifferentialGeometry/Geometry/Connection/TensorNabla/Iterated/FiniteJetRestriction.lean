@@ -2,6 +2,7 @@ import DifferentialGeometry.Geometry.Connection.TensorNabla.Iterated.Metric
 import DifferentialGeometry.Geometry.Connection.TensorNabla.Naturality.OpenRestriction
 import DifferentialGeometry.Geometry.Curvature.Naturality.OpenSubtype
 import DifferentialGeometry.Geometry.Metric.TensorInner.Tensor0S.Restriction
+import DifferentialGeometry.Geometry.Connection.CovariantDerivativeRestriction
 
 set_option autoImplicit false
 
@@ -69,27 +70,6 @@ private theorem finiteJetR_cov_tangentConst (G : SmoothRiemannianMetric I M) (U 
   rw [hU, hM]
   exact metricCov_restrictOpen_globalSection G U (Y ()) x w
 
-private theorem finiteJetR_connEnd (G : SmoothRiemannianMetric I M) (U : Opens M) [T2Space U]
-    (x : U) :
-    connectionEndomorphismInChartL (𝕜 := ℝ) (I := I) (M := U)
-        (leviCivitaConnectionOfMetric (G.restrictOpen U)) x (extChartAt I x x) =
-      connectionEndomorphismInChartL (𝕜 := ℝ) (I := I) (M := M)
-        (leviCivitaConnectionOfMetric G) (x : M) (extChartAt I (x : M) (x : M)) := by
-  have hxs : (x : M) ∈ (chartAt H (x : M)).source := mem_chart_source H (x : M)
-  have hxsU : x ∈ (chartAt H x).source := mem_chart_source H x
-  ext X v
-  rw [connectionEndomorphismInChartL_apply_of_mem (𝕜 := ℝ) (I := I) _ x
-      (mem_extChartAt_target (I := I) x),
-    connectionEndomorphismInChartL_apply_of_mem (𝕜 := ℝ) (I := I) _ (x : M)
-      (mem_extChartAt_target (I := I) (x : M)),
-    extChartAt_to_inv, extChartAt_to_inv,
-    TangentBundle.symmL_trivializationAt_eq_core hxsU,
-    TangentBundle.symmL_trivializationAt_eq_core hxs,
-    TangentBundle.continuousLinearMapAt_trivializationAt_eq_core hxsU,
-    TangentBundle.continuousLinearMapAt_trivializationAt_eq_core hxs,
-    tangentCoordChange_opens (I := I) x x x hxs, finiteJetR_cov_tangentConst]
-  rfl
-
 omit [CompleteSpace E] [T2Space M] in
 theorem tensor0SModelInChart_openSubtype_eq {s : ℕ} (U : Opens M) (A : (x : M) → Tensor0SSpace s I x)
     (x : U) {y : E} (hy : y ∈ (extChartAt I x).target) :
@@ -114,15 +94,6 @@ theorem tensor0SModelInChart_openSubtype_eq {s : ℕ} (U : Opens M) (A : (x : M)
   rw [tensor0SModelAt_opens s x ((extChartAt I x).symm y) hsrc]
   rw [hval]
 
-omit [CompleteSpace E] [T2Space M] in
-private theorem finiteJetR_model_center {r : ℕ} (x : M) (B : Tensor0SSpace r I x) (c : Fin r → E) :
-    tensor0SModelAt (𝕜 := ℝ) (E := E) (H := H) (I := I) (M := M) r x x B c = B c := by
-  rw [tensor0SModelAt_apply, TangentBundle.symmL_trivializationAt_eq_core (mem_chart_source H x)]
-  congr 1
-  funext a
-  exact (tangentBundleCore I M).coordChange_self (achart H x) x
-    (by simp) (c a)
-
 theorem metricCovariantDerivative_restrictOpen (G : SmoothRiemannianMetric I M) (U : Opens M)
     [T2Space U] {s : ℕ} (A : (x : M) → Tensor0SSpace s I x) (x : U) :
     metricCovariantDerivative (G.restrictOpen U) s
@@ -130,30 +101,14 @@ theorem metricCovariantDerivative_restrictOpen (G : SmoothRiemannianMetric I M) 
           (Tensor0SSpace.toModel (A (z : M)))) x =
       Tensor0SSpace.ofModel (I := I) (x := x)
         (Tensor0SSpace.toModel (metricCovariantDerivative G s A (x : M))) := by
-  have hxs : (x : M) ∈ (chartAt H (x : M)).source := mem_chart_source H (x : M)
-  have hfd : fderivWithin ℝ (tensor0SModelInChart (𝕜 := ℝ) (E := E) (H := H) (I := I) (M := U) s x
-        (fun z : U => Tensor0SSpace.ofModel (I := I) (x := z)
-          (Tensor0SSpace.toModel (A (z : M))))) (Set.range I) (extChartAt I x x) =
-      fderivWithin ℝ (tensor0SModelInChart (𝕜 := ℝ) (E := E) (H := H) (I := I) (M := M) s
-        (x : M) A) (Set.range I) (extChartAt I (x : M) (x : M)) := by
-    apply Filter.EventuallyEq.fderivWithin_eq_of_mem _
-      (extChartAt_target_subset_range x (mem_extChartAt_target (I := I) x))
-    filter_upwards [extChartAt_target_mem_nhdsWithin (I := I) x] with y hy
-    exact tensor0SModelInChart_openSubtype_eq U A x hy
-  apply tensor0SSpace_ext (I := I) (s + 1) x
-  intro slots
-  rw [← finiteJetR_model_center (M := U) x (metricCovariantDerivative (G.restrictOpen U) s
-      (fun z : U => Tensor0SSpace.ofModel (I := I) (x := z)
-        (Tensor0SSpace.toModel (A (z : M)))) x) slots,
-    ← finiteJetR_model_center (M := U) x (Tensor0SSpace.ofModel (I := I) (x := x)
-      (Tensor0SSpace.toModel (metricCovariantDerivative G s A (x : M)))) slots]
-  congr 1
-  rw [tensor0SModelAt_opens (s + 1) x x hxs]
-  unfold metricCovariantDerivative
-  rw [tensor0SModelAt_trivializationAt_symm, tensor0SModelAt_trivializationAt_symm, hfd,
-    finiteJetR_connEnd G U x]
-  congr 1
-  exact tensor0SModelAt_opens s x x hxs (A x)
+  have hU : ∀ (x : U) (v w : E),
+      (metricCov (G.restrictOpen U) (tangentConstInChart (𝕜 := ℝ) (I := I) x v) x) w =
+        (metricCov G (tangentConstInChart (𝕜 := ℝ) (I := I) (x : M) v) (x : M)) w := by
+    intro x v w
+    exact finiteJetR_cov_tangentConst G U x v w
+  have h := totalCovDerivTensor0S_restrictOpen_of_tangentConst (cov := metricCov G)
+    (covU := metricCov (G.restrictOpen U)) hU s A x
+  simpa only [metricCovariantDerivative, metricCov, totalCovDerivTensor0S] using h
 
 theorem iteratedMetricCovariantDerivative_restrictOpen (G : SmoothRiemannianMetric I M)
     (U : Opens M) [T2Space U] {s : ℕ} (A : (x : M) → Tensor0SSpace s I x) (k : ℕ) (x : U) :

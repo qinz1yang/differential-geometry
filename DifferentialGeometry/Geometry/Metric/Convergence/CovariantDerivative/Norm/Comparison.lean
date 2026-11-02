@@ -522,9 +522,14 @@ variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
   {H : Type*} [TopologicalSpace H] {I : ModelWithCorners ℝ E H}
   {M : Type*} [TopologicalSpace M] [ChartedSpace H M] [IsManifold I ∞ M] [T2Space M]
 
-theorem exists_uniform_iterated_covariant_derivative_norm_comparison
+section
+
+universe u
+
+theorem exists_uniform_iterated_covariant_derivative_norm_comparison_of_metric_bound
     (q₂ p : ℕ) {C B : ℝ} (hC : 1 ≤ C) (hB : 0 ≤ B) :
-    ∃ Cc : ℝ, 0 ≤ Cc ∧ ∀ (u : Set M), IsOpen u →
+    ∃ Cc : ℝ, 0 ≤ Cc ∧ ∀ {M : Type u} [TopologicalSpace M] [ChartedSpace H M]
+      [IsManifold I ∞ M] [T2Space M] (u : Set M), IsOpen u →
       ∀ (g gRef : SmoothRiemannianMetric I M),
       (∀ x ∈ u, ∀ v : TangentSpace I x,
         C⁻¹ * gRef.inner x v v ≤ g.inner x v v ∧
@@ -549,7 +554,7 @@ theorem exists_uniform_iterated_covariant_derivative_norm_comparison
   have hCc : 0 ≤ Cc := iterated_recurrence_constant_nonneg
     (fun c => inverse_contraction_recurrence_constant_nonneg hL0 c) p q₂
   refine ⟨Cc, hCc, ?_⟩
-  intro u hu g gRef hequiv hgK T x hx r hr0 hrp
+  intro M _ _ _ _ u hu g gRef hequiv hgK T x hx r hr0 hrp
   let e₀ := trivializationAt E (TangentSpace I : M → Type _) x
   obtain ⟨basisE, u', η, hu', hxu', hsub, hη0, hsmall, hnear, hON, hcomp, _⟩ :=
     exists_goodFrame_compBound (I := I) g x
@@ -632,6 +637,35 @@ theorem exists_uniform_iterated_covariant_derivative_norm_comparison
   simpa only [one_mul] using
     covariant_derivative_norm_comparison_of_intrinsic_metric_equivalence g gRef T p
       (x := x) hC (hequiv x hx) 1 Cc zero_le_one hCc hF3 r hr0 hrp
+
+end
+
+theorem exists_uniform_iterated_covariant_derivative_norm_comparison
+    (q₂ p : ℕ) {C B : ℝ} (hC : 1 ≤ C) (hB : 0 ≤ B) :
+    ∃ Cc : ℝ, 0 ≤ Cc ∧ ∀ (u : Set M), IsOpen u →
+      ∀ (g gRef : SmoothRiemannianMetric I M),
+      (∀ x ∈ u, ∀ v : TangentSpace I x,
+        C⁻¹ * gRef.inner x v v ≤ g.inner x v v ∧
+          g.inner x v v ≤ C * gRef.inner x v v) →
+      (∀ x ∈ u, ∀ j : ℕ, 1 ≤ j → j ≤ p →
+        Real.sqrt (normSq0S g x (2 + j)
+          (iterCov gRef 2 (metricTensorField g) j x)) ≤ B) →
+      ∀ T : Tensor0SField (I := I) (M := M) ∞ q₂,
+      ∀ x ∈ u, ∀ r : ℕ, 0 < r → r ≤ p →
+        Real.sqrt (normSq0S g x (q₂ + r) (iterCov g q₂ T r x)) ≤
+          Real.sqrt (C ^ (q₂ + r)) *
+            (Real.sqrt (normSq0S gRef x (q₂ + r) (iterCov gRef q₂ T r x)) +
+              Cc * ∑ k ∈ Finset.range r,
+                Real.sqrt (normSq0S gRef x (q₂ + k) (iterCov gRef q₂ T k x))) := by
+  obtain ⟨Cc, hCc, h⟩ :=
+    exists_uniform_iterated_covariant_derivative_norm_comparison_of_metric_bound
+      (I := I) q₂ p hC hB
+  refine ⟨Cc, hCc, ?_⟩
+  intro u hu g gRef hequiv hgK T x hx r hr0 hrp
+  have hdummy : ∀ j : ℕ, j ≤ p → 2 + j ≤ 2 + p := by
+    intro j hjp
+    omega
+  exact h (M := M) u hu g gRef hequiv hgK T x hx r hr0 hrp
 
 theorem exists_iterated_covariant_derivative_norm_comparison
     {q₂ : ℕ} {u : Set M} (hu : IsOpen u)

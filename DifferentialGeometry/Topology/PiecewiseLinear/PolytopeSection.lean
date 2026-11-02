@@ -7,6 +7,7 @@ import DifferentialGeometry.Topology.ConvexLevelSet
 import DifferentialGeometry.Topology.PiecewiseLinear.ConvexPolytope
 import DifferentialGeometry.Topology.PiecewiseLinear.FiberCoordinates
 import DifferentialGeometry.Topology.PiecewiseLinear.PLPath
+import Mathlib.Analysis.Convex.Intrinsic
 
 open Set Topology
 
@@ -77,14 +78,211 @@ theorem IsHPolytope.isPLBall_inter_slab {C : Set E} (hC : IsHPolytope C)
   exact ⟨hr, hs⟩
 
 omit [NormedAddCommGroup F] [NormedSpace ℝ F] in
+private theorem exists_mem_intrinsicInterior_fiber_of_convex
+    {C : Set E} (hC : Convex ℝ C) {f : E → ℝ} (hf : Continuous f) {r : ℝ}
+    (hbelow : ∃ x ∈ C, f x < r) (habove : ∃ y ∈ C, r < f y) :
+    ∃ x ∈ intrinsicInterior ℝ C, f x = r := by
+  obtain ⟨p, hpC, hpr⟩ := hbelow
+  let A : AffineSubspace ℝ E := affineSpan ℝ C
+  have hpA : p ∈ A := subset_affineSpan ℝ C hpC
+  let pA : A := ⟨p, hpA⟩
+  have hAne : Nonempty A := ⟨pA⟩
+  let V : Submodule ℝ E := A.direction
+  let e : V ≃ᵃ[ℝ] A := AffineEquiv.vaddConst ℝ pA
+  let e' : V ≃ᴬ[ℝ] A := by
+    letI : Nonempty A := hAne
+    exact AffineEquiv.toContinuousAffineEquiv e
+  let h : V ≃ₜ A := e'.toHomeomorph
+  have he : ∀ x, h x = e x := fun x => rfl
+  have hes : ∀ x, h.symm x = e.symm x := fun x => rfl
+  let s : V →ᵃ[ℝ] E := A.subtype.comp e.toAffineMap
+  let C_V : Set V := s ⁻¹' C
+  have hsV (v : V) : s v = (e v : E) := rfl
+  have hCV : Convex ℝ C_V := hC.affine_preimage s
+  have hCA : C_V = h.symm '' (A.subtype ⁻¹' C) := by
+    ext v
+    constructor
+    · intro hv
+      exact ⟨e v, hv, by rw [hes]; exact e.symm_apply_apply v⟩
+    · rintro ⟨a, ha, rfl⟩
+      change s (e.symm a) ∈ C
+      rw [hsV, e.apply_symm_apply]
+      exact ha
+  obtain ⟨z, hzint⟩ := Set.Nonempty.intrinsicInterior hC ⟨p, hpC⟩
+  obtain ⟨zA, hzAint, -⟩ := mem_intrinsicInterior.mp hzint
+  have hzVint : e.symm zA ∈ interior C_V := by
+    rw [hCA]
+    have hh := h.symm.image_interior (A.subtype ⁻¹' C)
+    rw [← hh]
+    refine ⟨zA, hzAint, ?_⟩
+    simp only [hes]
+  have hbelowV : ∃ x ∈ C_V, (f ∘ s) x < r := by
+    refine ⟨e.symm ⟨p, hpA⟩, ?_, ?_⟩
+    · change s (e.symm ⟨p, hpA⟩) ∈ C
+      rw [hsV, e.apply_symm_apply]
+      exact hpC
+    · change f (s (e.symm ⟨p, hpA⟩)) < r
+      rw [hsV, e.apply_symm_apply]
+      exact hpr
+  have haboveV : ∃ y ∈ C_V, r < (f ∘ s) y := by
+    obtain ⟨y, hy, hyr⟩ := habove
+    have hyA : y ∈ A := subset_affineSpan ℝ C hy
+    refine ⟨e.symm ⟨y, hyA⟩, ?_, ?_⟩
+    · change s (e.symm ⟨y, hyA⟩) ∈ C
+      rw [hsV, e.apply_symm_apply]
+      exact hy
+    · change r < f (s (e.symm ⟨y, hyA⟩))
+      rw [hsV, e.apply_symm_apply]
+      exact hyr
+  obtain ⟨v, hvint, hvr⟩ := exists_mem_interior_fiber_of_convex hCV ⟨_, hzVint⟩
+    (hf.comp s.continuous_of_finiteDimensional) hbelowV haboveV
+  refine ⟨s v, ?_, hvr⟩
+  rw [mem_intrinsicInterior]
+  refine ⟨e v, ?_, rfl⟩
+  rw [← he v]
+  change h v ∈ interior (A.subtype ⁻¹' C)
+  have hh := h.image_interior C_V
+  rw [hCA, Set.image_image] at hh
+  simp only [h.apply_symm_apply, Set.image_id'] at hh
+  rw [← hh]
+  exact ⟨v, by rwa [hCA] at hvint, rfl⟩
+
+omit [NormedAddCommGroup F] [NormedSpace ℝ F] in
+theorem IsHPolytope.isPLBall_inter_fiber_of_affineDimension {C : Set E} (hC : IsHPolytope C) {n : ℕ}
+    (hdim : Module.finrank ℝ (vectorSpan ℝ C) = n + 1) (l : E →ᵃ[ℝ] ℝ) {r : ℝ}
+    (hinter : (intrinsicInterior ℝ C ∩ {x | l x = r}).Nonempty)
+    (hbelow : ∃ x ∈ C, l x < r) (habove : ∃ y ∈ C, r < l y) :
+    IsPLBall n (C ∩ {x | l x = r}) := by
+  obtain ⟨p, hpC, hpr⟩ := hbelow
+  let A : AffineSubspace ℝ E := affineSpan ℝ C
+  have hpA : p ∈ A := subset_affineSpan ℝ C hpC
+  let pA : A := ⟨p, hpA⟩
+  have hAne : Nonempty A := ⟨pA⟩
+  let V : Submodule ℝ E := A.direction
+  have hdimV : Module.finrank ℝ V = n + 1 := by
+    change Module.finrank ℝ (affineSpan ℝ C).direction = n + 1
+    rw [direction_affineSpan]
+    exact hdim
+  let e : V ≃ᵃ[ℝ] A := AffineEquiv.vaddConst ℝ pA
+  let e' : V ≃ᴬ[ℝ] A := by
+    letI : Nonempty A := hAne
+    exact AffineEquiv.toContinuousAffineEquiv e
+  let h : V ≃ₜ A := e'.toHomeomorph
+  have he : ∀ x, h x = e x := fun x => rfl
+  have hes : ∀ x, h.symm x = e.symm x := fun x => rfl
+  let s : V →ᵃ[ℝ] E := A.subtype.comp e.toAffineMap
+  let C₀ : Set V := s ⁻¹' C
+  have hsV (v : V) : s v = (e v : E) := rfl
+  have hs_inj : Function.Injective s := fun v w hvw => e.injective (Subtype.ext hvw)
+  have hC₀ : IsHPolytope C₀ := hC.preimage_affineMap_of_injective s hs_inj
+  have hC₀_eq : C₀ = h.symm '' (A.subtype ⁻¹' C) := by
+    ext v
+    constructor
+    · intro hv
+      exact ⟨e v, hv, by rw [hes]; exact e.symm_apply_apply v⟩
+    · rintro ⟨a, ha, rfl⟩
+      change s (e.symm a) ∈ C
+      rw [hsV, e.apply_symm_apply]
+      exact ha
+  let ℓ : V →ₗ[ℝ] ℝ := l.linear.comp V.subtype
+  have hlev (a : A) : ℓ (e.symm a) = l a - l p := by
+    change l.linear (((e.symm a : V) : E)) = l a - l p
+    have hsymm : ((e.symm a : V) : E) = (a : E) -ᵥ (pA : E) := rfl
+    rw [hsymm, l.linearMap_vsub]
+    rfl
+  obtain ⟨z, hzint, hzr⟩ := hinter
+  obtain ⟨zA, hzAint, hzAval⟩ := mem_intrinsicInterior.mp hzint
+  have hzAlev : l zA = r := by
+    rw [show (zA : E) = z from hzAval]
+    exact hzr
+  have hz₀int : e.symm zA ∈ interior C₀ := by
+    rw [hC₀_eq]
+    have hh := h.symm.image_interior (A.subtype ⁻¹' C)
+    rw [← hh]
+    refine ⟨zA, hzAint, ?_⟩
+    simp only [hes]
+  have hz₀lev : ℓ (e.symm zA) = r - l p := by
+    rw [hlev, hzAlev]
+  have hsv (v : V) : l (s v) = l p + ℓ v := by
+    change l ((v : E) +ᵥ (pA : E)) = l p + l.linear (v : E)
+    rw [l.map_vadd]
+    change l.linear (v : E) + l (pA : E) = l p + l.linear (v : E)
+    rw [show l (pA : E) = l p from rfl]
+    ring
+  have hbelow₀ : ∃ x ∈ C₀, ℓ x < r - l p := by
+    refine ⟨e.symm pA, ?_, ?_⟩
+    · change s (e.symm pA) ∈ C
+      rw [hsV, e.apply_symm_apply]
+      exact hpC
+    · rw [hlev]
+      linarith
+  have habove₀ : ∃ y ∈ C₀, r - l p < ℓ y := by
+    obtain ⟨y, hy, hyr⟩ := habove
+    have hyA : y ∈ A := subset_affineSpan ℝ C hy
+    refine ⟨e.symm ⟨y, hyA⟩, ?_, ?_⟩
+    · change s (e.symm ⟨y, hyA⟩) ∈ C
+      rw [hsV, e.apply_symm_apply]
+      exact hy
+    · rw [hlev]
+      linarith
+  have hℓ : ℓ ≠ 0 := by
+    intro hzero
+    obtain ⟨y, hy, hyr⟩ := habove
+    have hylev : ℓ (e.symm ⟨y, subset_affineSpan ℝ C hy⟩) = l y - l p := hlev _
+    rw [hzero] at hylev
+    simp only [LinearMap.zero_apply] at hylev
+    linarith
+  have hball₀ : IsPLBall n (C₀ ∩ {v | ℓ v = r - l p}) :=
+    hC₀.isPLBall_inter_fiber hdimV ℓ hℓ ⟨e.symm zA, hz₀int, hz₀lev⟩
+  have hsection : s '' (C₀ ∩ {v | ℓ v = r - l p}) = C ∩ {x | l x = r} := by
+    ext x
+    constructor
+    · rintro ⟨v, ⟨hvC, hvlev⟩, rfl⟩
+      refine ⟨hvC, ?_⟩
+      change l (s v) = r
+      rw [hsv, hvlev]
+      ring
+    · rintro ⟨hxC, hxr⟩
+      have hxA : x ∈ A := subset_affineSpan ℝ C hxC
+      refine ⟨e.symm ⟨x, hxA⟩, ⟨?_, ?_⟩, ?_⟩
+      · change s (e.symm ⟨x, hxA⟩) ∈ C
+        rw [hsV, e.apply_symm_apply]
+        exact hxC
+      · change ℓ (e.symm ⟨x, hxA⟩) = r - l p
+        rw [hlev]
+        change l x - l p = r - l p
+        rw [hxr]
+      · change (e (e.symm ⟨x, hxA⟩) : E) = x
+        rw [e.apply_symm_apply]
+  have hPL : IsPLHomeomorphOn s (C₀ ∩ {v | ℓ v = r - l p})
+      (s '' (C₀ ∩ {v | ℓ v = r - l p})) := by
+    refine isPLHomeomorphOn_of_isPiecewiseAffineOn_of_bijOn hball₀.isPolyhedron ?_ ?_
+    · exact (isPiecewiseAffineOn_of_affine s isOpen_univ).mono_of_isPolyhedron
+        hball₀.isPolyhedron (subset_univ _)
+    · exact hs_inj.injOn.bijOn_image
+  rw [← hsection]
+  exact hball₀.of_isPLHomeomorphOn hPL
+
+
+omit [NormedAddCommGroup F] [NormedSpace ℝ F] in
 theorem IsHPolytope.isPLBall_inter_fiber_of_lt_of_lt {n : ℕ}
     (hn : Module.finrank ℝ E = n + 1) {C : Set E} (hC : IsHPolytope C)
     (hinter : (interior C).Nonempty) (ℓ : E →ₗ[ℝ] ℝ) (hℓ : ℓ ≠ 0) {r : ℝ}
     (hbelow : ∃ x ∈ C, ℓ x < r) (habove : ∃ y ∈ C, r < ℓ y) :
     IsPLBall n (C ∩ {x | ℓ x = r}) := by
-  obtain ⟨x, hx, hxr⟩ := Topology.exists_mem_interior_fiber_of_convex hC.convex hinter
+  have hℓ' : ℓ ≠ 0 := hℓ
+  clear hℓ'
+  have hdim : Module.finrank ℝ (vectorSpan ℝ C) = n + 1 := by
+    rw [← direction_affineSpan,
+      (hC.convex.interior_nonempty_iff_affineSpan_eq_top).mp hinter,
+      AffineSubspace.direction_top]
+    simpa using hn
+  obtain ⟨x, hx, hxr⟩ := exists_mem_intrinsicInterior_fiber_of_convex hC.convex
     ℓ.continuous_of_finiteDimensional hbelow habove
-  exact hC.isPLBall_inter_fiber hn ℓ hℓ ⟨x, hx, hxr⟩
+  refine hC.isPLBall_inter_fiber_of_affineDimension hdim ℓ.toAffineMap ⟨x, hx, ?_⟩ ?_ ?_
+  · simpa using hxr
+  · simpa using hbelow
+  · simpa using habove
 
 omit [NormedAddCommGroup F] [NormedSpace ℝ F] in
 theorem IsHPolytope.isPLBall_inter_slab_of_le_of_le {C : Set E} (hC : IsHPolytope C)

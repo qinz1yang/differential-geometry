@@ -1,6 +1,7 @@
 import DifferentialGeometry.Analysis.Sobolev.Euclidean.IteratedSobolevSpace.IteratedSobolevQuant
 import DifferentialGeometry.Analysis.Spectral.Tensor.EllipticBridge.EigenvectorWeakSolution.IteratedRegularity.HigherOrder
 import DifferentialGeometry.Analysis.Sobolev.Euclidean.Multiplication.MultiplyQuantK
+import DifferentialGeometry.Analysis.Sobolev.Euclidean.IteratedSobolevSpace.IteratedSobolevEstimate
 
 open DifferentialGeometry.Geometry.Curvature
 
@@ -505,25 +506,19 @@ theorem eigenvectorChartComponent_wkpNorm_m_plus_two_of_iterated_le
         (chartTargetEuclid (I := I) (M := M) α) :=
     eigenvectorChartComponent_memWkp_m_plus_two_of_iterated
       g r s i α P₀ m h_intermediate_w1p h_top_memWkp_two
-  refine ⟨h_first, ?_⟩
-  have h_gap := eigenvectorIteratedPartial_wkpNorm_gapInduction
-    (I := I) (M := M) g r s i α P₀ m h_intermediate_w1p h_top_memWkp_two
-    m 0 (by omega) Fin.elim0
-  obtain ⟨_, h_gap_norm⟩ := h_gap
-  rw [eigenvectorChartIteratedPartial_zero] at h_gap_norm
-  refine ⟨((Module.finrank ℝ E : ℝ) + 1) ^ m, ?_, ?_⟩
-  · have h_base : (0 : ℝ) < (Module.finrank ℝ E : ℝ) + 1 := by positivity
-    exact pow_pos h_base m
-  · have h_cast :
-        ENNReal.ofReal (((Module.finrank ℝ E : ℝ) + 1) ^ m)
-          = ((Module.finrank ℝ E : ℝ≥0∞) + 1) ^ m := by
-      rw [ENNReal.ofReal_pow (by positivity)]
-      congr 1
-      rw [ENNReal.ofReal_add (by positivity) (by norm_num),
-        ENNReal.ofReal_natCast, _root_.ENNReal.ofReal_one]
-    rw [h_cast]
-    exact h_gap_norm
-
+  obtain ⟨C, hC, hCbound⟩ :=
+    DifferentialGeometry.Analysis.Sobolev.Euclidean.exists_wkpNorm_add_two_le_of_iterated_partials
+      (d := Module.finrank ℝ E) (m := m)
+      (Ω := chartTargetEuclid (I := I) (M := M) α)
+  refine ⟨h_first, C, hC, ?_⟩
+  have h := hCbound (eigenvectorChartComponentFun (I := I) (M := M) g r s i α P₀)
+    (eigenvectorChartIteratedPartial (I := I) (M := M) g r s i α P₀)
+    (by simp only [eigenvectorChartIteratedPartial_zero])
+    (fun j dirs a => by
+      simp only [eigenvectorChartIteratedPartial_succ, Fin.snoc_last, Fin.init_snoc])
+    (fun j hj dirs => h_intermediate_w1p j hj dirs)
+    (fun dirs => h_top_memWkp_two dirs)
+  simpa only [eigenvectorIteratedW1Aggregate, eigenvectorIteratedW2Aggregate] using h
 omit [CompleteSpace E] in
 theorem eigenvectorChartComponent_wkpNorm_m_plus_two_of_iterated_le_uniform
     (g : SmoothRiemannianMetric I M) (r s : ℕ)
@@ -558,9 +553,11 @@ theorem eigenvectorChartComponent_wkpNorm_m_plus_two_of_iterated_le_uniform
                 + eigenvectorIteratedW2Aggregate (I := I) (M := M)
                   g r s i α P₀ m) := by
   classical
-  refine ⟨((Module.finrank ℝ E : ℝ) + 1) ^ m, ?_, ?_⟩
-  · have h_base : (0 : ℝ) < (Module.finrank ℝ E : ℝ) + 1 := by positivity
-    exact pow_pos h_base m
+  obtain ⟨C, hC, hCbound⟩ :=
+    DifferentialGeometry.Analysis.Sobolev.Euclidean.exists_wkpNorm_add_two_le_of_iterated_partials
+      (d := Module.finrank ℝ E) (m := m)
+      (Ω := chartTargetEuclid (I := I) (M := M) α)
+  refine ⟨C, hC, ?_⟩
   intro i h_intermediate_w1p h_top_memWkp_two
   have h_first :
       DifferentialGeometry.Analysis.Sobolev.Euclidean.MemWkp
@@ -570,20 +567,24 @@ theorem eigenvectorChartComponent_wkpNorm_m_plus_two_of_iterated_le_uniform
     eigenvectorChartComponent_memWkp_m_plus_two_of_iterated
       g r s i α P₀ m h_intermediate_w1p h_top_memWkp_two
   refine ⟨h_first, ?_⟩
-  have h_gap := eigenvectorIteratedPartial_wkpNorm_gapInduction
-    (I := I) (M := M) g r s i α P₀ m h_intermediate_w1p h_top_memWkp_two
-    m 0 (by omega) Fin.elim0
-  obtain ⟨_, h_gap_norm⟩ := h_gap
-  rw [eigenvectorChartIteratedPartial_zero] at h_gap_norm
-  have h_cast :
-      ENNReal.ofReal (((Module.finrank ℝ E : ℝ) + 1) ^ m)
-        = ((Module.finrank ℝ E : ℝ≥0∞) + 1) ^ m := by
-    rw [ENNReal.ofReal_pow (by positivity)]
-    congr 1
-    rw [ENNReal.ofReal_add (by positivity) (by norm_num),
-      ENNReal.ofReal_natCast, _root_.ENNReal.ofReal_one]
-  rw [h_cast]
-  exact h_gap_norm
+  have h := hCbound (eigenvectorChartComponentFun (I := I) (M := M) g r s i α P₀)
+    (eigenvectorChartIteratedPartial (I := I) (M := M) g r s i α P₀)
+    (by simp only [eigenvectorChartIteratedPartial_zero])
+    (fun j dirs a => by
+      simp only [eigenvectorChartIteratedPartial_succ, Fin.snoc_last, Fin.init_snoc])
+    (fun j hj dirs => h_intermediate_w1p j hj dirs)
+    (fun dirs => h_top_memWkp_two dirs)
+  simpa only [eigenvectorIteratedW1Aggregate, eigenvectorIteratedW2Aggregate] using h
+
+theorem eigenvectorChartComponent_wkpNorm_m_plus_two_of_iterated_le._proof_1_1 :
+    ∀ m : ℕ, ¬0 + m = m → False := by
+  intro m h
+  omega
+
+theorem eigenvectorChartComponent_wkpNorm_m_plus_two_of_iterated_le_uniform._proof_1_1 :
+    ∀ m : ℕ, ¬0 + m = m → False := by
+  intro m h
+  omega
 
 end TensorSpectral
 end Parabolic

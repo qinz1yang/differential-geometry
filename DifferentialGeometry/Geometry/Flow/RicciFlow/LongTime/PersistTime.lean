@@ -1,5 +1,6 @@
 import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.SlabTerminalConvergence
 import DifferentialGeometry.Topology.ThreeManifold.EventData
+import DifferentialGeometry.Analysis.Calculus.MetricFamilyContinuity
 
 set_option autoImplicit false
 
@@ -46,33 +47,19 @@ theorem exists_metricDerivNorm_le_of_metricSmoothUpTo (Q : OrientedThreeStage.{u
     (ha : 0 < a) (hε0 : 0 < ε0) (hG : Q.MetricSmoothUpTo G (Icc a (a + ε0))) {ε : ℝ} (hε : 0 < ε) :
     ∃ ε1 : ℝ, 0 < ε1 ∧ ε1 ≤ ε0 ∧ ∀ t : ℝ, a < t → t ≤ a + ε1 → ∀ (x : Q.Carrier) (j : ℕ), j ≤ 2 →
       metricDerivNorm j (normFamily Q G t) (normFamily Q G a) (normFamily Q G a) x ≤ ε := by
-  have hĜ := metricSmoothUpTo_normFamily Q G ha hG
-  have hcomp : IsCompact (univ : Set Q.Carrier) := isCompact_univ
-  have hj (j : ℕ) : ∀ᶠ t in 𝓝[Icc a (a + ε0)] a, ∀ x ∈ (univ : Set Q.Carrier),
-      metricDerivNorm j (normFamily Q G t) (normFamily Q G a) (normFamily Q G a) x < ε := by
-    have he (x : Q.Carrier) :
-        {q : ℝ × Q.Carrier | metricDerivNorm j (normFamily Q G q.1) (normFamily Q G a)
-          (normFamily Q G a) q.2 < ε} ∈ 𝓝[Icc a (a + ε0)] a ×ˢ 𝓝 x := by
-      have h := (hĜ.metricDerivNorm_continuousOn Q (normFamily Q G a) (normFamily Q G a) j
-        (a, x) ⟨⟨le_rfl, by linarith⟩, mem_univ x⟩).eventually_lt_const
-        (by simpa only [metricDerivNorm_self] using hε)
-      simp only [nhdsWithin_prod_eq, nhdsWithin_univ] at h
-      exact h
-    have hprod : ∀ᶠ q in 𝓝[Icc a (a + ε0)] a ×ˢ 𝓝ˢ (univ : Set Q.Carrier),
-        metricDerivNorm j (normFamily Q G q.1) (normFamily Q G a)
-          (normFamily Q G a) q.2 < ε :=
-      hcomp.mem_prod_nhdsSet_of_forall (fun x _ => he x)
-    exact hprod.curry.mono (fun _ ht => ht.self_of_nhdsSet)
-  have hall : ∀ᶠ t in 𝓝[Icc a (a + ε0)] a, ∀ j ∈ Finset.range 3, ∀ x ∈ (univ : Set Q.Carrier),
-      metricDerivNorm j (normFamily Q G t) (normFamily Q G a) (normFamily Q G a) x < ε :=
-    (Filter.eventually_all_finset _).mpr (fun j _ => hj j)
-  rw [nhdsWithin_Icc_eq_nhdsGE (by linarith)] at hall
-  obtain ⟨u, hu, hsub⟩ := (mem_nhdsGE_iff_exists_Ico_subset).mp hall
-  refine ⟨min ((u - a) / 2) ε0, lt_min (by linarith [mem_Ioi.mp hu]) hε0, min_le_right _ _, ?_⟩
-  intro t hat hta x j hj2
-  have h1 : t ∈ Ico a u := ⟨hat.le, by
-    have := min_le_left ((u - a) / 2) ε0
-    linarith [mem_Ioi.mp hu]⟩
-  exact (hsub h1 j (Finset.mem_range.mpr (by omega)) x (mem_univ x)).le
+  have hgen : DifferentialGeometry.Geometry.Metric.MetricSmoothUpTo G (Icc a (a + ε0)) :=
+    ⟨3, (EuclideanSpace.basisFun (Fin 3) ℝ).toBasis, hG.toSmoothMetricFamilyUpTo Q⟩
+  obtain ⟨ε1, hε1, hε1ε0, hbound⟩ :=
+    DifferentialGeometry.exists_metricDerivNorm_le_of_metricSmoothUpTo
+      (I := ThreeModel) (M := Q.Carrier) G ha hε0 hgen hε
+  refine ⟨ε1, hε1, hε1ε0, ?_⟩
+  intro t hat hta x j hj
+  have h := hbound t hat hta x j hj
+  change metricDerivNorm j
+    (DifferentialGeometry.Geometry.Metric.normalizedMetricFamily G t)
+    (DifferentialGeometry.Geometry.Metric.normalizedMetricFamily G a)
+    (DifferentialGeometry.Geometry.Metric.normalizedMetricFamily G a) x ≤ ε at h
+  change metricDerivNorm j (normFamily Q G t) (normFamily Q G a) (normFamily Q G a) x ≤ ε
+  exact h
 
 end DifferentialGeometry.RicciFlow.LongTime

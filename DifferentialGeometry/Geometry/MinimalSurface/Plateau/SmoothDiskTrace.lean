@@ -12,7 +12,7 @@ namespace DifferentialGeometry.Geometry
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
   {M : Type*} [TopologicalSpace M] [ChartedSpace E M]
 
-theorem DiskSmoothUpToBoundary.interior {u : C(closedDisk, M)}
+protected theorem DiskSmoothUpToBoundary.interior {u : C(closedDisk, M)}
     (h : DiskSmoothUpToBoundary (E := E) u) : DiskSmoothInterior (E := E) u :=
   h.mono Metric.ball_subset_closedBall
 

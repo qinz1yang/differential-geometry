@@ -245,7 +245,7 @@ private theorem directionalDerivAlong_mul_fun
       f x * directionalDerivAlong (I := I) X h x +
         directionalDerivAlong (I := I) X f x * h x := by
   unfold directionalDerivAlong
-  exact mvfderiv_mul (I := I) (v := X x) hf hh
+  exact Operator.mvfderiv_mul (I := I) (v := X x) hf hh
 
 omit [FiniteDimensional ℝ E] [CompleteSpace E] [IsManifold I ∞ M] [SigmaCompactSpace M]
     [T2Space M] in
@@ -278,8 +278,8 @@ private theorem koszulScalar_smul_first
       (fun y : M => f y * g.inner y (X y) (Y y)) by
         funext y; simp]
   unfold directionalDerivAlong
-  rw [mvfderiv_mul (I := I) (v := Y x) hf hZX]
-  rw [mvfderiv_mul (I := I) (v := Z x) hf hXY]
+  rw [Operator.mvfderiv_mul (I := I) (v := Y x) hf hZX]
+  rw [Operator.mvfderiv_mul (I := I) (v := Z x) hf hXY]
   rw [VectorField.mlieBracket_smul_right (I := I) (V := Z) (W := X) hf hX]
   rw [VectorField.mlieBracket_smul_left (I := I) (V := X) (W := Y) hf hX]
   have hdfY :

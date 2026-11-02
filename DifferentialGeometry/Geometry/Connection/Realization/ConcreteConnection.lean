@@ -8,6 +8,7 @@ noncomputable section
 
 open scoped Manifold ContDiff Topology
 open _root_.Bundle CovariantDerivative
+open DifferentialGeometry.Geometry.VectorField
 
 section Connection
 
@@ -103,7 +104,8 @@ theorem concreteConn_leibniz
   rw [hfY_eq, cov.isCovariantDerivativeOn.leibniz hY hf]
   simp only [add_apply, smul_apply,
     ContinuousLinearMap.smulRight_apply]
-  simp only [vectorFieldActionSmooth, ContMDiffMap.coeFn_mk, vectorFieldAction]
+  change f x • cov Y x (X x) + mvfderiv (I := I) f x (X x) • Y x =
+    mvfderiv (I := I) f x (X x) • Y x + f x • cov Y x (X x)
   abel
 end Connection
 

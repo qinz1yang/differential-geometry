@@ -3533,7 +3533,7 @@ theorem HasPLBoundaryDoubleCrossingAt.postcomp_openPartialHomeomorph [FiniteDime
     have heq : e (f x) = z := hxz
     exact e.injOn (hf hxP) (e.map_target hzT) (heq.trans (e.right_inv hzT).symm)
 
-theorem HasPLBoundaryCrossingAt.congr {M A B M' A' B' : Set E} {x : E}
+protected theorem HasPLBoundaryCrossingAt.congr {M A B M' A' B' : Set E} {x : E}
     (hAB : HasPLBoundaryCrossingAt M A B x) (hM : ∀ᶠ y in 𝓝 x, y ∈ M ↔ y ∈ M')
     (hA : ∀ᶠ y in 𝓝 x, y ∈ A ↔ y ∈ A') (hB : ∀ᶠ y in 𝓝 x, y ∈ B ↔ y ∈ B') :
     HasPLBoundaryCrossingAt M' A' B' x := by

@@ -1,6 +1,7 @@
 import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.OfNarrowTuple
 import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.History.PreparedSpatialChain
 import DifferentialGeometry.Topology.ThreeManifold.EventData
+import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.History.RawSurgery
 
 set_option autoImplicit false
 
@@ -40,11 +41,7 @@ theorem exists_records_of_prepared_chain
   obtain ⟨F₀, params, κ, records, hTower₀, ⟨-, hrad, hord, hacc, -⟩, -, -, -, -,
     hpref, -, -, hcan, -, -, hdecay, hrecent⟩ :=
     S.exists_surgery_with_spatial_control_and_decay
-  have hF : F₀ = F := by
-    have hT := hTower₀.trans hTower.symm
-    cases F₀
-    cases F
-    congr 1
+  have hF : F₀ = F := RawSurgery.ext (hTower₀.trans hTower.symm)
   subst F₀
   refine ⟨params, records, hrad, hord, hacc, ?_, hcan,
     fun n e => (records n e).old_eq_retained, hdecay, hrecent⟩

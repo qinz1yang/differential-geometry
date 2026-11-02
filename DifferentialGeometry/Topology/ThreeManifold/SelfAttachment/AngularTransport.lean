@@ -51,7 +51,7 @@ variable (a : Sphere (n := 3) ≃ₜ Sphere (n := 3))
     DifferentialGeometry.Geometry.sphereDiffeo (n := 2) B (a z) =
       a (DifferentialGeometry.Geometry.sphereDiffeo (n := 2) B z))
 
-def homeomorphOfAngularTransport : Quotient c' d' hcd' a ≃ₜ Quotient c d hcd a := by
+def homeomorphOfAngularTransport : SelfAttachment.Quotient c' d' hcd' a ≃ₜ SelfAttachment.Quotient c d hcd a := by
   let b := (DifferentialGeometry.Geometry.sphereDiffeo (n := 2) B).toHomeomorph
   apply adjunctionSpaceHomeomorphOfHomeomorph boundaryInclusion (attachingMap c' d' hcd' a)
     boundaryInclusion (attachingMap c d hcd a)

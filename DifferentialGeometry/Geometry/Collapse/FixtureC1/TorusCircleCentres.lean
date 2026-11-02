@@ -20,14 +20,17 @@ attribute [local instance] torMS
 def torNode (R : ℝ) (a b : ℤ) : E3 :=
   WithLp.toLp 2 fun i : Fin 3 => if i = 0 then R * a else if i = 1 then R * b else 0
 
+private theorem torNode_eq_general (R : ℝ) (a b : ℤ) :
+    torNode R a b = DifferentialGeometry.FlatTorus.torNode R a b := rfl
+
 @[simp] theorem torNode_zero (R : ℝ) (a b : ℤ) : torNode R a b 0 = R * a := by
-  simp [torNode]
+  simpa only [torNode_eq_general] using DifferentialGeometry.FlatTorus.torNode_zero R a b
 
 @[simp] theorem torNode_one (R : ℝ) (a b : ℤ) : torNode R a b 1 = R * b := by
-  simp [torNode]
+  simpa only [torNode_eq_general] using DifferentialGeometry.FlatTorus.torNode_one R a b
 
 @[simp] theorem torNode_two (R : ℝ) (a b : ℤ) : torNode R a b 2 = 0 := by
-  simp [torNode]
+  simpa only [torNode_eq_general] using DifferentialGeometry.FlatTorus.torNode_two R a b
 
 def planarShift (Λ : TorusPeriods) (k₀ k₁ : ℤ) : TorusGroup Λ :=
   TorusGroup.ofInts Λ fun i : Fin 3 => if i = 0 then k₀ else if i = 1 then k₁ else 0
@@ -51,25 +54,6 @@ section Net
 
 variable (Λ : TorusPeriods) {R : ℝ} (N : ℕ)
   (hL0 : Λ.L 0 = N * R) (hL1 : Λ.L 1 = N * R)
-
-include hL0 hL1 in
-theorem torPi_node_shift (a b k₀ k₁ : ℤ) :
-    torPi Λ (torNode R (a + N * k₀) (b + N * k₁)) =
-      torPi Λ (torNode R a b) := by
-  refine (torPi_eq_iff.mpr ⟨planarShift Λ k₀ k₁, ?_⟩).symm
-  ext i
-  fin_cases i
-  · change _ = torNode R a b 0 + latticeVec Λ (planarShift Λ k₀ k₁) 0
-    rw [latticeVec_planarShift_zero, hL0]
-    simp
-    ring
-  · change _ = torNode R a b 1 + latticeVec Λ (planarShift Λ k₀ k₁) 1
-    rw [latticeVec_planarShift_one, hL1]
-    simp
-    ring
-  · change _ = torNode R a b 2 + latticeVec Λ (planarShift Λ k₀ k₁) 2
-    rw [latticeVec_planarShift_two]
-    simp
 
 def torCentres (R : ℝ) (N : ℕ) : Set (Tor Λ) :=
   (fun m : ℤ × ℤ => torPi Λ (torNode R m.1 m.2)) '' (Ico (0 : ℤ) N ×ˢ Ico (0 : ℤ) N)
@@ -116,6 +100,14 @@ def toFlatTorusPeriods (Λ : TorusPeriods) :
 
 theorem torMS_dist_eq (Λ : TorusPeriods) (x y : Tor Λ) :
     @Dist.dist (Tor Λ) (torMS Λ).toDist x y = dist x y := rfl
+
+include hL0 hL1 in
+theorem torPi_node_shift (a b k₀ k₁ : ℤ) :
+    torPi Λ (torNode R (a + N * k₀) (b + N * k₁)) =
+      torPi Λ (torNode R a b) := by
+  simpa only [toFlatTorusPeriods, torNode_eq_general] using
+    DifferentialGeometry.FlatTorus.TorusPeriods.torPi_node_shift
+      (T := toFlatTorusPeriods Λ) hL0 hL1 a b k₀ k₁
 
 theorem torCentres_eq_image (Λ : TorusPeriods) (R : ℝ) (N : ℕ) :
     torPi Λ '' ((fun m : ℤ × ℤ => DifferentialGeometry.FlatTorus.torNode R m.1 m.2) ''

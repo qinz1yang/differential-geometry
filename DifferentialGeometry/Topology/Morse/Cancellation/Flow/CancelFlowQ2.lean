@@ -533,7 +533,7 @@ theorem exists_f_le_a'_of_mem_qRegion_face (hk : k.Good) {x : M} (hx : x ∈ k.q
 
 theorem q_mem_qNegativeRegion : q ∈ k.qNegativeRegion :=
   ⟨0, ⟨by rw [uq_zero, mul_zero]; linarith [k.hδ], by rw [uq_zero, mul_zero],
-    by rw [posPart_zero, norm_zero]; exact k.ν_pos.le⟩, c.d.hχ0⟩
+    by rw [CancelModel.posPart_zero, norm_zero]; exact k.ν_pos.le⟩, c.d.hχ0⟩
 
 theorem qAxisCoordinates_subset_qCoordinateRegion : c.qAxisCoordinates ⊆ k.qCoordinateRegion := fun y hy =>
   ⟨by linarith [hy.2.1, k.hδ], by rw [hy.1, norm_zero]; nlinarith [hy.2.2],

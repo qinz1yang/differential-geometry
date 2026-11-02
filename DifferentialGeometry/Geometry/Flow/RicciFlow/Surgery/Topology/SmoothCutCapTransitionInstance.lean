@@ -3,6 +3,7 @@ import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.CutCapPrese
 import DifferentialGeometry.Topology.Manifold.InteriorChart
 import DifferentialGeometry.Topology.SphereSeparation.HalfSpaceClosure
 import DifferentialGeometry.Topology.ThreeManifold.EventData
+import DifferentialGeometry.Topology.Manifold.OpenSubmanifold
 
 noncomputable section
 open Set Bundle Manifold
@@ -34,40 +35,18 @@ theorem subsetChart_mem_source (p : s) : p ∈ (subsetChart s hs p).source := by
 open DifferentialGeometry.Topology.SphereSeparation in
 @[instance_reducible]
 noncomputable def subsetChartedSpace :
-    ChartedSpace (EuclideanHalfSpace 3) s where
-  atlas := Set.range (subsetChart s hs)
-  chartAt := subsetChart s hs
-  mem_chart_source p := subsetChart_mem_source s hs p
-  chart_mem_atlas p := ⟨p, rfl⟩
+    ChartedSpace (EuclideanHalfSpace 3) s :=
+  DifferentialGeometry.Topology.Manifold.openSubtypeChartedSpace (n := 3) hs
+
+theorem subsetChartedSpace_eq_openSubtypeChartedSpace :
+    subsetChartedSpace s hs =
+      DifferentialGeometry.Topology.Manifold.openSubtypeChartedSpace (n := 3) hs := rfl
 
 open DifferentialGeometry.Topology.SphereSeparation in
 theorem subsetIsManifold [IsManifold (modelWithCornersSelf ℝ E3) ∞ N] :
     letI := subsetChartedSpace s hs
-    IsManifold (𝓡∂ 3) ∞ s := by
-  let _ := subsetChartedSpace s hs
-  apply isManifold_of_contDiffOn (𝓡∂ 3) ∞
-  rintro e e' ⟨p, rfl⟩ ⟨q, rfl⟩
-  let U : TopologicalSpace.Opens N := ⟨s, hs⟩
-  let _ : ChartedSpace E3 U := TopologicalSpace.Opens.instChartedSpace U
-  let _ : HasGroupoid U (contDiffGroupoid ∞ (modelWithCornersSelf ℝ E3)) :=
-    TopologicalSpace.Opens.instHasGroupoid (contDiffGroupoid ∞ (modelWithCornersSelf ℝ E3)) U
-  let a := subsetAmbientChart s hs p
-  let b := subsetAmbientChart s hs q
-  have ha : a ∈ atlas E3 U := by
-    simpa only [a, subsetAmbientChart, TopologicalSpace.Opens.chartAt_eq] using
-      (chart_mem_atlas E3 (x := (⟨p.1, p.2⟩ : U)))
-  have hb : b ∈ atlas E3 U := by
-    simpa only [b, subsetAmbientChart, TopologicalSpace.Opens.chartAt_eq] using
-      (chart_mem_atlas E3 (x := (⟨q.1, q.2⟩ : U)))
-  have habG : a.symm.trans b ∈ contDiffGroupoid ∞ (modelWithCornersSelf ℝ E3) :=
-    (contDiffGroupoid ∞ (modelWithCornersSelf ℝ E3)).compatible ha hb
-  have hab := (mem_groupoid_of_pregroupoid.mp habG).1
-  have hab' : ContDiffOn ℝ ∞ (a.symm.trans b) (a.symm.trans b).source := by
-    simpa only [contDiffPregroupoid, modelWithCornersSelf_coe, modelWithCornersSelf_coe_symm,
-      Function.id_comp, Function.comp_id, preimage_id_eq, range_id, inter_univ, id_eq] using hab
-  have hgoal := InteriorHalfSpace.contDiffOn_interiorized_transition a b hab'
-  simpa only [subsetChart, a, b, OpenPartialHomeomorph.trans_symm_eq_symm_trans_symm,
-    OpenPartialHomeomorph.trans_assoc] using hgoal
+    IsManifold (𝓡∂ 3) ∞ s :=
+  DifferentialGeometry.Topology.Manifold.isManifold_openSubtype (n := 3) hs
 
 open DifferentialGeometry.Topology.SphereSeparation in
 theorem subset_inclusion_isSmoothEmbedding [IsManifold (modelWithCornersSelf ℝ E3) ∞ N] :

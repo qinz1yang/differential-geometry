@@ -70,7 +70,7 @@ theorem mapHomotopy_smul (H : f.Homotopy g) (x₀ : X)
         @deckAct Y _ ⟨f x₀⟩ (FundamentalGroup.map f x₀ a)
           (mapHomotopy H x₀ (0, p))
       rw [mapHomotopy_zero, mapHomotopy_zero]
-      exact map_smul f x₀ a p)
+      exact UniversalCover.map_smul f x₀ a p)
   exact congrFun h t
 
 def mapHomotopyEndpoint (H : f.Homotopy g) (x₀ : X) :

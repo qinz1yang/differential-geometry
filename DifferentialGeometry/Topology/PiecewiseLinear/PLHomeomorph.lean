@@ -81,7 +81,7 @@ theorem isPiecewiseAffineOn_invFunOn (h : IsPLHomeomorphOn f P Q) :
 
 theorem image_eq (h : IsPLHomeomorphOn f P Q) : f '' P = Q := h.1.image_eq
 
-theorem symm (h : IsPLHomeomorphOn f P Q) : IsPLHomeomorphOn (Function.invFunOn f P) Q P := by
+protected theorem symm (h : IsPLHomeomorphOn f P Q) : IsPLHomeomorphOn (Function.invFunOn f P) Q P := by
   have hinv : InvOn (Function.invFunOn f P) f P Q := h.1.invOn_invFunOn
   have hbij : BijOn (Function.invFunOn f P) Q P :=
     hinv.symm.bijOn h.1.surjOn.mapsTo_invFunOn h.1.mapsTo
@@ -94,7 +94,7 @@ theorem symm (h : IsPLHomeomorphOn f P Q) : IsPLHomeomorphOn (Function.invFunOn 
         (hinv.2 hy).symm
     _ = f x := by rw [hxy]
 
-theorem trans [FiniteDimensional ℝ E] [FiniteDimensional ℝ G]
+protected theorem trans [FiniteDimensional ℝ E] [FiniteDimensional ℝ G]
     (hf : IsPLHomeomorphOn f P Q) (hg : IsPLHomeomorphOn g Q R) :
     IsPLHomeomorphOn (g ∘ f) P R := by
   have hgf : BijOn (g ∘ f) P R := hg.1.comp hf.1

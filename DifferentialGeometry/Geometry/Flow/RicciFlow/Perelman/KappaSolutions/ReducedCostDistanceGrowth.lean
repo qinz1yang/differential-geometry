@@ -6,6 +6,7 @@ import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.KappaSolutions.Redu
 import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.LGeometry.CutLocus.Minimizer.Domain
 import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.LGeometry.ReducedLength.Defs
 import DifferentialGeometry.Geometry.Neck.ModelWitness
+import DifferentialGeometry.Analysis.Calculus.WeightedDerivativeBound
 
 set_option autoImplicit false
 noncomputable section
@@ -25,11 +26,6 @@ private def reducedCostGrowthIntegrand (Lm LM s : ℝ) : ℝ :=
   ((8 + Real.sqrt 3) * s ^ (-(3 / 4) : ℝ) + 4 * Real.sqrt 3 * s ^ (-(1 / 4) : ℝ) +
       3 * s ^ ((1 / 4) : ℝ)) * Real.sqrt (Lm + 1) +
     Real.sqrt 3 * s ^ (-(3 / 4) : ℝ) * Real.sqrt (LM + 1)
-
-private def reducedCostGrowthMajor : ℝ :=
-  (8 + Real.sqrt 3) * 4 + 4 * Real.sqrt 3 * (4 / 3) + 3 * (4 / 5)
-
-private def reducedCostGrowthMinor : ℝ := Real.sqrt 3 * 4
 
 theorem integral_rpow_neg_three_quarters :
     (∫ s in (0 : ℝ)..1, s ^ (-(3 / 4) : ℝ)) = 4 := by
@@ -79,61 +75,6 @@ theorem integral_reducedCostGrowth_tail {LM : ℝ} :
   rw [intervalIntegral.integral_mul_const, intervalIntegral.integral_const_mul,
     integral_rpow_neg_three_quarters]
 
-private theorem integral_reducedCostGrowthIntegrand {Lm LM : ℝ} :
-    (∫ s in (0 : ℝ)..1, reducedCostGrowthIntegrand Lm LM s) =
-      reducedCostGrowthMajor * Real.sqrt (Lm + 1) +
-        reducedCostGrowthMinor * Real.sqrt (LM + 1) := by
-  have hsum : IntervalIntegrable
-      (fun s : ℝ => (8 + Real.sqrt 3) * s ^ (-(3 / 4) : ℝ) +
-        4 * Real.sqrt 3 * s ^ (-(1 / 4) : ℝ) + 3 * s ^ ((1 / 4) : ℝ)) volume 0 1 :=
-    ((intervalIntegrable_rpow_neg_three_quarters.const_mul _).add
-      (intervalIntegrable_rpow_neg_one_quarter.const_mul _)).add
-      (intervalIntegrable_rpow_one_quarter.const_mul _)
-  have htail : IntervalIntegrable
-      (fun s : ℝ => Real.sqrt 3 * s ^ (-(3 / 4) : ℝ) * Real.sqrt (LM + 1)) volume 0 1 :=
-    (intervalIntegrable_rpow_neg_three_quarters.const_mul _).mul_const _
-  simp only [reducedCostGrowthIntegrand]
-  rw [intervalIntegral.integral_add (hsum.mul_const (Real.sqrt (Lm + 1))) htail,
-    intervalIntegral.integral_mul_const, integral_reducedCostGrowth_tail,
-    integral_reducedCostGrowth_sum]
-  rfl
-
-private theorem intervalIntegrable_reducedCostGrowthIntegrand {Lm LM : ℝ} :
-    IntervalIntegrable (reducedCostGrowthIntegrand Lm LM) volume 0 1 := by
-  have hsum : IntervalIntegrable
-      (fun s : ℝ => (8 + Real.sqrt 3) * s ^ (-(3 / 4) : ℝ) +
-        4 * Real.sqrt 3 * s ^ (-(1 / 4) : ℝ) + 3 * s ^ ((1 / 4) : ℝ)) volume 0 1 :=
-    ((intervalIntegrable_rpow_neg_three_quarters.const_mul _).add
-      (intervalIntegrable_rpow_neg_one_quarter.const_mul _)).add
-      (intervalIntegrable_rpow_one_quarter.const_mul _)
-  have htail : IntervalIntegrable
-      (fun s : ℝ => Real.sqrt 3 * s ^ (-(3 / 4) : ℝ) * Real.sqrt (LM + 1)) volume 0 1 :=
-    (intervalIntegrable_rpow_neg_three_quarters.const_mul _).mul_const _
-  exact (hsum.mul_const (Real.sqrt (Lm + 1))).add htail
-
-private theorem reducedCostGrowthMajor_sq_add_minor_sq_le :
-    reducedCostGrowthMajor ^ 2 + reducedCostGrowthMinor ^ 2 ≤ 4608 := by
-  have h3lt : Real.sqrt 3 < 2 := by
-    rw [Real.sqrt_lt' (by norm_num : (0 : ℝ) < 2)]
-    norm_num
-  have h3nn : 0 ≤ Real.sqrt 3 := Real.sqrt_nonneg 3
-  have hmajor_lt : reducedCostGrowthMajor < 54 := by
-    dsimp only [reducedCostGrowthMajor]
-    nlinarith [h3lt, h3nn]
-  have hmajor_nn : 0 ≤ reducedCostGrowthMajor := by
-    dsimp only [reducedCostGrowthMajor]
-    nlinarith [h3nn]
-  have hminor_lt : reducedCostGrowthMinor < 7 := by
-    dsimp only [reducedCostGrowthMinor]
-    have h : Real.sqrt 3 < 7 / 4 := by
-      rw [Real.sqrt_lt' (by norm_num : (0 : ℝ) < 7 / 4)]
-      norm_num
-    nlinarith [h, h3nn]
-  have hminor_nn : 0 ≤ reducedCostGrowthMinor := by
-    dsimp only [reducedCostGrowthMinor]
-    nlinarith [h3nn]
-  nlinarith [hmajor_lt, hmajor_nn, hminor_lt, hminor_nn]
-
 private theorem sq_le_of_growthIntegrand {snd speed : ℝ → ℝ} {Lm LM : ℝ}
     (hLm : 0 ≤ Lm) (hLM : 0 ≤ LM)
     (hcont : ContinuousOn snd (Icc 0 1))
@@ -141,55 +82,10 @@ private theorem sq_le_of_growthIntegrand {snd speed : ℝ → ℝ} {Lm LM : ℝ}
     (hint : IntervalIntegrable speed volume 0 1)
     (hbound : ∀ s ∈ Ioo (0 : ℝ) 1, |speed s| ≤ reducedCostGrowthIntegrand Lm LM s) :
     (snd 1 - snd 0) ^ 2 ≤ 9216 * (LM + 1 + Lm) := by
-  have hftc : (∫ s in (0 : ℝ)..1, speed s) = snd 1 - snd 0 :=
-    intervalIntegral.integral_eq_sub_of_hasDerivAt_of_le (by norm_num) hcont hderiv hint
-  have habs : |snd 1 - snd 0| ≤ ∫ s in (0 : ℝ)..1, |speed s| := by
-    rw [← hftc]
-    simpa only [Real.norm_eq_abs] using
-      intervalIntegral.norm_integral_le_integral_norm (μ := volume) (f := speed) (a := 0) (b := 1)
-        (by norm_num : (0 : ℝ) ≤ 1)
-  have hmono : (∫ s in (0 : ℝ)..1, |speed s|) ≤
-      ∫ s in (0 : ℝ)..1, reducedCostGrowthIntegrand Lm LM s :=
-    intervalIntegral.integral_mono_on_of_le_Ioo (μ := volume) (a := 0) (b := 1) (by norm_num)
-      hint.abs intervalIntegrable_reducedCostGrowthIntegrand hbound
-  have hle : |snd 1 - snd 0| ≤ reducedCostGrowthMajor * Real.sqrt (Lm + 1) +
-      reducedCostGrowthMinor * Real.sqrt (LM + 1) := by
-    have h := habs.trans hmono
-    rwa [integral_reducedCostGrowthIntegrand] at h
-  have hnonneg : 0 ≤ reducedCostGrowthMajor * Real.sqrt (Lm + 1) +
-      reducedCostGrowthMinor * Real.sqrt (LM + 1) := by
-    have hmajor : 0 ≤ reducedCostGrowthMajor := by
-      dsimp only [reducedCostGrowthMajor]
-      nlinarith [Real.sqrt_nonneg 3]
-    have hminor : 0 ≤ reducedCostGrowthMinor := by
-      dsimp only [reducedCostGrowthMinor]
-      nlinarith [Real.sqrt_nonneg 3]
-    positivity
-  have hsqLm : (Real.sqrt (Lm + 1)) ^ 2 = Lm + 1 := Real.sq_sqrt (by linarith)
-  have hsqLM : (Real.sqrt (LM + 1)) ^ 2 = LM + 1 := Real.sq_sqrt (by linarith)
-  have hcs : (reducedCostGrowthMajor * Real.sqrt (Lm + 1) +
-      reducedCostGrowthMinor * Real.sqrt (LM + 1)) ^ 2 ≤
-      (reducedCostGrowthMajor ^ 2 + reducedCostGrowthMinor ^ 2) * (LM + Lm + 2) := by
-    nlinarith [sq_nonneg (reducedCostGrowthMajor * Real.sqrt (LM + 1) -
-      reducedCostGrowthMinor * Real.sqrt (Lm + 1)), hsqLm, hsqLM]
-  have ht : 0 ≤ LM + Lm := by linarith
-  have hlast : (reducedCostGrowthMajor ^ 2 + reducedCostGrowthMinor ^ 2) * (LM + Lm + 2) ≤
-      9216 * (LM + 1 + Lm) := by
-    have h1 : (reducedCostGrowthMajor ^ 2 + reducedCostGrowthMinor ^ 2) * (LM + Lm) ≤
-        4608 * (LM + Lm) :=
-      mul_le_mul_of_nonneg_right reducedCostGrowthMajor_sq_add_minor_sq_le ht
-    have h2 : (4608 : ℝ) * (LM + Lm) ≤ 9216 * (LM + Lm) := by nlinarith [ht]
-    have h3 : (reducedCostGrowthMajor ^ 2 + reducedCostGrowthMinor ^ 2) * 2 ≤ 9216 := by
-      nlinarith [reducedCostGrowthMajor_sq_add_minor_sq_le]
-    nlinarith [h1, h2, h3]
-  calc
-    (snd 1 - snd 0) ^ 2 ≤
-        (reducedCostGrowthMajor * Real.sqrt (Lm + 1) +
-          reducedCostGrowthMinor * Real.sqrt (LM + 1)) ^ 2 := by
-      rw [sq_le_sq, abs_of_nonneg hnonneg]
-      exact hle
-    _ ≤ (reducedCostGrowthMajor ^ 2 + reducedCostGrowthMinor ^ 2) * (LM + Lm + 2) := hcs
-    _ ≤ 9216 * (LM + 1 + Lm) := hlast
+  simpa only [reducedCostGrowthIntegrand] using
+    DifferentialGeometry.Analysis.WeightedDerivativeBound.sq_sub_sq_le_of_abs_deriv_le_rpow
+      hLm hLM hcont hderiv hint (fun s hs => by
+        simpa only [reducedCostGrowthIntegrand] using hbound s hs)
 
 section GradientEstimate
 

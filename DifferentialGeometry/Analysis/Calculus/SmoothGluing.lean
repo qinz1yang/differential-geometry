@@ -14,7 +14,7 @@ variable {X Y : Type*} [NormedAddCommGroup X] [NormedSpace ℝ X] [FiniteDimensi
   [SigmaCompactSpace X] [NormedAddCommGroup Y] [NormedSpace ℝ Y]
 
 omit [FiniteDimensional ℝ X] [SigmaCompactSpace X] in
-private theorem contDiff_smul_of_tsupport_subset {ρ : X → ℝ} {g : X → Y}
+theorem contDiff_smul_of_tsupport_subset {ρ : X → ℝ} {g : X → Y}
     {O : Set X} (hρ : ContDiff ℝ ∞ ρ) (hg : ContDiffOn ℝ ∞ g O) (hO : IsOpen O)
     (hsub : tsupport ρ ⊆ O) : ContDiff ℝ ∞ (fun y => ρ y • g y) := by
   rw [contDiff_iff_contDiffAt]

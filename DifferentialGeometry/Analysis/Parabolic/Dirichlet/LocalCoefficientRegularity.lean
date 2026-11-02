@@ -31,7 +31,7 @@ private theorem chartInverse_prod_contMDiffOn (α : M) (J : Set ℝ) :
   have hsnd : ContMDiffOn 𝓘(ℝ, ℝ × EuclN) 𝓘(ℝ, EuclN) ∞
       (Prod.snd : ℝ × EuclN → EuclN) (J ×ˢ chartTargetEuclid (I := I) α) :=
     (contMDiff_iff_contDiff.mpr contDiff_snd).contMDiffOn
-  exact hfst.prodMk ((contMDiffOn_chart_symm (I := I) α).comp hsnd (fun p hp => hp.2))
+  exact hfst.prodMk ((MetricExtension.contMDiffOn_chart_symm (I := I) α).comp hsnd (fun p hp => hp.2))
 
 private theorem chartInverse_mem_baseSet (α : M) {z : EuclN}
     (hz : z ∈ chartTargetEuclid (I := I) α) :
@@ -155,7 +155,7 @@ theorem riemannianVolumeDensity_mul_chartInverse_family_contDiffOn
   have hφ : ContDiffOn ℝ ∞ (fun p : ℝ × EuclN =>
       φ ((extChartAt I α).symm ((toEuclidean (E := E)).symm p.2)))
       (J ×ˢ chartTargetEuclid (I := I) α) :=
-    ((φ.contMDiff.comp_contMDiffOn (contMDiffOn_chart_symm (I := I) α)).contDiffOn).comp
+    ((φ.contMDiff.comp_contMDiffOn (MetricExtension.contMDiffOn_chart_symm (I := I) α)).contDiffOn).comp
       contDiff_snd.contDiffOn (fun p hp => hp.2)
   have hc := (hnum.div hden (fun p hp => ne_of_gt
     (chartDensity_pos (G.metric p.1) α (by

@@ -296,9 +296,9 @@ theorem tendsto_annulus_energy_attachThinAnnulus_of_scaled_boundary_rates
   let a (n : ℕ) (t : ℝ) := v n (circleMap 0 1 (2 * Real.pi * t - Real.pi))
   let b (n : ℕ) (t : ℝ) := u n (circleMap 0 1 (2 * Real.pi * t - Real.pi))
   have ha (n : ℕ) : LipschitzWith (Kv n * ⟨2 * Real.pi, by positivity⟩) (a n) :=
-    (hv n).comp lipschitzWith_circleMap
+    (hv n).comp Analysis.lipschitzWith_circleMap
   have hb (n : ℕ) : LipschitzWith (Ku n * ⟨2 * Real.pi, by positivity⟩) (b n) :=
-    (hu n).comp lipschitzWith_circleMap
+    (hu n).comp Analysis.lipschitzWith_circleMap
   let D (n : ℕ) := ∫ t in Icc (0 : ℝ) 1, ‖a n t - b n t‖ ^ 2
   let J (n : ℕ) := ∫ t in Icc (0 : ℝ) 1, ‖deriv (a n) t‖ ^ 2 + ‖deriv (b n) t‖ ^ 2
   let E (n : ℕ) := ∫ p in Icc (0 : ℝ) (h n) ×ˢ Icc (0 : ℝ) 1,

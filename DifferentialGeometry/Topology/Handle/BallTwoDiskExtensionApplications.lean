@@ -1,4 +1,5 @@
 import DifferentialGeometry.Topology.Handle.BallTwoDiskExtension
+import DifferentialGeometry.Topology.Manifold.ClosedBall.Diffeomorph
 
 set_option autoImplicit false
 
@@ -14,29 +15,8 @@ attribute [local instance] closedCellChartedSpaceSucc closedCellIsManifold
 def closedCellDiffeomorphOfImageEq
     (Q : EuclideanSpace ℝ (Fin 3) ≃ₘ[ℝ] EuclideanSpace ℝ (Fin 3))
     (hQ : Q '' closedBall 0 1 = closedBall 0 1) :
-    Diffeomorph (𝓡∂ 3) (𝓡∂ 3) (ClosedCell 3) (ClosedCell 3) ∞ := by
-  have hmem (x : EuclideanSpace ℝ (Fin 3)) : ‖x‖ ≤ 1 ↔ ‖Q x‖ ≤ 1 := by
-    constructor
-    · intro hx
-      have h : Q x ∈ Q '' closedBall 0 1 := ⟨x, mem_closedBall_zero_iff.mpr hx, rfl⟩
-      rw [hQ] at h
-      exact mem_closedBall_zero_iff.mp h
-    · intro hx
-      have h : Q x ∈ closedBall (0 : EuclideanSpace ℝ (Fin 3)) 1 := mem_closedBall_zero_iff.mpr hx
-      rw [← hQ] at h
-      obtain ⟨y, hy, hyx⟩ := h
-      rw [← Q.injective hyx]
-      exact mem_closedBall_zero_iff.mp hy
-  let e : ClosedCell 3 ≃ ClosedCell 3 := Q.toEquiv.subtypeEquiv (fun x => hmem x)
-  refine { toEquiv := e, contMDiff_toFun := ?_, contMDiff_invFun := ?_ }
-  · apply (ContMDiff.iff_comp_isImmersion
-      (closedCellInclusion_isSmoothEmbedding 2).isImmersion).mpr
-    exact ⟨(Q.continuous.comp continuous_subtype_val).subtype_mk _,
-      Q.contMDiff.comp (closedCellInclusion_contMDiff 2)⟩
-  · apply (ContMDiff.iff_comp_isImmersion
-      (closedCellInclusion_isSmoothEmbedding 2).isImmersion).mpr
-    exact ⟨(Q.symm.continuous.comp continuous_subtype_val).subtype_mk _,
-      Q.symm.contMDiff.comp (closedCellInclusion_contMDiff 2)⟩
+    Diffeomorph (𝓡∂ 3) (𝓡∂ 3) (ClosedCell 3) (ClosedCell 3) ∞ :=
+  DifferentialGeometry.Topology.Manifold.closedCellDiffeomorph (m := 2) Q hQ
 
 theorem closedCellDiffeomorphOfImageEq_val
     (Q : EuclideanSpace ℝ (Fin 3) ≃ₘ[ℝ] EuclideanSpace ℝ (Fin 3))

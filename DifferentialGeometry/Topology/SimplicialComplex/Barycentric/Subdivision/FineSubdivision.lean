@@ -43,12 +43,12 @@ def simplicialRefines (L K : Geometry.SimplicialComplex ℝ E) : Prop :=
     convexHull ℝ (s : Set E) ⊆ convexHull ℝ (t : Set E)
 
 omit [DecidableEq E] in
-theorem simplicialRefines.refl (K : Geometry.SimplicialComplex ℝ E) : simplicialRefines K K := by
+protected theorem simplicialRefines.refl (K : Geometry.SimplicialComplex ℝ E) : simplicialRefines K K := by
   classical
   exact fun s hs => ⟨s, hs, subset_rfl⟩
 
 omit [DecidableEq E] in
-theorem simplicialRefines.trans {L K J : Geometry.SimplicialComplex ℝ E}
+protected theorem simplicialRefines.trans {L K J : Geometry.SimplicialComplex ℝ E}
     (hLK : simplicialRefines L K) (hKJ : simplicialRefines K J) : simplicialRefines L J := by
   classical
   intro s hs

@@ -8,6 +8,7 @@ import Mathlib.Analysis.Calculus.ContDiff.Basic
 import Mathlib.Analysis.Calculus.ContDiff.Comp
 import Mathlib.Topology.Order.ProjIcc
 import Mathlib.Tactic.Linarith
+import DifferentialGeometry.Analysis.Calculus.TimeJet.PartialDerivatives
 
 noncomputable section
 
@@ -597,4 +598,72 @@ theorem hasDerivWithinAt_paramIntervalIntegral_on_interval {F G : ℝ → ℝ �
   rw [heq] at hd
   exact hd
 
+open Set in
+theorem hasDerivWithinAt_paramIntervalIntegral {F G : ℝ → ℝ → ℝ} {s u : ℝ}
+    (hFc : ContinuousOn (fun p : ℝ × ℝ => F p.1 p.2) ((univ : Set ℝ) ×ˢ Icc s u))
+    (hGc : ContinuousOn (fun p : ℝ × ℝ => G p.1 p.2) ((univ : Set ℝ) ×ˢ Icc s u))
+    (hderiv : ∀ x t, t ∈ Icc s u → HasDerivWithinAt (fun τ => F x τ) (G x t) (Icc s u) t) :
+    ∀ t ∈ Icc s u, HasDerivWithinAt (fun τ => ∫ x in (0 : ℝ)..1, F x τ)
+      (∫ x in (0 : ℝ)..1, G x t) (Icc s u) t :=
+  hasDerivWithinAt_paramIntervalIntegral_on_interval zero_le_one
+    (hFc.mono (Set.prod_mono (Set.subset_univ _) Subset.rfl))
+    (hGc.mono (Set.prod_mono (Set.subset_univ _) Subset.rfl))
+    (fun x _ t ht => hderiv x t ht)
+
 end DifferentialGeometry.Analysis.Calculus
+
+
+namespace DifferentialGeometry.Analysis
+
+open Set
+open scoped ContDiff Topology
+
+theorem contDiffOn_paramIntervalIntegral_Icc {s u : ℝ} (hsu : s < u) {F : ℝ → ℝ → ℝ}
+    (hF : ContDiffOn ℝ ∞ (fun p : ℝ × ℝ => F p.1 p.2) (univ ×ˢ Icc s u)) :
+    ContDiffOn ℝ ∞ (fun τ : ℝ => ∫ x in (0 : ℝ)..1, F x τ) (Icc s u) := by
+  have hS : UniqueDiffOn ℝ (Icc s u) := uniqueDiffOn_Icc hsu
+  have key : ∀ k : ℕ, ∀ {F : ℝ → ℝ → ℝ},
+      ContDiffOn ℝ ∞ (fun p : ℝ × ℝ => F p.1 p.2) (univ ×ˢ Icc s u) →
+      ContDiffOn ℝ (k : ℕ∞ω) (fun τ : ℝ => ∫ x in (0 : ℝ)..1, F x τ) (Icc s u) := by
+    intro k
+    induction k with
+    | zero =>
+      intro F hF
+      refine contDiffOn_zero.mpr ?_
+      intro t₀ ht₀
+      refine DifferentialGeometry.Analysis.Calculus.continuousWithinAt_paramIntervalIntegral
+        isCompact_Icc ?_ ht₀
+      exact hF.continuousOn.comp
+        (ContinuousOn.prodMk continuousOn_snd continuousOn_fst)
+        (fun p hp => ⟨mem_univ _, hp.1⟩)
+    | succ k ih =>
+      intro F hF
+      have hG : ContDiffOn ℝ ∞
+          (fun p : ℝ × ℝ => derivWithin (fun τ => F p.1 τ) (Icc s u) p.2)
+          (univ ×ˢ Icc s u) := by
+        intro p hp
+        exact contDiffWithinAt_derivWithin_snd hS hp (hF p hp) (by simp)
+      have hderiv : ∀ x t, t ∈ Icc s u →
+          HasDerivWithinAt (fun τ => F x τ)
+            (derivWithin (fun τ => F x τ) (Icc s u) t) (Icc s u) t := by
+        intro x t ht
+        have hx : ContDiffWithinAt ℝ ∞ (fun τ : ℝ => F x τ) (Icc s u) t := by
+          have harg : ContDiffWithinAt ℝ ∞ (fun τ : ℝ => (x, τ)) (Icc s u) t :=
+            contDiffWithinAt_const.prodMk contDiffWithinAt_id
+          exact (hF.contDiffWithinAt ⟨mem_univ x, ht⟩).comp t harg
+            (fun τ hτ => ⟨mem_univ x, hτ⟩)
+        exact (hx.differentiableWithinAt (by norm_num)).hasDerivWithinAt
+      have hmain := DifferentialGeometry.Analysis.Calculus.hasDerivWithinAt_paramIntervalIntegral
+        hF.continuousOn hG.continuousOn hderiv
+      rw [Nat.cast_succ, contDiffOn_succ_iff_derivWithin hS]
+      refine ⟨fun t ht => (hmain t ht).differentiableWithinAt, ?_, ?_⟩
+      · intro hk
+        exact absurd hk (by simp)
+      · refine (ih (F := fun x τ => derivWithin (fun r => F x r) (Icc s u) τ) hG).congr
+          (fun t ht => ?_)
+        exact (hmain t ht).derivWithin (hS t ht)
+  rw [contDiffOn_iff_forall_nat_le]
+  intro m _
+  exact key m hF
+
+end DifferentialGeometry.Analysis

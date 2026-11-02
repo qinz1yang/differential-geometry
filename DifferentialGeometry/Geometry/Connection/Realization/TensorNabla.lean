@@ -6,6 +6,7 @@ import DifferentialGeometry.Geometry.Connection.Realization.SmoothSections
 import DifferentialGeometry.Geometry.TensorField.Alternating.Composition
 import DifferentialGeometry.Analysis.Multilinear.Curry.Basic
 import DifferentialGeometry.Analysis.Multilinear.Smoothness.LinearIsometry
+import DifferentialGeometry.Geometry.Connection.DualConnection
 
 namespace DifferentialGeometry.Geometry.Connection.Realization
 
@@ -268,6 +269,12 @@ noncomputable def dualCovariantDerivative
   isCovariantDerivativeOnUniv := dualCovariantDerivativeFun_isCovOn I M cov
 
 omit [CompleteSpace E] [SigmaCompactSpace M] in
+private theorem dualCovariantDerivative_eq_dual
+    (cov : CovariantDerivative I E (TangentSpace I : M → Type _)) :
+    dualCovariantDerivative I M cov =
+      CovariantDerivative.dual (F := E) (V := (TangentSpace I : M → Type _)) cov := rfl
+
+omit [CompleteSpace E] [SigmaCompactSpace M] in
 private theorem dualCov_section_smooth
     (cov : CovariantDerivative I E (TangentSpace I : M → Type _))
     [ContMDiffCovariantDerivative cov ∞]
@@ -345,21 +352,25 @@ noncomputable instance dualCovariantDerivative_contMDiff
   }
 
 omit [CompleteSpace E] [SigmaCompactSpace M] in
+private theorem dualCovariantDerivative_contMDiff_eq_dual
+    (cov : CovariantDerivative I E (TangentSpace I : M → Type _))
+    [ContMDiffCovariantDerivative cov ∞] :
+    (dualCovariantDerivative_contMDiff (I := I) (M := M) cov :
+      ContMDiffCovariantDerivative (dualCovariantDerivative I M cov) ∞) =
+      CovariantDerivative.dual_contMDiff (I := I) (M := M) (F := E)
+        (V := (TangentSpace I : M → Type _)) cov := rfl
+
+omit [CompleteSpace E] [SigmaCompactSpace M] in
 theorem dualCovariantDerivative_apply
     (cov : CovariantDerivative I E (TangentSpace I : M → Type _))
     (α : Cₛ^∞⟮I; E →L[ℝ] ℝ, (_root_.Bundle.dual ℝ (TangentSpace I : M → Type _))⟯)
     (Y : Cₛ^∞⟮I; E, (TangentSpace I : M → Type _)⟯) (x : M) (v : TangentSpace I x) :
     (dualCovariantDerivative I M cov α x v) (Y x) =
       mvfderiv (I := I) (fun y => α y (Y y)) x v - (α x) (cov Y x v) := by
-  change dualCovariantDerivativeFun I M cov α x v (Y x) = _
-  obtain ⟨V, hVx⟩ := ContMDiffSection.exists_eq_at (I := I) (F := E)
-    (V := (TangentSpace I : M → Type _)) (n := (⊤ : ℕ∞)) x v
-  have hα_diff := dual_section_mdiff I M α x
-  have hV_diff := vec_section_mdiff I M V x
-  have hY_diff := vec_section_mdiff I M Y x
-  rw [show v = (V : Π x : M, TangentSpace I x) x from hVx.symm]
-  rw [dualCovariantDerivativeFun_apply I M cov α hα_diff hV_diff hY_diff]
-  rfl
+  change (CovariantDerivative.dual (F := E) (V := (TangentSpace I : M → Type _)) cov
+    α x v) (Y x) = _
+  exact CovariantDerivative.dual_apply (I := I) (M := M) (F := E)
+    (V := (TangentSpace I : M → Type _)) cov α Y x v
 
 end DualConnection
 

@@ -1,5 +1,6 @@
 import Mathlib.Geometry.Manifold.ContMDiff.NormedSpace
 import DifferentialGeometry.Analysis.Calculus.Cutoff.Compact
+import Mathlib.Topology.MetricSpace.Thickening
 
 open Filter Set
 open scoped Topology ContDiff Manifold
@@ -28,5 +29,17 @@ theorem exists_contDiff_compactSupport_extension_on_isCompact
   · exact hχcompact.smul_right
   · filter_upwards [hχone] with x hx
     simp only [g, hx, Pi.one_apply, one_smul]
+
+theorem exists_contDiff_eqOn_cthickening
+    {Ω K : Set E} (hΩ : IsOpen Ω) (hK : IsCompact K) (hKΩ : K ⊆ Ω)
+    {φ : E → ℝ} (hφ : ContDiffOn ℝ (⊤ : ℕ∞) φ Ω) :
+    ∃ δ, 0 < δ ∧ ∃ φExt : E → ℝ, ContDiff ℝ (⊤ : ℕ∞) φExt ∧
+      Metric.cthickening δ K ⊆ Ω ∧ EqOn φExt φ (Metric.cthickening δ K) := by
+  obtain ⟨g, hg_smooth, _hg_compact, hg_eq⟩ :=
+    exists_contDiff_compactSupport_extension_on_isCompact hK hΩ hKΩ hφ
+  obtain ⟨W, hW_open, hKW, hW_eq⟩ := eventually_nhdsSet_iff_exists.mp hg_eq
+  obtain ⟨δ, hδ, hδU⟩ := hK.exists_cthickening_subset_open (hΩ.inter hW_open)
+    (fun x hx => ⟨hKΩ hx, hKW hx⟩)
+  exact ⟨δ, hδ, g, hg_smooth, fun x hx => (hδU hx).1, fun x hx => hW_eq x (hδU hx).2⟩
 
 end DifferentialGeometry.Analysis

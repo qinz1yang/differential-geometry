@@ -1,6 +1,7 @@
 import Mathlib.Analysis.Calculus.ContDiff.FiniteDimension
 import DifferentialGeometry.Geometry.Connection.LeviCivita.Smooth.CovariantDerivative
 import DifferentialGeometry.Geometry.Connection.TensorNabla.FixedChart.RawMetricDerivative
+import DifferentialGeometry.Geometry.Connection.CovariantDerivativeRegularity
 
 set_option autoImplicit false
 
@@ -124,41 +125,10 @@ theorem contMDiffAt_metricCovariantDerivative [T2Space M]
       (fun p => (⟨p, metricCovariantDerivative g s A p⟩ :
         TotalSpace (Tensor0SModel (s + 1) ℝ E)
           (fun q => Tensor0SSpace (s + 1) I q))) x := by
-  have hmodel := (contMDiffAt_tensor0S_iff_contDiffWithinAt_model (n + 1) s A x).mp hA
-  have hΓ : ContDiffWithinAt ℝ n
-      (connectionEndomorphismInChartL (leviCivitaConnectionOfMetric g) x)
-      (Set.range I) (extChartAt I x x) :=
-    (connectionEndomorphismInChartL_contDiffWithinAt (leviCivitaConnectionOfMetric g)
-      (leviCivitaConnectionOfMetric_contMDiffCovariantDerivativeLocally g) x
-      (mem_extChartAt_target (I := I) x)).of_le (by simp)
-  have hD : ContDiffWithinAt ℝ n
-      (fderivWithin ℝ (tensor0SModelInChart s x A) (Set.range I))
-      (Set.range I) (extChartAt I x x) :=
-    hmodel.fderivWithin_right I.uniqueDiffOn (by simp)
-      (extChartAt_target_subset_range x (mem_extChartAt_target (I := I) x))
-  have hformula := contDiffWithinAt_totalCovDerivTensor0SModelAt s hD hΓ
-    (hmodel.of_le (by exact_mod_cast Nat.le_succ n))
-  have hAone : ContMDiffAt I (I.prod 𝓘(ℝ, Tensor0SModel s ℝ E)) 1
-      (fun p => (⟨p, A p⟩ : TotalSpace (Tensor0SModel s ℝ E)
-        (fun q => Tensor0SSpace s I q))) x :=
-    hA.of_le (by exact_mod_cast (Nat.succ_le_succ (Nat.zero_le n)))
-  have hnear := (contMDiffAt_iff_contMDiffAt_nhds (n := 1) (by norm_num)).mp hAone
-  have hnear' : ∀ᶠ y in 𝓝[Set.range I] (extChartAt I x x),
-      ContMDiffAt I (I.prod 𝓘(ℝ, Tensor0SModel s ℝ E)) 1
-        (fun p => (⟨p, A p⟩ : TotalSpace (Tensor0SModel s ℝ E)
-          (fun q => Tensor0SSpace s I q))) ((extChartAt I x).symm y) := by
-    have h := ((continuousAt_extChartAt_symm (I := I) x).continuousWithinAt
-      (s := Set.range I)).tendsto
-    apply h.eventually
-    simpa only [extChartAt_to_inv] using hnear
-  apply (contMDiffAt_tensor0S_iff_contDiffWithinAt_model n (s + 1)
-    (metricCovariantDerivative g s A) x).mpr
-  apply hformula.congr_of_eventuallyEq
-  · filter_upwards [extChartAt_target_mem_nhdsWithin (I := I) x, hnear'] with y hy hAy
-    exact tensor0SModelInChart_metricCovariantDerivative g s A x hy hAy
-  · apply tensor0SModelInChart_metricCovariantDerivative g s A x
-      (mem_extChartAt_target (I := I) x)
-    simpa only [extChartAt_to_inv] using hAone
+  have h := contMDiffAt_totalCovDerivTensor0S (s := s)
+    (cov := leviCivitaConnectionOfMetric g)
+    (leviCivitaConnectionOfMetric_contMDiffCovariantDerivativeLocally g) n A x hA
+  simpa only [metricCovariantDerivative, Tensor0SBundle.totalCovDerivTensor0S] using h
 
 theorem contMDiffAt_iteratedMetricCovariantDerivative [T2Space M]
     (g : SmoothRiemannianMetric I M) (N s : ℕ)

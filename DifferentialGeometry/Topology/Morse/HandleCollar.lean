@@ -124,19 +124,19 @@ private theorem continuousOn_collarUnit {n k : ℕ} (hk : k ≤ n) [NeZero k] :
   apply Topology.IsInducing.subtypeVal.continuousOn_iff.mpr
   have h : ContinuousOn (fun y : MorseModel n => ‖negPart hk y‖⁻¹ • negPart hk y)
       {y : MorseModel n | negPart hk y ≠ 0} :=
-    ((continuous_negPart hk).norm.continuousOn.inv₀
-      (fun y hy => norm_ne_zero_iff.mpr hy)).smul (continuous_negPart hk).continuousOn
+    ((CellAttachment.continuous_negPart hk).norm.continuousOn.inv₀
+      (fun y hy => norm_ne_zero_iff.mpr hy)).smul (CellAttachment.continuous_negPart hk).continuousOn
   exact h.congr (fun y hy => collarUnit_val hk hy)
 
 private theorem continuousOn_collarModelInverse {n k : ℕ} (hk : k ≤ n) [NeZero k]
     (ε r : ℝ) :
     ContinuousOn (collarModelInverse hk ε r) {y : MorseModel n | negPart hk y ≠ 0} := by
   have hv : Continuous (fun y : MorseModel n => r⁻¹ • posPart hk y) :=
-    (continuous_const (y := r⁻¹)).smul (continuous_posPart hk)
+    (continuous_const (y := r⁻¹)).smul (CellAttachment.continuous_posPart hk)
   have ht : Continuous (fun y : MorseModel n =>
       ε + (‖posPart hk y‖ ^ 2 - ‖negPart hk y‖ ^ 2) / 2) := by
-    exact continuous_const.add (((continuous_posPart hk).norm.pow 2).sub
-      ((continuous_negPart hk).norm.pow 2) |>.div_const 2)
+    exact continuous_const.add (((CellAttachment.continuous_posPart hk).norm.pow 2).sub
+      ((CellAttachment.continuous_negPart hk).norm.pow 2) |>.div_const 2)
   exact ((continuousOn_collarUnit hk).prodMk hv.continuousOn).prodMk ht.continuousOn
 
 private def collarModelChart {n k : ℕ} (hk : k ≤ n) [NeZero k]
@@ -154,7 +154,7 @@ private def collarModelChart {n k : ℕ} (hk : k ≤ n) [NeZero k]
   left_inv' := collarModelInverse_left hk ε r hr
   right_inv' := collarModelInverse_right hk ε r hr
   open_source := isOpen_lt continuous_const (continuous_collarRadicand ε r)
-  open_target := isOpen_ne_fun (continuous_negPart hk) continuous_const
+  open_target := isOpen_ne_fun (CellAttachment.continuous_negPart hk) continuous_const
   continuousOn_toFun := (continuous_collarModelPoint hk ε r).continuousOn
   continuousOn_invFun := continuousOn_collarModelInverse hk ε r
 
@@ -185,7 +185,7 @@ private theorem contMDiffOn_collarUnit :
     ContMDiffOn 𝓘(ℝ, MorseModel n) (𝓡 (k - 1)) ∞ (collarUnit hk)
       {y : MorseModel n | negPart hk y ≠ 0} := by
   let U : TopologicalSpace.Opens (MorseModel n) :=
-    ⟨{y | negPart hk y ≠ 0}, isOpen_ne_fun (continuous_negPart hk) continuous_const⟩
+    ⟨{y | negPart hk y ≠ 0}, isOpen_ne_fun (CellAttachment.continuous_negPart hk) continuous_const⟩
   have hnorm : ContDiffOn ℝ ∞ (fun y : MorseModel n => ‖negPart hk y‖) U :=
     (contDiff_collarNegPart hk).contDiffOn.norm ℝ (fun y hy => hy)
   have ha : ContDiffOn ℝ ∞ (fun y : MorseModel n => ‖negPart hk y‖⁻¹ • negPart hk y) U :=

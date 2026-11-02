@@ -150,27 +150,13 @@ theorem normGradSqFun_busemann_eq_one
     intro y z
     simpa only [b, one_mul, riemannianEDistOf_eq_riemannianEDist (I := I) g hEnorm]
       using edist_busemann_le_riemannianEDist (I := I) hgamma y z
-  have hupper : Real.sqrt
-      (g.inner x (gradFun (I := I) g b x)
-        (gradFun (I := I) g b x)) ≤ 1 := by
-    have hgrad := grad_norm_le_lip_ne (I := I) g hb_lip hB
-    simpa only [NNReal.coe_one] using hgrad
-  let v : TangentSpace I x := gradFun (I := I) g b x
-  have hcs : |g.inner x v u| ≤
-      Real.sqrt (g.inner x v v) * Real.sqrt (g.inner x u u) := by
-    exact
-      _root_.DifferentialGeometry.SmoothRiemannianMetric.abs_metric_inner_le_sqrt_metric_quadratic
-        (I := I) (M := M) g x v u
-  have hlower : 1 ≤ Real.sqrt (g.inner x v v) := by
-    rw [show g.inner x v u = -1 by simpa only [v] using hpair,
-      abs_neg, abs_one, hu, Real.sqrt_one, mul_one] at hcs
-    exact hcs
-  have hsqrt : Real.sqrt (g.inner x v v) = 1 :=
-    le_antisymm (by simpa only [v] using hupper) hlower
-  have hnonneg : 0 ≤ g.inner x v v :=
-    DifferentialGeometry.metric_inner_self_nonneg (I := I) (M := M) g x v
-  change g.inner x v v = 1
-  rw [← Real.sq_sqrt hnonneg, hsqrt, one_pow]
+  have hdu : mfderiv I 𝓘(ℝ, ℝ) b x u = -1 := by
+    rw [← inner_gradFun (I := I) g b x u]
+    exact hpair
+  change g.inner x (gradFun (I := I) g b x) (gradFun (I := I) g b x) = 1
+  exact
+    DifferentialGeometry.Geometry.Operator.norm_grad_eq_one_of_lipschitz_with_one_of_directional_derivative
+      (I := I) g hB (fun y z => by simpa only [one_mul] using hb_lip y z) hu hdu
 
 attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
   Tensor0SBundle.tangentSpaceNormedSpace in

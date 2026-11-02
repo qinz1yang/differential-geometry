@@ -15,7 +15,7 @@ namespace DifferentialGeometry.Manifold
 
 private theorem fibreCollar_avoid_width {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
     {H : Type*} [TopologicalSpace H] {I : ModelWithCorners ℝ E H}
-    {M : Type*} [TopologicalSpace M] [ChartedSpace H M] [IsManifold I ∞ M] [T2Space M]
+    {M : Type*} [TopologicalSpace M] [ChartedSpace H M] [T2Space M]
     (c : PartialDiffeomorph halfCollarModel I
       (Torus × EuclideanHalfSpace 1) M ∞)
     (hc : c.source = halfCollarSource)

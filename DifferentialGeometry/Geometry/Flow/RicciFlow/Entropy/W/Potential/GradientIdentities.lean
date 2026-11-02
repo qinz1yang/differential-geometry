@@ -1,5 +1,6 @@
 import DifferentialGeometry.Geometry.Flow.RicciFlow.Entropy.W.Potential.Defs
 import DifferentialGeometry.Geometry.Operator.Scalar.Calculus
+import DifferentialGeometry.Geometry.Operator.Gradient.Log
 
 open DifferentialGeometry.Geometry.Operator
 
@@ -148,14 +149,38 @@ theorem square_pot_energy
         (gradientFun (I := I) g v x) := by
   have hvdiff (y : M) : MDifferentiableAt I 𝓘(Real, Real) v y :=
     hv.mdifferentiable (by simp) y
-  have hvsq : ContMDiff I 𝓘(Real, Real) ∞ (fun y => v y * v y) :=
-    hv.mul hv
-  have hvsq_pos (y : M) : 0 < v y * v y := mul_pos (hpos y) (hpos y)
-  rw [potential_grad_sq (I := I) g n hvsq hvsq_pos htau x]
-  rw [gradientFun_mul_self (I := I) g (hvdiff x)]
-  simp only [map_smul, smul_apply, smul_eq_mul]
-  field_simp [(hpos x).ne']
-  ring
+  have hlogdiff : MDifferentiableAt I 𝓘(Real, Real)
+      (fun y => Real.log (v y * v y)) x :=
+    (Real.hasDerivAt_log (mul_ne_zero (hpos x).ne' (hpos x).ne')).differentiableAt.mdifferentiableAt.comp
+      x ((hvdiff x).mul (hvdiff x))
+  have hpot : perelmanPotential n tau (fun y => v y * v y) =
+      fun y => -Real.log (v y * v y) + Real.log (perelmanDensityPrefactor n tau) := by
+    funext y
+    exact potential_square n (v := v) hpos htau y
+  have hgrad : gradientFun (I := I) g
+      (perelmanPotential n tau (fun y => v y * v y)) x =
+      -gradientFun (I := I) g (fun y => Real.log (v y * v y)) x := by
+    rw [hpot]
+    rw [gradientFun_add (I := I) g
+      (f := fun y => -Real.log (v y * v y))
+      (h := fun _ => Real.log (perelmanDensityPrefactor n tau))
+      hlogdiff.neg
+      (mdifferentiableAt_const (c := Real.log (perelmanDensityPrefactor n tau)))]
+    change gradientFun (I := I) g (-(fun y => Real.log (v y * v y))) x +
+        gradientFun (I := I) g
+          (fun _ => Real.log (perelmanDensityPrefactor n tau)) x =
+      -gradientFun (I := I) g (fun y => Real.log (v y * v y)) x
+    rw [gradientFun_neg (I := I) g (f := fun y => Real.log (v y * v y)) hlogdiff]
+    rw [gradientFun_const]
+    simp
+  have harg : (fun y : M => Real.log (v y ^ 2)) =
+      (fun y => Real.log (v y * v y)) := by
+    funext y
+    ring_nf
+  have hgen := sq_mul_normSq_gradient_log_sq (I := I) g hv hpos x
+  rw [harg] at hgen
+  rw [hgrad]
+  simpa [pow_two] using hgen
 
 end
 

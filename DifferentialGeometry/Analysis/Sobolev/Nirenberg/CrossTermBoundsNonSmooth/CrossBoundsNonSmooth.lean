@@ -27,7 +27,7 @@ private theorem cross_1_pointwise_bound_nonsmooth
     (i j k : Fin d) {h : ℝ}
     (hh_support_in_Ω' : Metric.cthickening |h| (tsupport η) ⊆ Ω')
     {ε : ℝ} (hε : 0 < ε) (x : E) :
-    |2 * translate k h (fun y => B.a y i j) x * (η x) *
+    |2 * Sobolev.translate k h (fun y => B.a y i j) x * (η x) *
         ((fderiv ℝ η x) (EuclideanSpace.single j 1)) *
         diffQuot k h (g i) x *
         diffQuot k h u x| ≤
@@ -39,7 +39,7 @@ private theorem cross_1_pointwise_bound_nonsmooth
   classical
   let w : E → ℝ := Set.indicator (tsupport η) (fun _ : E => (1 : ℝ))
   let A : E → ℝ := fun y => w y *
-    (translate k h (fun z => B.a z i j) y *
+    (Sobolev.translate k h (fun z => B.a z i j) y *
       ((fderiv ℝ η y) (EuclideanSpace.single j 1)))
   let P : E → ℝ := fun y => η y * diffQuot k h (g i) y
   let Q : E → ℝ := diffQuot k h u
@@ -73,8 +73,8 @@ private theorem cross_1_pointwise_bound_nonsmooth
               Real.norm_eq_abs]
           rw [hdist_eq]
         exact subset_closure h_shift_in_Ω'
-      have hτ : |translate k h (fun z => B.a z i j) y| ≤ Λ := by
-        unfold translate
+      have hτ : |Sobolev.translate k h (fun z => B.a z i j) y| ≤ Λ := by
+        unfold Sobolev.translate
         exact h_Λ i j _ h_shift_in
       have hDη : |(fderiv ℝ η y) (EuclideanSpace.single j 1)| ≤ N := by
         have hsing_norm : ‖(EuclideanSpace.single j (1 : ℝ) : E)‖ = 1 := by simp
@@ -160,28 +160,28 @@ private lemma integrable_cross_1_summand_nonsmooth
     {η : E → ℝ} (hη : ContDiff ℝ (⊤ : ℕ∞) η) (hη_support : HasCompactSupport η)
     (i j k : Fin d) (h : ℝ) :
     Integrable (fun x : E =>
-      2 * translate k h (fun y => B.a y i j) x * (η x) *
+      2 * Sobolev.translate k h (fun y => B.a y i j) x * (η x) *
         ((fderiv ℝ η x) (EuclideanSpace.single j 1)) *
         diffQuot k h (g i) x *
         diffQuot k h u x) volume := by
   classical
   have h_a_cont : Continuous (fun x : E => B.a x i j) := B.continuous_a i j
   have h_translate_a : Continuous
-      (translate k h (fun y => B.a y i j)) := by
-    unfold translate
+      (Sobolev.translate k h (fun y => B.a y i j)) := by
+    unfold Sobolev.translate
     exact h_a_cont.comp (continuous_id.add continuous_const)
   have hη_C1 : ContDiff ℝ 1 η := hη.of_le (by norm_cast)
   have h_partial_η : Continuous
       (fun x : E => (fderiv ℝ η x) (EuclideanSpace.single j 1)) :=
     ((hη_C1.continuous_fderiv (by norm_num)).clm_apply continuous_const)
   set f₁ : E → ℝ := fun x =>
-    2 * translate k h (fun y => B.a y i j) x * (η x) *
+    2 * Sobolev.translate k h (fun y => B.a y i j) x * (η x) *
       ((fderiv ℝ η x) (EuclideanSpace.single j 1)) with hf₁_def
   have hf₁_cont : Continuous f₁ :=
     ((continuous_const.mul h_translate_a).mul hη.continuous).mul h_partial_η
   have hf₁_support : HasCompactSupport f₁ := by
     have h_step1 : HasCompactSupport (fun x : E =>
-        2 * translate k h (fun y => B.a y i j) x * (η x)) := by
+        2 * Sobolev.translate k h (fun y => B.a y i j) x * (η x)) := by
       exact hη_support.mul_left
     exact h_step1.mul_right
   obtain ⟨M, hM_nn, hM⟩ :=
@@ -195,13 +195,13 @@ private lemma integrable_cross_1_summand_nonsmooth
     memLp_bounded_mul hf₁_cont.aestronglyMeasurable hM h_dq_g_l2
   have h_target_eq :
       (fun x : E =>
-        2 * translate k h (fun y => B.a y i j) x * (η x) *
+        2 * Sobolev.translate k h (fun y => B.a y i j) x * (η x) *
           ((fderiv ℝ η x) (EuclideanSpace.single j 1)) *
           diffQuot k h (g i) x *
           diffQuot k h u x) =
       (fun x => f₁ x * diffQuot k h (g i) x) * (diffQuot k h u) := by
     funext x
-    change 2 * translate k h (fun y => B.a y i j) x * (η x) *
+    change 2 * Sobolev.translate k h (fun y => B.a y i j) x * (η x) *
         ((fderiv ℝ η x) (EuclideanSpace.single j 1)) *
         diffQuot k h (g i) x *
         diffQuot k h u x =
@@ -467,7 +467,7 @@ theorem cross_1_bound_nonsmooth_quantitative
     cross_1_pointwise_bound_nonsmooth (d := d) B u g hη_range h_fderiv_eta
       hΛ i j k h_thick_in_Ω' hε'_pos x
   set S : ℝ := ∑ i : Fin d, ∑ j : Fin d, ∫ x, 2 *
-        translate k h (fun y : E => B.a y i j) x * (η x) *
+        Sobolev.translate k h (fun y : E => B.a y i j) x * (η x) *
         ((fderiv ℝ η x) (EuclideanSpace.single j 1)) *
         diffQuot k h (g i) x *
         diffQuot k h u x
@@ -475,7 +475,7 @@ theorem cross_1_bound_nonsmooth_quantitative
   rw [abs_neg]
   have h_abs_sum : |S| ≤
       ∑ i : Fin d, ∑ j : Fin d, |∫ x, 2 *
-          translate k h (fun y : E => B.a y i j) x * (η x) *
+          Sobolev.translate k h (fun y : E => B.a y i j) x * (η x) *
           ((fderiv ℝ η x) (EuclideanSpace.single j 1)) *
           diffQuot k h (g i) x *
           diffQuot k h u x
@@ -486,7 +486,7 @@ theorem cross_1_bound_nonsmooth_quantitative
     exact Finset.abs_sum_le_sum_abs _ _
   refine h_abs_sum.trans ?_
   have h_integrand_int : ∀ i j : Fin d, Integrable (fun x : E =>
-      2 * translate k h (fun y => B.a y i j) x * (η x) *
+      2 * Sobolev.translate k h (fun y => B.a y i j) x * (η x) *
         ((fderiv ℝ η x) (EuclideanSpace.single j 1)) *
         diffQuot k h (g i) x *
         diffQuot k h u x) volume :=
@@ -511,7 +511,7 @@ theorem cross_1_bound_nonsmooth_quantitative
         (diffQuot k h u x)^2) volume :=
     fun i _ => (h_first_int i).add h_indicator_int
   have h_per_pair_bound : ∀ i j : Fin d,
-      |∫ x, 2 * translate k h (fun y => B.a y i j) x * (η x) *
+      |∫ x, 2 * Sobolev.translate k h (fun y => B.a y i j) x * (η x) *
           ((fderiv ℝ η x) (EuclideanSpace.single j 1)) *
           diffQuot k h (g i) x *
           diffQuot k h u x ∂(volume : Measure E)| ≤
@@ -522,7 +522,7 @@ theorem cross_1_bound_nonsmooth_quantitative
         (diffQuot k h u x)^2) ∂(volume : Measure E) := by
     intro i j
     have h_tri := abs_integral_le_integral_abs (μ := (volume : Measure E))
-      (f := fun x : E => 2 * translate k h (fun y => B.a y i j) x * (η x) *
+      (f := fun x : E => 2 * Sobolev.translate k h (fun y => B.a y i j) x * (η x) *
         ((fderiv ℝ η x) (EuclideanSpace.single j 1)) *
         diffQuot k h (g i) x *
         diffQuot k h u x)
@@ -533,7 +533,7 @@ theorem cross_1_bound_nonsmooth_quantitative
     exact h_each_pointwise i j x
   have h_outer_sum :
       ∑ i : Fin d, ∑ j : Fin d, |∫ x, 2 *
-          translate k h (fun y => B.a y i j) x * (η x) *
+          Sobolev.translate k h (fun y => B.a y i j) x * (η x) *
           ((fderiv ℝ η x) (EuclideanSpace.single j 1)) *
           diffQuot k h (g i) x *
           diffQuot k h u x ∂(volume : Measure E)| ≤

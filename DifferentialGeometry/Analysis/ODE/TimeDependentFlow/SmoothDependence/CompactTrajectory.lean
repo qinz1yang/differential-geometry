@@ -1,4 +1,5 @@
 import DifferentialGeometry.Analysis.ODE.TimeDependentFlow.SmoothDependence.GlobalClosedManifold
+import DifferentialGeometry.Topology.Compactness.FiniteSubcover
 
 noncomputable section
 
@@ -41,31 +42,22 @@ theorem exists_flow_compact [CompleteSpace E] [I.Boundaryless]
   choose U hU_open hU_mem Tloc hTloc_pos Phi hPhi_initial hPhi_smooth hPhi_bare
     using hlocal
   have hcover : K ⊆ ⋃ p, U p := fun x hx => Set.mem_iUnion.mpr ⟨x, hU_mem x⟩
-  obtain ⟨s, hs_cover⟩ := hK.elim_finite_subcover U hU_open hcover
-  by_cases hs_ne : s.Nonempty
-  · let ε : ℝ := s.inf' hs_ne Tloc
-    have hε : 0 < ε := by
-      rw [show ε = s.inf' hs_ne Tloc by rfl, Finset.lt_inf'_iff]
-      exact fun i _ => hTloc_pos i
-    have hε_le : ∀ i ∈ s, ε ≤ Tloc i := fun i hi => Finset.inf'_le _ hi
-    refine ⟨ε, hε, ?_⟩
-    intro y hy
-    have hymem := hs_cover hy
-    rw [Set.mem_iUnion₂] at hymem
-    obtain ⟨i, hi, hyU⟩ := hymem
-    refine ⟨U i, hU_open i, hyU, Phi i, hPhi_initial i, ?_, ?_⟩
-    · exact (hPhi_smooth i).mono (Set.prod_mono
-        (Set.Ioo_subset_Ioo (by linarith [hε_le i hi]) (by linarith [hε_le i hi]))
-        (subset_refl _))
-    · intro z hz t ht
-      exact hPhi_bare i z hz t
-        ((Set.Ioo_subset_Ioo (by linarith [hε_le i hi])
-          (by linarith [hε_le i hi])) ht)
-  · refine ⟨1, one_pos, ?_⟩
-    intro y hy
-    have hymem := hs_cover hy
-    rw [Set.mem_iUnion₂] at hymem
-    exact (hs_ne ⟨hymem.choose, hymem.choose_spec.1⟩).elim
+  obtain ⟨s, hs_cover, ε, hε, hε_le⟩ :=
+    DifferentialGeometry.Topology.exists_finset_uniform_positive_le_of_compact
+      (K := K) hK U hU_open hcover Tloc hTloc_pos
+  refine ⟨ε, hε, ?_⟩
+  intro y hy
+  have hymem := hs_cover hy
+  rw [Set.mem_iUnion₂] at hymem
+  obtain ⟨i, hi, hyU⟩ := hymem
+  refine ⟨U i, hU_open i, hyU, Phi i, hPhi_initial i, ?_, ?_⟩
+  · exact (hPhi_smooth i).mono (Set.prod_mono
+      (Set.Ioo_subset_Ioo (by linarith [hε_le i hi]) (by linarith [hε_le i hi]))
+      (subset_refl _))
+  · intro z hz t ht
+    exact hPhi_bare i z hz t
+      ((Set.Ioo_subset_Ioo (by linarith [hε_le i hi])
+        (by linarith [hε_le i hi])) ht)
 
 theorem flow_slice_smooth [CompleteSpace E] [I.Boundaryless]
     (v : ∀ x : M, TangentSpace I x)

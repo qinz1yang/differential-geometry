@@ -17,6 +17,9 @@ namespace DifferentialGeometry.RicciFlow
 open Bundle DifferentialGeometry.Tensor0SBundle
 open scoped Manifold ContDiff BigOperators
 
+open private slot4ikjl fin4ikjl sumFin4Slot from
+  DifferentialGeometry.Geometry.Metric.TensorInner.Tensor0S.Coordinates.Contraction
+
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace Real E]
 variable [FiniteDimensional Real E]
 variable {H : Type*} [TopologicalSpace H]
@@ -159,8 +162,18 @@ theorem ricciPair04_apply {x : M}
   rw [show ricciPair04 (I := I) Ric = tensorPair04 (I := I) Ric Ric from rfl]
   exact tensorPair04_apply (I := I) Ric Ric v
 
+private abbrev generalSlot4ikjl {Idx : Type*} := slot4ikjl (Idx := Idx)
+
+private abbrev generalFin4ikjl {Idx : Type*} := fin4ikjl (Idx := Idx)
+
+private abbrev generalSumFin4Slot {Idx α : Type*} [Fintype Idx] [AddCommMonoid α] :=
+  sumFin4Slot (Idx := Idx) (α := α)
+
 private def slot4ikjl {Idx : Type*} (i j k l : Idx) : Fin 4 -> Idx :=
   fun a => if a = 0 then i else if a = 1 then k else if a = 2 then j else l
+
+private theorem slot4ikjl_eq_general {Idx : Type*} :
+    (slot4ikjl (Idx := Idx)) = generalSlot4ikjl := rfl
 
 private def fin4ikjl {Idx : Type*} :
     (Fin 4 -> Idx) ≃ (((Idx × Idx) × Idx) × Idx) where
@@ -173,18 +186,15 @@ private def fin4ikjl {Idx : Type*} :
     rcases p with ⟨⟨⟨i, j⟩, k⟩, l⟩
     simp [slot4ikjl]
 
+private theorem fin4ikjl_eq_general {Idx : Type*} :
+    (fin4ikjl (Idx := Idx)) = generalFin4ikjl (Idx := Idx) := rfl
+
 private theorem sumFin4Slot {Idx α : Type*} [Fintype Idx] [AddCommMonoid α]
     (F : (Fin 4 -> Idx) -> α) :
     (∑ u : Fin 4 -> Idx, F u) =
       ∑ i : Idx, ∑ j : Idx, ∑ k : Idx, ∑ l : Idx,
-        F (slot4ikjl i j k l) := by
-  rw [Fintype.sum_equiv (fin4ikjl (Idx := Idx)) F
-    (fun p : (((Idx × Idx) × Idx) × Idx) =>
-      F (slot4ikjl p.1.1.1 p.1.1.2 p.1.2 p.2))]
-  · repeat rw [Fintype.sum_prod_type]
-  · intro u
-    congr 1
-    exact ((fin4ikjl (Idx := Idx)).left_inv u).symm
+        F (slot4ikjl i j k l) :=
+  generalSumFin4Slot F
 
 omit [FiniteDimensional ℝ E] in
 private theorem pairSum_eq

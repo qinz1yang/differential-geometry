@@ -6,6 +6,40 @@ noncomputable section
 open MeasureTheory Set
 open scoped ENNReal NNReal RealInnerProductSpace
 
+namespace MeasureTheory
+
+noncomputable def lpGerm {X I E : Type*} [MeasurableSpace X]
+    [NormedAddCommGroup E] [NormedSpace ℝ E] {p : ℝ≥0∞} [Fact (1 ≤ p)]
+    (mu : I → Measure X) (s : I → ℝ) (f : X → E)
+    (hm : ∀ i, MemLp f p (mu i)) (A : ℝ≥0)
+    (hA : ∀ i, ‖s i • (hm i).toLp f‖ ≤ (A : ℝ)) :
+    lp (fun i : I => Lp E p (mu i)) ∞ :=
+  ⟨fun i => s i • (hm i).toLp f,
+    memℓp_infty ⟨(A : ℝ), by
+      rintro _ ⟨i, rfl⟩
+      exact hA i⟩⟩
+
+@[simp]
+theorem lpGerm_apply {X I E : Type*} [MeasurableSpace X]
+    [NormedAddCommGroup E] [NormedSpace ℝ E] {p : ℝ≥0∞} [Fact (1 ≤ p)]
+    (mu : I → Measure X) (s : I → ℝ) (f : X → E)
+    (hm : ∀ i, MemLp f p (mu i)) (A : ℝ≥0)
+    (hA : ∀ i, ‖s i • (hm i).toLp f‖ ≤ (A : ℝ)) (i : I) :
+    lpGerm mu s f hm A hA i = s i • (hm i).toLp f :=
+  rfl
+
+theorem lpGerm_norm_le {X I E : Type*} [MeasurableSpace X]
+    [NormedAddCommGroup E] [NormedSpace ℝ E] {p : ℝ≥0∞} [Fact (1 ≤ p)]
+    (mu : I → Measure X) (s : I → ℝ) (f : X → E)
+    (hm : ∀ i, MemLp f p (mu i)) (A : ℝ≥0)
+    (hA : ∀ i, ‖s i • (hm i).toLp f‖ ≤ (A : ℝ)) :
+    ‖lpGerm mu s f hm A hA‖ ≤ (A : ℝ) := by
+  apply lp.norm_le_of_forall_le A.coe_nonneg
+  intro i
+  simpa using hA i
+
+end MeasureTheory
+
 namespace DifferentialGeometry
 namespace Analysis
 namespace Parabolic
@@ -39,25 +73,20 @@ def kochLammMkGerm (mu : I → Measure X) (s : I → ℝ) (f : X → E)
     (hm : ∀ i, MemLp f p (mu i)) (A : ℝ≥0)
     (hA : ∀ i, ‖s i • (hm i).toLp f‖ ≤ (A : ℝ)) :
     lp (fun i : I ↦ Lp E p (mu i)) ∞ :=
-  ⟨fun i ↦ s i • (hm i).toLp f,
-    memℓp_infty ⟨(A : ℝ), by
-      rintro _ ⟨i, rfl⟩
-      exact hA i⟩⟩
+  MeasureTheory.lpGerm mu s f hm A hA
 
 @[simp]
 theorem kochLammMkGerm_apply (mu : I → Measure X) (s : I → ℝ) (f : X → E)
     (hm : ∀ i, MemLp f p (mu i)) (A : ℝ≥0)
     (hA : ∀ i, ‖s i • (hm i).toLp f‖ ≤ (A : ℝ)) (i : I) :
     kochLammMkGerm mu s f hm A hA i = s i • (hm i).toLp f :=
-  rfl
+  MeasureTheory.lpGerm_apply mu s f hm A hA i
 
 theorem kochLammMkGermNormLe (mu : I → Measure X) (s : I → ℝ) (f : X → E)
     (hm : ∀ i, MemLp f p (mu i)) (A : ℝ≥0)
     (hA : ∀ i, ‖s i • (hm i).toLp f‖ ≤ (A : ℝ)) :
-    ‖kochLammMkGerm mu s f hm A hA‖ ≤ (A : ℝ) := by
-  apply lp.norm_le_of_forall_le A.coe_nonneg
-  intro i
-  simpa using hA i
+    ‖kochLammMkGerm mu s f hm A hA‖ ≤ (A : ℝ) :=
+  MeasureTheory.lpGerm_norm_le mu s f hm A hA
 
 end Generic
 

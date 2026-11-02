@@ -89,7 +89,7 @@ theorem rampUp_smul {T : ℝ} (hT : 0 < T) (c : ℝ) (z : X) :
   apply timeH1.ext
   · rw [← toFun_zero (rampUp T (c • z)), initial_smul,
       ← toFun_zero (rampUp T z), rampUp_zero hT, rampUp_zero hT, smul_zero]
-  · rw [deriv_smul]
+  · rw [timeH1.deriv_smul]
     apply Lp.ext
     filter_upwards [rampUp_deriv hT (c • z), rampUp_deriv hT z,
       Lp.coeFn_smul c (rampUp T z).deriv] with t hcz hz hc
@@ -101,7 +101,7 @@ theorem rampDown_smul {T : ℝ} (hT : 0 < T) (c : ℝ) (z : X) :
   apply timeH1.ext
   · rw [← toFun_zero (rampDown T (c • z)), initial_smul,
       ← toFun_zero (rampDown T z), rampDown_zero hT, rampDown_zero hT]
-  · rw [deriv_smul]
+  · rw [timeH1.deriv_smul]
     apply Lp.ext
     filter_upwards [rampDown_deriv hT (c • z), rampDown_deriv hT z,
       Lp.coeFn_smul c (rampDown T z).deriv] with t hcz hz hc
@@ -115,7 +115,7 @@ theorem rampUp_add {T : ℝ} (hT : 0 < T) (z w : X) :
   · rw [← toFun_zero (rampUp T (z + w)), initial_add,
       ← toFun_zero (rampUp T z), ← toFun_zero (rampUp T w),
       rampUp_zero hT, rampUp_zero hT, rampUp_zero hT, add_zero]
-  · rw [deriv_add]
+  · rw [timeH1.deriv_add]
     apply Lp.ext
     filter_upwards [rampUp_deriv hT (z + w), rampUp_deriv hT z,
       rampUp_deriv hT w, Lp.coeFn_add (rampUp T z).deriv
@@ -128,7 +128,7 @@ theorem rampDown_add {T : ℝ} (hT : 0 < T) (z w : X) :
   · rw [← toFun_zero (rampDown T (z + w)), initial_add,
       ← toFun_zero (rampDown T z), ← toFun_zero (rampDown T w),
       rampDown_zero hT, rampDown_zero hT, rampDown_zero hT]
-  · rw [deriv_add]
+  · rw [timeH1.deriv_add]
     apply Lp.ext
     filter_upwards [rampDown_deriv hT (z + w), rampDown_deriv hT z,
       rampDown_deriv hT w, Lp.coeFn_add (rampDown T z).deriv

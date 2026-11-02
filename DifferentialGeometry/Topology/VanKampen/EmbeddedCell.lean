@@ -6,6 +6,7 @@ Authors: Bennett Chow, OpenAI
 import DifferentialGeometry.Topology.Attachment.Union
 import DifferentialGeometry.Topology.Manifold.SameDimensionImmersion
 import DifferentialGeometry.Topology.VanKampen.CellAttachmentFundamentalGroup
+import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.Topology.Manifold.EmbeddedCell
 
 set_option autoImplicit false
 
@@ -238,35 +239,11 @@ theorem fundamentalGroup_embeddedCellComplementInclusion_bijective
     (hopen : IsOpen (embeddedCellInteriorImage c))
     [PathConnectedSpace (embeddedCellComplement c)] (x : embeddedCellComplement c) :
     Function.Bijective
-      (FundamentalGroup.map (embeddedCellComplementInclusion c) x) := by
-  let φ := embeddedCellBoundaryMap c hc
-  let l := DifferentialGeometry.Topology.CellAttachment.cellAdjunctionLowerContinuousMap 3 φ
-  let e := cellAdjunctionHomeomorphOfEmbeddedCell c hc hcont hopen
-  let emap : C(CellAdjunctionSpace 3 φ, M) := e
-  have hi : embeddedCellComplementInclusion c = emap.comp l := by
-    ext y
-    exact (cellAdjunctionHomeomorphOfEmbeddedCell_lower c hc hcont hopen y).symm
-  rw [hi]
-  have hmap : FundamentalGroup.map (emap.comp l) x =
-      (FundamentalGroup.map emap (l x)).comp
-        (FundamentalGroup.map l x) := by
-    ext g
-    exact Path.Homotopic.Quotient.map_comp
-  rw [hmap]
-  have heq : FundamentalGroup.mapOfEq emap rfl =
-      FundamentalGroup.map emap (l x) := by
-    apply MonoidHom.ext
-    intro g
-    exact eq_of_heq
-      (DifferentialGeometry.Topology.VanKampen.fundamentalGroup_mapOfEq_heq_map
-        emap (l x) (emap (l x)) rfl g)
-  have he := DifferentialGeometry.Topology.fundamentalGroup_mapOfEq_bijective_of_homotopyEquiv
-    e.toHomotopyEquiv (l x) (e (l x)) rfl
-  change Function.Bijective (FundamentalGroup.mapOfEq emap rfl) at he
-  rw [heq] at he
-  exact he.comp
-    (DifferentialGeometry.Topology.CellAttachment.fundamentalGroup_cellAdjunctionLower_bijective
-      φ (continuous_embeddedCellBoundaryMap c hc hcont) x)
+      (FundamentalGroup.map (embeddedCellComplementInclusion c) x) :=
+  @DifferentialGeometry.Topology.fundamental_group_embedded_cell_complement_inclusion_bijective
+    3 (by norm_num) M _ _ c hc hcont hopen
+    (show PathConnectedSpace (DifferentialGeometry.Topology.EmbeddedCell.embeddedCellComplement c) from
+      ‹PathConnectedSpace (embeddedCellComplement c)›) x
 
 noncomputable def fundamentalGroupEmbeddedCellComplementEquiv
     {M : Type u} [TopologicalSpace M] [T2Space M]

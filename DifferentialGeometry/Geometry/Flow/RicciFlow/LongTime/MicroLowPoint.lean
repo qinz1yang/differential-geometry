@@ -24,6 +24,8 @@ theorem mem_riemannianBallOf_self {M : Type*} [TopologicalSpace M] [ChartedSpace
     [IsManifold ThreeModel ∞ M] [T2Space M] [SigmaCompactSpace M]
     (g : SmoothRiemannianMetric ThreeModel M) (p : M) {r : ℝ} (hr : 0 < r) :
     p ∈ riemannianBallOf g p r := by
+  have hT_keep : T2Space M := ‹T2Space M›
+  have hSigma_keep : SigmaCompactSpace M := ‹SigmaCompactSpace M›
   change riemannianEDistOf g p p < ENNReal.ofReal r
   rw [riemannianEDistOf_self]
   exact ENNReal.ofReal_pos.mpr hr

@@ -1,4 +1,5 @@
 import DifferentialGeometry.Geometry.Curvature.Metric.Defs
+import DifferentialGeometry.Geometry.Connection.Curvature.ConcurrentField
 
 set_option autoImplicit false
 noncomputable section
@@ -24,21 +25,8 @@ theorem connectionRiemannCurvatureField_eq_zero_of_cov_eq_id
     (hY : MDifferentiableAt I I.tangent (T% Y) x)
     (hR : ∀ᶠ y in 𝓝 x, ∀ v : TangentSpace I y, metricCov g R y v = v) :
     connectionRiemannCurvatureField (metricCov g) X Y R x = 0 := by
-  have hRY : (fun y => metricCov g R y (Y y)) =ᶠ[𝓝 x] Y :=
-    hR.mono fun y hy => hy (Y y)
-  have hRX : (fun y => metricCov g R y (X y)) =ᶠ[𝓝 x] X :=
-    hR.mono fun y hy => hy (X y)
-  have hRYt : (T% (fun y => metricCov g R y (Y y))) =ᶠ[𝓝 x] (T% Y) :=
-    hRY.mono fun y hy => congrArg (fun v => (⟨y, v⟩ : TangentBundle I M)) hy
-  have hRXt : (T% (fun y => metricCov g R y (X y))) =ᶠ[𝓝 x] (T% X) :=
-    hRX.mono fun y hy => congrArg (fun v => (⟨y, v⟩ : TangentBundle I M)) hy
-  have hfirst := metricCov_congr_nhds g (hY.congr_of_eventuallyEq hRYt) hY hRY
-  have hsecond := metricCov_congr_nhds g (hX.congr_of_eventuallyEq hRXt) hX hRX
-  have htor := torsion_free_at_apply
-    (leviCivitaConnectionOfMetric_isTorsionFree (I := I) g x) hX hY
-  unfold connectionRiemannCurvatureField
-  rw [hfirst, hsecond, hR.self_of_nhds]
-  exact sub_eq_zero.mpr htor
+  exact connectionRiemannCurvatureField_eq_zero_of_concurrent (metricCov g)
+    (leviCivitaConnectionOfMetric_isTorsionFree (I := I) g) R hR X Y hX hY
 
 theorem metricRm04_concurrent_eq_zero
     (g : SmoothRiemannianMetric I M)

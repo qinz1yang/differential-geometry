@@ -78,32 +78,42 @@ lemma inclusionFun_smul {τ σ : ℝ} (hτσ : τ ≤ σ) (c : ℝ)
 lemma norm_inclusionFun_le {τ σ : ℝ} (hτσ : τ ≤ σ)
     (T : DirichletHs g σ) :
     ‖inclusionFun hτσ T‖ ≤ ‖T‖ := by
-  have h_t_sq : ‖inclusionFun hτσ T‖ ^ 2 =
-      ∑' i, dirichletSobolevWeight i τ * (T.coeff i) ^ 2 := by
-    have h := norm_sq_eq_tsum
-      (inclusionFun hτσ T)
-    rwa [inclusionFun_coeff] at h
-  have h_s_sq : ‖T‖ ^ 2 =
-      ∑' i, dirichletSobolevWeight i σ * (T.coeff i) ^ 2 :=
-    norm_sq_eq_tsum T
-  have h_le_terms : ∀ i : DirichletLaplacianEigenIndex g,
-      dirichletSobolevWeight i τ * (T.coeff i) ^ 2 ≤
-        dirichletSobolevWeight i σ * (T.coeff i) ^ 2 := by
-    intro i
-    exact mul_le_mul_of_nonneg_right
-      (dirichletSobolevWeight_mono i hτσ) (sq_nonneg _)
-  have h_tsum_le :
-      ∑' i, dirichletSobolevWeight i τ * (T.coeff i) ^ 2 ≤
-        ∑' i, dirichletSobolevWeight i σ *
-          (T.coeff i) ^ 2 :=
-    Summable.tsum_le_tsum h_le_terms
-      (weighted_summable_of_le hτσ T) T.weighted_summable
-  have h_sq_le : ‖inclusionFun hτσ T‖ ^ 2 ≤ ‖T‖ ^ 2 := by
-    rw [h_t_sq, h_s_sq]; exact h_tsum_le
-  have h1 : 0 ≤ ‖inclusionFun hτσ T‖ := norm_nonneg _
-  have h2 : 0 ≤ ‖T‖ := norm_nonneg T
-  have h := Real.sqrt_le_sqrt h_sq_le
-  rwa [Real.sqrt_sq h1, Real.sqrt_sq h2] at h
+  let eσ := weightedL2IsometryEquiv (g := g) (σ := σ)
+  let eτ := weightedL2IsometryEquiv (g := g) (σ := τ)
+  have hmap : eτ (inclusionFun hτσ T) =
+      _root_.DifferentialGeometry.Analysis.WeightedL2.inclusion
+        (fun i : DirichletLaplacianEigenIndex g =>
+          dirichletSobolevWeight (g := g) i τ)
+        (fun i : DirichletLaplacianEigenIndex g =>
+          dirichletSobolevWeight (g := g) i σ)
+        (fun i => dirichletSobolevWeight_pos (g := g) i τ)
+        (fun i => dirichletSobolevWeight_pos (g := g) i σ)
+        (fun i => dirichletSobolevWeight_mono (g := g) i hτσ) (eσ T) := by
+    ext i
+    rfl
+  calc
+    ‖inclusionFun hτσ T‖ = ‖eτ (inclusionFun hτσ T)‖ := by
+      rw [eτ.norm_map]
+    _ = ‖_root_.DifferentialGeometry.Analysis.WeightedL2.inclusion
+          (fun i : DirichletLaplacianEigenIndex g =>
+            dirichletSobolevWeight (g := g) i τ)
+          (fun i : DirichletLaplacianEigenIndex g =>
+            dirichletSobolevWeight (g := g) i σ)
+          (fun i => dirichletSobolevWeight_pos (g := g) i τ)
+          (fun i => dirichletSobolevWeight_pos (g := g) i σ)
+          (fun i => dirichletSobolevWeight_mono (g := g) i hτσ) (eσ T)‖ := by
+      rw [hmap]
+    _ ≤ ‖eσ T‖ :=
+        _root_.DifferentialGeometry.Analysis.WeightedL2.norm_inclusion_apply_le
+          (fun i : DirichletLaplacianEigenIndex g =>
+            dirichletSobolevWeight (g := g) i τ)
+          (fun i : DirichletLaplacianEigenIndex g =>
+            dirichletSobolevWeight (g := g) i σ)
+          (fun i => dirichletSobolevWeight_pos (g := g) i τ)
+          (fun i => dirichletSobolevWeight_pos (g := g) i σ)
+          (fun i => dirichletSobolevWeight_mono (g := g) i hτσ) (eσ T)
+    _ = ‖T‖ := by
+      rw [eσ.norm_map]
 
 end DirichletHs
 
@@ -144,7 +154,9 @@ variable {g : SmoothRiemannianMetric (I_half n) M}
 
 theorem dirichletHsInclusion_opNorm_le_one {τ σ : ℝ} (hτσ : τ ≤ σ) :
     ‖dirichletHsInclusion (g := g) hτσ‖ ≤ 1 :=
-  LinearMap.mkContinuous_norm_le _ zero_le_one _
+  ContinuousLinearMap.opNorm_le_bound _ zero_le_one (fun T => by
+    rw [dirichletHsInclusion_apply]
+    simpa using norm_inclusionFun_le (g := g) hτσ T)
 
 theorem dirichletHsInclusion_norm_le {τ σ : ℝ} (hτσ : τ ≤ σ)
     (T : DirichletHs g σ) :
@@ -155,9 +167,57 @@ theorem dirichletHsInclusion_injective {τ σ : ℝ} (hτσ : τ ≤ σ) :
     Function.Injective
       (dirichletHsInclusion (g := g) hτσ) := by
   intro S T hST
-  ext i
-  have h := congrArg (fun U => DirichletHs.coeff U i) hST
-  simpa only [dirichletHsInclusion_coeff] using h
+  let eσ := weightedL2IsometryEquiv (g := g) (σ := σ)
+  let eτ := weightedL2IsometryEquiv (g := g) (σ := τ)
+  have hmapS : eτ (dirichletHsInclusion (g := g) hτσ S) =
+      _root_.DifferentialGeometry.Analysis.WeightedL2.inclusion
+        (fun i : DirichletLaplacianEigenIndex g =>
+          dirichletSobolevWeight (g := g) i τ)
+        (fun i : DirichletLaplacianEigenIndex g =>
+          dirichletSobolevWeight (g := g) i σ)
+        (fun i => dirichletSobolevWeight_pos (g := g) i τ)
+        (fun i => dirichletSobolevWeight_pos (g := g) i σ)
+        (fun i => dirichletSobolevWeight_mono (g := g) i hτσ) (eσ S) := by
+    ext i
+    rfl
+  have hmapT : eτ (dirichletHsInclusion (g := g) hτσ T) =
+      _root_.DifferentialGeometry.Analysis.WeightedL2.inclusion
+        (fun i : DirichletLaplacianEigenIndex g =>
+          dirichletSobolevWeight (g := g) i τ)
+        (fun i : DirichletLaplacianEigenIndex g =>
+          dirichletSobolevWeight (g := g) i σ)
+        (fun i => dirichletSobolevWeight_pos (g := g) i τ)
+        (fun i => dirichletSobolevWeight_pos (g := g) i σ)
+        (fun i => dirichletSobolevWeight_mono (g := g) i hτσ) (eσ T) := by
+    ext i
+    rfl
+  have hgen :
+      _root_.DifferentialGeometry.Analysis.WeightedL2.inclusion
+        (fun i : DirichletLaplacianEigenIndex g =>
+          dirichletSobolevWeight (g := g) i τ)
+        (fun i : DirichletLaplacianEigenIndex g =>
+          dirichletSobolevWeight (g := g) i σ)
+        (fun i => dirichletSobolevWeight_pos (g := g) i τ)
+        (fun i => dirichletSobolevWeight_pos (g := g) i σ)
+        (fun i => dirichletSobolevWeight_mono (g := g) i hτσ) (eσ S) =
+      _root_.DifferentialGeometry.Analysis.WeightedL2.inclusion
+        (fun i : DirichletLaplacianEigenIndex g =>
+          dirichletSobolevWeight (g := g) i τ)
+        (fun i : DirichletLaplacianEigenIndex g =>
+          dirichletSobolevWeight (g := g) i σ)
+        (fun i => dirichletSobolevWeight_pos (g := g) i τ)
+        (fun i => dirichletSobolevWeight_pos (g := g) i σ)
+        (fun i => dirichletSobolevWeight_mono (g := g) i hτσ) (eσ T) := by
+    rw [← hmapS, ← hmapT, hST]
+  have hcoeff := _root_.DifferentialGeometry.Analysis.WeightedL2.inclusion_injective
+    (fun i : DirichletLaplacianEigenIndex g =>
+      dirichletSobolevWeight (g := g) i τ)
+    (fun i : DirichletLaplacianEigenIndex g =>
+      dirichletSobolevWeight (g := g) i σ)
+    (fun i => dirichletSobolevWeight_pos (g := g) i τ)
+    (fun i => dirichletSobolevWeight_pos (g := g) i σ)
+    (fun i => dirichletSobolevWeight_mono (g := g) i hτσ) hgen
+  exact eσ.injective hcoeff
 
 @[simp] theorem dirichletHsInclusion_refl {σ : ℝ} :
     dirichletHsInclusion (g := g) (le_refl σ) =

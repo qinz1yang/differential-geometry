@@ -471,7 +471,7 @@ private lemma gradChartLocalWithin_contMDiffOn_total
   exact hsum
 
 omit [Module.Finite ℝ E] in
-lemma isOpen_interior : IsOpen (I.interior M) :=
+protected lemma isOpen_interior : IsOpen (I.interior M) :=
   I.isOpen_interior (M := M) (n := ∞)
     (by exact (by decide : (∞ : WithTop ℕ∞) ≠ 0))
 

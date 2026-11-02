@@ -1,6 +1,7 @@
 import DifferentialGeometry.Geometry.Curvature.CurvatureOperator.Identities.Ricci
 import DifferentialGeometry.Geometry.Curvature.Metric.LeviCivita
 import DifferentialGeometry.Geometry.TensorField.Coordinates.Expansion
+import DifferentialGeometry.Analysis.Calculus.Multilinear
 
 set_option autoImplicit false
 noncomputable section
@@ -17,19 +18,17 @@ theorem hasDerivWithinAt_tensor0S_of_eval {s : ℕ} {x : M}
     (h : ∀ v : Fin s → TangentSpace I x,
       HasDerivWithinAt (fun r => T r v) (Tdot v) J t) :
     HasDerivWithinAt T Tdot J t := by
-  classical
-  let basis := Module.finBasis ℝ (TangentSpace I x)
-  let b := tensor0SBasis (I := I) basis s
-  have hc (m : Fin s → Fin (Module.finrank ℝ (TangentSpace I x))) :
-      HasDerivWithinAt (fun r => b.repr (T r) m) (b.repr Tdot m) J t := by
-    simpa only [b, tensor0SBasis_repr, component0S_apply] using h (fun a => basis (m a))
-  have hh := HasDerivWithinAt.sum (u := Finset.univ) (fun m _ => (hc m).smul_const (b m))
-  have he : (∑ m, fun r => b.repr (T r) m • b m) = T := by
-    funext r
-    rw [Finset.sum_apply]
-    exact b.sum_repr (T r)
-  rw [he, b.sum_repr] at hh
-  exact hh
+  let e := tensor0SSpaceFiberContinuousLinearEquiv (I := I) s x
+  have he : HasDerivWithinAt (fun r => e (T r)) (e Tdot) J t :=
+    ContinuousMultilinearMap.hasDerivWithinAt_of_basis_eval
+      (Module.finBasis ℝ (TangentSpace I x))
+      (fun m => h (fun q => Module.finBasis ℝ (TangentSpace I x) (m q)))
+  have hh := e.symm.toContinuousLinearMap.hasFDerivAt.comp_hasDerivWithinAt t he
+  convert hh using 1
+  · rfl
+  · funext r
+    rfl
+  · rfl
 
 private def insertEndomorphism {s : ℕ} {x : M}
     (T : Tensor0SSpace s I x) (L : TangentSpace I x →L[ℝ] TangentSpace I x) (q : Fin s) :

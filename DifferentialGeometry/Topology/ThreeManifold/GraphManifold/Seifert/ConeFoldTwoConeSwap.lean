@@ -132,19 +132,19 @@ theorem swapPt_mem_triangle {z : ℂ} : σ.swapPt z ∈ (σ.swap hθ).triangle �
       rw [σ.swap_wallSide_two hθ]; exact h 2
 
 theorem swap_refl_one (z : ℂ) : (σ.swap hθ).refl 1 (σ.swapPt z) = σ.swapPt (σ.refl 0 z) := by
-  simp only [refl, swapPt, σ.swap_width hθ, map_sub, map_neg, Complex.conj_conj,
+  simp only [ConeShape.refl, swapPt, σ.swap_width hθ, map_sub, map_neg, Complex.conj_conj,
     Complex.conj_ofReal]
   ring
 
 theorem swap_refl_zero (z : ℂ) : (σ.swap hθ).refl 0 (σ.swapPt z) = σ.swapPt (σ.refl 1 z) := by
-  simp only [refl, swapPt, map_sub, Complex.conj_conj, Complex.conj_ofReal, map_mul, map_ofNat]
+  simp only [ConeShape.refl, swapPt, map_sub, Complex.conj_conj, Complex.conj_ofReal, map_mul, map_ofNat]
   ring
 
 theorem swap_refl_two {z : ℂ} (hz : 0 < z.im) :
     (σ.swap hθ).refl 2 (σ.swapPt z) = σ.swapPt (σ.refl 2 z) := by
   have h1 : (z : ℂ) - σ.centre ≠ 0 := σ.centre_ne hz
   have h2 : conj z - σ.centre ≠ 0 := σ.conj_centre_ne hz
-  simp only [refl, swapPt, σ.swap_centre hθ, map_sub, map_add, map_div₀, Complex.conj_conj,
+  simp only [ConeShape.refl, swapPt, σ.swap_centre hθ, map_sub, map_add, map_div₀, Complex.conj_conj,
     Complex.conj_ofReal, map_one, map_ofNat]
   have h3 : (σ.width : ℂ) - z - ((σ.width : ℂ) - σ.centre) ≠ 0 := by
     intro h; apply h1; linear_combination -h

@@ -4,6 +4,7 @@ import DifferentialGeometry.Analysis.Integration.Measure.Riemannian.Invariance
 import DifferentialGeometry.Analysis.Integration.Measure.Riemannian.Properties
 import DifferentialGeometry.Geometry.Curvature.Metric.Defs
 import DifferentialGeometry.Geometry.Metric.Basic
+import DifferentialGeometry.Analysis.Integration.Measure.Entropy
 
 set_option autoImplicit false
 
@@ -33,53 +34,25 @@ theorem surfaceEntropy_ge_of_ball (g : SmoothRiemannianMetric I M)
     (hcB : ∀ y ∈ B, c ≤ metricScalarAt g y) (hcA : 1 ≤ c * surfaceArea g) :
     c * Real.log (c * surfaceArea g) * (riemannianVolumeMeasure I M g B).toReal - 1 ≤
       surfaceEntropy g := by
-  let μ := riemannianVolumeMeasure I M g
-  let _ : IsFiniteMeasure μ :=
+  have hfin : IsFiniteMeasure (riemannianVolumeMeasure I M g) :=
     riemannianVolumeMeasure_isFiniteMeasure_of_compactSpace (I := I) (M := M) g
-  set A := surfaceArea g with hAdef
-  have hA : 0 < A := surfaceArea_pos (I := I) (M := M) g
-  have hlogc : 0 ≤ Real.log (c * A) := Real.log_nonneg hcA
-  let φ : M → ℝ := fun x => B.indicator (fun _ => c * Real.log (c * A)) x + -(1 / A)
-  have hφint : Integrable φ μ :=
-    ((integrable_const _).indicator hB).add (integrable_const _)
+  have hA : 0 < (riemannianVolumeMeasure I M g).real univ := by
+    simpa only [surfaceArea] using surfaceArea_pos (I := I) (M := M) g
   have hRcont : Continuous (metricScalarAt g) := (metricScalar_smooth g).continuous
-  have hfcont : Continuous (fun x => metricScalarAt g x * Real.log (metricScalarAt g x * A)) :=
-    hRcont.mul ((hRcont.mul continuous_const).log fun x => (mul_pos (hpos x) hA).ne')
-  have hfint : Integrable (fun x => metricScalarAt g x * Real.log (metricScalarAt g x * A)) μ :=
-    hfcont.integrable_of_hasCompactSupport (HasCompactSupport.of_compactSpace _)
-  have hpt : ∀ x, φ x ≤ metricScalarAt g x * Real.log (metricScalarAt g x * A) := by
-    intro x
-    by_cases hx : x ∈ B
-    · simp only [φ, Set.indicator_of_mem hx]
-      have hRx := hcB x hx
-      have hle : Real.log (c * A) ≤ Real.log (metricScalarAt g x * A) :=
-        Real.log_le_log (mul_pos hc hA) (mul_le_mul_of_nonneg_right hRx hA.le)
-      have h1 : c * Real.log (c * A) ≤ metricScalarAt g x * Real.log (metricScalarAt g x * A) :=
-        mul_le_mul hRx hle hlogc (hpos x).le
-      have h2 : 0 ≤ 1 / A := by positivity
-      linarith
-    · simp only [φ, Set.indicator_of_notMem hx, zero_add]
-      have hml := Real.self_sub_one_le_mul_log (mul_pos (hpos x) hA).le
-      have heq : metricScalarAt g x * Real.log (metricScalarAt g x * A) =
-          (metricScalarAt g x * A * Real.log (metricScalarAt g x * A)) / A := by
-        field_simp
-      rw [heq, le_div_iff₀ hA]
-      have : -(1 / A) * A = -1 := by field_simp
-      rw [this]
-      nlinarith [(hpos x).le, hA.le]
-  have hmono := integral_mono hφint hfint hpt
-  have hφval : ∫ x, φ x ∂μ = c * Real.log (c * A) * (μ B).toReal - 1 := by
-    simp only [φ]
-    rw [integral_add ((integrable_const _).indicator hB) (integrable_const _),
-      integral_indicator hB, setIntegral_const, integral_const]
-    simp only [smul_eq_mul, measureReal_def]
-    have hAμ : (μ Set.univ).toReal = A := by
-      simp only [hAdef, surfaceArea, μ, measureReal_def]
-    rw [hAμ]
-    field_simp
-    ring
-  unfold surfaceEntropy
-  rw [← hφval]
-  exact hmono
+  have hfint : Integrable (metricScalarAt g) (riemannianVolumeMeasure I M g) :=
+    hRcont.integrable_of_hasCompactSupport (HasCompactSupport.of_compactSpace _)
+  have hflogint : Integrable (fun x => metricScalarAt g x *
+      Real.log (metricScalarAt g x * (riemannianVolumeMeasure I M g).real univ))
+      (riemannianVolumeMeasure I M g) := by
+    have hcont : Continuous (fun x => metricScalarAt g x *
+        Real.log (metricScalarAt g x * (riemannianVolumeMeasure I M g).real univ)) :=
+      hRcont.mul ((hRcont.mul continuous_const).log fun x =>
+        (mul_pos (hpos x) hA).ne')
+    exact hcont.integrable_of_hasCompactSupport (HasCompactSupport.of_compactSpace _)
+  have h := DifferentialGeometry.Analysis.Integration.Measure.integral_mul_log_ge_const_mul_log_mul_measure
+    (μ := riemannianVolumeMeasure I M g) (instμ := hfin) (f := metricScalarAt g)
+    hpos hfint hflogint hB hc hcB
+    (by simpa only [surfaceArea] using hcA)
+  simpa only [surfaceEntropy, surfaceArea] using h
 
 end DifferentialGeometry.Geometry

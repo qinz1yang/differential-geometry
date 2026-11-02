@@ -76,7 +76,7 @@ def MetricUniformEquivalentOn
 
 omit [FiniteDimensional Real E] [CompleteSpace E] [T2Space M]
     [SigmaCompactSpace M] in
-theorem MetricUniformEquivalentOn.trans
+protected theorem MetricUniformEquivalentOn.trans
     {K : Set M} {g h f : SmoothRiemannianMetric I M} {C₁ C₂ : Real}
     (hgh : MetricUniformEquivalentOn (I := I) K g h C₁)
     (hhf : MetricUniformEquivalentOn (I := I) K h f C₂) :

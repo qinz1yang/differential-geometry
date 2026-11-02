@@ -1,5 +1,6 @@
 import DifferentialGeometry.Geometry.Collapse.MetricRank.HalfPlaneBinding
 import DifferentialGeometry.Geometry.Metric.Approximation.EdgePoint
+import DifferentialGeometry.Analysis.Calculus.SqrtLipschitz
 
 set_option autoImplicit false
 
@@ -11,26 +12,14 @@ universe u v
 
 theorem abs_sub_le_of_sq {P Q A d e : ℝ} (hP : 0 ≤ P) (hQ : 0 ≤ Q) (hd : 0 ≤ d) (he : 0 ≤ e)
     (hP2 : P ^ 2 = A ^ 2 + d ^ 2) (hQ2 : Q ^ 2 = A ^ 2 + e ^ 2) : |P - Q| ≤ |d - e| := by
-  have key : ∀ {P Q d e : ℝ}, 0 ≤ P → 0 ≤ Q → 0 ≤ d → 0 ≤ e → P ^ 2 = A ^ 2 + d ^ 2 →
-      Q ^ 2 = A ^ 2 + e ^ 2 → e ≤ d → P - Q ≤ d - e ∧ Q ≤ P := by
-    intro P Q d e hP hQ hd he hP2 hQ2 hed
-    have hQP : Q ≤ P := by
-      apply abs_le_of_sq_le_sq' _ hP |>.2
-      nlinarith
-    have hQe : e ≤ Q := by
-      apply le_of_sq_le_sq _ hQ
-      nlinarith [sq_nonneg A]
-    refine ⟨?_, hQP⟩
-    have : P ^ 2 ≤ (Q + (d - e)) ^ 2 := by nlinarith
-    have := abs_le_of_sq_le_sq' this (by linarith)
-    linarith [this.2]
-  rcases le_total e d with h | h
-  · obtain ⟨h1, h2⟩ := key hP hQ hd he hP2 hQ2 h
-    rw [abs_of_nonneg (by linarith), abs_of_nonneg (by linarith)]
-    linarith
-  · obtain ⟨h1, h2⟩ := key hQ hP he hd hQ2 hP2 h
-    rw [abs_of_nonpos (by linarith), abs_of_nonpos (by linarith)]
-    linarith
+  have hP' : P = Real.sqrt (A ^ 2 + d ^ 2) := by
+    rw [← hP2, Real.sqrt_sq hP]
+  have hQ' : Q = Real.sqrt (A ^ 2 + e ^ 2) := by
+    rw [← hQ2, Real.sqrt_sq hQ]
+  have _ : 0 ≤ d := hd
+  have _ : 0 ≤ e := he
+  rw [hP', hQ']
+  exact Real.abs_sqrt_sq_add_sq_sub_le_of_abs A d e
 
 theorem not_isEdgePoint_of_hasEuclideanSplitting_two {X : Type u} [MetricSpace X] {p : X}
     {β Δ b s : ℝ} (hβ : β ≤ 3 / 20) (h2 : HasEuclideanSplitting.{u, v} p 2 β) (hb : b ≤ 1 / 6)

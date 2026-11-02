@@ -4,6 +4,7 @@ import DifferentialGeometry.Topology.Ehresmann.ProperSubmersion
 import DifferentialGeometry.Topology.Manifold.DiffeomorphFamily
 import DifferentialGeometry.Topology.Manifold.SubmersionFiber
 import DifferentialGeometry.Topology.VectorField.OpenRestriction
+import DifferentialGeometry.Topology.FiberBundle.BallTrivialization
 
 set_option autoImplicit false
 
@@ -229,114 +230,8 @@ theorem exists_trivialization_over_planeBall_of_proper {r : ℝ}
         (𝓘(ℝ, Fin (Module.finrank ℝ E - Module.finrank ℝ ℝ²) → ℝ).prod 𝓘(ℝ, ℝ²)) I
         ({x : M // f x = y₀} × planeBallInner r R) U ∞),
       (∀ p, f (Θ p).1 = p.2.1) ∧ (∀ x, (Θ (x, ⟨y₀, hy⟩)).1 = x.1) := by
-  intro y₀
-  dsimp only
-  have hy : y₀ ∈ planeBallInner r R := mem_planeBallInner_iff.mpr (by simpa [y₀] using hR)
-  let N := planeBallOpens r
-  let Q := planeBallInner r R
-  let b : ContDiffBump (0 : ℝ²) :=
-    { rIn := (2 * R + r) / 3, rOut := (R + 2 * r) / 3,
-      rIn_pos := by linarith, rIn_lt_rOut := by linarith }
-  let e : Fin 2 → ℝ² := fun i => EuclideanSpace.single i (1 : ℝ)
-  let V : Fin 2 → ℝ² → ℝ² := fun i w => b w • e i
-  have hV : ∀ i, ContDiff ℝ ∞ (V i) := fun i => b.contDiff.smul contDiff_const
-  have hVc : ∀ i, HasCompactSupport (V i) := fun i => b.hasCompactSupport.smul_right
-  have hVS : ∀ i, ∀ w ∈ ball (0 : ℝ²) ((2 * R + r) / 3), V i w = e i := by
-    intro i w hw
-    simp only [V, b.one_of_mem_closedBall (ball_subset_closedBall hw), one_smul]
-  let Z : Fin 2 → (z : N) → TangentSpace 𝓘(ℝ, ℝ²) z := fun i z => V i z.1
-  have hZ : ∀ i, ContMDiff 𝓘(ℝ, ℝ²) 𝓘(ℝ, ℝ²).tangent ∞
-      (fun z : N => (⟨z, Z i z⟩ : TangentBundle 𝓘(ℝ, ℝ²) N)) := fun i =>
-    DifferentialGeometry.VectorField.contMDiff_restrict N
-      (contMDiff_modelTangentSection_of_contDiff (hV i)).contMDiffOn
-  have hZc : ∀ i, IsCompact (tsupport (Z i)) := by
-    intro i
-    have hsub : tsupport (V i) ⊆ (N : Set ℝ²) := by
-      intro w hw
-      have hw' : w ∈ tsupport b := tsupport_smul_subset_left _ _ hw
-      rw [b.tsupport_eq, mem_closedBall, dist_zero_right] at hw'
-      change ‖w‖ ≤ (R + 2 * r) / 3 at hw'
-      exact mem_planeBallOpens_iff.mpr (by linarith)
-    have hK : IsCompact (Subtype.val ⁻¹' tsupport (V i) : Set N) := by
-      rw [Subtype.isCompact_iff, Set.image_preimage_eq_inter_range, Subtype.range_coe_subtype]
-      have heq : tsupport (V i) ∩ {x | x ∈ N} = tsupport (V i) :=
-        inter_eq_left.mpr (fun w hw => hsub hw)
-      rw [heq]
-      exact hVc i
-    exact hK.of_isClosed_subset (isClosed_tsupport _)
-      (tsupport_comp_subset_preimage (V i) continuous_subtype_val)
-  have hlift := fun i => exists_compactlySupported_relatedFlow_of_surjective f hp hf hreg
-    (Z i) (hZ i) (hZc i)
-  choose X hXc hrelX hsuppX hflow using hlift
-  let d : Fin 2 → ℝ → N ≃ₘ⟮𝓘(ℝ, ℝ²), 𝓘(ℝ, ℝ²)⟯ N := fun i =>
-    compactSupportFlowDiffeomorph (Z i) (hZ i) (hZc i)
-  let D : Fin 2 → ℝ → M ≃ₘ⟮I, I⟯ M := fun i =>
-    compactSupportFlowDiffeomorph (X i) (X i).contMDiff (hXc i)
-  have hbase : ∀ i t (z : N), (d i t z : ℝ²) =
-      compactSupportFlowDiffeomorph (I := 𝓘(ℝ, ℝ²)) (V i)
-        (contMDiff_modelTangentSection_of_contDiff (hV i)) (hVc i) t z.1 := by
-    intro i t z
-    exact compactSupportFlowDiffeomorph_map_of_mfderiv_eq (Subtype.val : N → ℝ²)
-      contMDiff_subtype_val (Z i) (hZ i) (hZc i) (V i)
-      (contMDiff_modelTangentSection_of_contDiff (hV i)) (hVc i)
-      (fun z => DifferentialGeometry.mfderiv_subtype_val_apply (I := 𝓘(ℝ, ℝ²)) N z (Z i z)) t z
-  have htrans : ∀ i t (z : N), ‖(z : ℝ²)‖ < (2 * R + r) / 3 →
-      ‖(z : ℝ²) + t • e i‖ < (2 * R + r) / 3 → (d i t z : ℝ²) = z + t • e i := by
-    intro i t z hz hzt
-    rw [hbase]
-    exact compactSupportFlowDiffeomorph_eq_add_smul (hV i) (hVc i) isOpen_ball (convex_ball _ _)
-      (hVS i) (by rwa [mem_ball, dist_zero_right]) (by rwa [mem_ball, dist_zero_right])
-  let l : List (Fin 2) := [0, 1]
-  let Dl : (Fin 2 → ℝ) → M ≃ₘ⟮I, I⟯ M := diffeomorphList D l
-  let dl : (Fin 2 → ℝ) → N ≃ₘ⟮𝓘(ℝ, ℝ²), 𝓘(ℝ, ℝ²)⟯ N := diffeomorphList d l
-  have hDj : ∀ i, ContMDiff (𝓘(ℝ, ℝ).prod I) I ∞ (fun p : ℝ × M ↦ D i p.1 p.2) := fun i ↦
-    contMDiff_globalFlow_joint_of_compactSupport (X i) (X i).contMDiff (hXc i)
-  have hDji : ∀ i, ContMDiff (𝓘(ℝ, ℝ).prod I) I ∞ (fun p : ℝ × M ↦ (D i p.1).symm p.2) :=
-    fun i ↦ (hDj i).comp (contMDiff_fst.neg.prodMk contMDiff_snd)
-  have hrel : ∀ t x, f (Dl t x) = dl t (f x) := by
-    intro t x
-    change f (D 1 (t 1) (D 0 (t 0) x)) = d 1 (t 1) (d 0 (t 0) (f x))
-    rw [hflow, hflow]
-  let σ : Q → (Fin 2 → ℝ) := fun z => EuclideanSpace.equiv (Fin 2) ℝ (z : N)
-  have hσ : ContMDiff 𝓘(ℝ, ℝ²) 𝓘(ℝ, Fin 2 → ℝ) ∞ σ :=
-    (EuclideanSpace.equiv (Fin 2) ℝ).contDiff.contMDiff.comp
-      (contMDiff_subtype_val.comp contMDiff_subtype_val)
-  have hσy : σ ⟨y₀, hy⟩ = 0 := by
-    change EuclideanSpace.equiv (Fin 2) ℝ 0 = 0
-    exact map_zero _
-  have hσright : ∀ z : Q, dl (σ z) y₀ = z.1 := by
-    intro z
-    have hzR : ‖((z : N) : ℝ²)‖ < R := mem_planeBallInner_iff.mp z.2
-    set w : ℝ² := ((z : N) : ℝ²) with hw
-    have hw0 : (σ z) 0 = w 0 := rfl
-    have hw1 : (σ z) 1 = w 1 := rfl
-    have hR3 : R < (2 * R + r) / 3 := by linarith
-    have h0 : ‖w 0 • e 0‖ ≤ ‖w‖ := norm_smul_single_le _ 0 w rfl
-    have hy0 : ((y₀ : N) : ℝ²) = 0 := rfl
-    have hA : ‖((y₀ : N) : ℝ²)‖ < (2 * R + r) / 3 := by
-      rw [hy0, norm_zero]
-      linarith
-    have hB : ‖((y₀ : N) : ℝ²) + (σ z) 0 • e 0‖ < (2 * R + r) / 3 := by
-      rw [hy0, zero_add, hw0]
-      exact h0.trans_lt (hzR.trans hR3)
-    have hstep0 : (d 0 ((σ z) 0) y₀ : ℝ²) = w 0 • e 0 := by
-      rw [htrans 0 _ y₀ hA hB, hy0, zero_add, hw0]
-    have hC : ‖(d 0 ((σ z) 0) y₀ : ℝ²)‖ < (2 * R + r) / 3 := by
-      rw [hstep0]
-      exact h0.trans_lt (hzR.trans hR3)
-    have hD : ‖(d 0 ((σ z) 0) y₀ : ℝ²) + (σ z) 1 • e 1‖ < (2 * R + r) / 3 := by
-      rw [hstep0, hw1, ← eq_sum_single]
-      exact hzR.trans hR3
-    have hstep1 : (d 1 ((σ z) 1) (d 0 ((σ z) 0) y₀) : ℝ²) = w := by
-      rw [htrans 1 _ _ hC hD, hstep0, hw1]
-      exact (eq_sum_single w).symm
-    exact Subtype.ext hstep1
-  have hD0 : Dl 0 = Diffeomorph.refl I M ∞ :=
-    diffeomorphList_zero D (fun i => compactSupportFlowDiffeomorph_zero (X i) (X i).contMDiff
-      (hXc i)) l
-  exact ⟨hy, exists_trivialization_of_related_family_of_section f hf hreg y₀ Dl dl
-    (contMDiff_diffeomorphList D hDj l) (contMDiff_diffeomorphList_symm D hDji l) hrel Q hy σ hσ
-    hσy hσright hD0⟩
+  exact DifferentialGeometry.Topology.exists_trivialization_over_ballInner_of_proper
+    f hf hp hreg hR hRr
 
 end Ball
 

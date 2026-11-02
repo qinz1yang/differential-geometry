@@ -1,6 +1,7 @@
 import DifferentialGeometry.Analysis.Calculus.GraphCoverageAdapters
 import DifferentialGeometry.Geometry.Fibration.FullMarkerContributors
 import DifferentialGeometry.Geometry.Fibration.SlimDerivativeComparison
+import DifferentialGeometry.Geometry.Collapse.FiniteBlockMap
 
 set_option autoImplicit false
 
@@ -49,7 +50,6 @@ theorem slim_cutoff_and_coord_eq_of_cgpProjMap_eq (i : L.slim.finite_centres.toF
       (L.slim.centre i.1 ((Set.Finite.mem_toFinset _).mp i.2)).coord q =
         (L.slim.centre i.1 ((Set.Finite.mem_toFinset _).mp i.2)).coord p := by
   have hi := (Set.Finite.mem_toFinset _).mp i.2
-  have hri := hρ i.1
   have hcutp : L.slim.cutoff i.1 p = 1 := by
     rw [slimFamily_cutoff_eq L hi]
     exact SlimCentre.cutoff_eq_one_of_abs_coord_le _ hp hη
@@ -58,17 +58,10 @@ theorem slim_cutoff_and_coord_eq_of_cgpProjMap_eq (i : L.slim.finite_centres.toF
     have h2 := cgpProjMap_apply_of_mem L Z (slim_mem_cgpQ3Tags L Z i) p
     rw [hpq] at h1
     exact h1.symm.trans h2
-  have hsnd : ρ i.1 * L.slim.cutoff i.1 q = ρ i.1 * L.slim.cutoff i.1 p :=
-    congrArg (fun y : WithLp 2 (ℝ² × ℝ) => y.snd) hblk
-  have hfst : (ρ i.1 * L.slim.cutoff i.1 q) • planeAxis ((L.slim.centre i.1 hi).coord q) =
-      (ρ i.1 * L.slim.cutoff i.1 p) • planeAxis ((L.slim.centre i.1 hi).coord p) :=
-    congrArg (fun y : WithLp 2 (ℝ² × ℝ) => y.fst) hblk
-  rw [hcutp, mul_one] at hsnd
-  have hcutq : L.slim.cutoff i.1 q = 1 := by
-    have := mul_left_cancel₀ hri.ne' (hsnd.trans (mul_one _).symm)
-    exact this
-  rw [hcutq, hcutp, mul_one] at hfst
-  exact ⟨hcutq, planeAxis_injective (smul_right_injective _ hri.ne' hfst)⟩
+  have hmark := blockMap_marker_one (R := cgpRadius L Z) (ζ := cgpCutoff L Z)
+    (η := cgpCoord L Z) (i := .inr (.inl i)) (x := q) (y := p) rfl (hρ i.1).ne' hcutp
+    (by simpa only [cgpGlobalMap] using hblk)
+  exact ⟨hmark.1, planeAxis_injective hmark.2⟩
 
 theorem coordinate_coverage (hΔ : 0 ≤ Δ) (i : L.slim.finite_centres.toFinset) {u : ℝ}
     (hu : |u| ≤ 8 * 10 ^ 5 * Δ) :

@@ -228,9 +228,11 @@ theorem exists_twoSided_pseudoIsometry (T : MatchedTruncation hn Γ Λ f r)
         y ∈ pieceSet T.target b → Ψ y = pieceMap T.symm b y) := by
   obtain ⟨Φ, Ψ, E, E', hΦu, hΨu, hΦe, hΨe, hE, hE', hleft, hright, hΦ, hΨ⟩ :=
     exists_twoSided_uniform_maps T hΓ hΛ hre hgeomΓ hgeomΛ
-  obtain ⟨K, C, C', hPI, hPI'⟩ :=
-    DifferentialGeometry.UniformCoarseMaps.exists_twoSided_pseudoIsometry hΦu hΨu hE hE' hleft hright
-  exact ⟨Φ, Ψ, K, C, C', E, E', hPI, hPI', hΦu, hΨu, hΦe, hΨe, hleft, hright, hΦ, hΨ⟩
+  obtain ⟨K, C, C', hq, hq'⟩ :=
+    DifferentialGeometry.MetricSpace.exists_isQuasiIsometry_of_twoSided_uniformCoarseInverse
+      hΦu hΨu hE hE' hleft hright
+  exact ⟨Φ, Ψ, K, C, C', E, E', ⟨hq.hK, hq.hC, hq.upper, hq.lower⟩,
+    ⟨hq'.hK, hq'.hC, hq'.upper, hq'.lower⟩, hΦu, hΨu, hΦe, hΨe, hleft, hright, hΦ, hΨ⟩
 
 theorem exists_equivariant_controlled_boundary_extension
     (T : MatchedTruncation hn Γ Λ f r)

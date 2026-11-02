@@ -2,6 +2,7 @@ import DifferentialGeometry.Analysis.Parabolic.RicciLinearization.MetricPerturba
 import DifferentialGeometry.Analysis.Sobolev.TensorHilbert.MetricPerturbation.CovariantOrderCoefficient.PassZero
 import DifferentialGeometry.Analysis.Spectral.Tensor.CovGrad.ConnectionDifference.CovariantDerivativeQuadraticBounds
 import DifferentialGeometry.Analysis.Spectral.Tensor.CovGrad.RicciDeTurck.SectionDifference.DeTurckLieBicontraction
+import DifferentialGeometry.Geometry.Metric.DeTurck.Smoothness
 
 open DifferentialGeometry.Tensor.Multilinear
 open DifferentialGeometry.Analysis.Sobolev
@@ -230,17 +231,14 @@ lemma contMDiff_deTurckLieConnectionDifferenceDerivativeLoweredScalar (g₀ g₁
       (fun x : M => g₀.inner x
         (connectionDifferenceCovDerivOp (I := I) g₁ g_bg x (V0 x) (p x) (q x)) (W x)) := by
   classical
-  have hAsec := deTurckLieCovariantDerivativeA_section_contMDiff (I := I) g₁ g_bg V0 p q hV0 hp hq
-  have hcongr : (fun x : M => g₀.inner x
-        (connectionDifferenceCovDerivOp (I := I) g₁ g_bg x (V0 x) (p x) (q x)) (W x)) =
-      (fun x : M => g₀.inner x (deTurckConnectionDifferenceCovDeriv (I := I) g₁ g_bg V0 p q x) (W x)) := by
-    funext x
-    rw [deTurckLieConnectionDifferenceDerivativeCovKernel_apply_field3 (I := I) g₁ g_bg x V0 p q
-      (hp.contMDiffAt.mdifferentiableAt (by simp))
-      (hq.contMDiffAt.mdifferentiableAt (by simp))]
-  rw [hcongr]
-  exact contMDiff_g_inner_of_smooth_sections (I := I) g₀
-    ⟨fun b => deTurckConnectionDifferenceCovDeriv (I := I) g₁ g_bg V0 p q b, hAsec⟩ ⟨fun b => W b, hW⟩
+  refine (DifferentialGeometry.Geometry.Metric.DeTurck.contMDiff_inner_connectionDifferenceCovDeriv
+    (I := I) (M := M) (g0 := g₀) (g1 := g₁) (g_bg := g_bg)
+    (V0 := W) (V1 := V0) (V2 := p) (V3 := q) hW hV0 hp hq).congr ?_
+  intro x
+  rw [deTurckLieConnectionDifferenceDerivativeCovKernel_apply_field3 (I := I) g₁ g_bg x V0 p q
+    (hp.contMDiffAt.mdifferentiableAt (by simp))
+    (hq.contMDiffAt.mdifferentiableAt (by simp))]
+  rfl
 
 omit [CompactSpace M] [I.Boundaryless] in
 omit [NeZero (Module.finrank ℝ E)] in

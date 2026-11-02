@@ -15,6 +15,42 @@ open scoped Manifold ContDiff ENNReal Topology
 
 namespace DifferentialGeometry
 
+namespace Geometry.Metric
+
+theorem edistOf_le_of_differential_contracting
+    {E F H G M N : Type*} [NormedAddCommGroup E] [NormedSpace Real E]
+    [NormedAddCommGroup F] [NormedSpace Real F] [TopologicalSpace H]
+    {I : ModelWithCorners Real E H} [TopologicalSpace G] {J : ModelWithCorners Real F G}
+    [TopologicalSpace M] [ChartedSpace H M] [IsManifold I ∞ M]
+    [TopologicalSpace N] [ChartedSpace G N] [IsManifold J ∞ N]
+    {g : SmoothRiemannianMetric I M} {h : SmoothRiemannianMetric J N} {f : M → N}
+    (hf : ContMDiff I J ∞ f)
+    (hmetric : ∀ x (v : TangentSpace I x),
+      h.inner (f x) (mfderiv I J f x v) (mfderiv I J f x v) ≤ g.inner x v v)
+    (x y : M) :
+    riemannianEDistOf h (f x) (f y) ≤ riemannianEDistOf g x y := by
+  rw [edistOf_iInf, edistOf_iInf]
+  refine le_iInf fun γ => le_iInf fun hγ => ?_
+  have hmap : ContMDiff (𝓡∂ 1) J 1 (γ.map hf.continuous) := by
+    change ContMDiff (𝓡∂ 1) J 1 (f ∘ γ)
+    exact (hf.of_le (by simp)).comp hγ
+  refine iInf_le_of_le (γ.map hf.continuous) (iInf_le_of_le hmap ?_)
+  apply lintegral_mono
+  intro t
+  apply ENNReal.ofReal_le_ofReal
+  apply Real.sqrt_le_sqrt
+  have hd : mfderiv (𝓡∂ 1) J (γ.map hf.continuous) t 1 =
+      mfderiv I J f (γ t) (mfderiv (𝓡∂ 1) I γ t 1) := by
+    change mfderiv (𝓡∂ 1) J (f ∘ γ) t 1 = _
+    exact mfderiv_comp_apply t (hf.mdifferentiable (by simp) (γ t))
+      (hγ.mdifferentiable one_ne_zero t) 1
+  change h.inner (f (γ t)) (mfderiv (𝓡∂ 1) J (γ.map hf.continuous) t 1)
+    (mfderiv (𝓡∂ 1) J (γ.map hf.continuous) t 1) ≤ _
+  rw [hd]
+  exact hmetric (γ t) _
+
+end Geometry.Metric
+
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace Real E]
 variable {H : Type*} [TopologicalSpace H]
 variable {I : ModelWithCorners Real E H}

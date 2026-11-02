@@ -1,6 +1,8 @@
 import DifferentialGeometry.Geometry.Curvature.CurvatureOperator.ConnectionDifference.Curvature
 import DifferentialGeometry.Geometry.Curvature.Riemann.SectionalCurvature
 import DifferentialGeometry.Geometry.Metric.Conformal.ConnectionOfContDiff
+import DifferentialGeometry.Geometry.Metric.Conformal.Curvature
+import DifferentialGeometry.Geometry.Metric.Convergence.CovariantDerivative.Pullback
 
 set_option autoImplicit false
 noncomputable section
@@ -187,28 +189,26 @@ theorem metricRm04StdAt_conformalMetric_plane
           2 * mvfderiv (I := I) F x u * mvfderiv (I := I) F x v * g.inner x u v -
           g.inner x (gradFun g F x) (gradFun g F x) *
             (g.inner x u u * g.inner x v v - (g.inner x u v) ^ 2)) := by
-  classical
   let : CompleteSpace E := FiniteDimensional.complete ℝ E
-  obtain ⟨U, hU⟩ := ContMDiffSection.exists_eq_at (I := I) (F := E)
-    (V := (TangentSpace I : M → Type _)) (n := (⊤ : ℕ∞)) x u
-  obtain ⟨V, hV⟩ := ContMDiffSection.exists_eq_at (I := I) (F := E)
-    (V := (TangentSpace I : M → Type _)) (n := (⊤ : ℕ∞)) x v
-  have hr := riemannSec_difference (LeviCivita g) (LeviCivita (conformalMetricOfContDiff g F hF))
-    U.contMDiff V.contMDiff V.contMDiff (LeviCivita_torsion_eq_zero g) x
-  rw [← riemannOp_apply_smooth (cov := LeviCivita (conformalMetricOfContDiff g F hF)) U.contMDiff V.contMDiff V.contMDiff,
-    ← riemannOp_apply_smooth (cov := LeviCivita g) U.contMDiff V.contMDiff V.contMDiff] at hr
-  have hi := congrArg (fun a : TangentSpace I x => g.inner x u a) hr
-  simp only [map_add, map_sub] at hi
-  rw [inner_covDerivDiff_conformalMetric g F hF U V V x u,
-    inner_covDerivDiff_conformalMetric g F hF V U V x u] at hi
-  have hA : CovariantDerivative.difference (LeviCivita (conformalMetricOfContDiff g F hF)) (LeviCivita g) =
-      RicciFlow.DeTurck.connectionDifference (conformalMetricOfContDiff g F hF) g := rfl
-  simp only [diffSec, hA, connectionDifference_conformalMetricOfContDiff, hU, hV] at hi
-  have hq := quadratic_difference_inner g F x u v
-  dsimp only at hq
-  simp only [map_sub] at hq hi
-  rw [hq] at hi
-  rw [eq_inner_riem, conformalMetricOfContDiff_inner, eq_inner_riem, hi]
+  let uu : C^∞⟮I, M; Real⟯ := ⟨F, hF⟩
+  have hm : conformalMetricOfContDiff g F hF = conformalMetric g uu := rfl
+  rw [hm, DifferentialGeometry.CheegerGromovCompactness.metricRm04StandardAt_eq_inner_riemannOp]
+  rw [DifferentialGeometry.CheegerGromovCompactness.metricRm04StandardAt_eq_inner_riemannOp g x u v v u]
+  rw [riemannOp_conformalMetric]
+  rw [conformalMetric_inner]
+  simp only [map_add, map_sub, map_smul, smul_eq_mul]
+  rw [g.symm x u ((LeviCivita g) (gradientFun g ⇑uu) x u),
+    g.symm x u ((LeviCivita g) (gradientFun g ⇑uu) x v)]
+  have hgrad : gradientFun g ⇑uu = fun b => gradFun g F b := rfl
+  rw [hgrad]
+  rw [← hessFun_eq_cov_grad g hF x u v,
+    ← hessFun_eq_cov_grad g hF x v v,
+    ← hessFun_eq_cov_grad g hF x u u,
+    ← hessFun_eq_cov_grad g hF x v u]
+  rw [hessFun_symm_of_boundaryless g hF x v u]
+  rw [g.symm x u (gradFun g F x), inner_gradFun]
+  simp only [normGradSqFun_def, uu, ContMDiffMap.coeFn_mk]
+  rw [show mfderiv% F x u = mvfderiv (I := I) F x u from rfl]
   ring
 
 theorem sectionalCurvature_conformalMetric_of_unit_orthogonal

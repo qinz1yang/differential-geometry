@@ -24,6 +24,7 @@ import DifferentialGeometry.Topology.PiecewiseLinear.SeparatingSurface
 import DifferentialGeometry.Topology.PiecewiseLinear.SimplexSlabDeletion
 import DifferentialGeometry.Topology.PiecewiseLinear.TaperedInwardPush
 import DifferentialGeometry.Topology.PiecewiseLinear.VertexSectionRegularity
+import DifferentialGeometry.Topology.PiecewiseLinear.FiniteGluing
 
 open Set
 
@@ -119,8 +120,67 @@ theorem IsPLHomeomorphOn.exists_eqOn_eqOn_union {F : Type*} [NormedAddCommGroup 
     (hQ : IsPolyhedron Q) (hfg : EqOn f g (P ∩ Q)) (hmeet : f '' (P ∩ Q) = R ∩ S) :
     ∃ h : E → F, IsPLHomeomorphOn h (P ∪ Q) (R ∪ S) ∧ EqOn h f P ∧ EqOn h g Q := by
   classical
-  exact ⟨_, hf.piecewise hg hP hQ hfg hmeet, P.piecewise_eqOn f g,
-    eqOn_piecewise_of_eqOn_inter hfg⟩
+  let P' : Bool → Set E := fun i => if i then P else Q
+  let Q' : Bool → Set F := fun i => if i then R else S
+  let f' : Bool → E → F := fun i => if i then f else g
+  have hP' : ∀ i, IsPolyhedron (P' i) := by
+    intro i
+    cases i
+    · simpa [P'] using hQ
+    · simpa [P'] using hP
+  have hf' : ∀ i, IsPLHomeomorphOn (f' i) (P' i) (Q' i) := by
+    intro i
+    cases i
+    · simpa [P', Q', f'] using hg
+    · simpa [P', Q', f'] using hf
+  have hcompat : ∀ i j, EqOn (f' i) (f' j) (P' i ∩ P' j) := by
+    intro i j
+    cases i <;> cases j
+    · intro x hx
+      rfl
+    · intro x hx
+      exact (hfg ⟨hx.2, hx.1⟩).symm
+    · exact hfg
+    · intro x hx
+      rfl
+  have hmeet' : ∀ i j, f' i '' (P' i ∩ P' j) = Q' i ∩ Q' j := by
+    intro i j
+    cases i <;> cases j
+    · simpa [P', Q', f'] using hg.bijOn.image_eq
+    · change g '' (Q ∩ P) = S ∩ R
+      rw [Set.inter_comm Q P, Set.inter_comm S R, ← hmeet]
+      exact Set.image_congr fun x hx => (hfg hx).symm
+    · simpa [P', Q', f'] using hmeet
+    · simpa [P', Q', f'] using hf.bijOn.image_eq
+  obtain ⟨h, hh, hhEq⟩ := exists_isPLHomeomorphOn_iUnion hP' hf' hcompat hmeet'
+  have hUnionP : (⋃ i : Bool, P' i) = P ∪ Q := by
+    ext x
+    simp only [mem_iUnion, mem_union]
+    constructor
+    · rintro ⟨i, hi⟩
+      cases i
+      · exact Or.inr (by simpa [P'] using hi)
+      · exact Or.inl (by simpa [P'] using hi)
+    · rintro (hx | hx)
+      · exact ⟨true, by simpa [P'] using hx⟩
+      · exact ⟨false, by simpa [P'] using hx⟩
+  have hUnionQ : (⋃ i : Bool, Q' i) = R ∪ S := by
+    ext x
+    simp only [mem_iUnion, mem_union]
+    constructor
+    · rintro ⟨i, hi⟩
+      cases i
+      · exact Or.inr (by simpa [Q'] using hi)
+      · exact Or.inl (by simpa [Q'] using hi)
+    · rintro (hx | hx)
+      · exact ⟨true, by simpa [Q'] using hx⟩
+      · exact ⟨false, by simpa [Q'] using hx⟩
+  refine ⟨h, ?_, ?_, ?_⟩
+  · rwa [hUnionP, hUnionQ] at hh
+  · intro x hx
+    exact hhEq true (by simpa [P'] using hx)
+  · intro x hx
+    exact hhEq false (by simpa [P'] using hx)
 
 theorem IsPolyhedron.exists_isPLHomeomorphOn_prod_Icc_of_slab {P : Set E} (hP : IsPolyhedron P)
     {Ψ : E × ℝ → E × ℝ} (hΨ : IsPLHomeomorphOn Ψ (P ×ˢ Icc 0 1) (P ×ˢ Icc 0 1))

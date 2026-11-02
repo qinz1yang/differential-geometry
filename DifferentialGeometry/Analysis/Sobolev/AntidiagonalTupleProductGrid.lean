@@ -5,11 +5,19 @@ import Mathlib.Algebra.BigOperators.Intervals
 import Mathlib.Algebra.Order.BigOperators.Group.Finset
 import Mathlib.Algebra.Order.BigOperators.GroupWithZero.Finset
 import Mathlib.Tactic.Ring
+import DifferentialGeometry.Analysis.Combinatorics.CompositionGrid
 
 open scoped BigOperators
 
 namespace DifferentialGeometry
 namespace Combinatorics
+
+open private consQ_injective consQ_mem
+  from DifferentialGeometry.Analysis.Combinatorics.CompositionGrid
+
+local notation "general_consQ_injective" => consQ_injective
+
+local notation "general_consQ_mem" => consQ_mem
 
 noncomputable def antidiagonalTupleGrid (b : ℕ → ℝ) (i : ℕ) : ℝ :=
   ∑ n ∈ Finset.range (i + 1),
@@ -28,18 +36,13 @@ lemma antidiagonalTupleGrid_zero (b : ℕ → ℝ) :
 private def consQ (q n : ℕ) (e : Fin n → ℕ) : Fin (n + 1) → ℕ := Fin.cons q e
 
 private lemma consQ_injective (q n : ℕ) :
-    Function.Injective (consQ q n) := by
-  intro e₁ e₂ h
-  have h₁ : Fin.tail (consQ q n e₁) = Fin.tail (consQ q n e₂) := by rw [h]
-  rwa [consQ, consQ, Fin.tail_cons, Fin.tail_cons] at h₁
+    Function.Injective (consQ q n) :=
+  general_consQ_injective q n
 
 private lemma consQ_mem (q k n : ℕ) (e : Fin n → ℕ)
     (he : e ∈ Finset.Nat.antidiagonalTuple n k) :
-    consQ q n e ∈ Finset.Nat.antidiagonalTuple (n + 1) (k + q) := by
-  rw [Finset.Nat.mem_antidiagonalTuple] at he ⊢
-  rw [consQ, Fin.sum_univ_succ, Fin.cons_zero]
-  simp only [Fin.cons_succ]
-  rw [he]; omega
+    consQ q n e ∈ Finset.Nat.antidiagonalTuple (n + 1) (k + q) :=
+  general_consQ_mem q k n e he
 
 lemma single_factor_mul_antidiagonalTupleGrid_le
     (b : ℕ → ℝ) (hb : ∀ j, 0 ≤ b j) (k q : ℕ) (hq : 1 ≤ q) :

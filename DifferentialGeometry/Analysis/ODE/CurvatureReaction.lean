@@ -21,24 +21,6 @@ theorem two_thirds_trace_sq_le_trace_curvatureOperatorReactionEndomorphism3
 
 end DifferentialGeometry.Geometry.Curvature.DimensionThree
 
-namespace DifferentialGeometry.Analysis
-
-private theorem lower_barrier_of_deriv_pos_at_boundary {f f' : ℝ → ℝ} {a b c : ℝ}
-    (hf : ContinuousOn f (Set.Icc a b))
-    (hd : ∀ x ∈ Set.Ico a b, HasDerivWithinAt f (f' x) (Set.Ici x) x)
-    (ha : c ≤ f a) (hpos : ∀ x ∈ Set.Ico a b, f x = c → 0 < f' x) :
-    ∀ ⦃x⦄, x ∈ Set.Icc a b → c ≤ f x := by
-  have h := image_le_of_deriv_right_lt_deriv_boundary
-    hf.neg (fun x hx => (hd x hx).neg) (B := fun _ => -c) (B' := fun _ => 0)
-    (neg_le_neg ha) (fun x => hasDerivAt_const x (-c)) (by
-      intro x hx hxc
-      have hx' : f x = c := neg_injective hxc
-      exact neg_neg_of_pos (hpos x hx hx'))
-  intro x hx
-  exact neg_le_neg_iff.mp (h hx)
-
-end DifferentialGeometry.Analysis
-
 namespace DifferentialGeometry.Geometry.Curvature.DimensionThree
 variable {V : Type*} [NormedAddCommGroup V] [InnerProductSpace ℝ V] [FiniteDimensional ℝ V]
 
@@ -61,23 +43,40 @@ theorem neg_three_le_trace_of_normalized_curvature_reaction_ode
       (Set.Icc a b) t)
     (hinit : -3 ≤ LinearMap.trace ℝ V (A a).toLinearMap) :
     ∀ t ∈ Set.Icc a b, -3 ≤ LinearMap.trace ℝ V (A t).toLinearMap := by
-  let tr : (V →L[ℝ] V) →L[ℝ] ℝ :=
-    LinearMap.toContinuousLinearMap ((LinearMap.trace ℝ V).comp
-      (LinearMap.toContinuousLinearMap : (V →ₗ[ℝ] V) ≃ₗ[ℝ] (V →L[ℝ] V)).symm.toLinearMap)
-  have hcont : ContinuousOn (fun t => LinearMap.trace ℝ V (A t).toLinearMap) (Set.Icc a b) :=
-    tr.continuous.comp_continuousOn hA
-  have hderiv t (ht : t ∈ Set.Ico a b) :=
-    DifferentialGeometry.Analysis.hasDerivWithinAt_linearMap_trace (K := ℝ) (W := V) (hode t ht)
-  apply DifferentialGeometry.Analysis.lower_barrier_of_deriv_pos_at_boundary hcont
-    (fun t ht => (hderiv t ht).mono_of_mem_nhdsWithin
-      (Filter.mem_of_superset (Icc_mem_nhdsGE ht.2) (Set.Icc_subset_Icc_left ht.1))) hinit
-  intro t ht heq
-  have hb := trace_normalized_curvature_reaction_lower_bound hdim (A t)
-    (hsymm t ⟨ht.1, ht.2.le⟩)
-  change LinearMap.trace ℝ V (A t).toLinearMap = -3 at heq
-  rw [heq] at hb
-  norm_num only [neg_add_rev, neg_mul, mul_neg, neg_neg, neg_sq, OfNat.ofNat_ne_zero, Nat.cast_ofNat] at hb
-  linarith only [hb]
+  let F : ℝ → ℝ := fun t => -LinearMap.trace ℝ V (A t).toLinearMap
+  let F' : ℝ → ℝ := fun t =>
+    -LinearMap.trace ℝ V
+      (A t + (curvatureOperatorReactionEndomorphism3 (A t).toLinearMap).toContinuousLinearMap).toLinearMap
+  have hcont : ContinuousOn F (Set.Icc a b) := by
+    let tr : (V →L[ℝ] V) →L[ℝ] ℝ :=
+      LinearMap.toContinuousLinearMap ((LinearMap.trace ℝ V).comp
+        (LinearMap.toContinuousLinearMap : (V →ₗ[ℝ] V) ≃ₗ[ℝ] (V →L[ℝ] V)).symm.toLinearMap)
+    exact (tr.continuous.comp_continuousOn hA).neg
+  have hderiv t (ht : t ∈ Set.Ico a b) : HasDerivWithinAt F (F' t) (Set.Icc a b) t :=
+    (DifferentialGeometry.Analysis.hasDerivWithinAt_linearMap_trace (K := ℝ) (W := V)
+      (hode t ht)).neg
+  have hbarrier := image_le_of_deriv_right_lt_deriv_boundary
+    (f := F) (f' := F') (a := a) (b := b) (B := fun _ => (3 : ℝ)) (B' := fun _ => 0)
+    hcont (fun t ht => (hderiv t ht).mono_of_mem_nhdsWithin
+      (Filter.mem_of_superset (Icc_mem_nhdsGE ht.2) (Set.Icc_subset_Icc_left ht.1)))
+    (by dsimp only [F]; linarith)
+    (fun x => hasDerivAt_const x (3 : ℝ))
+    (by
+      intro t ht hcontact
+      have ht_trace : LinearMap.trace ℝ V (A t).toLinearMap = -3 := by
+        dsimp only [F] at hcontact
+        linarith
+      have hb := trace_normalized_curvature_reaction_lower_bound hdim (A t)
+        (hsymm t ⟨ht.1, ht.2.le⟩)
+      rw [ht_trace] at hb
+      norm_num only [neg_add_rev, neg_mul, mul_neg, neg_neg, neg_sq, OfNat.ofNat_ne_zero,
+        Nat.cast_ofNat] at hb
+      dsimp only [F']
+      linarith)
+  intro t ht
+  have := hbarrier ht
+  dsimp only [F] at this
+  linarith
 
 theorem isForwardInvariantForODE_neg_three_le_trace_normalized_curvature_reaction
     (hdim : Module.finrank ℝ V = 3) :

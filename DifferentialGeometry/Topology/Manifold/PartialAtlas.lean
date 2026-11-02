@@ -27,7 +27,7 @@ namespace AtlasOn
 
 variable {G : StructureGroupoid H} {U V : Set X}
 
-def congr (A : AtlasOn G U) (h : U = V) : AtlasOn G V where
+protected def congr (A : AtlasOn G U) (h : U = V) : AtlasOn G V where
   charts := A.charts
   source_subset e he := h ▸ A.source_subset e he
   exists_mem_source x hx := A.exists_mem_source x (h ▸ hx)

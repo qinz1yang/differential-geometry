@@ -87,7 +87,7 @@ theorem IsGlueIso.image_right (h : IsGlueIso A B φ φ') :
 theorem IsGlueIso.injOn_right (h : IsGlueIso A B φ φ') : InjOn (simplicialMap B φ') B.space :=
   h.bijOn_right.injOn
 
-theorem IsGlueIso.trans {G : Type*} [NormedAddCommGroup G] [NormedSpace ℝ G] [DecidableEq G]
+protected theorem IsGlueIso.trans {G : Type*} [NormedAddCommGroup G] [NormedSpace ℝ G] [DecidableEq G]
     {C : Geometry.SimplicialComplex ℝ G} {ψ : F → G} {ψ' : G → F}
     (h : IsGlueIso A B φ φ') (h' : IsGlueIso B C ψ ψ') :
     IsGlueIso A C (ψ ∘ φ) (φ' ∘ ψ') := by

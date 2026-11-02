@@ -559,8 +559,8 @@ end Analysis
 namespace Analysis
 namespace Spectral
 
-open Bundle Manifold MeasureTheory
-open scoped Manifold _root_.Topology ContDiff
+open Bundle _root_.Manifold MeasureTheory
+open scoped _root_.Manifold _root_.Topology ContDiff
 open DifferentialGeometry.Integral.Measure
 open DifferentialGeometry.Integral.L2
 open DifferentialGeometry.Analysis.Parabolic

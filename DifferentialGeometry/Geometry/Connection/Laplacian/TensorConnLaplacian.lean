@@ -1,6 +1,7 @@
 import DifferentialGeometry.Analysis.Integration.L2.SmoothSections.Defs
 import DifferentialGeometry.Geometry.Connection.TensorNabla.TensorRS.Basic
 import DifferentialGeometry.Geometry.Curvature.Bochner.OrthonormalFrameTrace
+import DifferentialGeometry.Geometry.Connection.Laplacian.VectorBundle
 
 open DifferentialGeometry.Geometry.Curvature
 
@@ -60,44 +61,17 @@ omit [NeZero (Module.finrank ℝ E)] in
               (smoothOrthoFrame (I := I) g x i) x
               (smoothOrthoFrame (I := I) g x i x))) := rfl
 
+
 omit [NeZero (Module.finrank ℝ E)] in
 theorem rawTensorConnLap_zero
     (g : SmoothRiemannianMetric I M) (r s : ℕ) (x : M) :
     rawTensorConnLap (I := I) g r s
         (fun _ : M => (0 : TensorRSSpace r s I _)) x = 0 := by
   classical
-  set cov := TensorRSNabla.tensorRSCovariantDerivative I M r s
-    (LeviCivita (I := I) g) with hcov_def
-  have h_zero_cov : cov.toFun (fun _ : M => (0 : TensorRSSpace r s I _)) =
-      fun _ : M => (0 : TangentSpace I _ →L[ℝ] TensorRSSpace r s I _) := cov.zero
-  unfold rawTensorConnLap
-  refine Finset.sum_eq_zero ?_
-  intro i _
-  have h_covApply_zero : covApply cov (smoothOrthoFrame (I := I) g x i)
-      (fun _ : M => (0 : TensorRSSpace r s I _)) =
-      fun y : M => (0 : TensorRSSpace r s I y) := by
-    funext y
-    have : cov.toFun (fun _ : M => (0 : TensorRSSpace r s I _)) y = 0 :=
-      congrArg (fun φ => φ y) h_zero_cov
-    change (cov.toFun (fun _ : M => (0 : TensorRSSpace r s I _)) y)
-        (smoothOrthoFrame (I := I) g x i y) = 0
-    rw [this]
-    rfl
-  rw [h_covApply_zero]
-  have h_first_zero : cov.toFun (fun y : M => (0 : TensorRSSpace r s I y)) x
-      (smoothOrthoFrame (I := I) g x i x) = 0 := by
-    have : cov.toFun (fun y : M => (0 : TensorRSSpace r s I y)) x = 0 :=
-      congrArg (fun φ => φ x) h_zero_cov
-    rw [this]; rfl
-  have h_second_zero : cov.toFun (fun _ : M => (0 : TensorRSSpace r s I _)) x
-      ((LeviCivita (I := I) g).toFun
-        (smoothOrthoFrame (I := I) g x i) x
-        (smoothOrthoFrame (I := I) g x i x)) = 0 := by
-    have : cov.toFun (fun _ : M => (0 : TensorRSSpace r s I _)) x = 0 :=
-      congrArg (fun φ => φ x) h_zero_cov
-    rw [this]; rfl
-  rw [h_first_zero, h_second_zero]
-  simp
+  let cov := TensorRSNabla.tensorRSCovariantDerivative I M r s (LeviCivita (I := I) g)
+  change rawBundleConnLap (I := I) g cov (0 : (x : M) → TensorRSSpace r s I x) x = 0
+  exact rawBundleConnLap_zero (I := I) g cov x
+
 
 omit [NeZero (Module.finrank ℝ E)] in
 theorem rawTensorConnLap_add
@@ -128,66 +102,11 @@ theorem rawTensorConnLap_add
       rawTensorConnLap (I := I) g r s T x +
         rawTensorConnLap (I := I) g r s T' x := by
   classical
-  set cov := TensorRSNabla.tensorRSCovariantDerivative I M r s
-    (LeviCivita (I := I) g) with hcov_def
-  have hcov_local := cov.isCovariantDerivativeOn (s := (Set.univ : Set M))
-  unfold rawTensorConnLap
-  rw [← Finset.sum_add_distrib]
-  refine Finset.sum_congr rfl ?_
-  intro i _
-  have h_addT : cov.toFun (fun y => T y + T' y) x =
-      cov.toFun T x + cov.toFun T' x := by
-    have h_add := hcov_local.add (σ := T) (σ' := T') (hT x) (hT' x)
-    have heq : (fun y => T y + T' y) = T + T' := by
-      funext y
-      rfl
-    rw [heq]
-    exact h_add
-  have h_covApply_add : covApply cov (smoothOrthoFrame (I := I) g x i)
-      (fun y => T y + T' y) =
-      covApply cov (smoothOrthoFrame (I := I) g x i) T +
-        covApply cov (smoothOrthoFrame (I := I) g x i) T' := by
-    funext y
-    have h_add_at_y : cov.toFun (fun y => T y + T' y) y =
-        cov.toFun T y + cov.toFun T' y := by
-      change cov.toFun (T + T') y = cov.toFun T y + cov.toFun T' y
-      exact hcov_local.add (σ := T) (σ' := T') (hT y) (hT' y)
-    change cov.toFun (fun y => T y + T' y) y (smoothOrthoFrame (I := I) g x i y) =
-      covApply cov (smoothOrthoFrame (I := I) g x i) T y +
-        covApply cov (smoothOrthoFrame (I := I) g x i) T' y
-    rw [h_add_at_y]
-    rfl
-  have h_second_deriv_add : cov.toFun
-      (covApply cov (smoothOrthoFrame (I := I) g x i) (fun y => T y + T' y)) x =
-      cov.toFun (covApply cov (smoothOrthoFrame (I := I) g x i) T) x +
-        cov.toFun (covApply cov (smoothOrthoFrame (I := I) g x i) T') x := by
-    rw [h_covApply_add]
-    exact hcov_local.add (σ := covApply cov (smoothOrthoFrame (I := I) g x i) T)
-      (σ' := covApply cov (smoothOrthoFrame (I := I) g x i) T')
-      (hcovT x i) (hcovT' x i)
-  change
-    (cov.toFun (covApply cov (smoothOrthoFrame (I := I) g x i)
-        (fun y => T y + T' y)) x
-        (smoothOrthoFrame (I := I) g x i x) -
-      cov.toFun (fun y => T y + T' y) x
-        ((LeviCivita (I := I) g).toFun
-          (smoothOrthoFrame (I := I) g x i) x
-          (smoothOrthoFrame (I := I) g x i x))) =
-    (cov.toFun (covApply cov (smoothOrthoFrame (I := I) g x i) T) x
-        (smoothOrthoFrame (I := I) g x i x) -
-      cov.toFun T x
-        ((LeviCivita (I := I) g).toFun
-          (smoothOrthoFrame (I := I) g x i) x
-          (smoothOrthoFrame (I := I) g x i x))) +
-    (cov.toFun (covApply cov (smoothOrthoFrame (I := I) g x i) T') x
-        (smoothOrthoFrame (I := I) g x i x) -
-      cov.toFun T' x
-        ((LeviCivita (I := I) g).toFun
-          (smoothOrthoFrame (I := I) g x i) x
-          (smoothOrthoFrame (I := I) g x i x)))
-  rw [h_second_deriv_add, h_addT]
-  simp only [add_apply]
-  abel
+  let cov := TensorRSNabla.tensorRSCovariantDerivative I M r s (LeviCivita (I := I) g)
+  change rawBundleConnLap (I := I) g cov (T + T') x =
+    rawBundleConnLap (I := I) g cov T x + rawBundleConnLap (I := I) g cov T' x
+  exact rawBundleConnLap_add (I := I) g cov hT hT' hcovT hcovT' x
+
 
 omit [NeZero (Module.finrank ℝ E)] in
 theorem rawTensorConnLap_smul
@@ -207,49 +126,11 @@ theorem rawTensorConnLap_smul
     rawTensorConnLap (I := I) g r s (fun y => c • T y) x =
       c • rawTensorConnLap (I := I) g r s T x := by
   classical
-  set cov := TensorRSNabla.tensorRSCovariantDerivative I M r s
-    (LeviCivita (I := I) g) with hcov_def
-  have hcov_local := cov.isCovariantDerivativeOn (s := (Set.univ : Set M))
-  unfold rawTensorConnLap
-  rw [Finset.smul_sum]
-  refine Finset.sum_congr rfl ?_
-  intro i _
-  have h_smulT : cov.toFun (fun y => c • T y) x = c • cov.toFun T x := by
-    change cov.toFun (c • T) x = c • cov.toFun T x
-    exact hcov_local.smul_const (σ := T) c (hT x)
-  have h_covApply_smul : covApply cov (smoothOrthoFrame (I := I) g x i)
-      (fun y => c • T y) =
-      fun y => c • covApply cov (smoothOrthoFrame (I := I) g x i) T y := by
-    funext y
-    have h_smul_at_y : cov.toFun (fun y => c • T y) y = c • cov.toFun T y := by
-      change cov.toFun (c • T) y = c • cov.toFun T y
-      exact hcov_local.smul_const (σ := T) c (hT y)
-    change cov.toFun (fun y => c • T y) y (smoothOrthoFrame (I := I) g x i y) =
-      c • covApply cov (smoothOrthoFrame (I := I) g x i) T y
-    rw [h_smul_at_y]
-    rfl
-  have h_second_smul : cov.toFun
-      (covApply cov (smoothOrthoFrame (I := I) g x i) (fun y => c • T y)) x =
-      c • cov.toFun (covApply cov (smoothOrthoFrame (I := I) g x i) T) x := by
-    rw [h_covApply_smul]
-    exact hcov_local.smul_const
-      (σ := covApply cov (smoothOrthoFrame (I := I) g x i) T) c (hcovT x i)
-  change
-    (cov.toFun (covApply cov (smoothOrthoFrame (I := I) g x i)
-        (fun y => c • T y)) x
-        (smoothOrthoFrame (I := I) g x i x) -
-      cov.toFun (fun y => c • T y) x
-        ((LeviCivita (I := I) g).toFun
-          (smoothOrthoFrame (I := I) g x i) x
-          (smoothOrthoFrame (I := I) g x i x))) =
-    c • (cov.toFun (covApply cov (smoothOrthoFrame (I := I) g x i) T) x
-        (smoothOrthoFrame (I := I) g x i x) -
-      cov.toFun T x
-        ((LeviCivita (I := I) g).toFun
-          (smoothOrthoFrame (I := I) g x i) x
-          (smoothOrthoFrame (I := I) g x i x)))
-  rw [h_second_smul, h_smulT]
-  simp only [smul_apply, smul_sub]
+  let cov := TensorRSNabla.tensorRSCovariantDerivative I M r s (LeviCivita (I := I) g)
+  change rawBundleConnLap (I := I) g cov (fun y => c • T y) x =
+    c • rawBundleConnLap (I := I) g cov T x
+  exact rawBundleConnLap_smul (I := I) g cov c hT hcovT x
+
 
 omit [FiniteDimensional ℝ E] [NeZero (Module.finrank ℝ E)] [IsManifold I ∞ M] [T2Space M]
     [BoundarylessManifold I M] in
@@ -301,62 +182,11 @@ theorem rawTensorConnLap_eq_zero_of_eventually_zero
               (LeviCivita (I := I) g))
             (smoothOrthoFrame (I := I) g x i) T z)) x) :
     rawTensorConnLap (I := I) g r s T x = 0 := by
-  classical
-  set cov := TensorRSNabla.tensorRSCovariantDerivative I M r s
-    (LeviCivita (I := I) g) with hcov_def
-  unfold rawTensorConnLap
-  refine Finset.sum_eq_zero ?_
-  intro i _
-  have h_second_zero : cov.toFun T x = 0 :=
-    cov_eq_zero_of_eventually_zero_on_open (I := I)
-      (V := fun w : M => TensorRSSpace r s I w)
-      cov hU_open hT_zero hxU hT_diff_x
-  have h_T_diff_on_U : ∀ y ∈ U, MDifferentiableAt I
-      (I.prod 𝓘(ℝ, TensorRSModel r s ℝ E))
-      (fun z : M => TotalSpace.mk' (TensorRSModel r s ℝ E)
-        (E := fun w : M => TensorRSSpace r s I w) z (T z)) y := by
-    intro y hyU
-    have hU_nhds_y : U ∈ 𝓝 y := hU_open.mem_nhds hyU
-    have hzero_total_diff_y : MDifferentiableAt I
-        (I.prod 𝓘(ℝ, TensorRSModel r s ℝ E))
-        (fun z : M => TotalSpace.mk' (TensorRSModel r s ℝ E)
-          (E := fun w : M => TensorRSSpace r s I w) z
-          (0 : TensorRSSpace r s I z)) y :=
-      mdifferentiableAt_zeroSection (𝕜 := ℝ)
-        (F := TensorRSModel r s ℝ E)
-        (E := fun w : M => TensorRSSpace r s I w) (IB := I)
-    apply hzero_total_diff_y.congr_of_eventuallyEq
-    filter_upwards [hU_nhds_y] with z hzU
-    change TotalSpace.mk' (TensorRSModel r s ℝ E)
-        (E := fun w : M => TensorRSSpace r s I w) z (T z) =
-      TotalSpace.mk' (TensorRSModel r s ℝ E)
-        (E := fun w : M => TensorRSSpace r s I w) z
-        (0 : TensorRSSpace r s I z)
-    rw [hT_zero z hzU]
-  have h_covApply_zero : ∀ y ∈ U,
-      covApply cov (smoothOrthoFrame (I := I) g x i) T y = 0 := by
-    intro y hyU
-    have h_cov_T_zero_y : cov.toFun T y = 0 :=
-      cov_eq_zero_of_eventually_zero_on_open (I := I)
-        (V := fun w : M => TensorRSSpace r s I w)
-        cov hU_open hT_zero hyU (h_T_diff_on_U y hyU)
-    change cov.toFun T y (smoothOrthoFrame (I := I) g x i y) = 0
-    rw [h_cov_T_zero_y]
-    rfl
-  have h_first_zero : cov.toFun
-      (covApply cov (smoothOrthoFrame (I := I) g x i) T) x = 0 :=
-    cov_eq_zero_of_eventually_zero_on_open (I := I)
-      (V := fun w : M => TensorRSSpace r s I w)
-      cov hU_open
-      (T := fun y : M => covApply cov (smoothOrthoFrame (I := I) g x i) T y)
-      (U := U) h_covApply_zero hxU (hcovT_diff_x i)
-  change cov.toFun (covApply cov (smoothOrthoFrame (I := I) g x i) T) x
-      (smoothOrthoFrame (I := I) g x i x) -
-    cov.toFun T x ((LeviCivita (I := I) g).toFun
-        (smoothOrthoFrame (I := I) g x i) x
-        (smoothOrthoFrame (I := I) g x i x)) = 0
-  rw [h_first_zero, h_second_zero]
-  simp
+  let cov := TensorRSNabla.tensorRSCovariantDerivative I M r s (LeviCivita (I := I) g)
+  change rawBundleConnLap (I := I) g cov T x = 0
+  exact rawBundleConnLap_eq_zero_of_eventually_zero_of_mdifferentiableAt
+    (I := I) g cov hU_open hxU hT_zero hT_diff_x hcovT_diff_x
+
 
 omit [NeZero (Module.finrank ℝ E)] in
 theorem rawTensorConnLap_neg
@@ -528,16 +358,18 @@ theorem rawTensorConnLap_support_subset_tsupport
         (fun b : M => TensorRSSpace.toModel
           (rawTensorConnLap (I := I) g r s (fun y : M => T y) b)) ⊆
       tsupport (fun b : M => TensorRSSpace.toModel (T b)) := by
+  let _ : NeZero (Module.finrank ℝ E) := inferInstance
   classical
-  intro x hx
-  by_contra hxnot
-  apply hx
-  have h_zero : rawTensorConnLap (I := I) g r s
-      (fun y : M => T y) x = 0 :=
-    rawTensorConnLap_eq_zero_of_not_mem_tsupport (I := I) g r s T hxnot
-  change TensorRSSpace.toModel
-    (rawTensorConnLap (I := I) g r s (fun y : M => T y) x) = 0
-  rw [h_zero, TensorRSSpace.toModel_zero]
+  let cov := TensorRSNabla.tensorRSCovariantDerivative I M r s (LeviCivita (I := I) g)
+  change Function.support
+    (fun b : M => TensorRSSpace.toModel
+      (rawBundleConnLap (I := I) g cov (fun y : M => T y) b)) ⊆
+    tsupport (fun b : M => TensorRSSpace.toModel (T b))
+  exact rawBundleConnLap_support_subset_tsupport (I := I) g cov T
+    (fun x T => TensorRSSpace.toModel T)
+    (fun x => TensorRSSpace.toModel_zero)
+    (fun x T₁ T₂ hT => TensorRSSpace.toModel_injective hT)
+
 
 omit [CompleteSpace E] in
 theorem rawTensorConnLap_hasCompactSupport
@@ -548,10 +380,17 @@ theorem rawTensorConnLap_hasCompactSupport
     HasCompactSupport (fun b : M =>
       TensorRSSpace.toModel
         (rawTensorConnLap (I := I) g r s (fun y : M => T y) b)) := by
+  let _ : NeZero (Module.finrank ℝ E) := inferInstance
   classical
-  refine HasCompactSupport.mono'
-    (f := fun b : M => TensorRSSpace.toModel (T b)) hT_cc ?_
-  exact rawTensorConnLap_support_subset_tsupport (I := I) g r s T
+  let cov := TensorRSNabla.tensorRSCovariantDerivative I M r s (LeviCivita (I := I) g)
+  change HasCompactSupport (fun b : M =>
+    TensorRSSpace.toModel (rawBundleConnLap (I := I) g cov (fun y : M => T y) b))
+  exact rawBundleConnLap_hasCompactSupport (I := I) g cov T
+    (fun x T => TensorRSSpace.toModel T)
+    (fun x => TensorRSSpace.toModel_zero)
+    (fun x T₁ T₂ hT => TensorRSSpace.toModel_injective hT)
+    hT_cc
+
 
 end CompactSupport
 
@@ -1306,20 +1145,19 @@ theorem rawTensorConnLap_eq_frame_trace
       ∀ i j : Fin (Module.finrank ℝ E),
         g.inner y (C i) (C j) = if i = j then (1 : ℝ) else 0 :=
     fun i j => smoothOrthoFrame_orthonormal_at_center (I := I) g y i j
-  have hLHS_eq_C :
-      (∑ i : Fin (Module.finrank ℝ E),
-        Ψ (smoothOrthoFrame (I := I) g y i y)
-          (smoothOrthoFrame (I := I) g y i y)) =
-      ∑ i : Fin (Module.finrank ℝ E), Ψ (C i) (C i) := rfl
-  rw [hLHS_eq_C]
-  refine bilinear_trace_eq_of_parseval Ψ (g.inner y) B C
-    (g.symm y) ?_ hC_orthonormal ?_ ?_
-  · intro v w hvw
-    exact (vector_eq_iff_inner_eq (I := I) g y v w).mpr hvw
-  · intro v w
-    exact g_inner_eq_orthonormal_parseval_sum (I := I) g y v w B hB_orthonormal
-  · intro v w
-    exact g_inner_eq_orthonormal_parseval_sum (I := I) g y v w C hC_orthonormal
+  let Cbil : TangentSpace I y →ₗ[ℝ] TangentSpace I y →ₗ[ℝ] TensorRSSpace r s I y :=
+    { toFun := fun v => (Ψ v).toLinearMap
+      map_add' := by intro v w; ext z; simp
+      map_smul' := by intro c v; ext z; simp }
+  have hframe : ∀ u : TangentSpace I y,
+      (∑ i : Fin (Module.finrank ℝ E), g.inner y (C i) u • C i) = u :=
+    orthonormal_tangent_expansion (I := I) g y C hC_orthonormal
+  have hparse := parseval_family_sum_bilin_eq (I := I) g y
+    (W := C) hframe (e := B) hB_orthonormal Cbil
+  change (∑ i : Fin (Module.finrank ℝ E), Ψ (C i) (C i)) =
+    ∑ i : Fin (Module.finrank ℝ E), Ψ (B i) (B i)
+  exact hparse
+
 
 end RawPsiTensorial
 
@@ -1386,6 +1224,49 @@ private theorem rawTensorConnLap_eq_fixedFrame_smoothOrthoFrame_on_neighborhood
     (fun i => smoothOrthoFrame_smooth (I := I) g x₀ i) y
     (fun i j => smoothOrthoFrame_orthonormal (I := I) g x₀ hy i j)
 
+
+
+omit [NeZero (Module.finrank ℝ E)] [CompleteSpace E] in
+private lemma rawTensorConnLap_eq_rawBundleConnLap_section
+    (g : SmoothRiemannianMetric I M) (r s : ℕ)
+    (T : Π b : M, TensorRSSpace r s I b) :
+    (fun y : M => TotalSpace.mk' (TensorRSModel r s ℝ E)
+      (E := fun z : M => TensorRSSpace r s I z) y
+      (rawTensorConnLap (I := I) g r s T y)) =
+    (fun y : M => TotalSpace.mk' (TensorRSModel r s ℝ E)
+      (E := fun z : M => TensorRSSpace r s I z) y
+      (rawBundleConnLap (I := I) g
+        (TensorRSNabla.tensorRSCovariantDerivative I M r s
+          (LeviCivita (I := I) g)) T y)) := by
+  funext y
+  rfl
+
+omit [NeZero (Module.finrank ℝ E)] [CompleteSpace E] in
+private theorem rawBundleConnLap_tensorRSCovariantDerivative_contMDiff
+    (g : SmoothRiemannianMetric I M) (r s : ℕ)
+    (T : Π b : M, TensorRSSpace r s I b)
+    (hT_total : ContMDiff I (I.prod 𝓘(ℝ, TensorRSModel r s ℝ E)) ∞
+      (fun y : M => TotalSpace.mk' (TensorRSModel r s ℝ E)
+        (E := fun z : M => TensorRSSpace r s I z) y (T y))) :
+    ContMDiff I (I.prod 𝓘(ℝ, TensorRSModel r s ℝ E)) ∞
+      (fun y : M => TotalSpace.mk' (TensorRSModel r s ℝ E)
+        (E := fun z : M => TensorRSSpace r s I z) y
+        (rawBundleConnLap (I := I) g
+          (TensorRSNabla.tensorRSCovariantDerivative I M r s
+            (LeviCivita (I := I) g)) T y)) := by
+  let cov : CovariantDerivative I (TensorRSModel r s ℝ E)
+      (fun z : M => TensorRSSpace r s I z) :=
+    TensorRSNabla.tensorRSCovariantDerivative I M r s (LeviCivita (I := I) g)
+  have hcov : ContMDiffCovariantDerivative cov ∞ := inferInstance
+  have hLC : ContMDiffCovariantDerivative (LeviCivita (I := I) g) ∞ := inferInstance
+  change ContMDiff I (I.prod 𝓘(ℝ, TensorRSModel r s ℝ E)) ∞
+    (fun y : M => TotalSpace.mk' (TensorRSModel r s ℝ E)
+      (E := fun z : M => TensorRSSpace r s I z) y
+      (rawBundleConnLap (I := I) g cov T y))
+  exact rawBundleConnLap_contMDiff (I := I) (g := g) (cov := cov)
+    (hcov := hcov) (hLC := hLC) (s := T) hT_total
+
+
 omit [CompleteSpace E] in
 theorem rawTensorConnLap_contMDiff
     (g : SmoothRiemannianMetric I M) (r s : ℕ)
@@ -1397,38 +1278,10 @@ theorem rawTensorConnLap_contMDiff
       (fun y : M => TotalSpace.mk' (TensorRSModel r s ℝ E)
         (E := fun z : M => TensorRSSpace r s I z) y
         (rawTensorConnLap (I := I) g r s T y)) := by
+  let _ : NeZero (Module.finrank ℝ E) := inferInstance
   classical
-  intro x₀
-  have h_fixed : ContMDiff I (I.prod 𝓘(ℝ, TensorRSModel r s ℝ E)) ∞
-      (fun y : M => TotalSpace.mk' (TensorRSModel r s ℝ E)
-        (E := fun z : M => TensorRSSpace r s I z) y
-        (rawTensorConnLapFixedFrame (I := I) g r s
-          (smoothOrthoFrame (I := I) g x₀) T y)) :=
-    rawTensorConnLap_fixedFrame_contMDiff (I := I) g r s hT_total
-      (fun i => smoothOrthoFrame_smooth (I := I) g x₀ i)
-  have h_fixed_at : ContMDiffAt I (I.prod 𝓘(ℝ, TensorRSModel r s ℝ E)) ∞
-      (fun y : M => TotalSpace.mk' (TensorRSModel r s ℝ E)
-        (E := fun z : M => TensorRSSpace r s I z) y
-        (rawTensorConnLapFixedFrame (I := I) g r s
-          (smoothOrthoFrame (I := I) g x₀) T y)) x₀ :=
-    h_fixed x₀
-  have h_eventuallyEq :
-      (fun y : M => TotalSpace.mk' (TensorRSModel r s ℝ E)
-        (E := fun z : M => TensorRSSpace r s I z) y
-        (rawTensorConnLap (I := I) g r s T y)) =ᶠ[𝓝 x₀]
-      (fun y : M => TotalSpace.mk' (TensorRSModel r s ℝ E)
-        (E := fun z : M => TensorRSSpace r s I z) y
-        (rawTensorConnLapFixedFrame (I := I) g r s
-          (smoothOrthoFrame (I := I) g x₀) T y)) := by
-    filter_upwards [smoothOrthoFrameNeighborhood_mem_nhds (I := I) (M := M) x₀] with y hy
-    have h_fib : rawTensorConnLap (I := I) g r s T y =
-        rawTensorConnLapFixedFrame (I := I) g r s
-          (smoothOrthoFrame (I := I) g x₀) T y :=
-      rawTensorConnLap_eq_fixedFrame_smoothOrthoFrame_on_neighborhood (I := I)
-        g r s T hT_total x₀ hy
-    exact congrArg (TotalSpace.mk' (TensorRSModel r s ℝ E)
-      (E := fun z : M => TensorRSSpace r s I z) y) h_fib
-  exact h_fixed_at.congr_of_eventuallyEq h_eventuallyEq
+  rw [rawTensorConnLap_eq_rawBundleConnLap_section]
+  exact rawBundleConnLap_tensorRSCovariantDerivative_contMDiff (I := I) g r s T hT_total
 
 end Smoothness
 

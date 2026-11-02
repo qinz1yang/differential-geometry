@@ -36,7 +36,7 @@ structure BoundaryTori (C : CompactCarrier.{u}) (n : ℕ) where
 
 namespace BoundaryTori
 
-def torusMap {C : CompactCarrier.{u}} {n : ℕ} (T : BoundaryTori C n) (i : Fin n) :
+protected def torusMap {C : CompactCarrier.{u}} {n : ℕ} (T : BoundaryTori C n) (i : Fin n) :
     Torus → C.Carrier := fun t => T.collar i (t, halfZero)
 
 def image {C : CompactCarrier.{u}} {n : ℕ} (T : BoundaryTori C n) : Set C.Carrier :=

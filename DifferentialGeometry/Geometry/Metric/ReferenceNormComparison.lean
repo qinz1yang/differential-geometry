@@ -19,15 +19,14 @@ variable {E H M : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
   [FiniteDimensional ℝ E] [TopologicalSpace H] {I : ModelWithCorners ℝ E H}
   [TopologicalSpace M] [ChartedSpace H M] [IsManifold I ∞ M] [T2Space M]
 
-private theorem exists_tensor_bound_on_open
-    (R₀ R₁ : SmoothRiemannianMetric I M) {U : Set M} (hU : IsOpen U)
-    (k : ℕ) (A D : ℝ) (hA : 1 ≤ A) (hD : 0 ≤ D)
-    (heq : ∀ x ∈ U, ∀ v : TangentSpace I x,
-      A⁻¹ * R₀.inner x v v ≤ R₁.inner x v v ∧ R₁.inner x v v ≤ A * R₀.inner x v v)
-    (hjet : ∀ j ≤ k, ∀ x ∈ U,
+theorem exists_uniform_tensor_jet_bound (k : ℕ) (A D : ℝ) (hA : 1 ≤ A) (hD : 0 ≤ D) :
+    ∃ C : ℝ, 0 < C ∧ ∀ (R₀ R₁ : SmoothRiemannianMetric I M) {U : Set M}, IsOpen U →
+    (∀ x ∈ U, ∀ v : TangentSpace I x,
+      A⁻¹ * R₀.inner x v v ≤ R₁.inner x v v ∧ R₁.inner x v v ≤ A * R₀.inner x v v) →
+    (∀ j ≤ k, 1 ≤ j → ∀ x ∈ U,
       Real.sqrt (normSq0S R₀ x (2 + j)
-        (iterCov R₀ 2 (metricTensorField R₁) j x)) ≤ D) :
-    ∃ C : ℝ, 0 < C ∧ ∀ (T : Tensor0SField (I := I) (M := M) ∞ 2)
+        (iterCov R₀ 2 (metricTensorField R₁) j x)) ≤ D) →
+    ∀ (T : Tensor0SField (I := I) (M := M) ∞ 2)
       (x : M), x ∈ U → ∀ (ε : ℝ), 0 ≤ ε →
       (∀ j ≤ k, Real.sqrt (normSq0S R₀ x (2 + j) (iterCov R₀ 2 T j x)) ≤ ε) →
       ∀ j ≤ k, Real.sqrt (normSq0S R₁ x (2 + j) (iterCov R₁ 2 T j x)) ≤ C * ε := by
@@ -43,7 +42,7 @@ private theorem exists_tensor_bound_on_open
   let C : ℝ := A ^ (2 + k) * (1 + (k : ℝ) * Cr)
   have hC : 0 < C := mul_pos (pow_pos (by linarith) _) (by positivity)
   refine ⟨C, hC, ?_⟩
-  intro T x hx ε hε hT j hj
+  intro R₀ R₁ U hU heq hjet T x hx ε hε hT j hj
   have hsqrt : ∀ i ≤ k, Real.sqrt (A ^ (2 + i)) ≤ A ^ (2 + k) := by
     intro i hi
     exact (Real.sqrt_le_self_iff.mpr (Or.inr (one_le_pow₀ hA))).trans
@@ -104,7 +103,7 @@ private theorem exists_tensor_bound_on_open
       compL2 (iterCovComp frame
         (fun y => christoffelSymbolInFrame (leviCivitaConnectionOfMetric R₀) frame hframe y)
         (frameComp0S (metricTensorField R₁) frame) i z) ≤ L * 1 := by
-    intro z hz i _ hi
+    intro z hz i hi1 hi
     have ht := compL2_tower_le R₀ R₁ (metricTensorField R₁) frame hframe hW hz
       (fun s V => hcomp z (hWsub hz) hz.1 s V) i
     have hc := sqrt_normSq0S_le_of_metric_equiv R₀ R₁ z (2 + i) hA (heq z hz.2)
@@ -114,7 +113,7 @@ private theorem exists_tensor_bound_on_open
     calc
       _ ≤ 2 ^ (2 + i) * (Real.sqrt (A ^ (2 + i)) * D) :=
         ht.trans (mul_le_mul_of_nonneg_left
-          (hc.trans (mul_le_mul_of_nonneg_left (hjet i hi z hz.2) (Real.sqrt_nonneg _)))
+          (hc.trans (mul_le_mul_of_nonneg_left (hjet i hi hi1 z hz.2) (Real.sqrt_nonneg _)))
           (by positivity))
       _ ≤ 2 ^ (2 + i) * (A ^ (2 + i) * D) :=
         mul_le_mul_of_nonneg_left (mul_le_mul_of_nonneg_right hp hD) (by positivity)
@@ -143,6 +142,7 @@ private theorem exists_tensor_bound_on_open
       _ ≤ _ := mul_le_mul_of_nonneg_right (by exact_mod_cast hj) (by positivity)
   simp only [one_mul] at hf
   exact hf.trans (by dsimp [C]; nlinarith [hbase j hj, mul_le_mul_of_nonneg_left hsum hCr])
+
 
 private theorem exists_fixed_jet_bound (R₀ R₁ : SmoothRiemannianMetric I M)
     {K : Set M} (hK : IsCompact K) (k : ℕ) :
@@ -181,10 +181,11 @@ theorem exists_metricDerivENormSupOn_reference_comparison
   obtain ⟨K', hK', hKK'⟩ := exists_compact_superset hK
   obtain ⟨A, hA, heq⟩ := equivOn_compact hK' R₀ R₁
   obtain ⟨D, hD, hjet⟩ := exists_fixed_jet_bound R₀ R₁ hK' k
-  obtain ⟨C, hC, hbound⟩ := exists_tensor_bound_on_open R₀ R₁ isOpen_interior k A D hA hD.le
-    (fun x hx => heq x (interior_subset hx))
-    (fun j hj x hx => hjet j hj x (interior_subset hx))
+  obtain ⟨C, hC, hbound⟩ := exists_uniform_tensor_jet_bound (E := E) (H := H) (I := I) (M := M) k A D hA hD.le
   refine ⟨C, hC, ?_⟩
+  have hbound' := hbound R₀ R₁ isOpen_interior
+    (fun x hx => heq x (interior_subset hx))
+    (fun j hj _ x hx => hjet j hj x (interior_subset hx))
   intro g h
   let N := metricDerivENormSupOn K k g h R₀
   have hN : N ≠ ⊤ := by
@@ -199,7 +200,7 @@ theorem exists_metricDerivENormSupOn_reference_comparison
     rw [← metricDerivNorm_eq_tensor_norm g h R₀ i x]
     exact (ENNReal.ofReal_le_iff_le_toReal hN).mp
       (ofReal_metricDerivNorm_le_sup K k g h R₀ hi hx)
-  have hb := hbound (metricTensorField g - metricTensorField h) x (hKK' hx)
+  have hb := hbound' (metricTensorField g - metricTensorField h) x (hKK' hx)
     N.toReal ENNReal.toReal_nonneg hT j hj
   rw [← metricDerivNorm_eq_tensor_norm g h R₁ j x] at hb
   calc

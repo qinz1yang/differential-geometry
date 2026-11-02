@@ -65,7 +65,7 @@ theorem exists_orientedBallChart_family_complement_homeomorph {ι : Type*}
     exact hzx ▸ heq i z (hball hz)
   let H₀ := directBandComplementHomeomorph p.toBallChart q.toBallChart hpq
     boundaryAttachment.val.toHomeomorph U hU hUp hUq
-  have hmem (y : Quotient p.toBallChart q.toBallChart hpq boundaryAttachment.val.toHomeomorph) :
+  have hmem (y : SelfAttachment.Quotient p.toBallChart q.toBallChart hpq boundaryAttachment.val.toHomeomorph) :
       y ∈ coreInclusion p.toBallChart q.toBallChart hpq boundaryAttachment.val.toHomeomorph '' U ↔
       F.val y ∈ ⋃ i, (b i).chart '' ball (0 : E3) 1 := by
     constructor

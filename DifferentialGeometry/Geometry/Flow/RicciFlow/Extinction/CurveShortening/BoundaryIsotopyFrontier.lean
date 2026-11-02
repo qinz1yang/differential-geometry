@@ -1,4 +1,5 @@
 import DifferentialGeometry.Geometry.Flow.RicciFlow.Extinction.CurveShortening.BoundaryIsotopy
+import DifferentialGeometry.Topology.Diffeomorph.CompactIsotopy
 
 noncomputable section
 
@@ -57,8 +58,9 @@ theorem rfs_csf_boundary_isotopy_of_hasBoundaryIsotopyVelocityExtension
       (∀ p, Φ t₀ p = p) ∧
       ∀ t ∈ Icc a b ∩ Ioo (t₀ - ε) (t₀ + ε), ∀ z, Φ t (γ t₀ z) = γ t z := by
   let _ := hab
-  exact rfs_csf_boundary_isotopy_of_velocityExtension a b γ t₀ ht₀
-    (hfront γ hγ hi hemb)
+  obtain ⟨X, hX, hvelIci, hvelIic⟩ := hfront γ hγ hi hemb
+  exact Diffeomorph.exists_isotopy_of_velocityExtension (I := I) (M := M)
+    a b γ t₀ ht₀ X hX hvelIci hvelIic
 
 omit [CompleteSpace E] hNonempty in
 theorem rfs_csf_boundary_isotopy_of_hasBoundaryIsotopyVelocityExtension_subset
@@ -95,8 +97,10 @@ theorem rfs_csf_boundary_isotopy_of_constantLoopFamily
   let _ := hi
   let _ := hemb
   let _ := hab
-  exact rfs_csf_boundary_isotopy_of_velocityExtension a b γ t₀ ht₀
-    (loopFamilyVelocityExtension_zero a b γ hconst)
+  obtain ⟨X, hX, hvelIci, hvelIic⟩ :=
+    loopFamilyVelocityExtension_zero (I := I) (M := M) a b γ hconst
+  exact Diffeomorph.exists_isotopy_of_velocityExtension (I := I) (M := M)
+    a b γ t₀ ht₀ X hX hvelIci hvelIic
 
 omit [CompleteSpace E] hCompact hNonempty [SigmaCompactSpace M] in
 theorem loopFamilyVelocityExtension_of_compactSupportFlow

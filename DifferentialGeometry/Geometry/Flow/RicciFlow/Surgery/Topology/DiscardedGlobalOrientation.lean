@@ -16,48 +16,10 @@ private theorem isClosed_diffeomorph_orientation_locus
     (oM : TangentOrientationSection M) (oY : TangentOrientationSection Y) :
     IsClosed {x : M | Orientation.map (Fin 3)
       (e.mfderivToContinuousLinearEquiv (by simp) x).toLinearEquiv (oM.orientation x) =
-      oY.orientation (e x)} := by
-  let OM : DifferentialGeometry.ManifoldOrientation ThreeModel M 3 :=
+      oY.orientation (e x)} :=
+  DifferentialGeometry.Topology.Manifold.isClosed_setOf_preservesOrientation e
     ⟨by simp [ThreeSpace], oM.orientation, oM.locally_constant⟩
-  let OY : DifferentialGeometry.ManifoldOrientation ThreeModel Y 3 :=
     ⟨by simp [ThreeSpace], oY.orientation, oY.locally_constant⟩
-  let L := fun x => e.mfderivToContinuousLinearEquiv (by simp) x
-  have hpush := DifferentialGeometry.Topology.Manifold.isCompatibleOrientation_diffeomorph_map e
-    OY.dimension_eq OM.orientation
-    (DifferentialGeometry.Topology.Manifold.isCompatibleOrientation_of_manifoldOrientation OM)
-  obtain ⟨OP, hOP⟩ :=
-    DifferentialGeometry.Topology.Manifold.exists_manifoldOrientation_eq_of_compatibleOrientation
-      ThreeModel OY.dimension_eq
-      (fun y => Orientation.map (Fin 3) (L (e.symm y)).toLinearEquiv (OM.orientation (e.symm y))) hpush
-  have hclosed : IsClosed {y : Y | OP.orientation y = OY.orientation y} := by
-    rw [← isOpen_compl_iff, isOpen_iff_mem_nhds]
-    intro y hy
-    have hychart : y ∈ (trivializationAt ThreeSpace (TangentSpace ThreeModel) y).baseSet := by
-      rw [TangentBundle.trivializationAt_baseSet]
-      exact mem_chart_source ThreeSpace y
-    obtain ⟨UP, hUP, hyP, hUPsrc, hP⟩ := OP.locally_constant y y hychart
-    obtain ⟨UY, hUY, hyY, hUYsrc, hY⟩ := OY.locally_constant y y hychart
-    apply Filter.mem_of_superset ((hUP.inter hUY).mem_nhds ⟨hyP, hyY⟩)
-    intro z hz hzeq
-    have heq : DifferentialGeometry.tangentChartEquiv ThreeModel Y y z (hUPsrc hz.1) =
-        DifferentialGeometry.tangentChartEquiv ThreeModel Y y z (hUYsrc hz.2) := by
-      rw [Subsingleton.elim (hUPsrc hz.1) (hUYsrc hz.2)]
-    have htransport := (hP z hz.1).symm
-    rw [heq, hzeq, hY z hz.2] at htransport
-    exact hy ((Orientation.map (Fin 3)
-      (DifferentialGeometry.tangentChartEquiv ThreeModel Y y y hychart)).injective htransport)
-  have hpre := hclosed.preimage e.continuous
-  have heq : e ⁻¹' {y : Y | OP.orientation y = OY.orientation y} =
-      {x : M | Orientation.map (Fin 3)
-        (e.mfderivToContinuousLinearEquiv (by simp) x).toLinearEquiv (oM.orientation x) =
-        oY.orientation (e x)} := by
-    ext x
-    change OP.orientation (e x) = OY.orientation (e x) ↔ _
-    rw [hOP]
-    beta_reduce
-    erw [e.symm_apply_apply]
-    rfl
-  exact heq ▸ hpre
 
 namespace SmoothCutCapTransition
 
@@ -113,7 +75,10 @@ theorem discardedDesc_preservesTangentOrientation_of_piece_orientations
   let A : Set D.Carrier := {y | Orientation.map (Fin 3)
     (e.mfderivToContinuousLinearEquiv (by simp) y).toLinearEquiv (D.orientation.orientation y) =
       oY.orientation (e y)}
-  have hA : IsClosed A := isClosed_diffeomorph_orientation_locus e D.orientation oY
+  let OM : DifferentialGeometry.ManifoldOrientation ThreeModel D.Carrier 3 :=
+    ⟨by simp [ThreeSpace], D.orientation.orientation, D.orientation.locally_constant⟩
+  let OY : DifferentialGeometry.ManifoldOrientation ThreeModel Y 3 :=
+    ⟨by simp [ThreeSpace], oY.orientation, oY.locally_constant⟩
   have hfrom (y : D.Carrier)
       (hp : ∃ hf : Function.Bijective (mfderiv ThreeModel ThreeModel
         (E.trace.discardedDesc fCore fCap hboundary) y),
@@ -133,39 +98,35 @@ theorem discardedDesc_preservesTangentOrientation_of_piece_orientations
     have hvalue := congrFun heq y
     erw [hvalue]
     exact hp
-  have hcoreAll (x : {x : E.trace.tubes.core // x ∉ E.trace.retainedCore}) :
-      E.trace.discardedCoreInclusion x ∈ A := by
-    have hc : IsClosed (E.trace.discardedCoreInclusion ⁻¹' A) :=
-      hA.preimage E.trace.discardedCoreInclusion.continuous
-    have hin : (𝓡∂ 3).interior {x : E.trace.tubes.core // x ∉ E.trace.retainedCore} ⊆
-        E.trace.discardedCoreInclusion ⁻¹' A := by
-      intro z hz
-      exact hfrom _ (E.discardedDesc_preservesTangentOrientationAt_core oY fCore fCap hboundary
-        z hz (hcore z hz).1 (hcore z hz).2)
-    have hall := closure_minimal hin hc
-    rw [(ModelWithCorners.dense_interior (𝓡∂ 3)).closure_eq] at hall
-    exact hall (mem_univ x)
-  have hcapAll (b : {b : E.trace.tubes.Boundary // E.trace.capDiscarded b}) (x : ThreeBall) :
-      E.trace.discardedCap b.1 b.2 x ∈ A := by
-    have hc : IsClosed (E.trace.discardedCap b.1 b.2 ⁻¹' A) :=
-      hA.preimage (E.trace.discardedCap b.1 b.2).continuous
-    have hin : (𝓡∂ 3).interior ThreeBall ⊆ E.trace.discardedCap b.1 b.2 ⁻¹' A := by
-      intro z hz
-      exact hfrom _ (E.discardedDesc_preservesTangentOrientationAt_cap oY fCore fCap hboundary
-        b z hz (hcap b z hz).1 (hcap b z hz).2)
-    have hall := closure_minimal hin hc
-    rw [(ModelWithCorners.dense_interior (𝓡∂ 3)).closure_eq] at hall
-    exact hall (mem_univ x)
-  have hpres : ∀ y : D.Carrier, y ∈ A := by
+  have hcoreImage : E.trace.discardedCoreInclusion ''
+      (𝓡∂ 3).interior {x : E.trace.tubes.core // x ∉ E.trace.retainedCore} ⊆ A := by
+    rintro y ⟨z, hz, rfl⟩
+    exact hfrom _ (E.discardedDesc_preservesTangentOrientationAt_core oY fCore fCap hboundary
+      z hz (hcore z hz).1 (hcore z hz).2)
+  have hcapImage (b : {b : E.trace.tubes.Boundary // E.trace.capDiscarded b}) :
+      E.trace.discardedCap b.1 b.2 '' (𝓡∂ 3).interior ThreeBall ⊆ A := by
+    rintro y ⟨z, hz, rfl⟩
+    exact hfrom _ (E.discardedDesc_preservesTangentOrientationAt_cap oY fCore fCap hboundary
+      b z hz (hcap b z hz).1 (hcap b z hz).2)
+  have hcoreSubset : range E.trace.discardedCoreInclusion ⊆ closure A :=
+    (E.trace.discardedCoreInclusion.continuous.range_subset_closure_image_dense
+      (ModelWithCorners.dense_interior (𝓡∂ 3))).trans (closure_mono hcoreImage)
+  have hcapSubset (b : {b : E.trace.tubes.Boundary // E.trace.capDiscarded b}) :
+      range (E.trace.discardedCap b.1 b.2) ⊆ closure A :=
+    ((E.trace.discardedCap b.1 b.2).continuous.range_subset_closure_image_dense
+      (ModelWithCorners.dense_interior (𝓡∂ 3))).trans (closure_mono (hcapImage b))
+  have hdense : Dense A := by
     intro y
     have hy : y ∈ range E.trace.discardedCoreInclusion ∪
         ⋃ b : {b : E.trace.tubes.Boundary // E.trace.capDiscarded b}, range (E.trace.discardedCap b.1 b.2) := by
       rw [E.trace.discardedCoreInclusion_union_discardedCaps]
       exact mem_univ _
-    rcases hy with ⟨x, rfl⟩ | hy
-    · exact hcoreAll x
-    · obtain ⟨b, x, rfl⟩ := mem_iUnion.mp hy
-      exact hcapAll b x
+    rcases hy with hy | hy
+    · exact hcoreSubset hy
+    · obtain ⟨b, hyb⟩ := mem_iUnion.mp hy
+      exact hcapSubset b hyb
+  have hpres : e.preservesOrientation OM OY :=
+    Diffeomorph.preservesOrientation_of_dense e OM OY hdense
   rw [← heq]
   refine ⟨e.contMDiff, fun y => ⟨(e.mfderivToContinuousLinearEquiv (by simp) y).bijective, ?_⟩⟩
   have hlin : LinearEquiv.ofBijective (mfderiv ThreeModel ThreeModel (e : D.Carrier → Y) y).toLinearMap

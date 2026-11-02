@@ -4,6 +4,7 @@ import DifferentialGeometry.Analysis.Sobolev.TensorHilbert.DeTurckVectorField.En
 import DifferentialGeometry.Analysis.Sobolev.TensorHilbert.OperatorField.InteriorProductJetBound
 import DifferentialGeometry.Analysis.Spectral.Intrinsic.DeTurckCoefficients.LieCorrection.Zero.Splitting
 import DifferentialGeometry.Geometry.Curvature.CurvatureOperator.Derivatives.SlotFree
+import DifferentialGeometry.Geometry.Curvature.CurvatureOperator.RiemannInsertion
 
 open DifferentialGeometry.TensorMetric
   (riemannianFiberNormSq riemannianFiberNormSq_nonneg)
@@ -282,20 +283,20 @@ private lemma lieCorrectionZeroRiemannLift_sum
 
 omit [SigmaCompactSpace M] in
 omit [I.Boundaryless] in
-theorem lieCorrectionZeroRiemannLift_toModel
-    (g : SmoothRiemannianMetric I M) (x : M)
-    (D : Tensor0SSpace 2 I x) (v : Fin 4 → E) :
-    Tensor0SSpace.toModel
-        ((show Tensor0SSpace 2 I x →L[ℝ] Tensor0SSpace 4 I x from
-          (lieCorrectionZeroRiemannLift (I := I) (M := M) g).toSection x) D) v =
-      Tensor0SSpace.toModel D
-        ![tangentSpaceModelContinuousLinearEquiv (I := I) x
-            (riemannOp (LeviCivita (I := I) g) x
-              ((tangentSpaceModelContinuousLinearEquiv (I := I) x).symm (v 2))
-              ((tangentSpaceModelContinuousLinearEquiv (I := I) x).symm (v 3))
-              ((tangentSpaceModelContinuousLinearEquiv (I := I) x).symm (v 0))),
-          v 1] := by
+theorem lieCorrectionZeroRiemannLift_eq_curvatureInsertion
+    (g : SmoothRiemannianMetric I M) :
+    lieCorrectionZeroRiemannLift (I := I) (M := M) g =
+      curvatureInsertion (I := I) (M := M) g := by
   classical
+  apply SmoothCcTensor.ext
+  apply ContMDiffSection.ext
+  intro x
+  apply ContinuousLinearMap.ext
+  intro D
+  apply Tensor0SSpace.toModel_injective
+  apply ContinuousMultilinearMap.ext
+  intro v
+  rw [curvatureInsertion_toModel]
   rw [lieCorrectionZeroRiemannLift_sum]
   let Rv : TangentSpace I x :=
     riemannOp (LeviCivita (I := I) g) x
@@ -357,158 +358,26 @@ theorem lieCorrectionZeroRiemannLift_toModel
     _ = _ := by
       rw [← hrepModel]
 
-omit [NeZero (Module.finrank ℝ E)] in
-omit [I.Boundaryless] [SigmaCompactSpace M] in
-private lemma lieCorrectionZeroRiemannDecomposition_toModel
+
+
+omit [SigmaCompactSpace M] in
+omit [I.Boundaryless] in
+theorem lieCorrectionZeroRiemannLift_toModel
     (g : SmoothRiemannianMetric I M) (x : M)
     (D : Tensor0SSpace 2 I x) (v : Fin 4 → E) :
     Tensor0SSpace.toModel
         ((show Tensor0SSpace 2 I x →L[ℝ] Tensor0SSpace 4 I x from
-          (rsDomDomCongrSection (I := I) (M := M) g 2 4
-            lieCorrectionZeroVectorBundleTracePermutation
-            (reindexCoefficientInputSlots (I := I) (M := M) g 2 4
-              (slotExtendIter (I := I) (M := M) g 1 3 1
-                (slotFreeOpCc (I := I) (M := M) g 1))
-              (Equiv.swap (0 : Fin 2) 1))).toSection x) D) v =
-      -Tensor0SSpace.toModel D
+          (lieCorrectionZeroRiemannLift (I := I) (M := M) g).toSection x) D) v =
+      Tensor0SSpace.toModel D
         ![tangentSpaceModelContinuousLinearEquiv (I := I) x
             (riemannOp (LeviCivita (I := I) g) x
               ((tangentSpaceModelContinuousLinearEquiv (I := I) x).symm (v 2))
               ((tangentSpaceModelContinuousLinearEquiv (I := I) x).symm (v 3))
               ((tangentSpaceModelContinuousLinearEquiv (I := I) x).symm (v 0))),
           v 1] := by
-  classical
-  let Rv : TangentSpace I x :=
-    riemannOp (LeviCivita (I := I) g) x
-      ((tangentSpaceModelContinuousLinearEquiv (I := I) x).symm (v 2))
-      ((tangentSpaceModelContinuousLinearEquiv (I := I) x).symm (v 3))
-      ((tangentSpaceModelContinuousLinearEquiv (I := I) x).symm (v 0))
-  rw [rsDomDomCongrSection_toSection,
-    toModel_rsDomDomCongr_apply,
-    ContinuousMultilinearMap.domDomCongr_apply]
-  have hout :
-      (fun i : Fin 4 ↦ v (lieCorrectionZeroVectorBundleTracePermutation i)) =
-        ![v 1, v 2, v 3, v 0] := by
-    funext i
-    fin_cases i <;> rfl
-  rw [hout]
-  simp only [slotExtendIter, Nat.add_zero]
-  set D' : Tensor0SSpace 2 I x :=
-    Tensor0SSpace.ofModel (I := I) (x := x)
-      (ContinuousMultilinearMap.domDomCongr
-        (Equiv.swap (0 : Fin 2) 1)
-        (Tensor0SSpace.toModel D)) with hD'_def
-  have hreindex :
-      ((show Tensor0SSpace 2 I x →L[ℝ] Tensor0SSpace 4 I x from
-        (reindexCoefficientInputSlots (I := I) (M := M) g 2 4
-          (slotExtend (I := I) (M := M) g 1 3
-            (slotFreeOpCc (I := I) (M := M) g 1))
-          (Equiv.swap (0 : Fin 2) 1)).toSection x) D) =
-        slotExtendFib (I := I) (M := M) 1 3 x
-          (show Tensor0SSpace 1 I x →L[ℝ] Tensor0SSpace 3 I x from
-            (slotFreeOpCc (I := I) (M := M) g 1).toSection x) D' := by
-    rw [hD'_def]
-    exact reindexCoefficientInputSlotsFiber_apply
-      (I := I) 2 4 (Equiv.swap (0 : Fin 2) 1) x _ D
-  rw [hreindex]
-  rw [show
-    (![v 1, v 2, v 3, v 0] : Fin 4 → E) =
-      Fin.cons (v 1)
-        (![v 2, v 3, v 0] : Fin 3 → E) from by
-    funext i
-    fin_cases i <;> rfl]
-  rw [slotExtendFib_apply_eval
-    (I := I) (M := M) 1 3 x
-    (show Tensor0SSpace 1 I x →L[ℝ] Tensor0SSpace 3 I x from
-      (slotFreeOpCc (I := I) (M := M) g 1).toSection x)
-    D' (v 1) (![v 2, v 3, v 0] : Fin 3 → E)]
-  let A : Tensor0SSpace 1 I x :=
-    tensor0SCurry (I := I) (M := M) (𝕜 := ℝ) 1 x D'
-      ((tangentSpaceModelContinuousLinearEquiv (I := I) x).symm (v 1))
-  let m : Fin 1 → TangentSpace I x := fun _ ↦
-    (tangentSpaceModelContinuousLinearEquiv (I := I) x).symm (v 0)
-  let mE : Fin 1 → E := fun _ ↦ v 0
-  have hcurv :
-      (![v 2, v 3, v 0] : Fin 3 → E) =
-        Fin.cons (v 2) (Fin.cons (v 3) mE) := by
-    funext i
-    fin_cases i <;> rfl
-  have hpair :
-      ![tangentSpaceModelContinuousLinearEquiv (I := I) x Rv, v 1] =
-        Fin.cons (tangentSpaceModelContinuousLinearEquiv (I := I) x Rv)
-          (fun _ : Fin 1 ↦ v 1) := by
-    funext i
-    fin_cases i <;> rfl
-  rw [hcurv, hpair]
-  change
-    Tensor0SSpace.toModel
-        ((show Tensor0SSpace 1 I x →L[ℝ] Tensor0SSpace 3 I x from
-          (slotFreeOpCc (I := I) (M := M) g 1).toSection x) A)
-        (Fin.cons (v 2) (Fin.cons (v 3) mE)) =
-      -Tensor0SSpace.toModel D
-        (Fin.cons (tangentSpaceModelContinuousLinearEquiv (I := I) x Rv)
-          (fun _ : Fin 1 ↦ v 1))
-  have hsf :
-      Tensor0SSpace.toModel
-          ((show Tensor0SSpace 1 I x →L[ℝ] Tensor0SSpace 3 I x from
-            (slotFreeOpCc (I := I) (M := M) g 1).toSection x) A)
-          (Fin.cons (v 2) (Fin.cons (v 3) mE)) =
-        -Tensor0SSpace.toModel A
-          (Function.update mE 0
-            (tangentSpaceModelContinuousLinearEquiv (I := I) x Rv)) := by
-    rw [slotFreeOpCc_apply]
-    have hraw := slotFreeCurvOpFib_apply_eval
-      (I := I) (M := M) g 1 x A
-      ((tangentSpaceModelContinuousLinearEquiv (I := I) x).symm (v 2))
-      ((tangentSpaceModelContinuousLinearEquiv (I := I) x).symm (v 3)) m
-    simp only [← Tensor0SSpace.toModel_apply_tangent] at hraw
-    have hinput :
-        (fun i ↦ tangentSpaceModelContinuousLinearEquiv (I := I) x
-          ((Fin.cons ((tangentSpaceModelContinuousLinearEquiv (I := I) x).symm (v 2))
-            (Fin.cons ((tangentSpaceModelContinuousLinearEquiv (I := I) x).symm (v 3)) m) :
-              Fin 3 → TangentSpace I x) i)) =
-          Fin.cons (v 2) (Fin.cons (v 3) mE) := by
-      funext i
-      fin_cases i <;> with_unfolding_all rfl
-    have hupdate :
-        (fun i ↦ tangentSpaceModelContinuousLinearEquiv (I := I) x
-          (Function.update m 0 Rv i)) =
-          Function.update mE 0
-            (tangentSpaceModelContinuousLinearEquiv (I := I) x Rv) := by
-      funext i
-      fin_cases i
-      with_unfolding_all rfl
-    rw [hinput] at hraw
-    simp only [Fin.sum_univ_one] at hraw
-    rw [hupdate] at hraw
-    exact hraw
-  rw [hsf]
-  have hupd :
-      Function.update mE (0 : Fin 1)
-          (tangentSpaceModelContinuousLinearEquiv (I := I) x Rv) =
-        fun _ : Fin 1 ↦
-          tangentSpaceModelContinuousLinearEquiv (I := I) x Rv := by
-    funext i
-    fin_cases i
-    simp
-  rw [hupd]
-  change
-    -Tensor0SSpace.toModel
-        (tensor0SCurry (I := I) (M := M) (𝕜 := ℝ) 1 x
-          D' ((tangentSpaceModelContinuousLinearEquiv (I := I) x).symm (v 1)))
-        (fun _ : Fin 1 ↦
-          tangentSpaceModelContinuousLinearEquiv (I := I) x Rv) =
-      -Tensor0SSpace.toModel D
-        (Fin.cons (tangentSpaceModelContinuousLinearEquiv (I := I) x Rv)
-          (fun _ : Fin 1 ↦ v 1))
-  rw [TensorMultilinear.tensor0S_curry_toModel_apply
-      (I := I) (M := M),
-    hD'_def, Tensor0SSpace.toModel_ofModel,
-    ContinuousMultilinearMap.domDomCongr_apply]
-  congr 1
-  apply congrArg (Tensor0SSpace.toModel D)
-  funext i
-  fin_cases i <;> rfl
+  rw [lieCorrectionZeroRiemannLift_eq_curvatureInsertion]
+  exact curvatureInsertion_toModel (I := I) (M := M) g x D v
+
 
 omit [SigmaCompactSpace M] in
 omit [I.Boundaryless] in
@@ -521,33 +390,8 @@ theorem lieCorrectionZeroRiemannLift_eq_decomposition
           (slotExtendIter (I := I) (M := M) g 1 3 1
             (slotFreeOpCc (I := I) (M := M) g 1))
           (Equiv.swap (0 : Fin 2) 1)) := by
-  classical
-  apply SmoothCcTensor.ext
-  apply ContMDiffSection.ext
-  intro x
-  rw [SmoothCcTensor.toSection_neg,
-    ContMDiffSection.coe_neg, Pi.neg_apply]
-  apply ContinuousLinearMap.ext
-  intro D
-  apply Tensor0SSpace.toModel_injective
-  apply ContinuousMultilinearMap.ext
-  intro v
-  change Tensor0SSpace.toModel
-      ((show Tensor0SSpace 2 I x →L[ℝ] Tensor0SSpace 4 I x from
-        (lieCorrectionZeroRiemannLift (I := I) (M := M) g).toSection x) D) v =
-    Tensor0SSpace.toModel
-      (-((show Tensor0SSpace 2 I x →L[ℝ] Tensor0SSpace 4 I x from
-        (rsDomDomCongrSection (I := I) (M := M) g 2 4
-          lieCorrectionZeroVectorBundleTracePermutation
-          (reindexCoefficientInputSlots (I := I) (M := M) g 2 4
-            (slotExtendIter (I := I) (M := M) g 1 3 1
-              (slotFreeOpCc (I := I) (M := M) g 1))
-            (Equiv.swap (0 : Fin 2) 1))).toSection x) D)) v
-  rw [Tensor0SSpace.toModel_neg,
-    neg_apply,
-    lieCorrectionZeroRiemannLift_toModel,
-    lieCorrectionZeroRiemannDecomposition_toModel]
-  ring
+  rw [lieCorrectionZeroRiemannLift_eq_curvatureInsertion, curvatureInsertion]
+  rfl
 
 omit [NeZero (Module.finrank ℝ E)] [SigmaCompactSpace M] in
 omit [I.Boundaryless] in
@@ -559,6 +403,28 @@ private theorem lieCorrectionZeroRiemannFib_eq (g₀ g₁ : SmoothRiemannianMetr
             (lieCorrectionZeroRiemannLift (I := I) g₀).toSection x)) := by
   rw [lieCorrectionZeroRiemFib, reindexedCometricDoubleTrace_toSection, neg_one_smul]
   rfl
+
+omit [I.Boundaryless] [SigmaCompactSpace M] in
+theorem ccOperatorFieldComp_reindexedCometricDoubleTrace_curvatureInsertion_eq_neg_lieCorrectionZeroRiemann
+    (g : SmoothRiemannianMetric I M) :
+    ccOperatorFieldComp (I := I) (M := M) g 2 4 2
+        (reindexedCometricDoubleTrace (I := I) (M := M) g g)
+        (curvatureInsertion (I := I) (M := M) g) =
+      -lieCorrectionZeroRiemann (I := I) (M := M) g g := by
+  rw [← lieCorrectionZeroRiemannLift_eq_curvatureInsertion (I := I) (M := M) g]
+  apply SmoothCcTensor.ext
+  apply ContMDiffSection.ext
+  intro x
+  rw [SmoothCcTensor.toSection_neg, ContMDiffSection.coe_neg, Pi.neg_apply,
+    operatorFieldComposition_toSection]
+  change ((show Tensor0SSpace 4 I x →L[ℝ] Tensor0SSpace 2 I x from
+      (reindexedCometricDoubleTrace (I := I) (M := M) g g).toSection x).comp
+    (show Tensor0SSpace 2 I x →L[ℝ] Tensor0SSpace 4 I x from
+      (lieCorrectionZeroRiemannLift (I := I) g).toSection x)) =
+    -(show Tensor0SSpace 2 I x →L[ℝ] Tensor0SSpace 2 I x from
+      lieCorrectionZeroRiemFib (I := I) g g x)
+  rw [lieCorrectionZeroRiemannFib_eq, neg_neg]
+
 
 omit [NeZero (Module.finrank ℝ E)] [SigmaCompactSpace M] in
 omit [I.Boundaryless] in

@@ -14,11 +14,11 @@ namespace ConeShape
 variable (σ : ConeShape)
 
 theorem cuspZeroHeight_refl_zero (z : ℂ) : cuspZeroHeight (σ.refl 0 z) = cuspZeroHeight z := by
-  simp [cuspZeroHeight, refl, normSq_apply]
+  simp [cuspZeroHeight, ConeShape.refl, normSq_apply]
 
 theorem horoX_refl_zero (z : ℂ) : horoX (σ.refl 0 z) = -horoX z := by
   rw [horoX_eq, horoX_eq]
-  simp [refl, normSq_apply]
+  simp [ConeShape.refl, normSq_apply]
   ring
 
 theorem sinhN_refl_two {z : ℂ} (hz : 0 < z.im) : σ.sinhN (σ.refl 2 z) = -σ.sinhN z := by

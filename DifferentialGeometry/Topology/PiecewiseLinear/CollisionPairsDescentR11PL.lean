@@ -1,4 +1,6 @@
 import DifferentialGeometry.Topology.PiecewiseLinear.CollisionPairsLiftADP
+import DifferentialGeometry.Topology.Covering.DeckMeet
+import DifferentialGeometry.Topology.PiecewiseLinear.SimplicialMap
 
 set_option autoImplicit false
 noncomputable section
@@ -12,35 +14,6 @@ section SimplicialComp
 variable {E F G : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [NormedAddCommGroup F]
   [NormedSpace ℝ F] [NormedAddCommGroup G] [NormedSpace ℝ G]
 
-theorem simplicialMap_comp_of_nondegenerate [DecidableEq F]
-    (K : Geometry.SimplicialComplex ℝ E) (L : Geometry.SimplicialComplex ℝ F)
-    (φ : E → F) (ψ : F → G) (χ : E → G)
-    (hφ : ∀ s ∈ K.faces, s.image φ ∈ L.faces ∧ (s.image φ).card = s.card)
-    (hψφ : ∀ s ∈ K.faces, ∀ v ∈ s, ψ (φ v) = χ v) {x : E} (hx : x ∈ K.space) :
-    simplicialMap L ψ (simplicialMap K φ x) = simplicialMap K χ x := by
-  classical
-  set s := carrierFace K x with hsdef
-  have hs : s ∈ K.faces := carrierFace_mem hx
-  have hxs : x ∈ convexHull ℝ (s : Set E) := mem_convexHull_carrierFace hx
-  have hinj : Set.InjOn φ s := Finset.card_image_iff.mp (hφ s hs).2
-  have ht : s.image φ ∈ L.faces := (hφ s hs).1
-  have hfx : simplicialMap K φ x = ∑ v ∈ s, weights s x v • φ v :=
-    simplicialMap_eq_of_mem K φ hs hxs
-  have hfxt : simplicialMap K φ x ∈ convexHull ℝ ((s.image φ : Finset F) : Set F) :=
-    simplicialMap_mem_convexHull_image K φ hs hxs
-  let σ : F → E := Function.invFunOn φ s
-  have hσ : ∀ v ∈ s, σ (φ v) = v := fun v hv => hinj.leftInvOn_invFunOn hv
-  have hwt : ∀ u ∈ s.image φ,
-      weights (s.image φ) (simplicialMap K φ x) u = weights s x (σ u) := by
-    refine weights_eq (L.indep ht) hfxt ?_ ?_
-    · rw [Finset.sum_image hinj, ← sum_weights hxs]
-      exact Finset.sum_congr rfl fun v hv => by rw [hσ v hv]
-    · rw [Finset.sum_image hinj, hfx]
-      exact Finset.sum_congr rfl fun v hv => by rw [hσ v hv]
-  rw [simplicialMap_eq_of_mem L ψ ht hfxt,
-    Finset.sum_congr rfl fun u hu => by rw [hwt u hu], Finset.sum_image hinj,
-    simplicialMap_eq_of_mem K χ hs hxs]
-  exact Finset.sum_congr rfl fun v hv => by rw [hσ v hv, hψφ s hs v hv]
 
 end SimplicialComp
 
@@ -151,25 +124,7 @@ theorem exists_meet_of_isConnected_preimage [T2Space M'] {f : C(closedDisk, M)}
     (hfib : ∀ x y, pr x = pr y → y = x ∨ y = τ x)
     (hconn : IsConnected (pr ⁻¹' Set.range f)) :
     ∃ x y : closedDisk, f' x = τ (f' y) := by
-  have hC₁ : IsClosed (Set.range f') := (isCompact_range f'.continuous).isClosed
-  have hC₂ : IsClosed (Set.range (τ ∘ f')) :=
-    (isCompact_range (hτc.comp f'.continuous)).isClosed
-  have hmem : ∀ z : closedDisk, f' z ∈ pr ⁻¹' Set.range f := fun z => ⟨z, (hlift z).symm⟩
-  have hmem' : ∀ z : closedDisk, τ (f' z) ∈ pr ⁻¹' Set.range f := fun z => by
-    rw [mem_preimage, hτ₁]
-    exact hmem z
-  have hcover : pr ⁻¹' Set.range f ⊆ Set.range f' ∪ Set.range (τ ∘ f') := by
-    intro u hu
-    obtain ⟨z, hz⟩ := hu
-    rcases hfib (f' z) u ((hlift z).trans hz) with h | h
-    · exact Or.inl ⟨z, h.symm⟩
-    · exact Or.inr ⟨z, h.symm⟩
-  have h0 : (0 : ℂ) ∈ Metric.closedBall (0 : ℂ) 1 := by simp
-  obtain ⟨u, hu, hu₁, hu₂⟩ := isPreconnected_closed_iff.mp hconn.isPreconnected _ _ hC₁ hC₂ hcover
-    ⟨f' ⟨0, h0⟩, hmem _, ⟨⟨0, h0⟩, rfl⟩⟩ ⟨τ (f' ⟨0, h0⟩), hmem' _, ⟨⟨0, h0⟩, rfl⟩⟩
-  obtain ⟨x, rfl⟩ := hu₁
-  obtain ⟨y, hy⟩ := hu₂
-  exact ⟨x, y, hy.symm⟩
+  exact DifferentialGeometry.Topology.exists_meet_of_isConnected_preimage pr f f' f'.continuous hlift τ hτc hτ₁ hfib hconn
 
 theorem exists_separated_of_meet {f : C(closedDisk, M)} {f' : C(closedDisk, M')}
     (pr : M' → M) (hlift : ∀ z, pr (f' z) = f z) (τ : M' → M') (hτ₁ : ∀ x, pr (τ x) = pr x)

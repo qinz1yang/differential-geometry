@@ -5,6 +5,7 @@ Authors: DifferentialGeometry contributors
 -/
 import DifferentialGeometry.External.Schoenflies.Plane
 import DifferentialGeometry.Topology.PiecewiseLinear.RadialBandPush
+import DifferentialGeometry.Topology.MetricSpace.RadialBandPush
 
 open Set Metric Topology Schoenflies
 

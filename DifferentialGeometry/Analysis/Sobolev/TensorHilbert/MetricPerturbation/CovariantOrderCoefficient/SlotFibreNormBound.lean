@@ -22,6 +22,7 @@ import DifferentialGeometry.Geometry.Curvature.RoughLaplacian.CurvatureOperator.
 import DifferentialGeometry.Geometry.Curvature.RoughLaplacian.CurvatureOperator.DifferentiatedCurvature
 import DifferentialGeometry.Geometry.Curvature.RoughLaplacian.Estimates.RankRaisingBilinearGrid
 import DifferentialGeometry.Geometry.Metric.TensorInner.FiberNorm.NormBridge
+import DifferentialGeometry.Geometry.Metric.TensorInner.FiberNorm.SlotInsertion
 
 open DifferentialGeometry.TensorMetric
   (coframeS coframeS_apply exists_tangent_orthonormalBasis_with_norm_sum fiberNormSqComponent
@@ -332,32 +333,30 @@ theorem riemannianFiberNormSq_bilinearSlotInsertCLM_le
   obtain ⟨n, e, bse, hn, hbse, horth, hpars, hrepr_v, hsum⟩ :=
     exists_tangent_orthonormalBasis_with_norm_sum (I := I) (M := M) g₀ x
   have hnE : n = Module.finrank ℝ E := by rw [hn]; rfl
-  rw [DifferentialGeometry.TensorMetric.riemannianFiberNormSq_eq_sum_component_sq_of_basis (I := I) (M := M) g₀ (s + 1) (s + 1 + 1) x
-    (show TensorRSSpace (s + 1) (s + 1 + 1) I x from
-      TensorRSSpace.ofCLM (bilinearSlotInsertCLM (I := I) (M := M) s x Term)) e bse hnE hbse horth]
-  rw [Finset.sum_comm]
-  have hsumeq : (∑ J : Fin (s + 1 + 1) → Fin n, ∑ K : Fin (s + 1) → Fin n,
-        (fiberNormSqComponent (I := I) (M := M) g₀ x (s + 1) (s + 1 + 1)
-          (show TensorRSSpace (s + 1) (s + 1 + 1) I x from
-            TensorRSSpace.ofCLM (bilinearSlotInsertCLM (I := I) (M := M) s x Term)) n e K J) ^ 2) =
-      ∑ J : Fin (s + 1 + 1) → Fin n,
-        g₀.inner x (Term (e (J 0)) (e (J (Fin.succ 0)))) (Term (e (J 0)) (e (J (Fin.succ 0)))) := by
-    refine Finset.sum_congr rfl (fun J _ => ?_)
-    exact sum_compSq_termSlotFib_eq_normSq (I := I) g₀ x s Term e horth hpars J
-  rw [hsumeq]
-  have hJbound : ∀ J : Fin (s + 1 + 1) → Fin n,
-      g₀.inner x (Term (e (J 0)) (e (J (Fin.succ 0)))) (Term (e (J 0)) (e (J (Fin.succ 0)))) ≤ B := by
-    intro J
-    refine hTerm (e (J 0)) (e (J (Fin.succ 0))) ?_ ?_
-    · rw [horth (J 0) (J 0)]; simp
-    · rw [horth (J (Fin.succ 0)) (J (Fin.succ 0))]; simp
-  calc (∑ J : Fin (s + 1 + 1) → Fin n,
-          g₀.inner x (Term (e (J 0)) (e (J (Fin.succ 0)))) (Term (e (J 0)) (e (J (Fin.succ 0)))))
-      ≤ ∑ _J : Fin (s + 1 + 1) → Fin n, B := Finset.sum_le_sum (fun J _ => hJbound J)
-    _ = ((Module.finrank ℝ E : ℝ)) ^ (s + 1 + 1) * B := by
-        rw [Finset.sum_const, Finset.card_univ, Fintype.card_fun, Fintype.card_fin,
-          Fintype.card_fin, nsmul_eq_mul, ← hnE]
-        push_cast; ring
+  change riemannianFiberNormSq (I := I) (M := M) g₀ (s + 1) (s + 1 + 1) x
+      (show TensorRSSpace (s + 1) (s + 1 + 1) I x from
+        TensorRSSpace.ofCLM
+          (DifferentialGeometry.TensorMetric.slotInsertBilinearCLM (I := I) (M := M) s x Term)) ≤
+    (Module.finrank ℝ E : ℝ) ^ (s + 1 + 1) * B
+  rw [DifferentialGeometry.TensorMetric.riemannianFiberNormSq_slotInsertBilinear_eq
+    (I := I) (M := M) g₀ x s Term e bse hnE hbse horth hpars]
+  have hterm : ∀ p : Fin n × Fin n,
+      g₀.inner x (Term (e p.1) (e p.2)) (Term (e p.1) (e p.2)) ≤ B := by
+    intro p
+    exact hTerm (e p.1) (e p.2) (by rw [horth p.1 p.1]; simp) (by rw [horth p.2 p.2]; simp)
+  calc
+    (n : ℝ) ^ s * ∑ p : Fin n × Fin n,
+        g₀.inner x (Term (e p.1) (e p.2)) (Term (e p.1) (e p.2))
+        ≤ (n : ℝ) ^ s * ∑ _p : Fin n × Fin n, B := by
+            exact mul_le_mul_of_nonneg_left
+              (Finset.sum_le_sum (fun p _ => hterm p)) (by positivity)
+    _ = (n : ℝ) ^ s * ((n : ℝ) ^ 2 * B) := by
+          congr 1
+          rw [Finset.sum_const, Finset.card_univ, Fintype.card_prod, Fintype.card_fin]
+          simp only [nsmul_eq_mul, Nat.cast_mul, pow_two]
+    _ = (Module.finrank ℝ E : ℝ) ^ (s + 1 + 1) * B := by
+          rw [show (n : ℝ) = (Module.finrank ℝ E : ℝ) from by exact_mod_cast hnE]
+          ring
 
 omit [NeZero (Module.finrank ℝ E)] [CompactSpace M] [I.Boundaryless] [BoundarylessManifold I M]
     [T2Space M] [SigmaCompactSpace M] in
@@ -436,10 +435,21 @@ theorem riemannianFiberNormSq_termSlotFib_spectator_eq
   obtain ⟨n, e, bse, hn, hbse, horth, hpars, hrepr_v, hsum⟩ :=
     exists_tangent_orthonormalBasis_with_norm_sum (I := I) (M := M) g₀ x
   have hnE : n = Module.finrank ℝ E := by rw [hn]; rfl
-  rw [riemannianFiberNormSq_termSlotFib_eq_sum_normSq_frame (I := I) g₀ x s Term e bse hnE hbse horth hpars]
-  rw [riemannianFiberNormSq_termSlotFib_eq_sum_normSq_frame (I := I) g₀ x 0 Term e bse hnE hbse horth hpars]
-  rw [pow_zero, one_mul]
-  rw [show ((Module.finrank ℝ E : ℝ)) ^ s = (n : ℝ) ^ s from by rw [hnE]]
+  change riemannianFiberNormSq (I := I) (M := M) g₀ (s + 1) (s + 1 + 1) x
+      (show TensorRSSpace (s + 1) (s + 1 + 1) I x from
+        TensorRSSpace.ofCLM
+          (DifferentialGeometry.TensorMetric.slotInsertBilinearCLM (I := I) (M := M) s x Term)) =
+    (Module.finrank ℝ E : ℝ) ^ s *
+      riemannianFiberNormSq (I := I) (M := M) g₀ 1 (1 + 1) x
+        (show TensorRSSpace 1 (1 + 1) I x from
+          TensorRSSpace.ofCLM
+            (DifferentialGeometry.TensorMetric.slotInsertBilinearCLM (I := I) (M := M) 0 x Term))
+  rw [DifferentialGeometry.TensorMetric.riemannianFiberNormSq_slotInsertBilinear_eq
+        (I := I) (M := M) g₀ x s Term e bse hnE hbse horth hpars,
+      DifferentialGeometry.TensorMetric.riemannianFiberNormSq_slotInsertBilinear_eq
+        (I := I) (M := M) g₀ x 0 Term e bse hnE hbse horth hpars]
+  have hnR : (n : ℝ) = (Module.finrank ℝ E : ℝ) := by exact_mod_cast hnE
+  rw [hnR, pow_zero, one_mul]
 
 set_option backward.isDefEq.respectTransparency false in
 omit [NeZero (Module.finrank ℝ E)] [CompactSpace M] [I.Boundaryless] [BoundarylessManifold I M]

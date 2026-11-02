@@ -217,32 +217,21 @@ theorem commonFlow_closedGram (H : ObservedHistory.{u})
     (H.activeStage_time_le a).trans_lt (hlt.trans_le t.2.2)
   have hjt : jt.val = Fin.last H.eventCount → H.time jt.val < H.horizon := fun _ =>
     hpos.trans_le t.2.2
-  intro q hq
-  rcases eq_or_lt_of_le hq.1.1 with hqa | hqa
+  have hstart : H.time (H.activeStage t) ∈ H.stageDomain (H.activeStage t) := by
+    have h := H.activeStage_mem (H.stageTime (H.activeStage t))
+    rw [H.activeStage_stageTime] at h
+    exact h
+  refine DifferentialGeometry.Geometry.Curvature.contMDiffOn_chartGramMatrix_of_closedWindow
+    (B := B) S.base.metric x₀ i k hint ?_ ?_
   · obtain ⟨O, hO, haO, hOsub⟩ := exists_open_right_stageDomain H (H.activeStage a)
       (H.activeStage_mem a)
-    refine ((piece ja hja) q ⟨⟨hq.1, ?_⟩, hq.2⟩).mono_of_mem_nhdsWithin ?_
-    · rw [← hqa]; exact H.activeStage_mem a
-    · refine mem_nhdsWithin.2 ⟨O ×ˢ univ, hO.prod isOpen_univ, ⟨hqa ▸ haO, mem_univ _⟩, ?_⟩
-      rintro r ⟨⟨hrO, -⟩, hrI, hrB⟩
-      exact ⟨⟨hrI, hOsub r.1 hrI.1 (hrI.2.trans t.2.2) hrO⟩, hrB⟩
-  · rcases eq_or_lt_of_le hq.1.2 with hqt | hqt
-    · refine ((piece jt hjt) q ⟨⟨hq.1, ?_⟩, hq.2⟩).mono_of_mem_nhdsWithin ?_
-      · rw [hqt]; exact H.activeStage_mem t
-      · refine mem_nhdsWithin.2 ⟨Ioi (H.time (H.activeStage t)) ×ˢ univ,
-          isOpen_Ioi.prod isOpen_univ, ⟨hqt ▸ hpos, mem_univ _⟩, ?_⟩
-        rintro r ⟨⟨hrO, -⟩, hrI, hrB⟩
-        refine ⟨⟨hrI, ?_⟩, hrB⟩
-        have hstart : H.time (H.activeStage t) ∈ H.stageDomain (H.activeStage t) := by
-          have h := H.activeStage_mem (H.stageTime (H.activeStage t))
-          rw [H.activeStage_stageTime] at h
-          exact h
-        exact (stageDomain_ordConnected H (H.activeStage t)).out hstart
-          (H.activeStage_mem t) ⟨le_of_lt hrO, hrI.2⟩
-    · refine (hint q ⟨⟨hqa, hqt⟩, hq.2⟩).mono_of_mem_nhdsWithin ?_
-      refine mem_nhdsWithin.2 ⟨Ioo a.val t.val ×ˢ univ, isOpen_Ioo.prod isOpen_univ,
-        ⟨⟨hqa, hqt⟩, mem_univ _⟩, ?_⟩
-      rintro r ⟨⟨hrO, -⟩, -, hrB⟩
-      exact ⟨hrO, hrB⟩
+    refine ⟨O, hO, haO, (piece ja hja).mono (prod_mono ?_ subset_rfl)⟩
+    intro r hr
+    exact ⟨hr.1, hOsub r hr.1.1 (hr.1.2.trans t.2.2) hr.2⟩
+  · refine ⟨Ioi (H.time (H.activeStage t)), isOpen_Ioi, hpos,
+      (piece jt hjt).mono (prod_mono ?_ subset_rfl)⟩
+    intro r hr
+    exact ⟨hr.1, (stageDomain_ordConnected H (H.activeStage t)).out hstart
+      (H.activeStage_mem t) ⟨le_of_lt hr.2, hr.1.2⟩⟩
 
 end DifferentialGeometry.RicciFlow.LongTime

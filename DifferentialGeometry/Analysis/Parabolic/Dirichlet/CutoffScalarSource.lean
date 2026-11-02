@@ -74,8 +74,8 @@ private theorem exists_lp_scalar_source_of_weak_gradient
 
 end Euclidean
 
-open Manifold
-open scoped ContDiff Manifold
+open _root_.Manifold
+open scoped ContDiff _root_.Manifold
 
 open DifferentialGeometry.Analysis.Laplacian
 open DifferentialGeometry.Analysis.Laplacian.WithBoundary.Dirichlet

@@ -1,6 +1,7 @@
 import DifferentialGeometry.Analysis.Sobolev.Embedding.CovariantDerivative.OrderDropping
 import DifferentialGeometry.Analysis.Sobolev.Embedding.Reverse.OrderPeeling
 import DifferentialGeometry.Geometry.Metric.TensorInner.FiberNorm.NormBridge
+import DifferentialGeometry.Geometry.Connection.ChartJetBound
 
 open DifferentialGeometry.TensorMetric
   (tensorInnerPointwise
@@ -137,105 +138,7 @@ lemma iteratedFDeriv_rawPullR_le_zeroContent_sum_on_compact
               C * ∑ i ∈ Finset.range (l + 1),
                 tensorComponentAbsSum (I := I) (M := M) g r (s + (p + i))
                   (iteratedCovGrad g r s (p + i) T) α y := by
-  classical
-  obtain ⟨Γ, hΓ_nn, hΓ⟩ :=
-    exists_christoffel_bound_valence_range_on_compact (I := I) (M := M) g r s α P P hK hK_sub
-  change christoffelOrderBoundOn (I := I) (M := M) K g r s α P Γ at hΓ
-  intro j
-  induction j with
-  | zero =>
-      intro _hP
-      refine ⟨1, zero_le_one, fun T l hl p _ Idx Jdx y hy => ?_⟩
-      have hl0 : l = 0 := Nat.le_zero.mp hl
-      subst hl0
-      rw [norm_iteratedFDeriv_zero,
-        show (Finset.range (0 + 1)) = {0} from rfl, Finset.sum_singleton]
-      simp only [Nat.add_zero, one_mul]
-      have h1 := abs_rawPullR_le_zeroContentR (I := I) (M := M) g r (s + p)
-        (iteratedCovGrad g r s p T) α Idx Jdx y
-      calc ‖tensorComponentEuclideanChart (I := I) (M := M) g r (s + p)
-              (iteratedCovGrad g r s p T) α Idx Jdx y‖
-          = |tensorComponentEuclideanChart (I := I) (M := M) g r (s + p)
-              (iteratedCovGrad g r s p T) α Idx Jdx y| := Real.norm_eq_abs _
-        _ ≤ tensorComponentAbsSum (I := I) (M := M) g r (s + (p + 0))
-              (iteratedCovGrad g r s (p + 0) T) α y := by
-            rw [Nat.add_zero]; exact h1
-  | succ j ih =>
-      intro hjP
-      obtain ⟨Cj, hCj_nn, hCj⟩ := ih (by omega)
-      change rawPullOrderBoundOn (I := I) (M := M) K g r s α P j Cj at hCj
-      set Np : ℝ := (Module.finrank ℝ E : ℝ) ^ (r + (s + P)) with hNp_def
-      set Cstep : ℝ := (Module.finrank ℝ E : ℝ) ^ j *
-        (Cj + (Np : ℝ) * ((2 : ℝ) ^ j) * Γ * Cj) with hCstep_def
-      refine ⟨max Cj ((Module.finrank ℝ E : ℝ) * Cstep), le_max_of_le_left hCj_nn, ?_⟩
-      intro T l hl p hpl Idx Jdx y hy
-      rcases Nat.lt_succ_iff_lt_or_eq.mp (Nat.lt_succ_of_le hl) with hlj | hlj
-      · have hl' : l ≤ j := by omega
-        have hbase := hCj T l hl' p (by omega) Idx Jdx y hy
-        refine le_trans hbase ?_
-        apply mul_le_mul_of_nonneg_right (le_max_left _ _)
-        exact Finset.sum_nonneg (fun i _ => zeroContentR_nonneg (I := I) (M := M) _ _ _ _ _ _)
-      · subst hlj
-        have hy_mem : y ∈ chartTargetEuclid (I := I) (M := M) α := hK_sub hy
-        set RHSsum : ℝ := ∑ i ∈ Finset.range ((j + 1) + 1),
-          tensorComponentAbsSum (I := I) (M := M) g r (s + (p + i))
-            (iteratedCovGrad g r s (p + i) T) α y with hRHSsum_def
-        have hRHSsum_nn : 0 ≤ RHSsum :=
-          Finset.sum_nonneg (fun i _ => zeroContentR_nonneg (I := I) (M := M) _ _ _ _ _ _)
-        set Cm : ℝ := Cj + (Np : ℝ) * ((2 : ℝ) ^ j) * Γ * Cj with hCm_def
-        have h_perm : ∀ m : Fin (Module.finrank ℝ E),
-            ‖iteratedFDeriv ℝ j
-                (fun z => euclidPartial (E := E) m
-                  (tensorComponentEuclideanChart (I := I) (M := M) g r (s + p)
-                    (iteratedCovGrad g r s p T) α Idx Jdx) z) y‖ ≤
-              Cm * RHSsum := by
-          intro m
-          simpa only [hCm_def, hNp_def, hRHSsum_def] using
-            iteratedFDeriv_euclidPartial_le_of_order_bounds (I := I) (M := M)
-              g r s α P K hK_sub Γ hΓ_nn hΓ j Cj hCj_nn hCj T p (by omega)
-              Idx Jdx y hy m
-        have h_peel := iteratedFDeriv_succ_norm_le_sum_euclidPartial (E := E)
-          (u := tensorComponentEuclideanChart (I := I) (M := M) g r (s + p)
-            (iteratedCovGrad g r s p T) α Idx Jdx)
-          (O := chartTargetEuclid (I := I) (M := M) α)
-          (chartTargetEuclid_isOpen (I := I) (M := M) α)
-          (rawPullR_contDiffOn (I := I) (M := M) g r (s + p)
-            (iteratedCovGrad g r s p T) α Idx Jdx) j hy_mem
-        have h_sum_le : (∑ m : Fin (Module.finrank ℝ E),
-            ‖iteratedFDeriv ℝ j
-              (fun z => euclidPartial (E := E) m
-                (tensorComponentEuclideanChart (I := I) (M := M) g r (s + p)
-                  (iteratedCovGrad g r s p T) α Idx Jdx) z) y‖) ≤
-            (Module.finrank ℝ E : ℝ) * (Cm * RHSsum) := by
-          calc (∑ m : Fin (Module.finrank ℝ E),
-                ‖iteratedFDeriv ℝ j
-                  (fun z => euclidPartial (E := E) m
-                    (tensorComponentEuclideanChart (I := I) (M := M) g r (s + p)
-                      (iteratedCovGrad g r s p T) α Idx Jdx) z) y‖)
-              ≤ ∑ _m : Fin (Module.finrank ℝ E), Cm * RHSsum :=
-                Finset.sum_le_sum (fun m _ => h_perm m)
-            _ = (Module.finrank ℝ E : ℝ) * (Cm * RHSsum) := by
-                rw [Finset.sum_const, Finset.card_univ, Fintype.card_fin, nsmul_eq_mul]
-        have h_final : ‖iteratedFDeriv ℝ (j + 1)
-            (tensorComponentEuclideanChart (I := I) (M := M) g r (s + p)
-              (iteratedCovGrad g r s p T) α Idx Jdx) y‖ ≤
-            ((Module.finrank ℝ E : ℝ) * Cstep) * RHSsum := by
-          calc ‖iteratedFDeriv ℝ (j + 1)
-                (tensorComponentEuclideanChart (I := I) (M := M) g r (s + p)
-                  (iteratedCovGrad g r s p T) α Idx Jdx) y‖
-              ≤ ((Module.finrank ℝ E) ^ j : ℝ) *
-                  ∑ m : Fin (Module.finrank ℝ E),
-                    ‖iteratedFDeriv ℝ j
-                      (fun z => euclidPartial (E := E) m
-                        (tensorComponentEuclideanChart (I := I) (M := M) g r (s + p)
-                          (iteratedCovGrad g r s p T) α Idx Jdx) z) y‖ := h_peel
-            _ ≤ ((Module.finrank ℝ E) ^ j : ℝ) *
-                  ((Module.finrank ℝ E : ℝ) * (Cm * RHSsum)) := by
-                apply mul_le_mul_of_nonneg_left h_sum_le (by positivity)
-            _ = ((Module.finrank ℝ E : ℝ) * Cstep) * RHSsum := by
-                rw [hCstep_def, hCm_def]; ring
-        refine le_trans h_final ?_
-        apply mul_le_mul_of_nonneg_right (le_max_right _ _) hRHSsum_nn
+  exact exists_chartJet_le_covariantJet (I := I) (M := M) g r s α P hK hK_sub
 
 omit [BoundarylessManifold I M] in
 omit [CompactSpace M] [I.Boundaryless] [T2Space M] [SigmaCompactSpace M] in

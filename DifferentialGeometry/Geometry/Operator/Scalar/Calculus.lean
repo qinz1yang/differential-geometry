@@ -317,7 +317,7 @@ theorem gradientFun_comp
     (deriv φ (f x)) (mvfderiv (I := I) f x).toLinearMap
 
 omit [FiniteDimensional ℝ E] [IsManifold I ∞ M] in
-theorem mvfderiv_mul
+protected theorem mvfderiv_mul
     {f h : M -> Real} {x : M} (v : TangentSpace I x)
     (hf : MDifferentiableAt I 𝓘(Real, Real) f x)
     (hh : MDifferentiableAt I 𝓘(Real, Real) h x) :
@@ -350,7 +350,7 @@ theorem gradientFun_mul
         h x • gradientFun (I := I) g f x := by
   apply metricFlatLinear_injective (I := I) g x
   ext v
-  have hprod := mvfderiv_mul (I := I) (f := f) (h := h) v hf hh
+  have hprod := Operator.mvfderiv_mul (I := I) (f := f) (h := h) v hf hh
   have hmul :
       g.inner x (gradientFun (I := I) g (fun y : M => f y * h y) x) v =
         f x * g.inner x (gradientFun (I := I) g h x) v +

@@ -30,6 +30,7 @@ import DifferentialGeometry.Geometry.Geodesic.Equation.Koszul
 import DifferentialGeometry.Geometry.Metric.Basic
 import DifferentialGeometry.Geometry.TensorField.Defs
 import DifferentialGeometry.Topology.Manifold.PartialDiffeomorph.Opens
+import DifferentialGeometry.Geometry.Connection.Koszul.Lipschitz
 
 set_option autoImplicit false
 
@@ -530,7 +531,7 @@ theorem abs_apply_le (g : SmoothRiemannianMetric I M) {p : M}
     (mul_nonneg (mul_nonneg (by norm_num) (norm_nonneg v)) (norm_nonneg w))
 
 omit [FiniteDimensional ℝ E] [I.Boundaryless] [T2Space (TangentBundle I M)] in
-theorem deriv_zero (g : SmoothRiemannianMetric I M) {p : M}
+protected theorem deriv_zero (g : SmoothRiemannianMetric I M) {p : M}
     {c : NormalBallChart (I := I) p} {U : Set E}
     (h : c.MetricEquivOn g U) :
     c.MetricDerivBound g U 0 2 := by
@@ -765,19 +766,15 @@ theorem koszul_vec_lip_on (g : SmoothRiemannianMetric I M) {p : M}
           (fderiv Real (c.metric g) y) v w‖ ≤
       (6 * (h.C 1) ^ 2 + 3 * h.C 2) *
         ‖z - y‖ * ‖v‖ * ‖w‖ := by
-  let : NormedAddCommGroup (E →L[Real] Real) :=
-    ContinuousLinearMap.toNormedAddCommGroup
-  let : NormedSpace Real (E →L[Real] Real) :=
-    ContinuousLinearMap.toNormedSpace
-  let : NormedAddCommGroup (E →L[Real] (E →L[Real] Real)) :=
-    ContinuousLinearMap.toNormedAddCommGroup
-  let : NormedSpace Real (E →L[Real] (E →L[Real] Real)) :=
-    ContinuousLinearMap.toNormedSpace
-  have hsm : ContDiffOn Real (⊤ : ℕ∞) (c.metric g) (Metric.ball (0 : E) r) :=
-    (c.metric_cont_diff_on g Metric.isOpen_ball c.smooth_to).mono hrChart
-  have hbounds := metric_jet_lip_on_ball hsm (h.C_nonneg 2)
-    (fun q hq ↦ h.deriv 1 q (hr hq)) (fun q hq ↦ h.deriv 2 q (hr hq)) hz hy
-  exact h.koszul_vec_pair_le g (hr hz) (hr hy) hbounds.1 hbounds.2 v w
+  exact DifferentialGeometry.Geometry.Connection.koszulVec_sub_le_of_bounds
+    (U := Metric.ball (0 : E) r) (B := c.metric g) (C1 := h.C 1) (C2 := h.C 2)
+    Metric.isOpen_ball (convex_ball 0 r)
+    (((c.metric_cont_diff_on g Metric.isOpen_ball c.smooth_to).mono hrChart).of_le
+      (by norm_num))
+    (fun z hz u => by
+      simpa [pow_two, mul_assoc] using (h.equiv z (hr hz) u).1)
+    (fun z hz => h.deriv 1 z (hr hz))
+    (fun z hz => h.deriv 2 z (hr hz)) hz hy (v := v) (w := w)
 
 omit [I.Boundaryless] [T2Space (TangentBundle I M)] in
 theorem koszul_accel_lip_on (g : SmoothRiemannianMetric I M) {p : M}
@@ -795,64 +792,15 @@ theorem koszul_accel_lip_on (g : SmoothRiemannianMetric I M) {p : M}
           (fderiv Real (c.metric g) y.1) y.2 y.2‖ ≤
       ((6 * (h.C 1) ^ 2 + 3 * h.C 2) * R ^ 2 +
           6 * h.C 1 * R) * ‖z - y‖ := by
-  let Kz := MetricKoszul.koszulVec (h.equiv.coercive g (hr hz))
-    (fderiv Real (c.metric g) z.1)
-  let Ky := MetricKoszul.koszulVec (h.equiv.coercive g (hr hy))
-    (fderiv Real (c.metric g) y.1)
-  let A : Real := 6 * (h.C 1) ^ 2 + 3 * h.C 2
-  have hA : 0 ≤ A := by
-    dsimp only [A]
-    exact add_nonneg
-      (mul_nonneg (by norm_num) (sq_nonneg (h.C 1)))
-      (mul_nonneg (by norm_num) (h.C_nonneg 2))
-  have hC1 : 0 ≤ h.C 1 := h.C_nonneg 1
-  have hposNorm : ‖z.1 - y.1‖ ≤ ‖z - y‖ := by
-    simpa only [Prod.fst_sub] using norm_fst_le (z - y)
-  have hvelNorm : ‖z.2 - y.2‖ ≤ ‖z - y‖ := by
-    simpa only [Prod.snd_sub] using norm_snd_le (z - y)
-  have hpos : ‖Kz z.2 z.2 - Ky z.2 z.2‖ ≤
-      A * R ^ 2 * ‖z - y‖ := by
-    have hraw := h.koszul_vec_lip_on g hr hrChart hz hy z.2 z.2
-    calc
-      ‖Kz z.2 z.2 - Ky z.2 z.2‖ ≤
-          A * ‖z.1 - y.1‖ * ‖z.2‖ * ‖z.2‖ := by
-        simpa only [Kz, Ky, A] using hraw
-      _ ≤ A * ‖z - y‖ * R * R := by gcongr
-      _ = A * R ^ 2 * ‖z - y‖ := by ring
-  have hvel : ‖Ky z.2 z.2 - Ky y.2 y.2‖ ≤
-      6 * h.C 1 * R * ‖z - y‖ := by
-    have hraw := MetricKoszul.koszul_vec_diag_le
-      (h.equiv.coercive g (hr hy))
-      (c := (1 / 2 : Real)) (by norm_num)
-      (fun u ↦ by
-        simpa [pow_two, mul_assoc] using (h.equiv y.1 (hr hy) u).1)
-      (fderiv Real (c.metric g) y.1)
-      (C := h.C 1) hC1 (h.fderiv_apply_le g (hr hy)) z.2 y.2
-    norm_num at hraw
-    calc
-      ‖Ky z.2 z.2 - Ky y.2 y.2‖ ≤
-          2 * ((3 / 2 : Real) * h.C 1 *
-            (‖z.2‖ + ‖y.2‖) * ‖z.2 - y.2‖) := by
-        simpa only [Ky] using hraw
-      _ = 3 * h.C 1 * (‖z.2‖ + ‖y.2‖) * ‖z.2 - y.2‖ := by ring
-      _ ≤ 3 * h.C 1 * (R + R) * ‖z - y‖ := by gcongr
-      _ = 6 * h.C 1 * R * ‖z - y‖ := by ring
-  have hsplit : Kz z.2 z.2 - Ky y.2 y.2 =
-      (Kz z.2 z.2 - Ky z.2 z.2) +
-        (Ky z.2 z.2 - Ky y.2 y.2) := by
-    abel
-  rw [hsplit]
-  calc
-    ‖(Kz z.2 z.2 - Ky z.2 z.2) +
-        (Ky z.2 z.2 - Ky y.2 y.2)‖ ≤
-      ‖Kz z.2 z.2 - Ky z.2 z.2‖ +
-        ‖Ky z.2 z.2 - Ky y.2 y.2‖ :=
-      norm_add_le _ _
-    _ ≤ A * R ^ 2 * ‖z - y‖ +
-          6 * h.C 1 * R * ‖z - y‖ := add_le_add hpos hvel
-    _ = (A * R ^ 2 + 6 * h.C 1 * R) * ‖z - y‖ := by ring
-    _ = ((6 * (h.C 1) ^ 2 + 3 * h.C 2) * R ^ 2 +
-          6 * h.C 1 * R) * ‖z - y‖ := by rfl
+  exact DifferentialGeometry.Geometry.Connection.koszulVec_diag_sub_le_of_bounds
+    (U := Metric.ball (0 : E) r) (B := c.metric g) (C1 := h.C 1) (C2 := h.C 2)
+    Metric.isOpen_ball (convex_ball 0 r)
+    (((c.metric_cont_diff_on g Metric.isOpen_ball c.smooth_to).mono hrChart).of_le
+      (by norm_num))
+    (fun z hz u => by
+      simpa [pow_two, mul_assoc] using (h.equiv z (hr hz) u).1)
+    (fun z hz => h.deriv 1 z (hr hz))
+    (fun z hz => h.deriv 2 z (hr hz)) hR hz hy hzv hyv
 
 end MetricBounds
 end NormalBallChart

@@ -19,6 +19,9 @@ open DifferentialGeometry.Analysis.Sobolev.Euclidean
 open DifferentialGeometry.Analysis.Sobolev.Chart
 open DifferentialGeometry.Integral.Measure
 
+open private exists_chartPullback_mul_lift from
+  DifferentialGeometry.Analysis.Sobolev.Euclidean.WeakPartialCutoff
+
 variable {n : ℕ} [NeZero n]
 variable {M : Type*} [TopologicalSpace M]
   [ChartedSpace (EuclideanHalfSpace n) M]
@@ -46,13 +49,9 @@ theorem exists_norm_h1ComplDirichlet_lift_chartPullback_mul
     ∃ A : ℝ, 0 ≤ A ∧ ∀ f : Lp ℝ 2 (volume.restrict Ω), MemWkp 1 2 f Ω →
       ∃ e : H1ComplDirichlet q, H1ComplDirichletToLp q e = L f ∧
         ‖e‖ ≤ A * (iteratedWeakSobolevNorm 1 2 f Ω).toReal := by
-  obtain ⟨A, hA, hpb⟩ := exists_norm_h1ComplDirichlet_chartPullback_mul_le_wkpNorm q α hΩ hΩc hΩs hη hηs
-  refine ⟨A, hA, ?_⟩
-  intro f hf
-  obtain ⟨e, he, hne⟩ := hpb hf
-  exact ⟨e, Lp.ext (he.trans (hL f).symm), hne⟩
+  exact DifferentialGeometry.Analysis.Sobolev.Euclidean.exists_norm_h1ComplDirichlet_lift_chartPullback_mul q α hΩ hΩc hΩs hη hηs L hL
 
-private theorem exists_chartPullback_mul_lift
+private nonrec theorem exists_chartPullback_mul_lift
     (q : SmoothRiemannianMetric I_hs M) (α : M) {Ω : Set EuStd}
     (hΩ : IsOpen Ω) (hΩc : IsCompact (closure Ω))
     (hΩs : closure Ω ⊆ toEuclidean (E := EuN) '' interior (extChartAt I_hs α).target)
@@ -65,10 +64,7 @@ private theorem exists_chartPullback_mul_lift
       ∃ A : ℝ, ∀ f : Lp ℝ 2 (volume.restrict Ω), MemWkp 1 2 f Ω →
         ∃ e : H1ComplDirichlet q, H1ComplDirichletToLp q e = L f ∧
           ‖e‖ ≤ A * (iteratedWeakSobolevNorm 1 2 f Ω).toReal := by
-  obtain ⟨L, hL⟩ := exists_continuousLinearMap_chartPullback_mul q α hΩ.measurableSet hΩc
-    (hΩs.trans (image_mono interior_subset)) hη.continuous hηc hηs
-  obtain ⟨A, _, hA⟩ := exists_norm_h1ComplDirichlet_lift_chartPullback_mul q α hΩ hΩc hΩs hη hηs L hL
-  exact ⟨L, hL, A, hA⟩
+  exact exists_chartPullback_mul_lift q α hΩ hΩc hΩs hη hηc hηs
 
 theorem exists_lp_h1ComplDirichlet_chartPullback_mul_of_weak_partials
     {Z : Type*} [MeasurableSpace Z] {μ : Measure Z}

@@ -10,7 +10,7 @@ open Set
 
 variable {X : Type*} [TopologicalSpace X]
 
-theorem ExhaustsByOpen.connectedComponentIn [PreconnectedSpace X] [LocallyConnectedSpace X]
+protected theorem ExhaustsByOpen.connectedComponentIn [PreconnectedSpace X] [LocallyConnectedSpace X]
     {U : ℕ → Set X} (hU : ExhaustsByOpen U) (p : X) :
     ExhaustsByOpen (fun n => _root_.connectedComponentIn (U n) p) := by
   have hmono : Monotone (fun n => _root_.connectedComponentIn (U n) p) :=

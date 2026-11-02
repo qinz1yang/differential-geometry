@@ -346,7 +346,7 @@ theorem grad_norm_aesm_of_lipschitz_of_hasCompactSupport
     simpa only [Function.comp_apply] using congrArg Real.sqrt hx)
 
 private theorem gradFun_eq_zero_of_nonneg_of_eq_zero
-    [T2Space M] [I.Boundaryless]
+    [I.Boundaryless]
     (g : SmoothRiemannianMetric I M) {u : M → ℝ} (hu : ∀ y : M, 0 ≤ u y)
     {x : M} (hx : u x = 0) : gradFun (I := I) g u x = 0 := by
   by_cases hd : MDifferentiableAt I 𝓘(ℝ) u x

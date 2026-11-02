@@ -26,6 +26,7 @@ theorem hresLeft {L : LateCutFamily F K slices}
       (FundamentalGroup.map (portLoopRegionMap E i q s.1 s.2) x).ker ≤
         (FundamentalGroup.map (portLoopRegionMap E i q τ.1 τ.2) x).ker := by
   classical
+  have hNe_keep := hne
   have hcomp : ∀ j, IsCompact (range (E.truncation j).inclusion) := fun j =>
     isCompact_range (E.truncation j).inclusion.continuous
   have hdom : ∀ j, range (E.truncation j).inclusion ⊆ L.cores.domain j τ.1 := fun j y hy =>

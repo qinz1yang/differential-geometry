@@ -112,6 +112,7 @@ import Mathlib.Topology.Sheaves.EtaleSpace
 import Mathlib.Topology.UniformSpace.Ascoli
 import Mathlib.Topology.UniformSpace.Dini
 import Mathlib.Topology.UniformSpace.OfCompactT2
+import DifferentialGeometry.Analysis.Complex.Inversion
 
 set_option autoImplicit false
 
@@ -198,26 +199,16 @@ theorem three_lt_stripLevel_of_margin (l : Fin 3) (w : ℂ) {σ : ℝ} (hW : |w.
 theorem inv_re_im_bound {u : ℂ} (hu : u ≠ 0) {C R : ℝ} (hR : 0 ≤ R)
     (h : 1 - 2 * C * u.re ≤ (R ^ 2 - C ^ 2) * Complex.normSq u) :
     |(u⁻¹).re - C| ≤ R ∧ |(u⁻¹).im| ≤ R := by
-  have hn : 0 < Complex.normSq u := Complex.normSq_pos.mpr hu
-  have hre : (u⁻¹).re = u.re / Complex.normSq u := Complex.inv_re u
-  have him : (u⁻¹).im = -u.im / Complex.normSq u := Complex.inv_im u
-  have hnu : Complex.normSq u = u.re * u.re + u.im * u.im := Complex.normSq_apply u
-  have key : ((u⁻¹).re - C) ^ 2 + (u⁻¹).im ^ 2 ≤ R ^ 2 := by
-    rw [hre, him]
-    have e : (u.re / Complex.normSq u - C) ^ 2 + (-u.im / Complex.normSq u) ^ 2 =
-        (1 - 2 * C * u.re + C ^ 2 * Complex.normSq u) / Complex.normSq u := by
-      field_simp
-      rw [hnu]
-      ring
-    rw [e, div_le_iff₀ hn]
-    linarith
+  have hnorm : ‖(-(C : ℂ)) + u⁻¹‖ ≤ R := by
+    simpa only [Complex.ofReal_neg] using
+      (DifferentialGeometry.Analysis.norm_add_inv_le_iff (-C) R hR hu).mpr (by nlinarith)
   constructor
-  · rw [abs_le]
-    constructor <;> nlinarith [sq_nonneg ((u⁻¹).im), sq_nonneg ((u⁻¹).re - C + R),
-      sq_nonneg ((u⁻¹).re - C - R)]
-  · rw [abs_le]
-    constructor <;> nlinarith [sq_nonneg ((u⁻¹).re - C), sq_nonneg ((u⁻¹).im + R),
-      sq_nonneg ((u⁻¹).im - R)]
+  · have hre := (Complex.abs_re_le_norm ((-(C : ℂ)) + u⁻¹)).trans hnorm
+    convert hre using 2
+    simp only [Complex.add_re, Complex.neg_re, Complex.ofReal_re]
+    ring
+  · have him := (Complex.abs_im_le_norm ((-(C : ℂ)) + u⁻¹)).trans hnorm
+    simpa only [Complex.add_im, Complex.neg_im, Complex.ofReal_im, neg_zero, zero_add] using him
 
 theorem three_lt_of_inv_bound (l : Fin 3) (w : ℂ) {C R σ : ℝ} (hσ : σ = 1 ∨ σ = -1)
     (h1 : |w.re - C| ≤ R) (h2 : |w.im| ≤ R) (hR : R ≤ 1 / 2)

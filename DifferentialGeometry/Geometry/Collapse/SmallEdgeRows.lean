@@ -52,6 +52,7 @@ import DifferentialGeometry.Geometry.Metric.TensorInner.Tangent.NormDiamond
 import DifferentialGeometry.Geometry.Operator.Gradient.Basic
 import DifferentialGeometry.Geometry.TensorField.Defs
 import DifferentialGeometry.Geometry.Curvature.Bochner.Tensor.Basic
+import DifferentialGeometry.Geometry.Geodesic.Naturality.Intrinsic
 
 set_option autoImplicit false
 
@@ -136,36 +137,8 @@ theorem smallModel_intrinsicGeodesic (g : SmoothRiemannianMetric I3 M)
     (hM : IsMetricNorm g) (hS : IsMetricNorm (S.metric g))
     (p : S.Carrier) (v : TangentSpace I3 p) (t : ℝ) :
     S.diffeo (intrinsicGeodesic (S.metric g) hS p v t) =
-      intrinsicGeodesic g hM (S.diffeo p) (mfderiv I3 I3 S.diffeo p v) t := by
-  let Γ := intrinsicGeodesic (S.metric g) hS p v
-  have hsm : ContMDiff 𝓘(ℝ, ℝ) I3 ∞ Γ :=
-    intrinsicGeodesic_contMDiff (S.metric g) hS p v
-  have hgeo : IsGeodesic g (fun s => S.diffeo (Γ s)) :=
-    geodesic_mapCross g S.diffeo Γ hsm
-      (intrinsicGeodesic_isGeodesic (S.metric g) hS p v)
-  have heq : (fun s => S.diffeo (Γ s)) =
-      intrinsicGeodesic g hM (S.diffeo p) (mfderiv I3 I3 S.diffeo p v) := by
-    apply isGeodesic_eq_of_initial g hgeo
-      (intrinsicGeodesic_isGeodesic g hM _ _)
-      (S.diffeo.continuous.comp (intrinsicGeodesic_continuous (S.metric g) hS p v))
-      (intrinsicGeodesic_continuous g hM _ _)
-    · simp only [Γ, intrinsicGeodesic_zero]
-    · rw [intrinsicGeodesic_mfderiv_zero]
-      have hc := mfderiv_comp_apply (I := 𝓘(ℝ, ℝ)) (I' := I3) (I'' := I3) (g := S.diffeo) (f := Γ) 0
-        (S.diffeo.contMDiff.mdifferentiableAt (by simp))
-        (hsm.mdifferentiableAt (by simp)) (1 : ℝ)
-      change (mfderiv 𝓘(ℝ, ℝ) I3 (S.diffeo ∘ Γ) 0 1 : E3) =
-        (mfderiv I3 I3 S.diffeo (Γ 0) (mfderiv 𝓘(ℝ, ℝ) I3 Γ 0 1) : E3) at hc
-      have hzero : Γ 0 = p := intrinsicGeodesic_zero (S.metric g) hS p v
-      have hvzero : (mfderiv 𝓘(ℝ, ℝ) I3 Γ 0 1 : E3) = v :=
-        intrinsicGeodesic_mfderiv_zero (S.metric g) hS p v
-      have hvmap := congrArg
-        (fun w : E3 => (mfderiv I3 I3 S.diffeo (Γ 0) w : E3)) hvzero
-      have hcfinal := hc.trans hvmap
-      let D : S.Carrier → E3 → E3 := fun x w => mfderiv I3 I3 S.diffeo x w
-      have hbase : D (Γ 0) = D p := congrArg D hzero
-      exact hcfinal.trans (congrFun hbase v)
-  exact congrFun heq t
+      intrinsicGeodesic g hM (S.diffeo p) (mfderiv I3 I3 S.diffeo p v) t :=
+  intrinsicGeodesic_map_of_isometry g S.diffeo (S.metric g) (S.metric_inner g) hS hM p v t
 
 theorem smallModel_minimizingDirection (g : SmoothRiemannianMetric I3 M)
     (hM : IsMetricNorm g) (hS : IsMetricNorm (S.metric g))

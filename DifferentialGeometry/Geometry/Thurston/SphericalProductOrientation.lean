@@ -3,6 +3,7 @@ import Mathlib.Analysis.InnerProductSpace.Projection.FiniteDimensional
 import Mathlib.Analysis.InnerProductSpace.Adjoint
 import DifferentialGeometry.Geometry.Thurston.SphericalProductQuotient
 import DifferentialGeometry.Topology.Manifold.Orientation.TopForm
+import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.Topology.Manifold.SmoothOrientationPartialDiffeomorph
 
 set_option autoImplicit false
 
@@ -62,6 +63,10 @@ def puncturedCylinderDeriv (γ : CylinderIsometry) (u : U3) : E3 →L[ℝ] E3 :=
 
 def standardOrientation : Orientation ℝ E3 (Fin 3) :=
   (EuclideanSpace.basisFun (Fin 3) ℝ).toBasis.orientation
+
+theorem standardOrientation_eq_general :
+    standardOrientation =
+      DifferentialGeometry.Topology.Manifold.standardOrientation (0 : E3) := rfl
 
 private instance puncturedSpaceConnected : ConnectedSpace U3 := by
   have h : IsConnected ({0}ᶜ : Set E3) := isConnected_compl_singleton_of_one_lt_rank (by

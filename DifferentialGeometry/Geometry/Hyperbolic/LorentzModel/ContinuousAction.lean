@@ -130,7 +130,7 @@ theorem continuous_actH :
         dist_triangle _ _ _
     _ = dist p.2 x₀ + dist (actH p.1 x₀) (actH A₀ x₀) := by
         rw [show dist (actH p.1 p.2) (actH p.1 x₀) = dist (p.1 • p.2) (p.1 • x₀) from rfl]
-        rw [dist_smul]
+        rw [HyperbolicAction.dist_smul]
     _ < ε / 2 + ε / 2 := add_lt_add hp2 hp1
     _ = ε := by ring
 

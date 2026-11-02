@@ -5,6 +5,7 @@ Authors: DifferentialGeometry contributors
 -/
 import DifferentialGeometry.Topology.PiecewiseLinear.BoundaryCollarInward
 import DifferentialGeometry.Topology.PiecewiseLinear.SolidTorusComplementHomology
+import DifferentialGeometry.Topology.Manifold.Boundary.InteriorHomology
 
 open Set
 
@@ -23,8 +24,8 @@ theorem IsCombinatorialSolidTorus.bijective_integralSingularHomologyMap_of_inter
   obtain ⟨c, _, _, _, _, hside, _⟩ := hS.exists_collared_exterior_cover
   have hfront : frontier S ⊆ Set.range (Subtype.val : frontier S → E3) := by
     rw [Subtype.range_coe]
-  exact (integralSingularHomologyHomotopyEquiv n
-    (c.intermediateDomainHomotopyEquiv hfront hside hAi hAS)).bijective
+  exact DifferentialGeometry.Topology.bijective_integralSingularHomologyMap_of_twoSidedCollar
+    c hfront hside hAi hAS n
 
 theorem IsCombinatorialSolidTorus.bijective_integralSingularHomologyMap_of_exterior_subset
     {S A : Set E3} (hS : IsCombinatorialSolidTorus S) (n : ℕ)
@@ -42,7 +43,7 @@ theorem IsCombinatorialSolidTorus.bijective_integralSingularHomologyMap_of_exter
       ((inter_comm _ _).trans hmeet)).subset
   have hint : interior (interior S)ᶜ = Sᶜ :=
     interior_eq_compl_of_closure_sdiff_eq hcover' hScl
-  exact (integralSingularHomologyHomotopyEquiv n
-    (c.reverse.intermediateDomainHomotopyEquiv hfront hside (hint ▸ hAi) hAS)).bijective
+  exact DifferentialGeometry.Topology.bijective_integralSingularHomologyMap_of_twoSidedCollar
+    c.reverse hfront hside (hint ▸ hAi) hAS n
 
 end DifferentialGeometry.Topology.PiecewiseLinear

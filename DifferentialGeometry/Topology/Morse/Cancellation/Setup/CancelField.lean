@@ -1475,7 +1475,7 @@ theorem modelField_ne_zero {k : ℕ} (hk : k ≤ n) {r₀ : ℝ} (hr₀ : 0 < r�
   have h2 := congrArg (posPart hk) h
   rw [ModelField.negPart_modelField,
     show negPart hk (0 : Fin n → ℝ) = 0 from (ModelField.negPartL hk).map_zero] at h1
-  rw [ModelField.posPart_modelField, posPart_zero, neg_eq_zero] at h2
+  rw [ModelField.posPart_modelField, CancelModel.posPart_zero, neg_eq_zero] at h2
   have h1' : negPart hk y = 0 := (smul_eq_zero.1 h1).resolve_left hθ.ne'
   have h2' : posPart hk y = 0 := (smul_eq_zero.1 h2).resolve_left hθ.ne'
   apply hy
@@ -1843,7 +1843,7 @@ theorem cancellationField_ne_zero_q {y : Fin n → ℝ} (hy : morseNorm n y ^ 2 
       have hZq : posPart c.d.hk (c.qTransverseField y) = (-c.κ (c.d.χ y) * b) • posPart c.d.hk y := hpv
       rw [hYq] at hp
       simp only [ModelField.posPart_add, ModelField.posPart_smul, ModelField.posPart_neg,
-        ModelField.posPart_modelField, c.posPart_e₀', hZq, posPart_zero, smul_zero,
+        ModelField.posPart_modelField, c.posPart_e₀', hZq, CancelModel.posPart_zero, smul_zero,
         add_zero] at hp
       have hp' : (-(ModelField.theta c.d.r₀ y) + -(2 * C * -ModelField.theta c.d.r₀ y) +
           2 * (c.lam * Bc) * (-c.κ (c.d.χ y) * b)) • posPart c.d.hk y = 0 := by

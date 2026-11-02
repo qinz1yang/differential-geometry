@@ -14,7 +14,7 @@ theorem setIntegral_mul_diffQuot_eq_neg_setIntegral_diffQuot_mul
     {Ω : Set E} {f g : E → ℝ} (k : Fin d) (h : ℝ)
     (hf : MemLp f 2 volume) (hg : MemLp g 2 volume)
     (hsupport : Function.support g ⊆ Ω)
-    (htranslate : Function.support (translate k (-h) g) ⊆ Ω) :
+    (htranslate : Function.support (Sobolev.translate k (-h) g) ⊆ Ω) :
     ∫ x in Ω, f x * diffQuot k (-h) g x =
       -∫ x in Ω, diffQuot k h f x * g x := by
   by_cases hh : h = 0

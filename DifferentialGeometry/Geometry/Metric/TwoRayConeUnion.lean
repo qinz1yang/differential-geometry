@@ -1,4 +1,5 @@
 import DifferentialGeometry.Geometry.Metric.TwoRayConeData
+import DifferentialGeometry.Topology.MetricSpace.IsometryEquiv
 
 set_option autoImplicit false
 
@@ -8,27 +9,6 @@ open Set
 open scoped NNReal InnerProductSpace
 
 variable {X : Type*} [MetricSpace X]
-
-private theorem exists_isometry_of_surjective_dist_eq {A Z : Type*} [MetricSpace Z]
-    (f : A → X) (g : A → Z) (hf : Function.Surjective f) (hg : Function.Surjective g)
-    (h : ∀ a b, dist (f a) (f b) = dist (g a) (g b)) :
-    ∃ e : X ≃ᵢ Z, ∀ a, e (f a) = g a := by
-  classical
-  let F (x : X) : Z := g (hf x).choose
-  have hF : Isometry F := by
-    apply Isometry.of_dist_eq
-    intro x y
-    change dist (g (hf x).choose) (g (hf y).choose) = dist x y
-    rw [← h, (hf x).choose_spec, (hf y).choose_spec]
-  have hFa (a : A) : F (f a) = g a := by
-    apply dist_eq_zero.mp
-    change dist (g (hf (f a)).choose) (g a) = 0
-    rw [← h, (hf (f a)).choose_spec, dist_self]
-  have hsur : Function.Surjective F := by
-    intro y
-    obtain ⟨a, rfl⟩ := hg y
-    exact ⟨f a, hFa a⟩
-  exact ⟨⟨Equiv.ofBijective F ⟨hF.injective, hsur⟩, hF⟩, hFa⟩
 
 private theorem planar_same_ray_dist (u : EuclideanSpace ℝ (Fin 2)) (hu : ‖u‖ = 1)
     (s t : ℝ≥0) : dist ((s : ℝ) • u) ((t : ℝ) • u) = dist s t := by
@@ -71,7 +51,7 @@ theorem exists_pair_union_isometry {γ η : ℝ≥0 → X} (hγ : γ ∈ C.rays)
     · exact hpair s t
     · exact (dist_comm _ _).trans ((hpair t s).trans (dist_comm _ _))
     · exact ((C.isometry η hη).dist_eq s t).trans (planar_same_ray_dist v hv s t).symm
-  obtain ⟨e, he⟩ := exists_isometry_of_surjective_dist_eq f g hf hg hdist
+  obtain ⟨e, he⟩ := _root_.Metric.exists_isometryEquiv_of_surjective_dist_eq f g hf hg hdist
   exact ⟨u, v, hu, hv, e, fun t => congrArg Subtype.val (he (Sum.inl t)),
     fun t => congrArg Subtype.val (he (Sum.inr t))⟩
 

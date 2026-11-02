@@ -33,8 +33,8 @@ private theorem attaching_mem_pairRestriction (q : Bool × S2) :
   · exact c.chart_sphere_not_mem_other_ball e hec.symm z
   · exact d.chart_sphere_not_mem_other_ball e hed.symm (a z)
 
-variable [ChartedSpace E3 (Quotient c d hcd a)]
-  (e' : BallChart 3 (𝓡 3) (Quotient c d hcd a))
+variable [ChartedSpace E3 (SelfAttachment.Quotient c d hcd a)]
+  (e' : BallChart 3 (𝓡 3) (SelfAttachment.Quotient c d hcd a))
   (he' : ∀ x ∈ Metric.closedBall (0 : E3) 2,
     ∃ hx : e.chart x ∈ (c.chart '' Metric.ball 0 1 ∪ d.chart '' Metric.ball 0 1)ᶜ,
       e'.chart x = coreInclusion c d hcd a ⟨e.chart x, hx⟩)
@@ -62,7 +62,7 @@ def puncturedBallHomeomorph :
     boundaryInclusion (tripleAttachingMap e c d hec hed hcd a)
     (Homeomorph.refl _) (Homeomorph.refl _) (e.pairRestrictionHomeomorph c d)
     (fun _ => rfl) (by rintro ⟨b, z⟩; cases b <;> rfl)
-  let C : {q : Quotient c d hcd a // q ∉ adjunctionLower (i := boundaryInclusion) φ '' Tᶜ} ≃ₜ e'.Punctured :=
+  let C : {q : SelfAttachment.Quotient c d hcd a // q ∉ adjunctionLower (i := boundaryInclusion) φ '' Tᶜ} ≃ₜ e'.Punctured :=
     Homeomorph.setCongr (by rw [retained_ball_hole e c d hcd a e' he'])
   exact (E.symm.trans H).trans C
 

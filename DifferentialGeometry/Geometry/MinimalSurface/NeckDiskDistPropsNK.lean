@@ -20,29 +20,26 @@ omit [FiniteDimensional ℝ E] in
 theorem diskEDist_le_sum {n : ℕ} {c : ℕ → ℂ} {z w : ℂ} (hz : c 0 = z) (hw : c n = w)
     (hc : ∀ i ≤ n, c i ∈ Metric.ball (0 : ℂ) 1) :
     diskEDist g q z w ≤ ∑ i ∈ Finset.range n, diskSegLength g q (c i) (c (i + 1)) :=
-  iInf_le_of_le n (iInf_le_of_le c (iInf_le_of_le ⟨hz, hw, hc⟩ le_rfl))
+  DifferentialGeometry.Geometry.chainEDist_le_sum hz hw hc
 
 omit [FiniteDimensional ℝ E] in
 theorem diskEDist_self {z : ℂ} (hz : z ∈ Metric.ball (0 : ℂ) 1) :
-    diskEDist g q z z = 0 := by
-  have := diskEDist_le_sum g q (n := 0) (c := fun _ => z) rfl rfl (fun _ _ => hz)
-  simpa using this
+    diskEDist g q z z = 0 :=
+  DifferentialGeometry.Geometry.chainEDist_self hz
 
 omit [FiniteDimensional ℝ E] in
 theorem diskEDist_le_seg {p p' : ℂ} (hp : p ∈ Metric.ball (0 : ℂ) 1)
     (hp' : p' ∈ Metric.ball (0 : ℂ) 1) :
-    diskEDist g q p p' ≤ diskSegLength g q p p' := by
-  have := diskEDist_le_sum g q (n := 1) (c := fun i => if i = 0 then p else p')
-    (z := p) (w := p') (by simp) (by simp) (by
-      intro i hi
-      by_cases h : i = 0 <;> simp [h, hp, hp'])
-  simpa using this
+    diskEDist g q p p' ≤ diskSegLength g q p p' :=
+  DifferentialGeometry.Geometry.chainEDist_le_segment hp hp'
 
 omit [FiniteDimensional ℝ E] in
 theorem exists_chain_lt {z w : ℂ} {r : ℝ≥0∞} (h : diskEDist g q z w < r) :
     ∃ (n : ℕ) (c : ℕ → ℂ), c 0 = z ∧ c n = w ∧ (∀ i ≤ n, c i ∈ Metric.ball (0 : ℂ) 1) ∧
       ∑ i ∈ Finset.range n, diskSegLength g q (c i) (c (i + 1)) < r := by
-  unfold diskEDist at h
+  change DifferentialGeometry.Geometry.chainEDist (Metric.ball (0 : ℂ) 1)
+    (diskSegLength g q) z w < r at h
+  rw [DifferentialGeometry.Geometry.chainEDist_eq_iInf] at h
   simp only [iInf_lt_iff] at h
   obtain ⟨n, c, hc, hlt⟩ := h
   exact ⟨n, c, hc.1, hc.2.1, hc.2.2, hlt⟩
@@ -87,23 +84,8 @@ theorem diskEDist_le_append {n₁ n₂ : ℕ} {c₁ c₂ : ℕ → ℂ} {z w u :
 
 omit [FiniteDimensional ℝ E] in
 theorem diskEDist_triangle {z w u : ℂ} :
-    diskEDist g q z u ≤ diskEDist g q z w + diskEDist g q w u := by
-  refine ENNReal.le_of_forall_pos_le_add fun ε hε hb => ?_
-  have hε2 : (ε : ℝ≥0∞) / 2 ≠ 0 := by
-    simp [hε.ne']
-  have ha : diskEDist g q z w ≠ ⊤ := (ENNReal.add_lt_top.mp hb).1.ne
-  have hb' : diskEDist g q w u ≠ ⊤ := (ENNReal.add_lt_top.mp hb).2.ne
-  obtain ⟨n₁, c₁, h1a, h1b, h1c, h1d⟩ :=
-    exists_chain_lt g q (ENNReal.lt_add_right ha hε2)
-  obtain ⟨n₂, c₂, h2a, h2b, h2c, h2d⟩ :=
-    exists_chain_lt g q (ENNReal.lt_add_right hb' hε2)
-  calc diskEDist g q z u
-      ≤ _ + _ := diskEDist_le_append g q ⟨h1a, h1b, h1c⟩ ⟨h2a, h2b, h2c⟩
-    _ ≤ (diskEDist g q z w + (ε : ℝ≥0∞) / 2) + (diskEDist g q w u + (ε : ℝ≥0∞) / 2) :=
-        add_le_add h1d.le h2d.le
-    _ = diskEDist g q z w + diskEDist g q w u + ε := by
-        rw [show ∀ a b h : ℝ≥0∞, a + h + (b + h) = a + b + (h + h) from fun a b h => by ring,
-          ENNReal.add_halves]
+    diskEDist g q z u ≤ diskEDist g q z w + diskEDist g q w u :=
+  DifferentialGeometry.Geometry.chainEDist_triangle
 
 omit [FiniteDimensional ℝ E] in
 theorem exists_diskSegLength_le {q : C(closedDisk, M)} (hq : DiskSmoothInterior (E := E) q)

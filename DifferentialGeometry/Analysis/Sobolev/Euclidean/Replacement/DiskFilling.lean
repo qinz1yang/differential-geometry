@@ -118,7 +118,7 @@ theorem exists_lipschitz_retracted_disk_filling_energy_le
   · have ha : LipschitzWith 0 (fun _ : ℝ => p) := LipschitzWith.const p
     have hb : LipschitzWith (C * ⟨2 * Real.pi, by positivity⟩)
         (fun t : ℝ => u (circleMap 0 1 (2 * Real.pi * t - Real.pi))) :=
-      hu.comp lipschitzWith_circleMap
+      hu.comp Analysis.lipschitzWith_circleMap
     have hAnn := integral_annulus_energy_attachThinAnnulus_le_of_lipschitz
       (by norm_num : (0 : ℝ) < 1/2) (by norm_num : (1/2 : ℝ) < 1)
       hu hconst hTl hTu hTp
@@ -164,7 +164,7 @@ theorem exists_lipschitz_retracted_disk_filling_of_small_boundary_energy
           ‖deriv (fun s => u (circleMap 0 1 (2 * Real.pi * s - Real.pi))) t‖ ^ 2 := by
   let b := fun t : ℝ => u (circleMap 0 1 (2 * Real.pi * t - Real.pi))
   let D : ℝ≥0 := C * ⟨2 * Real.pi, by positivity⟩
-  have hb : LipschitzWith D b := hu.comp lipschitzWith_circleMap
+  have hb : LipschitzWith D b := hu.comp Analysis.lipschitzWith_circleMap
   have hbd : MemLp (deriv b) 2 (volume.restrict (Icc (0 : ℝ) 1)) :=
     MemLp.of_bound (aestronglyMeasurable_deriv b _) (D : ℝ)
       (Eventually.of_forall fun _ => norm_deriv_le_of_lipschitz hb)

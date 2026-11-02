@@ -4,6 +4,8 @@ import DifferentialGeometry.Geometry.MinimalSurface.Plateau.Energy.Lipschitz
 import DifferentialGeometry.Geometry.MinimalSurface.Plateau.MorreyExistenceReduction
 import DifferentialGeometry.Geometry.MinimalSurface.Plateau.OpenTargetDifferential
 import DifferentialGeometry.Topology.Manifold.OpenSubtypeDiffeomorph
+import DifferentialGeometry.Geometry.Metric.Comparison.LocalDistanceComparison
+import DifferentialGeometry.Geometry.MinimalSurface.Plateau.QuasiMinimality
 
 set_option autoImplicit false
 
@@ -26,20 +28,14 @@ theorem riemannianEDistOf_val_le_two_mul (W : Opens M)
     (hle : ∀ (x : W) (v : TangentSpace 𝓘(ℝ, E) x), g.inner x v v ≤ 4 * Ghat.inner x v v)
     (a b : W) :
     riemannianEDistOf g (a : M) (b : M) ≤ 2 * riemannianEDistOf Ghat a b := by
-  have hne : Nonempty W := ⟨a⟩
-  let j := DifferentialGeometry.Manifold.openSubtypePartialDiffeomorph 𝓘(ℝ, E) W hne
-  have hsrc : j.source = univ :=
-    DifferentialGeometry.Manifold.openSubtypePartialDiffeomorph_source 𝓘(ℝ, E) W hne
-  have happ : ∀ z : W, j z = (z : M) := fun z =>
-    DifferentialGeometry.Manifold.openSubtypePartialDiffeomorph_apply 𝓘(ℝ, E) W hne z
-  have h := riemannianEDistOf_map_le_two_mul Ghat g j hsrc (fun z v => by
-    have hd : mfderiv 𝓘(ℝ, E) 𝓘(ℝ, E) (j : W → M) z v = v := by
-      have hfun : (j : W → M) = Subtype.val := funext happ
-      rw [hfun]
-      exact DifferentialGeometry.mfderiv_subtype_val_apply W z v
-    rw [hd, happ z]
-    exact hle z v) a b
-  rwa [happ a, happ b] at h
+  have h := riemannianEDistOf_map_le_sqrt_mul_of_inner_le
+    (g := g) (h := Ghat) (f := (Subtype.val : W → M))
+    (contMDiff_subtype_val (I := 𝓘(ℝ, E)) (U := W)) (c := 4) (by norm_num)
+    (fun z v => by
+      rw [DifferentialGeometry.mfderiv_subtype_val_apply (I := 𝓘(ℝ, E)) W z v]
+      exact hle z v) a b
+  have hsqrt : Real.sqrt 4 = (2 : ℝ) := by norm_num
+  simpa [hsqrt] using h
 
 theorem riemannianAreaDensity_val_le [T2Space M] (W : Opens M)
     (Ghat : SmoothRiemannianMetric 𝓘(ℝ, E) W) (g : SmoothRiemannianMetric 𝓘(ℝ, E) M)
@@ -47,13 +43,7 @@ theorem riemannianAreaDensity_val_le [T2Space M] (W : Opens M)
     (hle : ∀ (x : W) (v : TangentSpace 𝓘(ℝ, E) x), g.inner x v v ≤ c * Ghat.inner x v v)
     (w : ℂ → W) (z : ℂ) :
     riemannianAreaDensity g (Subtype.val ∘ w) z ≤ c * riemannianAreaDensity Ghat w z := by
-  rw [← riemannianAreaDensity_restrictOpen g W w z]
-  unfold riemannianAreaDensity
-  rw [← tangentTwoJacobian_scaleMetric c hc Ghat]
-  apply tangentTwoJacobian_mono
-  intro v
-  rw [scaleMetric_inner, SmoothRiemannianMetric.restrictOpen_inner]
-  exact hle _ v
+  exact riemannianAreaDensity_le_of_inner_le W Ghat g hc hle w z
 
 theorem local_quasi_minimality [T3Space M]
     {G g : SmoothRiemannianMetric 𝓘(ℝ, E) M} (W : Opens M)
@@ -69,109 +59,13 @@ theorem local_quasi_minimality [T3Space M]
     {R : Set ℂ} (hR : IsClosed R) (hout : ∀ z : closedDisk, (z : ℂ) ∉ R → w z = u' z) :
     (∫ z in closedBall (0 : ℂ) 1 ∩ R, diskMapEnergyDensity Ghat (diskExtension u') z) ≤
       4 * ∫ z in closedBall (0 : ℂ) 1 ∩ R, diskMapEnergyDensity Ghat (diskExtension w) z := by
-  set D : Set ℂ := closedBall (0 : ℂ) 1 with hDdef
-  let ιC : C(W, M) := ContinuousMap.mk Subtype.val continuous_subtype_val
-  set v : C(closedDisk, M) := ιC.comp w with hvdef
-  have hle4 : ∀ (x : W) (y : TangentSpace 𝓘(ℝ, E) x), g.inner x y y ≤ 4 * Ghat.inner x y y :=
-    fun x y => (hupper x y).trans (by
-      have := metric_inner_self_nonneg Ghat x y
-      linarith)
-  have hvL : ∀ z z', riemannianEDistOf g (v z) (v z') ≤ ((2 * L : ℝ≥0) : ℝ≥0∞) * edist z z' := by
-    intro z z'
-    refine (riemannianEDistOf_val_le_two_mul W Ghat g hle4 (w z) (w z')).trans ?_
-    calc (2 : ℝ≥0∞) * riemannianEDistOf Ghat (w z) (w z')
-        ≤ 2 * ((L : ℝ≥0∞) * edist z z') := by gcongr; exact hwL z z'
-      _ = ((2 * L : ℝ≥0) : ℝ≥0∞) * edist z z' := by
-        rw [ENNReal.coe_mul, ENNReal.coe_ofNat, mul_assoc]
-  have hA := hu.minimizesLipschitz v hwΓ ⟨2 * L, hvL⟩
-  have hR' : MeasurableSet (D ∩ R) := measurableSet_closedBall.inter hR.measurableSet
-  have hiu : IntegrableOn (riemannianAreaDensity g (diskExtension u)) D := hu.integrableArea
-  have hiv : IntegrableOn (riemannianAreaDensity g (diskExtension v)) D :=
-    integrable_riemannianDiskAreaDensity g hvL
-  have hdv : diskExtension v = Subtype.val ∘ diskExtension w := rfl
-  have houtEq : (∫ z in D \ (D ∩ R), riemannianAreaDensity g (diskExtension v) z) =
-      ∫ z in D \ (D ∩ R), riemannianAreaDensity g (diskExtension u) z := by
-    have hzin : ∀ᵐ z ∂volume.restrict (D \ (D ∩ R)), z ∈ ball (0 : ℂ) 1 :=
-      ae_restrict_of_ae_restrict_of_subset sdiff_subset ae_disk_interior
-    apply integral_congr_ae
-    filter_upwards [hzin, ae_restrict_mem (measurableSet_closedBall.diff hR')] with z hz hzd
-    apply riemannianAreaDensity_congr g
-    have hzR : z ∉ R := fun h => hzd.2 ⟨hzd.1, h⟩
-    filter_upwards [(isOpen_ball.inter hR.isOpen_compl).mem_nhds ⟨hz, hzR⟩] with y hy
-    let q : closedDisk := ⟨y, ball_subset_closedBall hy.1⟩
-    rw [diskExtension_coe v q, diskExtension_coe u q, hvdef]
-    change ((w q : W) : M) = u q
-    rw [hout q hy.2, hu' q]
-  have hsu := setIntegral_sdiff hR' hiu inter_subset_left
-  have hsv := setIntegral_sdiff hR' hiv inter_subset_left
-  have hAu : riemannianDiskArea g u = ∫ z in D, riemannianAreaDensity g (diskExtension u) z :=
-    rfl
-  have hAv : riemannianDiskArea g v = ∫ z in D, riemannianAreaDensity g (diskExtension v) z :=
-    rfl
-  have harea : (∫ z in D ∩ R, riemannianAreaDensity g (diskExtension u) z) ≤
-      ∫ z in D ∩ R, riemannianAreaDensity g (diskExtension v) z := by
-    rw [houtEq] at hsv
-    linarith
-  have hpu : ∀ᵐ z ∂volume.restrict (D ∩ R),
-      diskMapEnergyDensity Ghat (diskExtension u') z ≤
-        2 * riemannianAreaDensity g (diskExtension u) z := by
-    filter_upwards [ae_restrict_of_ae_restrict_of_subset inter_subset_left ae_disk_interior]
-      with z hz
-    have hzO : ((diskExtension u' z : W) : M) ∈ O := by
-      let q : closedDisk := ⟨z, ball_subset_closedBall hz⟩
-      have hq : diskExtension u' z = u' q := diskExtension_coe u' q
-      rw [hq, hu' q]
-      exact huO ⟨q, rfl⟩
-    have he1 : diskMapEnergyDensity Ghat (diskExtension u') z =
-        diskMapEnergyDensity G (diskExtension u) z := by
-      rw [show diskExtension u = Subtype.val ∘ diskExtension u' from
-        funext fun y => (hu' _).symm, ← diskMapEnergyDensity_restrictOpen G W]
-      unfold diskMapEnergyDensity
-      rw [hagree _ hzO]
-      rfl
-    have hzO' : diskExtension u z ∈ O := by
-      let q : closedDisk := ⟨z, ball_subset_closedBall hz⟩
-      have hq : diskExtension u z = u q := diskExtension_coe u q
-      rw [hq]
-      exact huO ⟨q, rfl⟩
-    have he2 : diskMapEnergyDensity G (diskExtension u) z ≤
-        2 * diskMapEnergyDensity g (diskExtension u) z := by
-      unfold diskMapEnergyDensity
-      have h1 := hlower _ hzO' (diskMapPartial (diskExtension u) z 1)
-      have h2 := hlower _ hzO' (diskMapPartial (diskExtension u) z Complex.I)
-      linarith
-    have he3 : diskMapEnergyDensity g (diskExtension u) z =
-        riemannianAreaDensity g (diskExtension u) z := by
-      have hc := hu.conformal z hz
-      have hA' : riemannianAreaDensity g (diskExtension u) z =
-          tangentTwoJacobian g (diskMapPartial (diskExtension u) z 1)
-            (diskMapPartial (diskExtension u) z Complex.I) := rfl
-      rw [hA', tangentTwoJacobian_of_conformal g hc.1 hc.2]
-      unfold diskMapEnergyDensity
-      rw [← hc.2]
-      ring
-    rw [he1, ← he3]
-    exact he2
-  have hpw : ∀ z, riemannianAreaDensity g (diskExtension v) z ≤
-      2 * diskMapEnergyDensity Ghat (diskExtension w) z := by
-    intro z
-    rw [hdv]
-    exact (riemannianAreaDensity_val_le W Ghat g two_pos hupper _ z).trans
-      (mul_le_mul_of_nonneg_left (riemannianAreaDensity_le_diskMapEnergyDensity Ghat _ z)
-        (by norm_num))
-  have hiw : IntegrableOn (diskMapEnergyDensity Ghat (diskExtension w)) D :=
-    integrable_diskMapEnergyDensity Ghat hwL
-  have h1 : (∫ z in D ∩ R, diskMapEnergyDensity Ghat (diskExtension u') z) ≤
-      ∫ z in D ∩ R, 2 * riemannianAreaDensity g (diskExtension u) z :=
-    integral_mono_of_nonneg (Eventually.of_forall fun z =>
-      div_nonneg (add_nonneg (metric_inner_self_nonneg _ _ _)
-        (metric_inner_self_nonneg _ _ _)) (by norm_num))
-      ((hiu.mono_set inter_subset_left).const_mul 2) hpu
-  have h3 : (∫ z in D ∩ R, riemannianAreaDensity g (diskExtension v) z) ≤
-      ∫ z in D ∩ R, 2 * diskMapEnergyDensity Ghat (diskExtension w) z :=
-    integral_mono_of_nonneg (Eventually.of_forall fun z => riemannianAreaDensity_nonneg _ _ _)
-      ((hiw.mono_set inter_subset_left).const_mul 2) (Eventually.of_forall hpw)
-  rw [integral_const_mul] at h1 h3
-  linarith
+  have h := local_quasi_minimality_of_metric_comparable (G := G) (g := g)
+    W Ghat (O := O) (a := 2) (b := 2) (by norm_num) (by norm_num)
+    hupper hlower hagree hu huO u' hu' w hwΓ hwL hR hout
+  calc (∫ z in closedBall (0 : ℂ) 1 ∩ R, diskMapEnergyDensity Ghat (diskExtension u') z)
+      ≤ 2 * 2 * ∫ z in closedBall (0 : ℂ) 1 ∩ R,
+          diskMapEnergyDensity Ghat (diskExtension w) z := h
+    _ = 4 * ∫ z in closedBall (0 : ℂ) 1 ∩ R,
+          diskMapEnergyDensity Ghat (diskExtension w) z := by ring
 
 end DifferentialGeometry.Geometry

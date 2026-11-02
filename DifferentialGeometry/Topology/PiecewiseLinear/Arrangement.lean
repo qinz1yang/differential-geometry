@@ -74,16 +74,16 @@ variable {ι : Type*} (l : ι → E →ᵃ[ℝ] ℝ)
 
 def SignLE (σ σ' : ι → SignType) : Prop := ∀ k, σ k = σ' k ∨ σ k = 0
 
-theorem SignLE.refl (σ : ι → SignType) : SignLE σ σ := fun _ => Or.inl rfl
+protected theorem SignLE.refl (σ : ι → SignType) : SignLE σ σ := fun _ => Or.inl rfl
 
-theorem SignLE.trans {σ σ' σ'' : ι → SignType} (h : SignLE σ σ') (h' : SignLE σ' σ'') :
+protected theorem SignLE.trans {σ σ' σ'' : ι → SignType} (h : SignLE σ σ') (h' : SignLE σ' σ'') :
     SignLE σ σ'' := fun k => by
   rcases h k with h1 | h1
   · rw [h1]
     exact h' k
   · exact Or.inr h1
 
-theorem SignLE.antisymm {σ σ' : ι → SignType} (h : SignLE σ σ') (h' : SignLE σ' σ) : σ = σ' := by
+protected theorem SignLE.antisymm {σ σ' : ι → SignType} (h : SignLE σ σ') (h' : SignLE σ' σ) : σ = σ' := by
   funext k
   rcases h k with h1 | h1
   · exact h1

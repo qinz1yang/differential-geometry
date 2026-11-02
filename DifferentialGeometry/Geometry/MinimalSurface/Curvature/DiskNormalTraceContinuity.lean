@@ -3,6 +3,7 @@ import DifferentialGeometry.Geometry.Measure.Area.Positivity
 import DifferentialGeometry.Geometry.Metric.Pullback.Immersion
 import DifferentialGeometry.Geometry.MinimalSurface.Curvature.DiskTensionTrace
 import DifferentialGeometry.Geometry.MinimalSurface.Plateau.DiskTensionSmoothness
+import DifferentialGeometry.Geometry.Submanifold.MeanCurvature
 
 set_option autoImplicit false
 noncomputable section
@@ -88,102 +89,6 @@ theorem continuous_normal_scalar_secondFundamentalForm_disk_trace
           2 * B * g.inner (U q) (ν q) (II (1 : ℂ) Complex.I)) /
         (A * C - B ^ 2)
     Continuous H := by
-  let f : N → M := fun q => U q
-  let gN := g.pullback f hU hi
-  let Q (q : N) : ℂ →L[ℝ] ℂ →L[ℝ] E :=
-    secondFundamentalFormAmbientAt gN g f q
-  let A : N → ℝ := fun q =>
-    g.inner (U q) (diskMapPartial U q 1) (diskMapPartial U q 1)
-  let B : N → ℝ := fun q =>
-    g.inner (U q) (diskMapPartial U q 1) (diskMapPartial U q Complex.I)
-  let C : N → ℝ := fun q =>
-    g.inner (U q) (diskMapPartial U q Complex.I) (diskMapPartial U q Complex.I)
-  let P : ℂ → N → ℝ := fun v q =>
-    g.inner (U q) (ν q) (diskMapCovariantPartial g U q v v)
-  have hUon : ContMDiffOn 𝓘(ℝ, ℂ) 𝓘(ℝ, E) ∞ U (N : Set ℂ) := by
-    intro z hz
-    exact (contMDiffAt_subtype_iff.mp
-      (hU.contMDiffAt (x := (⟨z, hz⟩ : N)))).contMDiffWithinAt
-  have hcoef (v w : ℂ) : Continuous
-      (fun q : N => g.inner (U q) (diskMapPartial U q v) (diskMapPartial U q w)) :=
-    (contDiffOn_diskMapMetricPairing g N.isOpen hUon v w).continuousOn.comp_continuous
-      continuous_subtype_val (fun q => q.property)
-  have hA : Continuous A := hcoef 1 1
-  have hB : Continuous B := hcoef 1 Complex.I
-  have hC : Continuous C := hcoef Complex.I Complex.I
-  have hP (v : ℂ) : Continuous (P v) := by
-    have hpartial := continuous_restricted_diskMapCovariantPartial N g U hU v v
-    have hpair : Continuous
-        (fun q : N => TotalSpace.mk' ℝ (E := Bundle.Trivial M ℝ) (U q)
-          (g.inner (U q) (ν q) (diskMapCovariantPartial g U q v v))) :=
-      Continuous.clm_bundle_apply₂
-        (F₁ := E) (F₂ := E) (F₃ := ℝ)
-        (E₁ := fun x : M => TangentSpace 𝓘(ℝ, E) x)
-        (E₂ := fun x : M => TangentSpace 𝓘(ℝ, E) x)
-        (E₃ := Bundle.Trivial M ℝ) (b := fun q : N => U q)
-        (ψ := fun q => g.inner (U q)) (v := ν)
-        (w := fun q => diskMapCovariantPartial g U q v v)
-        (g.contMDiff.continuous.comp hU.continuous) hν hpartial
-    apply continuous_iff_continuousAt.mpr
-    intro q
-    have h := hpair.continuousAt (x := q)
-    rw [FiberBundle.continuousAt_totalSpace] at h
-    exact h.2
-  have hdf (q : N) :
-      (mfderiv 𝓘(ℝ, ℂ) 𝓘(ℝ, E) f q : ℂ →L[ℝ] E) =
-        mfderiv 𝓘(ℝ, ℂ) 𝓘(ℝ, E) U q :=
-    DifferentialGeometry.mfderiv_restrict_open U N q
-  have hnormalU (q : N) (v : ℂ) :
-      g.inner (U q) (ν q) (mfderiv 𝓘(ℝ, ℂ) 𝓘(ℝ, E) U q v) = 0 :=
-    (congrArg (fun L : ℂ →L[ℝ] E => g.inner (U q) (ν q) (L v)) (hdf q)).symm.trans
-      (hnormal q v)
-  have hdiag (q : N) (v : ℂ) :
-      g.inner (U q) (ν q) (Q q v v) = P v q :=
-    inner_secondFundamentalForm_disk_diagonal_eq_covariantPartial
-      N gN g U hU q (ν q) (hnormalU q) v
-  have hdiagfun (v : ℂ) : (fun q : N => g.inner (U q) (ν q) (Q q v v)) = P v :=
-    funext (fun q => hdiag q v)
-  have hdiagc (v : ℂ) : Continuous (fun q : N => g.inner (U q) (ν q) (Q q v v)) := by
-    rw [hdiagfun v]
-    exact hP v
-  have hpol (q : N) : 2 * g.inner (U q) (ν q) (Q q (1 : ℂ) Complex.I) =
-      P (1 + Complex.I) q - P 1 q - P Complex.I q := by
-    let ℓ : E →L[ℝ] ℝ := g.inner (U q) (ν q)
-    change 2 * ℓ (Q q (1 : ℂ) Complex.I) =
-      P (1 + Complex.I) q - P 1 q - P Complex.I q
-    have hsymm : Q q Complex.I (1 : ℂ) = Q q (1 : ℂ) Complex.I :=
-      secondFundamentalFormAmbientAt_symmetric gN g
-        ((hU.contMDiffAt (x := q)).of_le (by simp)) Complex.I (1 : ℂ)
-    have hQdiag (v : ℂ) : ℓ (Q q v v) = P v q := hdiag q v
-    have h := hQdiag (1 + Complex.I)
-    simp only [map_add, _root_.add_apply, hsymm] at h
-    rw [hQdiag (1 : ℂ), hQdiag Complex.I] at h
-    linarith only [h]
-  have hmixed : (fun q : N => g.inner (U q) (ν q) (Q q (1 : ℂ) Complex.I)) =
-      fun q => (P (1 + Complex.I) q - P 1 q - P Complex.I q) / 2 := by
-    funext q
-    let ℓ : E →L[ℝ] ℝ := g.inner (U q) (ν q)
-    change ℓ (Q q (1 : ℂ) Complex.I) =
-      (P (1 + Complex.I) q - P 1 q - P Complex.I q) / 2
-    have h : 2 * ℓ (Q q (1 : ℂ) Complex.I) =
-        P (1 + Complex.I) q - P 1 q - P Complex.I q := hpol q
-    linarith only [h]
-  have hmixedc : Continuous
-      (fun q : N => g.inner (U q) (ν q) (Q q (1 : ℂ) Complex.I)) := by
-    rw [hmixed]
-    exact (((hP (1 + Complex.I)).sub (hP 1)).sub (hP Complex.I)).div_const 2
-  have hdet (q : N) : 0 < A q * C q - B q ^ 2 := by
-    have hinj : Function.Injective (mfderiv 𝓘(ℝ, ℂ) 𝓘(ℝ, E) U q) := by
-      rw [← hdf q]
-      exact hi q
-    exact Real.sqrt_pos.mp (riemannianAreaDensity_pos_of_injective_mfderiv g hinj)
-  change Continuous (fun q : N =>
-    (C q * g.inner (U q) (ν q) (Q q (1 : ℂ) (1 : ℂ)) +
-        A q * g.inner (U q) (ν q) (Q q Complex.I Complex.I) -
-        2 * B q * g.inner (U q) (ν q) (Q q (1 : ℂ) Complex.I)) /
-      (A q * C q - B q ^ 2))
-  exact (((hC.mul (hdiagc 1)).add (hA.mul (hdiagc Complex.I))).sub
-    ((continuous_const.mul hB).mul hmixedc)).div
-      ((hA.mul hC).sub (hB.pow 2)) (fun q => ne_of_gt (hdet q))
+  exact continuous_meanCurvature_of_continuous_unitNormal N g U hU hi ν hν hnormal
 
 end DifferentialGeometry.Geometry

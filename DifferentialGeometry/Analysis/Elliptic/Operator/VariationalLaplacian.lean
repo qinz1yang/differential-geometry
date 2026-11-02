@@ -27,7 +27,7 @@ private local instance : BorelSpace M := ⟨rfl⟩
 variable [I.Boundaryless] [T2Space M] [CompactSpace M]
 
 theorem resolvent_injective (g : SmoothRiemannianMetric I M) :
-    Function.Injective (resolvent (I := I) (M := M) g) := by
+    Function.Injective (Laplacian.resolvent (I := I) (M := M) g) := by
   rw [injective_iff_map_eq_zero]
   intro f hf
   have h_orth : ∀ v : H1Compl g,
@@ -68,12 +68,12 @@ theorem resolvent_injective (g : SmoothRiemannianMetric I M) :
 
 def laplacianDomain (g : SmoothRiemannianMetric I M) :
     Submodule ℝ (H1Compl g) :=
-  LinearMap.range (resolvent (I := I) (M := M) g).toLinearMap
+  LinearMap.range (Laplacian.resolvent (I := I) (M := M) g).toLinearMap
 
 lemma laplacianDomain_mem_iff (g : SmoothRiemannianMetric I M) {u : H1Compl g} :
     u ∈ laplacianDomain (I := I) (M := M) g ↔
       ∃ f : Lp ℝ 2 (riemannianVolumeMeasure (I := I) (M := M) g),
-        u = resolvent (I := I) (M := M) g f := by
+        u = Laplacian.resolvent (I := I) (M := M) g f := by
   unfold laplacianDomain
   rw [LinearMap.mem_range]
   constructor
@@ -88,7 +88,7 @@ def laplacianDomain.preimage (g : SmoothRiemannianMetric I M)
 @[simp] lemma resolvent_laplacianDomain_preimage_eq
     (g : SmoothRiemannianMetric I M)
     (u : laplacianDomain (I := I) (M := M) g) :
-    resolvent (I := I) (M := M) g
+    Laplacian.resolvent (I := I) (M := M) g
         (laplacianDomain.preimage (I := I) (M := M) g u) =
       (u : H1Compl g) :=
   (Classical.choose_spec ((laplacianDomain_mem_iff (I := I) (M := M) g).mp u.2)).symm
@@ -98,7 +98,7 @@ lemma laplacianDomain_preimage_zero (g : SmoothRiemannianMetric I M) :
         (0 : laplacianDomain (I := I) (M := M) g) = 0 := by
   apply resolvent_injective (I := I) (M := M) g
   rw [resolvent_laplacianDomain_preimage_eq]
-  rw [(resolvent (I := I) (M := M) g).map_zero]
+  rw [(Laplacian.resolvent (I := I) (M := M) g).map_zero]
   rfl
 
 lemma laplacianDomain_preimage_add (g : SmoothRiemannianMetric I M)
@@ -108,7 +108,7 @@ lemma laplacianDomain_preimage_add (g : SmoothRiemannianMetric I M)
       laplacianDomain.preimage (I := I) (M := M) g v := by
   apply resolvent_injective (I := I) (M := M) g
   rw [resolvent_laplacianDomain_preimage_eq]
-  rw [(resolvent (I := I) (M := M) g).map_add]
+  rw [(Laplacian.resolvent (I := I) (M := M) g).map_add]
   rw [resolvent_laplacianDomain_preimage_eq, resolvent_laplacianDomain_preimage_eq]
   rfl
 
@@ -118,7 +118,7 @@ lemma laplacianDomain_preimage_smul (g : SmoothRiemannianMetric I M)
       c • laplacianDomain.preimage (I := I) (M := M) g u := by
   apply resolvent_injective (I := I) (M := M) g
   rw [resolvent_laplacianDomain_preimage_eq]
-  rw [(resolvent (I := I) (M := M) g).map_smul]
+  rw [(Laplacian.resolvent (I := I) (M := M) g).map_smul]
   rw [resolvent_laplacianDomain_preimage_eq]
   rfl
 
@@ -148,13 +148,13 @@ def laplacianOp (g : SmoothRiemannianMetric I M) :
 theorem laplacianOp_resolvent (g : SmoothRiemannianMetric I M)
     (f : Lp ℝ 2 (riemannianVolumeMeasure (I := I) (M := M) g)) :
     laplacianOp (I := I) (M := M) g
-        ⟨resolvent (I := I) (M := M) g f,
+        ⟨Laplacian.resolvent (I := I) (M := M) g f,
           (laplacianDomain_mem_iff (I := I) (M := M) g).mpr ⟨f, rfl⟩⟩ =
-      H1ComplToLp (I := I) (M := M) g (resolvent (I := I) (M := M) g f) - f := by
+      H1ComplToLp (I := I) (M := M) g (Laplacian.resolvent (I := I) (M := M) g f) - f := by
   rw [laplacianOp_apply]
   have h_preimage_eq :
       laplacianDomain.preimage (I := I) (M := M) g
-          ⟨resolvent (I := I) (M := M) g f,
+          ⟨Laplacian.resolvent (I := I) (M := M) g f,
             (laplacianDomain_mem_iff (I := I) (M := M) g).mpr ⟨f, rfl⟩⟩ = f := by
     apply resolvent_injective (I := I) (M := M) g
     rw [resolvent_laplacianDomain_preimage_eq]
@@ -178,12 +178,12 @@ theorem laplacianOp_smoothToH1Compl
   rw [show (⟨smoothToH1Compl (I := I) (M := M) g u,
         smoothToH1Compl_mem_laplacianDomain (I := I) (M := M) u⟩ :
         laplacianDomain (I := I) (M := M) g) =
-      ⟨resolvent (I := I) (M := M) g
+      ⟨Laplacian.resolvent (I := I) (M := M) g
         (smoothToLp (I := I) (M := M) g u.oneSubLapClassical),
         (laplacianDomain_mem_iff (I := I) (M := M) g).mpr
           ⟨smoothToLp (I := I) (M := M) g u.oneSubLapClassical, rfl⟩⟩ from ?_]
   · rw [laplacianOp_resolvent]
-    have h_eq : resolvent (I := I) (M := M) g
+    have h_eq : Laplacian.resolvent (I := I) (M := M) g
           (smoothToLp (I := I) (M := M) g u.oneSubLapClassical) =
         smoothToH1Compl (I := I) (M := M) g u :=
       (smoothToH1Compl_eq_resolvent_oneSubLap (I := I) (M := M) u).symm
@@ -206,7 +206,7 @@ private lemma h1Inner_eq_lpInner_with_preimage
     ⟪(u : H1Compl g), (v : H1Compl g)⟫_ℝ =
       ⟪H1ComplToLp (I := I) (M := M) g (v : H1Compl g),
         laplacianDomain.preimage (I := I) (M := M) g u⟫_ℝ := by
-  have h_u_eq : (u : H1Compl g) = resolvent (I := I) (M := M) g
+  have h_u_eq : (u : H1Compl g) = Laplacian.resolvent (I := I) (M := M) g
       (laplacianDomain.preimage (I := I) (M := M) g u) :=
     (resolvent_laplacianDomain_preimage_eq (I := I) (M := M) g u).symm
   rw [h_u_eq]

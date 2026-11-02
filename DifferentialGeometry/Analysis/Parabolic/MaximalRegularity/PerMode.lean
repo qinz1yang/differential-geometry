@@ -1,0 +1,72 @@
+import DifferentialGeometry.Analysis.Parabolic.MaximalRegularity.PerMode.Basic
+
+noncomputable section
+
+open Set MeasureTheory Filter intervalIntegral
+open scoped Topology
+
+namespace DifferentialGeometry.Analysis.Parabolic.MaximalRegularity
+
+theorem perModeConvolution_hasDerivAt_of_continuousOn
+    (lam : ℝ) {f : ℝ → ℝ} {T t : ℝ}
+    (hf : ContinuousOn f (Set.Icc 0 T)) (ht : t ∈ Set.Ioo (0 : ℝ) T) :
+    HasDerivAt (perModeConvolution lam f) (f t - lam * perModeConvolution lam f t) t := by
+  obtain ⟨ht0, htT⟩ := ht
+  set g : ℝ → ℝ := fun s => Real.exp (lam * s) * f s with hg_def
+  set ψ : ℝ → ℝ := fun t => ∫ s in (0 : ℝ)..t, g s with hψ_def
+  have hg_on : ContinuousOn g (Set.Icc (0 : ℝ) T) :=
+    (Real.continuous_exp.comp (continuous_const.mul continuous_id)).continuousOn.mul hf
+  have hsub : Set.Icc (0 : ℝ) t ⊆ Set.Icc (0 : ℝ) T :=
+    Set.Icc_subset_Icc le_rfl htT.le
+  have hg_int : IntervalIntegrable g MeasureTheory.volume 0 t :=
+    ContinuousOn.intervalIntegrable_of_Icc ht0.le (hg_on.mono hsub)
+  have hg_Ioo : ContinuousOn g (Set.Ioo (0 : ℝ) T) :=
+    hg_on.mono Set.Ioo_subset_Icc_self
+  have ht_Ioo : t ∈ Set.Ioo (0 : ℝ) T := ⟨ht0, htT⟩
+  have hg_meas : StronglyMeasurableAtFilter g (𝓝 t) MeasureTheory.volume :=
+    hg_Ioo.stronglyMeasurableAtFilter isOpen_Ioo t ht_Ioo
+  have hg_at : ContinuousAt g t :=
+    hg_Ioo.continuousAt (isOpen_Ioo.mem_nhds ht_Ioo)
+  have hsplit : (fun s : ℝ => perModeConvolution lam f s)
+      = fun t => Real.exp (-(lam * t)) * ψ t := by
+    funext u
+    rw [perModeConvolution, hψ_def, ← intervalIntegral.integral_const_mul]
+    refine intervalIntegral.integral_congr (fun s _ => ?_)
+    have hk : Real.exp (-(lam * (u - s))) = Real.exp (-(lam * u)) * Real.exp (lam * s) := by
+      rw [← Real.exp_add]; congr 1; ring
+    rw [hk, hg_def, mul_assoc]
+  have hψ_deriv : HasDerivAt ψ (g t) t :=
+    intervalIntegral.integral_hasDerivAt_right hg_int hg_meas hg_at
+  have hpre_deriv : HasDerivAt (fun t => Real.exp (-(lam * t)))
+      (-lam * Real.exp (-(lam * t))) t := by
+    have hbase : HasDerivAt (fun t : ℝ => -(lam * t)) (-lam) t := by
+      have h1 : HasDerivAt (fun t : ℝ => lam * t) lam t := by
+        simpa using (hasDerivAt_id t).const_mul lam
+      change HasDerivAt (-fun t : ℝ => lam * t) (-lam) t
+      exact h1.neg
+    have hexp := hbase.exp
+    simpa [mul_comm] using hexp
+  have hprod : HasDerivAt (fun t => Real.exp (-(lam * t)) * ψ t)
+      (-lam * Real.exp (-(lam * t)) * ψ t
+        + Real.exp (-(lam * t)) * g t) t :=
+    hpre_deriv.mul hψ_deriv
+  have hcancel : Real.exp (-(lam * t)) * Real.exp (lam * t) = 1 := by
+    rw [← Real.exp_add, neg_add_cancel, Real.exp_zero]
+  have hderiv_eq : -lam * Real.exp (-(lam * t)) * ψ t
+        + Real.exp (-(lam * t)) * g t
+      = -lam * (Real.exp (-(lam * t)) * ψ t) + f t := by
+    have hone : Real.exp (-(lam * t)) * g t = f t := by
+      rw [hg_def]; rw [← mul_assoc, hcancel, one_mul]
+    rw [hone]; ring
+  have hval : perModeConvolution lam f t = Real.exp (-(lam * t)) * ψ t :=
+    congrFun hsplit t
+  change HasDerivAt (fun s => perModeConvolution lam f s)
+    (f t - lam * perModeConvolution lam f t) t
+  rw [hsplit, hval]
+  rw [hderiv_eq] at hprod
+  simpa only [sub_eq_add_neg, add_comm, neg_mul] using hprod
+
+
+end DifferentialGeometry.Analysis.Parabolic.MaximalRegularity
+
+end

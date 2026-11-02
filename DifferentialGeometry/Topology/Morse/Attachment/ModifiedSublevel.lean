@@ -2,6 +2,7 @@ import Mathlib.Analysis.SpecialFunctions.SmoothTransition
 import Mathlib.Analysis.Calculus.Deriv.Basic
 import Mathlib.Analysis.InnerProductSpace.Calculus
 import DifferentialGeometry.Topology.Morse.NormalForm.Derivative
+import DifferentialGeometry.Analysis.Calculus.Cutoff.GraphModelProfiles
 
 open scoped Topology BigOperators ContDiff
 
@@ -725,59 +726,23 @@ theorem contDiff_modGamma {δ : ℝ} : ContDiff ℝ (↑(⊤ : ℕ∞) : WithTop
 
 theorem contDiff_modGamma_norm {n k : ℕ} (hk : k ≤ n) (δ : ℝ) (hδ : 0 < δ) :
     ContDiff ℝ (↑(⊤ : ℕ∞) : WithTop ℕ∞) (fun y : MorseModel n => modGamma δ ‖posPart hk y‖) := by
-  let s : Set (MorseModel n) := {y : MorseModel n | ‖posPart hk y‖ < δ / 2}
-  let t : Set (MorseModel n) := {y : MorseModel n | ‖posPart hk y‖ > δ / 4}
-  have hcontPos : Continuous (fun y : MorseModel n => ‖posPart hk y‖) :=
-    continuous_norm.comp (posPartCLM hk).continuous
-  have hs : IsOpen s := isOpen_lt hcontPos continuous_const
-  have ht : IsOpen t := isOpen_lt continuous_const hcontPos
-  have hconstOn : ContDiffOn ℝ (↑(⊤ : ℕ∞) : WithTop ℕ∞)
-      (fun y : MorseModel n => modGamma δ ‖posPart hk y‖) s := by
-    rintro y hy
-    exact (ContDiffAt.contDiffWithinAt (n := (↑(⊤ : ℕ∞) : WithTop ℕ∞)) (x := y)
-      (ContDiffAt.congr_of_eventuallyEq
-        (contDiffAt_const (x := y) (c := (1 : ℝ)))
-        (by
-          filter_upwards [hs.mem_nhds hy] with z hz
-          exact modGamma_one hδ (le_of_lt hz))))
-  have hnormOn : ContDiffOn ℝ (↑(⊤ : ℕ∞) : WithTop ℕ∞) (fun y : MorseModel n => ‖posPart hk y‖) t :=
-    by
-      rintro y hy
-      exact (ContDiffAt.contDiffWithinAt (n := (↑(⊤ : ℕ∞) : WithTop ℕ∞)) (x := y)
-        (ContDiffAt.norm ℝ
-          (ContDiff.contDiffAt (ContinuousLinearMap.contDiff (posPartCLM hk)))
-          (by
-            have hgt : ‖posPart hk y‖ > δ / 4 := hy
-            have hpos : 0 < ‖posPart hk y‖ :=
-              lt_of_lt_of_le (div_pos hδ (by norm_num)) (le_of_lt hgt)
-            exact norm_ne_zero_iff.mp (ne_of_gt hpos))))
-  have hgammaOn : ContDiffOn ℝ (↑(⊤ : ℕ∞) : WithTop ℕ∞)
-      (fun y : MorseModel n => modGamma δ ‖posPart hk y‖) t := by
-    rintro y hy
-    exact (ContDiffAt.contDiffWithinAt (n := (↑(⊤ : ℕ∞) : WithTop ℕ∞)) (x := y) (by
-      have hposAt : ContDiffAt ℝ (↑(⊤ : ℕ∞) : WithTop ℕ∞) (fun z : MorseModel n => posPart hk z) y :=
-        ContDiff.contDiffAt (ContinuousLinearMap.contDiff (posPartCLM hk))
-      have hgt : ‖posPart hk y‖ > δ / 4 := hy
-      have hpos : 0 < ‖posPart hk y‖ :=
-        lt_of_lt_of_le (div_pos hδ (by norm_num)) (le_of_lt hgt)
-      have hnormAt : ContDiffAt ℝ (↑(⊤ : ℕ∞) : WithTop ℕ∞) (fun z : MorseModel n => ‖posPart hk z‖) y :=
-        ContDiffAt.norm ℝ hposAt (norm_ne_zero_iff.mp (ne_of_gt hpos))
-      have hgammaAt : ContDiffAt ℝ (↑(⊤ : ℕ∞) : WithTop ℕ∞) (modGamma δ) (‖posPart hk y‖) :=
-        ContDiff.contDiffAt (contDiff_modGamma (δ := δ))
-      have hcompAt := ContDiffAt.comp y hgammaAt hnormAt
-      simpa [Function.comp_def] using hcompAt))
-  have hst : s ∪ t = Set.univ := by
-    ext y
-    constructor
-    · intro
-      trivial
-    · intro
-      by_cases hlt : ‖posPart hk y‖ < δ / 2
-      · exact Or.inl hlt
-      · have hge : δ / 2 ≤ ‖posPart hk y‖ := le_of_not_gt hlt
-        have hgt : δ / 4 < ‖posPart hk y‖ := by nlinarith [hδ, hge]
-        exact Or.inr hgt
-  exact contDiff_of_contDiffOn_union_of_isOpen hconstOn hgammaOn hst hs ht
+  have hconst : ∀ t ≤ δ / 2, modGamma δ t = modGamma δ 0 := by
+    intro t ht
+    rw [modGamma_one hδ ht, modGamma_one hδ (by positivity)]
+  have hmain : ContDiff ℝ ∞
+      (fun x : EuclideanSpace ℝ (Fin (n - k)) => modGamma δ ‖x‖) :=
+    DifferentialGeometry.Analysis.contDiff_comp_norm_of_eq_const_near_zero
+      (E := EuclideanSpace ℝ (Fin (n - k))) (φ := modGamma δ)
+      (contDiff_modGamma (δ := δ)) (by positivity) hconst
+  have hcomp : ContDiff ℝ ∞
+      (fun y : MorseModel n => modGamma δ ‖(posPartCLM hk) y‖) :=
+    hmain.comp (posPartCLM hk).contDiff
+  have hfun : (fun y : MorseModel n => modGamma δ ‖(posPartCLM hk) y‖) =
+      fun y : MorseModel n => modGamma δ ‖posPart hk y‖ := by
+    funext y
+    change modGamma δ ‖posPart hk y‖ = modGamma δ ‖posPart hk y‖
+    rfl
+  rwa [hfun] at hcomp
 
 theorem contDiff_modifiedNormalForm {n k : ℕ} (hk : k ≤ n) (c ε δ : ℝ) (hδ : 0 < δ) :
     ContDiff ℝ (↑(⊤ : ℕ∞) : WithTop ℕ∞) (modifiedNormalForm hk c ε δ) := by
@@ -1148,7 +1113,7 @@ private lemma negPart_sq_eq_of_mem_frontier {n k : ℕ} (hk : k ≤ n) (ε : ℝ
     {y : MorseModel n} (hy : y ∈ frontier {y : MorseModel n | ‖negPart hk y‖ ^ 2 ≤ 2 * ε}) :
     ‖negPart hk y‖ ^ 2 = 2 * ε :=
   frontier_eq_of_continuous_le (fun y : MorseModel n => ‖negPart hk y‖ ^ 2)
-    ((contDiff_norm_sq ℝ (n := 0)).continuous.comp (continuous_negPart hk)) (2 * ε) hy
+    ((contDiff_norm_sq ℝ (n := 0)).continuous.comp (CellAttachment.continuous_negPart hk)) (2 * ε) hy
 
 private lemma posPart_eq_zero_of_morseNormalForm_eq {n k : ℕ} (hk : k ≤ n) (c ε : ℝ)
     {y : MorseModel n} (hf : morseNormalForm hk c y = c - ε)
@@ -1252,10 +1217,10 @@ private theorem continuousAt_collarRatio {n k : ℕ} (hk : k ≤ n) (ε : ℝ)
       recombine hk (negPart hk z)
         (Real.sqrt ((‖negPart hk z‖ ^ 2 - 2 * ε) / ‖posPart hk z‖ ^ 2) • posPart hk z)) y := by
   have hnum : ContinuousAt (fun z : MorseModel n => ‖negPart hk z‖ ^ 2 - 2 * ε) y :=
-    ((contDiff_norm_sq ℝ (n := 0)).continuous.comp (continuous_negPart hk)).continuousAt.sub
+    ((contDiff_norm_sq ℝ (n := 0)).continuous.comp (CellAttachment.continuous_negPart hk)).continuousAt.sub
       continuousAt_const
   have hden : ContinuousAt (fun z : MorseModel n => ‖posPart hk z‖ ^ 2) y :=
-    ((contDiff_norm_sq ℝ (n := 0)).continuous.comp (continuous_posPart hk)).continuousAt
+    ((contDiff_norm_sq ℝ (n := 0)).continuous.comp (CellAttachment.continuous_posPart hk)).continuousAt
   have hdenne : ‖posPart hk y‖ ^ 2 ≠ 0 :=
     (pow_ne_zero_iff (by norm_num : (2 : ℕ) ≠ 0)).mpr hP
   have hdiv : ContinuousAt (fun z : MorseModel n =>
@@ -1268,12 +1233,12 @@ private theorem continuousAt_collarRatio {n k : ℕ} (hk : k ≤ n) (ε : ℝ)
       Real.sqrt ((‖negPart hk z‖ ^ 2 - 2 * ε) / ‖posPart hk z‖ ^ 2) • posPart hk z) y := by
     have hpair : ContinuousAt (fun z : MorseModel n =>
         (Real.sqrt ((‖negPart hk z‖ ^ 2 - 2 * ε) / ‖posPart hk z‖ ^ 2), posPart hk z)) y :=
-      ContinuousAt.prodMk hsqrt (continuous_posPart hk).continuousAt
+      ContinuousAt.prodMk hsqrt (CellAttachment.continuous_posPart hk).continuousAt
     exact continuous_smul.continuousAt.comp hpair
   have hpair2 : ContinuousAt (fun z : MorseModel n =>
       (negPart hk z,
         Real.sqrt ((‖negPart hk z‖ ^ 2 - 2 * ε) / ‖posPart hk z‖ ^ 2) • posPart hk z)) y :=
-    ContinuousAt.prodMk (continuous_negPart hk).continuousAt hsmul
+    ContinuousAt.prodMk (CellAttachment.continuous_negPart hk).continuousAt hsmul
   exact (continuous_recombine hk).continuousAt.comp hpair2
 
 private theorem continuousOn_collarRatio {n k : ℕ} (hk : k ≤ n) (c ε : ℝ) :
@@ -1310,7 +1275,7 @@ private theorem continuousOn_collarRatio {n k : ℕ} (hk : k ≤ n) (c ε : ℝ)
         (nhdsWithin y S) (nhds 0) := by
       have hcont : ContinuousAt (fun z : MorseModel n => Real.sqrt (‖negPart hk z‖ ^ 2 - 2 * ε)) y := by
         have hnum : ContinuousAt (fun z : MorseModel n => ‖negPart hk z‖ ^ 2 - 2 * ε) y :=
-          ((contDiff_norm_sq ℝ (n := 0)).continuous.comp (continuous_negPart hk)).continuousAt.sub
+          ((contDiff_norm_sq ℝ (n := 0)).continuous.comp (CellAttachment.continuous_negPart hk)).continuousAt.sub
             continuousAt_const
         exact Real.continuous_sqrt.continuousAt.comp hnum
       have hmain : Tendsto (fun z : MorseModel n => Real.sqrt (‖negPart hk z‖ ^ 2 - 2 * ε))
@@ -1334,7 +1299,7 @@ private theorem continuousOn_collarRatio {n k : ℕ} (hk : k ≤ n) (c ε : ℝ)
         (nhdsWithin y S) (nhds (negPart hk y, (0 : EuclideanSpace ℝ (Fin (n - k))))) := by
       have hfst : Tendsto (fun z : MorseModel n => negPart hk z) (nhdsWithin y S)
           (nhds (negPart hk y)) :=
-        (continuous_negPart hk).continuousWithinAt.tendsto
+        (CellAttachment.continuous_negPart hk).continuousWithinAt.tendsto
       exact hfst.prodMk_nhds hvsq
     have hcomp : Tendsto (fun z : MorseModel n =>
         recombine hk (negPart hk z)
@@ -1378,7 +1343,7 @@ theorem continuousOn_modifiedCollarRetraction_sublevel {n k : ℕ} (hk : k ≤ n
           have hNge : 2 * ε ≤ ‖negPart hk y‖ ^ 2 := by
             have hclosed : IsClosed {z : MorseModel n | 2 * ε ≤ ‖negPart hk z‖ ^ 2} :=
               isClosed_le continuous_const
-                ((contDiff_norm_sq ℝ (n := 0)).continuous.comp (continuous_negPart hk))
+                ((contDiff_norm_sq ℝ (n := 0)).continuous.comp (CellAttachment.continuous_negPart hk))
             exact closure_minimal (by intro z hz; exact le_of_lt (lt_of_not_ge hz)) hclosed hy.2
           exact ⟨hNge, hy.1⟩)
     exact hin.mono hge
@@ -1407,10 +1372,10 @@ private theorem continuousAt_collarRatioHomotopy {n k : ℕ} (hk : k ≤ n) (ε 
   have hnum : ContinuousAt (fun q : Set.Icc (0 : ℝ) 1 × MorseModel n =>
       ‖negPart hk q.2‖ ^ 2 - 2 * ε) p :=
     ((contDiff_norm_sq ℝ (n := 0)).continuous.comp
-      ((continuous_negPart hk).comp continuous_snd)).continuousAt.sub continuousAt_const
+      ((CellAttachment.continuous_negPart hk).comp continuous_snd)).continuousAt.sub continuousAt_const
   have hden : ContinuousAt (fun q : Set.Icc (0 : ℝ) 1 × MorseModel n => ‖posPart hk q.2‖ ^ 2) p :=
     ((contDiff_norm_sq ℝ (n := 0)).continuous.comp
-      ((continuous_posPart hk).comp continuous_snd)).continuousAt
+      ((CellAttachment.continuous_posPart hk).comp continuous_snd)).continuousAt
   have hdenne : ‖posPart hk p.2‖ ^ 2 ≠ 0 :=
     (pow_ne_zero_iff (by norm_num : (2 : ℕ) ≠ 0)).mpr hP
   have hdiv : ContinuousAt (fun q : Set.Icc (0 : ℝ) 1 × MorseModel n =>
@@ -1431,13 +1396,13 @@ private theorem continuousAt_collarRatioHomotopy {n k : ℕ} (hk : k ≤ n) (ε 
     have hpair : ContinuousAt (fun q : Set.Icc (0 : ℝ) 1 × MorseModel n =>
         (1 - (q.1 : ℝ) + (q.1 : ℝ) * Real.sqrt ((‖negPart hk q.2‖ ^ 2 - 2 * ε) /
           ‖posPart hk q.2‖ ^ 2), posPart hk q.2)) p :=
-      ContinuousAt.prodMk hcoef ((continuous_posPart hk).comp continuous_snd).continuousAt
+      ContinuousAt.prodMk hcoef ((CellAttachment.continuous_posPart hk).comp continuous_snd).continuousAt
     exact continuous_smul.continuousAt.comp hpair
   have hpair2 : ContinuousAt (fun q : Set.Icc (0 : ℝ) 1 × MorseModel n =>
       (negPart hk q.2,
         (1 - (q.1 : ℝ) + (q.1 : ℝ) * Real.sqrt ((‖negPart hk q.2‖ ^ 2 - 2 * ε) /
           ‖posPart hk q.2‖ ^ 2)) • posPart hk q.2)) p :=
-    ContinuousAt.prodMk ((continuous_negPart hk).comp continuous_snd).continuousAt hsmul
+    ContinuousAt.prodMk ((CellAttachment.continuous_negPart hk).comp continuous_snd).continuousAt hsmul
   exact (continuous_recombine hk).continuousAt.comp hpair2
 
 private theorem continuousOn_collarRatioHomotopy {n k : ℕ} (hk : k ≤ n) (c ε : ℝ) :
@@ -1480,7 +1445,7 @@ private theorem continuousOn_collarRatioHomotopy {n k : ℕ} (hk : k ≤ n) (c �
         have hnum : ContinuousAt (fun q : Set.Icc (0 : ℝ) 1 × MorseModel n =>
             ‖negPart hk q.2‖ ^ 2 - 2 * ε) p :=
           ((contDiff_norm_sq ℝ (n := 0)).continuous.comp
-            ((continuous_negPart hk).comp continuous_snd)).continuousAt.sub continuousAt_const
+            ((CellAttachment.continuous_negPart hk).comp continuous_snd)).continuousAt.sub continuousAt_const
         exact Real.continuous_sqrt.continuousAt.comp hnum
       have hmain : Tendsto (fun q : Set.Icc (0 : ℝ) 1 × MorseModel n =>
           Real.sqrt (‖negPart hk q.2‖ ^ 2 - 2 * ε)) (nhds p) (nhds 0) := by
@@ -1499,12 +1464,12 @@ private theorem continuousOn_collarRatioHomotopy {n k : ℕ} (hk : k ≤ n) (c �
       exact (tendsto_zero_iff_norm_tendsto_zero).2 hsqueeze
     have hfst : Tendsto (fun q : Set.Icc (0 : ℝ) 1 × MorseModel n => negPart hk q.2)
         (nhdsWithin p P) (nhds (negPart hk p.2)) :=
-      ((continuous_negPart hk).comp continuous_snd).continuousWithinAt.tendsto
+      ((CellAttachment.continuous_negPart hk).comp continuous_snd).continuousWithinAt.tendsto
     have ht0c : ContinuousAt (fun q : Set.Icc (0 : ℝ) 1 × MorseModel n => (q.1 : ℝ)) p :=
       (continuous_subtype_val.comp continuous_fst).continuousAt
     have hpos : Tendsto (fun q : Set.Icc (0 : ℝ) 1 × MorseModel n => posPart hk q.2)
         (nhdsWithin p P) (nhds (posPart hk p.2)) :=
-      ((continuous_posPart hk).comp continuous_snd).continuousWithinAt.tendsto
+      ((CellAttachment.continuous_posPart hk).comp continuous_snd).continuousWithinAt.tendsto
     have hpart1 : Tendsto (fun q : Set.Icc (0 : ℝ) 1 × MorseModel n =>
         (1 - (q.1 : ℝ)) • posPart hk q.2)
         (nhdsWithin p P) (nhds ((1 - (p.1 : ℝ)) • posPart hk p.2)) := by
@@ -1594,9 +1559,9 @@ theorem continuousOn_modifiedCollarHomotopy_sublevel {n k : ℕ} (hk : k ≤ n)
       continuous_const.sub (continuous_subtype_val.comp continuous_fst)
     have hsmul : Continuous (fun p : Set.Icc (0 : ℝ) 1 × MorseModel n =>
         (1 - (p.1 : ℝ)) • posPart hk p.2) :=
-      continuous_smul.comp (ht.prodMk ((continuous_posPart hk).comp continuous_snd))
+      continuous_smul.comp (ht.prodMk ((CellAttachment.continuous_posPart hk).comp continuous_snd))
     exact continuous_recombine hk |>.comp
-      (((continuous_negPart hk).comp continuous_snd).prodMk hsmul)
+      (((CellAttachment.continuous_negPart hk).comp continuous_snd).prodMk hsmul)
   have hinnerOn : ContinuousOn inner (P ∩ closure {p | ¬(morseNormalForm hk c p.2 ≤ c - ε)}) := by
     have hge : P ∩ closure {p | ¬(morseNormalForm hk c p.2 ≤ c - ε)} ⊆
         Set.univ ×ˢ {y : MorseModel n | c - ε ≤ morseNormalForm hk c y} := by
@@ -1612,7 +1577,7 @@ theorem continuousOn_modifiedCollarHomotopy_sublevel {n k : ℕ} (hk : k ≤ n)
         have hEq := frontier_eq_of_continuous_le
           (fun q : Set.Icc (0 : ℝ) 1 × MorseModel n => ‖negPart hk q.2‖ ^ 2)
           ((contDiff_norm_sq ℝ (n := 0)).continuous.comp
-            ((continuous_negPart hk).comp continuous_snd)) (2 * ε) hp.2
+            ((CellAttachment.continuous_negPart hk).comp continuous_snd)) (2 * ε) hp.2
         have hEq' : ‖negPart hk p.2‖ ^ 2 = 2 * ε := by simpa using hEq
         congr 1
         rw [hEq']
@@ -1625,7 +1590,7 @@ theorem continuousOn_modifiedCollarHomotopy_sublevel {n k : ℕ} (hk : k ≤ n)
                 2 * ε ≤ ‖negPart hk a.2‖ ^ 2} :=
               isClosed_le continuous_const
                 ((contDiff_norm_sq ℝ (n := 0)).continuous.comp
-                  ((continuous_negPart hk).comp continuous_snd))
+                  ((CellAttachment.continuous_negPart hk).comp continuous_snd))
             have hsub : {a : Set.Icc (0 : ℝ) 1 × MorseModel n |
                 ¬‖negPart hk a.2‖ ^ 2 ≤ 2 * ε} ⊆
                 {a : Set.Icc (0 : ℝ) 1 × MorseModel n | 2 * ε ≤ ‖negPart hk a.2‖ ^ 2} := by

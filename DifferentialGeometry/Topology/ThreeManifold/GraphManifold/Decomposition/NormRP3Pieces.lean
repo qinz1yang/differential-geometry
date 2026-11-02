@@ -743,11 +743,13 @@ theorem mem_range_pushedMap_iff {x : W.Carrier} :
     rw [pushHeight_map] at hle
     have hn : f q ∉ c '' Metric.ball 0 (1 + η) := fun h =>
       absurd ((chartRadius_lt_iff hc (by linarith only [hη4])).mpr h) (not_lt.mpr hle)
-    obtain ⟨y', hy', hpy⟩ := exists_chartPush_eq hc hη.le hn
+    obtain ⟨y', hy', hpy⟩ :=
+      DifferentialGeometry.Topology.Manifold.exists_chartPush_eq (n := 2) hc hη.le hn
     obtain ⟨q', rfl⟩ := mem_range_of_not_mem hr hy'
+    have hpy' : chartPush c η (f q') = f q := hpy
     refine ⟨q', ?_⟩
     unfold pushedMap
-    rw [hpy, transfer_apply hf]
+    rw [hpy', transfer_apply hf]
 
 include hf hc hr in
 theorem image_boundary_pushedMap :
@@ -760,7 +762,11 @@ theorem image_boundary_pushedMap :
   have hz : ∀ w : EuclideanSpace ℝ (Fin 3), ‖w‖ = 1 →
       chartPush c η (c w) = c ((1 + η) • w) := by
     intro w hw
-    rw [chartPush_chart hc η (by linarith only [hw]), radialPush_of_norm_eq_one η hw]
+    rw [show chartPush c η (c w) = c (radialPush η w) from
+      DifferentialGeometry.Topology.Manifold.chartPush_chart (n := 2) hc η
+        (by linarith only [hw])]
+    rw [show radialPush η w = (1 + η) • w from
+      DifferentialGeometry.Topology.Manifold.radialPush_of_norm_eq_one (n := 2) η hw]
   have hs1 : ∀ z : ClosureSphere.{u}, pushShellRadial η (z.down, iccOne) =
       (1 + η) • (z.down : EuclideanSpace ℝ (Fin 3)) := by
     intro z

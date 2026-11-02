@@ -123,6 +123,7 @@ import Mathlib.Topology.Order.IsLocallyClosed
 import Mathlib.Topology.Sheaves.EtaleSpace
 import Mathlib.Topology.UniformSpace.Ascoli
 import Mathlib.Topology.UniformSpace.OfCompactT2
+import DifferentialGeometry.Analysis.LinearAlgebra.Orientation
 
 set_option autoImplicit false
 
@@ -621,27 +622,61 @@ theorem torusMonodromyNormalReflection_map
   rw [LinearMap.det_smul, LinearMap.det_id]
   norm_num
 
+
+private theorem torusMonodromyIntervalReflection_preservesOrientation_opposite
+    (OI : ManifoldOrientation (𝓡∂ 1) unitInterval 1)
+    (hOI : ∀ s, Orientation.map (Fin 1)
+      (DifferentialGeometry.Manifold.Interval.tangentCoordinateIcc s).toLinearEquiv
+      (OI.orientation s) = realLineOrientation.orientation s.val) :
+    torusMonodromyIntervalReflection.preservesOrientation OI OI.opposite := by
+  intro s
+  rw [ManifoldOrientation.opposite_orientation]
+  let Ts := (DifferentialGeometry.Manifold.Interval.tangentCoordinateIcc s).toLinearEquiv
+  let Tt := (DifferentialGeometry.Manifold.Interval.tangentCoordinateIcc
+    (torusMonodromyIntervalReflection s)).toLinearEquiv
+  apply (Orientation.map (Fin 1) Tt).injective
+  have hcomp : (torusMonodromyIntervalReflection.mfderivToContinuousLinearEquiv
+      (by simp) s).toLinearEquiv.trans Tt = Ts.trans (LinearEquiv.neg ℝ) := by
+    apply LinearEquiv.ext
+    intro v
+    change Tt (mfderiv (𝓡∂ 1) (𝓡∂ 1) torusMonodromyIntervalReflection s v) = -Ts v
+    exact torusMonodromyIntervalReflection_tangent s v
+  have hcard : Fintype.card (Fin 1) = Module.finrank ℝ (TangentSpace (𝓡∂ 1) s) := by
+    rw [Fintype.card_fin]
+    change 1 = Module.finrank ℝ (EuclideanSpace ℝ (Fin 1))
+    simp
+  have hodd : Odd (Module.finrank ℝ (TangentSpace (𝓡∂ 1) s)) := by
+    rw [← hcard]
+    norm_num
+  rw [← orientation_map_trans_fin
+      (e := (torusMonodromyIntervalReflection.mfderivToContinuousLinearEquiv
+        (by simp) s).toLinearEquiv) (f := Tt) (o := OI.orientation s), hcomp,
+    orientation_map_trans_fin (e := Ts) (f := LinearEquiv.neg ℝ)
+      (o := OI.orientation s)]
+  rw [Orientation.map_negLinearEquiv_of_odd (Orientation.map (Fin 1) Ts (OI.orientation s))
+    (by simp : Fintype.card (Fin 1) = Module.finrank ℝ ℝ)
+    (by norm_num : Odd (Module.finrank ℝ ℝ))]
+  rw [hOI s, Orientation.map_neg, hOI (torusMonodromyIntervalReflection s)]
+  rfl
+
 theorem torusMonodromyCylinderReflection_reversing
     (O : ManifoldOrientation torusMonodromyCylinderModel (Torus × unitInterval) 3) :
     torusMonodromyCylinderReflection.preservesOrientation O.opposite O := by
-  rcases preservesOrientation_or_opposite torusMonodromyCylinderReflection O O with h | h
-  · let p : Torus × unitInterval := ((1, 1), torusMonodromyMidpoint)
-    have hfix : torusMonodromyCylinderReflection p = p :=
-      Prod.ext rfl torusMonodromyIntervalReflection_midpoint
-    have he : (torusMonodromyCylinderReflection.mfderivToContinuousLinearEquiv
-        (by simp) p).toLinearEquiv = torusMonodromyNormalReflection := by
-      ext v
-      change mfderiv torusMonodromyCylinderModel torusMonodromyCylinderModel
-        (Prod.map id torusMonodromyIntervalReflection) p v = _
-      rw [mfderiv_prodMap mdifferentiableAt_id
-        (torusMonodromyIntervalReflection.contMDiff.mdifferentiableAt (by simp)), mfderiv_id]
-      rw [torusMonodromyIntervalReflection_midpoint_derivative]
-      rfl
-    have hh := h p
-    erw [he, hfix, torusMonodromyNormalReflection_map] at hh
-    exact False.elim (Module.Ray.ne_neg_self (O.orientation p) hh.symm)
-  · exact h
-
+  obtain ⟨OI, hOI⟩ := exists_torusMonodromyIntervalOrientation
+  let R := productOrientation torusModel (𝓡∂ 1) (by norm_num) le_rfl
+    productTorusOrientation OI
+  have hR : torusMonodromyCylinderReflection.preservesOrientation R R.opposite :=
+    Diffeomorph.prodCongr_preservesOrientation_opposite (by norm_num) le_rfl
+      (Diffeomorph.refl torusModel Torus ∞) torusMonodromyIntervalReflection
+      (Diffeomorph.preservesOrientation_refl productTorusOrientation)
+      (torusMonodromyIntervalReflection_preservesOrientation_opposite OI hOI)
+  rcases manifoldOrientation_eq_or_opposite_productOrientation (I := torusModel)
+    (J := 𝓡∂ 1) (hm := by norm_num) (hn := le_rfl)
+    productTorusOrientation OI O with hO | hO
+  · rw [hO]
+    simpa using Diffeomorph.preservesOrientation_opposite hR
+  · rw [hO]
+    simpa using hR
 def torusMonodromyCylinderExchange (f : Torus ≃ₘ⟮torusModel, torusModel⟯ Torus) :
     (Torus × unitInterval) ≃ₘ⟮torusMonodromyCylinderModel,
       torusMonodromyCylinderModel⟯ (Torus × unitInterval) :=

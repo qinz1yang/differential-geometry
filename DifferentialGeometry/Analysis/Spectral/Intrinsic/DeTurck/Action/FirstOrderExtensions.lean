@@ -335,7 +335,7 @@ private theorem firstOrderCoefficientAction_sub
   simp only [firstOrderCoefficientAction, operatorFieldApplication_sub_left]
   module
 
-private theorem firstOrderActionThirdToSecondOrder_apply_ccTensorToHs
+theorem firstOrderActionThirdToSecondOrder_apply_ccTensorToHs
     (hDim : Module.finrank ℝ E = 3)
     (g : SmoothRiemannianMetric I M)
     (C₀ : SmoothCcTensor g 2 2) (C₁ : SmoothCcTensor g 3 2)

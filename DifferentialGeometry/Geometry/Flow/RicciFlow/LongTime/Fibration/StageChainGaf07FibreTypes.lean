@@ -3,6 +3,7 @@ import DifferentialGeometry.Geometry.Fibration.StageChainEGaf07Circle
 import DifferentialGeometry.Geometry.Fibration.StageChainGaf07LevelSlim
 import DifferentialGeometry.Geometry.Fibration.StageChainGaf07FibreTypes
 import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Collapse.LocalExport.SlimFibreStandardTypeGaf07
+import DifferentialGeometry.Topology.Manifold.SubmersionFiber
 
 set_option autoImplicit false
 
@@ -155,23 +156,11 @@ theorem slim_level_standard (C : Gaf02Chain P Kj Ξ Γ S eg c cw) (hc : c 2 < 1 
   have hh1 := contMDiff_familySlice hh 1
   have hreg1 := hreg 1 (right_mem_Icc.mpr zero_le_one)
   let _ := regularFiberChartedSpace (fun y => h (y, 1)) a'.1 hh1 hreg1
-  have hinc := contMDiff_regularFiberInclusion (fun y => h (y, 1)) a'.1 hh1 hreg1
   let ι := (Subtype.val : U → X) ∘
     (Subtype.val : {y // h (y, 1) = a'.1} → _)
-  have hι : ContMDiff 𝓘(ℝ, Fin (Module.finrank ℝ E3 - Module.finrank ℝ ℝ) → ℝ) 𝓘(ℝ, E3) ∞ ι :=
-    (contMDiff_subtype_val (I := 𝓘(ℝ, E3))).comp hinc
-  have hemb : Topology.IsEmbedding ι :=
-    Topology.IsEmbedding.subtypeVal.comp Topology.IsEmbedding.subtypeVal
-  have hinj : ∀ y : {y // h (y, 1) = a'.1}, Injective (mfderiv
-      𝓘(ℝ, Fin (Module.finrank ℝ E3 - Module.finrank ℝ ℝ) → ℝ) 𝓘(ℝ, E3) ι y) := by
-    intro y
-    have hFd := (hinc y).mdifferentiableAt (by simp)
-    have h2 := (DifferentialGeometry.hasMFDerivAt_subtype_val (I := 𝓘(ℝ, E3)) _ y.1).comp y
-      hFd.hasMFDerivAt
-    rw [h2.mfderiv]
-    have hi := mfderiv_regularFiberInclusion_injective (fun y => h (y, 1)) a'.1 hh1 hreg1 y
-    intro u v huv
-    exact hi huv
+  have hemb : IsSmoothEmbedding
+      𝓘(ℝ, Fin (Module.finrank ℝ E3 - Module.finrank ℝ ℝ) → ℝ) 𝓘(ℝ, E3) ∞ ι :=
+    isSmoothEmbedding_regularFiberInclusion U (fun y => h (y, 1)) a'.1 hh1 hreg1
   have hrange : range ι =
       {p | p ∈ Yi ∧ gi p = a} := by
     ext x
@@ -190,9 +179,11 @@ theorem slim_level_standard (C : Gaf02Chain P Kj Ξ Γ S eg c cw) (hc : c 2 < 1 
       simp only [h, sub_self, zero_smul, one_smul, zero_add]
       exact hxa
   rcases key with ⟨⟨d⟩⟩ | ⟨⟨d⟩⟩
-  · obtain ⟨h1, h2⟩ := isSmoothEmbedding_comp_diffeomorph_symm _ hι hemb hinj d
+  · obtain ⟨h1, h2⟩ := isSmoothEmbedding_comp_diffeomorph_symm _ hemb.contMDiff hemb.isEmbedding
+      (fun y => hemb.isImmersion.mfderiv_injective (by simp) y) d
     exact Or.inl ⟨_, h1, h2.trans hrange⟩
-  · obtain ⟨h1, h2⟩ := isSmoothEmbedding_comp_diffeomorph_symm _ hι hemb hinj d
+  · obtain ⟨h1, h2⟩ := isSmoothEmbedding_comp_diffeomorph_symm _ hemb.contMDiff hemb.isEmbedding
+      (fun y => hemb.isImmersion.mfderiv_injective (by simp) y) d
     exact Or.inr ⟨_, h1, h2.trans hrange⟩
 
 end Gaf02Chain

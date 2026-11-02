@@ -2,8 +2,10 @@ import Mathlib.Analysis.Calculus.MeanValue
 import Mathlib.Topology.Order.Monotone
 import Mathlib.Topology.Order.LiminfLimsup
 import Mathlib.Topology.Instances.EReal.Lemmas
+import Mathlib.Analysis.ODE.Gronwall
+import Mathlib.MeasureTheory.Integral.IntervalIntegral.FundThmCalculus
 
-open Set Filter
+open Set Filter MeasureTheory
 open scoped Topology
 
 namespace DifferentialGeometry.RicciFlow.Extinction.Families
@@ -281,3 +283,451 @@ theorem upperRightDiniLE_add
 end
 
 end DifferentialGeometry.RicciFlow.Extinction.Families
+
+namespace DifferentialGeometry.Analysis
+
+open DifferentialGeometry.RicciFlow.Extinction.Families
+
+theorem upperRightDiniLE_of_sub_le_integral {f G : ℝ → ℝ} {t : ℝ}
+    (hG : ContinuousWithinAt G (Ici t) t)
+    (hGnear : ∀ᶠ s in 𝓝[>] t, ContinuousAt G s)
+    (h : ∀ ε : ℝ, ε > 0 → ∃ δ > 0, ∀ h' ∈ Ioo (0 : ℝ) δ,
+      f (t + h') - f t ≤ ∫ v in t..t + h', G v) :
+    UpperRightDiniLE f t (G t) := by
+  rw [upperRightDiniLE_iff_increment (by linarith : t < t + 1)]
+  intro ε hε
+  obtain ⟨δ₁, hδ₁pos, hδ₁⟩ := Metric.continuousWithinAt_iff.mp hG (ε / 2) (by linarith)
+  rw [eventually_nhdsWithin_iff] at hGnear
+  obtain ⟨δ₀, hδ₀pos, hδ₀⟩ := Metric.mem_nhds_iff.mp hGnear
+  obtain ⟨δ₂, hδ₂pos, hδ₂⟩ := h (ε / 2) (by linarith)
+  set δ : ℝ := min (min δ₀ (min δ₁ δ₂)) 1 with hδ
+  have hδpos : 0 < δ := lt_min (lt_min hδ₀pos (lt_min hδ₁pos hδ₂pos)) one_pos
+  have hδ₀le : δ ≤ δ₀ := le_trans (min_le_left _ _) (min_le_left _ _)
+  have hδ₁le : δ ≤ δ₁ := le_trans (min_le_left _ _) (le_trans (min_le_right _ _) (min_le_left _ _))
+  have hδ₂le : δ ≤ δ₂ := le_trans (min_le_left _ _) (le_trans (min_le_right _ _) (min_le_right _ _))
+  filter_upwards [Ioo_mem_nhdsGT hδpos] with h' hh'
+  intro hle
+  have hh'0 : 0 < h' := hh'.1
+  have hcont : ContinuousOn G (Icc t (t + h')) := by
+    intro v hv
+    by_cases hvt : v = t
+    · subst hvt
+      exact hG.mono (fun x hx => hx.1)
+    · have hvt' : t < v := lt_of_le_of_ne hv.1 (Ne.symm hvt)
+      have hvδ : v - t < δ₀ := by linarith [hv.2, hh'.2, hδ₀le]
+      have hvball : v ∈ Metric.ball t δ₀ := by
+        rw [Metric.mem_ball, Real.dist_eq, abs_of_pos (sub_pos.mpr hvt')]
+        exact hvδ
+      exact ((hδ₀ hvball) (show v ∈ Ioi t from hvt')).continuousWithinAt
+  have hbound : ∀ v ∈ Icc t (t + h'), G v ≤ G t + ε / 2 := by
+    intro v hv
+    by_cases hvt : v = t
+    · subst hvt
+      linarith
+    · have hvt' : t < v := lt_of_le_of_ne hv.1 (Ne.symm hvt)
+      have hvδ : v - t < δ₁ := by linarith [hv.2, hh'.2, hδ₁le]
+      have hdist : dist v t < δ₁ := by
+        rw [Real.dist_eq, abs_of_nonneg (sub_nonneg.mpr hvt'.le)]
+        exact hvδ
+      have hc := hδ₁ (show v ∈ Ici t from hvt'.le) hdist
+      linarith [(abs_lt.mp hc).2]
+  have hmono : (∫ v in t..t + h', G v) ≤ ∫ v in t..t + h', (fun _ : ℝ => G t + ε / 2) v := by
+    apply intervalIntegral.integral_mono_on (a := t) (b := t + h')
+      (by linarith : t ≤ t + h')
+    · have hcont' : ContinuousOn G (uIcc t (t + h')) := by
+        simpa only [uIcc_of_le (by linarith : t ≤ t + h')] using hcont
+      exact hcont'.intervalIntegrable
+    · exact intervalIntegrable_const
+    · exact hbound
+  have hconst : (∫ v in t..t + h', (fun _ : ℝ => G t + ε / 2) v) = h' * (G t + ε / 2) := by
+    rw [intervalIntegral.integral_const, smul_eq_mul]
+    ring
+  have hle' : f (t + h') - f t ≤ h' * (G t + ε / 2) := by
+    have h2 := hδ₂ h' ⟨hh'.1, lt_of_lt_of_le hh'.2 hδ₂le⟩
+    linarith
+  have hdiv : (f (t + h') - f t) / h' ≤ G t + ε / 2 := by
+    rw [div_le_iff₀ hh'0]
+    linarith
+  linarith
+
+end DifferentialGeometry.Analysis
+
+namespace DifferentialGeometry.Analysis
+
+open DifferentialGeometry.RicciFlow.Extinction.Families
+
+theorem upperRightDiniLE_const_iff {A x d : ℝ} :
+    UpperRightDiniLE (fun _ : ℝ => A) x d ↔ 0 ≤ d := by
+  constructor
+  · intro h
+    by_contra hlt
+    simp only [not_le] at hlt
+    have hε : 0 < -d / 2 := by linarith
+    obtain ⟨y, hy⟩ := (h (-d / 2) hε).exists
+    rw [slope_def_field, sub_self, zero_div] at hy
+    linarith
+  · intro hd ε hε
+    filter_upwards with y
+    rw [slope_def_field, sub_self, zero_div]
+    linarith
+
+theorem exists_upperRightDiniLE_not_le_liminf :
+    ∃ W : ℝ → ℝ, UpperRightDiniLE W 1 0 ∧
+      ¬ ((W 1 : ℝ) : EReal) ≤ liminf (fun s => ((W s : ℝ) : EReal)) (𝓝[<] 1) := by
+  refine ⟨fun t => if (1 : ℝ) ≤ t then 1 else 0, ?_, ?_⟩
+  · intro ε hε
+    filter_upwards [self_mem_nhdsWithin] with y hy
+    have h0 : (if (1 : ℝ) ≤ y then (1 : ℝ) else 0) = 1 := ite_eq_left (le_of_lt hy)
+    have h1 : (if (1 : ℝ) ≤ (1 : ℝ) then (1 : ℝ) else 0) = 1 := ite_eq_left le_rfl
+    rw [slope_def_field, h0, h1, sub_self, zero_div]
+    linarith
+  · intro hj
+    have hconst : (fun s : ℝ => (((fun t : ℝ => if (1 : ℝ) ≤ t then (1 : ℝ) else 0) s
+        : ℝ) : EReal)) =ᶠ[𝓝[<] (1 : ℝ)] fun _ => (((0 : ℝ)) : EReal) := by
+      filter_upwards [Ioo_mem_nhdsLT (by norm_num : (0 : ℝ) < 1)] with s hs
+      have hs1 : ¬ ((1 : ℝ) ≤ s) := not_le.mpr hs.2
+      simp [hs1]
+    rw [Filter.liminf_congr hconst, liminf_const] at hj
+    have h1 : (((fun t : ℝ => if (1 : ℝ) ≤ t then (1 : ℝ) else 0) 1 : ℝ) : EReal) =
+        (((1 : ℝ)) : EReal) := by simp
+    rw [h1, EReal.coe_le_coe_iff] at hj
+    norm_num at hj
+
+theorem exists_le_liminf_not_upperRightDiniLE :
+    ∃ W : ℝ → ℝ, (((W 1 : ℝ)) : EReal) ≤
+        liminf (fun s : ℝ => ((W s : ℝ) : EReal)) (𝓝[<] (1 : ℝ)) ∧
+      ¬ UpperRightDiniLE W 1 0 := by
+  refine ⟨fun t : ℝ => t, ?_, ?_⟩
+  · have h : Tendsto (fun s : ℝ => ((s : ℝ) : EReal)) (𝓝[<] (1 : ℝ))
+        (𝓝 (((1 : ℝ)) : EReal)) :=
+      EReal.tendsto_coe.mpr ((continuous_id.tendsto (1 : ℝ)).mono_left nhdsWithin_le_nhds)
+    rw [h.liminf_eq]
+  · intro hd
+    obtain ⟨y, hy, hygt⟩ := ((hd (1 / 2) (by norm_num)).and self_mem_nhdsWithin).exists
+    have hyne : y ≠ 1 := ne_of_gt hygt
+    have hslope : slope (fun t : ℝ => t) 1 y = 1 := by
+      rw [slope_def_field]
+      exact div_self (sub_ne_zero.mpr hyne)
+    rw [hslope] at hy
+    norm_num at hy
+
+end DifferentialGeometry.Analysis
+
+namespace DifferentialGeometry.Analysis
+
+open DifferentialGeometry.RicciFlow.Extinction.Families
+
+theorem upperRightDiniLE_of_incrementBound {V W : ℝ → ℝ} {t m c : ℝ} (hc : 0 < c) (ht0 : 0 ≤ t)
+    (hVW : V =ᶠ[𝓝[>] t] W) (hVt : V t = W t) (hWt : 0 ≤ W t)
+    (hm : -3 / (4 * (t + c)) ≤ m)
+    (hbound : ∀ ε > 0, ∃ δ > 0, ∀ h ∈ Ioo (0 : ℝ) δ,
+      (W (t + h) - W t) / h ≤ -2 * Real.pi - m * W t + ε) :
+    UpperRightDiniLE V t (-2 * Real.pi + 3 * V t / (4 * (t + c))) := by
+  have htc : 0 < 4 * (t + c) := by linarith
+  have hmul : -m * W t ≤ 3 * V t / (4 * (t + c)) := by
+    have h1 : -W t * m ≤ -W t * (-3 / (4 * (t + c))) :=
+      mul_le_mul_of_nonpos_left hm (neg_nonpos.mpr hWt)
+    have h2 : -W t * (-3 / (4 * (t + c))) = 3 * W t / (4 * (t + c)) := by
+      field_simp
+    rw [h2] at h1
+    rw [hVt]
+    linarith
+  intro ε hε
+  obtain ⟨δ, hδpos, hb⟩ := hbound (ε / 2) (by linarith)
+  filter_upwards [hVW, Ioo_mem_nhdsGT (show t < t + δ by linarith)] with y hVy hy
+  obtain ⟨hy1, hy2⟩ := hy
+  have hsub : y - t ∈ Ioo (0 : ℝ) δ := ⟨by linarith, by linarith⟩
+  have hstep := hb (y - t) hsub
+  have hyt2 : t + (y - t) = y := by ring
+  rw [hyt2] at hstep
+  have hslope : slope V t y = (W y - W t) / (y - t) := by
+    rw [slope_def_field, hVy, hVt]
+  rw [hslope]
+  linarith
+
+end DifferentialGeometry.Analysis
+
+namespace DifferentialGeometry.Analysis.Calculus
+
+theorem upperRightDiniSlopeBound_linear {H c t : ℝ} (hc : 0 < c)
+    (hcpi : 2 * Real.pi ≤ c) (ht : t ∈ Icc (0 : ℝ) H) :
+    ∃ m : ℝ, -3 / (4 * (t + c)) ≤ m ∧
+      ∀ ε > 0, ∃ δ > 0, ∀ h ∈ Ioo (0 : ℝ) δ,
+        (c * (H - (t + h)) - c * (H - t)) / h ≤
+          -2 * Real.pi - m * (c * (H - t)) + ε := by
+  refine ⟨-3 / (4 * (t + c)), le_rfl, ?_⟩
+  intro ε hε
+  refine ⟨1, one_pos, ?_⟩
+  intro h hh
+  have hslope : (c * (H - (t + h)) - c * (H - t)) / h = -c := by
+    field_simp [ne_of_gt hh.1]
+    ring
+  rw [hslope]
+  have hden : 0 < 4 * (t + c) := by linarith [ht.1, hc]
+  have hm : -3 / (4 * (t + c)) ≤ 0 :=
+    div_nonpos_of_nonpos_of_nonneg (by norm_num) hden.le
+  have hprod : 0 ≤ -(-3 / (4 * (t + c))) * (c * (H - t)) :=
+    mul_nonneg (neg_nonneg.mpr hm) (mul_nonneg hc.le (by linarith [ht.2]))
+  linarith [hε, hcpi, hprod]
+
+end DifferentialGeometry.Analysis.Calculus
+
+namespace DifferentialGeometry.Analysis
+
+open DifferentialGeometry.RicciFlow.Extinction.Families
+
+private theorem integral_slope_ge {g : ℝ → ℝ} {a b x : ℝ} (hg : ContinuousOn g (Icc a b))
+    (hx : x ∈ Icc a b) (hxb : x < b) {ε : ℝ} (hε : 0 < ε) :
+    ∃ δ > 0, ∀ h ∈ Ioo (0 : ℝ) δ, x + h ≤ b →
+      g x - ε ≤ h⁻¹ * ∫ y in x..(x + h), g y := by
+  obtain ⟨δ, hδpos, hδ⟩ := (Metric.continuousWithinAt_iff.mp (hg x hx)) ε hε
+  refine ⟨min δ (b - x), lt_min hδpos (sub_pos.mpr hxb), ?_⟩
+  intro h hh hB
+  have hh0 : 0 < h := hh.1
+  have hδ₁ : h < δ := lt_of_lt_of_le hh.2 (min_le_left _ _)
+  have hz : x + h ≤ b := by linarith [lt_of_lt_of_le hh.2 (min_le_right _ _)]
+  have hxle : x ≤ x + h := by linarith
+  have hsub : Icc x (x + h) ⊆ Icc a b := by
+    intro y hy
+    exact ⟨le_trans hx.1 hy.1, le_trans hy.2 hz⟩
+  have hgi : IntervalIntegrable g volume x (x + h) := by
+    have hcont : ContinuousOn g (uIcc x (x + h)) := by
+      rw [uIcc_of_le hxle]
+      exact hg.mono hsub
+    exact hcont.intervalIntegrable
+  have hci : IntervalIntegrable (fun _ : ℝ => g x - ε) volume x (x + h) := intervalIntegrable_const
+  have hle : ∀ y ∈ Icc x (x + h), g x - ε ≤ g y := by
+    intro y hy
+    have hyd : dist y x < δ := by
+      rw [Real.dist_eq, abs_of_nonneg (by linarith [hy.1])]
+      linarith [hy.2]
+    have hyε : dist (g y) (g x) < ε := hδ (hsub hy) hyd
+    rw [Real.dist_eq, abs_lt] at hyε
+    linarith [hyε.1]
+  have hconst : (∫ y in x..(x + h), (fun _ : ℝ => g x - ε) y) = h * (g x - ε) := by
+    rw [intervalIntegral.integral_const, smul_eq_mul]
+    ring
+  have hineq : h * (g x - ε) ≤ ∫ y in x..(x + h), g y := by
+    rw [← hconst]
+    exact intervalIntegral.integral_mono_on hxle hci hgi hle
+  calc g x - ε = h⁻¹ * (h * (g x - ε)) := by field_simp
+    _ ≤ h⁻¹ * ∫ y in x..(x + h), g y :=
+      mul_le_mul_of_nonneg_left hineq (inv_nonneg.mpr hh0.le)
+
+private theorem sub_sub_sub_swap (a b c d : ℝ) : (a - b) - (c - d) = (a - c) - (b - d) := by
+  ring
+
+private theorem inv_mul_sub (t a c : ℝ) : t⁻¹ * (a - c) = a * t⁻¹ - c * t⁻¹ := by
+  ring
+
+private theorem le_integral_of_dini_right_aux {f g : ℝ → ℝ} {a b : ℝ} (hab : a ≤ b)
+    (hf : ContinuousOn f (Icc a b)) (hg : ContinuousOn g (Icc a b))
+    (h : ∀ x ∈ Ico a b, ∀ ε : ℝ, ε > 0 → ∃ δ > 0, ∀ h' ∈ Ioo (0 : ℝ) δ, x + h' ≤ b →
+      (f (x + h') - f x) / h' ≤ g x + ε) :
+    f b - f a ≤ ∫ x in a..b, g x := by
+  have hPc : ContinuousOn (fun v : ℝ => ∫ y in a..v, g y) (Icc a b) := by
+    have hgu : IntegrableOn g (uIcc a b) volume := by
+      rw [uIcc_of_le hab]
+      exact hg.integrableOn_compact isCompact_Icc
+    simpa [uIcc_of_le hab] using intervalIntegral.continuousOn_primitive_interval hgu
+  have hlim : ∀ x ∈ Ico a b, ∀ r : ℝ, (0 : ℝ) < r → ∃ᶠ z in 𝓝[>] x,
+      (z - x)⁻¹ * ((f z - ∫ y in a..z, g y) - (f x - ∫ y in a..x, g y)) < r := by
+    intro x hx r hr
+    have hxab : x ∈ Icc a b := ⟨hx.1, hx.2.le⟩
+    have hxb : x < b := hx.2
+    obtain ⟨δ₁, hδ₁pos, hδ₁⟩ := h x hx (r / 4) (by linarith)
+    obtain ⟨δ₂, hδ₂pos, hδ₂⟩ := integral_slope_ge hg hxab hxb (by linarith : (0 : ℝ) < r / 4)
+    have hδpos : 0 < min (min δ₁ δ₂) (b - x) := lt_min (lt_min hδ₁pos hδ₂pos) (sub_pos.mpr hxb)
+    have hx1 : x - 1 < x := by linarith
+    have hx2 : x < x + min (min δ₁ δ₂) (b - x) := by linarith
+    have hev : ∀ᶠ z in 𝓝[>] x,
+        (z - x)⁻¹ * ((f z - ∫ y in a..z, g y) - (f x - ∫ y in a..x, g y)) < r := by
+      rw [eventually_nhdsWithin_iff]
+      filter_upwards [Ioo_mem_nhds hx1 hx2] with z hz hzx
+      have hh0 : 0 < z - x := sub_pos.mpr hzx
+      have hxz : x + (z - x) = z := by ring
+      have hzδ : z - x < min (min δ₁ δ₂) (b - x) := by linarith [hz.2]
+      have hz₁ : z - x < δ₁ := lt_of_lt_of_le hzδ (le_trans (min_le_left _ _) (min_le_left _ _))
+      have hz₂ : z - x < δ₂ := lt_of_lt_of_le hzδ (le_trans (min_le_left _ _) (min_le_right _ _))
+      have hzb : z ≤ b := by linarith [lt_of_lt_of_le hzδ (min_le_right _ _)]
+      have hfbound : (f z - f x) / (z - x) ≤ g x + r / 4 :=
+        (by have h := hδ₁ (z - x) ⟨hh0, hz₁⟩ (by linarith); rwa [hxz] at h)
+      have hgbound : g x - r / 4 ≤ (z - x)⁻¹ * ∫ y in x..z, g y :=
+        (by have h := hδ₂ (z - x) ⟨hh0, hz₂⟩ (by linarith); rwa [hxz] at h)
+      have hzab : z ∈ Icc a b := ⟨le_trans hx.1 hzx.le, hzb⟩
+      have hiz : IntervalIntegrable g volume a z := by
+        have hcont : ContinuousOn g (uIcc a z) := by
+          rw [uIcc_of_le (le_trans hx.1 hzx.le)]
+          exact hg.mono (fun y hy => ⟨hy.1, le_trans hy.2 hzb⟩)
+        exact hcont.intervalIntegrable
+      have hix : IntervalIntegrable g volume a x := by
+        have hcont : ContinuousOn g (uIcc a x) := by
+          rw [uIcc_of_le hx.1]
+          exact hg.mono (Icc_subset_Icc_right hx.2.le)
+        exact hcont.intervalIntegrable
+      have hPsub : (∫ y in a..z, g y) - (∫ y in a..x, g y) = ∫ y in x..z, g y :=
+        intervalIntegral.integral_interval_sub_left hiz hix
+      rw [sub_sub_sub_swap (f z) (∫ y in a..z, (g y)) (f x) (∫ y in a..x, (g y))]
+      rw [inv_mul_sub (z - x) (f z - f x) ((∫ y in a..z, (g y)) - ∫ y in a..x, (g y)), hPsub]
+      have hA : (f z - f x) * (z - x)⁻¹ ≤ g x + r / 4 := by
+        rw [div_eq_mul_inv] at hfbound
+        exact hfbound
+      have hB : g x - r / 4 ≤ (∫ y in x..z, g y) * (z - x)⁻¹ := by
+        rw [mul_comm]
+        exact hgbound
+      linarith
+    exact hev.frequently
+  have hgron := le_gronwallBound_of_liminf_deriv_right_le
+    (f := fun v : ℝ => f v - ∫ y in a..v, g y) (f' := fun _ => (0 : ℝ))
+    (δ := f a) (K := 0) (ε := 0) (hf.sub hPc) (fun x hx r hr => hlim x hx r hr)
+    (by simp [intervalIntegral.integral_same])
+    (fun x _ => by norm_num)
+  have hb := hgron b ⟨hab, le_rfl⟩
+  rw [gronwallBound_K0] at hb
+  simp only [zero_mul, add_zero] at hb
+  linarith
+
+private theorem le_of_dini_interior {C : ℝ → ℝ} {a b : ℝ} (hab : a ≤ b)
+    (hC : ContinuousOn C (Icc a b))
+    (h : ∀ x ∈ Ioo a b, ∀ ε : ℝ, ε > 0 → ∃ δ > 0, ∀ h' ∈ Ioo (0 : ℝ) δ, x + h' ≤ b →
+      (C (x + h') - C x) / h' ≤ ε) :
+    C b ≤ C a := by
+  rcases eq_or_lt_of_le hab with hEq | hLt
+  · rw [← hEq]
+  have hkey : ∀ c ∈ Ioo a b, C b ≤ C c := by
+    intro c hc
+    have hsub : Icc c b ⊆ Icc a b := Icc_subset_Icc hc.1.le le_rfl
+    have h1 := le_integral_of_dini_right_aux (f := C) (g := fun _ : ℝ => (0 : ℝ)) hc.2.le
+      (hC.mono hsub) continuousOn_const ?_
+    · simp only [intervalIntegral.integral_zero, sub_nonpos] at h1
+      exact h1
+    · intro y hy ε hε
+      obtain ⟨δ, hδpos, hδ⟩ := h y ⟨lt_of_lt_of_le hc.1 hy.1, hy.2⟩ ε hε
+      exact ⟨δ, hδpos, fun h' hh' hb' => by simpa using hδ h' hh' hb'⟩
+  refine le_of_forall_pos_le_add fun ε hε => ?_
+  obtain ⟨δ, hδpos, hδ⟩ :=
+    (Metric.continuousWithinAt_iff.mp (hC a ⟨le_rfl, hLt.le⟩)) ε hε
+  have hpos : (0 : ℝ) < min (δ / 2) ((b - a) / 2) :=
+    lt_min (by linarith) (by linarith)
+  have hle : min (δ / 2) ((b - a) / 2) ≤ (b - a) / 2 := min_le_right _ _
+  have hle' : min (δ / 2) ((b - a) / 2) ≤ δ / 2 := min_le_left _ _
+  have hmem : a + min (δ / 2) ((b - a) / 2) ∈ Icc a b := ⟨by linarith, by linarith⟩
+  have hltb : a + min (δ / 2) ((b - a) / 2) < b := by linarith
+  have hgta : a < a + min (δ / 2) ((b - a) / 2) := by linarith
+  have hnear : C (a + min (δ / 2) ((b - a) / 2)) < C a + ε := by
+    have hd : dist (a + min (δ / 2) ((b - a) / 2)) a < δ := by
+      rw [Real.dist_eq, abs_of_nonneg (by linarith)]
+      linarith
+    have h1 := hδ hmem hd
+    rw [Real.dist_eq, abs_lt] at h1
+    linarith [h1.2]
+  have h2 := hkey (a + min (δ / 2) ((b - a) / 2)) ⟨hgta, hltb⟩
+  linarith
+
+private theorem le_of_dini_off_finset : ∀ (n : ℕ) (a b : ℝ) (C : ℝ → ℝ) (E : Finset ℝ),
+    a ≤ b → ContinuousOn C (Icc a b) → E.card ≤ n →
+    (∀ x ∈ Ioo a b, x ∉ E → ∀ ε : ℝ, ε > 0 → ∃ δ > 0,
+      ∀ h' ∈ Ioo (0 : ℝ) δ, x + h' ≤ b → (C (x + h') - C x) / h' ≤ ε) → C b ≤ C a := by
+  intro n
+  induction n with
+  | zero =>
+    intro a b C E hab hC hcard h
+    have hE : E = ∅ := Finset.card_eq_zero.mp (Nat.le_zero.mp hcard)
+    subst hE
+    exact le_of_dini_interior hab hC fun x hx => h x hx (by simp)
+  | succ n ih =>
+    intro a b C E hab hC hcard h
+    by_cases hemp : E.filter (fun x => a < x ∧ x < b) = ∅
+    · refine le_of_dini_interior hab hC fun x hx => h x hx fun hxE => ?_
+      have hm : x ∈ E.filter (fun y => a < y ∧ y < b) := Finset.mem_filter.mpr ⟨hxE, hx⟩
+      rw [hemp] at hm
+      exact Finset.notMem_empty x hm
+    · obtain ⟨e, he⟩ := Finset.nonempty_iff_ne_empty.mpr hemp
+      rw [Finset.mem_filter] at he
+      obtain ⟨heE, hae, heb⟩ := he
+      have hcard₁ : (E.filter (fun x => a < x ∧ x < e)).card ≤ n := by
+        have hsub : E.filter (fun x => a < x ∧ x < e) ⊆ E.erase e := by
+          intro y hy
+          rw [Finset.mem_filter] at hy
+          exact Finset.mem_erase.mpr ⟨ne_of_lt hy.2.2, hy.1⟩
+        have h1 : (E.filter (fun x => a < x ∧ x < e)).card ≤ (E.erase e).card :=
+          Finset.card_le_card hsub
+        rw [Finset.card_erase_of_mem heE] at h1
+        omega
+      have hcard₂ : (E.filter (fun x => e < x ∧ x < b)).card ≤ n := by
+        have hsub : E.filter (fun x => e < x ∧ x < b) ⊆ E.erase e := by
+          intro y hy
+          rw [Finset.mem_filter] at hy
+          exact Finset.mem_erase.mpr ⟨ne_of_gt hy.2.1, hy.1⟩
+        have h1 : (E.filter (fun x => e < x ∧ x < b)).card ≤ (E.erase e).card :=
+          Finset.card_le_card hsub
+        rw [Finset.card_erase_of_mem heE] at h1
+        omega
+      have h1 : C e ≤ C a := ih a e C (E.filter (fun x => a < x ∧ x < e)) hae.le
+        (hC.mono (Icc_subset_Icc le_rfl heb.le)) hcard₁
+        (fun x hx hxE ε hε => by
+          obtain ⟨δ, hδpos, hδ⟩ := h x ⟨hx.1, lt_trans hx.2 heb⟩
+            (fun hxE' => hxE (Finset.mem_filter.mpr ⟨hxE', hx⟩)) ε hε
+          exact ⟨δ, hδpos, fun h' hh' hxe => hδ h' hh' (le_trans hxe heb.le)⟩)
+      have h2 : C b ≤ C e := ih e b C (E.filter (fun x => e < x ∧ x < b)) heb.le
+        (hC.mono (Icc_subset_Icc hae.le le_rfl)) hcard₂
+        (fun x hx hxE => h x ⟨lt_trans hae hx.1, hx.2⟩
+          (fun hxE' => hxE (Finset.mem_filter.mpr ⟨hxE', hx⟩)))
+      linarith
+
+end DifferentialGeometry.Analysis
+
+namespace DifferentialGeometry.Analysis
+
+theorem sub_le_integral_of_upper_slope_bound_off_finset {f g : ℝ → ℝ} {a b : ℝ}
+    (hab : a ≤ b) (hf : ContinuousOn f (Icc a b)) (hg : ContinuousOn g (Icc a b))
+    (E : Finset ℝ)
+    (h : ∀ x ∈ Ioo a b, x ∉ E → ∀ ε : ℝ, ε > 0 → ∃ δ > 0,
+      ∀ h' ∈ Ioo (0 : ℝ) δ, x + h' ≤ b → (f (x + h') - f x) / h' ≤ g x + ε) :
+    f b - f a ≤ ∫ x in a..b, g x := by
+  have hPc : ContinuousOn (fun v : ℝ => ∫ y in a..v, g y) (Icc a b) := by
+    have hgu : IntegrableOn g (uIcc a b) volume := by
+      rw [uIcc_of_le hab]
+      exact hg.integrableOn_compact isCompact_Icc
+    simpa [uIcc_of_le hab] using intervalIntegral.continuousOn_primitive_interval hgu
+  let C : ℝ → ℝ := fun v => f v - ∫ y in a..v, g y
+  have hC : ContinuousOn C (Icc a b) := hf.sub hPc
+  have hCdini : ∀ x ∈ Ioo a b, x ∉ E → ∀ ε : ℝ, ε > 0 → ∃ δ > 0,
+      ∀ h' ∈ Ioo (0 : ℝ) δ, x + h' ≤ b → (C (x + h') - C x) / h' ≤ ε := by
+    intro x hx hxE ε hε
+    obtain ⟨δ₁, hδ₁pos, hδ₁⟩ := h x hx hxE (ε / 2) (by linarith)
+    obtain ⟨δ₂, hδ₂pos, hδ₂⟩ := integral_slope_ge hg ⟨hx.1.le, hx.2.le⟩ hx.2
+      (by linarith : (0 : ℝ) < ε / 2)
+    refine ⟨min δ₁ δ₂, lt_min hδ₁pos hδ₂pos, ?_⟩
+    intro h' hh' hb
+    have hh'0 : 0 < h' := hh'.1
+    have hlt₁ : h' < δ₁ := lt_of_lt_of_le hh'.2 (min_le_left _ _)
+    have hlt₂ : h' < δ₂ := lt_of_lt_of_le hh'.2 (min_le_right _ _)
+    have hfs := hδ₁ h' ⟨hh'.1, hlt₁⟩ hb
+    have hgs := hδ₂ h' ⟨hh'.1, hlt₂⟩ hb
+    have hxle : x ≤ x + h' := by linarith
+    have hiz : IntervalIntegrable g volume a (x + h') := by
+      have hcont : ContinuousOn g (uIcc a (x + h')) := by
+        rw [uIcc_of_le (hx.1.le.trans hxle)]
+        exact hg.mono (fun y hy => ⟨hy.1, hy.2.trans hb⟩)
+      exact hcont.intervalIntegrable
+    have hix : IntervalIntegrable g volume a x := by
+      have hcont : ContinuousOn g (uIcc a x) := by
+        rw [uIcc_of_le hx.1.le]
+        exact hg.mono (Icc_subset_Icc_right hx.2.le)
+      exact hcont.intervalIntegrable
+    have hPsub : (∫ y in a..x + h', g y) - (∫ y in a..x, g y) = ∫ y in x..x + h', g y :=
+      intervalIntegral.integral_interval_sub_left hiz hix
+    have hCdiff : (C (x + h') - C x) / h' =
+        (f (x + h') - f x) / h' - h'⁻¹ * ∫ y in x..x + h', g y := by
+      dsimp only [C]
+      rw [sub_sub_sub_swap, hPsub]
+      field_simp [ne_of_gt hh'0]
+    rw [hCdiff]
+    linarith
+  have hmain := le_of_dini_off_finset E.card a b C E hab hC le_rfl hCdini
+  dsimp only [C] at hmain
+  rw [intervalIntegral.integral_same, sub_zero] at hmain
+  linarith
+
+end DifferentialGeometry.Analysis

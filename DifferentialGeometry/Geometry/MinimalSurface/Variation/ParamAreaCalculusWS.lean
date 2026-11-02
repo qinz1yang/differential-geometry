@@ -3,6 +3,7 @@ import Mathlib.Analysis.Calculus.ContDiff.Operations
 import Mathlib.MeasureTheory.Integral.Bochner.Set
 import DifferentialGeometry.Analysis.Integration.Measure.Parametric.FiniteIntegral
 import DifferentialGeometry.Geometry.Measure.Area.SecondIntegralDerivative
+import DifferentialGeometry.Analysis.Calculus.Variation.ParametricIntegral
 
 set_option autoImplicit false
 noncomputable section
@@ -12,14 +13,6 @@ open DifferentialGeometry.Integral.Measure
 open scoped Topology ContDiff
 
 namespace DifferentialGeometry.Geometry
-
-private theorem hasDerivAt_slice_WS {Ω : Set (ℝ × ℂ)} (hΩ : IsOpen Ω) {f : ℝ × ℂ → ℝ}
-    (hf : ContDiffOn ℝ ∞ f Ω) {t : ℝ} {z : ℂ} (hp : (t, z) ∈ Ω) :
-    HasDerivAt (fun s => f (s, z)) (fderiv ℝ f (t, z) (1, 0)) t := by
-  have h := ((hf.contDiffAt (hΩ.mem_nhds hp)).differentiableAt (by simp)).hasFDerivAt
-  have h2 : HasDerivAt (fun s : ℝ => (s, z)) ((1 : ℝ), (0 : ℂ)) t :=
-    (hasDerivAt_id t).prodMk (hasDerivAt_const t z)
-  exact h.comp_hasDerivAt t h2
 
 theorem hasDerivAt_deriv_setIntegral_of_smooth
     {K : Set ℂ} (hK : IsCompact K) {T : Set ℝ} {Ω : Set (ℝ × ℂ)}
@@ -32,84 +25,12 @@ theorem hasDerivAt_deriv_setIntegral_of_smooth
       (∫ z in K, deriv (fun s => f (s, z)) t) t) ∧
       HasDerivAt (deriv (fun t => ∫ z in K, f (t, z)))
         (∫ z in K, deriv (deriv (fun t => f (t, z))) t₀) t₀ := by
-  let D1 : ℝ × ℂ → ℝ := fun p => fderiv ℝ f p (1, 0)
-  let D2 : ℝ × ℂ → ℝ := fun p => fderiv ℝ D1 p (1, 0)
-  have hD1 : ContDiffOn ℝ ∞ D1 Ω :=
-    (hf.fderiv_of_isOpen hΩ (by simp)).clm_apply contDiffOn_const
-  have hD2 : ContDiffOn ℝ ∞ D2 Ω :=
-    (hD1.fderiv_of_isOpen hΩ (by simp)).clm_apply contDiffOn_const
-  have hd (t : ℝ) (ht : t ∈ T) (z : ℂ) (hz : z ∈ K) :
-      HasDerivAt (fun s => f (s, z)) (D1 (t, z)) t :=
-    hasDerivAt_slice_WS hΩ hf (hsub ⟨ht, hz⟩)
-  have hd1 (t : ℝ) (ht : t ∈ T) (z : ℂ) (hz : z ∈ K) :
-      HasDerivAt (fun s => D1 (s, z)) (D2 (t, z)) t :=
-    hasDerivAt_slice_WS hΩ hD1 (hsub ⟨ht, hz⟩)
-  have hD1eq (t : ℝ) (ht : t ∈ T) (z : ℂ) (hz : z ∈ K) :
-      deriv (fun s => f (s, z)) t = D1 (t, z) := (hd t ht z hz).deriv
-  have hD2eq (z : ℂ) (hz : z ∈ K) :
-      deriv (deriv (fun t => f (t, z))) t₀ = D2 (t₀, z) := by
-    have heq : deriv (fun t => f (t, z)) =ᶠ[𝓝 t₀] fun t => D1 (t, z) := by
-      filter_upwards [hT.mem_nhds ht₀] with t ht
-      exact hD1eq t ht z hz
-    exact ((hd1 t₀ ht₀ z hz).congr_of_eventuallyEq heq).deriv
-  have hint2 : IntegrableOn (fun z => deriv (deriv (fun t => f (t, z))) t₀) K := by
-    have hc : ContinuousOn (fun z => D2 (t₀, z)) K :=
-      hD2.continuousOn.comp (continuousOn_const.prodMk continuousOn_id)
-        (fun z hz => hsub ⟨ht₀, hz⟩)
-    exact (hc.congr hD2eq).integrableOn_compact hK
-  have hint1 : IntegrableOn (fun z => deriv (fun t => f (t, z)) t₀) K := by
-    have hc : ContinuousOn (fun z => D1 (t₀, z)) K :=
-      hD1.continuousOn.comp (continuousOn_const.prodMk continuousOn_id)
-        (fun z hz => hsub ⟨ht₀, hz⟩)
-    exact (hc.congr (fun z hz => hD1eq t₀ ht₀ z hz)).integrableOn_compact hK
-  let : CompactSpace K := isCompact_iff_compactSpace.mp hK
-  let : MeasureSpace K := MeasureTheory.Measure.Subtype.measureSpace
-  let : IsFiniteMeasure (volume : Measure K) := {
-    measure_univ_lt_top := by
-      rw [MeasureTheory.Measure.Subtype.volume_univ hK.measurableSet.nullMeasurableSet]
-      exact hK.measure_lt_top }
-  have hc : ContinuousOn (fun p : ℝ × K => f (p.1, p.2)) (T ×ˢ univ) :=
-    hf.continuousOn.comp (by fun_prop) (fun p hp => hsub ⟨hp.1, p.2.property⟩)
-  have hc1 : ContinuousOn (fun p : ℝ × K => D1 (p.1, p.2)) (T ×ˢ univ) :=
-    hD1.continuousOn.comp (by fun_prop) (fun p hp => hsub ⟨hp.1, p.2.property⟩)
-  have hc2 : ContinuousOn (fun p : ℝ × K => D2 (p.1, p.2)) (T ×ˢ univ) :=
-    hD2.continuousOn.comp (by fun_prop) (fun p hp => hsub ⟨hp.1, p.2.property⟩)
-  have hfirst (t : ℝ) (ht : t ∈ T) :
-      HasDerivAt (fun s => ∫ z : K, f (s, z)) (∫ z : K, D1 (t, z)) t :=
-    hasDerivAt_integral_compactOn_scalar volume hT
-      (fun s (z : K) => f (s, z)) (fun s (z : K) => D1 (s, z)) hc hc1
-      (fun s hs z => hd s hs z z.property) ht
-  have hsecond : HasDerivAt (fun t => ∫ z : K, D1 (t, z))
-      (∫ z : K, D2 (t₀, z)) t₀ :=
-    hasDerivAt_integral_compactOn_scalar volume hT
-      (fun s (z : K) => D1 (s, z)) (fun s (z : K) => D2 (s, z)) hc1 hc2
-      (fun s hs z => hd1 s hs z z.property) ht₀
-  have heq : deriv (fun t => ∫ z : K, f (t, z)) =ᶠ[𝓝 t₀]
-      fun t => ∫ z : K, D1 (t, z) := by
-    filter_upwards [hT.mem_nhds ht₀] with t ht
-    exact (hfirst t ht).deriv
-  have hsecond' := hsecond.congr_of_eventuallyEq heq
-  have harea : (fun t => ∫ z : K, f (t, z)) = (fun t => ∫ z in K, f (t, z)) :=
-    funext (fun t => integral_subtype hK.measurableSet (fun z => f (t, z)))
-  have hcoeff (t : ℝ) (ht : t ∈ T) : (∫ z : K, D1 (t, z)) =
-      ∫ z in K, deriv (fun s => f (s, z)) t := by
-    calc
-      (∫ z : K, D1 (t, z)) = ∫ z in K, D1 (t, z) :=
-        integral_subtype hK.measurableSet (fun z : ℂ => D1 (t, z))
-      _ = _ := setIntegral_congr_fun hK.measurableSet (fun z hz => (hD1eq t ht z hz).symm)
-  have hcoeff2 : (∫ z : K, D2 (t₀, z)) =
-      ∫ z in K, deriv (deriv (fun t => f (t, z))) t₀ := by
-    calc
-      (∫ z : K, D2 (t₀, z)) = ∫ z in K, D2 (t₀, z) :=
-        integral_subtype hK.measurableSet (fun z : ℂ => D2 (t₀, z))
-      _ = _ := setIntegral_congr_fun hK.measurableSet (fun z hz => (hD2eq z hz).symm)
-  refine ⟨hint2, hint1, ?_, ?_⟩
-  · intro t ht
-    have h := hfirst t ht
-    rw [harea, hcoeff t ht] at h
-    exact h
-  · rw [harea, hcoeff2] at hsecond'
-    exact hsecond'
+  haveI : IsFiniteMeasure (volume.restrict K) :=
+    isFiniteMeasure_restrict.mpr hK.measure_ne_top
+  obtain ⟨h1, h2, h3, h4⟩ :=
+    DifferentialGeometry.Analysis.Integration.Measure.hasDerivAt_deriv_setIntegral_of_contDiffOn
+      (volume : Measure ℂ) hK hT hΩ hsub hf ht₀
+  exact ⟨h2, h1, h3, h4⟩
 
 theorem second_deriv_nonneg_of_isLocalMin {a : ℝ → ℝ} {a₁ a₂ : ℝ}
     (hmin : IsLocalMin a 0) (h1 : HasDerivAt a a₁ 0) (h2 : HasDerivAt (deriv a) a₂ 0) :
@@ -140,16 +61,11 @@ theorem integral_second_nonneg_of_isLocalMin
     IntegrableOn (fun z => deriv (fun t => f (t, z)) 0) K ∧
     (∫ z in K, deriv (fun t => f (t, z)) 0 = 0) ∧
       0 ≤ ∫ z in K, deriv (deriv (fun t => f (t, z))) 0 := by
-  obtain ⟨hi2, hi1, hfirst, hsecond⟩ :=
-    hasDerivAt_deriv_setIntegral_of_smooth hK hT hΩ hsub hf h0
-  have h1 := (hfirst 0 h0).const_add C
-  have h2 : HasDerivAt (deriv (fun t => C + ∫ z in K, f (t, z)))
-      (∫ z in K, deriv (deriv (fun t => f (t, z))) 0) 0 := by
-    have : deriv (fun t => C + ∫ z in K, f (t, z)) = deriv (fun t => ∫ z in K, f (t, z)) :=
-      funext (fun t => deriv_const_add C)
-    rw [this]
-    exact hsecond
-  obtain ⟨e1, e2⟩ := second_deriv_nonneg_of_isLocalMin hmin h1 h2
-  exact ⟨hi2, hi1, e1, e2⟩
+  haveI : IsFiniteMeasure (volume.restrict K) :=
+    isFiniteMeasure_restrict.mpr hK.measure_ne_top
+  obtain ⟨h1, h2, h3, h4⟩ :=
+    DifferentialGeometry.Analysis.integral_deriv_eq_zero_and_second_deriv_nonneg_of_isLocalMin
+      (volume : Measure ℂ) hK hT hΩ hsub hf h0 C hmin
+  exact ⟨h2, h1, h3, h4⟩
 
 end DifferentialGeometry.Geometry

@@ -1,0 +1,166 @@
+import DifferentialGeometry.Analysis.Sobolev.TensorHilbert.MetricPerturbation.CovariantOrderCoefficient.PassZero
+import DifferentialGeometry.Analysis.Spectral.Tensor.CovGrad.Permutation.SymmetricCoefficientBounds
+import DifferentialGeometry.Analysis.Spectral.Tensor.CovGrad.RicciDeTurck.SectionDifference.PrincipalEndomorphismTrace
+
+set_option autoImplicit false
+
+noncomputable section
+
+open Bundle Manifold Set DifferentialGeometry.Tensor0SBundle
+open scoped Manifold Topology ContDiff BigOperators
+
+namespace DifferentialGeometry.Geometry.Operator
+
+open DifferentialGeometry.Integral.L2
+open DifferentialGeometry.Analysis.Sobolev
+open DifferentialGeometry.Analysis.Spectral
+open DifferentialGeometry.Analysis.Spectral.DeTurck
+open DifferentialGeometry.Analysis.Parabolic.TensorSpectral
+
+variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
+  [FiniteDimensional ℝ E] [NeZero (Module.finrank ℝ E)]
+variable {H : Type*} [TopologicalSpace H] {I : ModelWithCorners ℝ E H}
+variable {M : Type*} [TopologicalSpace M] [ChartedSpace H M]
+  [IsManifold I ∞ M] [CompactSpace M] [I.Boundaryless]
+  [BoundarylessManifold I M] [T2Space M] [SigmaCompactSpace M]
+
+private local instance : CompleteSpace E := FiniteDimensional.complete ℝ E
+
+omit [NeZero (Module.finrank ℝ E)] in
+private lemma combinedTrace42Model_apply_symbolic
+    (L : Tensor0SBundle.Tensor0SModel 1 ℝ E →L[ℝ] E)
+    (D : Tensor0SBundle.Tensor0SModel 4 ℝ E) (m : Fin 2 → E) :
+    combinedTrace42Model (E := E) L D m =
+      (1 / 2 : ℝ) *
+        (modelDoubleTrace (E := E) 2 L
+            (ContinuousMultilinearMap.domDomCongr koszulSlotPerm D) m
+          + modelDoubleTrace (E := E) 2 L
+              (ContinuousMultilinearMap.domDomCongr koszulSlotPerm D)
+              (fun j : Fin 2 => m ((Equiv.swap (0 : Fin 2) 1) j))
+          - modelDoubleTrace (E := E) 2 L D m) := by
+  classical
+  have hpermApply :
+      koszulSlotPerm 0 = 0 ∧ koszulSlotPerm 1 = 2 ∧
+        koszulSlotPerm 2 = 3 ∧ koszulSlotPerm 3 = 1 := by
+    unfold koszulSlotPerm
+    refine ⟨?_, ?_, ?_, ?_⟩ <;> decide
+  obtain ⟨hp0, hp1, hp2, hp3⟩ := hpermApply
+  have hT03 : ∀ (mm : Fin 2 → E),
+      modelDoubleTrace (E := E) 2 L
+          (ContinuousMultilinearMap.domDomCongr koszulSlotPerm D) mm =
+        ∑ k : Fin (Module.finrank ℝ E),
+          D (Fin.cons (L (Tensor0SBundle.modelCovectorOfCLM (𝕜 := ℝ) (E := E)
+                ((Module.finBasis ℝ E).cDualBasis k)))
+              ![mm 0, mm 1, (Module.finBasis ℝ E) k]) := by
+    intro mm
+    rw [modelDoubleTrace_apply (E := E) 2 L _ mm]
+    refine Finset.sum_congr rfl fun k _ => ?_
+    rw [ContinuousMultilinearMap.domDomCongr_apply]
+    congr 1
+    funext j
+    have hperm : koszulSlotPerm j = ![(0 : Fin 4), 2, 3, 1] j := by
+      fin_cases j
+      · exact hp0
+      · exact hp1
+      · exact hp2
+      · exact hp3
+    rw [hperm]
+    fin_cases j <;> rfl
+  rw [combinedTrace42Model_apply (E := E) L D m, hT03 m,
+    hT03 (fun i => m (Equiv.swap (0 : Fin 2) 1 i)),
+    modelDoubleTrace_apply (E := E) 2 L D m]
+  rw [← Finset.sum_add_distrib, ← Finset.sum_sub_distrib]
+  congr 1
+
+omit [I.Boundaryless] in
+omit [BoundarylessManifold I M] [SigmaCompactSpace M] in
+omit [NeZero (Module.finrank ℝ E)] in
+private theorem ricciSelf_twice_eq
+    (g : SmoothRiemannianMetric I M) :
+    ricciDeTurckPrincipalCoefficient (I := I) (M := M) g g +
+        ricciDeTurckPrincipalCoefficient (I := I) (M := M) g g =
+      reindexCoefficientInputSlots (I := I) (M := M) g 4 2
+          (cometricDoubleTraceField (I := I) g 2) koszulSlotPerm
+        + reindexCoefficientInputSlots (I := I) (M := M) g 4 2
+            (rsDomDomCongrSection (I := I) (M := M) g 4 2
+              (Equiv.swap (0 : Fin 2) 1)
+              (cometricDoubleTraceField (I := I) g 2)) koszulSlotPerm
+        - cometricDoubleTraceField (I := I) g 2 := by
+  classical
+  apply DifferentialGeometry.Integral.L2.SmoothCcTensor.ext
+  apply DFunLike.ext _ _
+  intro x
+  refine tensorRSSpace_ext 4 2 x (fun w => ?_)
+  apply Tensor0SSpace.toModel_injective
+  refine ContinuousMultilinearMap.ext (fun m => ?_)
+  beta_reduce
+  change
+    Tensor0SSpace.toModel
+        (ricciDeTurckPrincipalCoefficientFiber (I := I) g x w +
+          ricciDeTurckPrincipalCoefficientFiber (I := I) g x w) m =
+      Tensor0SSpace.toModel
+        (((reindexCoefficientInputSlots (I := I) (M := M) g 4 2
+              (cometricDoubleTraceField (I := I) g 2) koszulSlotPerm).toSection x) w +
+          ((reindexCoefficientInputSlots (I := I) (M := M) g 4 2
+              (rsDomDomCongrSection (I := I) (M := M) g 4 2
+                (Equiv.swap (0 : Fin 2) 1)
+                (cometricDoubleTraceField (I := I) g 2)) koszulSlotPerm).toSection x) w -
+          ((cometricDoubleTraceField (I := I) g 2).toSection x) w) m
+  rw [Tensor0SSpace.toModel_add, add_apply,
+    ricciDeTurckPrincipalCoefficientFiber_toModel, combinedTrace42Model_apply_symbolic,
+    Tensor0SSpace.toModel_sub, Tensor0SSpace.toModel_add,
+    sub_apply, add_apply]
+  simp_rw [reindexCoefficientInputSlots_toSection, rsDomDomCongrSection_toSection,
+    cometricDoubleTraceField_toSection]
+  rw [reindexCoefficientInputSlotsFiber_apply (I := I) 4 2 koszulSlotPerm x
+    (cometricDoubleTraceFib (I := I) g 2 x) w]
+  rw [reindexCoefficientInputSlotsFiber_apply (I := I) 4 2 koszulSlotPerm x
+    (rsDomDomCongr (I := I) (Equiv.swap (0 : Fin 2) 1)
+      (cometricDoubleTraceFib (I := I) g 2 x)) w]
+  rw [toModel_rsDomDomCongr_apply (I := I) (M := M)
+    (Equiv.swap (0 : Fin 2) 1) (cometricDoubleTraceFib (I := I) g 2 x)]
+  rw [cometricDoubleTraceFib_toModel, cometricDoubleTraceFib_toModel]
+  rw [Tensor0SSpace.toModel_ofModel,
+    ContinuousMultilinearMap.domDomCongr_apply]
+  ring
+
+omit [SigmaCompactSpace M] in
+omit [I.Boundaryless] in
+omit [BoundarylessManifold I M] in
+omit [NeZero (Module.finrank ℝ E)] in
+theorem ricciDeTurckPrincipalCoefficient_self_eq_cometricTrace
+    (g : SmoothRiemannianMetric I M) :
+    ricciDeTurckPrincipalCoefficient (I := I) (M := M) g g =
+      (1 / 2 : ℝ) •
+        (reindexCoefficientInputSlots (I := I) (M := M) g 4 2
+            (cometricDoubleTraceField (I := I) g 2) koszulSlotPerm
+          + reindexCoefficientInputSlots (I := I) (M := M) g 4 2
+              (rsDomDomCongrSection (I := I) (M := M) g 4 2
+                (Equiv.swap (0 : Fin 2) 1)
+                (cometricDoubleTraceField (I := I) g 2)) koszulSlotPerm
+          - cometricDoubleTraceField (I := I) g 2) := by
+  have htwice := ricciSelf_twice_eq (I := I) (M := M) g
+  calc
+    ricciDeTurckPrincipalCoefficient (I := I) (M := M) g g =
+        (1 : ℝ) • ricciDeTurckPrincipalCoefficient (I := I) (M := M) g g := by simp
+    _ = ((1 / 2 : ℝ) + 1 / 2) •
+        ricciDeTurckPrincipalCoefficient (I := I) (M := M) g g := by norm_num
+    _ = (1 / 2 : ℝ) • ricciDeTurckPrincipalCoefficient (I := I) (M := M) g g +
+        (1 / 2 : ℝ) • ricciDeTurckPrincipalCoefficient (I := I) (M := M) g g := by
+          rw [add_smul]
+    _ = (1 / 2 : ℝ) •
+        (ricciDeTurckPrincipalCoefficient (I := I) (M := M) g g +
+          ricciDeTurckPrincipalCoefficient (I := I) (M := M) g g) := by
+          rw [smul_add]
+    _ = (1 / 2 : ℝ) •
+        (reindexCoefficientInputSlots (I := I) (M := M) g 4 2
+            (cometricDoubleTraceField (I := I) g 2) koszulSlotPerm
+          + reindexCoefficientInputSlots (I := I) (M := M) g 4 2
+              (rsDomDomCongrSection (I := I) (M := M) g 4 2
+                (Equiv.swap (0 : Fin 2) 1)
+                (cometricDoubleTraceField (I := I) g 2)) koszulSlotPerm
+          - cometricDoubleTraceField (I := I) g 2) := by rw [htwice]
+
+end DifferentialGeometry.Geometry.Operator
+
+end

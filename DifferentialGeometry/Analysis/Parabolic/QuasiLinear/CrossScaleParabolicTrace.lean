@@ -411,7 +411,7 @@ lemma summable_coeffFun_sq (hT : 0 < T) {t : ℝ} (ht : t ∈ Icc (0 : ℝ) T) :
     (fun S => hB t ht S)
 
 open Classical in
-def repr (t : ℝ) : TensorHs (I := I) (M := M) g r s (a + 1) :=
+protected def repr (t : ℝ) : TensorHs (I := I) (M := M) g r s (a + 1) :=
   if h : Summable (fun i : TensorEigenIdx (I := I) (M := M) g r s =>
       tensorSobolevWeight (I := I) (M := M) i (a + 1) * (u.coeffFun i t) ^ 2) then
     { coeff := fun i => u.coeffFun i t, weighted_summable := h }
@@ -423,7 +423,7 @@ lemma repr_coeff_of_summable {t : ℝ}
       tensorSobolevWeight (I := I) (M := M) i (a + 1) * (u.coeffFun i t) ^ 2))
     (i : TensorEigenIdx (I := I) (M := M) g r s) :
     (u.repr t).coeff i = u.coeffFun i t := by
-  rw [repr, dite_eq_left h]
+  rw [CrossScaleField.repr, dite_eq_left h]
 
 omit [NeZero (Module.finrank ℝ E)] in
 @[simp] lemma repr_coeff (hT : 0 < T) {t : ℝ} (ht : t ∈ Icc (0 : ℝ) T)

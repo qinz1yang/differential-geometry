@@ -2,8 +2,12 @@ import DifferentialGeometry.Geometry.Collapse.BoundaryCloud.AffineHeightDual
 import DifferentialGeometry.Geometry.Collapse.BoundaryCollar.CollarSplittingBCP02Taylor
 import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryTransport
 import DifferentialGeometry.Geometry.Comparison.Volume.BoundaryOpenGeodesic
+import DifferentialGeometry.Analysis.Calculus.Manifold.GermDerivative
 
 set_option autoImplicit false
+
+open private DifferentialGeometry.Analysis.mvfderiv_comp_val from
+  DifferentialGeometry.Analysis.Calculus.Manifold.GermDerivative
 
 noncomputable section
 
@@ -99,13 +103,8 @@ theorem mvfderiv_comp_val {F : Type*} [NormedAddCommGroup F] [NormedSpace ℝ F]
     (u : TangentSpace (𝓡 3) x) :
     mvfderiv (𝓡 3) (fun y : W.pieceInterior ⊤ => f y) x u =
       mvfderiv W.model f x (mfderiv (𝓡 3) W.model Subtype.val x u) := by
-  have hcomp := mfderiv_comp x hf (mdifferentiableAt_val W x)
-  change (NormedSpace.fromTangentSpace (f x)).toContinuousLinearMap
-      (mfderiv (𝓡 3) 𝓘(ℝ, F) (f ∘ Subtype.val) x u) =
-    (NormedSpace.fromTangentSpace (f x)).toContinuousLinearMap
-      (mfderiv W.model 𝓘(ℝ, F) f x (mfderiv (𝓡 3) W.model Subtype.val x u))
-  rw [hcomp]
-  rfl
+  exact DifferentialGeometry.Analysis.mvfderiv_comp_val f Subtype.val x hf
+    (mdifferentiableAt_val W x) u
 
 theorem inner_mfderiv_val
     (heq : ∀ x : W.pieceInterior ⊤, ENNReal.ofReal 4 ≤ distanceToBoundary W g x →

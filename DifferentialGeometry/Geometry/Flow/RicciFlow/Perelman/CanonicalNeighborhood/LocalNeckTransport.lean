@@ -17,10 +17,58 @@ open DifferentialGeometry.RicciFlow.Perelman.KappaSolutions
 
 universe u
 
+private theorem backgroundJetSmallness_eq (E : Type*) [NormedAddCommGroup E] [NormedSpace ℝ E]
+    (order : ℕ) :
+    DifferentialGeometry.Geometry.Metric.backgroundJetSmallness E order =
+      backgroundJetSmallness E order := by
+  simp only [DifferentialGeometry.Geometry.Metric.backgroundJetSmallness,
+    DifferentialGeometry.Geometry.Metric.backgroundJetBudget,
+    backgroundJetSmallness, backgroundJetBudget]
+
+private theorem backgroundJetConstant_eq (E : Type*) [NormedAddCommGroup E] [NormedSpace ℝ E]
+    (order : ℕ) :
+    DifferentialGeometry.Geometry.Metric.backgroundJetConstant E order =
+      backgroundJetConstant E order := by
+  simp only [DifferentialGeometry.Geometry.Metric.backgroundJetConstant,
+    backgroundJetConstant]
+
 variable {P : Type u} [TopologicalSpace P] [ChartedSpace ThreeSpace P] [IsManifold I3 ∞ P]
   [T2Space P] [SigmaCompactSpace P]
   {M : Type u} [TopologicalSpace M] [ChartedSpace ThreeSpace M] [IsManifold I3 ∞ M]
   [T2Space M] [SigmaCompactSpace M]
+
+private def StrongNeck.ofComparison
+    {Dm : RealTimeInterval} {Sm : SolutionOn (I := I3) (M := P) Dm}
+    {p : P} {t₀ : ℝ} {D : RealTimeInterval} {S : SolutionOn (I := I3) (M := M) D}
+    {x : M} {t alpha beta : ℝ} {V : Set P}
+    (nk : StrongNeck Sm beta p t₀) (hQ : 0 < S.scalar t x)
+    (Fmap : PartialDiffeomorph I3 I3 P M ∞)
+    (comp : MetricComparisonOn nk.cylinder.metric
+      (rescaledMetric S t (S.scalar t x) hQ)
+      (fun y => Fmap (nk.map y))
+      (Set.univ ×ˢ Set.Ioo (-(2 * alpha)⁻¹) (2 * alpha)⁻¹)
+      (Set.Icc (-1) 0) ⌈(2 * alpha)⁻¹⌉₊ (2 * alpha))
+    (ha : 0 < alpha) (hsmall : 2 * alpha < 1 / 11) (hbeta_le : beta ≤ alpha)
+    (hbase : Fmap p = x)
+    (hcore : ∀ y ∈ Set.univ ×ˢ Set.Ioo (-(2 * alpha)⁻¹) (2 * alpha)⁻¹, nk.map y ∈ V)
+    (hVsource : V ⊆ Fmap.source)
+    (htime : Set.Icc (t - (S.scalar t x)⁻¹) t ⊆ D.carrier) :
+    StrongNeck S (2 * alpha) x t where
+  eps_pos := by positivity
+  eps_small := hsmall
+  Q_pos := hQ
+  cylinder := nk.cylinder
+  map := partialDiffeomorphTransMixed nk.map Fmap
+  center := nk.center
+  center_eq := by
+    change Fmap (nk.map (nk.center, 0)) = x
+    rw [nk.center_eq, hbase]
+  domain := by
+    intro y hy
+    exact ⟨nk.domain (neck_window_subset_of_le nk.eps_pos hbeta_le hy),
+      hVsource (hcore y hy)⟩
+  time_domain := htime
+  comparison := comp
 
 omit [T2Space M] [SigmaCompactSpace M] in
 theorem StrongNeck.exists_transport_of_local_comparisons
@@ -54,22 +102,28 @@ theorem StrongNeck.exists_transport_of_local_comparisons
   let W : TopologicalSpace.Opens Cylinder :=
     ⟨Set.univ ×ˢ Set.Ioo (-(2 * alpha)⁻¹) (2 * alpha)⁻¹, isOpen_univ.prod isOpen_Ioo⟩
   let K : Set Cylinder := Set.univ ×ˢ Set.Icc (-(2 * alpha)⁻¹) (2 * alpha)⁻¹
-  have hdouble : alpha < 2 * alpha := by
-    simpa only [two_mul] using lt_add_of_pos_right alpha ha
-  have hrad : (2 * alpha)⁻¹ < alpha⁻¹ := inv_strictAnti₀ ha hdouble
-  have hKU : K ⊆ U := by
+  have hrad : (2 * alpha)⁻¹ < alpha⁻¹ := inv_strictAnti₀ ha (by linarith)
+  have hne : -(2 * alpha)⁻¹ ≠ (2 * alpha)⁻¹ := by
+    have hpos2 : (0 : ℝ) < (2 * alpha)⁻¹ := inv_pos.mpr (by positivity)
+    linarith
+  have hWK : IsCompact (closure (W : Set Cylinder)) := by
+    have hclosure : closure (W : Set Cylinder) = K := by
+      change closure (Set.univ ×ˢ Set.Ioo (-(2 * alpha)⁻¹) (2 * alpha)⁻¹) =
+        Set.univ ×ˢ Set.Icc (-(2 * alpha)⁻¹) (2 * alpha)⁻¹
+      rw [closure_prod_eq, closure_univ, closure_Ioo hne]
+    rw [hclosure]
+    exact isCompact_univ.prod isCompact_Icc
+  have hWKU : closure (W : Set Cylinder) ⊆ U := by
+    have hclosure : closure (W : Set Cylinder) = K := by
+      change closure (Set.univ ×ˢ Set.Ioo (-(2 * alpha)⁻¹) (2 * alpha)⁻¹) =
+        Set.univ ×ˢ Set.Icc (-(2 * alpha)⁻¹) (2 * alpha)⁻¹
+      rw [closure_prod_eq, closure_univ, closure_Ioo hne]
+    rw [hclosure]
     intro y hy
-    exact ⟨hy.1, lt_of_lt_of_le (neg_lt_neg hrad) hy.2.1,
-      lt_of_le_of_lt hy.2.2 hrad⟩
-  have hWK : (W : Set Cylinder) ⊆ K :=
-    Set.prod_mono (subset_refl _) Set.Ioo_subset_Icc_self
-  have hWU : (W : Set Cylinder) ⊆ U := hWK.trans hKU
-  have hK : IsCompact K := isCompact_univ.prod isCompact_Icc
-  obtain ⟨chi, hchi, _hcompact, hone, hsupp, _hrange⟩ :=
-    DifferentialGeometry.Analysis.exists_mfd_bump (I := IC) hK U.isOpen hKU
-  have hchiW : EqOn chi (fun _ => 1) W := by
+    exact ⟨hy.1, lt_of_lt_of_le (neg_lt_neg hrad) hy.2.1, lt_of_le_of_lt hy.2.2 hrad⟩
+  have hWU : (W : Set Cylinder) ⊆ U := by
     intro y hy
-    exact subset_of_mem_nhdsSet hone (hWK hy)
+    exact ⟨hy.1, lt_trans (neg_lt_neg hrad) hy.2.1, lt_trans hy.2.2 hrad⟩
   have hU : (U : Set Cylinder) ⊆ nk.map.source := by
     apply Set.Subset.trans ?_ nk.domain
     have hr := inv_anti₀ (neckModelTolerance_pos ha) (neckModelTolerance_le alpha)
@@ -79,13 +133,48 @@ theorem StrongNeck.exists_transport_of_local_comparisons
     neck_window_subset_of_le (neckModelTolerance_pos ha) (neckModelTolerance_le alpha)
   have hord : ⌈(2 * alpha)⁻¹⌉₊ ≤ ⌈(neckModelTolerance alpha)⁻¹⌉₊ :=
     Nat.ceil_mono (inv_anti₀ (neckModelTolerance_pos ha)
-      ((neckModelTolerance_le alpha).trans hdouble.le))
-  obtain ⟨T⟩ := TransportedErrorTower.nonempty_of_partial_pullback cmp nk.cylinder.metric nk.map
-    U W hU hWU houter chi hchi hsupp hchiW (nk.comparison.mono hsub hord le_rfl)
-    horder heps (neckModelTolerance_pos ha) (neckModelTolerance_le_smallness alpha) hdiff
-  exact ⟨StrongNeck.transport' nk hQ Fmap cmp T hsmall (neckModelTolerance_le alpha)
-    (backgroundJetConstant_mul_le_of_le_neckSourceTolerance ha heps') hbase
-    (fun y hy => houter y (hWU hy)) hVsource htime hjet, rfl⟩
+      ((neckModelTolerance_le alpha).trans (by linarith)))
+  let C : MetricComparisonOn nk.cylinder.metric
+      (rescaledMetric Sm t₀ (Sm.scalar t₀ p) nk.Q_pos) nk.map
+      (W : Set Cylinder) (Set.Icc (-1) 0) ⌈(2 * alpha)⁻¹⌉₊ (neckModelTolerance alpha) :=
+    nk.comparison.mono hsub hord le_rfl
+  have hsmall' : neckModelTolerance alpha ≤
+      DifferentialGeometry.Geometry.Metric.backgroundJetSmallness
+        (EuclideanSpace ℝ (Fin 2) × ℝ) ⌈(2 * alpha)⁻¹⌉₊ := by
+    rw [backgroundJetSmallness_eq]
+    exact neckModelTolerance_le_smallness alpha
+  have hC : ∀ b s, s ∈ Set.Icc (-1 : ℝ) 0 → UniqueDiffWithinAt ℝ (Set.Icc (-1 : ℝ) 0) s →
+      ∀ y ∈ (W : Set Cylinder), ∀ v : Fin 2 → TangentSpace IC y,
+        DifferentiableWithinAt ℝ (fun a => C.jet b a y v) (Set.Icc (-1 : ℝ) 0) s := by
+    intro b s hs hu y hy v
+    dsimp only [C, MetricComparisonOn.mono]
+    exact hjet b s hs hu y hy v
+  have hC' : ∀ b s, s ∈ Set.Icc (-1 : ℝ) 0 →
+      ∀ z ∈ nk.map '' (U : Set Cylinder), ∀ v : Fin 2 → TangentSpace I3 z,
+        DifferentiableWithinAt ℝ (fun a => cmp.jet b a z v) (Set.Icc (-1 : ℝ) 0) s := by
+    intro b s hs z hz v
+    exact hdiff b s hs z hz v
+  obtain ⟨comp⟩ := DifferentialGeometry.MetricComparisonOn.exists_trans_on_open
+    (Phi := nk.map) (F := Fmap) (U := U) (W := W)
+    hU hWU (fun y hy => houter y hy) hVsource C cmp horder heps
+    (neckModelTolerance_pos ha) hsmall' hC hC' hWK hWKU
+  have hdelta : neckModelTolerance alpha +
+      DifferentialGeometry.Geometry.Metric.backgroundJetConstant
+        (EuclideanSpace ℝ (Fin 2) × ℝ) ⌈(2 * alpha)⁻¹⌉₊ *
+        ((⌈(2 * alpha)⁻¹⌉₊ : ℝ) + 1) * eps ≤ 2 * alpha := by
+    have hbeta : neckModelTolerance alpha ≤ alpha := neckModelTolerance_le alpha
+    have hconst : DifferentialGeometry.Geometry.Metric.backgroundJetConstant
+        (EuclideanSpace ℝ (Fin 2) × ℝ) ⌈(2 * alpha)⁻¹⌉₊ *
+        ((⌈(2 * alpha)⁻¹⌉₊ : ℝ) + 1) * eps ≤ alpha := by
+      rw [backgroundJetConstant_eq]
+      exact backgroundJetConstant_mul_le_of_le_neckSourceTolerance ha heps'
+    linarith
+  have comp' : MetricComparisonOn nk.cylinder.metric
+      (rescaledMetric S t (S.scalar t x) hQ) (fun y => Fmap (nk.map y))
+      (W : Set Cylinder) (Set.Icc (-1) 0) ⌈(2 * alpha)⁻¹⌉₊ (2 * alpha) :=
+    DifferentialGeometry.Geometry.Metric.MetricComparisonOn.mono comp le_rfl le_rfl hdelta
+  exact ⟨StrongNeck.ofComparison nk hQ Fmap comp' ha hsmall
+    (neckModelTolerance_le alpha) hbase (fun y hy => houter y (hWU hy)) hVsource htime, rfl⟩
 
 omit [T2Space M] [SigmaCompactSpace M] in
 theorem SpatialNeck.exists_transport_of_local_comparisons

@@ -1,5 +1,6 @@
 import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.CkErrNaturalitySource
 import DifferentialGeometry.Geometry.Metric.CkCloseness
+import DifferentialGeometry.Geometry.Metric.Comparison.PullbackSpeed
 
 set_option autoImplicit false
 
@@ -24,19 +25,15 @@ theorem speed_comparison (H : FiniteVolumeHyperbolicModel.{u}) {N : Type u}
         2 * H.metric.inner x v v ∧
       H.metric.inner x v v ≤
         2 * gN.inner (f x) (mfderiv (𝓡 3) (𝓡 3) f x v) (mfderiv (𝓡 3) (𝓡 3) f x v) := by
-  intro x hx v
-  have h1 := hck x hx
-  rw [ckErr_one_eq_raw, rawNorm_eq_metricDerivNorm gN H.metric f B hfB hinj 0 ⟨x, hx⟩]
-    at h1
-  have h2 := metric_equiv_two_rev _ (H.metric.restrictOpen B) ⟨x, hx⟩ (δ := 1 / 8)
-    (by norm_num) h1.le v
-  have h3 := metric_equiv_two _ (H.metric.restrictOpen B) ⟨x, hx⟩ (δ := 1 / 8)
-    (by norm_num) h1.le v
-  have e : localPullInner (I := 𝓡 3) (J := 𝓡 3) gN (fun z : B => f z) ⟨x, hx⟩ v v =
-      gN.inner (f x) (mfderiv (𝓡 3) (𝓡 3) f x v) (mfderiv (𝓡 3) (𝓡 3) f x v) := by
-    refine (localPullInner_apply (I := 𝓡 3) (J := 𝓡 3) gN (fun z : B => f z) ⟨x, hx⟩ v v).trans ?_
-    exact congrArg₂ (fun a b => gN.inner (f x) a b) (mfderiv_comp_val f B hfB ⟨x, hx⟩ v)
-      (mfderiv_comp_val f B hfB ⟨x, hx⟩ v)
-  exact ⟨e.symm.le.trans h3.2, h2.2.trans (mul_le_mul_of_nonneg_left e.le (by norm_num))⟩
+  have herr : ∀ p ∈ B,
+      DifferentialGeometry.Geometry.Metric.pullbackError H.metric gN f p < 1 / 8 := by
+    intro p hp
+    have h := hck p hp
+    rw [ckErr_one_eq_raw] at h
+    change DifferentialGeometry.Tensor0SBundle.tensor0SFiberNorm H.metric p 2
+      (rawPullbackError gN H.metric f p) < 1 / 8 at h
+    exact h
+  exact DifferentialGeometry.Geometry.Metric.metric_le_two_mul_pullback_of_pullbackError_lt
+    H.metric gN f B hfB hinj herr
 
 end DifferentialGeometry.RicciFlow.LongTime

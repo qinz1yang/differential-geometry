@@ -1,4 +1,5 @@
 import DifferentialGeometry.Geometry.Flow.RicciFlow.Extinction.CurveShortening.MinimalDiskAreaVariation
+import DifferentialGeometry.Analysis.Calculus.TimeJet.PartialDerivatives
 
 noncomputable section
 
@@ -26,33 +27,39 @@ theorem continuousOn_deriv_embeddedLoopFamily {N : ℕ}
     ContinuousOn
       (fun p : ℝ × ℝ => deriv (fun s : ℝ => e.map (γ p.2 (s : Surgery.Topology.Circle))) p.1)
       (univ ×ˢ J) := by
-  have hG : ContMDiffOn 𝓘(ℝ, ℝ × ℝ) 𝓘(ℝ, EuclideanSpace ℝ (Fin N)) ∞
-      (fun p : ℝ × ℝ => e.map (γ p.2 (p.1 : Surgery.Topology.Circle))) (univ ×ˢ J) :=
-    (e.smooth.contMDiffOn (s := univ)).comp hγ fun p _ => mem_univ _
-  have hG' : ContDiffOn ℝ ∞
-      (fun p : ℝ × ℝ => e.map (γ p.2 (p.1 : Surgery.Topology.Circle))) (univ ×ˢ J) :=
-    contMDiffOn_iff_contDiffOn.mp hG
-  have huniq : UniqueDiffOn ℝ ((univ : Set ℝ) ×ˢ J) :=
-    UniqueDiffOn.prod uniqueDiffOn_univ hJ
-  have hfd : ContinuousOn (fderivWithin ℝ
-      (fun p : ℝ × ℝ => e.map (γ p.2 (p.1 : Surgery.Topology.Circle))) (univ ×ˢ J))
-      (univ ×ˢ J) :=
-    hG'.continuousOn_fderivWithin huniq (by simp)
-  refine (hfd.clm_apply (continuousOn_const (c := ContinuousLinearMap.inl ℝ ℝ ℝ 1))).congr
-    fun q hq => ?_
-  have hqJ : q.2 ∈ J := hq.2
-  have hd : HasFDerivWithinAt
-      (fun p : ℝ × ℝ => e.map (γ p.2 (p.1 : Surgery.Topology.Circle)))
-      (fderivWithin ℝ
-        (fun p : ℝ × ℝ => e.map (γ p.2 (p.1 : Surgery.Topology.Circle))) (univ ×ˢ J) q)
-      (univ ×ˢ J) q :=
-    ((hG'.contDiffWithinAt ⟨mem_univ _, hqJ⟩).differentiableWithinAt (by simp)).hasFDerivWithinAt
-  have hι : HasDerivWithinAt (fun t : ℝ => (t, q.2))
-      ((ContinuousLinearMap.inl ℝ ℝ ℝ) 1) univ q.1 :=
-    (hasFDerivAt_prodMk_left (𝕜 := ℝ) q.1 q.2).hasDerivAt.hasDerivWithinAt
-  have hcomp := hd.comp_hasDerivWithinAt (t := (univ : Set ℝ) ×ˢ J) q.1 hι
-    (fun t (_ : t ∈ (univ : Set ℝ)) => ⟨mem_univ _, hqJ⟩)
-  exact (hcomp.hasDerivAt univ_mem).deriv
+  have hJ' : UniqueDiffOn ℝ J := hJ
+  let Ψ : ℝ × ℝ → EuclideanSpace ℝ (Fin N) := fun q =>
+    e.map (γ q.1 (q.2 : Surgery.Topology.Circle))
+  have hγ' : ContMDiffOn 𝓘(ℝ, ℝ × ℝ) I ∞
+      (fun p : ℝ × ℝ => γ p.2 ((p.1 : ℝ) : Surgery.Topology.Circle))
+      (univ ×ˢ J) := hγ
+  have hswapCD : ContMDiffOn 𝓘(ℝ, ℝ × ℝ) 𝓘(ℝ, ℝ × ℝ) ∞
+      (fun q : ℝ × ℝ => (q.2, q.1)) (J ×ˢ univ) := by
+    rw [contMDiffOn_iff_contDiffOn]
+    fun_prop
+  have hγswap : ContMDiffOn 𝓘(ℝ, ℝ × ℝ) I ∞
+      (fun q : ℝ × ℝ => γ q.1 (q.2 : Surgery.Topology.Circle)) (J ×ˢ univ) :=
+    hγ'.comp hswapCD (fun q hq => ⟨mem_univ _, hq.1⟩)
+  have hΨmd : ContMDiffOn 𝓘(ℝ, ℝ × ℝ) 𝓘(ℝ, EuclideanSpace ℝ (Fin N)) ∞
+      Ψ (J ×ˢ univ) :=
+    (e.smooth.contMDiffOn (s := univ)).comp hγswap (fun q _ => mem_univ _)
+  have hΨ : ContDiffOn ℝ ∞ Ψ (J ×ˢ univ) :=
+    contMDiffOn_iff_contDiffOn.mp hΨmd
+  have hderiv : ContinuousOn
+      (fun q : ℝ × ℝ => derivWithin (fun τ : ℝ => Ψ (q.1, τ)) univ q.2)
+      (J ×ˢ univ) := by
+    intro z hz
+    have hcd := DifferentialGeometry.Analysis.contDiffWithinAt_derivWithin_snd (Φ := Ψ) (U := J)
+      (J := univ) (z := z) (m := 0) (n := ∞) uniqueDiffOn_univ hz
+      (hΨ.contDiffWithinAt hz) (by simp)
+    exact hcd.continuousWithinAt
+  have hswap : Continuous (fun p : ℝ × ℝ => (p.2, p.1)) :=
+    continuous_snd.prodMk continuous_fst
+  have hswapCO : ContinuousOn (fun p : ℝ × ℝ => (p.2, p.1))
+      (univ ×ˢ J) := hswap.continuousOn
+  have hcomp := hderiv.comp hswapCO
+    (fun p hp => ⟨hp.2, Set.mem_univ _⟩)
+  simpa [Function.comp_def, derivWithin_univ, Ψ] using hcomp
 
 omit [CompleteSpace E] [SigmaCompactSpace M] in
 theorem exists_continuousOn_contractibleRegularLoop_family

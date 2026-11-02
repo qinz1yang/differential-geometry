@@ -12,9 +12,9 @@ open DifferentialGeometry.TensorMetric
   (metricDiffAt metricDiffSq metricDiffSq_def tensorInnerPointwise
     tensorInnerPointwise_eq_inner0S traceNormSq_le)
 
-open Bundle Manifold MeasureTheory Set
+open Bundle _root_.Manifold MeasureTheory Set
 open _root_.DifferentialGeometry.Tensor0SBundle
-open scoped Manifold Topology ContDiff BigOperators
+open scoped _root_.Manifold _root_.Topology ContDiff BigOperators
 
 open DifferentialGeometry.Integral.Measure
 open DifferentialGeometry.Integral.Connection

@@ -6,6 +6,7 @@ import Mathlib.Geometry.Manifold.Instances.Quotient
 import Mathlib.GroupTheory.HNNExtension
 import Mathlib.GroupTheory.PushoutI
 import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Piece
+import DifferentialGeometry.Topology.Manifold.Collar.InwardHomotopy
 
 set_option autoImplicit false
 
@@ -202,17 +203,16 @@ theorem pushMap_zero (p : C.Carrier) : pushMap T 0 p = p := by
     exact pushMap_of_not_mem T 0 hp
 
 def pushOne : C(C.Carrier, C.Carrier) :=
-  ⟨fun p => pushMap T 1 p,
-    (continuous_pushMap T).comp
-      ((continuous_const : Continuous fun _ : C.Carrier => (1 : I)).prodMk continuous_id)⟩
+  DifferentialGeometry.Topology.Manifold.collarPushOne T
 
-def pushHomotopy : (ContinuousMap.id C.Carrier).Homotopy (pushOne T) where
-  toFun x := pushMap T (x.1 : ℝ) x.2
-  continuous_toFun := continuous_pushMap T
-  map_zero_left p := by
-    change pushMap T 0 p = p
-    exact pushMap_zero T p
-  map_one_left p := rfl
+def pushHomotopy : (ContinuousMap.id C.Carrier).Homotopy (pushOne T) :=
+  DifferentialGeometry.Topology.Manifold.collarPushHomotopy T
+
+theorem pushOne_eq_collarPushOne :
+    pushOne T = DifferentialGeometry.Topology.Manifold.collarPushOne T := rfl
+
+theorem pushHomotopy_eq_collarPushHomotopy :
+    pushHomotopy T = DifferentialGeometry.Topology.Manifold.collarPushHomotopy T := rfl
 
 theorem collar_zero_mem_target (j : Fin n) (t : Torus) :
     T.collar j (t, halfZero) ∈ (T.collar j).target :=
@@ -223,48 +223,13 @@ theorem image_subset_targets {p : C.Carrier} (hp : p ∈ T.image) : ∃ j, p ∈
   exact ⟨j, collar_zero_mem_target T j t⟩
 
 theorem isInteriorPoint_pushOne (hbd : C.model.boundary C.Carrier = T.image) (p : C.Carrier) :
-    C.model.IsInteriorPoint (pushOne T p) := by
-  rw [ModelWithCorners.isInteriorPoint_iff_not_isBoundaryPoint]
-  intro hb
-  have hb' : pushOne T p ∈ T.image := hbd ▸ hb
-  by_cases hp : ∃ j, p ∈ (T.collar j).target
-  · obtain ⟨j, hj⟩ := hp
-    change pushMap T 1 p ∈ T.image at hb'
-    rw [pushMap_of_mem T 1 hj] at hb'
-    obtain ⟨j', t, ht⟩ := Set.mem_iUnion.mp hb'
-    set q := (T.collar j).symm p
-    have hq : q ∈ halfCollarSource := by
-      rw [← T.source_eq j]; exact (T.collar j).map_target' hj
-    have hq' := pushColl_mem_source (τ := 1) le_rfl hq
-    have hz : (t, halfZero) ∈ halfCollarSource := zero_mem_halfCollarSource t
-    have h1 : T.collar j (pushColl 1 q) ∈ (T.collar j).target :=
-      (T.collar j).map_source' (by rw [T.source_eq]; exact hq')
-    have h2 : T.collar j' (t, halfZero) ∈ (T.collar j').target := collar_zero_mem_target T j' t
-    have hjj : j' = j := by
-      by_contra hne
-      exact (T.disjoint hne).le_bot ⟨h2, by
-        rw [show T.collar j' (t, halfZero) = T.collar j (pushColl 1 q) from ht]
-        exact h1⟩
-    subst hjj
-    have heq := (T.collar j').toOpenPartialHomeomorph.injOn
-      (by change _ ∈ (T.collar j').source; rw [T.source_eq]; exact hz)
-      (by change _ ∈ (T.collar j').source; rw [T.source_eq]; exact hq') ht
-    have h0 : (pushColl 1 q).2.val 0 = 0 := by rw [← heq]; rfl
-    rw [pushColl_height, pushHeight_one] at h0
-    have := le_max_left (q.2.val 0) (1 / 2)
-    have := le_max_right (q.2.val 0) (1 / 2)
-    have := le_max_left (max (q.2.val 0) (1 / 2)) 0
-    linarith
-  · push Not at hp
-    change pushMap T 1 p ∈ T.image at hb'
-    rw [pushMap_of_not_mem T 1 hp] at hb'
-    obtain ⟨j, hj⟩ := image_subset_targets T hb'
-    exact hp j hj
+    C.model.IsInteriorPoint (pushOne T p) :=
+  DifferentialGeometry.Topology.Manifold.isInteriorPoint_collarPushOne T hbd p
 
 theorem exists_inward_homotopy (hbd : C.model.boundary C.Carrier = T.image) :
     ∃ r : C(C.Carrier, C.Carrier), (∀ p, C.model.IsInteriorPoint (r p)) ∧
       Nonempty ((ContinuousMap.id C.Carrier).Homotopy r) :=
-  ⟨pushOne T, isInteriorPoint_pushOne T hbd, ⟨pushHomotopy T⟩⟩
+  DifferentialGeometry.Topology.Manifold.exists_inward_homotopy T hbd
 
 end Push
 

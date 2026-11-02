@@ -542,7 +542,7 @@ theorem exteriorDerivative_add [BoundarylessManifold IM M] (α β : Differential
               β ((extChartAt IM x).symm y)⟩).2) := by
     funext y
     let z : M := (extChartAt IM x).symm y
-    rw [add_apply]
+    rw [DifferentialForm.add_apply]
     change (trivializationAt (EM [⋀^Fin k]→L[ℝ] ℝ)
         (Bundle.continuousAlternatingMap ℝ (Fin k) EM (TangentSpace IM) ℝ
           (Bundle.Trivial M ℝ)) x ⟨z, α z + β z⟩).2 =
@@ -581,7 +581,7 @@ theorem exteriorDerivative_smul [BoundarylessManifold IM M] (c : ℝ) (α : Diff
           (Bundle.Trivial M ℝ)) x ⟨(extChartAt IM x).symm y, α ((extChartAt IM x).symm y)⟩).2) := by
     funext y
     let z : M := (extChartAt IM x).symm y
-    rw [smul_apply]
+    rw [DifferentialForm.smul_apply]
     change (trivializationAt (EM [⋀^Fin k]→L[ℝ] ℝ)
         (Bundle.continuousAlternatingMap ℝ (Fin k) EM (TangentSpace IM) ℝ
           (Bundle.Trivial M ℝ)) x ⟨z, c • α z⟩).2 =

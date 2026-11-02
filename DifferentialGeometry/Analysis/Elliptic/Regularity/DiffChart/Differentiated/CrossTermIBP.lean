@@ -1,5 +1,6 @@
 import DifferentialGeometry.Analysis.Elliptic.Regularity.DiffChart.ResidualRegularity.BilinearH1ComplFromDomainPow
 import DifferentialGeometry.Analysis.Sobolev.Euclidean.Multiplication.SmoothCoefWeakPartialIBP
+import DifferentialGeometry.Analysis.Calculus.SmoothExtension.Compact
 
 noncomputable section
 
@@ -51,38 +52,10 @@ lemma exists_smooth_global_extension
       Metric.cthickening δ K ⊆ chartTargetEuclid (I := I) (M := M) α ∧
       ContDiff ℝ (⊤ : ℕ∞) φExt ∧
       (∀ y ∈ Metric.cthickening δ K, φExt y = φ y) := by
-  classical
-  obtain ⟨δ, η, hδ_pos, hδ_subset, hη_smooth, hη_cs, _hη_range, hη_one, hη_tsupp⟩ :=
-    exists_smooth_cutoff_with_neighborhood
-      (d := Module.finrank ℝ E) hK_compact
-      (chartTargetEuclid_isOpen (I := I) (M := M) α) hK_in
-  let φExt : EuclN → ℝ := fun y => η y * φ y
-  refine ⟨δ, φExt, hδ_pos, hδ_subset, ?_, ?_⟩
-  · have h_open_chart : IsOpen (chartTargetEuclid (I := I) (M := M) α) :=
-      chartTargetEuclid_isOpen (I := I) (M := M) α
-    have h_open_compl : IsOpen ((tsupport η)ᶜ) :=
-      (isClosed_tsupport _).isOpen_compl
-    rw [contDiff_iff_contDiffAt]
-    intro y
-    by_cases hy_support : y ∈ tsupport η
-    · have hy_chart : y ∈ chartTargetEuclid (I := I) (M := M) α := hη_tsupp hy_support
-      have hη_at : ContDiffAt ℝ (⊤ : ℕ∞) η y := hη_smooth.contDiffAt
-      have hφ_at : ContDiffAt ℝ (⊤ : ℕ∞) φ y :=
-        (hφ_chart y hy_chart).contDiffAt (h_open_chart.mem_nhds hy_chart)
-      exact hη_at.mul hφ_at
-    · have h_neighborhood : (tsupport η)ᶜ ∈ 𝓝 y := h_open_compl.mem_nhds hy_support
-      have h_eq_zero : φExt =ᶠ[𝓝 y] (fun _ : EuclN => (0 : ℝ)) := by
-        filter_upwards [h_neighborhood] with z hz
-        have hηz : η z = 0 := image_eq_zero_of_notMem_tsupport hz
-        change η z * φ z = 0
-        rw [hηz, zero_mul]
-      have h_const : ContDiffAt ℝ (⊤ : ℕ∞) (fun _ : EuclN => (0 : ℝ)) y :=
-        contDiffAt_const
-      exact h_const.congr_of_eventuallyEq h_eq_zero
-  · intro y hy
-    change η y * φ y = φ y
-    rw [hη_one y hy]
-    ring
+  obtain ⟨δ, hδ, φExt, hφExt, hsub, heq⟩ :=
+    DifferentialGeometry.Analysis.exists_contDiff_eqOn_cthickening
+      (chartTargetEuclid_isOpen (I := I) (M := M) α) hK_compact hK_in hφ_chart
+  exact ⟨δ, φExt, hδ, hsub, hφExt, fun y hy => heq hy⟩
 
 omit [NeZero (Module.finrank ℝ E)] [CompactSpace M] [T2Space M] [SigmaCompactSpace M] in
 private lemma weightedInvGramDerivOnEuclid_contDiffOn_chart

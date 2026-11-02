@@ -8,7 +8,7 @@ noncomputable section
 namespace DifferentialGeometry.RicciFlow.Perelman
 
 open Function Set
-open scoped ContDiff Manifold
+open scoped ContDiff _root_.Manifold
 
 open DifferentialGeometry.Geometry
 open DifferentialGeometry.Geometry.Curvature

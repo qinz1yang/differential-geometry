@@ -7,6 +7,7 @@ import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.History.PreparedSpat
 import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.History.PreparedSpatialStatePort
 import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.CutoffParameterGluing
 import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.GeometricCutoff
+import DifferentialGeometry.Analysis.Order.GeometricBands
 
 set_option autoImplicit false
 noncomputable section
@@ -61,36 +62,33 @@ private theorem exists_query_activation_class
     · simpa only [pow_zero] using hfirst.trans_lt (by norm_num : (5 / 6 : ℝ) < 1)
   · have hafter : activation 0 < T := by
       simpa only [activation, pow_zero, mul_one] using lt_of_not_ge hfirst
-    have hex : ∃ m : ℕ, T ≤ activation m :=
-      ⟨Nat.ceil T, (Nat.le_ceil T).trans (nat_le_activation _)⟩
-    cases hfind : Nat.find hex with
-    | zero =>
-      have hupper : T ≤ activation 0 := by
-        simpa only [hfind] using Nat.find_spec hex
-      exact False.elim ((not_le_of_gt hafter) hupper)
-    | succ k =>
-      have hleft : activation k < T :=
-        lt_of_not_ge (Nat.find_min hex (by rw [hfind]; omega))
-      have hright : T ≤ activation (k + 1) := by
-        simpa only [hfind] using Nat.find_spec hex
-      have hkT : (k : ℝ) < T := (nat_le_activation k).trans_lt hleft
-      have hkceil : k ≤ Nat.ceil T := by
-        exact_mod_cast hkT.le.trans (Nat.le_ceil T)
-      have hhalf : preparedSpatialHorizon k < T / 2 :=
-        (horizon_lt_half_activation k).trans (by linarith)
-      have hlast : (S.state k).history.time (Fin.last (S.state k).history.eventCount) ≤
-          preparedSpatialHorizon k := by
-        simpa only [(S.state k).horizon_eq] using (S.state k).history.time_le_horizon
-      have hcapacity : T < (3 : ℝ) ^ (k + 1) := by
-        have hp : (0 : ℝ) < 3 ^ (k + 1) := pow_pos (by norm_num) _
-        dsimp only [activation] at hright
-        nlinarith
-      refine ⟨k + 1, ?_, Or.inr ⟨k, rfl, hleft, hright⟩, ?_, hcapacity⟩
-      · change (S.state (Nat.ceil T + 1)).parameters.neckRadius T = _
-        exact radius_eq_on_activation_band S k (Nat.ceil T + 1)
-          (Nat.succ_le_succ hkceil) hleft hright
-      · rw [hshift k]
-        exact hlast.trans_lt hhalf
+    have hband : ∃ k : ℕ, activation k < T ∧ T ≤ activation (k + 1) := by
+      by_cases hgeo : activation 1 ≤ T
+      · obtain ⟨k, _, hleft, hright⟩ :=
+          DifferentialGeometry.Analysis.Order.exists_geometric_band_ge
+            (r := 3) (c := 5 / 6) (N := 0) (by norm_num) (by norm_num)
+            (by simpa only [activation] using hgeo)
+        exact ⟨k, hleft, hright⟩
+      · exact ⟨0, hafter, by simpa only [activation, pow_zero, mul_one] using le_of_not_ge hgeo⟩
+    obtain ⟨k, hleft, hright⟩ := hband
+    have hkT : (k : ℝ) < T := (nat_le_activation k).trans_lt hleft
+    have hkceil : k ≤ Nat.ceil T := by
+      exact_mod_cast hkT.le.trans (Nat.le_ceil T)
+    have hhalf : preparedSpatialHorizon k < T / 2 :=
+      (horizon_lt_half_activation k).trans (by linarith)
+    have hlast : (S.state k).history.time (Fin.last (S.state k).history.eventCount) ≤
+        preparedSpatialHorizon k := by
+      simpa only [(S.state k).horizon_eq] using (S.state k).history.time_le_horizon
+    have hcapacity : T < (3 : ℝ) ^ (k + 1) := by
+      have hp : (0 : ℝ) < 3 ^ (k + 1) := pow_pos (by norm_num) _
+      dsimp only [activation] at hright
+      nlinarith
+    refine ⟨k + 1, ?_, Or.inr ⟨k, rfl, hleft, hright⟩, ?_, hcapacity⟩
+    · change (S.state (Nat.ceil T + 1)).parameters.neckRadius T = _
+      exact radius_eq_on_activation_band S k (Nat.ceil T + 1)
+        (Nat.succ_le_succ hkceil) hleft hright
+    · rw [hshift k]
+      exact hlast.trans_lt hhalf
 
 end PreparedSpatialChain
 

@@ -24,7 +24,7 @@ theorem MetricCInfConvergenceOnCompacts.comp_subseq
   obtain ⟨N, hN⟩ := h K hK p epsilon hepsilon
   exact ⟨N, fun i hi => hN (rho i) (hi.trans (hrho.id_le i))⟩
 
-theorem MetricCInfConvergenceOnCompacts.congr
+protected theorem MetricCInfConvergenceOnCompacts.congr
     {G G' : ℕ → SmoothRiemannianMetric I M} {g r : SmoothRiemannianMetric I M}
     (h : MetricCInfConvergenceOnCompacts G g r) (hseq : G =ᶠ[atTop] G') :
     MetricCInfConvergenceOnCompacts G' g r := by

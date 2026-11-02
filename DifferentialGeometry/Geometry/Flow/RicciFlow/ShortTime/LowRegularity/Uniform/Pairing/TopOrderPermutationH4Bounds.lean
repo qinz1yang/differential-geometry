@@ -6,6 +6,7 @@ import DifferentialGeometry.Geometry.Flow.RicciFlow.Compactness.Bounds.Uniform.S
 import DifferentialGeometry.Analysis.Sobolev.Embedding.Tensor.H1L6
 import DifferentialGeometry.Geometry.Flow.RicciFlow.Compactness.Bounds.Uniform.Sobolev.Morrey
 import DifferentialGeometry.Geometry.Flow.RicciFlow.ShortTime.LowRegularity.Uniform.Grid.ConvexJets
+import DifferentialGeometry.Analysis.Integration.L2.Pairing.PointwiseDomination
 
 set_option autoImplicit false
 
@@ -79,61 +80,8 @@ theorem abs_inner_le_integral_fiberLpFun_mul
       K * ∫ x, fiberLpFun g rA sA A x * fiberLpFun g r s B x *
           fiberLpFun g rC sC C x
         ∂(riemannianVolumeMeasure (I := I) (M := M) g) := by
-  let μ := riemannianVolumeMeasure (I := I) (M := M) g
-  let : IsFiniteMeasure μ := by
-    dsimp only [μ]
-    exact riemannianVolumeMeasure_isFiniteMeasure_of_compactSpace
-      (I := I) (M := M) g
-  have hinner : Integrable
-      (fun x => tensorInnerPointwise (I := I) (M := M) g r s x
-        (Q.toFun x) (B.toFun x)) μ :=
-    SmoothCcTensor.integrable_inner_cross (I := I) (M := M) Q B
-  have hprod : Integrable
-      (fun x => K * (fiberLpFun g rA sA A x * fiberLpFun g r s B x *
-        fiberLpFun g rC sC C x)) μ := by
-    have hc : Continuous
-        (fun x => K * (fiberLpFun g rA sA A x * fiberLpFun g r s B x *
-          fiberLpFun g rC sC C x)) :=
-      continuous_const.mul
-        (((continuous_fiberLpFun (I := I) (M := M) g rA sA A).mul
-          (continuous_fiberLpFun (I := I) (M := M) g r s B)).mul
-          (continuous_fiberLpFun (I := I) (M := M) g rC sC C))
-    exact hc.integrable_of_hasCompactSupport (HasCompactSupport.of_compactSpace _)
-  have hpoint : ∀ x : M,
-      |tensorInnerPointwise (I := I) (M := M) g r s x
-          (Q.toFun x) (B.toFun x)| ≤
-        K * (fiberLpFun g rA sA A x * fiberLpFun g r s B x *
-          fiberLpFun g rC sC C x) := by
-    intro x
-    have hcs := abs_tensorInnerPointwise_le_mul
-      (I := I) (M := M) g r s x (Q.toFun x) (B.toFun x)
-    have hcs' :
-        |tensorInnerPointwise (I := I) (M := M) g r s x
-            (Q.toFun x) (B.toFun x)| ≤
-          fiberLpFun g r s Q x * fiberLpFun g r s B x := by
-      simpa only [fiberLpFun, tensorPointwiseNorm,
-        riemannianFiberNormSq_eq_tensorInnerPointwise,
-        SmoothCcTensor.toFun_apply] using hcs
-    calc
-      _ ≤ fiberLpFun g r s Q x * fiberLpFun g r s B x := hcs'
-      _ ≤ (K * fiberLpFun g rA sA A x * fiberLpFun g rC sC C x) *
-          fiberLpFun g r s B x :=
-        mul_le_mul_of_nonneg_right (hQ x)
-          (fiber_nonneg (I := I) (M := M) g r s B x)
-      _ = K * (fiberLpFun g rA sA A x * fiberLpFun g r s B x *
-          fiberLpFun g rC sC C x) := by ring
-  rw [SmoothCcTensor.inner_def]
-  unfold tensorL2Inner
-  calc
-    |∫ x, tensorInnerPointwise (I := I) (M := M) g r s x
-        (Q.toFun x) (B.toFun x) ∂μ| ≤
-        ∫ x, |tensorInnerPointwise (I := I) (M := M) g r s x
-          (Q.toFun x) (B.toFun x)| ∂μ := abs_integral_le_integral_abs
-    _ ≤ ∫ x, K * (fiberLpFun g rA sA A x * fiberLpFun g r s B x *
-          fiberLpFun g rC sC C x) ∂μ :=
-      integral_mono hinner.abs hprod hpoint
-    _ = K * ∫ x, fiberLpFun g rA sA A x * fiberLpFun g r s B x *
-          fiberLpFun g rC sC C x ∂μ := by rw [integral_const_mul]
+  exact DifferentialGeometry.Analysis.Integral.L2.abs_inner_le_integral_of_pointwise_fiberNorm_le
+    (I := I) (M := M) g r s Q B rA sA rC sC A C K hQ
 
 theorem top_order_path_pairing_permuted_h4_uniform_bound
     (hDim : Module.finrank ℝ E = 3)

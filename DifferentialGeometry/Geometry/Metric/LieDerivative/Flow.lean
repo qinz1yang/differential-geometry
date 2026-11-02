@@ -1,6 +1,7 @@
 import DifferentialGeometry.Geometry.Comparison.Variation.Flow
 import DifferentialGeometry.Geometry.Metric.LieDerivative.Cartan
 import DifferentialGeometry.Geometry.Comparison.Variation.Variation
+import DifferentialGeometry.Geometry.Flow.Metric
 
 noncomputable section
 
@@ -23,9 +24,12 @@ open DifferentialGeometry.Geometry.Riemannian.AlongCurve
 open DifferentialGeometry.Geometry.Riemannian.CovariantDerivativeAlong
 open DifferentialGeometry.RicciFlow.DeTurck
 
+open private spatial_pushforward_chartCoord_contMDiffAt from
+  DifferentialGeometry.Geometry.Flow.Metric
+
 omit [FiniteDimensional ℝ E] [NeZero (Module.finrank ℝ E)] [CompactSpace M]
   [BoundarylessManifold I M] [I.Boundaryless] [T2Space M] [SigmaCompactSpace M] in
-private theorem spatial_pushforward_chartCoord_contMDiffAt
+private nonrec theorem spatial_pushforward_chartCoord_contMDiffAt
     (T : ℝ) (Φ_fam : ℝ → (M ≃ₘ⟮I, I⟯ M))
     (hjoint : ContMDiffOn (𝓘(ℝ, ℝ).prod I) I ∞
       (fun q : ℝ × M => (Φ_fam q.1 : M → M) q.2) (Set.Ioo (0 : ℝ) T ×ˢ Set.univ))
@@ -34,82 +38,7 @@ private theorem spatial_pushforward_chartCoord_contMDiffAt
       (fun p : ℝ × ℝ =>
         (trivializationAt E (TangentSpace I) ((Φ_fam t : M → M) x)).continuousLinearMapAt ℝ
           ((Φ_fam p.2 : M → M) x) (mfderiv I I (Φ_fam p.2 : M → M) x v)) (t, t) := by
-  classical
-  have h8le : ((8 : ℕ) : WithTop ℕ∞) ≤ ((⊤ : ℕ∞) : WithTop ℕ∞) := by
-    exact WithTop.coe_le_coe.mpr (le_top : ((8 : ℕ) : ℕ∞) ≤ ⊤)
-  set α : M := (Φ_fam t : M → M) x with hα
-  have hflow_at : ContMDiffAt ((𝓘(ℝ, ℝ).prod 𝓘(ℝ, ℝ)).prod I) I (8 : ℕ)
-      (Function.uncurry (fun q : ℝ × ℝ => fun y : M => (Φ_fam q.2 : M → M) y)) ((t, t), x) := by
-    have hcompfun : (Function.uncurry (fun q : ℝ × ℝ => fun y : M => (Φ_fam q.2 : M → M) y))
-        = (fun r : ((ℝ × ℝ) × M) => (Φ_fam r.1.2 : M → M) r.2) := rfl
-    rw [hcompfun]
-    have hmaps : (fun r : ((ℝ × ℝ) × M) => (r.1.2, r.2)) ((t, t), x)
-        ∈ Set.Ioo (0 : ℝ) T ×ˢ (Set.univ : Set M) := ⟨ht, Set.mem_univ _⟩
-    have hmem_nhds : Set.Ioo (0 : ℝ) T ×ˢ (Set.univ : Set M)
-        ∈ nhds ((fun r : ((ℝ × ℝ) × M) => (r.1.2, r.2)) ((t, t), x)) :=
-      (isOpen_Ioo.prod isOpen_univ).mem_nhds hmaps
-    have hjoint_at : ContMDiffAt (𝓘(ℝ, ℝ).prod I) I (8 : ℕ)
-        (fun q : ℝ × M => (Φ_fam q.1 : M → M) q.2)
-        ((fun r : ((ℝ × ℝ) × M) => (r.1.2, r.2)) ((t, t), x)) :=
-      ((hjoint.of_le h8le).contMDiffAt hmem_nhds)
-    have hinner : ContMDiffAt ((𝓘(ℝ, ℝ).prod 𝓘(ℝ, ℝ)).prod I) (𝓘(ℝ, ℝ).prod I) (8 : ℕ)
-        (fun r : ((ℝ × ℝ) × M) => (r.1.2, r.2)) ((t, t), x) :=
-      (contMDiffAt_fst.snd).prodMk contMDiffAt_snd
-    exact hjoint_at.comp ((t, t), x) hinner
-  have h_smooth_mfd := ContMDiffAt.mfderiv_apply
-    (I := I) (I' := I)
-    (f := fun q : ℝ × ℝ => fun y : M => (Φ_fam q.2 : M → M) y)
-    (g := fun _ : ℝ × ℝ => x)
-    (g₁ := id) (g₂ := fun _ : ℝ × ℝ => v)
-    (x₀ := (t, t)) (n := (8 : ℕ)) (m := (5 : ℕ))
-    (by simpa using hflow_at) contMDiffAt_const contMDiffAt_id contMDiffAt_const
-    (by exact_mod_cast (by norm_num : (5 : ℕ) + 1 ≤ 8))
-  refine h_smooth_mfd.congr_of_eventuallyEq ?_
-  have hcontAt : ContinuousAt (fun p : ℝ × ℝ => (Φ_fam p.2 : M → M) x) (t, t) := by
-    have hflowAt : ContinuousAt (fun q : ℝ × M => (Φ_fam q.1 : M → M) q.2) (t, x) := by
-      have hmem : Set.Ioo (0 : ℝ) T ×ˢ (Set.univ : Set M) ∈ nhds (t, x) :=
-        (isOpen_Ioo.prod isOpen_univ).mem_nhds ⟨ht, Set.mem_univ _⟩
-      exact hjoint.continuousOn.continuousAt hmem
-    have hcomp : ContinuousAt (fun p : ℝ × ℝ => ((p.2, x) : ℝ × M)) (t, t) :=
-      (continuous_snd.prodMk continuous_const).continuousAt
-    exact ContinuousAt.comp (g := fun q : ℝ × M => (Φ_fam q.1 : M → M) q.2)
-      (x := (t, t)) (by simpa using hflowAt) hcomp
-  have hαsrc : α ∈ (chartAt H α).source := mem_chart_source H α
-  have hpre : (fun p : ℝ × ℝ => (Φ_fam p.2 : M → M) x) ⁻¹' (chartAt H α).source ∈ nhds (t, t) :=
-    hcontAt.preimage_mem_nhds ((chartAt H α).open_source.mem_nhds (by rw [hα]; exact hαsrc))
-  filter_upwards [hpre] with p hp
-  have hxsrc : (id ((fun _ : ℝ × ℝ => x) p)) ∈
-    (chartAt H ((fun _ : ℝ × ℝ => x) (t, t))).source := by
-    simp [mem_chart_source]
-  have hysrc : ((fun q : ℝ × ℝ => (Φ_fam q.2 : M → M) x) p)
-      ∈ (chartAt H ((fun q : ℝ × ℝ => (Φ_fam q.2 : M → M) x) (t, t))).source := by
-    simpa [hα] using hp
-  symm
-  simp only [id_eq]
-  rw [inTangentCoordinates_eq (I := I) (I' := I)
-        (f := fun _ : ℝ × ℝ => x) (g := fun q : ℝ × ℝ => (Φ_fam q.2 : M → M) x)
-        (ϕ := fun q : ℝ × ℝ => mfderiv I I (fun y : M => (Φ_fam q.2 : M → M) y) x) hxsrc hysrc]
-  have htarget_eq : (tangentBundleCore I M).coordChange
-        (achart H ((fun q : ℝ × ℝ => (Φ_fam q.2 : M → M) x) p))
-        (achart H ((fun q : ℝ × ℝ => (Φ_fam q.2 : M → M) x) (t, t)))
-        ((fun q : ℝ × ℝ => (Φ_fam q.2 : M → M) x) p)
-      = (trivializationAt E (TangentSpace I) α).continuousLinearMapAt ℝ
-        ((Φ_fam p.2 : M → M) x) := by
-    change (tangentBundleCore I M).coordChange (achart H ((Φ_fam p.2 : M → M) x)) (achart H α)
-        ((Φ_fam p.2 : M → M) x)
-      = (trivializationAt E (TangentSpace I) α).continuousLinearMapAt ℝ ((Φ_fam p.2 : M → M) x)
-    have hsrcα : (Φ_fam p.2 : M → M) x ∈ (chartAt H α).source := hp
-    exact (TangentBundle.continuousLinearMapAt_trivializationAt_eq_core
-      (b₀ := α) (b := (Φ_fam p.2 : M → M) x) hsrcα).symm
-  rw [htarget_eq]
-  change (trivializationAt E (TangentSpace I) α).continuousLinearMapAt ℝ
-      ((Φ_fam p.2 : M → M) x)
-        (mfderiv I I (Φ_fam p.2 : M → M) x
-          ((tangentBundleCore I M).coordChange (achart H x) (achart H x) x v)) =
-    (trivializationAt E (TangentSpace I) α).continuousLinearMapAt ℝ
-      ((Φ_fam p.2 : M → M) x) (mfderiv I I (Φ_fam p.2 : M → M) x v)
-  rw [show ((tangentBundleCore I M).coordChange (achart H x) (achart H x) x) v = v from
-    (tangentBundleCore I M).coordChange_self (achart H x) x (mem_chart_source H x) v]
+  exact spatial_pushforward_chartCoord_contMDiffAt T Φ_fam hjoint t ht x v
 
 omit [SigmaCompactSpace M] [CompactSpace M] [NeZero (Module.finrank ℝ E)] in
 theorem hasDerivWithinAt_metric_pairing_eq_neg_lieDerivMetric_of_flow_neg_velocity

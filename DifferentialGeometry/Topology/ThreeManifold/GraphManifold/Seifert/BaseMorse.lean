@@ -105,6 +105,7 @@ import DifferentialGeometry.Topology.Manifold.PartialDiffeomorph
 import DifferentialGeometry.Topology.Manifold.RegularLevel.Coordinates
 import DifferentialGeometry.Topology.Manifold.SmoothBoundaryAtlas
 import DifferentialGeometry.Topology.Morse.Defs
+import DifferentialGeometry.Topology.Morse.RegularLevel.SuperlevelAtlas
 
 set_option autoImplicit false
 
@@ -281,10 +282,8 @@ private theorem exists_superlevelChart {f : M → ℝ} (hf : ContMDiff I 𝓘(�
 def superlevelAtlas {f : M → ℝ} (hf : ContMDiff I 𝓘(ℝ, ℝ) ∞ f) {a : ℝ}
     (hint : ∀ x, a ≤ f x → I.IsInteriorPoint x)
     (hreg : ∀ x, f x = a → mfderiv I 𝓘(ℝ, ℝ) f x ≠ 0) :
-    SmoothBoundaryAtlas I 2 {x | a ≤ f x} where
-  ambientChart x := Classical.choose (exists_superlevelChart hf hint hreg x)
-  mem_source x := (Classical.choose_spec (exists_superlevelChart hf hint hreg x)).1
-  mem_iff x := (Classical.choose_spec (exists_superlevelChart hf hint hreg x)).2.1
+    SmoothBoundaryAtlas I 2 {x | a ≤ f x} :=
+  RegularLevel.superlevelAtlas (m := 1) (by norm_num) hf hint hreg
 
 theorem superlevelAtlas_isBoundaryPoint_iff {f : M → ℝ} (hf : ContMDiff I 𝓘(ℝ, ℝ) ∞ f)
     {a : ℝ} (hint : ∀ x, a ≤ f x → I.IsInteriorPoint x)

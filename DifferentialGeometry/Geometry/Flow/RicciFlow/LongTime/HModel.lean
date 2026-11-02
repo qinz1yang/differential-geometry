@@ -7,6 +7,7 @@ import DifferentialGeometry.Analysis.Calculus.HadamardJets
 import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.ThetaModel
 import DifferentialGeometry.Geometry.Exponential.TransferField
 import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.CkComposition
+import DifferentialGeometry.Analysis.Calculus.JetComposition
 
 set_option autoImplicit false
 
@@ -103,9 +104,9 @@ theorem hmodel (H : FiniteVolumeHyperbolicModel.{u}) :
   obtain ⟨r, P', hr, hrU, hP'c, hP'eq⟩ :=
     exists_cutoff hK (interiorChart (𝓡 3) ∞ c).open_target hKU hP
   have hΘ := thetaS112_contDiff hP'c
-  obtain ⟨M, hM0, hM⟩ := exists_jet_bound (Z := E3 × (E3 →L[ℝ] E3)) hΘ hK k
   choose Cl hCl0 hCl using fun l =>
-    hadamard_jets (E := E3) (Z := E3 × (E3 →L[ℝ] E3)) K M hM0 l
+    DifferentialGeometry.Analysis.exists_iteratedFDeriv_comp_zero_le
+      (K := K) hK hΘ (thetaS112_zero P') l
   refine ⟨min (r / 2) (1 / 2), 2 * ∑ l ∈ Finset.range (k + 1), Cl l,
     lt_min (by positivity) (by norm_num),
     mul_nonneg (by norm_num) (Finset.sum_nonneg fun l _ => hCl0 l), ?_⟩
@@ -164,8 +165,10 @@ theorem hmodel (H : FiniteVolumeHyperbolicModel.{u}) :
       ((hu.differentiableOn (by simp)).differentiableAt (hV₀.mem_nhds hy.1.1)) P'
       (hP'eq y hycth) (hP'eq _ hΨcth)
   rw [(heq.iteratedFDeriv ℝ l).eq_of_nhds]
-  have hmain := hCl l (Tensor0SModel 2 ℝ E3) (theta P') hΘ (thetaS112_zero P')
-    (fun i hi y hy z hz => hM i (by omega) y hy z hz) ζ V hV hζ x hxV hxK hζ1
+  have : ∀ i : ℕ, i ≤ l + 1 → i ≤ k + 1 := by
+    intro i hi
+    omega
+  have hmain := hCl l ζ V hV hζ x hxV hxK hζ1
   refine hmain.trans ?_
   set A : ℝ := ∑ j ∈ Finset.range (k + 2), ‖iteratedFDeriv ℝ j u x‖ with hA
   have hA0 : 0 ≤ A := Finset.sum_nonneg fun _ _ => norm_nonneg _

@@ -1,5 +1,6 @@
 import Mathlib.Analysis.Normed.Module.ContinuousInverse
 import Mathlib.Geometry.Manifold.ContMDiff.NormedSpace
+import DifferentialGeometry.Geometry.Bundle.ContinuousLinearMapSection.PointwiseSmoothness
 
 set_option autoImplicit false
 
@@ -23,15 +24,9 @@ theorem contMDiffOn_clm_apply_iff [FiniteDimensional ℝ F]
     {A : M → F →L[ℝ] G} {U : Set M} :
     ContMDiffOn I 𝓘(ℝ, F →L[ℝ] G) n A U ↔
       ∀ v, ContMDiffOn I 𝓘(ℝ, G) n (fun x ↦ A x v) U := by
-  refine ⟨fun h v ↦ h.clm_apply contMDiffOn_const, fun h ↦ ?_⟩
-  let d := Module.finrank ℝ F
-  have hd : d = Module.finrank ℝ (Fin d → ℝ) := (Module.finrank_fin_fun ℝ).symm
-  let e₁ := ContinuousLinearEquiv.ofFinrankEq hd
-  let e₂ := (e₁.arrowCongr (1 : G ≃L[ℝ] G)).trans
-    (ContinuousLinearEquiv.piRing (Fin d))
-  have he : ContMDiffOn I 𝓘(ℝ, Fin d → G) n (fun x ↦ e₂ (A x)) U :=
-    contMDiffOn_pi_space.mpr (fun i ↦ h (e₁.symm (Pi.single i 1)))
-  exact (e₂.symm.contDiff.contMDiff.comp_contMDiffOn he).congr (fun x _ ↦ by simp)
+  refine ⟨fun h v ↦ h.clm_apply contMDiffOn_const, fun h x hx ↦ ?_⟩
+  exact contMDiffWithinAt_clm_of_pointwise (A := A) (s := U) (x := x)
+    (fun v ↦ h v x hx)
 
 theorem exists_contMDiffOn_rightInverse
     {A : M → F →L[ℝ] G} {U : Set M} {x₀ : M}

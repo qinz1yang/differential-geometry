@@ -31,7 +31,7 @@ def base : PhaseData := ⟨H.k₁, H.k₂, H.k₃, 0, H.ℓ, 0, 0⟩
 
 def e : ℝ := -(H.k₁ + H.k₂ + H.k₃)
 
-def gauge (z u : ℂ) : ℝ := chiOne u * H.ψ₁ z + chiTwo u * H.ψ₂ z
+protected def gauge (z u : ℂ) : ℝ := chiOne u * H.ψ₁ z + chiTwo u * H.ψ₂ z
 
 def theta (z u : ℂ) : ℝ := H.base.theta z u + 2 * Real.pi / H.ℓ * H.gauge z u
 
@@ -45,7 +45,7 @@ theorem theta_wallOne {z z' u : ℂ} (h : 3 / 2 < u.re) (hψ : H.ψ₁ z' = -H.�
   have hb := H.base.theta_wallOne (z := z) (z' := z') h (by rw [base_psi, base_psi, neg_zero])
   have hs : step u = 1 := step_eq_one (by linarith)
   have h2 : chiTwo u = 0 := by simp [chiTwo, hs]
-  unfold theta gauge
+  unfold theta HypPhase.gauge
   rw [chiOne_conj, chiTwo_conj, h2, hψ]
   rw [base_e] at hb
   linear_combination hb
@@ -55,7 +55,7 @@ theorem theta_wallZero {z z' u : ℂ} (h : u.re < -(3 / 2)) (hψ : H.ψ₂ z' = 
   have hb := H.base.theta_wallZero (z := z) (z' := z') h (by rw [base_psi, base_psi, neg_zero])
   have hs : step u = 0 := step_eq_zero (by linarith)
   have h1 : chiOne u = 0 := by simp [chiOne, hs]
-  unfold theta gauge
+  unfold theta HypPhase.gauge
   rw [chiOne_conj, chiTwo_conj, h1, hψ]
   rw [show H.base.k₁ = H.k₁ from rfl, show H.base.k₂ = H.k₂ from rfl] at hb
   linear_combination hb
@@ -71,7 +71,7 @@ theorem theta_wallTwo_error {z z' u : ℂ} (h1 : -(3 / 2) < u.re) (h2 : u.re < 3
   have hl : lam u = -Real.pi * step u := by simp [lam, hc]
   have hc1 : chiOne u = step u := by simp [chiOne, he]
   have hc2 : chiTwo u = 1 - step u := by simp [chiTwo, he]
-  unfold theta gauge PhaseData.theta
+  unfold theta HypPhase.gauge PhaseData.theta
   rw [chi_conj, chiOne_conj, chiTwo_conj, lam_conj, hc, hl, hc1, hc2,
     phaseArg_conj_of_gt (show u.re < ((3 / 2 : ℝ) : ℝ) by linarith),
     phaseArg_conj_of_lt (show (-(3 / 2) : ℝ) < u.re by linarith)]
@@ -135,7 +135,7 @@ theorem theta_vertexOne {z u w : ℂ} {p : ℕ} (hu : u = 3 / 2 + w ^ p / 2) (hw
       H.k₂ * phaseArg (-(3 / 2)) u - Real.pi * H.e := by
   have hb := H.base.theta_vertexOne (z := z) hu hw hwn h1 h2
   obtain ⟨c1, c2⟩ := chi_vertexOne hu hwn
-  unfold theta gauge
+  unfold theta HypPhase.gauge
   rw [hb, c1, c2, base_psi, base_e]
   simp only [base]
   ring
@@ -146,7 +146,7 @@ theorem theta_vertexTwo {z u w : ℂ} {p : ℕ} (hu : u = -(3 / 2) + w ^ p / 2) 
       H.k₁ * phaseArg (3 / 2) u := by
   have hb := H.base.theta_vertexTwo (z := z) hu hw hwn h1 h2
   obtain ⟨c1, c2⟩ := chi_vertexTwo hu hwn
-  unfold theta gauge
+  unfold theta HypPhase.gauge
   rw [hb, c1, c2, base_psi]
   simp only [base]
   ring
@@ -156,7 +156,7 @@ theorem theta_outer {z u : ℂ} (h : 9 ≤ normSq u) :
   have hb := H.base.theta_outer (z := z) h
   have he : PhaseData.eta u = 0 := eta_eq_zero (by linarith)
   rw [show H.base.k₃ = H.k₃ from rfl, base_e] at hb
-  unfold theta gauge
+  unfold theta HypPhase.gauge
   rw [hb]
   simp [chiOne, chiTwo, he]
 
@@ -173,7 +173,7 @@ theorem contDiffAt_theta {z₀ u₀ : ℂ} (h1 : u₀ ∈ phaseDomain (3 / 2))
       H.base.theta x.1 x.2 + 2 * Real.pi / H.ℓ * (PhaseData.eta x.2 * step x.2 * H.ψ₁ x.1 +
         PhaseData.eta x.2 * (1 - step x.2) * H.ψ₂ x.1) := by
     funext x
-    simp only [theta, gauge, chiOne, chiTwo]
+    simp only [theta, HypPhase.gauge, chiOne, chiTwo]
   rw [key]
   have hs' : ContDiffAt ℝ ∞ (fun x : ℂ × ℂ => step x.2) (z₀, u₀) := hs
   have he' : ContDiffAt ℝ ∞ (fun x : ℂ × ℂ => PhaseData.eta x.2) (z₀, u₀) := he

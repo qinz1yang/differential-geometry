@@ -1,6 +1,7 @@
 import DifferentialGeometry.Analysis.Spectral.Tensor.EllipticBridge.EigenvectorWeakSolution.RightHandSide.Differentiated.Eigenvalue.SharpSobolevBounds
 import DifferentialGeometry.Analysis.Sobolev.Euclidean.Multiplication.MultiplyQuantK
 import DifferentialGeometry.Analysis.Spectral.Tensor.EllipticBridge.EigenvectorWeakSolution.RightHandSide.Chart.Sobolev.EnergyBound
+import DifferentialGeometry.Analysis.Estimates.WeightedSums
 
 open DifferentialGeometry.Analysis.Spectral
 open DifferentialGeometry.Analysis.Estimates (sum_le_of_le_ofReal_mul)
@@ -40,6 +41,27 @@ private local instance : MeasurableSpace M := borel M
 private local instance : BorelSpace M := ⟨rfl⟩
 
 local notation "EuclN" => EuclideanSpace ℝ (Fin (Module.finrank ℝ E))
+
+private lemma rhsZeroAggregate_sum_const_bound {ι : Type*}
+    (s : Finset ι) (f : ι → ℝ≥0∞) (C : ℝ) (R : ℝ≥0∞)
+    (hC : 0 ≤ C) (hf : ∀ j ∈ s, f j ≤ ENNReal.ofReal C * R) :
+    ∑ j ∈ s, f j ≤ ENNReal.ofReal ((s.card : ℝ) * C) * R := by
+  classical
+  have h := DifferentialGeometry.Analysis.Estimates.finset_sum_le_of_le_ofReal_mul_pow_inv
+    (μ := 1) (by norm_num) le_rfl
+    (fun j : {j // j ∈ s} => f j.1) (fun _ => C) (fun _ => 0) R
+    (fun _ => hC) (fun j => by simpa using hf j.1 j.2)
+  simpa [Finset.sum_attach, Finset.sum_const, nsmul_eq_mul] using h
+
+private lemma rhsZeroAggregate_sum_fintype_bound {ι : Type*} [Fintype ι]
+    (f : ι → ℝ≥0∞) (C : ℝ) (R : ℝ≥0∞)
+    (hC : 0 ≤ C) (hf : ∀ j, f j ≤ ENNReal.ofReal C * R) :
+    ∑ j, f j ≤ ENNReal.ofReal ((Fintype.card ι : ℝ) * C) * R := by
+  classical
+  have h := DifferentialGeometry.Analysis.Estimates.finset_sum_le_of_le_ofReal_mul_pow_inv
+    (μ := 1) (by norm_num) le_rfl f (fun _ => C) (fun _ => 0) R
+    (fun _ => hC) (fun j => by simpa using hf j)
+  simpa [Finset.sum_const, nsmul_eq_mul, Finset.card_univ] using h
 
 section MainResults
 
@@ -357,7 +379,7 @@ lemma rhsZeroAggregate_le_energy_perK_bdd
       (chartTargetEuclid (I := I) (M := M) β)
   have hhigh : ∀ β, (∑ Q, highNorm β Q) ≤ ENNReal.ofReal Cqtot * Rhs_effective := by
     intro β
-    exact sum_univ_le_ofReal_card_mul (highNorm β)
+    exact rhsZeroAggregate_sum_fintype_bound (highNorm β)
       (H.highResolventConstant K) Rhs_effective (H.highResolventConstant_nonneg K)
       (fun Q => h_bridge _ _ _ (H.highResolventConstant_nonneg K) hResH_le
         (H.highResolvent_bound i β Q K hKN))
@@ -376,7 +398,7 @@ lemma rhsZeroAggregate_le_energy_perK_bdd
     · intro β _
       exact add_nonneg hCqtot_nn (mul_nonneg (Nat.cast_nonneg _) hCqtot_nn)
     · intro β _
-      have h_nested := sum_le_ofReal_card_mul
+      have h_nested := rhsZeroAggregate_sum_const_bound
         (transportChartCenters (I := I) (M := M) β)
         (fun β' => ∑ Q, highNorm β' Q) Cqtot Rhs_effective hCqtot_nn
         (fun β' _ => hhigh β')
@@ -394,12 +416,12 @@ lemma rhsZeroAggregate_le_energy_perK_bdd
   have hS3 :
       (∑ β ∈ transportChartCenters (I := I) (M := M) α, ∑ Q, lowNorm β Q)
         ≤ ENNReal.ofReal Clow_α * Rhs_effective := by
-    apply sum_le_ofReal_card_mul
+    apply rhsZeroAggregate_sum_const_bound
       (transportChartCenters (I := I) (M := M) α) (fun β => ∑ Q, lowNorm β Q)
       ((Fintype.card (TensorCompIdx (E := E) r s) : ℝ) * H.lowResolventConstant K)
       Rhs_effective (mul_nonneg (Nat.cast_nonneg _) (H.lowResolventConstant_nonneg K))
     intro β _
-    exact sum_univ_le_ofReal_card_mul (lowNorm β)
+    exact rhsZeroAggregate_sum_fintype_bound (lowNorm β)
       (H.lowResolventConstant K) Rhs_effective (H.lowResolventConstant_nonneg K)
       (fun Q => h_bridge _ _ _ (H.lowResolventConstant_nonneg K) hResL_le
         (H.lowResolvent_bound i β Q K hK_le_N))
@@ -411,11 +433,11 @@ lemma rhsZeroAggregate_le_energy_perK_bdd
       (chartTargetEuclid (I := I) (M := M) α)
   have hS4 : (∑ P, ∑ k, partialNorm P k) ≤
       ENNReal.ofReal partialConstant' * Rhs_effective := by
-    apply sum_univ_le_ofReal_card_mul (fun P => ∑ k, partialNorm P k)
+    apply rhsZeroAggregate_sum_fintype_bound (fun P => ∑ k, partialNorm P k)
       ((Fintype.card (Fin (Module.finrank ℝ E)) : ℝ) * H.partialConstant K)
       Rhs_effective (mul_nonneg (Nat.cast_nonneg _) (H.partialConstant_nonneg K))
     intro P
-    exact sum_univ_le_ofReal_card_mul (partialNorm P)
+    exact rhsZeroAggregate_sum_fintype_bound (partialNorm P)
       (H.partialConstant K) Rhs_effective (H.partialConstant_nonneg K)
       (fun k => h_bridge _ _ _ (H.partialConstant_nonneg K) hPar_le
         (H.partial_bound i P k K hKN))
@@ -426,7 +448,7 @@ lemma rhsZeroAggregate_le_energy_perK_bdd
       (chartTargetEuclid (I := I) (M := M) α)
   have hS5 : (∑ P, componentNorm P) ≤
       ENNReal.ofReal componentConstant' * Rhs_effective :=
-    sum_univ_le_ofReal_card_mul componentNorm
+    rhsZeroAggregate_sum_fintype_bound componentNorm
       (H.componentConstant K) Rhs_effective (H.componentConstant_nonneg K)
       (fun P => h_bridge _ _ _ (H.componentConstant_nonneg K) hCom_le
         (H.component_bound i P K hK_le_N))
@@ -437,7 +459,7 @@ lemma rhsZeroAggregate_le_energy_perK_bdd
       (chartTargetEuclid (I := I) (M := M) α)
   have hS6 : (∑ P, crossRightNorm P) ≤
       ENNReal.ofReal crossRightConstant' * Rhs_effective :=
-    sum_univ_le_ofReal_card_mul crossRightNorm
+    rhsZeroAggregate_sum_fintype_bound crossRightNorm
       (H.crossRightConstant K) Rhs_effective (H.crossRightConstant_nonneg K)
       (fun P => h_bridge _ _ _ (H.crossRightConstant_nonneg K) hCcR_le
         (H.crossRight_bound i P K hK_le_N))
@@ -449,11 +471,11 @@ lemma rhsZeroAggregate_le_energy_perK_bdd
       (chartTargetEuclid (I := I) (M := M) α)
   have hS7 : (∑ P, ∑ l, cutoffNorm P l) ≤
       ENNReal.ofReal cutoffConstant' * Rhs_effective := by
-    apply sum_univ_le_ofReal_card_mul (fun P => ∑ l, cutoffNorm P l)
+    apply rhsZeroAggregate_sum_fintype_bound (fun P => ∑ l, cutoffNorm P l)
       ((Fintype.card (Fin (Module.finrank ℝ E)) : ℝ) * H.cutoffConstant K)
       Rhs_effective (mul_nonneg (Nat.cast_nonneg _) (H.cutoffConstant_nonneg K))
     intro P
-    exact sum_univ_le_ofReal_card_mul (cutoffNorm P)
+    exact rhsZeroAggregate_sum_fintype_bound (cutoffNorm P)
       (H.cutoffConstant K) Rhs_effective (H.cutoffConstant_nonneg K)
       (fun l => h_bridge _ _ _ (H.cutoffConstant_nonneg K) hCcut_le
         (H.cutoff_bound i P l K hKN))

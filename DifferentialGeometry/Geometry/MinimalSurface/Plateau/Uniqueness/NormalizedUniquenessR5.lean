@@ -1,6 +1,7 @@
 import DifferentialGeometry.Geometry.Measure.Area.EuclideanDisk
 import DifferentialGeometry.Analysis.Calculus.DiskTraceApproximation
 import DifferentialGeometry.Analysis.Complex.DiskAutomorphism.Basic
+import DifferentialGeometry.Analysis.Complex.DiskAutomorphism.Rigidity
 
 set_option autoImplicit false
 noncomputable section
@@ -35,45 +36,22 @@ theorem norm_diskMobius {a c z : ℂ} (ha : ‖a‖ < 1) (hc : ‖c‖ = 1) (hz 
 
 theorem quadratic_coeff_eq_zero_of_three_roots {α β γ : ℂ} {z : Fin 3 → ℂ}
     (hz : Injective z) (h : ∀ j, α * z j ^ 2 + β * z j + γ = 0) :
-    α = 0 ∧ β = 0 ∧ γ = 0 := by
-  have h01 : z 0 - z 1 ≠ 0 := sub_ne_zero.mpr (hz.ne (by decide))
-  have h02 : z 0 - z 2 ≠ 0 := sub_ne_zero.mpr (hz.ne (by decide))
-  have h12 : z 1 - z 2 ≠ 0 := sub_ne_zero.mpr (hz.ne (by decide))
-  have e01 : (z 0 - z 1) * (α * (z 0 + z 1) + β) = 0 := by
-    linear_combination h 0 - h 1
-  have e02 : (z 0 - z 2) * (α * (z 0 + z 2) + β) = 0 := by
-    linear_combination h 0 - h 2
-  have s01 := (mul_eq_zero.mp e01).resolve_left h01
-  have s02 := (mul_eq_zero.mp e02).resolve_left h02
-  have hα : α = 0 := by
-    have e : (z 1 - z 2) * α = 0 := by linear_combination s01 - s02
-    exact (mul_eq_zero.mp e).resolve_left h12
-  have hβ : β = 0 := by
-    have e := s01
-    rw [hα, zero_mul, zero_add] at e
-    exact e
-  refine ⟨hα, hβ, ?_⟩
-  have e := h 0
-  rw [hα, hβ, zero_mul, zero_mul, zero_add, zero_add] at e
-  exact e
+    α = 0 ∧ β = 0 ∧ γ = 0 :=
+  Complex.quadratic_coeff_eq_zero_of_three_roots hz h
 
 theorem diskMobius_fixed_quadratic {a c z : ℂ} (ha : ‖a‖ < 1) (hz : ‖z‖ = 1)
     (hfix : diskMobius a c z = z) :
     conj a * z ^ 2 + (c - 1) * z + -(c * a) = 0 := by
-  have hden := Complex.diskMoebius_denominator_ne_zero ha hz.le
-  unfold diskMobius at hfix
-  rw [div_eq_iff hden] at hfix
-  linear_combination hfix
+  have hfix' : c * Complex.diskMoebius a z = z := by
+    simpa only [diskMobius, Complex.diskMoebius, mul_div_assoc] using hfix
+  exact Complex.diskMoebius_fixed_quadratic ha hz hfix'
 
 theorem diskMobius_conj_fixed_quadratic {a c z : ℂ} (ha : ‖a‖ < 1) (hz : ‖z‖ = 1)
     (hfix : diskMobius a c (conj z) = z) :
     1 * z ^ 2 + (c * a - conj a) * z + -c = 0 := by
-  have hz' : ‖conj z‖ = 1 := by rw [Complex.norm_conj, hz]
-  have hden := Complex.diskMoebius_denominator_ne_zero ha hz'.le
-  have hzz := conj_mul_self_of_norm_eq_one hz
-  unfold diskMobius at hfix
-  rw [div_eq_iff hden] at hfix
-  linear_combination (-z) * hfix + (c + conj a * z) * hzz
+  have hfix' : c * Complex.diskMoebius a (conj z) = z := by
+    simpa only [diskMobius, Complex.diskMoebius, mul_div_assoc] using hfix
+  simpa only [one_mul] using Complex.diskMoebius_conj_fixed_quadratic ha hz hfix'
 
 theorem diskBoundary_coe_injective : Injective (fun θ : loopCircle => (diskBoundary θ : ℂ)) := by
   intro θ θ' h
@@ -108,29 +86,28 @@ theorem normalized_uniqueness_of_unique_up_to_mobius {Q : Type*} [TopologicalSpa
   have he : Injective e := diskBoundary_coe_injective.comp hθ
   have hen : ∀ j, ‖e j‖ = 1 := fun j => DifferentialGeometry.Geometry.diskBoundary_norm_coe (θ j)
   rcases hbranch with hu | hu
-  · have hfix : ∀ j, diskMobius a c (e j) = e j := by
+  · have hfix : ∀ j, c * Complex.diskMoebius a (e j) = e j := by
       intro j
       have hval : diskExtension q₂ (diskMobius a c (e j)) = diskTrace q₂ (θ j) := by
         rw [← hmark j, ← hu (diskBoundary (θ j))]
         rfl
-      exact eq_diskBoundary_of_diskTrace_injective hinj (norm_diskMobius ha hc (hen j)) hval
-    obtain ⟨h2, h1, -⟩ := quadratic_coeff_eq_zero_of_three_roots he
-      (fun j => diskMobius_fixed_quadratic ha (hen j) (hfix j))
-    have ha0 : a = 0 := by simpa using h2
-    have hc1 : c = 1 := sub_eq_zero.mp h1
+      have hbd := eq_diskBoundary_of_diskTrace_injective hinj
+        (norm_diskMobius ha hc (hen j)) hval
+      simpa only [diskMobius, Complex.diskMoebius, mul_div_assoc] using hbd
+    obtain ⟨ha0, hc1⟩ :=
+      Complex.scale_diskMoebius_eq_id_of_three_fixed_points ha hc he hen hfix
     ext z
     rw [hu z, ha0, hc1]
     simp [diskMobius]
-  · have hfix : ∀ j, diskMobius a c (conj (e j)) = e j := by
+  · have hfix : ∀ j, c * Complex.diskMoebius a (conj (e j)) = e j := by
       intro j
       have hval : diskExtension q₂ (diskMobius a c (conj (e j))) = diskTrace q₂ (θ j) := by
         rw [← hmark j, ← hu (diskBoundary (θ j))]
         rfl
       have hn : ‖diskMobius a c (conj (e j))‖ = 1 :=
         norm_diskMobius ha hc (by rw [Complex.norm_conj, hen j])
-      exact eq_diskBoundary_of_diskTrace_injective hinj hn hval
-    obtain ⟨h2, -, -⟩ := quadratic_coeff_eq_zero_of_three_roots he
-      (fun j => diskMobius_conj_fixed_quadratic ha (hen j) (hfix j))
-    exact absurd h2 one_ne_zero
+      have hbd := eq_diskBoundary_of_diskTrace_injective hinj hn hval
+      simpa only [diskMobius, Complex.diskMoebius, mul_div_assoc] using hbd
+    exact ((Complex.not_forall_scale_diskMoebius_conj_eq_of_three_fixed_points ha hc he hen) hfix).elim
 
 end DifferentialGeometry.Geometry

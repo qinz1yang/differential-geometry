@@ -22,7 +22,7 @@ theorem inclusionInj_refl (S : Set M) : InclusionInj S S :=
   ⟨subset_rfl, fun x =>
     injective_fundamentalGroup_map_of_leftInverse _ (inclusionMap subset_rfl) (fun _ => rfl) x⟩
 
-theorem InclusionInj.trans {S S' S'' : Set M} (h : InclusionInj S S')
+protected theorem InclusionInj.trans {S S' S'' : Set M} (h : InclusionInj S S')
     (h' : InclusionInj S' S'') : InclusionInj S S'' := by
   obtain ⟨hs, hi⟩ := h
   obtain ⟨hs', hi'⟩ := h'

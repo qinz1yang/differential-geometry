@@ -119,7 +119,7 @@ theorem isSmoothEmbedding_boundary_opens {M : Type u} [TopologicalSpace M]
     rw [hFeq, ← hincl]
     exact PiecewiseLinear.inclEuclidean_three_eq_normalFirstEquiv u
 
-private theorem isOpen_boundaryFaceSet {W : CompactCarrier.{u}} (P : PieceEmbedding W)
+theorem isOpen_boundaryFaceSet {W : CompactCarrier.{u}} (P : PieceEmbedding W)
     (m : ModelBoundaryFace P) :
     IsOpen {p : BoundaryManifold (𝓡∂ 3) P.Piece | (p : P.Piece) ∈ m.1} := by
   have : LocallyConnectedSpace (BoundaryManifold (𝓡∂ 3) P.Piece) :=

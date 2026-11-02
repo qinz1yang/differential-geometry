@@ -105,10 +105,7 @@ def openPullbackMetric
     (F : PartialDiffeomorph I I N M (∞ : WithTop ℕ∞))
     (U : TopologicalSpace.Opens N) (hU : (U : Set N) ⊆ F.source)
     (g : SmoothRiemannianMetric I M) : SmoothRiemannianMetric I U :=
-  Diffeomorph.pullbackMetric (I := I)
-    (g.restrictOpen (I := I)
-      (⟨(F : N → M) '' (U : Set N), image_opens_isOpen F hU⟩ : TopologicalSpace.Opens M))
-    (PartialDiffeomorph.toOpensDiffeo F hU)
+  PartialDiffeomorph.pullbackMetricOn F U hU g
 
 omit [NeZero (Module.finrank ℝ E)] [I.Boundaryless] [SigmaCompactSpace M]
   [BoundarylessManifold I M] [SigmaCompactSpace N] [BoundarylessManifold I N] in
@@ -120,11 +117,7 @@ theorem openPullbackMetric_inner
       g.inner ((F : N → M) (y : N))
         (mfderiv I I (F : N → M) (y : N) v)
         (mfderiv I I (F : N → M) (y : N) w) := by
-  rw [openPullbackMetric, Diffeomorph.pullbackMetric_inner,
-    SmoothRiemannianMetric.restrictOpen_inner,
-    PartialDiffeomorph.mfderiv_toOpensDiffeo F hU y v,
-    PartialDiffeomorph.mfderiv_toOpensDiffeo F hU y w]
-  rfl
+  exact PartialDiffeomorph.pullbackMetricOn_inner F U hU g y v w
 
 omit [NeZero (Module.finrank ℝ E)] [I.Boundaryless] [SigmaCompactSpace N]
   [BoundarylessManifold I N] in
@@ -474,7 +467,13 @@ theorem openPullbackMetric_scalar
       (Geometry.isSigmaCompact_of_isOpen I
         (⟨(F : N → M) '' (U : Set N), image_opens_isOpen F hU⟩ :
           TopologicalSpace.Opens M).isOpen)
-  rw [openPullbackMetric, metricScalarAt_pullback, metricScalarAt_restrictOpen]
+  rw [show openPullbackMetric (I := I) F U hU g =
+      Diffeomorph.pullbackMetric (I := I)
+        (g.restrictOpen (I := I)
+          (⟨(F : N → M) '' (U : Set N), image_opens_isOpen F hU⟩ :
+            TopologicalSpace.Opens M))
+        (PartialDiffeomorph.toOpensDiffeo F hU) from rfl,
+    metricScalarAt_pullback, metricScalarAt_restrictOpen]
   rfl
 
 omit [I.Boundaryless] [SigmaCompactSpace M] [BoundarylessManifold I M]

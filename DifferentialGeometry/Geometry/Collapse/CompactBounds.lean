@@ -1,29 +1,47 @@
 import DifferentialGeometry.Geometry.Collapse.CurvatureScale
+import DifferentialGeometry.Analysis.Integration.Measure.VolumeGrowth
 
 set_option autoImplicit false
 noncomputable section
-open DifferentialGeometry DifferentialGeometry.Geometry.Collapse DifferentialGeometry.Topology.ThreeManifold MeasureTheory
-open scoped ENNReal
+open Bundle DifferentialGeometry DifferentialGeometry.Geometry.Collapse DifferentialGeometry.Topology.ThreeManifold MeasureTheory
+open scoped Bundle ENNReal
 namespace DifferentialGeometry.Geometry.Collapse
+
 universe u
+
+attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
+  Tensor0SBundle.tangentSpaceNormedSpace in
+@[instance_reducible] private noncomputable def carrierPseudoEMetric (W : CompactCarrier.{u})
+    (g : SmoothRiemannianMetric W.model W.Carrier) : PseudoEMetricSpace W.Carrier :=
+  letI : Bundle.RiemannianBundle (fun x : W.Carrier => TangentSpace W.model x) :=
+    ⟨g.toRiemannianMetric⟩
+  letI : (x : W.Carrier) → InnerProductSpace ℝ (TangentSpace W.model x) := fun x =>
+    InnerProductSpace.ofCoreOfTopology (g.toRiemannianMetric.toCore x)
+      (g.toRiemannianMetric.continuousAt x) (g.toRiemannianMetric.isVonNBounded x)
+  letI : IsContinuousRiemannianBundle (EuclideanSpace ℝ (Fin 3))
+      (fun x : W.Carrier => TangentSpace W.model x) :=
+    ⟨g.inner, g.contMDiff.continuous, fun _ _ _ => rfl⟩
+  PseudoEMetricSpace.ofRiemannianMetric W.model W.Carrier
+
 theorem exists_radius_bound_of_volume_lower (W : CompactCarrier.{u}) (g : SmoothRiemannianMetric W.model W.Carrier)
     (w : ℝ) (hw : 0 < w) :
     ∃ R : ℝ, 0 < R ∧ ∀ (p : W.Carrier) (r : ℝ), 0 < r →
       ENNReal.ofReal (w * r ^ 3) ≤ ballVolume g p r → r ≤ R := by
+  let : MeasurableSpace W.Carrier := borel W.Carrier
+  have : BorelSpace W.Carrier := ⟨rfl⟩
   let μ := Integral.Measure.riemannianVolumeMeasure W.model W.Carrier g
   have : IsFiniteMeasure μ := Integral.Measure.riemannianVolumeMeasure_isFiniteMeasure_of_compactSpace g
-  let V : ℝ := (μ Set.univ).toReal
-  refine ⟨max 1 (V / w), lt_of_lt_of_le zero_lt_one (le_max_left _ _), ?_⟩
+  let hPseudo : PseudoEMetricSpace W.Carrier := carrierPseudoEMetric W g
+  have hball (p : W.Carrier) (r : ℝ) : ballVolume g p r =
+      μ (Metric.eball p (ENNReal.ofReal r)) := by
+    change μ (riemannianBallOf g p r) = μ (Metric.eball p (ENNReal.ofReal r))
+    congr 1
+    ext y
+    rw [riemannianBallOf, Metric.mem_eball, edist_comm]
+    rfl
+  obtain ⟨R, hR, hbound⟩ := MeasureTheory.exists_radius_bound_of_volume_lower μ hw
+  refine ⟨R, hR, ?_⟩
   intro p r hr hvol
-  have htotal : ENNReal.ofReal (w * r ^ 3) ≤ μ Set.univ :=
-    hvol.trans (measure_mono (Set.subset_univ _))
-  have hreal := ENNReal.toReal_mono (measure_lt_top μ Set.univ).ne htotal
-  rw [ENNReal.toReal_ofReal (mul_nonneg hw.le (pow_nonneg hr.le 3))] at hreal
-  have hcube : r ^ 3 ≤ V / w := (le_div_iff₀ hw).mpr (by simpa [mul_comm, V] using hreal)
-  by_cases hsmall : r ≤ 1
-  · exact hsmall.trans (le_max_left _ _)
-  · have hrone : 1 ≤ r := le_of_not_ge hsmall
-    have hpow : r ≤ r ^ 3 := by nlinarith [sq_nonneg (r - 1)]
-    exact hpow.trans (hcube.trans (le_max_right _ _))
+  exact hbound p r hr (by simpa only [hball p r] using hvol)
 
 end DifferentialGeometry.Geometry.Collapse

@@ -34,7 +34,7 @@ theorem DepthExtendable.comp (h : DepthExtendable H t y R σ T) (hψ : StrictMon
   obtain ⟨K, hK, hev⟩ := h A hA
   exact ⟨K, hK, hψ.tendsto_atTop.eventually hev⟩
 
-theorem DepthExtendable.congr (h : DepthExtendable H t y R σ T)
+protected theorem DepthExtendable.congr (h : DepthExtendable H t y R σ T)
     (hσ : ∀ᶠ i in atTop, σ i = σ' i) : DepthExtendable H t y R σ' T := by
   intro A hA
   obtain ⟨K, hK, hev⟩ := h A hA

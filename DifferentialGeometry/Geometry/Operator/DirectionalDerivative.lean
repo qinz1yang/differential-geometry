@@ -531,6 +531,75 @@ theorem tangentSectionAction_eq_fderivWithin_scalarOnE
         ((trivializationAt E (TangentSpace I) α).continuousLinearMapAt ℝ x (X x)) :=
   mfderiv_eq_fderivWithin_scalarOnE α hx hf (X x)
 
+omit [Module.Finite ℝ E] in
+theorem sum_tangentSectionAction_eq_zero_of_sum_eq_const
+    (X : ContMDiffSection I E ∞ (TangentSpace I)) {ι : Type*}
+    {s : Finset ι} {f : ι → M → ℝ} {c : ℝ} {x : M}
+    (hf : ∀ i ∈ s, ContMDiffAt I 𝓘(ℝ) ∞ (f i) x)
+    (hconst : ∀ᶠ y in 𝓝 x, ∑ i ∈ s, f i y = c) :
+    ∑ i ∈ s, tangentSectionAction (I := I) X (f i) x = 0 := by
+  classical
+  have hdiff : ∀ i ∈ s, MDifferentiableAt I 𝓘(ℝ) (f i) x :=
+    fun i hi => (hf i hi).mdifferentiableAt (by simp)
+  have hsum_all : ∀ (t : Finset ι),
+      (∀ i ∈ t, MDifferentiableAt I 𝓘(ℝ) (f i) x) →
+        tangentSectionAction (I := I) X (∑ i ∈ t, f i) x =
+          ∑ i ∈ t, tangentSectionAction (I := I) X (f i) x := by
+    intro t ht
+    classical
+    have heq : ∀ g : M → ℝ, ∀ y : M, ∀ v : TangentSpace I y,
+        (mfderiv I 𝓘(ℝ, ℝ) g y) v = mvfderiv (I := I) g y v := by
+      intro g y v
+      rfl
+    simp only [tangentSectionAction_def, heq]
+    induction t using Finset.induction_on with
+    | empty =>
+        simp only [Finset.sum_empty]
+        change (mvfderiv (I := I) (fun _ : M => (0 : ℝ)) x) (X x) = 0
+        change (((NormedSpace.fromTangentSpace ((fun _ : M => (0 : ℝ)) x)).toContinuousLinearMap ∘L
+            (mfderiv I 𝓘(ℝ, ℝ) (fun _ : M => (0 : ℝ)) x)) (X x) : ℝ) = 0
+        rw [mfderiv_const]
+        rfl
+    | insert a t ha ih =>
+        have hmem_a : a ∈ insert a t := Finset.mem_insert_self a t
+        have ht_rest : ∀ i ∈ t, MDifferentiableAt I 𝓘(ℝ) (f i) x := by
+          intro i hi
+          exact ht i (Finset.mem_insert_of_mem hi)
+        have ih_eq := ih ht_rest
+        rw [Finset.sum_insert ha, Finset.sum_insert ha]
+        have hsum_diff : MDifferentiableAt I 𝓘(ℝ, ℝ) (∑ i ∈ t, f i) x := by
+          have aux : ∀ (u : Finset ι),
+              (∀ i ∈ u, MDifferentiableAt I 𝓘(ℝ) (f i) x) →
+                MDifferentiableAt I 𝓘(ℝ, ℝ) (∑ i ∈ u, f i) x := by
+            intro u hu
+            induction u using Finset.induction_on with
+            | empty =>
+                simp only [Finset.sum_empty]
+                exact mdifferentiable_const ..
+            | insert b u' hb ih' =>
+                have hmem_b : b ∈ insert b u' := Finset.mem_insert_self b u'
+                have hu_rest : ∀ i ∈ u', MDifferentiableAt I 𝓘(ℝ) (f i) x := by
+                  intro i hi
+                  exact hu i (Finset.mem_insert_of_mem hi)
+                rw [Finset.sum_insert hb]
+                exact (hu b hmem_b).add (ih' hu_rest)
+          exact aux t ht_rest
+        rw [mvfderiv_add (ht a hmem_a) hsum_diff]
+        rw [add_apply]
+        rw [ih_eq]
+  have hsum := hsum_all s hdiff
+  have hzero : tangentSectionAction (I := I) X (∑ i ∈ s, f i) x = 0 := by
+    have h_fun_eq : (∑ i ∈ s, f i) = fun y : M => ∑ i ∈ s, f i y := by
+      funext y
+      rw [Finset.sum_apply]
+    have hconst' : (fun y : M => ∑ i ∈ s, f i y) =ᶠ[𝓝 x]
+        (fun _ : M => c) := hconst
+    unfold tangentSectionAction
+    rw [h_fun_eq, Filter.EventuallyEq.mfderiv_eq hconst', mfderiv_const]
+    rfl
+  rw [← hsum]
+  exact hzero
+
 end DivergenceTheorem
 end Integral
 end DifferentialGeometry

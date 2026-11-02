@@ -9,7 +9,7 @@ set_option autoImplicit false
 namespace DifferentialGeometry.Analysis.Laplacian.WithBoundary.Dirichlet
 
 open MeasureTheory
-open scoped Manifold ContDiff ENNReal NNReal
+open scoped _root_.Manifold ContDiff ENNReal NNReal
 open DifferentialGeometry.Integral.Measure
 
 variable {n : ℕ} [NeZero n]
@@ -159,7 +159,7 @@ noncomputable section
 namespace DifferentialGeometry.Analysis.Laplacian.WithBoundary.Dirichlet
 
 open MeasureTheory Filter
-open scoped Manifold ContDiff ENNReal NNReal
+open scoped _root_.Manifold ContDiff ENNReal NNReal
 open DifferentialGeometry.Integral.Measure
 
 variable {n : ℕ} [NeZero n]

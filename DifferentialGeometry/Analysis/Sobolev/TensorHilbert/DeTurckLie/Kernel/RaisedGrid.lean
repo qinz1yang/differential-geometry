@@ -1,4 +1,6 @@
 import DifferentialGeometry.Analysis.Sobolev.TensorHilbert.DeTurckLie.Kernel.LoweredRepresentation
+import DifferentialGeometry.Analysis.Spectral.Tensor.CovGrad.Permutation.Section
+import DifferentialGeometry.Analysis.Spectral.Tensor.CovGrad.CurvatureCoefficientDifferenceJetTower.Palatini
 
 open DifferentialGeometry.TensorMetric
   (coframeS coframeS_apply exists_tangent_orthonormalBasis_with_norm_sum fiberNormSqComponent
@@ -411,84 +413,17 @@ lemma riemannianFiberNormSq_ccTensor02Symm_zero_le_deTurckLieConnectionDifferenc
     riemannianFiberNormSq (I := I) (M := M) g₀ 0 2 x
         ((ccTensor02Symm (I := I) (M := M) g₀ T).toSection x) ≤
       (Module.finrank ℝ E : ℝ) ^ 2 * δ ^ 2 := by
-  classical
-  obtain ⟨n, e, bse, hn, hbse, horth, _hpars, _hrepr, _hsum⟩ :=
-    exists_tangent_orthonormalBasis_with_norm_sum (I := I) (M := M) g₀ x
-  have hnE : n = Module.finrank ℝ E := by rw [hn]; rfl
-  rw [DifferentialGeometry.TensorMetric.riemannianFiberNormSq_eq_sum_component_sq_of_basis (I := I) (M := M) g₀ 0 2 x
-    ((ccTensor02Symm (I := I) (M := M) g₀ T).toSection x) e bse hnE hbse horth]
-  have hcof : coframeS (I := I) (M := M) g₀ x 0 e = fun _ : Fin 0 → Fin n =>
-      unitTensor (I := I) (M := M) x := by
-    funext K
-    apply Tensor0SSpace.toModel_injective
-    apply ContinuousMultilinearMap.ext
-    intro v
-    rw [show Tensor0SSpace.toModel (coframeS (I := I) (M := M) g₀ x 0 e K) v =
-        coframeS (I := I) (M := M) g₀ x 0 e K v from rfl]
-    rw [coframeS_apply (I := I) (M := M) g₀ x 0 e K v]
-    rw [show Tensor0SSpace.toModel (unitTensor (I := I) (M := M) x) v =
-        unitTensor (I := I) (M := M) x v from rfl]
-    rw [Fin.prod_univ_zero]
-    rw [unitTensor, Tensor0SSpace.ofModel]
-    rfl
-  have hcomp : ∀ (K : Fin 0 → Fin n) (J : Fin 2 → Fin n),
-      (fiberNormSqComponent (I := I) (M := M) g₀ x 0 2
-        ((ccTensor02Symm (I := I) (M := M) g₀ T).toSection x) n e K J) ^ 2 ≤ δ ^ 2 := by
-    intro K J
-    have hval : fiberNormSqComponent (I := I) (M := M) g₀ x 0 2
-        ((ccTensor02Symm (I := I) (M := M) g₀ T).toSection x) n e K J =
-        ccTensorBilinSymm (I := I) g₀ T x (e (J 0)) (e (J 1)) := by
-      rw [show fiberNormSqComponent (I := I) (M := M) g₀ x 0 2
-          ((ccTensor02Symm (I := I) (M := M) g₀ T).toSection x) n e K J =
-          Tensor0SSpace.toModel
-            ((show Tensor0SSpace 0 I x →L[ℝ] Tensor0SSpace 2 I x from
-              (ccTensor02Symm (I := I) (M := M) g₀ T).toSection x)
-              (coframeS (I := I) (M := M) g₀ x 0 e K))
-            (fun i : Fin 2 => tangentSpaceModelContinuousLinearEquiv (I := I) x (e (J i))) from rfl]
-      rw [hcof]
-      rw [show Tensor0SSpace.toModel
-          ((show Tensor0SSpace 0 I x →L[ℝ] Tensor0SSpace 2 I x from
-            (ccTensor02Symm (I := I) (M := M) g₀ T).toSection x)
-            (unitTensor (I := I) (M := M) x))
-          (fun i : Fin 2 => tangentSpaceModelContinuousLinearEquiv (I := I) x (e (J i))) =
-          unitModel (I := I) (M := M) g₀ 2 (ccTensor02Symm (I := I) (M := M) g₀ T) x
-            ![tangentSpaceModelContinuousLinearEquiv (I := I) x (e (J 0)),
-              tangentSpaceModelContinuousLinearEquiv (I := I) x (e (J 1))] from by
-        rw [unitModel]
-        refine congrArg _ ?_
-        funext k
-        fin_cases k <;> rfl]
-      rw [unitModel_eq_ccTensorBilin_deTurckLieConnectionDifferenceDerivative (I := I) (M := M) g₀
-        (ccTensor02Symm (I := I) (M := M) g₀ T) x
-        (tangentSpaceModelContinuousLinearEquiv (I := I) x (e (J 0)))
-        (tangentSpaceModelContinuousLinearEquiv (I := I) x (e (J 1)))]
-      rw [ContinuousLinearEquiv.symm_apply_apply, ContinuousLinearEquiv.symm_apply_apply]
-      rw [smoothCcTensorBilinForm_ccTensor02Symm (I := I) (M := M) g₀ T x (e (J 0)) (e (J 1))]
-    rw [hval]
-    have habs := hbound x (e (J 0)) (e (J 1))
-    have h00 : g₀.inner x (e (J 0)) (e (J 0)) = 1 := by
-      rw [horth (J 0) (J 0), ite_eq_left rfl]
-    have h11 : g₀.inner x (e (J 1)) (e (J 1)) = 1 := by
-      rw [horth (J 1) (J 1), ite_eq_left rfl]
-    rw [h00, h11, Real.sqrt_one, mul_one, mul_one] at habs
-    have := abs_nonneg (ccTensorBilinSymm (I := I) g₀ T x (e (J 0)) (e (J 1)))
-    nlinarith [habs, sq_abs (ccTensorBilinSymm (I := I) g₀ T x (e (J 0)) (e (J 1)))]
-  calc (∑ K : Fin 0 → Fin n, ∑ J : Fin 2 → Fin n,
-        (fiberNormSqComponent (I := I) (M := M) g₀ x 0 2
-          ((ccTensor02Symm (I := I) (M := M) g₀ T).toSection x) n e K J) ^ 2)
-      ≤ ∑ K : Fin 0 → Fin n, ∑ J : Fin 2 → Fin n, δ ^ 2 :=
-        Finset.sum_le_sum fun K _ => Finset.sum_le_sum fun J _ => hcomp K J
-    _ = (Fintype.card (Fin 0 → Fin n) : ℝ) * ((Fintype.card (Fin 2 → Fin n) : ℝ) * δ ^ 2) := by
-        rw [Finset.sum_const, Finset.sum_const]
-        simp only [Finset.card_univ, nsmul_eq_mul]
-    _ ≤ (Module.finrank ℝ E : ℝ) ^ 2 * δ ^ 2 := by
-        have hc0 : (Fintype.card (Fin 0 → Fin n) : ℝ) = 1 := by
-          simp
-        have hc2 : (Fintype.card (Fin 2 → Fin n) : ℝ) = (n : ℝ) ^ 2 := by
-          simp only [Fintype.card_fun, Fintype.card_fin]
-          push_cast
-          ring
-        rw [hc0, hc2, one_mul, hnE]
+  by_cases h0 : Module.finrank ℝ E = 0
+  · have htang : Module.finrank ℝ (TangentSpace I x) = 0 := by
+      rw [show Module.finrank ℝ (TangentSpace I x) = Module.finrank ℝ E from rfl, h0]
+    have hnorm0 : riemannianFiberNormSq (I := I) (M := M) g₀ 0 2 x
+        ((ccTensor02Symm (I := I) (M := M) g₀ T).toSection x) = 0 := by
+      unfold riemannianFiberNormSq
+      simp [htang]
+    rw [hnorm0]
+    positivity
+  · exact @DifferentialGeometry.Analysis.Spectral.CurvatureCoefficientDifferenceJetTower.riemannianFiberNormSq_ccTensor02Symm_zero_le_of_ball
+      E _ _ _ (NeZero.mk h0) _ _ _ _ _ _ _ _ g₀ T δ hδ0 hbound x
 
 omit [SigmaCompactSpace M] in
 lemma riemannianFiberNormSq_iteratedCovGrad_slotInsert3_deTurckLieConnectionDifferenceDerivativePerturb_le (g₀ : SmoothRiemannianMetric I M)

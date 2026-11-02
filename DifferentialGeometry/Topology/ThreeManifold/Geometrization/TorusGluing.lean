@@ -53,7 +53,7 @@ instance (G : TorusGluing C) : T2Space G.Assembled :=
 def quotientMap (G : TorusGluing C) : C(C.Carrier, G.Assembled) :=
   ⟨Quotient.mk'', continuous_quotient_mk'⟩
 
-def torusMap (G : TorusGluing C) (i : Fin G.count) : C(Torus, G.Assembled) :=
+protected def torusMap (G : TorusGluing C) (i : Fin G.count) : C(Torus, G.Assembled) :=
   G.quotientMap.comp ⟨fun t => (G.leftParam i t).val,
     continuous_subtype_val.comp (G.leftParam i).continuous⟩
 

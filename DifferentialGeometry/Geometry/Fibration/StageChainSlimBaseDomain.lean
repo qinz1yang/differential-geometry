@@ -1,5 +1,6 @@
 import DifferentialGeometry.Geometry.Fibration.StageChainSlimPieceFaces
 import DifferentialGeometry.Geometry.Fibration.StageChainZeroBaseDomains
+import DifferentialGeometry.Analysis.Calculus.Derivative.SignChange
 
 set_option autoImplicit false
 
@@ -60,47 +61,17 @@ theorem exists_sign_halfline {g : ℝ → ℝ} {t₀ : ℝ} {U : Set ℝ} (hU : 
     (ht₀ : t₀ ∈ U) (hg : ContDiffOn ℝ 1 g U) (h0 : g t₀ = 0) (hne : deriv g t₀ ≠ 0) :
     ∃ σ δ : ℝ, σ * σ = 1 ∧ 0 < δ ∧ Ioo (t₀ - δ) (t₀ + δ) ⊆ U ∧
       ∀ t ∈ Ioo (-δ) δ, (0 ≤ g (t₀ + σ * t) ↔ 0 ≤ t) := by
-  have hdc : ContinuousOn (deriv g) U := hg.continuousOn_deriv_of_isOpen hU le_rfl
-  have hgc : ContinuousOn g U := hg.continuousOn
-  rcases lt_or_gt_of_ne hne with hneg | hpos
-  · have hset : U ∩ deriv g ⁻¹' Iio 0 ∈ 𝓝 t₀ :=
-      (hdc.isOpen_inter_preimage hU isOpen_Iio).mem_nhds ⟨ht₀, hneg⟩
-    obtain ⟨δ, hδ, hball⟩ := Metric.mem_nhds_iff.mp hset
-    have hsub : Ioo (t₀ - δ) (t₀ + δ) ⊆ U ∩ deriv g ⁻¹' Iio 0 := fun t ht =>
-      hball (by rw [Metric.mem_ball, Real.dist_eq, abs_lt]; constructor <;> linarith only [ht.1, ht.2])
-    have hanti : StrictAntiOn g (Ioo (t₀ - δ) (t₀ + δ)) := by
-      refine strictAntiOn_of_deriv_neg (convex_Ioo _ _) (hgc.mono fun t ht => (hsub ht).1) ?_
-      intro t ht
-      rw [interior_Ioo] at ht
-      exact (hsub ht).2
-    refine ⟨-1, δ, by norm_num, hδ, fun t ht => (hsub ht).1, fun t ht => ?_⟩
-    have hmem : t₀ + -1 * t ∈ Ioo (t₀ - δ) (t₀ + δ) :=
-      ⟨by linarith only [ht.2], by linarith only [ht.1]⟩
-    have hmem₀ : t₀ ∈ Ioo (t₀ - δ) (t₀ + δ) :=
-      ⟨by linarith only [hδ], by linarith only [hδ]⟩
-    have hle := hanti.le_iff_ge hmem₀ hmem
-    rw [h0] at hle
-    rw [hle]
-    constructor <;> intro h <;> linarith only [h]
-  · have hset : U ∩ deriv g ⁻¹' Ioi 0 ∈ 𝓝 t₀ :=
-      (hdc.isOpen_inter_preimage hU isOpen_Ioi).mem_nhds ⟨ht₀, hpos⟩
-    obtain ⟨δ, hδ, hball⟩ := Metric.mem_nhds_iff.mp hset
-    have hsub : Ioo (t₀ - δ) (t₀ + δ) ⊆ U ∩ deriv g ⁻¹' Ioi 0 := fun t ht =>
-      hball (by rw [Metric.mem_ball, Real.dist_eq, abs_lt]; constructor <;> linarith only [ht.1, ht.2])
-    have hmono : StrictMonoOn g (Ioo (t₀ - δ) (t₀ + δ)) := by
-      refine strictMonoOn_of_deriv_pos (convex_Ioo _ _) (hgc.mono fun t ht => (hsub ht).1) ?_
-      intro t ht
-      rw [interior_Ioo] at ht
-      exact (hsub ht).2
-    refine ⟨1, δ, by norm_num, hδ, fun t ht => (hsub ht).1, fun t ht => ?_⟩
-    have hmem : t₀ + 1 * t ∈ Ioo (t₀ - δ) (t₀ + δ) :=
-      ⟨by linarith only [ht.1], by linarith only [ht.2]⟩
-    have hmem₀ : t₀ ∈ Ioo (t₀ - δ) (t₀ + δ) :=
-      ⟨by linarith only [hδ], by linarith only [hδ]⟩
-    have hle := hmono.le_iff_le hmem₀ hmem
-    rw [h0] at hle
-    rw [hle]
-    constructor <;> intro h <;> linarith only [h]
+  obtain ⟨σ, δ, hσ, hδ, hsign⟩ :=
+    exists_sign_halfline_of_simple_zero (hg.contDiffAt (hU.mem_nhds ht₀)) h0 hne
+  obtain ⟨ε, hε, hεU⟩ := Metric.mem_nhds_iff.mp (hU.mem_nhds ht₀)
+  refine ⟨σ, min δ ε, hσ, lt_min hδ hε, ?_, ?_⟩
+  · intro t ht
+    exact hεU (by
+      rw [Metric.mem_ball, Real.dist_eq, abs_lt]
+      constructor <;> linarith only [min_le_right δ ε, ht.1, ht.2])
+  · intro t ht
+    exact hsign t ⟨lt_of_le_of_lt (neg_le_neg (min_le_left δ ε)) ht.1,
+      lt_of_lt_of_le ht.2 (min_le_left δ ε)⟩
 
 variable {X : Type} [mX : MetricSpace X] [ChartedSpace E3 X] [IsManifold 𝓘(ℝ, E3) ∞ X]
   [CompactSpace X] {g : SmoothRiemannianMetric 𝓘(ℝ, E3) X}

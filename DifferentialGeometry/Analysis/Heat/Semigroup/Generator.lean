@@ -62,18 +62,18 @@ theorem laplacianOp_heatSemigroupExplicitLift_zero_eq_neg_heatPower_one
     oneMinusLapHeat (I := I) (M := M) g 1 t u_0 with hf_def
   have h_lift_eq :
       heatSemigroupExplicitLift (I := I) (M := M) g 0 t u_0 =
-        resolvent (I := I) (M := M) g f := by
+        Laplacian.resolvent (I := I) (M := M) g f := by
     unfold heatSemigroupExplicitLift
     rw [iteratedResolventL2_zero_apply]
   rw [show (⟨heatSemigroupExplicitLift (I := I) (M := M) g 0 t u_0,
         heatSemigroupExplicitLift_zero_mem_laplacianDomain
           (I := I) (M := M) g t u_0⟩ :
         laplacianDomain (I := I) (M := M) g) =
-      ⟨resolvent (I := I) (M := M) g f,
+      ⟨Laplacian.resolvent (I := I) (M := M) g f,
         (laplacianDomain_mem_iff (I := I) (M := M) g).mpr ⟨f, rfl⟩⟩ from ?_]
   · rw [laplacianOp_resolvent (I := I) (M := M) g f]
     have h_H1 : H1ComplToLp (I := I) (M := M) g
-          (resolvent (I := I) (M := M) g f) =
+          (Laplacian.resolvent (I := I) (M := M) g f) =
         heatSemigroup (I := I) (M := M) g t u_0 := by
       have := H1ComplToLp_heatSemigroupExplicitLift
         (I := I) (M := M) g 0 ht u_0

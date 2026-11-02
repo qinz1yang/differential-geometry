@@ -103,12 +103,12 @@ theorem contDiffOn : ContDiffOn ℝ 2 value (Iio (1 / 10)) := by
   exact (contDiff_denominator.pow 4).contDiffOn.inv fun u hu =>
     (pow_pos (denominator_pos hu) 4).ne'
 
-theorem one_le {u : ℝ} (hu : u < 1 / 10) : 1 ≤ value u := by
+protected theorem one_le {u : ℝ} (hu : u < 1 / 10) : 1 ≤ value u := by
   exact (one_le_inv₀ (pow_pos (denominator_pos hu) 4)).mpr
     (pow_le_one₀ (denominator_pos hu).le (denominator_le_one u))
 
 theorem pos {u : ℝ} (hu : u < 1 / 10) : 0 < value u :=
-  lt_of_lt_of_le zero_lt_one (one_le hu)
+  lt_of_lt_of_le zero_lt_one (SingularBarrier.one_le hu)
 
 theorem monotoneOn : MonotoneOn value (Iio (1 / 10)) := by
   intro a ha b hb hab

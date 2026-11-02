@@ -60,7 +60,7 @@ theorem IsTopologicalCellWithInterior.image_of_injOn {n : ℕ} {X Y : Type*}
   · rintro ⟨_, ⟨q, hq, rfl⟩, rfl⟩
     exact ⟨θ q, ⟨θ q, ⟨q, hq, rfl⟩, rfl⟩, rfl⟩
 
-theorem IsTopologicalCellWithInterior.subset_closure {n : ℕ} {X : Type*} [TopologicalSpace X]
+protected theorem IsTopologicalCellWithInterior.subset_closure {n : ℕ} {X : Type*} [TopologicalSpace X]
     {C I : Set X} (hC : IsTopologicalCellWithInterior (n + 1) C I) : C ⊆ closure I := by
   obtain ⟨θ, rfl⟩ := hC
   let B := Metric.closedBall (0 : EuclideanSpace ℝ (Fin (n + 1))) 1

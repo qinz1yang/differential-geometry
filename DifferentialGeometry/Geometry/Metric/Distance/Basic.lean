@@ -66,6 +66,12 @@ theorem riemannianEDistOf_toReal_triangle
     (riemannianEDistOf_triangle g x y z)
   rwa [ENNReal.toReal_add hxy hyz] at hreal
 
+theorem edist_eq_of_heq {α : Type*} {β : α → Type*} [∀ a, EDist (β a)]
+    {a a' : α} (h : a = a') {x y : β a} {x' y' : β a'}
+    (hx : HEq x x') (hy : HEq y y') : edist x y = edist x' y' := by
+  subst h
+  rw [eq_of_heq hx, eq_of_heq hy]
+
 end DifferentialGeometry
 
 end

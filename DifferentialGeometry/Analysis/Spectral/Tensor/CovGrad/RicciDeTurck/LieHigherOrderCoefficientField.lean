@@ -5,6 +5,7 @@ import DifferentialGeometry.Analysis.Spectral.Tensor.CovGrad.RicciDeTurck.LieMet
 import DifferentialGeometry.Analysis.Spectral.Tensor.CovGrad.RicciDeTurck.SectionDifference.DeTurckLieBicontraction
 import DifferentialGeometry.Geometry.Curvature.CurvatureOperator.Identities.ContractedBianchi
 import DifferentialGeometry.Geometry.Metric.TensorInner.FiberNorm.SlotSubstitutionBound
+import DifferentialGeometry.Geometry.Metric.OrthonormalFrame
 
 open DifferentialGeometry.TensorMetric (embedRS embedRS_unitZeroSec_apply)
 open DifferentialGeometry.Geometry.Connection.Realization
@@ -909,43 +910,23 @@ private theorem dLieFrameExpand_update (g₁ : SmoothRiemannianMetric I M) (x : 
           g₁.inner x w (smoothOrthoFrame (I := I) g₁ x e x) =
       Tensor0SBundle.Tensor0SSpace.eval L3 (Function.update base i w) := by
   classical
+  let C : InnerProductSpace.Core ℝ (TangentSpace I x) :=
+    g₁.toRiemannianMetric.toCore x
   let L : ContinuousMultilinearMap ℝ (fun _ : Fin 3 => TangentSpace I x) ℝ :=
     tensor0SSpaceFiberContinuousLinearEquiv (I := I) 3 x L3
   change ∑ e : Fin (Module.finrank ℝ E),
       L (Function.update base i (smoothOrthoFrame (I := I) g₁ x e x)) *
-        g₁.inner x w (smoothOrthoFrame (I := I) g₁ x e x) =
+        C.inner w (smoothOrthoFrame (I := I) g₁ x e x) =
     L (Function.update base i w)
-  have hexp := orthonormal_frame_vector_expansion (I := I) g₁ x w
-    (fun e => smoothOrthoFrame (I := I) g₁ x e x)
-    (fun e f => smoothOrthoFrame_orthonormal_at_center (I := I) g₁ x e f)
-  calc ∑ e : Fin (Module.finrank ℝ E),
-        L
-            (Function.update base i (smoothOrthoFrame (I := I) g₁ x e x)) *
-          g₁.inner x w (smoothOrthoFrame (I := I) g₁ x e x) =
-      ∑ e : Fin (Module.finrank ℝ E),
-        L.toMultilinearMap
-          (Function.update base i
-            (g₁.inner x w (smoothOrthoFrame (I := I) g₁ x e x) •
-              smoothOrthoFrame (I := I) g₁ x e x)) := by
-        refine Finset.sum_congr rfl (fun e _ => ?_)
-        rw [L.toMultilinearMap.map_update_smul
-          base i (g₁.inner x w (smoothOrthoFrame (I := I) g₁ x e x))
-          (smoothOrthoFrame (I := I) g₁ x e x)]
-        rw [smul_eq_mul, mul_comm]
-        rfl
-    _ = L.toMultilinearMap
-          (Function.update base i
-            (∑ e : Fin (Module.finrank ℝ E),
-              g₁.inner x w (smoothOrthoFrame (I := I) g₁ x e x) •
-                smoothOrthoFrame (I := I) g₁ x e x)) :=
-        (L.toMultilinearMap.map_update_sum
-          (t := Finset.univ) (i := i)
-          (g := fun e : Fin (Module.finrank ℝ E) =>
-            g₁.inner x w (smoothOrthoFrame (I := I) g₁ x e x) •
-              smoothOrthoFrame (I := I) g₁ x e x) (m := base)).symm
-    _ = L (Function.update base i w) := by
-        rw [← hexp]
-        rfl
+  have he : ∀ e f : Fin (Module.finrank ℝ E),
+      C.inner (smoothOrthoFrame (I := I) g₁ x e x)
+        (smoothOrthoFrame (I := I) g₁ x f x) = if e = f then 1 else 0 := by
+    intro e f
+    change g₁.inner x (smoothOrthoFrame (I := I) g₁ x e x)
+      (smoothOrthoFrame (I := I) g₁ x f x) = if e = f then 1 else 0
+    exact smoothOrthoFrame_orthonormal_at_center (I := I) g₁ x e f
+  exact DifferentialGeometry.Riemannian.sum_eval_update_mul_inner_eq_eval_ofCore
+    C L (fun e => smoothOrthoFrame (I := I) g₁ x e x) he base i w
 
 private def dLieBiPairPerm : Equiv.Perm (Fin 6) :=
   ⟨![2, 0, 4, 5, 3, 1], ![1, 5, 0, 4, 2, 3], by decide, by decide⟩

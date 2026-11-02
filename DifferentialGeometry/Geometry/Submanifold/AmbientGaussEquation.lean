@@ -61,6 +61,7 @@ theorem immersionSecondFundamental_inner_mfderiv_eq_zero [I.Boundaryless] {m : �
     g.inner (F x) (immersionSecondFundamental U F g h x X Y)
       (mfderiv 𝓘(ℝ, EuclideanSpace ℝ (Fin m)) I F x Z) = 0 := by
   have hchart := immersionSecondFundamental_eq_secondFundamentalFormAmbientAt_of_contMDiffOn U F hF g h
+  try simp only [← immersionSecondFundamental_eq_chartSecondFundamentalForm]
   rw [hchart x X Y, ← mfderiv_restrict_open F U x]
   exact IsRiemannianIsometricImmersion.secondFundamentalFormAmbientAt_inner_mfderiv_eq_zero
     himmersion x X Y Z
@@ -80,7 +81,8 @@ theorem isometricImmersionPullbackConnection_of_isRiemannianIsometricImmersion [
     exact (himmersion.inner_map x X Y).symm
   intro x X Y Z
   have h := immersionSecondFundamental_inner_mfderiv_eq_zero U F hF g h himmersion x X Y Z
-  simp only [immersionSecondFundamental] at h
+  simp only [immersionSecondFundamental,
+    DifferentialGeometry.Geometry.chartSecondFundamentalForm] at h
   exact h
 
 end DifferentialGeometry.RicciFlow.Extinction.CurveShortening

@@ -1,4 +1,5 @@
 import DifferentialGeometry.Geometry.Connection.LeviCivita.Basic
+import DifferentialGeometry.Geometry.Connection.LeviCivita.Characterization.Torsion
 
 set_option autoImplicit false
 
@@ -26,47 +27,10 @@ theorem difference_symm_at
     (htf' : DifferentialGeometry.Geometry.Connection.IsTorsionFreeAt (I := I) cov' x)
     (X Y : ContMDiffSection I E (∞ : WithTop ℕ∞) (TangentSpace I : M -> Type _)) :
     ((CovariantDerivative.difference cov cov' x) (Y x)) (X x) =
-      ((CovariantDerivative.difference cov cov' x) (X x)) (Y x) := by
-  have hdY := IsCovariantDerivativeOn.difference_apply
-    (hcov := cov.isCovariantDerivativeOnUniv) (hcov' := cov'.isCovariantDerivativeOnUniv)
-    (σ := fun p : M => Y p) (x := x) (hx := by trivial)
-    (Y.contMDiff.contMDiffAt.mdifferentiableAt (by simp))
-  have hdX := IsCovariantDerivativeOn.difference_apply
-    (hcov := cov.isCovariantDerivativeOnUniv) (hcov' := cov'.isCovariantDerivativeOnUniv)
-    (σ := fun p : M => X p) (x := x) (hx := by trivial)
-    (X.contMDiff.contMDiffAt.mdifferentiableAt (by simp))
-  have h1 : ((CovariantDerivative.difference cov cov' x) (Y x)) (X x)
-      = (cov (fun p : M => Y p) x) (X x) - (cov' (fun p : M => Y p) x) (X x) := by
-    have h := congrArg
-      (fun L : TangentSpace I x →L[Real] TangentSpace I x => L (X x)) hdY
-    change ((cov.isCovariantDerivativeOnUniv.difference
-      cov'.isCovariantDerivativeOnUniv x) (Y x)) (X x) = _
-    exact h
-  have h2 : ((CovariantDerivative.difference cov cov' x) (X x)) (Y x)
-      = (cov (fun p : M => X p) x) (Y x) - (cov' (fun p : M => X p) x) (Y x) := by
-    have h := congrArg
-      (fun L : TangentSpace I x →L[Real] TangentSpace I x => L (Y x)) hdX
-    change ((cov.isCovariantDerivativeOnUniv.difference
-      cov'.isCovariantDerivativeOnUniv x) (X x)) (Y x) = _
-    exact h
-  have ht := cov.torsion_apply
-    (x := x) (X := fun p : M => X p) (Y := fun p : M => Y p)
-    (X.contMDiff.contMDiffAt.mdifferentiableAt (by simp))
-    (Y.contMDiff.contMDiffAt.mdifferentiableAt (by simp))
-  have ht' := cov'.torsion_apply
-    (x := x) (X := fun p : M => X p) (Y := fun p : M => Y p)
-    (X.contMDiff.contMDiffAt.mdifferentiableAt (by simp))
-    (Y.contMDiff.contMDiffAt.mdifferentiableAt (by simp))
-  have hz : cov.torsion x (X x) (Y x) = 0 := by
-    rw [show cov.torsion x = 0 from htf]
-    rfl
-  have hz' : cov'.torsion x (X x) (Y x) = 0 := by
-    rw [show cov'.torsion x = 0 from htf']
-    rfl
-  rw [hz] at ht
-  rw [hz'] at ht'
-  rw [h1, h2]
-  linear_combination (norm := module) ht' - ht
+      ((CovariantDerivative.difference cov cov' x) (X x)) (Y x) :=
+  DifferentialGeometry.Geometry.Connection.difference_symm_of_torsion_eq
+    (cov := cov) (cov' := cov') (x := x)
+    (by rw [show cov.torsion x = 0 from htf, show cov'.torsion x = 0 from htf']) X Y
 
 omit [CompleteSpace E] [SigmaCompactSpace M] in
 theorem nabla_metric_two_term

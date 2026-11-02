@@ -906,20 +906,20 @@ end IteratedC0
 
 namespace RegularExponent
 
-def IsRegular (n : ℝ) (p : ℝ) (k : ℕ) : Prop :=
+protected def IsRegular (n : ℝ) (p : ℝ) (k : ℕ) : Prop :=
   ∀ m : ℕ, 1 ≤ m → m ≤ k → ((m : ℝ) * p ≠ n)
 
-lemma IsRegular.zero (n : ℝ) (p : ℝ) : IsRegular n p 0 := by
+lemma IsRegular.zero (n : ℝ) (p : ℝ) : RegularExponent.IsRegular n p 0 := by
   intro m hm hm_le
   exact absurd hm_le (by omega)
 
 lemma IsRegular.le_of_succ {n p : ℝ} {k : ℕ}
-    (h : IsRegular n p (k + 1)) : IsRegular n p k := by
+    (h : RegularExponent.IsRegular n p (k + 1)) : RegularExponent.IsRegular n p k := by
   intro m hm hm_le
   exact h m hm (by omega)
 
 lemma IsRegular.p_ne_n_of_one_le {n p : ℝ} {k : ℕ}
-    (h : IsRegular n p k) (hk : 1 ≤ k) : p ≠ n := by
+    (h : RegularExponent.IsRegular n p k) (hk : 1 ≤ k) : p ≠ n := by
   intro hp_eq
   have h1 : ((1 : ℕ) : ℝ) * p ≠ n := h 1 (le_refl 1) hk
   have : (1 : ℝ) * p = p := by ring
@@ -929,8 +929,8 @@ lemma IsRegular.p_ne_n_of_one_le {n p : ℝ} {k : ℕ}
 
 lemma IsRegular.tower_step
     {n p : ℝ} {k : ℕ}
-    (hp_one : 1 ≤ p) (hp_lt : p < n) (h : IsRegular n p (k + 1)) :
-    IsRegular n (n * p / (n - p)) k := by
+    (hp_one : 1 ≤ p) (hp_lt : p < n) (h : RegularExponent.IsRegular n p (k + 1)) :
+    RegularExponent.IsRegular n (n * p / (n - p)) k := by
   intro m hm hm_le
   have hp_pos : 0 < p := by linarith
   have hd_pos : 0 < n := lt_of_lt_of_le hp_pos hp_lt.le
@@ -1091,9 +1091,9 @@ private noncomputable def borderlineSet (n : ℝ) (k : ℕ) : Finset ℝ :=
 
 private lemma isRegular_iff_notMem_borderlineSet
     {n p : ℝ} {k : ℕ} :
-    IsRegular n p k ↔ p ∉ borderlineSet n k := by
+    RegularExponent.IsRegular n p k ↔ p ∉ borderlineSet n k := by
   classical
-  unfold IsRegular borderlineSet
+  unfold RegularExponent.IsRegular borderlineSet
   refine ⟨fun h hmem => ?_, fun hnot m hm_one hm_le hmp_eq => ?_⟩
   · rw [Finset.mem_image] at hmem
     obtain ⟨m, hm_mem, hm_eq⟩ := hmem
@@ -1142,7 +1142,7 @@ lemma exists_regular_exponent_below
     (n : ℝ) (k : ℕ) (hk : 1 ≤ k) {p : ℝ} (hp_one : 1 < p)
     (hkp : n < (k : ℝ) * p) :
     ∃ p' : ℝ, 1 ≤ p' ∧ p' < p ∧ n < (k : ℝ) * p' ∧
-      IsRegular n p' k := by
+      RegularExponent.IsRegular n p' k := by
   classical
   have hk_pos : 0 < (k : ℝ) := by exact_mod_cast (by omega : 0 < k)
   set lb : ℝ := max 1 (n / (k : ℝ)) with hlb_def

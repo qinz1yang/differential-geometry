@@ -279,7 +279,10 @@ private theorem ofReal_div_le_diskEDist_level_NK
     (h0 : diskExtension q z₀ ∈ Nset) (h0' : |Z (diskExtension q z₀)| < R0)
     (hw' : ¬ (diskExtension q w ∈ Nset ∧ |Z (diskExtension q w)| < R0)) :
     ENNReal.ofReal ((R0 - |Z (diskExtension q z₀)|) / L) ≤ diskEDist g q z₀ w := by
-  unfold diskEDist
+  change ENNReal.ofReal ((R0 - |Z (diskExtension q z₀)|) / L) ≤
+    DifferentialGeometry.Geometry.chainEDist (Metric.ball (0 : ℂ) 1)
+      (diskSegLength g q) z₀ w
+  rw [DifferentialGeometry.Geometry.chainEDist_eq_iInf]
   refine le_iInf fun n => le_iInf fun c => le_iInf fun hc => ?_
   have hchain := chain_exit_level_NK g hq hN hZ hcl hdz hL hc.2.2 (by rw [hc.1]; exact h0)
     (by rw [hc.1]; exact h0') (by rw [hc.2.1]; exact hw')

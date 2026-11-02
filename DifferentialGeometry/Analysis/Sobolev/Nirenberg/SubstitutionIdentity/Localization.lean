@@ -39,7 +39,7 @@ private theorem ibp_pair
     (hroom : Metric.cthickening |h| K ⊆ Omega) :
     ∫ x in Omega, a x * g x * diffQuot k (-h) F x ∂(volume : Measure E) =
       -∫ x in Omega,
-        (translate k h a x * diffQuot k h g x + diffQuot k h a x * g x) * F x
+        (Sobolev.translate k h a x * diffQuot k h g x + diffQuot k h a x * g x) * F x
           ∂(volume : Measure E) := by
   have hibp := setIntegral_mul_diffQuot_eq_neg_setIntegral_diffQuot_mul_of_cthickening_subset
     (Ω := Omega) (f := fun x => a x * g x) (g := F) k h hag hF
@@ -210,11 +210,11 @@ theorem nirenberg_substitution_identity_of_eqOn
     (k : Fin d) (h : ℝ)
     (hroom_K : Metric.cthickening |h| (tsupport eta) ⊆ K) :
     ∫ x, (∑ i : Fin d, ∑ j : Fin d,
-        translate k h (fun y : E => B.a y i j) x * eta x ^ 2 *
+        Sobolev.translate k h (fun y : E => B.a y i j) x * eta x ^ 2 *
           diffQuot k h (fun y => hU.weakGrad y i) x *
           diffQuot k h (fun y => hU.weakGrad y j) x) ∂(volume : Measure E) +
       ∑ i : Fin d, ∑ j : Fin d, ∫ x,
-        2 * translate k h (fun y : E => B.a y i j) x * eta x *
+        2 * Sobolev.translate k h (fun y : E => B.a y i j) x * eta x *
           (fderiv ℝ eta x) (EuclideanSpace.single j 1) *
           diffQuot k h (fun y => hU.weakGrad y i) x * diffQuot k h U x
         ∂(volume : Measure E) +
@@ -392,7 +392,7 @@ theorem nirenberg_substitution_identity_of_eqOn
     simp_rw [integral_finsetSum _ (fun j _ => hpre_int _ j)] at hpre_eq
     exact hpre_eq
   have htrans_cont : ∀ i j : Fin d,
-      Continuous (translate k h (fun x : E => B.a x i j)) := by
+      Continuous (Sobolev.translate k h (fun x : E => B.a x i j)) := by
     intro i j
     exact (B.continuous_a i j).comp (continuous_id.add continuous_const)
   have hdq_B_cont : ∀ i j : Fin d,
@@ -402,7 +402,7 @@ theorem nirenberg_substitution_identity_of_eqOn
   have heta_sq_cpt : HasCompactSupport (fun x : E => eta x ^ 2) := by
     simpa only [pow_two, Pi.mul_def] using heta_cpt.mul_right (f' := eta)
   have hP_int : ∀ i j : Fin d, Integrable (fun x =>
-      translate k h (fun y : E => B.a y i j) x * eta x ^ 2 *
+      Sobolev.translate k h (fun y : E => B.a y i j) x * eta x ^ 2 *
         diffQuot k h (g i) x * diffQuot k h (g j) x)
       (volume : Measure E) := by
     intro i j
@@ -410,18 +410,18 @@ theorem nirenberg_substitution_identity_of_eqOn
       ((htrans_cont i j).mul (heta.continuous.pow 2))
       (heta_sq_cpt.mul_left) (hdq_g_l2 i) (hdq_g_l2 j)
   have hC1_int : ∀ i j : Fin d, Integrable (fun x =>
-      2 * translate k h (fun y : E => B.a y i j) x * eta x *
+      2 * Sobolev.translate k h (fun y : E => B.a y i j) x * eta x *
         (fderiv ℝ eta x) (EuclideanSpace.single j 1) *
         diffQuot k h (g i) x * diffQuot k h U x)
       (volume : Measure E) := by
     intro i j
     have hc : Continuous (fun x : E =>
-        2 * translate k h (fun y : E => B.a y i j) x * eta x *
+        2 * Sobolev.translate k h (fun y : E => B.a y i j) x * eta x *
           (fderiv ℝ eta x) (EuclideanSpace.single j 1)) :=
       (((continuous_const.mul (htrans_cont i j)).mul heta.continuous).mul
         ((heta.continuous_fderiv (by simp)).clm_apply continuous_const))
     have hs : HasCompactSupport (fun x : E =>
-        2 * translate k h (fun y : E => B.a y i j) x * eta x *
+        2 * Sobolev.translate k h (fun y : E => B.a y i j) x * eta x *
           (fderiv ℝ eta x) (EuclideanSpace.single j 1)) := by
       apply HasCompactSupport.intro' (K := tsupport eta) heta_cpt.isCompact
         (isClosed_tsupport eta)
@@ -457,10 +457,10 @@ theorem nirenberg_substitution_identity_of_eqOn
   have hibp_expanded : ∀ i j : Fin d,
       (∫ x, aK i j x * g i x * diffQuot k (-h) (F j) x
         ∂(volume : Measure E)) =
-      -((∫ x, translate k h (fun y : E => B.a y i j) x * eta x ^ 2 *
+      -((∫ x, Sobolev.translate k h (fun y : E => B.a y i j) x * eta x ^ 2 *
             diffQuot k h (g i) x * diffQuot k h (g j) x
           ∂(volume : Measure E)) +
-        (∫ x, 2 * translate k h (fun y : E => B.a y i j) x * eta x *
+        (∫ x, 2 * Sobolev.translate k h (fun y : E => B.a y i j) x * eta x *
             (fderiv ℝ eta x) (EuclideanSpace.single j 1) *
             diffQuot k h (g i) x * diffQuot k h U x
           ∂(volume : Measure E)) +
@@ -476,12 +476,12 @@ theorem nirenberg_substitution_identity_of_eqOn
       (inner_tsupport eta U (g j) j k h) (fun _ _ => trivial)
     simp only [setIntegral_univ] at hibp
     have hfun : (fun x =>
-        (translate k h (aK i j) x * diffQuot k h (g i) x +
+        (Sobolev.translate k h (aK i j) x * diffQuot k h (g i) x +
           diffQuot k h (aK i j) x * g i x) * F j x) =
       fun x =>
-        translate k h (fun y : E => B.a y i j) x * eta x ^ 2 *
+        Sobolev.translate k h (fun y : E => B.a y i j) x * eta x ^ 2 *
             diffQuot k h (g i) x * diffQuot k h (g j) x +
-          (2 * translate k h (fun y : E => B.a y i j) x * eta x *
+          (2 * Sobolev.translate k h (fun y : E => B.a y i j) x * eta x *
               (fderiv ℝ eta x) (EuclideanSpace.single j 1) *
               diffQuot k h (g i) x * diffQuot k h U x +
             (diffQuot k h (fun y : E => B.a y i j) x * eta x ^ 2 *
@@ -498,8 +498,8 @@ theorem nirenberg_substitution_identity_of_eqOn
           refine Metric.mem_cthickening_of_dist_le _ x |h| (tsupport eta) hx ?_
           rw [dist_eq_norm, add_sub_cancel_left, norm_smul]
           simp
-        have htrans : translate k h (aK i j) x =
-            translate k h (fun y : E => B.a y i j) x := by
+        have htrans : Sobolev.translate k h (aK i j) x =
+            Sobolev.translate k h (fun y : E => B.a y i j) x := by
           change aK i j (x + h • EuclideanSpace.single k 1) =
             B.a (x + h • EuclideanSpace.single k 1) i j
           simp [aK, hx_shiftK]
@@ -527,11 +527,11 @@ theorem nirenberg_substitution_identity_of_eqOn
         aK i j x * g i x * diffQuot k (-h) (F j) x
         ∂(volume : Measure E)) =
       -((∑ i : Fin d, ∑ j : Fin d, ∫ x,
-          translate k h (fun y : E => B.a y i j) x * eta x ^ 2 *
+          Sobolev.translate k h (fun y : E => B.a y i j) x * eta x ^ 2 *
             diffQuot k h (g i) x * diffQuot k h (g j) x
           ∂(volume : Measure E)) +
         (∑ i : Fin d, ∑ j : Fin d, ∫ x,
-            2 * translate k h (fun y : E => B.a y i j) x * eta x *
+            2 * Sobolev.translate k h (fun y : E => B.a y i j) x * eta x *
               (fderiv ℝ eta x) (EuclideanSpace.single j 1) *
               diffQuot k h (g i) x * diffQuot k h U x
             ∂(volume : Measure E)) +
@@ -544,10 +544,10 @@ theorem nirenberg_substitution_identity_of_eqOn
             g i x * diffQuot k h U x ∂(volume : Measure E))) := by
     calc
       _ = ∑ i : Fin d, ∑ j : Fin d,
-          -((∫ x, translate k h (fun y : E => B.a y i j) x * eta x ^ 2 *
+          -((∫ x, Sobolev.translate k h (fun y : E => B.a y i j) x * eta x ^ 2 *
                 diffQuot k h (g i) x * diffQuot k h (g j) x
               ∂(volume : Measure E)) +
-            (∫ x, 2 * translate k h (fun y : E => B.a y i j) x * eta x *
+            (∫ x, 2 * Sobolev.translate k h (fun y : E => B.a y i j) x * eta x *
                 (fderiv ℝ eta x) (EuclideanSpace.single j 1) *
                 diffQuot k h (g i) x * diffQuot k h U x
               ∂(volume : Measure E)) +
@@ -565,15 +565,15 @@ theorem nirenberg_substitution_identity_of_eqOn
         simp_rw [Finset.sum_neg_distrib, Finset.sum_add_distrib]
   have hP_sum :
       (∑ i : Fin d, ∑ j : Fin d, ∫ x,
-        translate k h (fun y : E => B.a y i j) x * eta x ^ 2 *
+        Sobolev.translate k h (fun y : E => B.a y i j) x * eta x ^ 2 *
           diffQuot k h (g i) x * diffQuot k h (g j) x
         ∂(volume : Measure E)) =
       ∫ x, (∑ i : Fin d, ∑ j : Fin d,
-        translate k h (fun y : E => B.a y i j) x * eta x ^ 2 *
+        Sobolev.translate k h (fun y : E => B.a y i j) x * eta x ^ 2 *
           diffQuot k h (g i) x * diffQuot k h (g j) x)
         ∂(volume : Measure E) := by
     have hinner : ∀ i : Fin d, Integrable (fun x => ∑ j : Fin d,
-        translate k h (fun y : E => B.a y i j) x * eta x ^ 2 *
+        Sobolev.translate k h (fun y : E => B.a y i j) x * eta x ^ 2 *
           diffQuot k h (g i) x * diffQuot k h (g j) x)
         (volume : Measure E) := fun i =>
       integrable_finsetSum _ (fun j _ => hP_int i j)
@@ -582,11 +582,11 @@ theorem nirenberg_substitution_identity_of_eqOn
   rw [hsum_ibp] at hpre_sum_eq
   have hterms_eq :
       (∑ i : Fin d, ∑ j : Fin d, ∫ x,
-        translate k h (fun y : E => B.a y i j) x * eta x ^ 2 *
+        Sobolev.translate k h (fun y : E => B.a y i j) x * eta x ^ 2 *
           diffQuot k h (g i) x * diffQuot k h (g j) x
         ∂(volume : Measure E)) +
       (∑ i : Fin d, ∑ j : Fin d, ∫ x,
-        2 * translate k h (fun y : E => B.a y i j) x * eta x *
+        2 * Sobolev.translate k h (fun y : E => B.a y i j) x * eta x *
           (fderiv ℝ eta x) (EuclideanSpace.single j 1) *
           diffQuot k h (g i) x * diffQuot k h U x
         ∂(volume : Measure E)) +

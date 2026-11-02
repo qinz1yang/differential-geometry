@@ -2,6 +2,7 @@ import Mathlib.Analysis.Calculus.ParametricIntegral
 import Mathlib.Analysis.Calculus.ContDiff.FTaylorSeries
 import Mathlib.MeasureTheory.Integral.DominatedConvergence
 import DifferentialGeometry.Analysis.Analytic.GaussianMollifierF3B1
+import DifferentialGeometry.Analysis.Analytic.GaussianTail
 
 set_option autoImplicit false
 
@@ -17,30 +18,13 @@ section Tail
 variable {E : Type*} [NormedAddCommGroup E] [InnerProductSpace ℝ E] [FiniteDimensional ℝ E]
   [MeasurableSpace E] [BorelSpace E]
 
-def gaussTailF3B1 (ρ : ℝ) : ℝ := ∫ w : E, {w : E | ρ < ‖w‖}.indicator gaussProfileF3B1 w
+def gaussTailF3B1 (ρ : ℝ) : ℝ := gaussTail (E := E) ρ
 
 theorem gaussTailF3B1_nonneg (ρ : ℝ) : 0 ≤ gaussTailF3B1 (E := E) ρ :=
-  integral_nonneg fun w => Set.indicator_nonneg (fun w _ => gaussProfileF3B1_nonneg w) w
+  gaussTail_nonneg (E := E) ρ
 
-theorem tendsto_gaussTailF3B1 : Tendsto (gaussTailF3B1 (E := E)) atTop (𝓝 0) := by
-  have hmeas : ∀ ρ : ℝ, MeasurableSet {w : E | ρ < ‖w‖} := fun ρ =>
-    measurableSet_lt measurable_const measurable_norm
-  have h := tendsto_integral_filter_of_dominated_convergence (μ := volume) (l := atTop)
-    (F := fun (ρ : ℝ) (w : E) => {w : E | ρ < ‖w‖}.indicator gaussProfileF3B1 w)
-    (f := fun _ => (0 : ℝ)) gaussProfileF3B1
-    (Eventually.of_forall fun ρ =>
-      (continuous_gaussProfileF3B1.aestronglyMeasurable).indicator (hmeas ρ))
-    (Eventually.of_forall fun ρ => Eventually.of_forall fun w => by
-      refine (norm_indicator_le_norm_self _ _).trans ?_
-      rw [Real.norm_of_nonneg (gaussProfileF3B1_nonneg w)])
-    integrable_gaussProfileF3B1
-    (Eventually.of_forall fun w => by
-      refine tendsto_const_nhds.congr' ?_
-      filter_upwards [eventually_ge_atTop ‖w‖] with ρ hρ
-      exact (Set.indicator_of_notMem (by simpa using hρ) _).symm)
-  change Tendsto (fun ρ : ℝ => ∫ w : E, {w : E | ρ < ‖w‖}.indicator gaussProfileF3B1 w) atTop
-    (𝓝 0)
-  simpa using h
+theorem tendsto_gaussTailF3B1 : Tendsto (gaussTailF3B1 (E := E)) atTop (𝓝 0) :=
+  tendsto_gaussTail (E := E)
 
 end Tail
 

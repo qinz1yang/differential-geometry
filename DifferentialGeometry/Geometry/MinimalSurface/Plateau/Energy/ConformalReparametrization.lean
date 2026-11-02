@@ -5,6 +5,8 @@ import Mathlib.MeasureTheory.Measure.Haar.InnerProductSpace
 import DifferentialGeometry.Geometry.Measure.Area.Reparametrization
 import DifferentialGeometry.Geometry.MinimalSurface.Plateau.DiskReflectionDifferential
 import DifferentialGeometry.Geometry.MinimalSurface.Plateau.Energy.RadialStationarity
+import Mathlib.Analysis.Complex.OperatorNorm
+import DifferentialGeometry.Geometry.Metric.DirichletEnergy.Conformal
 
 noncomputable section
 
@@ -81,14 +83,7 @@ theorem integral_diskMapEnergyDensity_comp_of_lipschitz
     (hU : ∀ᵐ w ∂volume, MDifferentiableAt 𝓘(ℝ, ℂ) 𝓘(ℝ, E) U w) :
     ∫ z in s, diskMapEnergyDensity g (U ∘ φ) z =
       ∫ w in φ '' s, diskMapEnergyDensity g U w := by
-  have hinj : InjOn φ s := fun x hx y hy he => by
-    simpa only [hi x hx, hi y hy] using congrArg ψ he
-  rw [DifferentialGeometry.Analysis.integral_image_eq_integral_abs_det_of_lipschitz hφ hs hinj]
-  have hUa := DifferentialGeometry.Analysis.ae_comp_of_lipschitz_leftInverse_on hψ hi hU
-  apply integral_congr_ae
-  filter_upwards [hφhol, ae_restrict_of_ae hUa, ae_restrict_mem hs] with z hz hUz hzs
-  rw [diskMapEnergyDensity_comp_of_differentiableAt g (hUz hzs) hz,
-    hz.hasDerivAt.complexToReal_fderiv.fderiv, abs_det_complex_deriv, smul_eq_mul]
+  exact integral_dirichletEnergy_comp_eq_of_conformal (E := E) g hφ hψ hs hi hφhol hU
 
 variable [FiniteDimensional ℝ E] [T2Space M]
 
@@ -166,11 +161,37 @@ theorem integral_diskMapEnergyDensity_comp_conj
     (g : SmoothRiemannianMetric 𝓘(ℝ, E) M) (U : ℂ → M) :
     (∫ z in Metric.closedBall (0 : ℂ) 1, diskMapEnergyDensity g (U ∘ conj) z) =
       ∫ z in Metric.closedBall (0 : ℂ) 1, diskMapEnergyDensity g U z := by
-  have hs : (conj : ℂ → ℂ) ⁻¹' Metric.closedBall (0 : ℂ) 1 = Metric.closedBall (0 : ℂ) 1 := by
-    ext z
-    simp only [mem_preimage, Metric.mem_closedBall, dist_zero_right, Complex.norm_conj]
-  simpa only [hs] using integral_diskMapEnergyDensity_comp_conj_preimage g U
-    (Metric.closedBall (0 : ℂ) 1)
+  have hφ : LipschitzWith 1 (conj : ℂ → ℂ) := Complex.isometry_conj.lipschitzWith
+  have hfderiv (z : ℂ) : fderiv ℝ (conj : ℂ → ℂ) z =
+      (Complex.conjCLE : ℂ →L[ℝ] ℂ) := by
+    have hfun : (fun w : ℂ => (Complex.conjCLE : ℂ →L[ℝ] ℂ) w) = (conj : ℂ → ℂ) := by
+      funext w
+      exact Complex.conjCLE_apply w
+    rw [← hfun]
+    exact (Complex.conjCLE : ℂ →L[ℝ] ℂ).hasFDerivAt.fderiv
+  have himage : (conj : ℂ → ℂ) '' Metric.closedBall (0 : ℂ) 1 =
+      Metric.closedBall (0 : ℂ) 1 := by
+    apply Subset.antisymm
+    · rintro _ ⟨z, hz, rfl⟩
+      simpa using hz
+    · intro z hz
+      exact ⟨conj z, by simpa using hz, by simp⟩
+  have hmain := integral_dirichletEnergy_comp_eq_of_det (E := E) (U := U)
+    (φ := conj) (ψ := conj) (s := Metric.closedBall (0 : ℂ) 1) g hφ measurableSet_closedBall
+  have hleft : ∀ z ∈ Metric.closedBall (0 : ℂ) 1, (conj : ℂ → ℂ) ((conj : ℂ → ℂ) z) = z := by
+    intro z _
+    simp
+  have hconf : ∀ᵐ z ∂volume.restrict (Metric.closedBall (0 : ℂ) 1),
+      diskMapEnergyDensity g (U ∘ conj) z =
+        |(fderiv ℝ (conj : ℂ → ℂ) z).toLinearMap.det| * diskMapEnergyDensity g U (conj z) := by
+    filter_upwards with z
+    have hdet : |(fderiv ℝ (conj : ℂ → ℂ) z).toLinearMap.det| = 1 := by
+      rw [hfderiv z]
+      change |(Complex.conjLIE.toLinearEquiv : ℂ →ₗ[ℝ] ℂ).det| = 1
+      rw [Complex.det_conjLIE]
+      norm_num
+    rw [diskMapEnergyDensity_comp_conj, hdet, one_mul]
+  simpa only [himage] using hmain hleft hconf
 
 theorem integral_diskMapEnergyDensity_diskReflection
     (g : SmoothRiemannianMetric 𝓘(ℝ, E) M) {u : closedDisk → M} :

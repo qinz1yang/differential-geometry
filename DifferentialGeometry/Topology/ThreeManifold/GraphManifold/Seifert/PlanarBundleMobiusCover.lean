@@ -142,7 +142,7 @@ def ht (w : ℂ) : ℝ := (4 * ‖w‖ - 7) / 5
 
 def model (w : ℂ) : EuclideanSpace ℝ (Fin 3) := modelOf (dir w) (ht w)
 
-def deck (w : ℂ) : ℂ := -(((7 / 2 - ‖w‖) / ‖w‖) • w)
+protected def deck (w : ℂ) : ℂ := -(((7 / 2 - ‖w‖) / ‖w‖) • w)
 
 def unwrap (z : Circle) (t : unitInterval) : ℂ := (1 / 2 + 5 / 2 * (t : ℝ)) • (z : ℂ)
 
@@ -243,36 +243,36 @@ theorem norm_eq_of_ht (w : ℂ) : ‖w‖ = (5 * ht w + 7) / 4 := by
   rw [ht]
   ring
 
-theorem deck_eq_smul_dir (w : ℂ) : deck w = -((7 / 2 - ‖w‖) • dir w) := by
-  rw [deck, dir, smul_smul, div_eq_mul_inv]
+theorem deck_eq_smul_dir (w : ℂ) : MobiusCover.deck w = -((7 / 2 - ‖w‖) • dir w) := by
+  rw [MobiusCover.deck, dir, smul_smul, div_eq_mul_inv]
 
-theorem norm_deck {w : ℂ} (hw : w ∈ annulus) : ‖deck w‖ = 7 / 2 - ‖w‖ := by
+theorem norm_deck {w : ℂ} (hw : w ∈ annulus) : ‖MobiusCover.deck w‖ = 7 / 2 - ‖w‖ := by
   rw [deck_eq_smul_dir w, norm_neg, norm_smul,
     norm_dir (ne_zero_of_mem_annulus hw), mul_one, Real.norm_eq_abs, abs_of_pos]
   linarith [hw.2]
 
-theorem deck_mem_annulus {w : ℂ} (hw : w ∈ annulus) : deck w ∈ annulus := by
+theorem deck_mem_annulus {w : ℂ} (hw : w ∈ annulus) : MobiusCover.deck w ∈ annulus := by
   rw [annulus, mem_ofPred_eq, norm_deck hw]
   constructor <;> linarith [hw.1, hw.2]
 
-theorem dir_deck {w : ℂ} (hw : w ∈ annulus) : dir (deck w) = -dir w := by
+theorem dir_deck {w : ℂ} (hw : w ∈ annulus) : dir (MobiusCover.deck w) = -dir w := by
   rw [dir, norm_deck hw, deck_eq_smul_dir w, smul_neg, smul_smul,
     inv_mul_cancel₀ (by linarith [hw.2]), one_smul]
 
-theorem ht_deck {w : ℂ} (hw : w ∈ annulus) : ht (deck w) = -ht w := by
+theorem ht_deck {w : ℂ} (hw : w ∈ annulus) : ht (MobiusCover.deck w) = -ht w := by
   rw [ht, ht, norm_deck hw]
   ring
 
-theorem model_deck {w : ℂ} (hw : w ∈ annulus) : model (deck w) = model w := by
+theorem model_deck {w : ℂ} (hw : w ∈ annulus) : model (MobiusCover.deck w) = model w := by
   rw [model, model, dir_deck hw, ht_deck hw, modelOf_neg]
 
-theorem deck_deck {w : ℂ} (hw : w ∈ annulus) : deck (deck w) = w := by
+theorem deck_deck {w : ℂ} (hw : w ∈ annulus) : MobiusCover.deck (MobiusCover.deck w) = w := by
   have hd := deck_mem_annulus hw
-  rw [deck_eq_smul_dir (deck w), norm_deck hw, dir_deck hw]
+  rw [deck_eq_smul_dir (MobiusCover.deck w), norm_deck hw, dir_deck hw]
   rw [show (7 / 2 - (7 / 2 - ‖w‖) : ℝ) = ‖w‖ by ring, smul_neg, neg_neg, norm_smul_dir]
 
 theorem eq_or_eq_deck_of_model_eq {w w' : ℂ} (hw : w ∈ annulus) (hw' : w' ∈ annulus)
-    (h : model w = model w') : w' = w ∨ w' = deck w := by
+    (h : model w = model w') : w' = w ∨ w' = MobiusCover.deck w := by
   rcases eq_of_modelOf_eq (norm_dir (ne_zero_of_mem_annulus hw))
     (norm_dir (ne_zero_of_mem_annulus hw')) (abs_ht_le hw) (abs_ht_le hw') h with
     ⟨h1, h2⟩ | ⟨h1, h2⟩
@@ -304,7 +304,7 @@ theorem model_unwrap (z : Circle) (t : unitInterval) : model (unwrap z t) = mobi
   rw [model, dir_unwrap, ht_unwrap, mobiusPoint_eq_modelOf]
 
 theorem unwrap_symm (z : Circle) (t : unitInterval) :
-    unwrap (-z) (unitInterval.symm t) = deck (unwrap z t) := by
+    unwrap (-z) (unitInterval.symm t) = MobiusCover.deck (unwrap z t) := by
   rw [deck_eq_smul_dir (unwrap z t), dir_unwrap,
     norm_unwrap, unwrap, unitInterval.coe_symm_eq, Circle.coe_neg, smul_neg]
   congr 2
@@ -415,7 +415,7 @@ theorem contDiffAt_ht {w : ℂ} (hw : w ≠ 0) : ContDiffAt ℝ ∞ ht w :=
 theorem contDiffAt_model {w : ℂ} (hw : w ≠ 0) : ContDiffAt ℝ ∞ model w :=
   contDiff_modelOf.contDiffAt.comp w ((contDiffAt_dir hw).prodMk (contDiffAt_ht hw))
 
-theorem contDiffAt_deck {w : ℂ} (hw : w ≠ 0) : ContDiffAt ℝ ∞ deck w :=
+theorem contDiffAt_deck {w : ℂ} (hw : w ≠ 0) : ContDiffAt ℝ ∞ MobiusCover.deck w :=
   (((contDiffAt_const.sub (contDiffAt_norm ℝ hw)).div (contDiffAt_norm ℝ hw)
     (norm_ne_zero_iff.mpr hw)).smul contDiffAt_id).neg
 
@@ -510,16 +510,16 @@ theorem continuous_annMk {X : Type*} [TopologicalSpace X] {f : X → ℂ} (hf : 
   (continuous_uliftUp.comp hf).subtype_mk _
 
 def annDeck (x : annulusSurface.{u}.Carrier) : annulusSurface.{u}.Carrier :=
-  annMk (deck (annEmb x)) (deck_mem_annulus (annEmb_mem x))
+  annMk (MobiusCover.deck (annEmb x)) (deck_mem_annulus (annEmb_mem x))
 
-theorem annEmb_annDeck (x : annulusSurface.{u}.Carrier) : annEmb (annDeck x) = deck (annEmb x) :=
+theorem annEmb_annDeck (x : annulusSurface.{u}.Carrier) : annEmb (annDeck x) = MobiusCover.deck (annEmb x) :=
   rfl
 
 theorem annDeck_annDeck (x : annulusSurface.{u}.Carrier) : annDeck (annDeck x) = x :=
   injective_annEmb (deck_deck (annEmb_mem x))
 
 theorem continuous_deck_annEmb :
-    Continuous fun x : annulusSurface.{u}.Carrier => deck (annEmb x) :=
+    Continuous fun x : annulusSurface.{u}.Carrier => MobiusCover.deck (annEmb x) :=
   continuous_iff_continuousAt.mpr fun x =>
     (contDiffAt_deck (ne_zero_of_mem_annulus (annEmb_mem x))).continuousAt.comp
       isSmoothEmbedding_annEmb.isEmbedding.continuous.continuousAt
@@ -541,7 +541,7 @@ theorem isOpen_sheet (z₀ : ℂ) : IsOpen (sheet.{u} z₀) :=
 theorem re_annDeck (z₀ : ℂ) (x : annulusSurface.{u}.Carrier) :
     (annEmb (annDeck x) * conj z₀).re =
       -((7 / 2 - ‖annEmb x‖) / ‖annEmb x‖) * (annEmb x * conj z₀).re := by
-  rw [annEmb_annDeck, deck, neg_mul, Complex.neg_re, smul_mul_assoc, Complex.smul_re]
+  rw [annEmb_annDeck, MobiusCover.deck, neg_mul, Complex.neg_re, smul_mul_assoc, Complex.smul_re]
   ring
 
 theorem re_annDeck_neg_iff (z₀ : ℂ) (x : annulusSurface.{u}.Carrier) :

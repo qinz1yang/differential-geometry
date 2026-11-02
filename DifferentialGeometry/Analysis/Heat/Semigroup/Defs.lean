@@ -1,6 +1,7 @@
 import Mathlib.Analysis.SpecialFunctions.Exp
 import Mathlib.Analysis.Normed.Group.Tannery
 import DifferentialGeometry.Analysis.Spectral.Scalar.EigenBasis
+import DifferentialGeometry.Analysis.Parabolic.AbstractSemigroup.Spectral.Semigroup
 
 noncomputable section
 
@@ -410,6 +411,22 @@ theorem heatSemigroup_of_neg (g : SmoothRiemannianMetric I M) {t : ℝ} (ht : t 
   unfold heatSemigroup
   rw [dite_eq_right (not_le.mpr ht)]
 
+private theorem heatSemigroup_eq_abstractSpectralSemigroup
+    (g : SmoothRiemannianMetric I M) {t : ℝ} (ht : 0 ≤ t) :
+    heatSemigroup (I := I) (M := M) g t =
+      DifferentialGeometry.Analysis.Parabolic.abstractSpectralSemigroup
+        (resolventHilbertEigenbasisSigma (I := I) (M := M) g)
+        (fun i => lambda_nonneg (I := I) (M := M) i) t := by
+  apply ContinuousLinearMap.ext
+  intro u
+  rw [heatSemigroup_apply_of_nonneg (I := I) (M := M) g ht,
+    DifferentialGeometry.Analysis.Parabolic.abstractSpectralSemigroup_apply_of_nonneg
+      (resolventHilbertEigenbasisSigma (I := I) (M := M) g)
+      (fun i => lambda_nonneg (I := I) (M := M) i) ht u]
+  apply tsum_congr
+  intro i
+  rw [DifferentialGeometry.Analysis.Parabolic.heatCoeff_def]
+
 theorem heatSemigroup_opNorm_le_one (g : SmoothRiemannianMetric I M)
     {t : ℝ} (ht : 0 ≤ t) :
     ‖heatSemigroup (I := I) (M := M) g t‖ ≤ 1 := by
@@ -462,85 +479,10 @@ theorem heatSemigroup_apply_basis
 theorem heatSemigroup_isSelfAdjoint (g : SmoothRiemannianMetric I M)
     {t : ℝ} (ht : 0 ≤ t) :
     IsSelfAdjoint (heatSemigroup (I := I) (M := M) g t) := by
-  rw [ContinuousLinearMap.isSelfAdjoint_iff_isSymmetric]
-  intro u v
-  set b := resolventHilbertEigenbasisSigma (I := I) (M := M) g
-  change ⟪(heatSemigroup (I := I) (M := M) g t) u, v⟫_ℝ =
-      ⟪u, (heatSemigroup (I := I) (M := M) g t) v⟫_ℝ
-  rw [heatSemigroup_apply_of_nonneg (I := I) (M := M) g ht u,
-      heatSemigroup_apply_of_nonneg (I := I) (M := M) g ht v]
-  let φv : Lp ℝ 2 (riemannianVolumeMeasure (I := I) (M := M) g) →L[ℝ] ℝ :=
-    (innerSL ℝ).flip v
-  let φu : Lp ℝ 2 (riemannianVolumeMeasure (I := I) (M := M) g) →L[ℝ] ℝ :=
-    innerSL ℝ u
-  have h_lhs : ⟪∑' i : EigenIdx (I := I) (M := M) g,
-        Real.exp (-(EigenIdx.lambda (I := I) (M := M) i) * t) •
-          ⟪b i, u⟫_ℝ • b i, v⟫_ℝ =
-      ∑' i : EigenIdx (I := I) (M := M) g,
-        Real.exp (-(EigenIdx.lambda (I := I) (M := M) i) * t) *
-          ⟪b i, u⟫_ℝ * ⟪b i, v⟫_ℝ := by
-    have h_summable := summable_heatTerm (I := I) (M := M) g ht u
-    have h_hsum := h_summable.hasSum
-    have h_inner_hsum := h_hsum.mapL φv
-    have h_summand_eq : ∀ i : EigenIdx (I := I) (M := M) g,
-        φv (Real.exp (-(EigenIdx.lambda (I := I) (M := M) i) * t) •
-            ⟪b i, u⟫_ℝ • b i) =
-        Real.exp (-(EigenIdx.lambda (I := I) (M := M) i) * t) *
-          ⟪b i, u⟫_ℝ * ⟪b i, v⟫_ℝ := by
-      intro i
-      change ⟪Real.exp (-(EigenIdx.lambda (I := I) (M := M) i) * t) •
-          ⟪b i, u⟫_ℝ • b i, v⟫_ℝ = _
-      rw [real_inner_smul_left, real_inner_smul_left]
-      ring
-    have h_inner_hsum' : HasSum (fun i =>
-        Real.exp (-(EigenIdx.lambda (I := I) (M := M) i) * t) *
-          ⟪b i, u⟫_ℝ * ⟪b i, v⟫_ℝ)
-        (φv (∑' i, Real.exp (-(EigenIdx.lambda (I := I) (M := M) i) * t) •
-            ⟪b i, u⟫_ℝ • b i)) := by
-      convert h_inner_hsum using 1
-      funext i; exact (h_summand_eq i).symm
-    have h_apply : φv (∑' i : EigenIdx (I := I) (M := M) g,
-          Real.exp (-(EigenIdx.lambda (I := I) (M := M) i) * t) •
-            ⟪b i, u⟫_ℝ • b i) =
-        ⟪∑' i, Real.exp (-(EigenIdx.lambda (I := I) (M := M) i) * t) •
-            ⟪b i, u⟫_ℝ • b i, v⟫_ℝ := rfl
-    rw [h_apply] at h_inner_hsum'
-    exact h_inner_hsum'.tsum_eq.symm
-  have h_rhs : ⟪u, ∑' i : EigenIdx (I := I) (M := M) g,
-        Real.exp (-(EigenIdx.lambda (I := I) (M := M) i) * t) •
-          ⟪b i, v⟫_ℝ • b i⟫_ℝ =
-      ∑' i : EigenIdx (I := I) (M := M) g,
-        Real.exp (-(EigenIdx.lambda (I := I) (M := M) i) * t) *
-          ⟪b i, u⟫_ℝ * ⟪b i, v⟫_ℝ := by
-    have h_summable := summable_heatTerm (I := I) (M := M) g ht v
-    have h_hsum := h_summable.hasSum
-    have h_inner_hsum := h_hsum.mapL φu
-    have h_summand_eq : ∀ i : EigenIdx (I := I) (M := M) g,
-        φu (Real.exp (-(EigenIdx.lambda (I := I) (M := M) i) * t) •
-            ⟪b i, v⟫_ℝ • b i) =
-        Real.exp (-(EigenIdx.lambda (I := I) (M := M) i) * t) *
-          ⟪b i, u⟫_ℝ * ⟪b i, v⟫_ℝ := by
-      intro i
-      change ⟪u, Real.exp (-(EigenIdx.lambda (I := I) (M := M) i) * t) •
-          ⟪b i, v⟫_ℝ • b i⟫_ℝ = _
-      rw [real_inner_smul_right, real_inner_smul_right,
-          show ⟪u, b i⟫_ℝ = ⟪b i, u⟫_ℝ from real_inner_comm _ _]
-      ring
-    have h_inner_hsum' : HasSum (fun i =>
-        Real.exp (-(EigenIdx.lambda (I := I) (M := M) i) * t) *
-          ⟪b i, u⟫_ℝ * ⟪b i, v⟫_ℝ)
-        (φu (∑' i, Real.exp (-(EigenIdx.lambda (I := I) (M := M) i) * t) •
-            ⟪b i, v⟫_ℝ • b i)) := by
-      convert h_inner_hsum using 1
-      funext i; exact (h_summand_eq i).symm
-    have h_apply : φu (∑' i : EigenIdx (I := I) (M := M) g,
-          Real.exp (-(EigenIdx.lambda (I := I) (M := M) i) * t) •
-            ⟪b i, v⟫_ℝ • b i) =
-        ⟪u, ∑' i, Real.exp (-(EigenIdx.lambda (I := I) (M := M) i) * t) •
-            ⟪b i, v⟫_ℝ • b i⟫_ℝ := rfl
-    rw [h_apply] at h_inner_hsum'
-    exact h_inner_hsum'.tsum_eq.symm
-  rw [h_lhs, h_rhs]
+  rw [heatSemigroup_eq_abstractSpectralSemigroup (I := I) (M := M) g ht]
+  exact DifferentialGeometry.Analysis.Parabolic.abstractSpectralSemigroup_isSelfAdjoint
+    (resolventHilbertEigenbasisSigma (I := I) (M := M) g)
+    (fun i => lambda_nonneg (I := I) (M := M) i) ht
 
 @[simp]
 theorem heatSemigroup_zero (g : SmoothRiemannianMetric I M) :

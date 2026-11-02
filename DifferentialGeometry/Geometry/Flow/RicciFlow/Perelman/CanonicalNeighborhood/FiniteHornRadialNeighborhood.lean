@@ -18,7 +18,7 @@ variable {W : Type u} [MetricSpace W] [ChartedSpace ThreeSpace W]
 local instance : Fact (Module.finrank ℝ ThreeSpace = 2 + 1) := ⟨by simp [ThreeSpace]⟩
 
 omit [IsManifold I3 ∞ W] in
-theorem GlobalNeckTube.isConnected_univ (T : GlobalNeckTube W) :
+protected theorem GlobalNeckTube.isConnected_univ (T : GlobalNeckTube W) :
     IsConnected (univ : Set W) := by
   let : ConnectedSpace (Sphere 2) := isConnected_iff_connectedSpace.mp
     (isConnected_sphere (Module.one_lt_rank_of_one_lt_finrank

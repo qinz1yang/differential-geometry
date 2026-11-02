@@ -60,7 +60,7 @@ theorem closure_space_sdiff_convexHull_eq_subcomplexGeneratedBy
   rw [← hBspace, ← hgen]
   exact closure_space_sdiff_space_eq_subcomplexGeneratedBy K A B hA hB
 
-theorem IsPolyhedron.closure_sdiff {P Q : Set E} (hP : IsPolyhedron P)
+protected theorem IsPolyhedron.closure_sdiff {P Q : Set E} (hP : IsPolyhedron P)
     (hQ : IsPolyhedron Q) : IsPolyhedron (closure (P \ Q)) := by
   classical
   obtain ⟨K, hKfin, hK⟩ := hP.exists_simplicialComplex

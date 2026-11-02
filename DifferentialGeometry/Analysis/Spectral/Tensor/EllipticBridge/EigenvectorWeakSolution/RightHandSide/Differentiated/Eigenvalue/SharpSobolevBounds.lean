@@ -2,6 +2,7 @@ import DifferentialGeometry.Analysis.Spectral.Tensor.EllipticBridge.EigenvectorW
 import DifferentialGeometry.Analysis.Spectral.Tensor.EllipticBridge.EigenvectorWeakSolution.RightHandSide.Differentiated.Energy.OrderDependentBound
 import DifferentialGeometry.Analysis.Spectral.Tensor.EllipticBridge.EigenvectorWeakSolution.RightHandSide.Differentiated.Lp.EigenvalueInverse
 import DifferentialGeometry.Analysis.Sobolev.Euclidean.Multiplication.MultiplyQuantK
+import DifferentialGeometry.Analysis.Sobolev.Euclidean.Multiplication.CompactSupport
 
 open DifferentialGeometry.Analysis.Spectral
 open DifferentialGeometry.Geometry.Curvature
@@ -55,48 +56,27 @@ lemma sharpDiff_wkpNorm_indicator_eq
       = iteratedWeakSobolevNorm (d := Module.finrank ℝ E) K 2 Q
         (chartTargetEuclid (I := I) (M := M) α) := by
   classical
-  set Ω : Set EuclN := chartTargetEuclid (I := I) (M := M) α with hΩ_def
-  set Kα : Set EuclN := chartPouKernel (I := I) (M := M) α with hKα_def
-  have hΩ_meas : MeasurableSet Ω :=
-    (chartTargetEuclid_isOpen (I := I) (M := M) α).measurableSet
-  have hKα_meas : MeasurableSet Kα :=
+  have hΩ : IsOpen (chartTargetEuclid (I := I) (M := M) α) :=
+    chartTargetEuclid_isOpen (I := I) (M := M) α
+  have hK : MeasurableSet (chartPouKernel (I := I) (M := M) α) :=
     chartPouKernel_measurableSet (I := I) (M := M) α
-  have h_inter_meas : MeasurableSet (Ω ∩ Kα) := hΩ_meas.inter hKα_meas
-  have h_eq_on_inter : Set.indicator Kα Q =ᵐ[
-      (volume : Measure EuclN).restrict (Ω ∩ Kα)] Q := by
-    refine (ae_restrict_iff' h_inter_meas).mpr ?_
-    refine Filter.Eventually.of_forall fun y hy => ?_
-    exact Set.indicator_of_mem hy.2 _
-  have h_diff_meas : MeasurableSet (Ω \ Kα) := hΩ_meas.diff hKα_meas
-  have h_indicator_ae_zero : Set.indicator Kα Q =ᵐ[
-      (volume : Measure EuclN).restrict (Ω \ Kα)]
-      (fun _ : EuclN => (0 : ℝ)) := by
-    refine (ae_restrict_iff' h_diff_meas).mpr ?_
-    refine Filter.Eventually.of_forall fun y hy => ?_
-    exact Set.indicator_of_notMem hy.2 _
-  have h_eq_on_diff : Set.indicator Kα Q =ᵐ[
-      (volume : Measure EuclN).restrict (Ω \ Kα)] Q := by
-    filter_upwards [h_indicator_ae_zero, hQ_ae_zero] with y h0 hQ0
-    rw [h0, hQ0]
-  have h_cover : Ω = (Ω ∩ Kα) ∪ (Ω \ Kα) := by
-    ext y; constructor
-    · intro hy
-      by_cases h : y ∈ Kα
-      · exact Or.inl ⟨hy, h⟩
-      · exact Or.inr ⟨hy, h⟩
-    · rintro (⟨hy, _⟩ | ⟨hy, _⟩) <;> exact hy
-  have h_disj : Disjoint (Ω ∩ Kα) (Ω \ Kα) :=
-    Set.disjoint_left.mpr fun y hy hy' => hy'.2 hy.2
-  have hΩ_restrict_eq : (volume : Measure EuclN).restrict Ω =
-      (volume : Measure EuclN).restrict ((Ω ∩ Kα) ∪ (Ω \ Kα)) := by
-    rw [← h_cover]
-  have h_indicator_ae_eq_Q :
-      Set.indicator Kα Q =ᵐ[(volume : Measure EuclN).restrict Ω] Q := by
-    rw [hΩ_restrict_eq, MeasureTheory.Measure.restrict_union h_disj h_diff_meas]
-    exact (MeasureTheory.ae_add_measure_iff).mpr ⟨h_eq_on_inter, h_eq_on_diff⟩
+  have hQ' : Q =ᵐ[((volume : Measure EuclN).restrict
+      (chartTargetEuclid (I := I) (M := M) α)).restrict
+      (chartPouKernel (I := I) (M := M) α)ᶜ] (fun _ : EuclN => (0 : ℝ)) := by
+    have hset : (chartPouKernel (I := I) (M := M) α)ᶜ ∩
+        chartTargetEuclid (I := I) (M := M) α =
+        chartTargetEuclid (I := I) (M := M) α \
+          chartPouKernel (I := I) (M := M) α := by
+      ext y
+      simp only [Set.mem_inter_iff, Set.mem_compl_iff, Set.mem_sdiff, and_comm]
+    rw [MeasureTheory.Measure.restrict_restrict hK.compl, hset]
+    exact hQ_ae_zero
+  have h_indicator : Set.indicator (chartPouKernel (I := I) (M := M) α) Q
+      =ᵐ[(volume : Measure EuclN).restrict
+        (chartTargetEuclid (I := I) (M := M) α)] Q :=
+    indicator_ae_eq_of_restrict_compl_ae_eq_zero hK hQ'
   exact wkpNorm_congr_ae (d := Module.finrank ℝ E)
-    (by norm_num : (1 : ℝ≥0∞) ≤ 2)
-    (chartTargetEuclid_isOpen (I := I) (M := M) α) h_indicator_ae_eq_Q
+    (by norm_num : (1 : ℝ≥0∞) ≤ 2) hΩ h_indicator
 
 omit [CompleteSpace E] in
 lemma sharpDiff_eigen_inv_nn
@@ -508,10 +488,13 @@ private lemma sharpDiff_recursion
           C_K e_K hC_K_nn hAtomD_bd
           C_K1 e_K1 hC_K1_nn hAtomE_bd
           h_prev_mem_succ h_prev_ae_zero
+      have _hd : 0 < Module.finrank ℝ E := NeZero.pos _
       obtain ⟨Cden, hCden_nn, hCden_bd⟩ :=
-        sharp_wkpNorm_coef_mul_factor_le_uniform (I := I) (M := M) α K
-          (one_div_densityOnEuclid_contDiffOn
-            (I := I) (M := M) g α)
+        exists_wkpNorm_mul_le_of_contDiffOn_of_ae_zero_off_compact
+          (chartTargetEuclid_isOpen (I := I) (M := M) α)
+          (chartPouKernel_isCompact (I := I) (M := M) α)
+          (chartPouKernel_subset_chartTargetEuclid (I := I) (M := M) α)
+          (one_div_densityOnEuclid_contDiffOn (I := I) (M := M) g α)
       refine ⟨Cden * Cnum, eNum, mul_nonneg hCden_nn hCnum_nn, fun i => ?_⟩
       set numFun : EuclN → ℝ :=
         eigenvectorChartRHSDiffNumerator (I := I) (M := M)

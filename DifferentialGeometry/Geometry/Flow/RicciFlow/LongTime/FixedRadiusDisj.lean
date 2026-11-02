@@ -40,6 +40,8 @@ theorem isOpen_image_slice {M : Type u} [TopologicalSpace M]
     [IsManifold (𝓡 3) ∞ X] (U : TopologicalSpace.Opens M) (f : M → X)
     (hf : IsSmoothEmbedding (𝓡 3) (𝓡 3) ∞ (fun x : U => f x)) {B : Set M} (hB : IsOpen B)
     (hBU : B ⊆ U) : IsOpen (f '' B) := by
+  have hM_keep : IsManifold (𝓡 3) ∞ M := ‹IsManifold (𝓡 3) ∞ M›
+  have hX_keep : IsManifold (𝓡 3) ∞ X := ‹IsManifold (𝓡 3) ∞ X›
   have hrange : IsOpen (Set.range (fun x : U => f x)) :=
     Manifold.isOpen_range_of_isSmoothEmbedding (I := 𝓡 3) (J := 𝓡 3) rfl hf
   have hOE : Topology.IsOpenEmbedding (fun x : U => f x) := ⟨hf.isEmbedding, hrange⟩

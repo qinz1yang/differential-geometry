@@ -12,7 +12,7 @@ namespace DifferentialGeometry.RicciFlow
 
 open Bundle
 open DifferentialGeometry.Tensor.Coordinates
-open scoped Manifold ContDiff BigOperators Topology
+open scoped Manifold ContDiff BigOperators _root_.Topology
 
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace Real E]
 variable [FiniteDimensional Real E]
@@ -99,7 +99,7 @@ noncomputable def matrixCLM
 
 omit [FiniteDimensional ℝ E] [IsManifold I ∞ M] [IsManifold I 1 M] [CompleteSpace E]
     [SigmaCompactSpace M] [T2Space M] in
-theorem contMDiffOn_finsetSum
+protected theorem contMDiffOn_finsetSum
     {ι V : Type*} [NormedAddCommGroup V] [NormedSpace Real V]
     {n : WithTop ℕ∞}
     {t : Set (Real × M)}
@@ -148,9 +148,9 @@ theorem frameGramCLM_spacetimeSmooth
       (D.carrier ×ˢ u) := by
   classical
   unfold frameGramCLM
-  apply contMDiffOn_finsetSum
+  apply RicciFlow.contMDiffOn_finsetSum
   intro i _hi
-  apply contMDiffOn_finsetSum
+  apply RicciFlow.contMDiffOn_finsetSum
   intro j _hj
   exact (hreg.frameMetricSpacetimeSmooth i j).smul contMDiffOn_const
 
@@ -504,9 +504,9 @@ theorem coordFrameGramCLM_spacetimeSmooth
       (D.regular ×ˢ DifferentialGeometry.Tensor.Coordinates.coordinateFrameSet (I := I) x0) := by
   classical
   unfold frameGramCLM
-  apply contMDiffOn_finsetSum
+  apply RicciFlow.contMDiffOn_finsetSum
   intro i _hi
-  apply contMDiffOn_finsetSum
+  apply RicciFlow.contMDiffOn_finsetSum
   intro j _hj
   exact (coordMetricSmooth (I := I) S hS x0 i j).smul contMDiffOn_const
 

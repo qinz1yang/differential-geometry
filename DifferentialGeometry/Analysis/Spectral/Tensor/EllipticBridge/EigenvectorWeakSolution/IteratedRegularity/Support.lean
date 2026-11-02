@@ -2,6 +2,7 @@ import DifferentialGeometry.Analysis.Elliptic.Regularity.ChartBilinear.UniformDi
 import DifferentialGeometry.Analysis.Spectral.Tensor.EllipticBridge.EigenvectorWeakSolution.ChartPartial.WeakPartials
 import DifferentialGeometry.Analysis.Spectral.Tensor.EllipticBridge.EigenvectorWeakSolution.RightHandSide.Differentiated.Defs
 import DifferentialGeometry.Analysis.Spectral.Tensor.EllipticBridge.TensorNonSmoothDiffQuot
+import DifferentialGeometry.Analysis.Sobolev.Euclidean.IteratedSobolevSpace.IteratedWeakPartial
 
 open DifferentialGeometry.Analysis.Spectral
 noncomputable section
@@ -65,54 +66,13 @@ lemma chosenWeakPartialOrZero_ae_zero_off_chartPouKernel_of_ae_zero
       =ᵐ[(volume : Measure EuclN).restrict
         (chartTargetEuclid (I := I) (M := M) α \
           chartPouKernel (I := I) (M := M) α)] (fun _ : EuclN => (0 : ℝ)) := by
-  classical
-  set Ω : Set EuclN := chartTargetEuclid (I := I) (M := M) α with hΩ_def
-  set V : Set EuclN := chartTargetEuclid (I := I) (M := M) α \
-    chartPouKernel (I := I) (M := M) α with hV_def
-  have hΩ_open : IsOpen Ω :=
-    DifferentialGeometry.Analysis.Laplacian.MetricExtension.chartTargetEuclid_isOpen (I := I)
-    (M := M) α
-  have hV_open : IsOpen V :=
-    chartTargetEuclid_sdiff_chartPouKernel_isOpen (I := I) (M := M) α
-  have hV_sub : V ⊆ Ω := chartTargetEuclid_sdiff_chartPouKernel_subset (I := I) (M := M) α
-  by_cases hW : DeGiorgi.MemW1p (d := Module.finrank ℝ E) 2 u Ω
-  · have hu_V : DeGiorgi.MemW1p (d := Module.finrank ℝ E) 2 u V := by
-      refine ⟨hW.1.mono_measure (Measure.restrict_mono_set _ hV_sub), ?_⟩
-      intro j
-      obtain ⟨gj, hgj_memLp, hgj_weak⟩ := hW.2 j
-      exact ⟨gj, hgj_memLp.mono_measure (Measure.restrict_mono_set _ hV_sub),
-        DeGiorgi.HasWeakPartialDeriv.restrict hV_open hV_sub hgj_weak⟩
-    have h_chosen_V_zero :
-        chosenWeakPartialOrZero (d := Module.finrank ℝ E) 2 i u V
-          =ᵐ[(volume : Measure EuclN).restrict V] (fun _ : EuclN => (0 : ℝ)) :=
-      chosenWeakPartialOrZero_ae_zero_of_ae_zero (d := Module.finrank ℝ E)
-        (by norm_num) hV_open hu_ae i
-    have h_partial_Ω : DeGiorgi.HasWeakPartialDeriv (d := Module.finrank ℝ E) i
-        (chosenWeakPartialOrZero (d := Module.finrank ℝ E) 2 i u Ω) u Ω :=
-      chosenWeakPartialOrZero_isWeakPartial_of_mem hW i
-    have h_partial_Ω_V : DeGiorgi.HasWeakPartialDeriv (d := Module.finrank ℝ E) i
-        (chosenWeakPartialOrZero (d := Module.finrank ℝ E) 2 i u Ω) u V :=
-      DeGiorgi.HasWeakPartialDeriv.restrict hV_open hV_sub h_partial_Ω
-    have h_partial_V : DeGiorgi.HasWeakPartialDeriv (d := Module.finrank ℝ E) i
-        (chosenWeakPartialOrZero (d := Module.finrank ℝ E) 2 i u V) u V :=
-      chosenWeakPartialOrZero_isWeakPartial_of_mem hu_V i
-    have hLp_Ω_V : LocallyIntegrable
-        (chosenWeakPartialOrZero (d := Module.finrank ℝ E) 2 i u Ω)
-        ((volume : Measure EuclN).restrict V) :=
-      ((chosenWeakPartialOrZero_memLp_of_mem hW i).mono_measure
-        (Measure.restrict_mono_set _ hV_sub)).locallyIntegrable (by norm_num)
-    have hLp_V : LocallyIntegrable
-        (chosenWeakPartialOrZero (d := Module.finrank ℝ E) 2 i u V)
-        ((volume : Measure EuclN).restrict V) :=
-      (chosenWeakPartialOrZero_memLp_of_mem hu_V i).locallyIntegrable (by norm_num)
-    have h_eq : chosenWeakPartialOrZero (d := Module.finrank ℝ E) 2 i u Ω
-        =ᵐ[(volume : Measure EuclN).restrict V]
-        chosenWeakPartialOrZero (d := Module.finrank ℝ E) 2 i u V :=
-      DeGiorgi.HasWeakPartialDeriv.ae_eq hV_open h_partial_Ω_V h_partial_V
-        hLp_Ω_V hLp_V
-    exact h_eq.trans h_chosen_V_zero
-  · rw [chosenWeakPartialOrZero_of_not_mem hW]
-    exact Filter.Eventually.of_forall (fun _ => rfl)
+  exact DifferentialGeometry.Analysis.Sobolev.Euclidean.chosenWeakPartialOrZero_ae_zero_off_of_ae_zero
+    (d := Module.finrank ℝ E) (p := 2) (by norm_num)
+    (DifferentialGeometry.Analysis.Laplacian.MetricExtension.chartTargetEuclid_isOpen
+      (I := I) (M := M) α)
+    (chartPouKernel_isCompact (I := I) (M := M) α)
+    (chartPouKernel_subset_chartTargetEuclid (I := I) (M := M) α)
+    hu_ae i
 
 open DifferentialGeometry.Analysis.Spectral in
 omit [CompleteSpace E] in

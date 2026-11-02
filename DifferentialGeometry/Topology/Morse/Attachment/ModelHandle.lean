@@ -2493,7 +2493,7 @@ theorem fderiv_modelRoundedFunction_ne_zero {n k : ℕ} (hk : k ≤ n)
         modelRoundedFunction hk c ε r δ R₀ R₁ w =
           (fun w : MorseModel n => morseNormalForm hk c w + ε) w) (nhds y) := by
       have hcontNorm' : Continuous (fun w : MorseModel n => ‖negPart hk w‖) := by
-        simpa [Function.comp_def] using (continuous_norm.comp (continuous_negPart hk))
+        simpa [Function.comp_def] using (continuous_norm.comp (CellAttachment.continuous_negPart hk))
       have hcont : Continuous (fun w : MorseModel n => ‖negPart hk w‖ ^ 2) :=
         hcontNorm'.pow 2
       have hopen : IsOpen {w : MorseModel n |
@@ -5794,7 +5794,7 @@ theorem contMDiffOn_modelFlowField_section {n k : ℕ} (hk : k ≤ n) :
     have hwAt : ContMDiffAt 𝓘(ℝ, MorseModel n) 𝓘(ℝ, MorseModel n) (⊤ : ℕ∞)
         (modelFlowField hk) y₀ := by
       have hopen : IsOpen {y : MorseModel n | posPart hk y ≠ 0} :=
-        isOpen_ne.preimage (continuous_posPart hk)
+        isOpen_ne.preimage (CellAttachment.continuous_posPart hk)
       exact hwOn.contMDiffAt (hopen.mem_nhds hy₀)
     exact hwAt.congr_of_eventuallyEq hfib
   exact hsecAt.contMDiffWithinAt

@@ -1,4 +1,5 @@
 import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.LGeometry.Action.Chart.Force
+import DifferentialGeometry.Analysis.Calculus.Variation.Force
 
 set_option autoImplicit false
 
@@ -61,101 +62,55 @@ theorem integrableOn_lChartForce_of_spatial_derivatives
       (Icc (0 : Real) L) volume := by
   classical
   let tau : Real → Real := fun r ↦ T - (a + r) ^ 2
-  let Jt : Set Real := tau '' Icc (0 : Real) L
-  let K : Set E := u.toFun '' Icc (0 : Real) L
   let U : Set (Real × E) := J ×ˢ interior (extChartAt I p).target
   have htau : ContinuousOn tau (Icc (0 : Real) L) :=
     continuousOn_const.sub ((continuousOn_const.add continuousOn_id).pow 2)
-  have hJc : IsCompact Jt := isCompact_Icc.image_of_continuousOn htau
-  have hKc : IsCompact K :=
-    isCompact_Icc.image_of_continuousOn u.continuousOn_toFun
-  have hJreg : Jt ⊆ J := by
-    rintro t ⟨r, hr, rfl⟩
-    exact htime r hr
-  have hKchart : K ⊆ interior (extChartAt I p).target := by
-    rintro x ⟨r, hr, rfl⟩
-    exact hchart hr
   have hpair : ContinuousOn (fun r ↦ (tau r, u.toFun r))
       (Icc (0 : Real) L) := htau.prodMk u.continuousOn_toFun
   have hpair_mem : MapsTo (fun r ↦ (tau r, u.toFun r))
       (Icc (0 : Real) L) U := by
     intro r hr
     exact ⟨htime r hr, hchart hr⟩
-  have hkin (i : Fin (Module.finrank Real E)) : IntegrableOn
-      (fun r ↦ inner Real
-        (lGramDir (I := I) S p i (tau r, u.toFun r) (u.deriv r))
-        (u.deriv r)) (Icc (0 : Real) L) volume := by
-    let A : Real → E →L[Real] E := fun r ↦
-      lGramDir (I := I) S p i (tau r, u.toFun r)
+  let A : Fin (Module.finrank Real E) → Real → E →L[Real] E := fun i r ↦
+    lGramDir (I := I) S p i (tau r, u.toFun r)
+  let g : Fin (Module.finrank Real E) → Real → Real := fun i r ↦
+    2 * (a + r) ^ 2 * lScalarDir (I := I) S p i (tau r, u.toFun r)
+  have hAcont : ∀ i, ContinuousOn (A i) (Icc (0 : Real) L) := by
+    intro i
     have hdir : ContinuousOn
-        (fun q ↦ lGramDir (I := I) S p i q) U := by
-      exact (hGramFd.clm_apply continuousOn_const).const_smul (1 / 2 : Real)
-    have hAcont : ContinuousOn A (Icc (0 : Real) L) :=
-      hdir.comp hpair hpair_mem
-    have hA : AEStronglyMeasurable A (timeMeasure L) := by
-      simpa only [timeMeasure] using
-        hAcont.aestronglyMeasurable measurableSet_Icc
-    have hdirJK : ContinuousOn
-        (fun q ↦ lGramDir (I := I) S p i q) (Jt ×ˢ K) :=
-      hdir.mono (prod_mono hJreg hKchart)
-    obtain ⟨C0, hC0⟩ := (hJc.prod hKc).bddAbove_image hdirJK.norm
-    let C : NNReal := ⟨max C0 0, le_max_right C0 0⟩
-    have hC : ∀ᵐ r ∂timeMeasure L, ‖A r‖ ≤ (C : Real) := by
-      filter_upwards [ae_restrict_mem measurableSet_Icc] with r hr
-      have hmem : (tau r, u.toFun r) ∈ Jt ×ˢ K :=
-        ⟨⟨r, hr, rfl⟩, ⟨r, hr, rfl⟩⟩
-      exact (hC0 ⟨(tau r, u.toFun r), hmem, rfl⟩).trans
-        (le_max_left C0 0)
-    have hq := timeQuad_int A hA C hC hL.le u.deriv
-    rw [intervalIntegrable_iff_integrableOn_Icc_of_le hL.le] at hq
-    simpa only [A] using hq
-  have hscalar (i : Fin (Module.finrank Real E)) : IntegrableOn
-      (fun r ↦ 2 * (a + r) ^ 2 *
-        lScalarDir (I := I) S p i (tau r, u.toFun r))
-      (Icc (0 : Real) L) volume := by
-    have hsmooth : ContinuousOn
-        (fun q : Real × E ↦ lScalarDir (I := I) S p i q) U :=
+        (fun q ↦ lGramDir (I := I) S p i q) U :=
+      (hGramFd.clm_apply continuousOn_const).const_smul (1 / 2 : Real)
+    exact hdir.comp hpair hpair_mem
+  have hgcont : ∀ i, ContinuousOn (g i) (Icc (0 : Real) L) := by
+    intro i
+    have hdir : ContinuousOn
+        (fun q ↦ lScalarDir (I := I) S p i q) U :=
       hScalFd.clm_apply continuousOn_const
     have hcomp : ContinuousOn
         (fun r ↦ lScalarDir (I := I) S p i (tau r, u.toFun r))
         (Icc (0 : Real) L) :=
-      hsmooth.comp hpair hpair_mem
-    exact (((continuousOn_const.mul
-      ((continuousOn_const.add continuousOn_id).pow 2)).mul hcomp)).integrableOn_Icc
+      hdir.comp hpair hpair_mem
+    exact (continuousOn_const.mul
+      ((continuousOn_const.add continuousOn_id).pow 2)).mul hcomp
+  have hforce : IntegrableOn
+      (fun r ↦ DifferentialGeometry.Analysis.Calculus.Variation.variationalForce
+        A g (chartCoordCLM E) r (u.deriv r)) (Icc (0 : Real) L) volume :=
+    DifferentialGeometry.Analysis.Calculus.Variation.integrableOn_variationalForce_of_continuousOn
+      hL u A g (chartCoordCLM E) hAcont hgcont
   have hcov : IntegrableOn
-    (fun r ↦ ∑ i : Fin (Module.finrank Real E),
-      (inner Real
-          (lGramDir (I := I) S p i (tau r, u.toFun r) (u.deriv r))
-          (u.deriv r) +
-        2 * (a + r) ^ 2 *
-          lScalarDir (I := I) S p i (tau r, u.toFun r)) •
-        chartCoordCLM E i)
-    (Icc (0 : Real) L) volume := by
-    change Integrable (fun r ↦ ∑ i : Fin (Module.finrank Real E),
-      (inner Real
-          (lGramDir (I := I) S p i (tau r, u.toFun r) (u.deriv r))
-          (u.deriv r) +
-        2 * (a + r) ^ 2 *
-          lScalarDir (I := I) S p i (tau r, u.toFun r)) •
-        chartCoordCLM E i) (volume.restrict (Icc (0 : Real) L))
-    refine integrable_finsetSum Finset.univ
-      (f := fun i r ↦
+      (fun r ↦ ∑ i : Fin (Module.finrank Real E),
         (inner Real
             (lGramDir (I := I) S p i (tau r, u.toFun r) (u.deriv r))
             (u.deriv r) +
           2 * (a + r) ^ 2 *
             lScalarDir (I := I) S p i (tau r, u.toFun r)) •
-          chartCoordCLM E i) ?_
-    intro i _
-    exact (hkin i).add (hscalar i) |>.smul_const (chartCoordCLM E i)
-  have hadj : Continuous
-      (fun A : E →L[Real] Real ↦ A.adjoint (1 : Real)) :=
-    (ContinuousLinearMap.adjoint (E := E) (F := Real)).continuous.clm_apply
-      continuous_const
+          chartCoordCLM E i)
+      (Icc (0 : Real) L) volume := by
+    with_unfolding_all exact hforce
   have haeReg : ∀ᵐ r ∂volume.restrict (Icc (0 : Real) L), r ∈ Ioo (0 : Real) L := by
     rw [← restrict_Ioo_eq_restrict_Icc]
     exact ae_restrict_mem measurableSet_Ioo
-  have hcov' : IntegrableOn
+  have hpos : IntegrableOn
       (lChartPositionDerivative (I := I) S T a p u) (Icc (0 : Real) L) volume := by
     refine hcov.congr ?_
     filter_upwards [haeReg] with r hr
@@ -183,10 +138,14 @@ theorem integrableOn_lChartForce_of_spatial_derivatives
     dsimp only [lGramDir]
     rw [hG]
     rfl
+  have hadj : Continuous
+      (fun A : E →L[Real] Real ↦ A.adjoint (1 : Real)) :=
+    (ContinuousLinearMap.adjoint (E := E) (F := Real)).continuous.clm_apply
+      continuous_const
   change Integrable (lChartForce (I := I) S T a p u)
     (volume.restrict (Icc (0 : Real) L))
-  refine Integrable.mono' hcov'.norm
-    (hadj.comp_aestronglyMeasurable hcov'.aestronglyMeasurable) ?_
+  refine Integrable.mono' hpos.norm
+    (hadj.comp_aestronglyMeasurable hpos.aestronglyMeasurable) ?_
   filter_upwards [] with r
   change ‖(lChartPositionDerivative (I := I) S T a p u r).adjoint (1 : Real)‖ ≤
     ‖lChartPositionDerivative (I := I) S T a p u r‖

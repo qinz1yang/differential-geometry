@@ -1,5 +1,6 @@
 import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryLandingExitsV2bOBD
 import DifferentialGeometry.Geometry.Fibration.StageChainEdgeRankTwoEFE
+import DifferentialGeometry.Analysis.LinearAlgebra.Rank
 
 set_option autoImplicit false
 
@@ -30,22 +31,7 @@ theorem pair_surjective_of_rank_two {U X Y : Type*} [AddCommGroup U] [Module ℝ
     (L₁ : U →ₗ[ℝ] X) (L₂ : U →ₗ[ℝ] ℝ) (M : X →ₗ[ℝ] Y) (hX : Module.finrank ℝ X = 1)
     (h : Module.finrank ℝ (LinearMap.range (LinearMap.prod (M.comp L₁) L₂)) = 2) :
     Surjective fun v => (L₁ v, L₂ v) := by
-  have hcomp : LinearMap.prod (M.comp L₁) L₂ = (LinearMap.prodMap M LinearMap.id).comp
-      (LinearMap.prod L₁ L₂) := by
-    ext v <;> simp
-  rw [hcomp, LinearMap.range_comp] at h
-  have h1 := Submodule.finrank_map_le (LinearMap.prodMap M (LinearMap.id : ℝ →ₗ[ℝ] ℝ))
-    (LinearMap.range (LinearMap.prod L₁ L₂))
-  have h2 := Submodule.finrank_le (LinearMap.range (LinearMap.prod L₁ L₂))
-  rw [Module.finrank_prod, hX, Module.finrank_self] at h2
-  have h3 : LinearMap.range (LinearMap.prod L₁ L₂) = ⊤ :=
-    Submodule.eq_top_of_finrank_eq (by
-      rw [Module.finrank_prod, hX, Module.finrank_self]
-      omega)
-  intro p
-  have : p ∈ LinearMap.range (LinearMap.prod L₁ L₂) := by rw [h3]; trivial
-  obtain ⟨v, hv⟩ := this
-  exact ⟨v, hv⟩
+  exact DifferentialGeometry.Analysis.surjective_prod_of_finrank_range_prod_eq_two L₁ L₂ M hX h
 
 variable {K : ℕ} {A : ℝ → ℝ} {β : ℕ → ℝ}
   {βd εN Λ w Δ σs σc μ b s b' s' ε γc βc Lmax τ γ δ εr e T V vs ζ Λz θ : ℝ}
@@ -130,7 +116,7 @@ theorem BoundaryStageGeometry74b.edge_rank_two
   have hrank : Module.finrank ℝ (LinearMap.range (LinearMap.prod (M.comp L₁) L₂)) = 2 := by
     rw [← hlin]
     exact hrk
-  exact pair_surjective_of_rank_two L₁ L₂ M hX hrank
+  exact DifferentialGeometry.Analysis.surjective_prod_of_finrank_range_prod_eq_two L₁ L₂ M hX hrank
 
 end RankTwo
 

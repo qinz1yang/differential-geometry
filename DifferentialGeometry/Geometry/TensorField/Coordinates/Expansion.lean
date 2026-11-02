@@ -98,6 +98,21 @@ theorem tensor0S_apply_eq_sum
     exact basisTensor0S_apply (I := I) basis slots v
   rw [hb]
 
+omit [DecidableEq Idx] in
+theorem tensor0S_apply_eq_sum_toMatrix
+    (f : Module.Basis Idx 𝕜 (TangentSpace I x))
+    (e : Idx → TangentSpace I x) (T : Tensor0SSpace s I x)
+    (H : Fin s → Idx) :
+    T (fun p => e (H p)) =
+      ∑ J : Fin s → Idx,
+        (∏ p : Fin s, f.toMatrix e (J p) (H p)) * T (fun p => f (J p)) := by
+  classical
+  rw [tensor0S_apply_eq_sum (𝕜 := 𝕜) f T (fun p => e (H p))]
+  refine Finset.sum_congr rfl ?_
+  intro J _
+  rw [component0S_apply, mul_comm]
+  congr 1
+
 end Tensor0S
 
 end Tensor0SBundle

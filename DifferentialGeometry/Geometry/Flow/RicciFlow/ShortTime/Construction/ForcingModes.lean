@@ -30,6 +30,7 @@ import DifferentialGeometry.Geometry.Metric.Family.ChartCurvature.ManifoldSmooth
 import DifferentialGeometry.Geometry.Metric.Family.Regularity.Pair
 import DifferentialGeometry.Geometry.Metric.LieDerivative.Naturality
 import DifferentialGeometry.Geometry.Metric.Pullback.Evaluation.ChainRule
+import DifferentialGeometry.Analysis.Parabolic.MaximalRegularity.AbsolutelyContinuous
 
 open DifferentialGeometry.Geometry.Curvature
 
@@ -89,49 +90,9 @@ theorem permode_sum_hasderivat
       HasDerivAt (fun r => (timeH1.toFun u r : TensorHs (I := I) (M := M) g_bg 0 2 (a : ℝ)))
         (scaleLaplacianFun (I := I) (M := M) (u₂ s) +
           deTurckGeometricN (I := I) g_bg a (u₁ s)) s := by
-  classical
-  set RHS : ℝ → TensorHs (I := I) (M := M) g_bg 0 2 (a : ℝ) :=
-    fun s => scaleLaplacianFun (I := I) (M := M) (u₂ s) +
-      deTurckGeometricN (I := I) g_bg a (u₁ s) with hRHS_def
   intro s hs
-  obtain ⟨hs0, hsT⟩ := hs
-  have hsmem : s ∈ Set.Ioo (0 : ℝ) T := ⟨hs0, hsT⟩
-  have hTpos : (0 : ℝ) ≤ T := hs0.le.trans hsT.le
-  have h0mem : (0 : ℝ) ∈ Set.Icc (0 : ℝ) T := ⟨le_rfl, hTpos⟩
-  have hsIcc : s ∈ Set.Icc (0 : ℝ) T := ⟨hs0.le, hsT.le⟩
-  have hderiv_int : IntervalIntegrable (fun r => u.deriv r) volume 0 s :=
-    u.intervalIntegrable_deriv h0mem hsIcc
-  have hRHS_int : IntervalIntegrable RHS volume 0 s := by
-    have hsub : Set.uIoc (0 : ℝ) s ⊆ Set.Icc (0 : ℝ) T :=
-      (Set.uIoc_subset_uIcc).trans (Set.uIcc_subset_Icc h0mem hsIcc)
-    have hae := ae_restrict_of_ae_restrict_of_subset (μ := volume) hsub hderiv_ae
-    exact hderiv_int.congr_ae hae
-  have hRHS_at : ContinuousAt RHS s :=
-    hRHS_cont.continuousAt (isOpen_Ioo.mem_nhds hsmem)
-  have hRHS_meas : StronglyMeasurableAtFilter RHS (𝓝 s) volume :=
-    hRHS_cont.stronglyMeasurableAtFilter isOpen_Ioo s hsmem
-  have hftc_RHS : HasDerivAt (fun r => ∫ x in (0 : ℝ)..r, RHS x) (RHS s) s :=
-    intervalIntegral.integral_hasDerivAt_right hRHS_int hRHS_meas hRHS_at
-  have heq : (fun r => ∫ x in (0 : ℝ)..r, u.deriv x)
-      =ᶠ[nhds s] fun r => ∫ x in (0 : ℝ)..r, RHS x := by
-    filter_upwards [Ioo_mem_nhds hs0 hsT] with r hr
-    refine intervalIntegral.integral_congr_ae ?_
-    have hrIcc : r ∈ Set.Icc (0 : ℝ) T := ⟨hr.1.le, hr.2.le⟩
-    have hsub : Set.uIoc (0 : ℝ) r ⊆ Set.Icc (0 : ℝ) T :=
-      (Set.uIoc_subset_uIcc).trans (Set.uIcc_subset_Icc h0mem hrIcc)
-    have hae := ae_restrict_of_ae_restrict_of_subset (μ := volume) hsub hderiv_ae
-    rw [ae_restrict_iff' measurableSet_uIoc] at hae
-    filter_upwards [hae] with x hx hxmem
-    exact hx hxmem
-  have hftc_u : HasDerivAt (fun r => ∫ x in (0 : ℝ)..r, u.deriv x) (RHS s) s :=
-    hftc_RHS.congr_of_eventuallyEq heq
-  have hconst : HasDerivAt
-      (fun r => (timeH1.toFun u r : TensorHs (I := I) (M := M) g_bg 0 2 (a : ℝ)))
-      (RHS s) s := by
-    have h := hftc_u.const_add u.initial
-    refine h.congr_of_eventuallyEq ?_
-    filter_upwards with r
-    rw [timeH1.toFun_apply]
-  exact hconst
+  exact hasDerivAt_toFun_of_deriv_ae_eq_continuousOn (u := u)
+    (R := fun s => scaleLaplacianFun (I := I) (M := M) (u₂ s) +
+      deTurckGeometricN (I := I) g_bg a (u₁ s)) hRHS_cont hderiv_ae s hs
 
 end DifferentialGeometry.RicciFlow

@@ -66,6 +66,7 @@ import DifferentialGeometry.Geometry.Flow.RicciFlow.Preservation.Pinching.TraceF
 import DifferentialGeometry.Geometry.Flow.RicciFlow.Evolution.Curvature.Derivatives.Commutator.FirstTermBound
 import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.CanonicalNeighborhood.OrientedBadPointSelection
 import DifferentialGeometry.Geometry.Neck.FiniteHornGeometry
+import DifferentialGeometry.Geometry.Metric.Convergence.EndRayCompactBalls
 
 set_option autoImplicit false
 noncomputable section
@@ -114,74 +115,30 @@ theorem NormalizedSequence.basepoint_distance_and_compact_ball_on_affine_endRay
       ∀ s ∈ Ioo 0 ell,
         metricDistance Q.metric Q.basepoint (ray.point s) = L - s ∧
         ∀ r : ℝ, r < s → IsCompact (riemannianClosedBallOf Q.metric (ray.point s) r) := by
+  intro E ray hray huniform s hs
   let : ConnectedSpace Q.M := hconnected
   let : RiemannianBundle (fun x : Q.M => TangentSpace I3 x) := Q.riemBundle
   let : IsContinuousRiemannianBundle ThreeSpace (fun x : Q.M => TangentSpace I3 x) := Q.riemBundle_cont
   let : TopologicalSpace.MetrizableSpace Q.M := Manifold.metrizableSpace I3 Q.M
   let : T3Space Q.M := inferInstance
   let : MetricSpace Q.M := Geometry.Riemannian.HopfRinow.riemMetricSpace (I := I3)
-  intro E ray hray huniform s hs
-  have hell : 0 < ell := hray ▸ ray.length_pos
-  have hellL : ell ≤ L := le_of_tendsto_of_tendsto htail hlen
-    (Eventually.of_forall fun i => by linarith [(hstart i).1])
-  have hd : 0 < L - s := by linarith [hs.2]
-  obtain ⟨A, hdA, hAL⟩ := exists_between (show L - s < L by linarith [hs.1])
-  let b := fun i => start i + (length i - start i) * (ell - s) / ell
-  have hb : ∀ i, b i ∈ Icc 0 (length i) := by
-    intro i
-    have hpos : 0 ≤ (length i - start i) * (ell - s) / ell :=
-      div_nonneg (mul_nonneg (sub_nonneg.mpr (hstart i).2) (by linarith [hs.2])) hell.le
-    have hle : (length i - start i) * (ell - s) / ell ≤ length i - start i := by
-      apply (div_le_iff₀ hell).mpr
-      exact mul_le_mul_of_nonneg_left (by linarith [hs.1]) (sub_nonneg.mpr (hstart i).2)
-    dsimp only [b]
-    constructor <;> linarith [(hstart i).1]
-  have hbLim : Tendsto b atTop (𝓝 (L - s)) := by
-    have hstartLim := hlen.sub htail
-    simp only [sub_sub_cancel] at hstartLim
-    have hfrac := (htail.mul_const (ell - s)).div_const ell
-    have hfracEq : ell * (ell - s) / ell = ell - s := by field_simp
-    rw [hfracEq] at hfrac
-    have hh := hstartLim.add hfrac
-    have heq : L - ell + (ell - s) = L - s := by ring
-    simpa only [b, heq] using hh
-  have ht : ell - s ∈ Ico 0 ell := ⟨by linarith [hs.2], by linarith [hs.1]⟩
-  let t : Ico 0 ell := ⟨ell - s, ht⟩
-  have hq : Tendsto (fun i => (F.partialDiffeomorph i).symm (gamma i (b i))) atTop
-      (𝓝 (ray.point s)) := by
-    have hh := (huniform (ell - s) ht.2).tendsto_at
-      (show t ∈ {q : Ico 0 ell | (q : ℝ) ≤ ell - s} from by change ell-s≤ell-s; exact le_rfl)
-    simpa only [b, t, sub_sub_cancel] using hh
-  have hbase := F.basepoint_distance_eq_of_tendsto_inverse_segment C href (fun i => X.connected (chi i)) hd hdA
-    (hcapture A hAL) gamma length b hzero hsegment (Eventually.of_forall hb) hbLim (ray.point s) hq
-  refine ⟨hbase, ?_⟩
-  intro r hrs
-  by_cases hrneg : r < 0
-  · have heq : riemannianClosedBallOf Q.metric (ray.point s) r = {ray.point s} := by
-      ext x
-      change riemannianEDistOf Q.metric (ray.point s) x ≤ ENNReal.ofReal r ↔ x = ray.point s
-      rw [ENNReal.ofReal_eq_zero.mpr hrneg.le]
-      change edist (ray.point s) x ≤ 0 ↔ x = ray.point s
-      rw [le_zero_iff, edist_eq_zero]
-      exact eq_comm
-    rw [heq]
-    exact isCompact_singleton
-  have hr : 0 ≤ r := le_of_not_gt hrneg
-  obtain ⟨B, hB, hBL⟩ := exists_between (show L-s+r<L by linarith)
-  have hBpos : 0 < B := by linarith
-  have hcompact := F.isCompact_closedBall_of_compact_source_ball_capture C href hBpos
-    (show L-s+r<B from hB) (hcapture B hBL)
-  apply hcompact.of_isClosed_subset
-    (isClosed_le (Geometry.Riemannian.continuous_riemannianEDist Q.metric (ray.point s)) continuous_const)
-  intro x hx
-  have hbDist : riemannianEDistOf Q.metric Q.basepoint (ray.point s) = ENNReal.ofReal (L-s) := by
-    rw [← hbase, ENNReal.ofReal_toReal (riemannianEDistOf_ne_top Q.metric _ _)]
-  calc
-    riemannianEDistOf Q.metric Q.basepoint x ≤
-        riemannianEDistOf Q.metric Q.basepoint (ray.point s) + riemannianEDistOf Q.metric (ray.point s) x :=
-      riemannianEDistOf_triangle Q.metric _ _ _
-    _ ≤ ENNReal.ofReal (L-s) + ENNReal.ofReal r := by rw [hbDist]; exact add_le_add le_rfl hx
-    _ = ENNReal.ofReal (L-s+r) := (ENNReal.ofReal_add hd.le hr).symm
+  let ray' : DifferentialGeometry.Geometry.Metric.RiemannianLimit.LimitRay Q :=
+    { length := ell, length_pos := by rw [← hray]; exact ray.length_pos, point := ray.point }
+  have hray' : DifferentialGeometry.Geometry.Metric.RiemannianLimit.IsLimitRay
+      F gamma length start ray' ell := ⟨rfl, by
+    intro s hs
+    have ht : ell - s ∈ Ico 0 ell := ⟨by linarith [hs.2], by linarith [hs.1]⟩
+    have hh := (huniform (ell - s) (by linarith [hs.1])).tendsto_at
+      (show (⟨ell - s, ht⟩ : Ico 0 ell) ∈ {q : Ico 0 ell | (q : ℝ) ≤ ell - s} from by simp)
+    simpa only [ray', sub_sub_cancel] using hh⟩
+  have h := DifferentialGeometry.Geometry.Metric.RiemannianLimit.endRay_basepoint_distance_and_compact_ball
+    (X := X.toFlowSequence.atTime 0) (P := Q) F C href
+    (fun i => X.connected (chi i)) gamma length start ray' hstart hzero
+    (fun i s hs t ht => hsegment i s hs t ht)
+    hlen htail hray' (fun A hA => hcapture A hA) hs
+  refine ⟨?_, ?_⟩
+  · simpa only [metricDistance, ray'] using h.1
+  · simpa only [ray'] using h.2
 
 end DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHorn
 end

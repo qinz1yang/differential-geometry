@@ -1,8 +1,10 @@
 import Mathlib.Analysis.Calculus.MeanValue
 import Mathlib.Analysis.SpecialFunctions.Log.Deriv
 import DifferentialGeometry.Geometry.Metric.Comparison.DistanceScaling
+import DifferentialGeometry.Geometry.Curvature.Metric.Defs
 
 open Manifold Set
+open DifferentialGeometry.Geometry.Curvature
 open scoped ContDiff Manifold ENNReal
 
 namespace DifferentialGeometry
@@ -64,5 +66,79 @@ theorem riemannianEDistOf_le_exp_mul_of_abs_deriv_le
       (fun r hr => hderiv r hr z v) hs ht) x y
   rw [← Real.exp_half, show K * |s - t| / 2 = (K / 2) * |s - t| by ring] at h
   exact h
+
+private theorem le_exp_mul_of_hasDerivWithinAt_le
+    (f f' : ℝ → ℝ) {a b delta : ℝ} (hab : a ≤ b)
+    (hcont : ContinuousOn f (Icc a b))
+    (hderiv : ∀ q ∈ Ioo a b, HasDerivWithinAt f (f' q) (Ioo a b) q)
+    (hbound : ∀ q ∈ Ioo a b, f' q ≤ 2 * delta * f q) :
+    f b ≤ Real.exp (2 * delta * (b - a)) * f a := by
+  let F : ℝ → ℝ := fun s => Real.exp (-(2 * delta * (s - a))) * f s
+  let F' : ℝ → ℝ := fun s => Real.exp (-(2 * delta * (s - a))) *
+    (-(2 * delta) * f s + f' s)
+  have hexpcont : ContinuousOn (fun s : ℝ => Real.exp (-(2 * delta * (s - a)))) (Icc a b) := by
+    fun_prop
+  have hFcont : ContinuousOn F (Icc a b) := by
+    dsimp only [F]
+    exact hexpcont.mul hcont
+  have hFderiv : ∀ s ∈ interior (Icc a b), HasDerivWithinAt F (F' s) (interior (Icc a b)) s := by
+    intro s hs
+    rw [interior_Icc] at hs
+    have hexp : HasDerivAt (fun r : ℝ => Real.exp (-(2 * delta * (r - a))))
+        (Real.exp (-(2 * delta * (s - a))) * (-(2 * delta))) s := by
+      have h := (((hasDerivAt_id s).sub_const a).const_mul (2 * delta)).neg.exp
+      simpa only [id_eq, mul_one, Pi.neg_apply] using h
+    have hexp' : HasDerivWithinAt
+        (fun r : ℝ => Real.exp (-(2 * delta * (r - a))))
+        (Real.exp (-(2 * delta * (s - a))) * (-(2 * delta))) (Ioo a b) s :=
+      hexp.hasDerivWithinAt.mono (by intro x _; exact mem_univ x)
+    have hprod := hexp'.mul (hderiv s hs)
+    have hcoeff :
+        (Real.exp (-(2 * delta * (s - a))) * (-(2 * delta))) * f s +
+            Real.exp (-(2 * delta * (s - a))) * f' s =
+          Real.exp (-(2 * delta * (s - a))) *
+            (-(2 * delta) * f s + f' s) := by
+      ring
+    rw [hcoeff] at hprod
+    dsimp only [F, F']
+    rw [interior_Icc]
+    exact hprod
+  have hFnonpos : ∀ s ∈ interior (Icc a b), F' s ≤ 0 := by
+    intro s hs
+    rw [interior_Icc] at hs
+    dsimp only [F']
+    apply mul_nonpos_of_nonneg_of_nonpos (Real.exp_pos _).le
+    have := hbound s hs
+    linarith
+  have hanti : AntitoneOn F (Icc a b) :=
+    antitoneOn_of_hasDerivWithinAt_nonpos (convex_Icc a b) hFcont hFderiv hFnonpos
+  have hb := hanti ⟨le_rfl, hab⟩ ⟨hab, le_rfl⟩ hab
+  dsimp only [F] at hb
+  simp only [sub_self, mul_zero, neg_zero, Real.exp_zero, one_mul] at hb
+  calc
+    f b = Real.exp (2 * delta * (b - a)) *
+        (Real.exp (-(2 * delta * (b - a))) * f b) := by
+      rw [← mul_assoc, ← Real.exp_add, add_neg_cancel, Real.exp_zero, one_mul]
+    _ ≤ Real.exp (2 * delta * (b - a)) * f a :=
+      mul_le_mul_of_nonneg_left hb (Real.exp_pos _).le
+
+theorem inner_le_exp_mul_of_ricci_lower_bound
+    [FiniteDimensional ℝ E] [CompleteSpace E] [IsManifold I 1 M]
+    (g : ℝ → SmoothRiemannianMetric I M) {a b delta : ℝ}
+    (hab : a ≤ b)
+    (hpde : ∀ r ∈ Ioo a b, ∀ x : M, ∀ v w : TangentSpace I x,
+      HasDerivWithinAt (fun u => (g u).inner x v w)
+        ((-2 : ℝ) * metricRicciAt (g r) x (vec2 v w)) (Ioo a b) r)
+    (hRic : ∀ q ∈ Ioo a b, ∀ x : M, ∀ u : TangentSpace I x,
+      -delta * (g q).inner x u u ≤ metricRicciAt (g q) x (vec2 u u))
+    (x : M) (u : TangentSpace I x)
+    (hcont : ContinuousOn (fun s => (g s).inner x u u) (Icc a b)) :
+    (g b).inner x u u ≤ Real.exp (2 * delta * (b - a)) * (g a).inner x u u := by
+  refine le_exp_mul_of_hasDerivWithinAt_le (fun s => (g s).inner x u u)
+    (fun s => -2 * metricRicciAt (g s) x (vec2 u u)) hab hcont
+    (fun q hq => hpde q hq x u u) ?_
+  intro q hq
+  have hlow := hRic q hq x u
+  linarith
 
 end DifferentialGeometry

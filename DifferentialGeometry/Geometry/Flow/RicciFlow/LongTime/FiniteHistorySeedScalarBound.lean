@@ -3,6 +3,7 @@ import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.SeedScaleComparison
 import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.SurgerySupplies
 import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.IdentifiedHistoryPinching
 import DifferentialGeometry.Topology.ThreeManifold.EventData
+import DifferentialGeometry.Geometry.Curvature.ScalarThreshold
 
 set_option autoImplicit false
 noncomputable section
@@ -286,7 +287,7 @@ theorem exists_finite_history_low_base_scalar_bound
       have hseed4 : metricScalarAt (G.flow.base.metric t) p ≤ 4 * (r ^ 2)⁻¹ := by
         change G.flow.scalar t p ≤ 4 * (r ^ 2)⁻¹
         linarith
-      have hbound := scalar_le_of_threshold_points (G.flow.base.metric t) p
+      have hbound := metricScalarAt_le_max_of_threshold_points (G.flow.base.metric t) p
         (q := 4 * (r ^ 2)⁻¹) (K := B) (mul_pos hA hr) hseed4
         (fun y _hy hyQ z hz => by
           have hyQ' : Sl.flow.scalar t y = 4 * (r ^ 2)⁻¹ := hyQ

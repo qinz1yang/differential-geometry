@@ -2,6 +2,7 @@ import Mathlib
 import DifferentialGeometry.Geometry.Hyperbolic.Distance
 import DifferentialGeometry.Geometry.Hyperbolic.CuspThickDistanceVolume
 import DifferentialGeometry.Geometry.Hyperbolic.HeightWindow
+import DifferentialGeometry.Analysis.Calculus.LogGrowth
 
 set_option autoImplicit false
 noncomputable section
@@ -115,44 +116,17 @@ theorem matching_radius_gen (T : HyperbolicTruncation H) (x : H.Carrier) {ρ : �
       ENNReal.ofReal (4 * w) ≤ ballVolume H.metric y ρ →
       y ∈ riemannianBallOf H.metric x (1 / (2 * w)) := by
   obtain ⟨C₀, C₁, hC₀, hC₁, hmain⟩ := log_bound_gen T x hρ
-  set K : ℝ := 4 * (C₁ + 1) with hK
-  have hK0 : 0 < K := by rw [hK]; positivity
-  set u₀ : ℝ := 4 + 4 * (C₀ + C₁ * |Real.log K|) with hu₀
-  have hu₀4 : 4 ≤ u₀ := by
-    rw [hu₀]
-    have h1 : 0 ≤ C₁ * |Real.log K| := mul_nonneg hC₁ (abs_nonneg _)
-    linarith
-  refine ⟨1 / u₀, by positivity, fun w hw hwle y hth => ?_⟩
-  have hu : u₀ ≤ 1 / w := by
-    rw [le_div_iff₀ hw]
-    have := (le_div_iff₀ (by linarith : (0:ℝ) < u₀)).mp hwle
-    linarith
+  obtain ⟨w₀, hw₀, hineq⟩ :=
+    DifferentialGeometry.exists_pos_forall_add_mul_log_inv_lt_inv C₀ C₁ hC₀ hC₁
+  let w₁ : ℝ := min w₀ (1 / 4)
+  have hw₁ : 0 < w₁ := lt_min hw₀ (by norm_num)
+  have hw₁w₀ : w₁ ≤ w₀ := min_le_left _ _
+  refine ⟨w₁, hw₁, fun w hw hwle y hth => ?_⟩
   have hw4 : 4 * w ≤ 1 := by
-    have : w ≤ 1 / 4 := hwle.trans (by rw [div_le_div_iff₀ (by linarith) (by norm_num)]; linarith)
+    have : w ≤ 1 / 4 := hwle.trans (min_le_right _ _)
     linarith
   have hd := hmain (4 * w) (by positivity) hw4 y hth
-  set u : ℝ := 1 / w with hudef
-  have hu0 : 0 < u := by rw [hudef]; positivity
-  have hlog : Real.log (1 / (4 * w)) ≤ Real.log u :=
-    Real.log_le_log (by positivity)
-      (by rw [hudef]; rw [div_le_div_iff₀ (by positivity) hw]; linarith)
-  have hKl : Real.log u ≤ u / K - 1 + Real.log K := by
-    have := Real.log_le_sub_one_of_pos (div_pos hu0 hK0)
-    rw [Real.log_div hu0.ne' hK0.ne'] at this
-    linarith
-  have hC1K : C₁ / K ≤ 1 / 4 := by
-    rw [div_le_iff₀ hK0, hK]; nlinarith
-  have hkey : C₀ + C₁ * Real.log (1 / (4 * w)) < 1 / (2 * w) := by
-    have hlogK := le_abs_self (Real.log K)
-    have h1 : C₁ * Real.log (1 / (4 * w)) ≤ C₁ * (u / K - 1 + Real.log K) :=
-      mul_le_mul_of_nonneg_left (hlog.trans hKl) hC₁
-    have h2 : C₁ * (u / K) ≤ u / 4 := by
-      have : C₁ * (u / K) = (C₁ / K) * u := by ring
-      rw [this]; nlinarith
-    have h3 : C₁ * Real.log K ≤ C₁ * |Real.log K| := mul_le_mul_of_nonneg_left hlogK hC₁
-    have h4 : 1 / (2 * w) = u / 2 := by rw [hudef]; field_simp
-    rw [h4]
-    nlinarith
+  have hkey := hineq w hw (hwle.trans hw₁w₀)
   change riemannianEDistOf H.metric x y < ENNReal.ofReal (1 / (2 * w))
   exact lt_of_le_of_lt hd ((ENNReal.ofReal_lt_ofReal_iff (by positivity)).mpr hkey)
 

@@ -1,4 +1,5 @@
 import DifferentialGeometry.Geometry.Flow.RicciFlow.ShortTime.Construction.ForcingModes
+import DifferentialGeometry.Analysis.Parabolic.MaximalRegularity.AbsolutelyContinuous
 
 namespace DifferentialGeometry.RicciFlow
 
@@ -44,9 +45,12 @@ theorem deturck_interior_time_regularity
           deTurckGeometricN (I := I) g_bg a
             (tensorHsInclusion (I := I) (M := M) (g := g_bg) (r := 0) (s := 2)
               (show ((a : ℝ) + 1) ≤ (a : ℝ) + 2 by linarith) (u₂ s))) s := by
-  exact permode_sum_hasderivat (I := I) (M := M) g_bg a u u₂
-    (fun s => tensorHsInclusion (I := I) (M := M) (g := g_bg) (r := 0) (s := 2)
-      (show ((a : ℝ) + 1) ≤ (a : ℝ) + 2 by linarith) (u₂ s))
-    hderiv_ae hRHS_cont
+  intro s hs
+  exact hasDerivAt_toFun_of_deriv_ae_eq_continuousOn (u := u)
+    (R := fun s => scaleLaplacianFun (I := I) (M := M) (u₂ s) +
+      deTurckGeometricN (I := I) g_bg a
+        (tensorHsInclusion (I := I) (M := M) (g := g_bg) (r := 0) (s := 2)
+          (show ((a : ℝ) + 1) ≤ (a : ℝ) + 2 by linarith) (u₂ s)))
+    hRHS_cont hderiv_ae s hs
 
 end DifferentialGeometry.RicciFlow

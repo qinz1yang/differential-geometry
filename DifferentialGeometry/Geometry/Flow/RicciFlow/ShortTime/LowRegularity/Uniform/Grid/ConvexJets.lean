@@ -1,4 +1,6 @@
 import DifferentialGeometry.Geometry.Flow.RicciFlow.Compactness.Bounds.Uniform.Curvature.ActionZero
+import Mathlib.Analysis.Normed.Module.Convex
+import DifferentialGeometry.Geometry.Curvature.UniformActionBounds
 
 set_option autoImplicit false
 
@@ -64,20 +66,9 @@ theorem has_uniform_curvature_action_bounds
       (curvatureActionParameters (Module.finrank ℝ E) Λ Kb₀ Kb₁) := by
   refine ⟨?_⟩
   intro g hEq hjet
-  have hcomp : ∀ (x : M) (v : TangentSpace I x),
-      Λ⁻¹ * gBase.inner x v v ≤ g.inner x v v ∧
-        g.inner x v v ≤ Λ * gBase.inner x v v :=
-    fun x v => hEq.2 x (Set.mem_univ x) v
-  have hjet1 := hjet 1 (by norm_num)
-  have hjet2 := hjet 2 (by norm_num)
-  have hjet3 := hjet 3 (by norm_num)
-  constructor
-  · simpa only [curvatureActionParameters] using
-      (uniformCurvAction0_of (I := I) (M := M) gBase g hΛ
-        hKb₀_nonneg hKb₀ hKb₁_nonneg hKb₁ hcomp hjet1 hjet2 hjet3)
-  · simpa only [curvatureActionParameters] using
-      (uniformCurvAction3_of (I := I) (M := M) gBase g hΛ
-        hKb₀_nonneg hKb₀ hKb₁_nonneg hKb₁ hcomp hjet1 hjet2 hjet3)
+  simpa only [curvatureActionParameters] using
+    DifferentialGeometry.Geometry.Curvature.uniform_curvature_action_bounds
+      (I := I) (M := M) gBase hΛ hKb₀_nonneg hKb₀ hKb₁_nonneg hKb₁ g hEq hjet
 
 theorem exists_uniform_curvature_action_parameters
     (gBase : SmoothRiemannianMetric I M) {Λ : ℝ} (hΛ : 1 ≤ Λ) :
@@ -145,21 +136,26 @@ private theorem convex_hs_norm_le
       (convexPerturbation (I := I) g T T' s)‖ ≤ R := by
   have hs0 : (0 : ℝ) ≤ s := hs.1
   have h1ms : (0 : ℝ) ≤ 1 - s := by linarith [hs.2]
-  rw [show convexPerturbation (I := I) g T T' s =
-      (1 - s) • T' + s • T from rfl,
-    ccTensorToHs_add, ccTensorToHs_smul, ccTensorToHs_smul]
-  calc
-    ‖(1 - s) • ccTensorToHs (I := I) (M := M) g 2 q T' +
-        s • ccTensorToHs (I := I) (M := M) g 2 q T‖
-        ≤ ‖(1 - s) • ccTensorToHs (I := I) (M := M) g 2 q T'‖ +
-          ‖s • ccTensorToHs (I := I) (M := M) g 2 q T‖ := norm_add_le _ _
-    _ = (1 - s) * ‖ccTensorToHs (I := I) (M := M) g 2 q T'‖ +
+  have hconv :
+      ‖ccTensorToHs (I := I) (M := M) g 2 q
+        (convexPerturbation (I := I) g T T' s)‖ ≤
+        (1 - s) * ‖ccTensorToHs (I := I) (M := M) g 2 q T'‖ +
           s * ‖ccTensorToHs (I := I) (M := M) g 2 q T‖ := by
-        rw [norm_smul, norm_smul, Real.norm_eq_abs, Real.norm_eq_abs,
-          abs_of_nonneg h1ms, abs_of_nonneg hs0]
-    _ ≤ (1 - s) * R + s * R :=
-      add_le_add (mul_le_mul_of_nonneg_left hT' h1ms)
-        (mul_le_mul_of_nonneg_left hT hs0)
+    rw [show convexPerturbation (I := I) g T T' s =
+        (1 - s) • T' + s • T from rfl,
+      ccTensorToHs_add, ccTensorToHs_smul, ccTensorToHs_smul]
+    simpa only [smul_eq_mul] using
+      (convexOn_norm (convex_closedBall
+        (0 : _root_.DifferentialGeometry.Analysis.Parabolic.TensorHeatEquation.TensorHs
+          (I := I) (M := M) g 0 2 q) R)).2
+        (by simpa using hT') (by simpa using hT) h1ms hs0 (by ring)
+  calc
+    ‖ccTensorToHs (I := I) (M := M) g 2 q
+        (convexPerturbation (I := I) g T T' s)‖ ≤
+        (1 - s) * ‖ccTensorToHs (I := I) (M := M) g 2 q T'‖ +
+          s * ‖ccTensorToHs (I := I) (M := M) g 2 q T‖ := hconv
+    _ ≤ (1 - s) * R + s * R := by
+      gcongr
     _ = R := by ring
 
 theorem convex_h23_of_act

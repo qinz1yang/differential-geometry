@@ -2,6 +2,7 @@ import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.BallCompact
 import DifferentialGeometry.Geometry.Curvature.OuterTransferRadius
 import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Contract.NoncollapseLocalization
 import DifferentialGeometry.Geometry.Metric.NoncollapseLocalization
+import DifferentialGeometry.Geometry.Metric.Volume.UniformBallVolume
 
 set_option autoImplicit false
 
@@ -87,38 +88,11 @@ theorem exists_uniform_ball_volume (H : FiniteVolumeHyperbolicModel.{u}) (R : �
     ∃ v : ℝ, 0 < v ∧ ∀ y ∈ riemannianBallOf H.metric H.basepoint R,
       ENNReal.ofReal v ≤ DifferentialGeometry.Integral.Measure.riemannianVolumeMeasure (𝓡 3)
         H.Carrier H.metric (riemannianBallOf H.metric y ρ) := by
-  classical
-  have hopen : ∀ x : H.Carrier, IsOpen (riemannianBallOf H.metric x (ρ / 2)) := fun x =>
-    isOpen_riemannianBallOf H.metric x (ρ / 2)
-  have hself : ∀ x : H.Carrier, x ∈ riemannianBallOf H.metric x (ρ / 2) := fun x => by
-    change riemannianEDistOf H.metric x x < ENNReal.ofReal (ρ / 2)
-    rw [riemannianEDistOf_self]
-    exact ENNReal.ofReal_pos.mpr (by positivity)
-  have hK := isCompact_closedBall H R
-  obtain ⟨t, ht⟩ := hK.elim_finite_subcover (fun x : H.Carrier => riemannianBallOf H.metric x (ρ / 2))
-    hopen (fun x _ => mem_iUnion.mpr ⟨x, hself x⟩)
-  have : (DifferentialGeometry.Integral.Measure.riemannianVolumeMeasure (𝓡 3) H.Carrier
-      H.metric).IsOpenPosMeasure :=
-    DifferentialGeometry.Integral.Measure.riemannianVolumeMeasure_isOpenPosMeasure H.metric
-  obtain ⟨v, hv, hvt⟩ := exists_finset_lower
-    (fun x : H.Carrier => DifferentialGeometry.Integral.Measure.riemannianVolumeMeasure (𝓡 3)
-      H.Carrier H.metric (riemannianBallOf H.metric x (ρ / 2)))
-    (fun x => (hopen x).measure_pos _ ⟨x, hself x⟩) t
-  refine ⟨v, hv, fun y hy => ?_⟩
-  have hyK : y ∈ {x : H.Carrier | riemannianEDistOf H.metric H.basepoint x ≤ ENNReal.ofReal R} :=
-    (show riemannianEDistOf H.metric H.basepoint y ≤ ENNReal.ofReal R from (hy : riemannianEDistOf H.metric H.basepoint y < ENNReal.ofReal R).le)
-  obtain ⟨x, hxt, hyx⟩ := mem_iUnion₂.mp (ht hyK)
-  refine (hvt x hxt).trans (MeasureTheory.measure_mono fun z hz => ?_)
-  change riemannianEDistOf H.metric x y < ENNReal.ofReal (ρ / 2) at hyx
-  change riemannianEDistOf H.metric x z < ENNReal.ofReal (ρ / 2) at hz
-  change riemannianEDistOf H.metric y z < ENNReal.ofReal ρ
-  calc riemannianEDistOf H.metric y z
-      ≤ riemannianEDistOf H.metric y x + riemannianEDistOf H.metric x z :=
-        riemannianEDistOf_triangle H.metric y x z
-    _ < ENNReal.ofReal (ρ / 2) + ENNReal.ofReal (ρ / 2) := by
-        rw [riemannianEDistOf_comm H.metric y x]
-        exact ENNReal.add_lt_add hyx hz
-    _ = ENNReal.ofReal ρ := by
-        rw [← ENNReal.ofReal_add (by positivity) (by positivity)]; congr 1; ring
+  obtain ⟨v, hv, hvol⟩ :=
+    DifferentialGeometry.Geometry.Metric.exists_pos_le_ballVolume_of_isCompact H.metric
+      (isCompact_closedBall H R) hρ
+  refine ⟨v, hv, fun y hy => hvol y ?_⟩
+  change riemannianEDistOf H.metric H.basepoint y ≤ ENNReal.ofReal R
+  exact le_of_lt hy
 
 end DifferentialGeometry.RicciFlow.LongTime

@@ -223,7 +223,7 @@ theorem smoothToH1Compl_mem_laplacianDomainPow_two
   rw [show resolventL2 (I := I) (M := M) g
         (smoothToLp (I := I) (M := M) g v.oneSubLapClassical.oneSubLapClassical) =
       H1ComplToLp (I := I) (M := M) g
-        (resolvent (I := I) (M := M) g
+        (Laplacian.resolvent (I := I) (M := M) g
           (smoothToLp (I := I) (M := M) g v.oneSubLapClassical.oneSubLapClassical)) from rfl]
   rw [← smoothToH1Compl_eq_resolvent_oneSubLap (I := I) (M := M)
     v.oneSubLapClassical]

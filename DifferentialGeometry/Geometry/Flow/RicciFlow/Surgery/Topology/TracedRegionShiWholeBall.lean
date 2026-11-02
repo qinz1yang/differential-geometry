@@ -1,6 +1,7 @@
 import DifferentialGeometry.Geometry.Flow.RicciFlow.Estimates.Shi.Derivatives.WholeBallRecentring
 import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.TracedRegion
 import DifferentialGeometry.Topology.ThreeManifold.TracedRegionShiWholeBall
+import DifferentialGeometry.Geometry.Metric.Completeness
 
 set_option autoImplicit false
 
@@ -57,7 +58,9 @@ theorem A11b_shi_whole_ball_of_isTracedRegion (H : ObservedHistory.{u})
       _ < ENNReal.ofReal (2 * s) := (ENNReal.ofReal_lt_ofReal_iff (by linarith)).mpr (by linarith)
   have hcpt : IsCompact (riemannianClosedBallOf (S.base.metric t) qU (s / 2)) := by
     rw [hterminal]
-    exact isCompact_riemannianClosedBallOf_restrictOpen_of_subset _ U qU (s / 2) hsub
+    exact DifferentialGeometry.Geometry.Metric.isCompact_riemannianClosedBallOf_restrictOpen
+      _ U qU (s / 2)
+      (DifferentialGeometry.Geometry.Metric.isClosed_riemannianClosedBallOf _ _ _).isCompact hsub
   have hs2 : 0 < τ * s ^ 2 := by positivity
   have hlt : t.val - τ * s ^ 2 / 2 < t.val := by linarith
   have hK : 0 < C₀ / s ^ 2 := by positivity

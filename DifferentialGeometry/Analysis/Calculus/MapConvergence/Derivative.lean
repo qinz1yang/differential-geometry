@@ -313,7 +313,7 @@ theorem MapCInfConvergenceOnCompacts.sum {ι : Type*} {U : Set E} (s : Finset ι
     exact MapCInfConvergenceOnCompacts.add (h a) ih (fun k => hc a k) (hic a)
       (fun k => ContDiff.sum (fun i _ => hc i k)) (ContDiff.sum (fun i _ => hic i))
 
-theorem MapCPConvergenceOn.congr {U K : Set E} {p : ℕ}
+protected theorem MapCPConvergenceOn.congr {U K : Set E} {p : ℕ}
     {Φ Φ' : ℕ → E → F} {Φinf Φ'inf : E → F}
     (h : MapCPConvergenceOn K p Φ Φinf) (hU : IsOpen U) (hKU : K ⊆ U)
     (hΦ : ∀ k, Set.EqOn (Φ' k) (Φ k) U) (hΦinf : Set.EqOn Φ'inf Φinf U) :
@@ -331,7 +331,7 @@ theorem MapCPConvergenceOn.congr {U K : Set E} {p : ℕ}
   rw [hval]
   exact hk0 k hk r hr x hx
 
-theorem MapCInfConvergenceOnCompacts.congr {U : Set E} {Φ Φ' : ℕ → E → F} {Φinf Φ'inf : E → F}
+protected theorem MapCInfConvergenceOnCompacts.congr {U : Set E} {Φ Φ' : ℕ → E → F} {Φinf Φ'inf : E → F}
     (h : MapCInfConvergenceOnCompacts U Φ Φinf) (hU : IsOpen U)
     (hΦ : ∀ k, Set.EqOn (Φ' k) (Φ k) U) (hΦinf : Set.EqOn Φ'inf Φinf U) :
     MapCInfConvergenceOnCompacts U Φ' Φ'inf := by

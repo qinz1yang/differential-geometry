@@ -1,4 +1,5 @@
 import Mathlib
+import DifferentialGeometry.Analysis.LinearAlgebra.CoprodRange
 
 set_option autoImplicit false
 
@@ -14,27 +15,11 @@ variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimension
 theorem range_le_of_not_transverse (L K : ℂ →L[ℝ] E) (hd3 : Module.finrank ℝ E = 3)
     (hL : Function.Injective L) (hnot : ¬ Function.Surjective (L.coprod (-K))) :
     LinearMap.range K.toLinearMap ≤ LinearMap.range L.toLinearMap := by
-  let S := LinearMap.range (L.coprod (-K)).toLinearMap
-  have hLS : LinearMap.range L.toLinearMap ≤ S := by
-    rintro v ⟨w, rfl⟩
-    refine ⟨(w, 0), ?_⟩
-    simp
-  have hKS : LinearMap.range K.toLinearMap ≤ S := by
-    rintro v ⟨w, rfl⟩
-    refine ⟨(0, -w), ?_⟩
-    simp
-  have hSne : S ≠ ⊤ := fun h => hnot (LinearMap.range_eq_top.mp h)
-  have hSdim : Module.finrank ℝ S < 3 := by
-    have h := Submodule.finrank_lt_finrank_of_lt (lt_top_iff_ne_top.mpr hSne)
-    simpa only [finrank_top, hd3] using h
-  have hLdim : Module.finrank ℝ (LinearMap.range L.toLinearMap) = 2 := by
-    rw [LinearMap.finrank_range_of_inj hL]
-    rw [Module.finrank_eq_card_basis Complex.basisOneI, Fintype.card_fin]
-  have hEq : LinearMap.range L.toLinearMap = S :=
-    Submodule.eq_of_le_of_finrank_eq hLS (by
-      have hle := Submodule.finrank_mono hLS
-      omega)
-  exact hKS.trans hEq.ge
+  have hdim : Module.finrank ℝ E = Module.finrank ℝ ℂ + 1 := by
+    rw [hd3, Complex.finrank_real_complex]
+  refine LinearMap.range_le_of_not_surjective_coprod hdim hL ?_
+  change ¬ Function.Surjective ((L.toLinearMap).coprod (-(K.toLinearMap)))
+  exact hnot
 
 theorem fderiv_symm_fderiv {e : OpenPartialHomeomorph ℂ ℂ}
     (hei : ContDiffOn ℝ ∞ e.symm e.target) {z : ℂ} (hz : z ∈ e.source)

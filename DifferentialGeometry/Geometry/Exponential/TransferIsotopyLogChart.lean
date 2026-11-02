@@ -111,7 +111,14 @@ theorem cutoffLogBundle_zero (c : M) (χ : M → ℝ) (x : E) :
   unfold cutoffLogBundle
   have heq : logPair (I := I) c (x, 0) =
       ((extChartAt I c).symm x, (extChartAt I c).symm x) := by simp [logPair]
-  rw [heq, transferLog_zero]
+  rw [heq]
+  change (⟨(extChartAt I c).symm x,
+    χ ((extChartAt I c).symm x) •
+      (minimizingLog g hEnorm ((extChartAt I c).symm x, (extChartAt I c).symm x)).snd⟩ :
+        TangentBundle I M) =
+    (⟨(extChartAt I c).symm x,
+      (0 : TangentSpace I ((extChartAt I c).symm x))⟩ : TangentBundle I M)
+  rw [minimizingLog_self]
   simp only [smul_zero]
 
 theorem cutoffLogCoord_zero (c : M) (χ : M → ℝ) {x : E}

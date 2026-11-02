@@ -121,6 +121,7 @@ import Mathlib.Topology.Sheaves.EtaleSpace
 import Mathlib.Topology.UniformSpace.Ascoli
 import Mathlib.Topology.UniformSpace.Dini
 import Mathlib.Topology.UniformSpace.OfCompactT2
+import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.Topology.Manifold.TubeExcision
 
 set_option autoImplicit false
 
@@ -662,21 +663,51 @@ theorem exists_fibreExcisionCarrier_of_tube
       ∀ (t : Torus) (s : EuclideanHalfSpace 1), s.val 0 < 1 →
         ι (E.collar 0 (t, s)) =
           φ (ULift.up ((1 + s.val 0 / 2) • (t.1 : ℂ)), t.2) := by
-  let K := fibreExcisionCarrier φ hφ O
-  let ι : K.Carrier → M := Subtype.val
-  let E := fibreExcisionBoundary φ hφ O
-  refine ⟨K, ι, E, rfl, ?_, ?_, ?_, ?_, ?_, ?_⟩
-  · exact (fibreExcisionAtlas φ hφ).isSmoothEmbedding_subtype_val
-  · exact Subtype.range_coe
-  · exact fibreExcisionBoundary_exhausted φ hφ O
-  · exact (fibreExcisionAtlas φ hφ).mfderiv_subtypeVal_bijective
-  · intro x
-    refine ⟨(fibreExcisionAtlas φ hφ).inclusionDifferentialEquiv x, rfl, ?_⟩
-    exact (fibreExcisionAtlas φ hφ).orientation_map_inclusion O x
-  · intro t s hs
-    change (fibreExcisionCollarMap φ hφ (t, s)).val = _
-    rw [fibreExcisionCollarMap_val φ hφ hs]
-    rfl
+  let C : CompactCarrier.{u} :=
+    { kind := .closed, Carrier := M, orientation := O }
+  obtain ⟨K, ι, Γ, O', hk, hι, hr, hbij, hor, hΓs, hΓb, hΓ, hb, hd, hOs, hO, hOt⟩ :=
+    DifferentialGeometry.Topology.exists_compact_manifold_with_boundary_compl_image_tube_of_boundary
+      C φ hφ
+  let E : BoundaryTori K 1 :=
+    { collar := fun _ => Γ
+      source_eq := fun _ => hΓs
+      boundary_zero := fun _ t => hΓb t
+      disjoint := by
+        intro i j hij
+        exact absurd (Subsingleton.elim i j) hij }
+  have hzero : ∀ t : Torus, (t, halfZero) ∈ halfCollarSource := by
+    intro t
+    change (halfZero : EuclideanHalfSpace 1).val 0 < 1
+    norm_num [halfZero, halfSpacePoint]
+  have hbC : C.model.boundary C.Carrier = ∅ :=
+    ModelWithCorners.Boundaryless.boundary_eq_empty
+  have hEboundary : K.model.boundary K.Carrier = E.image := by
+    apply subset_antisymm
+    · intro x hx
+      have hxim : ι x ∈ Set.range (fun t : Torus => φ (ULift.up (t.1 : ℂ), t.2)) := by
+        have : ι x ∈ ι '' K.model.boundary K.Carrier := ⟨x, hx, rfl⟩
+        rwa [hb, hbC, Set.empty_union] at this
+      obtain ⟨t, ht⟩ := hxim
+      have hΓt : ι (Γ (t, halfZero)) =
+          φ (ULift.up (t.1 : ℂ), t.2) := by
+        simpa only [halfZero, halfPoint_val_zero, zero_div, add_zero, one_smul]
+          using hΓ (t, halfZero) (hzero t)
+      have hxΓ : x = Γ (t, halfZero) := by
+        apply hι.isEmbedding.injective
+        rw [← ht, hΓt]
+      rw [hxΓ]
+      change Γ (t, halfZero) ∈ ⋃ i : Fin 1, Set.range (E.torusMap i)
+      exact Set.mem_iUnion.mpr ⟨0, Set.mem_range_self t⟩
+    · intro x hx
+      change x ∈ ⋃ i : Fin 1, Set.range (E.torusMap i) at hx
+      obtain ⟨i, t, ht⟩ := Set.mem_iUnion.mp hx
+      rw [← ht]
+      exact hΓb t
+  refine ⟨K, ι, E, hk, hι, hr, hEboundary, hbij, hor, ?_⟩
+  intro t s hs
+  change ι (Γ (t, s)) = _
+  exact hΓ (t, s) hs
+
 
 theorem exists_regularFibreExcision
     (C : ConnectedClosedOrientedManifold.{u} 3)

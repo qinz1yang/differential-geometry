@@ -2,6 +2,9 @@ import Mathlib.Analysis.Convex.PathConnected
 import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition.FibrePlugSeparation
 import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.MoveSplitCappedSideModelFill
 import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.FillingProduct
+import Mathlib.Analysis.Normed.Module.Connected
+import Mathlib.LinearAlgebra.Complex.FiniteDimensional
+import DifferentialGeometry.Analysis.Convex.Connected
 
 set_option autoImplicit false
 
@@ -19,48 +22,14 @@ def fibrePlugPlanarSide (l : Fin 3) (t : Bool) : Set ℂ :=
 theorem fibrePlug_convex_exterior_connected (A : Set ℂ) (hA : Convex ℝ A)
     (c : ℂ) (r : ℝ) (hr : 0 < r) (hs : Metric.sphere c r ⊆ A) :
     IsConnected {x : ℂ | x ∈ A ∧ r ≤ ‖x - c‖} := by
-  let f : Circle → ℂ := fun t => c + r • (t : ℂ)
-  have hf : Continuous f := continuous_const.add
-    (contMDiff_circle_coe.continuous.const_smul r)
-  have hfs : range f ⊆ {x : ℂ | x ∈ A ∧ r ≤ ‖x - c‖} := by
-    rintro x ⟨t, rfl⟩
-    have he : ‖f t - c‖ = r := by
-      simp [f, Circle.norm_coe, abs_of_pos hr]
-    exact ⟨hs (mem_sphere_iff_norm.mpr he), he.ge⟩
-  refine ⟨⟨f 1, hfs ⟨1, rfl⟩⟩, isPreconnected_of_forall (f 1) ?_⟩
-  intro x hx
-  let t := unitOf (x - c)
-  let y := f t
-  have hy : y ∈ range f := ⟨t, rfl⟩
-  have hyA := (hfs hy).1
-  have hrad : x = c + ‖x - c‖ • (t : ℂ) := by
-    calc
-      x = c + (x - c) := by abel
-      _ = c + ‖x - c‖ • (t : ℂ) :=
-        congrArg (fun v : ℂ => c + v) (norm_smul_unitOf (x - c)).symm
-  have hseg : segment ℝ x y ⊆ {z : ℂ | z ∈ A ∧ r ≤ ‖z - c‖} := by
-    intro z hz
-    refine ⟨hA.segment_subset hx.1 hyA hz, ?_⟩
-    rcases hz with ⟨a, b, ha, hb, hab, rfl⟩
-    have he : a • x + b • y - c =
-        (a * ‖x - c‖ + b * r) • (t : ℂ) := by
-      calc
-        a • x + b • y - c =
-            (a + b) • c + (a * ‖x - c‖ + b * r) • (t : ℂ) - c := by
-          nth_rw 1 [hrad]
-          change a • (c + ‖x - c‖ • (t : ℂ)) +
-            b • (c + r • (t : ℂ)) - c = _
-          module
-        _ = (a * ‖x - c‖ + b * r) • (t : ℂ) := by
-          rw [hab, one_smul]
-          abel
-    have hm : r ≤ a * ‖x - c‖ + b * r := by nlinarith [hx.2]
-    rw [he, norm_smul, Circle.norm_coe, mul_one, Real.norm_of_nonneg (by linarith)]
-    exact hm
-  refine ⟨range f ∪ segment ℝ x y, union_subset hfs hseg,
-    Or.inl ⟨1, rfl⟩, Or.inr (left_mem_segment ℝ x y), ?_⟩
-  exact (isPreconnected_range hf).union y hy (right_mem_segment ℝ x y)
-    (convex_segment x y).isPreconnected
+  have hsphere : IsPathConnected (Metric.sphere c r) :=
+    isPathConnected_sphere (x := c) (r := r)
+      (by rw [Complex.rank_real_complex]; norm_num) hr.le
+  have h := Convex.isConnected_sdiff_ball
+    (A := A) hA (c := c) (r := r) hr hsphere hs
+  convert h using 1
+  ext x
+  simp [Metric.mem_ball, dist_eq_norm]
 
 theorem fibrePlugPlanarSide_zero_false_eq :
     fibrePlugPlanarSide 0 false =
@@ -103,14 +72,20 @@ theorem fibrePlugPlanarSide_zero_false_connected :
     simp only [Complex.neg_re, Complex.sub_re, Complex.ofReal_re] at hb
     rw [sub_add_cancel, he, hc] at hn
     exact ⟨by linarith, by linarith⟩
-  have h := fibrePlug_convex_exterior_connected A hA (((3 / 2 : ℝ) : ℂ))
-    (1 / 2) (by norm_num) hs
+  let c : ℂ := ((3 / 2 : ℝ) : ℂ)
+  have hset : {z : ℂ | ‖z‖ ≤ 3 ∧ 0 < z.re ∧ 1 / 2 ≤ ‖z - c‖} =
+      A \ Metric.ball c (1 / 2) := by
+    ext z
+    simp only [A, c, mem_ofPred_eq, mem_sdiff, Metric.mem_ball, not_lt, dist_eq_norm]
+    tauto
+  have hsphere : IsPathConnected (Metric.sphere c (1 / 2)) :=
+    isPathConnected_sphere (x := c) (r := 1 / 2)
+      (by rw [Complex.rank_real_complex]; norm_num) (by norm_num)
+  have h := Convex.isConnected_sdiff_ball
+    (A := A) hA (c := c) (r := 1 / 2) (by norm_num) hsphere hs
   rw [fibrePlugPlanarSide_zero_false_eq]
-  convert h using 1
-  ext z
-  change (_ ∧ _ ∧ _) ↔ ((_ ∧ _) ∧ _)
-  exact and_assoc.symm
-
+  rw [hset]
+  exact h
 
 theorem fibrePlugPlanarSide_zero_true_eq :
     fibrePlugPlanarSide 0 true = Neg.neg '' fibrePlugPlanarSide 0 false := by
@@ -288,8 +263,21 @@ theorem fibrePlugInnerChartSide_central_eq (t : Bool) :
 theorem fibrePlugInnerChartSide_central_connected (t : Bool) :
     IsConnected (fibrePlugInnerChartSide t ∩ {w : ℂ | |w.im| ≤ 1 / 2}) := by
   rw [fibrePlugInnerChartSide_central_eq]
-  exact fibrePlug_convex_exterior_connected _ (fibrePlugInnerCentral_convex t) _ _
-    (by cases t <;> norm_num) (fibrePlugInnerCentral_sphere t)
+  let c : ℂ := ((if t then -(12 / 35) else 2 / 9 : ℝ) : ℂ)
+  let r : ℝ := if t then 2 / 35 else 4 / 9
+  have hset : {w : ℂ | w ∈ fibrePlugInnerCentral t ∧ r ≤ ‖w - c‖} =
+      fibrePlugInnerCentral t \ Metric.ball c r := by
+    ext w
+    simp only [c, r, mem_ofPred_eq, mem_sdiff, Metric.mem_ball, not_lt, dist_eq_norm]
+  have hsphere : IsPathConnected (Metric.sphere c r) :=
+    isPathConnected_sphere (x := c) (r := r)
+      (by rw [Complex.rank_real_complex]; norm_num) (by cases t <;> norm_num [r])
+  have h := Convex.isConnected_sdiff_ball
+    (A := fibrePlugInnerCentral t) (fibrePlugInnerCentral_convex t) (c := c) (r := r)
+    (by cases t <;> norm_num [r]) hsphere
+    (by simpa only [c, r] using fibrePlugInnerCentral_sphere t)
+  rw [hset]
+  exact h
 
 def fibrePlugInnerArc (t : Bool) (Y : ℝ) : ℂ :=
   ⟨-sgnR t * Real.sqrt (4 - Y ^ 2), Y⟩

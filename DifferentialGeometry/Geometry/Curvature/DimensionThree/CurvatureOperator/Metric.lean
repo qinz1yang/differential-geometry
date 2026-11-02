@@ -247,6 +247,17 @@ lemma sum_eq_four_mul_sum_bivectorIndex3
             (bivectorIndex3 q).1 (bivectorIndex3 q).2
 
 omit [IsManifold I 1 M] [IsManifold I 2 M] in
+private lemma sum_filter_pairs_fin3
+    (F : Fin 3 × Fin 3 → ℝ) :
+    (∑ p ∈ Finset.univ.filter (fun p : Fin 3 × Fin 3 => p.1 < p.2), F p) =
+      ∑ i : Fin 3, F (bivectorIndex3 i) := by
+  have hfilter : (Finset.univ.filter (fun p : Fin 3 × Fin 3 => p.1 < p.2) :
+      Finset (Fin 3 × Fin 3)) = ({(0, 1), (0, 2), (1, 2)} : Finset (Fin 3 × Fin 3)) := by
+    decide
+  rw [hfilter]
+  simp [bivectorIndex3, Fin.sum_univ_succ]
+
+omit [IsManifold I 1 M] [IsManifold I 2 M] in
 theorem inner0S_algebraic_eq_four_mul_operatorInner
     (g : SmoothRiemannianMetric I M) (x : M)
     (basis : Module.Basis (Fin 3) Real (TangentSpace I x))
@@ -257,187 +268,12 @@ theorem inner0S_algebraic_eq_four_mul_operatorInner
       4 * (∑ p : Fin 3, ∑ q : Fin 3,
         curvatureOperatorMatrixAt (I := I) x basis A p q *
           curvatureOperatorMatrixAt (I := I) x basis B p q) := by
-  classical
-  have hinv : MetricInverseInBasis (I := I) g x basis
-      (identityInvMetric (Idx := Fin 3)) := by
+  have horth' : ∀ i j : Fin 3,
+      g.inner x (basis i) (basis j) = if i = j then (1 : ℝ) else 0 := by
     intro i j
-    constructor <;> simp [identityInvMetric, diagonalInvMetric,
-      show g.inner x (basis i) (basis j) = if i = j then 1 else 0 by
-        simpa [OrthonormalBasisAt, delta3] using horth i j]
-  have hcoord := inner0S_eq_coord (I := I) g x 4 basis
-    (identityInvMetric (Idx := Fin 3)) hinv
-    (A : Tensor04At (I := I) (M := M) x) (B : Tensor04At (I := I) (M := M) x)
-  rw [hcoord]
-  change (∑ I0 : Fin 4 → Fin 3, ∑ J0 : Fin 4 → Fin 3,
-      (∏ a : Fin 4, identityInvMetric (Idx := Fin 3) (I0 a) (J0 a)) *
-        tensor0SComponent (I := I) (A : Tensor04At (I := I) (M := M) x)
-          (fun i : Fin 3 => basis i) I0 *
-        tensor0SComponent (I := I) (B : Tensor04At (I := I) (M := M) x)
-          (fun i : Fin 3 => basis i) J0) =
-    4 * (∑ p : Fin 3, ∑ q : Fin 3,
-      tensor04StandardAt (I := I) (M := M) (A : Tensor04At (I := I) (M := M) x)
-        (basis (bivectorIndex3 p).1) (basis (bivectorIndex3 p).2)
-        (basis (bivectorIndex3 q).2) (basis (bivectorIndex3 q).1) *
-      tensor04StandardAt (I := I) (M := M) (B : Tensor04At (I := I) (M := M) x)
-        (basis (bivectorIndex3 p).1) (basis (bivectorIndex3 p).2)
-        (basis (bivectorIndex3 q).2) (basis (bivectorIndex3 q).1))
-  have hcollapse : (∑ I0 : Fin 4 → Fin 3, ∑ J0 : Fin 4 → Fin 3,
-      (∏ a : Fin 4, identityInvMetric (Idx := Fin 3) (I0 a) (J0 a)) *
-        tensor0SComponent (I := I) (A : Tensor04At (I := I) (M := M) x)
-          (fun i : Fin 3 => basis i) I0 *
-        tensor0SComponent (I := I) (B : Tensor04At (I := I) (M := M) x)
-          (fun i : Fin 3 => basis i) J0) =
-      ∑ I0 : Fin 4 → Fin 3,
-        tensor0SComponent (I := I) (A : Tensor04At (I := I) (M := M) x)
-            (fun i : Fin 3 => basis i) I0 *
-          tensor0SComponent (I := I) (B : Tensor04At (I := I) (M := M) x)
-            (fun i : Fin 3 => basis i) I0 := by
-    refine Finset.sum_congr rfl ?_
-    intro I0 hI0
-    have hJ : (∑ J0 : Fin 4 → Fin 3,
-        (∏ a : Fin 4, identityInvMetric (Idx := Fin 3) (I0 a) (J0 a)) *
-          tensor0SComponent (I := I) (B : Tensor04At (I := I) (M := M) x)
-            (fun i : Fin 3 => basis i) J0) =
-        tensor0SComponent (I := I) (B : Tensor04At (I := I) (M := M) x)
-          (fun i : Fin 3 => basis i) I0 := by
-      have hprod : ∀ J0 : Fin 4 → Fin 3,
-          (∏ a : Fin 4, identityInvMetric (Idx := Fin 3) (I0 a) (J0 a)) =
-            if J0 = I0 then (1 : Real) else 0 := by
-        intro J0
-        by_cases h : J0 = I0
-        · subst J0
-          simp
-        · have hne : ∃ a : Fin 4, J0 a ≠ I0 a := by
-            by_contra hne
-            exact h (by
-              funext a
-              by_contra ha
-              exact hne ⟨a, ha⟩)
-          rcases hne with ⟨a, ha⟩
-          have hzero : (∏ b : Fin 4, identityInvMetric (Idx := Fin 3) (I0 b) (J0 b)) = 0 := by
-            exact Finset.prod_eq_zero (Finset.mem_univ a) (by
-              rw [identityInvMetric, diagonalInvMetric_eq_zero_of_ne (Ne.symm ha)])
-          simp [h, hzero]
-      calc
-        (∑ J0 : Fin 4 → Fin 3,
-            (∏ a : Fin 4, identityInvMetric (Idx := Fin 3) (I0 a) (J0 a)) *
-              tensor0SComponent (I := I) (B : Tensor04At (I := I) (M := M) x)
-                (fun i : Fin 3 => basis i) J0)
-            = (∑ J0 : Fin 4 → Fin 3,
-                (if J0 = I0 then (1 : Real) else 0) *
-                  tensor0SComponent (I := I) (B : Tensor04At (I := I) (M := M) x)
-                    (fun i : Fin 3 => basis i) J0) := by
-              refine Finset.sum_congr rfl ?_
-              intro J0 hJ0
-              rw [hprod J0]
-        _ = tensor0SComponent (I := I) (B : Tensor04At (I := I) (M := M) x)
-              (fun i : Fin 3 => basis i) I0 := by
-              simp
-    calc
-      (∑ J0 : Fin 4 → Fin 3,
-          (∏ a : Fin 4, identityInvMetric (Idx := Fin 3) (I0 a) (J0 a)) *
-            tensor0SComponent (I := I) (A : Tensor04At (I := I) (M := M) x)
-              (fun i : Fin 3 => basis i) I0 *
-            tensor0SComponent (I := I) (B : Tensor04At (I := I) (M := M) x)
-              (fun i : Fin 3 => basis i) J0)
-          = tensor0SComponent (I := I) (A : Tensor04At (I := I) (M := M) x)
-              (fun i : Fin 3 => basis i) I0 *
-              (∑ J0 : Fin 4 → Fin 3,
-                (∏ a : Fin 4, identityInvMetric (Idx := Fin 3) (I0 a) (J0 a)) *
-                  tensor0SComponent (I := I) (B : Tensor04At (I := I) (M := M) x)
-                    (fun i : Fin 3 => basis i) J0) := by
-            simp [Finset.mul_sum, mul_left_comm, mul_comm]
-      _ = tensor0SComponent (I := I) (A : Tensor04At (I := I) (M := M) x)
-            (fun i : Fin 3 => basis i) I0 *
-          tensor0SComponent (I := I) (B : Tensor04At (I := I) (M := M) x)
-            (fun i : Fin 3 => basis i) I0 := by
-            rw [hJ]
-  rw [hcollapse]
-  have htuple := sum_tuple_eq_sum_slots
-    (fun I0 : Fin 4 → Fin 3 =>
-      tensor0SComponent (I := I) (A : Tensor04At (I := I) (M := M) x)
-          (fun i : Fin 3 => basis i) I0 *
-        tensor0SComponent (I := I) (B : Tensor04At (I := I) (M := M) x)
-          (fun i : Fin 3 => basis i) I0)
-  rw [htuple]
-  have hA1 := mem_algebraicCurvatureTensorSubmodule_iff_symmetries.mp A.2
-  have hB1 := mem_algebraicCurvatureTensorSubmodule_iff_symmetries.mp B.2
-  let X : Fin 3 → Fin 3 → Fin 3 → Fin 3 → Real :=
-    fun i j k l =>
-      tensor04StandardAt (I := I) (M := M) (A : Tensor04At (I := I) (M := M) x)
-          (basis i) (basis j) (basis k) (basis l) *
-        tensor04StandardAt (I := I) (M := M) (B : Tensor04At (I := I) (M := M) x)
-          (basis i) (basis j) (basis k) (basis l)
-  have hX : (∑ i : Fin 3, ∑ j : Fin 3, ∑ k : Fin 3, ∑ l : Fin 3,
-      tensor0SComponent (I := I) (A : Tensor04At (I := I) (M := M) x)
-          (fun m : Fin 3 => basis m) (slots4 i j k l) *
-        tensor0SComponent (I := I) (B : Tensor04At (I := I) (M := M) x)
-          (fun m : Fin 3 => basis m) (slots4 i j k l)) =
-      ∑ i : Fin 3, ∑ j : Fin 3, ∑ k : Fin 3, ∑ l : Fin 3, X i j k l := by
-    refine Finset.sum_congr rfl ?_
-    intro i hi
-    refine Finset.sum_congr rfl ?_
-    intro j hj
-    refine Finset.sum_congr rfl ?_
-    intro k hk
-    refine Finset.sum_congr rfl ?_
-    intro l hl
-    unfold X
-    rw [show tensor0SComponent (I := I) (A : Tensor04At (I := I) (M := M) x)
-          (fun m : Fin 3 => basis m) (slots4 i j k l) =
-        tensor04StandardAt (I := I) (M := M) (A : Tensor04At (I := I) (M := M) x)
-          (basis i) (basis j) (basis k) (basis l) from by
-        simp only [tensor0SComponent_apply, DifferentialGeometry.Geometry.Curvature.tensor04StandardAt_apply]
-        congr 1
-        funext a
-        fin_cases a <;> simp [slots4, vec4]]
-    rw [show tensor0SComponent (I := I) (B : Tensor04At (I := I) (M := M) x)
-          (fun m : Fin 3 => basis m) (slots4 i j k l) =
-        tensor04StandardAt (I := I) (M := M) (B : Tensor04At (I := I) (M := M) x)
-          (basis i) (basis j) (basis k) (basis l) from by
-        simp only [tensor0SComponent_apply, DifferentialGeometry.Geometry.Curvature.tensor04StandardAt_apply]
-        congr 1
-        funext a
-        fin_cases a <;> simp [slots4, vec4]]
-  rw [hX]
-  have hmain := sum_eq_four_mul_sum_bivectorIndex3 X
-    (by
-      intro i j k l
-      have h1 := hA1.1 (basis i) (basis j) (basis k) (basis l)
-      have h2 := hB1.1 (basis i) (basis j) (basis k) (basis l)
-      unfold X
-      rw [h1, h2]
-      ring)
-    (by
-      intro i j k l
-      have h1 := hA1.2.1 (basis i) (basis j) (basis k) (basis l)
-      have h2 := hB1.2.1 (basis i) (basis j) (basis k) (basis l)
-      unfold X
-      rw [h1, h2]
-      ring)
-    (by
-      intro i j k l
-      have h1 := hA1.1 (basis i) (basis i) (basis k) (basis l)
-      have h2 := hB1.1 (basis i) (basis i) (basis k) (basis l)
-      have hA0 : tensor04StandardAt (I := I) (M := M) (A : Tensor04At (I := I) (M := M) x)
-          (basis i) (basis i) (basis k) (basis l) = 0 := by linarith
-      have hB0 : tensor04StandardAt (I := I) (M := M) (B : Tensor04At (I := I) (M := M) x)
-          (basis i) (basis i) (basis k) (basis l) = 0 := by linarith
-      unfold X
-      rw [hA0, hB0]
-      ring)
-    (by
-      intro i j k l
-      have h1 := hA1.2.1 (basis i) (basis j) (basis k) (basis k)
-      have h2 := hB1.2.1 (basis i) (basis j) (basis k) (basis k)
-      have hA0 : tensor04StandardAt (I := I) (M := M) (A : Tensor04At (I := I) (M := M) x)
-          (basis i) (basis j) (basis k) (basis k) = 0 := by linarith
-      have hB0 : tensor04StandardAt (I := I) (M := M) (B : Tensor04At (I := I) (M := M) x)
-          (basis i) (basis j) (basis k) (basis k) = 0 := by linarith
-      unfold X
-      rw [hA0, hB0]
-      ring)
-  rw [hmain]
+    simpa [OrthonormalBasisAt, delta3] using horth i j
+  rw [inner0S_algebraic_eq_four_mul_bivectorInner (n := 3) g x basis horth' A B]
+  congr 1
 
 private lemma matrixInner_eq_sum
     (M N : Matrix (Fin 3) (Fin 3) ℝ) :

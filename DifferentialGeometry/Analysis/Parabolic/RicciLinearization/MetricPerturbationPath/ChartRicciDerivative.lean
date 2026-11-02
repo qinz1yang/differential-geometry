@@ -1,5 +1,7 @@
 import DifferentialGeometry.Analysis.Calculus.TimeJet.Commutation
 import DifferentialGeometry.Analysis.Parabolic.RicciLinearization.MetricPerturbationPath.Basic
+import DifferentialGeometry.Analysis.Calculus.MixedDerivative
+import DifferentialGeometry.Analysis.Calculus.MatrixRiccati
 
 open DifferentialGeometry.Geometry.Curvature
 open DifferentialGeometry.Geometry.Connection
@@ -8,7 +10,7 @@ open DifferentialGeometry.Geometry.Operator
 noncomputable section
 
 open Set Function MeasureTheory Bundle
-open scoped Topology Manifold BigOperators ContDiff
+open scoped Topology Manifold BigOperators ContDiff Matrix.Norms.Operator
 
 namespace DifferentialGeometry
 namespace RicciFlow.DeTurck
@@ -35,9 +37,7 @@ lemma hasDerivAt_partialDeriv_comm
     HasDerivAt
       (fun s => DifferentialGeometry.Tensor.Coordinates.partialDeriv (E := E) p (fun y => Φ (s, y)) y₀)
       (DifferentialGeometry.Tensor.Coordinates.partialDeriv (E := E) p (fun y => deriv (fun s => Φ (s, y)) s₀) y₀) s₀ := by
-  unfold DifferentialGeometry.Tensor.Coordinates.partialDeriv
-  exact DifferentialGeometry.Analysis.fderiv_deriv_hasDerivAt_comm Φ s₀ y₀
-    (DifferentialGeometry.Tensor.Coordinates.chartModelBasis E p) hΦ
+  exact DifferentialGeometry.Analysis.hasDerivAt_partialDeriv_comm_of_contDiffAt Φ p s₀ y₀ hΦ
 
 def realizedGramDeriv (g₀ : SmoothRiemannianMetric I M)
     (T T' : SmoothCcTensor g₀ 0 2)
@@ -147,87 +147,11 @@ theorem hasDerivAt_metricPerturbationPath_chartInvGramOnE (g₀ : SmoothRiemanni
           chartInvGramOnE (I := I) (metricPerturbationPath (I := I) g₀ T T' hδ hδ' s₀) x k p y *
             realizedGramDeriv (I := I) g₀ T T' hδ_lt hδ hδ'_lt hδ' x p q y *
             chartInvGramOnE (I := I) (metricPerturbationPath (I := I) g₀ T T' hδ hδ' s₀) x q l y)) s₀ := by
-  classical
-  set gs : SmoothRiemannianMetric I M := metricPerturbationPath (I := I) g₀ T T' hδ hδ' s₀ with hgs
-  have hSopen : IsOpen (metricPerturbationPathDomain (δ := δ) (δ' := δ')) := metricPerturbationPathDomain_isOpen
-  have hsub : (fun s : ℝ => chartInvGramOnE (I := I) (metricPerturbationPath (I := I) g₀ T T' hδ hδ' s) x k l
-    y)
-      =ᶠ[nhds s₀] (fun s : ℝ => chartInvGramOnE (I := I) gs x k l y +
-        (∑ q : Fin (Module.finrank ℝ E), ∑ p : Fin (Module.finrank ℝ E),
-          chartInvGramOnE (I := I) (metricPerturbationPath (I := I) g₀ T T' hδ hδ' s) x k p y *
-            (chartGramOnE (I := I) gs x p q y -
-              chartGramOnE (I := I) (metricPerturbationPath (I := I) g₀ T T' hδ hδ' s) x p q y) *
-            chartInvGramOnE (I := I) gs x q l y)) := by
-    filter_upwards [hSopen.mem_nhds hs₀] with s _
-    have := invGramOnE_sub_eq (I := I) (metricPerturbationPath (I := I) g₀ T T' hδ hδ' s) gs x k l hy
-    linarith [this]
-  refine HasDerivAt.congr_of_eventuallyEq ?_ hsub
-  have hconst : HasDerivAt (fun _ : ℝ => chartInvGramOnE (I := I) gs x k l y) 0 s₀ :=
-    hasDerivAt_const s₀ _
-  have hgram : ∀ p q : Fin (Module.finrank ℝ E),
-      HasDerivAt
-        (fun s : ℝ => chartGramOnE (I := I) gs x p q y -
-          chartGramOnE (I := I) (metricPerturbationPath (I := I) g₀ T T' hδ hδ' s) x p q y)
-        (-(realizedGramDeriv (I := I) g₀ T T' hδ_lt hδ hδ'_lt hδ' x p q y)) s₀ := by
-    intro p q
-    have hconstg : HasDerivAt (fun _ : ℝ => chartGramOnE (I := I) gs x p q y) 0 s₀ :=
-      hasDerivAt_const s₀ _
-    have hg := hasDerivAt_metricPerturbationPath_chartGramOnE (I := I) g₀ T T' hδ_lt hδ hδ'_lt hδ' x p q y hs₀
-    have hfun :
-        (fun s : ℝ => chartGramOnE (I := I) gs x p q y -
-          chartGramOnE (I := I) (metricPerturbationPath (I := I) g₀ T T' hδ hδ' s) x p q y) =
-          (fun _ : ℝ => chartGramOnE (I := I) gs x p q y) -
-            fun s : ℝ => chartGramOnE (I := I)
-              (metricPerturbationPath (I := I) g₀ T T' hδ hδ' s) x p q y := by
-      rfl
-    rw [hfun, show -(realizedGramDeriv (I := I) g₀ T T' hδ_lt hδ hδ'_lt hδ' x p q y) =
-      0 - realizedGramDeriv (I := I) g₀ T T' hδ_lt hδ hδ'_lt hδ' x p q y by ring]
-    exact hconstg.sub hg
-  have hsum : HasDerivAt
-      (fun s : ℝ => ∑ q : Fin (Module.finrank ℝ E), ∑ p : Fin (Module.finrank ℝ E),
-          chartInvGramOnE (I := I) (metricPerturbationPath (I := I) g₀ T T' hδ hδ' s) x k p y *
-            (chartGramOnE (I := I) gs x p q y -
-              chartGramOnE (I := I) (metricPerturbationPath (I := I) g₀ T T' hδ hδ' s) x p q y) *
-            chartInvGramOnE (I := I) gs x q l y)
-      (-(∑ q : Fin (Module.finrank ℝ E), ∑ p : Fin (Module.finrank ℝ E),
-          chartInvGramOnE (I := I) gs x k p y *
-            realizedGramDeriv (I := I) g₀ T T' hδ_lt hδ hδ'_lt hδ' x p q y *
-            chartInvGramOnE (I := I) gs x q l y)) s₀ := by
-    rw [show (-(∑ q : Fin (Module.finrank ℝ E), ∑ p : Fin (Module.finrank ℝ E),
-            chartInvGramOnE (I := I) gs x k p y *
-              realizedGramDeriv (I := I) g₀ T T' hδ_lt hδ hδ'_lt hδ' x p q y *
-              chartInvGramOnE (I := I) gs x q l y)) =
-          (∑ q : Fin (Module.finrank ℝ E), ∑ p : Fin (Module.finrank ℝ E),
-            chartInvGramOnE (I := I) gs x k p y *
-              (-(realizedGramDeriv (I := I) g₀ T T' hδ_lt hδ hδ'_lt hδ' x p q y)) *
-              chartInvGramOnE (I := I) gs x q l y) from by
-      rw [← Finset.sum_neg_distrib]
-      refine Finset.sum_congr rfl (fun q _ => ?_)
-      rw [← Finset.sum_neg_distrib]
-      refine Finset.sum_congr rfl (fun p _ => ?_)
-      ring]
-    refine HasDerivAt.fun_sum (fun q _ => ?_)
-    refine HasDerivAt.fun_sum (fun p _ => ?_)
-    have hA_diff : DifferentiableAt ℝ
-        (fun s : ℝ => chartInvGramOnE (I := I)
-          (metricPerturbationPath (I := I) g₀ T T' hδ hδ' s) x k p y) s₀ :=
-      s_differentiableAt_metricPerturbationPath_chartInvGramOnE (I := I) g₀ T T' hδ hδ' x k p hy
-        hs₀
-    have hAB : HasDerivAt (fun s : ℝ =>
-          chartInvGramOnE (I := I) (metricPerturbationPath (I := I) g₀ T T' hδ hδ' s) x k p y *
-            (chartGramOnE (I := I) gs x p q y -
-              chartGramOnE (I := I) (metricPerturbationPath (I := I) g₀ T T' hδ hδ' s) x p q y))
-        (chartInvGramOnE (I := I) gs x k p y *
-          (-(realizedGramDeriv (I := I) g₀ T T' hδ_lt hδ hδ'_lt hδ' x p q y))) s₀ := by
-      have hmul := hA_diff.hasDerivAt.mul (hgram p q)
-      refine hmul.congr_deriv ?_
-      simp only [hgs, sub_self, mul_zero, zero_add, mul_neg]
-    have hABC := hAB.mul_const (chartInvGramOnE (I := I) gs x q l y)
-    refine hABC.congr_deriv ?_
-    ring
-  have hfinal := hconst.add hsum
-  rw [zero_add] at hfinal
-  exact hfinal
+  exact DifferentialGeometry.RicciFlow.DeTurck.DeTurckLinearization.hasDerivAt_chartInvGramOnE_of_hasDerivAt
+    (I := I) (gfam := metricPerturbationPath (I := I) g₀ T T' hδ hδ')
+    (α := x) (f := realizedGramDeriv (I := I) g₀ T T' hδ_lt hδ hδ'_lt hδ' x) (s₀ := s₀)
+    (fun p q z hz => hasDerivAt_metricPerturbationPath_chartGramOnE (I := I) g₀ T T' hδ_lt hδ hδ'_lt hδ'
+      x p q z hs₀) k l hy
 
 omit [CompactSpace M] in
 omit [NeZero (Module.finrank ℝ E)] [I.Boundaryless] [SigmaCompactSpace M] in
@@ -318,20 +242,16 @@ theorem hasDerivAt_metricPerturbationPath_chartChristoffel (g₀ : SmoothRiemann
                 (realizedGramDeriv (I := I) g₀ T T' hδ_lt hδ hδ'_lt hδ' x l i) y -
               DifferentialGeometry.Tensor.Coordinates.partialDeriv (E := E) l
                 (realizedGramDeriv (I := I) g₀ T T' hδ_lt hδ hδ'_lt hδ' x i j) y))) s₀ := by
-  classical
-  have heq : (fun s : ℝ =>
-        chartChristoffel (I := I) (metricPerturbationPath (I := I) g₀ T T' hδ hδ' s) x i j k y) =
-      (fun s : ℝ => (1 / 2 : ℝ) * ∑ l : Fin (Module.finrank ℝ E),
-        chartInvGramOnE (I := I) (metricPerturbationPath (I := I) g₀ T T' hδ hδ' s) x k l y *
-          chartChristoffelBracket (I := I) (metricPerturbationPath (I := I) g₀ T T' hδ hδ' s) x i j l y) := by
-    funext s; rw [chartChristoffel_eq_sum_invGramOnE_chartChristoffelBracket]
-  rw [heq]
-  refine HasDerivAt.const_mul (1 / 2 : ℝ) ?_
-  refine HasDerivAt.fun_sum (fun l _ => ?_)
-  have hG := hasDerivAt_metricPerturbationPath_chartInvGramOnE (I := I) g₀ T T' hδ_lt hδ hδ'_lt hδ' x k l hy
-    hs₀
-  have hbr := hasDerivAt_metricPerturbationPath_chartChristoffelBracket (I := I) g₀ T T' hδ_lt hδ hδ'_lt hδ' x i j l hy hs₀
-  exact hG.mul hbr
+  have hG := metricPerturbationPath_chartGramFamilyJointSmoothOn (I := I) g₀ T T' hδ hδ' x
+  have h := DifferentialGeometry.PDE.DeTurck.DeTurckLinearization.hasDerivAt_chartChristoffel
+    (I := I) (metricPerturbationPath (I := I) g₀ T T' hδ hδ') x
+    (realizedGramDeriv (I := I) g₀ T T' hδ_lt hδ hδ'_lt hδ' x) s₀
+    (fun p q z hz => hasDerivAt_metricPerturbationPath_chartGramOnE (I := I) g₀ T T' hδ_lt hδ hδ'_lt hδ'
+      x p q z hs₀)
+    (fun p q z hz => hG p q hs₀ hz) i j k hy
+  convert h using 1
+  rw [Finset.sum_add_distrib, mul_add]
+  ring
 
 omit [CompactSpace M] in
 omit [NeZero (Module.finrank ℝ E)] [I.Boundaryless] in

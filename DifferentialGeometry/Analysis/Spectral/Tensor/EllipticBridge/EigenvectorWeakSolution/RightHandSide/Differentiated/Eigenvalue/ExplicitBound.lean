@@ -1,6 +1,7 @@
 import DifferentialGeometry.Analysis.Spectral.Tensor.EllipticBridge.EigenvectorWeakSolution.RightHandSide.Differentiated.Eigenvalue.FiniteOrderBound
 import DifferentialGeometry.Analysis.Sobolev.Euclidean.Multiplication.MultiplyQuantK
 import DifferentialGeometry.Analysis.Spectral.Tensor.EllipticBridge.EigenvectorWeakSolution.RightHandSide.Chart.Sobolev.EnergyBound
+import DifferentialGeometry.Analysis.Estimates.WeightedSums
 
 open DifferentialGeometry.Analysis.Spectral
 open DifferentialGeometry.Analysis.Estimates (sum_le_of_le_ofReal_mul)
@@ -40,6 +41,17 @@ private local instance : MeasurableSpace M := borel M
 private local instance : BorelSpace M := ⟨rfl⟩
 
 local notation "EuclN" => EuclideanSpace ℝ (Fin (Module.finrank ℝ E))
+
+private lemma rhsZeroAggregate_sum_const_le
+    {ι : Type*} (t : Finset ι) (f : ι → ℝ≥0∞) (C : ℝ) (R : ℝ≥0∞)
+    (hC : 0 ≤ C) (hf : ∀ a ∈ t, f a ≤ ENNReal.ofReal C * R) :
+    (∑ a ∈ t, f a) ≤ ENNReal.ofReal ((t.card : ℝ) * C) * R := by
+  classical
+  have h := DifferentialGeometry.Analysis.Estimates.finset_sum_le_of_le_ofReal_mul_pow_inv
+    (μ := 1) (by norm_num) le_rfl
+    (fun a : {a // a ∈ t} => f a.1) (fun _ => C) (fun _ => 0) R
+    (fun _ => hC) (fun a => by simpa using hf a.1 a.2)
+  simpa [Finset.sum_attach, Finset.sum_const, nsmul_eq_mul] using h
 
 open DifferentialGeometry.Analysis.Spectral in
 omit [CompleteSpace E] in
@@ -161,7 +173,7 @@ private lemma rhsZeroAggregate_le_at_target
         ∑ Q, resolventNorm (K + 1) β' Q) ≤
       ENNReal.ofReal (((transportChartCenters (I := I) (M := M) β).card : ℝ) * Cqtot) *
         Rhs_effective :=
-    sum_le_ofReal_card_mul (transportChartCenters (I := I) (M := M) β)
+    rhsZeroAggregate_sum_const_le (transportChartCenters (I := I) (M := M) β)
       (fun β' => ∑ Q, resolventNorm (K + 1) β' Q) Cqtot Rhs_effective hCqtot_nn
       (fun β' _ => h_high β')
   have h_high_both (β : M) :
@@ -203,7 +215,7 @@ private lemma rhsZeroAggregate_le_at_target
   have hS3 :
       (∑ β ∈ transportChartCenters (I := I) (M := M) α,
         ∑ Q, resolventNorm K β Q) ≤ ENNReal.ofReal Clow_α * Rhs_effective := by
-    exact (sum_le_ofReal_card_mul (transportChartCenters (I := I) (M := M) α)
+    exact (rhsZeroAggregate_sum_const_le (transportChartCenters (I := I) (M := M) α)
       (fun β => ∑ Q, resolventNorm K β Q)
       ((Fintype.card (TensorCompIdx (E := E) r s) : ℝ) * H.lowResolventConstant K)
       Rhs_effective (mul_nonneg (Nat.cast_nonneg _) (H.lowResolventConstant_nonneg K))

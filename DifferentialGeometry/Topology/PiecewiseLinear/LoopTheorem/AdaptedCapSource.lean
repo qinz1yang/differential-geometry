@@ -4,6 +4,7 @@ Released under Apache 2.0 license as described in the file LICENSE.
 Authors: DifferentialGeometry contributors
 -/
 import DifferentialGeometry.Topology.PiecewiseLinear.DiskBoundaryCollar
+import DifferentialGeometry.Topology.Compactness.UniformTube
 
 open Set Topology
 
@@ -13,29 +14,8 @@ theorem exists_pos_forall_prod_Icc_mem_of_isCompact {X Y : Type*} [TopologicalSp
     [TopologicalSpace Y] {K : Set X} (hK : IsCompact K) {f : X × ℝ → Y}
     (hf : ContinuousOn f (K ×ˢ Icc (-1 : ℝ) 1)) {O : Set Y} (hO : IsOpen O)
     (h0 : ∀ x ∈ K, f (x, 0) ∈ O) :
-    ∃ s : ℝ, 0 < s ∧ s ≤ 1 ∧ ∀ x ∈ K, ∀ t ∈ Icc (-s) s, f (x, t) ∈ O := by
-  obtain ⟨G, hG, hGeq⟩ := continuousOn_iff'.mp hf O hO
-  have hK0 : K ×ˢ ({0} : Set ℝ) ⊆ G := by
-    rintro ⟨x, t⟩ ⟨hx, ht⟩
-    have ht0 : t = 0 := ht
-    subst ht0
-    have hmem : (x, (0 : ℝ)) ∈ f ⁻¹' O ∩ K ×ˢ Icc (-1 : ℝ) 1 :=
-      ⟨h0 x hx, hx, by norm_num, by norm_num⟩
-    rw [hGeq] at hmem
-    exact hmem.1
-  obtain ⟨u, v, -, hv, hKu, h0v, huv⟩ :=
-    generalized_tube_lemma hK isCompact_singleton hG hK0
-  obtain ⟨ε, hε, hball⟩ := Metric.mem_nhds_iff.mp (hv.mem_nhds (h0v (mem_singleton 0)))
-  refine ⟨min (ε / 2) 1, lt_min (half_pos hε) one_pos, min_le_right _ _, fun x hx t ht => ?_⟩
-  have hle₁ := min_le_left (ε / 2) 1
-  have hle₂ := min_le_right (ε / 2) 1
-  have htε : t ∈ Metric.ball (0 : ℝ) ε := by
-    rw [Metric.mem_ball, Real.dist_eq, sub_zero, abs_lt]
-    constructor <;> linarith [ht.1, ht.2]
-  have hmem : (x, t) ∈ G ∩ K ×ˢ Icc (-1 : ℝ) 1 :=
-    ⟨huv ⟨hKu hx, hball htε⟩, hx, by linarith [ht.1], by linarith [ht.2]⟩
-  rw [← hGeq] at hmem
-  exact hmem.1
+    ∃ s : ℝ, 0 < s ∧ s ≤ 1 ∧ ∀ x ∈ K, ∀ t ∈ Icc (-s) s, f (x, t) ∈ O :=
+  DifferentialGeometry.Topology.exists_pos_forall_prod_Icc_mem_of_isCompact hK hf hO h0
 
 theorem isPLBall_union_image_outerCollar {E C : Set (EuclideanSpace ℝ (Fin 2))}
     {ρ : EuclideanSpace ℝ (Fin 2) × ℝ → EuclideanSpace ℝ (Fin 2)} (hE : IsPLBall 2 E)

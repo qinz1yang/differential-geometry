@@ -19,7 +19,7 @@ theorem add_sub_add_sub_eq_sub_sub {A : Type*} [AddCommGroup A] (a b c d : A) :
     (a - d) + (b - c) = (b - d) - (c - a) := by
   abel
 
-theorem sub_eq_sub_add_sub {A : Type*} [AddCommGroup A] (a b c : A) :
+protected theorem sub_eq_sub_add_sub {A : Type*} [AddCommGroup A] (a b c : A) :
     a - c = (b - c) + (a - b) := by
   exact (sub_add_sub_cancel a b c).symm.trans (add_comm (a - b) (b - c))
 
@@ -434,7 +434,7 @@ noncomputable def PartialDiffeomorphMetricApproximationBounds.transForward
         = δ₀ x + δ₁ x := by
       simp only [hδ₀def, hδ₁def, ContMDiffSection.coe_sub, Pi.sub_apply]
       rw [h3]
-      exact sub_eq_sub_add_sub _ _ _
+      exact CheegerGromovCompactness.sub_eq_sub_add_sub _ _ _
     unfold metricTensorErrorNorm
     rw [hval]
     obtain ⟨basis, hON⟩ :=

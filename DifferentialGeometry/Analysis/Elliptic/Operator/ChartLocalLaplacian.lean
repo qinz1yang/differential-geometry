@@ -3,6 +3,7 @@ import Mathlib.Analysis.Calculus.FDeriv.Basic
 import Mathlib.Topology.Algebra.Support
 import DifferentialGeometry.Analysis.Elliptic.MetricExtension
 import DifferentialGeometry.Geometry.Operator.Laplacian.Basic
+import DifferentialGeometry.Analysis.Calculus.ContDiff.Support
 
 open DifferentialGeometry.Geometry.Operator
 
@@ -178,57 +179,16 @@ lemma chartPullback_contDiffOn_chartTargetEuclid
   intro y hy
   exact chartPullback_eq_compose_on_chartTargetEuclid (I := I) α f hy
 
-omit [FiniteDimensional ℝ E] [NeZero (Module.finrank ℝ E)] in
-private lemma contDiff_of_smooth_on_open_zero_outside
-    {U : Set EuclN} (hU : IsOpen U) {K : Set EuclN} (hK : IsClosed K)
-    (hKU : K ⊆ U) {f : EuclN → ℝ}
-    (hf_smooth : ContDiffOn ℝ ∞ f U)
-    (hf_zero : ∀ y, y ∉ K → f y = 0) :
-    ContDiff ℝ ∞ f := by
-  rw [contDiff_iff_contDiffAt]
-  intro y
-  by_cases hy : y ∈ U
-  · exact (hf_smooth.contDiffWithinAt hy).contDiffAt (hU.mem_nhds hy)
-  · have hyK : y ∉ K := fun h => hy (hKU h)
-    have hKc_open : IsOpen Kᶜ := hK.isOpen_compl
-    have hf_zero_on : Kᶜ ∈ 𝓝 y := hKc_open.mem_nhds hyK
-    have hzero_at : ContDiffAt ℝ ∞ (fun _ : EuclN => (0 : ℝ)) y :=
-      contDiff_const.contDiffAt
-    refine hzero_at.congr_of_eventuallyEq ?_
-    filter_upwards [hf_zero_on] with z hz
-    exact hf_zero z hz
-
 omit [NeZero (Module.finrank ℝ E)] in
 lemma chartPullback_contDiff [I.Boundaryless]
     (α : M) {f : M → ℝ} (hf : ContMDiff I 𝓘(ℝ, ℝ) ∞ f)
     (hf_cs : HasCompactSupport f)
     (hf_support : tsupport f ⊆ (chartAt H α).source) :
-    ContDiff ℝ ∞ (chartPullback (I := I) α f) := by
-  refine contDiff_of_smooth_on_open_zero_outside
-    (U := chartTargetEuclid (I := I) (M := M) α)
+    ContDiff ℝ ∞ (chartPullback (I := I) α f) :=
+  ContDiffOn.contDiff_of_tsupport_subset
+    (chartPullback_contDiffOn_chartTargetEuclid (I := I) α hf)
     (chartTargetEuclid_isOpen (I := I) (M := M) α)
-    (K := euclideanChartImageOfTsupport (I := I) (M := M) α f)
-    (euclideanChartImageOfTsupport_isClosed (I := I) (M := M) α hf_cs hf_support)
-    (euclideanChartImageOfTsupport_subset_chartTargetEuclid (I := I) (M := M) α hf_support)
-    ?_ ?_
-  · exact chartPullback_contDiffOn_chartTargetEuclid (I := I) α hf
-  · intro y hy
-    by_cases hyT : y ∈ chartTargetEuclid (I := I) (M := M) α
-    · rw [chartPullback_apply_of_mem (I := I) α f hyT]
-      by_contra hne
-      have hsymm_support : (extChartAt I α).symm ((toEuclidean (E := E)).symm y)
-          ∈ tsupport f := subset_tsupport _ hne
-      refine hy ?_
-      refine ⟨(extChartAt I α) ((extChartAt I α).symm
-          ((toEuclidean (E := E)).symm y)), ?_, ?_⟩
-      · exact ⟨_, hsymm_support, rfl⟩
-      · rcases hyT with ⟨z, hz_target, hz_eq⟩
-        have h1 : (extChartAt I α) ((extChartAt I α).symm z) = z :=
-          (extChartAt I α).right_inv hz_target
-        have hsymm_eq : (toEuclidean (E := E)).symm y = z := by
-          rw [← hz_eq]; simp
-        rw [hsymm_eq, h1, hz_eq]
-    · exact chartPullback_apply_of_notMem (I := I) α f hyT
+    (chartPullback_tsupport_subset_chartTargetEuclid (I := I) α hf_cs hf_support)
 
 def negDensityLaplacianPullback [I.Boundaryless]
     (g : SmoothRiemannianMetric I M) {f : M → ℝ}

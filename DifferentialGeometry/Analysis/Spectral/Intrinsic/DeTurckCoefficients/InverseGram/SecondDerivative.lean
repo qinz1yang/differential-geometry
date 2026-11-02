@@ -2,6 +2,7 @@ import Mathlib.Analysis.Calculus.DerivativeTest
 import Mathlib.Analysis.Calculus.FDeriv.ContinuousMultilinearMap
 import Mathlib.Tactic
 import DifferentialGeometry.Analysis.Spectral.Intrinsic.DeTurckCoefficients.InverseGram.Perturbation
+import DifferentialGeometry.Analysis.Calculus.ProductPerturbation
 
 open DifferentialGeometry.Geometry.Operator
 
@@ -83,34 +84,78 @@ private lemma abs_prod5_lip
     (he : |e₁ - e₂| ≤ J) :
     |a₁ * b₁ * c₁ * d₁ * e₁ - a₂ * b₂ * c₂ * d₂ * e₂| ≤
       (3 * C * M_b ^ 2 * Q ^ 2 + 2 * M_b ^ 3 * Q) * J := by
-  have hsplit :
-      a₁ * b₁ * c₁ * d₁ * e₁ - a₂ * b₂ * c₂ * d₂ * e₂ =
-        (a₁ - a₂) * b₁ * c₁ * d₁ * e₁ +
-          (a₂ * (b₁ - b₂) * c₁ * d₁ * e₁ +
-            (a₂ * b₂ * (c₁ - c₂) * d₁ * e₁ +
-              (a₂ * b₂ * c₂ * (d₁ - d₂) * e₁ +
-                a₂ * b₂ * c₂ * d₂ * (e₁ - e₂)))) := by
-    ring
-  rw [hsplit]
+  have h := DifferentialGeometry.Analysis.Calculus.abs_prod_sub_prod_le
+    (a := ![a₁, b₁, c₁, d₁, e₁]) (b := ![a₂, b₂, c₂, d₂, e₂])
+    (A := ![M_b, M_b, M_b, Q, |e₂| + 1]) (B := ![|a₁| + 1, M_b, M_b, Q, Q])
+    (C := ![C, C, C, 1, 1]) (J := J)
+    (by
+      intro i
+      fin_cases i
+      · simpa using hM
+      · simpa using hM
+      · simpa using hM
+      · simpa using hQ
+      · have : (0 : ℝ) ≤ |e₂| + 1 := by linarith [abs_nonneg e₂]
+        simpa using this)
+    (by
+      intro i
+      fin_cases i
+      · have : (0 : ℝ) ≤ |a₁| + 1 := by linarith [abs_nonneg a₁]
+        simpa using this
+      · simpa using hM
+      · simpa using hM
+      · simpa using hQ
+      · simpa using hQ)
+    (by
+      intro i
+      fin_cases i
+      · simpa using hC
+      · simpa using hC
+      · simpa using hC
+      · norm_num
+      · norm_num)
+    hJ
+    (by
+      intro i
+      fin_cases i
+      · simp
+      · simpa using hb₁
+      · simpa using hc₁
+      · simpa using hd₁
+      · simpa using he₁)
+    (by
+      intro i
+      fin_cases i
+      · simpa using ha₂
+      · simpa using hb₂
+      · simpa using hc₂
+      · simpa using hd₂
+      · simp)
+    (by
+      intro i
+      fin_cases i
+      · simpa using ha
+      · simpa using hb
+      · simpa using hc
+      · simpa using hd
+      · simpa using he)
   calc
-    |_ + (_ + (_ + (_ + _)))| ≤
-        |_| + (|_| + (|_| + (|_| + |_|))) := by
-      refine (abs_add_le _ _).trans (add_le_add le_rfl ?_)
-      refine (abs_add_le _ _).trans (add_le_add le_rfl ?_)
-      refine (abs_add_le _ _).trans (add_le_add le_rfl ?_)
-      exact abs_add_le _ _
-    _ = |a₁ - a₂| * |b₁| * |c₁| * |d₁| * |e₁| +
-          (|a₂| * |b₁ - b₂| * |c₁| * |d₁| * |e₁| +
-            (|a₂| * |b₂| * |c₁ - c₂| * |d₁| * |e₁| +
-              (|a₂| * |b₂| * |c₂| * |d₁ - d₂| * |e₁| +
-                |a₂| * |b₂| * |c₂| * |d₂| * |e₁ - e₂|))) := by
-      simp only [abs_mul]
-    _ ≤ (C * J) * M_b * M_b * Q * Q +
-          (M_b * (C * J) * M_b * Q * Q +
-            (M_b * M_b * (C * J) * Q * Q +
-              (M_b * M_b * M_b * J * Q + M_b * M_b * M_b * Q * J))) := by
-      gcongr
-    _ = (3 * C * M_b ^ 2 * Q ^ 2 + 2 * M_b ^ 3 * Q) * J := by ring
+    |a₁ * b₁ * c₁ * d₁ * e₁ - a₂ * b₂ * c₂ * d₂ * e₂|
+        = |∏ i : Fin 5, ![a₁, b₁, c₁, d₁, e₁] i - ∏ i : Fin 5, ![a₂, b₂, c₂, d₂, e₂] i| := by
+            simp [Fin.prod_univ_five]
+    _ ≤ (∑ i : Fin 5, ![C, C, C, 1, 1] i *
+          (∏ j ∈ Finset.univ.filter (· < i), ![M_b, M_b, M_b, Q, |e₂| + 1] j) *
+          (∏ j ∈ Finset.univ.filter (i < ·), ![|a₁| + 1, M_b, M_b, Q, Q] j)) * J := h
+    _ = (3 * C * M_b ^ 2 * Q ^ 2 + 2 * M_b ^ 3 * Q) * J := by
+      have hsum : (∑ i : Fin 5, ![C, C, C, 1, 1] i *
+          (∏ j ∈ Finset.univ.filter (· < i), ![M_b, M_b, M_b, Q, |e₂| + 1] j) *
+          (∏ j ∈ Finset.univ.filter (i < ·), ![|a₁| + 1, M_b, M_b, Q, Q] j)) =
+          3 * C * M_b ^ 2 * Q ^ 2 + 2 * M_b ^ 3 * Q := by
+        repeat rw [Fin.sum_univ_succ]
+        simp only [Fin.prod_univ_five, Finset.prod_filter]
+        norm_num
+        ring
+      rw [hsum]
 
 private lemma abs_prod3_lip
     {a₁ a₂ b₁ b₂ c₁ c₂ M_b Q C J : ℝ}
@@ -122,20 +167,66 @@ private lemma abs_prod3_lip
     (hc : |c₁ - c₂| ≤ J) :
     |a₁ * b₁ * c₁ - a₂ * b₂ * c₂| ≤
       (2 * C * M_b * Q + M_b ^ 2) * J := by
-  have hsplit : a₁ * b₁ * c₁ - a₂ * b₂ * c₂ =
-      (a₁ - a₂) * b₁ * c₁ +
-        (a₂ * (b₁ - b₂) * c₁ + a₂ * b₂ * (c₁ - c₂)) := by
-    ring
-  rw [hsplit]
+  have h := DifferentialGeometry.Analysis.Calculus.abs_prod_sub_prod_le
+    (a := ![a₁, b₁, c₁]) (b := ![a₂, b₂, c₂])
+    (A := ![M_b, M_b, |c₂| + 1]) (B := ![|a₁| + 1, M_b, Q])
+    (C := ![C, C, 1]) (J := J)
+    (by
+      intro i
+      fin_cases i
+      · simpa using hM
+      · simpa using hM
+      · have : (0 : ℝ) ≤ |c₂| + 1 := by positivity
+        simpa using this)
+    (by
+      intro i
+      fin_cases i
+      · have : (0 : ℝ) ≤ |a₁| + 1 := by linarith [abs_nonneg a₁]
+        simpa using this
+      · simpa using hM
+      · simpa using (le_trans (abs_nonneg _) hc₁))
+    (by
+      intro i
+      fin_cases i
+      · simpa using hC
+      · simpa using hC
+      · norm_num)
+    hJ
+    (by
+      intro i
+      fin_cases i
+      · simp
+      · simpa using hb₁
+      · simpa using hc₁)
+    (by
+      intro i
+      fin_cases i
+      · simpa using ha₂
+      · simpa using hb₂
+      · simp)
+    (by
+      intro i
+      fin_cases i
+      · simpa using ha
+      · simpa using hb
+      · simpa using hc)
   calc
-    |_ + (_ + _)| ≤ |_| + (|_| + |_|) := by
-      exact (abs_add_le _ _).trans (add_le_add le_rfl (abs_add_le _ _))
-    _ = |a₁ - a₂| * |b₁| * |c₁| +
-          (|a₂| * |b₁ - b₂| * |c₁| + |a₂| * |b₂| * |c₁ - c₂|) := by
-      simp only [abs_mul]
-    _ ≤ (C * J) * M_b * Q + (M_b * (C * J) * Q + M_b * M_b * J) := by
-      gcongr
-    _ = (2 * C * M_b * Q + M_b ^ 2) * J := by ring
+    |a₁ * b₁ * c₁ - a₂ * b₂ * c₂|
+        = |∏ i : Fin 3, ![a₁, b₁, c₁] i - ∏ i : Fin 3, ![a₂, b₂, c₂] i| := by
+            simp [Fin.prod_univ_three]
+    _ ≤ (∑ i : Fin 3, ![C, C, 1] i *
+          (∏ j ∈ Finset.univ.filter (· < i), ![M_b, M_b, |c₂| + 1] j) *
+          (∏ j ∈ Finset.univ.filter (i < ·), ![|a₁| + 1, M_b, Q] j)) * J := h
+    _ = (2 * C * M_b * Q + M_b ^ 2) * J := by
+      have hsum : (∑ i : Fin 3, ![C, C, 1] i *
+          (∏ j ∈ Finset.univ.filter (· < i), ![M_b, M_b, |c₂| + 1] j) *
+          (∏ j ∈ Finset.univ.filter (i < ·), ![|a₁| + 1, M_b, Q] j)) =
+          2 * C * M_b * Q + M_b ^ 2 := by
+        rw [Fin.sum_univ_three]
+        simp only [Fin.prod_univ_three, Finset.prod_filter]
+        norm_num
+        ring
+      rw [hsum]
 
 omit [NeZero (Module.finrank ℝ E)] in
 theorem invGramD2_abs_le

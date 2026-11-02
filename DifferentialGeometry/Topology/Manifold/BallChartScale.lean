@@ -37,14 +37,18 @@ theorem exists_pos_forall_image_smul_closedBall_subset (c : BallChart 3 (𝓡 3)
 
 namespace ScaleModel
 
-def scaleDiffeomorph (a : ℝ) (ha : a ≠ 0) : Diffeomorph 𝓘(ℝ, E3) 𝓘(ℝ, E3) E3 E3 ∞ where
-  toEquiv :=
-    { toFun := fun x => a • x
-      invFun := fun x => a⁻¹ • x
-      left_inv := fun x => by simp only [smul_smul, inv_mul_cancel₀ ha, one_smul]
-      right_inv := fun x => by simp only [smul_smul, mul_inv_cancel₀ ha, one_smul] }
-  contMDiff_toFun := (contDiff_const_smul a).contMDiff
-  contMDiff_invFun := (contDiff_const_smul a⁻¹).contMDiff
+def scaleDiffeomorphBy {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
+    [FiniteDimensional ℝ E] (a : ℝ) (ha : a ≠ 0) : Diffeomorph 𝓘(ℝ, E) 𝓘(ℝ, E) E E ∞ :=
+  (LinearEquiv.smulOfNeZero ℝ E a ha).toContinuousLinearEquiv.toDiffeomorph
+
+theorem scaleDiffeomorphBy_apply {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
+    [FiniteDimensional ℝ E] (a : ℝ) (ha : a ≠ 0) (x : E) : scaleDiffeomorphBy a ha x = a • x := rfl
+
+def scaleDiffeomorph (a : ℝ) (ha : a ≠ 0) : Diffeomorph 𝓘(ℝ, E3) 𝓘(ℝ, E3) E3 E3 ∞ :=
+  scaleDiffeomorphBy a ha
+
+theorem scaleDiffeomorph_eq_scaleDiffeomorphBy (a : ℝ) (ha : a ≠ 0) :
+    scaleDiffeomorph a ha = scaleDiffeomorphBy a ha := rfl
 
 theorem scaleDiffeomorph_apply (a : ℝ) (ha : a ≠ 0) (x : E3) :
     scaleDiffeomorph a ha x = a • x := rfl
@@ -74,13 +78,15 @@ theorem scale_target (c : BallChart 3 (𝓡 3) M) (a : ℝ) (ha : 0 < a) :
   rw [htarget, Set.preimage_univ, Set.inter_univ]
   rfl
 
-omit [IsManifold (𝓡 3) ∞ M] [T2Space M] in
-def scale (c : BallChart 3 (𝓡 3) M) (a : ℝ) (ha : 0 < a) (ha1 : a ≤ 1) :
-    BallChart 3 (𝓡 3) M where
-  chart := (ScaleModel.scaleDiffeomorph a (ne_of_gt ha)).toPartialDiffeomorph.trans c.chart
+def scaleBy {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
+    {H : Type*} [TopologicalSpace H] {I : ModelWithCorners ℝ E H}
+    {N : Type*} [TopologicalSpace N] [ChartedSpace H N] {n : ℕ}
+    (c : BallChart n I N) (a : ℝ) (ha : 0 < a) (ha1 : a ≤ 1) :
+    BallChart n I N where
+  chart := (ScaleModel.scaleDiffeomorphBy a (ne_of_gt ha)).toPartialDiffeomorph.trans c.chart
   closedBall_subset_source := by
     intro x hx
-    change x ∈ ((ScaleModel.scaleDiffeomorph a (ne_of_gt ha)).toPartialDiffeomorph.toOpenPartialHomeomorph.trans
+    change x ∈ ((ScaleModel.scaleDiffeomorphBy a (ne_of_gt ha)).toPartialDiffeomorph.toOpenPartialHomeomorph.trans
       c.chart.toOpenPartialHomeomorph).source
     rw [OpenPartialHomeomorph.trans_source]
     refine ⟨Set.mem_univ _, ?_⟩
@@ -89,6 +95,23 @@ def scale (c : BallChart 3 (𝓡 3) M) (a : ℝ) (ha : 0 < a) (ha1 : a ≤ 1) :
     rw [dist_eq_norm, sub_zero, norm_smul, Real.norm_eq_abs, abs_of_pos ha]
     have hx2 : ‖x‖ ≤ 2 := by simpa [Metric.mem_closedBall, dist_eq_norm] using hx
     nlinarith
+
+theorem scaleBy_apply {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
+    {H : Type*} [TopologicalSpace H] {I : ModelWithCorners ℝ E H}
+    {N : Type*} [TopologicalSpace N] [ChartedSpace H N] {n : ℕ}
+    (c : BallChart n I N) (a : ℝ) (ha : 0 < a) (_ha1 : a ≤ 1)
+    (x : EuclideanSpace ℝ (Fin n)) :
+    ((ScaleModel.scaleDiffeomorphBy a (ne_of_gt ha)).toPartialDiffeomorph.trans c.chart :
+        EuclideanSpace ℝ (Fin n) → N) x = c.chart (a • x) := rfl
+
+omit [IsManifold (𝓡 3) ∞ M] [T2Space M] in
+def scale (c : BallChart 3 (𝓡 3) M) (a : ℝ) (ha : 0 < a) (ha1 : a ≤ 1) :
+    BallChart 3 (𝓡 3) M :=
+  scaleBy c a ha ha1
+
+omit [IsManifold (𝓡 3) ∞ M] [T2Space M] in
+theorem scale_eq_scaleBy (c : BallChart 3 (𝓡 3) M) (a : ℝ) (ha : 0 < a) (ha1 : a ≤ 1) :
+    scale c a ha ha1 = scaleBy c a ha ha1 := rfl
 
 omit [IsManifold (𝓡 3) ∞ M] [T2Space M] in
 theorem scale_apply' (c : BallChart 3 (𝓡 3) M) (a : ℝ) (ha : 0 < a) (ha1 : a ≤ 1) (x : E3) :

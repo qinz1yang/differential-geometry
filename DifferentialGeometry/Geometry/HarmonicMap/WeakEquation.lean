@@ -55,7 +55,7 @@ theorem integral_weak_chart_gradient_test_eq_christoffel
   have hKU : K ⊆ U := by rintro y ⟨x, hx, rfl⟩; exact hzmap hx
   have hU : IsOpen U := chartTargetEuclid_isOpen p
   have hB : ContDiffOn ℝ 1 B U :=
-    (contDiffOn_pullback_metric_coefficients g hU (contMDiffOn_chart_symm p)).of_le (by simp)
+    (contDiffOn_pullback_metric_coefficients g hU (Analysis.Laplacian.MetricExtension.contMDiffOn_chart_symm p)).of_le (by simp)
   let L₀ : F → F := fun y => WithLp.toLp 2 (fun i => invGramOnEuclid g p i k y)
   have hL₀ : ContDiffOn ℝ ∞ L₀ U := by
     exact (PiLp.continuousLinearEquiv 2 ℝ

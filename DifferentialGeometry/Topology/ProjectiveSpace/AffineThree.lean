@@ -3,6 +3,7 @@ import DifferentialGeometry.Topology.Manifold.LocalDiffeomorphImmersion
 import DifferentialGeometry.Topology.ProjectiveSpace.Manifold
 import DifferentialGeometry.Topology.ProjectiveSpace.PuncturedThree
 import DifferentialGeometry.Topology.ProjectiveSpace.PuncturedThreeManifold
+import DifferentialGeometry.Topology.ProjectiveSpace.Affine
 
 noncomputable section
 
@@ -45,13 +46,30 @@ private theorem realProjectiveThreeAffineVector_ne_zero (v : EuclideanSpace Real
 
 def realProjectiveThreeAffineLift (v : EuclideanSpace Real (Fin 3)) :
     Metric.sphere (0 : EuclideanSpace Real (Fin 4)) 1 :=
-  ⟨NormedSpace.normalize (realProjectiveThreeAffineVector v),
-    mem_sphere_zero_iff_norm.mpr
-      (NormedSpace.norm_normalize (realProjectiveThreeAffineVector_ne_zero v))⟩
+  DifferentialGeometry.ProjectiveSpace.affineLift 3 v
+
+theorem realProjectiveThreeAffineLift_eq_affineLift
+    (v : EuclideanSpace Real (Fin 3)) :
+    (⟨NormedSpace.normalize (realProjectiveThreeAffineVector v),
+        mem_sphere_zero_iff_norm.mpr
+          (NormedSpace.norm_normalize (realProjectiveThreeAffineVector_ne_zero v))⟩ :
+      Metric.sphere (0 : EuclideanSpace Real (Fin 4)) 1) =
+      DifferentialGeometry.ProjectiveSpace.affineLift 3 v :=
+  rfl
 
 def realProjectiveThreeAffineChart (v : EuclideanSpace Real (Fin 3)) :
     RealProjectiveThreeSpace :=
-  realProjectiveSpaceQuotientMap (realProjectiveThreeAffineLift v)
+  DifferentialGeometry.ProjectiveSpace.affineChart 3 v
+
+theorem realProjectiveThreeAffineChart_eq_affineChart
+    (v : EuclideanSpace Real (Fin 3)) :
+    realProjectiveSpaceQuotientMap
+      (⟨NormedSpace.normalize (realProjectiveThreeAffineVector v),
+        mem_sphere_zero_iff_norm.mpr
+          (NormedSpace.norm_normalize (realProjectiveThreeAffineVector_ne_zero v))⟩ :
+        Metric.sphere (0 : EuclideanSpace Real (Fin 4)) 1) =
+      DifferentialGeometry.ProjectiveSpace.affineChart 3 v :=
+  rfl
 
 private theorem realProjectiveThreeAffineLift_coe (v : EuclideanSpace Real (Fin 3)) :
     (realProjectiveThreeAffineLift v : EuclideanSpace Real (Fin 4)) =
@@ -166,29 +184,16 @@ private def realProjectiveThreeAffineDiffeomorph :
   contMDiff_invFun := realProjectiveThreeAffineInverse_contMDiff
 
 theorem realProjectiveThreeAffineChart_isLocalDiffeomorph :
-    IsLocalDiffeomorph (𝓡 3) (𝓡 3) ∞ realProjectiveThreeAffineChart := by
-  have hlift : IsLocalDiffeomorph (𝓡 3) (𝓡 3) ∞ realProjectiveThreeAffineLift :=
-    isLocalDiffeomorph_comp
-      (isLocalDiffeomorph_subtype_val realProjectiveThreePositiveHemisphere)
-      realProjectiveThreeAffineDiffeomorph.isLocalDiffeomorph
-  exact isLocalDiffeomorph_comp realProjectiveSpaceQuotientMap_isLocalDiffeomorph hlift
+    IsLocalDiffeomorph (𝓡 3) (𝓡 3) ∞ realProjectiveThreeAffineChart :=
+  DifferentialGeometry.ProjectiveSpace.affineChart_isLocalDiffeomorph 3
 
 theorem realProjectiveThreeAffineChart_injective :
-    Function.Injective realProjectiveThreeAffineChart := by
-  intro v w h
-  rcases realProjectiveSpaceQuotientMap_eq_iff.mp h with hsame | hneg
-  · apply realProjectiveThreeAffineDiffeomorph.injective
-    exact Subtype.ext hsame
-  · have he := congrArg realProjectiveThreeHeight hneg
-    rw [map_neg] at he
-    have hv := realProjectiveThreeHeight_affineLift_pos v
-    have hw := realProjectiveThreeHeight_affineLift_pos w
-    linarith
+    Function.Injective realProjectiveThreeAffineChart :=
+  DifferentialGeometry.ProjectiveSpace.affineChart_injective 3
 
 theorem realProjectiveThreeAffineChart_isSmoothEmbedding :
     Manifold.IsSmoothEmbedding (𝓡 3) (𝓡 3) ∞ realProjectiveThreeAffineChart :=
-  Topology.Manifold.isSmoothEmbedding_of_isLocalDiffeomorph_of_injective
-    realProjectiveThreeAffineChart_isLocalDiffeomorph realProjectiveThreeAffineChart_injective
+  DifferentialGeometry.ProjectiveSpace.affineChart_isSmoothEmbedding 3
 
 def realProjectiveThreeAffinePartialDiffeomorph :
     PartialDiffeomorph (𝓡 3) (𝓡 3)

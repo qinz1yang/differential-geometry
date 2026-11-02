@@ -3,6 +3,9 @@ import Mathlib.Topology.Order.IntermediateValue
 import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.BlockGeometryEuclideanCharts
 import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.BlockGeometryEuclideanUnfilled
 import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.FillingProduct
+import DifferentialGeometry.Analysis.Calculus.RadialScale
+import DifferentialGeometry.Analysis.Complex.Mobius
+import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.BundleOverAnnulus
 
 set_option autoImplicit false
 
@@ -110,10 +113,20 @@ def normalInnerFibreShear {k : ℕ} (j : Fin k) (hj : j.val ≠ 0) (q : ℤ) :
   invFun y := (y.1, (normalInnerPhase j q y.1)⁻¹ * y.2)
   left_inv x := by simp
   right_inv y := by simp
-  contMDiff_toFun := contMDiff_fst.prodMk
-    (((normalInnerPhase_smooth j hj q).comp contMDiff_fst).mul contMDiff_snd)
-  contMDiff_invFun := contMDiff_fst.prodMk
-    (((normalInnerPhase_smooth j hj q).inv.comp contMDiff_fst).mul contMDiff_snd)
+  contMDiff_toFun := by
+    have h := (AnnulusStraightening.fibreRotate (normalInnerPhase j q)
+      (normalInnerPhase_smooth j hj q) 1 (Or.inl rfl)).contMDiff
+    exact h.congr (fun x => by
+      change (x.1, normalInnerPhase j q x.1 * x.2) =
+        (x.1, normalInnerPhase j q x.1 * x.2 ^ (1 : ℤ))
+      rw [zpow_one])
+  contMDiff_invFun := by
+    have h := (AnnulusStraightening.fibreRotate (normalInnerPhase j q)
+      (normalInnerPhase_smooth j hj q) 1 (Or.inl rfl)).symm.contMDiff
+    exact h.congr (fun x => by
+      change (x.1, (normalInnerPhase j q x.1)⁻¹ * x.2) =
+        (x.1, ((normalInnerPhase j q x.1)⁻¹ * x.2) ^ (1 : ℤ))
+      rw [zpow_one])
 
 def normalInnerTubeMap {k : ℕ} (j : Fin k) (a : ℤ) (y : ℂ × Circle) : ℂ × Circle :=
   (planarCenter k j + (solidBasisExtension false false (-a) y).1 / 2, y.2)
@@ -810,7 +823,12 @@ theorem normalOuterTubeRadius_deriv_pos {r : ℝ} (hr : 0 ≤ r) (hr2 : r < 5 / 
   exact div_pos (normalOuterRadialDenominator_deriv_margin hr) (sq_pos_of_pos hH)
 
 def normalOuterRadialNormalize (z : ℂ) : ℂ :=
-  (normalOuterRadialDenominator ‖z‖)⁻¹ • z
+  DifferentialGeometry.radialScale normalOuterRadialDenominator z
+
+theorem normalOuterRadialNormalize_apply (z : ℂ) :
+    normalOuterRadialNormalize z =
+      (normalOuterRadialDenominator ‖z‖)⁻¹ • z :=
+  DifferentialGeometry.radialScale_apply normalOuterRadialDenominator z
 
 theorem normalOuterRadialNormalize_smooth :
     ContDiffOn ℝ ∞ normalOuterRadialNormalize {z : ℂ | ‖z‖ < 5 / 4} := by
@@ -878,58 +896,15 @@ theorem normalOuterRadialNormalize_fderiv_injective {z : ℂ}
   exact (smul_eq_zero.mp hval).resolve_left (inv_ne_zero hH.ne')
 
 def normalOuterMobius (a : ℂ) :
-    PartialDiffeomorph 𝓘(ℝ, ℂ) 𝓘(ℝ, ℂ) ℂ ℂ ∞ where
-  toFun z := z / (1 - a * z)
-  invFun z := z / (1 + a * z)
-  source := {z | 1 - a * z ≠ 0}
-  target := {z | 1 + a * z ≠ 0}
-  map_source' z hz := by
-    have he : 1 + a * (z / (1 - a * z)) = (1 - a * z)⁻¹ := by
-      field_simp [show 1 - a * z ≠ 0 from hz]
-      ring
-    change 1 + a * (z / (1 - a * z)) ≠ 0
-    rw [he]
-    exact inv_ne_zero hz
-  map_target' z hz := by
-    have he : 1 - a * (z / (1 + a * z)) = (1 + a * z)⁻¹ := by
-      field_simp [show 1 + a * z ≠ 0 from hz]
-      ring
-    change 1 - a * (z / (1 + a * z)) ≠ 0
-    rw [he]
-    exact inv_ne_zero hz
-  left_inv' z hz := by
-    have he : 1 + a * (z / (1 - a * z)) = (1 - a * z)⁻¹ := by
-      field_simp [show 1 - a * z ≠ 0 from hz]
-      ring
-    rw [he, div_inv_eq_mul]
-    exact div_mul_cancel₀ z hz
-  right_inv' z hz := by
-    have he : 1 - a * (z / (1 + a * z)) = (1 + a * z)⁻¹ := by
-      field_simp [show 1 + a * z ≠ 0 from hz]
-      ring
-    rw [he, div_inv_eq_mul]
-    exact div_mul_cancel₀ z hz
-  open_source := isOpen_ne_fun (continuous_const.sub (continuous_const.mul continuous_id))
-    continuous_const
-  open_target := isOpen_ne_fun (continuous_const.add (continuous_const.mul continuous_id))
-    continuous_const
-  contMDiffOn_toFun := by
-    intro z hz
-    have hc : ContDiffAt ℂ ∞ (fun z : ℂ => z / (1 - a * z)) z :=
-      contDiffAt_id.div (contDiffAt_const.sub (contDiffAt_const.mul contDiffAt_id)) hz
-    exact (hc.restrict_scalars ℝ).contMDiffAt.contMDiffWithinAt
-  contMDiffOn_invFun := by
-    intro z hz
-    have hc : ContDiffAt ℂ ∞ (fun z : ℂ => z / (1 + a * z)) z :=
-      contDiffAt_id.div (contDiffAt_const.add (contDiffAt_const.mul contDiffAt_id)) hz
-    exact (hc.restrict_scalars ℝ).contMDiffAt.contMDiffWithinAt
+    PartialDiffeomorph 𝓘(ℝ, ℂ) 𝓘(ℝ, ℂ) ℂ ℂ ∞ :=
+  Complex.mobiusPartialDiffeomorph a
 
 theorem normalOuterRadialNormalize_fderiv_injective_zero :
     Function.Injective (fderiv ℝ normalOuterRadialNormalize 0) := by
   have hE : normalOuterRadialNormalize =ᶠ[𝓝 (0 : ℂ)] fun w => (1 / 3 : ℝ) • w := by
     filter_upwards [continuous_norm.continuousAt.eventually_lt_const
       (by norm_num : ‖(0 : ℂ)‖ < (1 / 4 : ℝ))] with w hw
-    rw [normalOuterRadialNormalize, normalOuterRadialDenominator_core hw.le]
+    rw [normalOuterRadialNormalize_apply, normalOuterRadialDenominator_core hw.le]
     norm_num
   rw [hE.fderiv_eq]
   have hd : HasFDerivAt (fun w : ℂ => (1 / 3 : ℝ) • w)
@@ -1003,7 +978,7 @@ theorem normalOuterRadialNormalize_norm {z : ℂ} (hz : ‖z‖ < 5 / 4) :
   have hH : 0 < normalOuterRadialDenominator ‖z‖ := lt_of_le_of_lt
     (mul_nonneg (by norm_num) (norm_nonneg z))
     (normalOuterRadialDenominator_gt (norm_nonneg z) hz)
-  rw [normalOuterRadialNormalize, norm_smul, Real.norm_of_nonneg (inv_nonneg.mpr hH.le)]
+  rw [normalOuterRadialNormalize_apply, norm_smul, Real.norm_of_nonneg (inv_nonneg.mpr hH.le)]
   dsimp [normalOuterTubeRadius]
   ring
 
@@ -1017,7 +992,7 @@ theorem normalOuterRadialNormalize_injective :
   have hH : 0 < normalOuterRadialDenominator ‖w‖ := lt_of_le_of_lt
     (mul_nonneg (by norm_num) (norm_nonneg w))
     (normalOuterRadialDenominator_gt (norm_nonneg w) hw)
-  dsimp [normalOuterRadialNormalize] at he
+  rw [normalOuterRadialNormalize_apply] at he
   rw [hr] at he
   exact smul_right_injective ℂ (inv_ne_zero hH.ne') he
 
@@ -2566,7 +2541,7 @@ theorem normalOuterRadialNormalize_polar {r : ℝ} (hr : 0 ≤ r) (t : Circle) :
     normalOuterRadialNormalize (r • (t : ℂ)) = normalOuterTubeRadius r • (t : ℂ) := by
   have hn : ‖r • (t : ℂ)‖ = r := by
     rw [norm_smul, Real.norm_of_nonneg hr, Circle.norm_coe, mul_one]
-  rw [normalOuterRadialNormalize, hn, smul_smul, normalOuterTubeRadius, div_eq_mul_inv,
+  rw [normalOuterRadialNormalize_apply, hn, smul_smul, normalOuterTubeRadius, div_eq_mul_inv,
     mul_comm (normalOuterRadialDenominator r)⁻¹ r]
 
 theorem exists_normalOuterRadialNormalize {w : ℂ} (hw : ‖w‖ < 8 / 23) :
@@ -2867,7 +2842,7 @@ theorem normalOuterDiscReparamDiffeomorph_boundary (t : Circle) :
   apply ULift.ext
   apply Subtype.ext
   change (3 : ℝ) • normalOuterRadialNormalize (t : ℂ) = t
-  rw [normalOuterRadialNormalize, Circle.norm_coe,
+  rw [normalOuterRadialNormalize_apply, Circle.norm_coe,
     normalOuterRadialDenominator_collar (by norm_num), smul_smul]
   norm_num
 
@@ -2897,7 +2872,7 @@ theorem normalOuterDiscReparamDiffeomorph_phase (q : ℤ) (x : UnitDisc.{0}) :
   have he : 3 - (3 / 2 : ℂ) * ((3 : ℝ) • normalOuterRadialNormalize x.down.val) =
       (3 / normalOuterRadialDenominator ‖x.down.val‖ : ℝ) •
         ((normalOuterRadialDenominator ‖x.down.val‖ : ℂ) - (3 / 2 : ℂ) * x.down.val) := by
-    rw [normalOuterRadialNormalize, Complex.real_smul, Complex.real_smul,
+    rw [normalOuterRadialNormalize_apply, Complex.real_smul, Complex.real_smul,
       Complex.real_smul]
     push_cast
     field_simp [Complex.ofReal_ne_zero.mpr hH.ne']

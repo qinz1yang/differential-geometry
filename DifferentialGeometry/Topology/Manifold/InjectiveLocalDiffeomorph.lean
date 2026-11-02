@@ -1,4 +1,6 @@
 import Mathlib.Geometry.Manifold.LocalDiffeomorph
+import DifferentialGeometry.Topology.Manifold.InverseFunction.ContDiffOn
+import Mathlib.Geometry.Manifold.SmoothEmbedding
 
 noncomputable section
 open Set Filter Topology Manifold
@@ -53,5 +55,65 @@ theorem exists_partialDiffeomorph_of_injOn [Nonempty X]
            open_target := e.open_target
            contMDiffOn_toFun := hf.contMDiffOn
            contMDiffOn_invFun := hi }, rfl, rfl, rfl⟩
+
+theorem exists_partialDiffeomorph_of_compact_injective_immersion
+    {E H P E' H' M E'' H'' N : Type*}
+    [NormedAddCommGroup E] [NormedSpace ℝ E] [TopologicalSpace H]
+    {I : ModelWithCorners ℝ E H}
+    [TopologicalSpace P] [ChartedSpace H P] [IsManifold I ∞ P]
+    [NormedAddCommGroup E'] [NormedSpace ℝ E'] [FiniteDimensional ℝ E']
+    [TopologicalSpace H'] {I' : ModelWithCorners ℝ E' H'} [I'.Boundaryless]
+    [TopologicalSpace M] [ChartedSpace H' M] [IsManifold I' ∞ M] [Nonempty M]
+    [NormedAddCommGroup E''] [NormedSpace ℝ E''] [FiniteDimensional ℝ E'']
+    [TopologicalSpace H''] {I'' : ModelWithCorners ℝ E'' H''} [I''.Boundaryless]
+    [TopologicalSpace N] [ChartedSpace H'' N] [IsManifold I'' ∞ N] [T2Space N]
+    (e : P → M) (he : IsSmoothEmbedding I I' ∞ e)
+    (hP : IsCompact (univ : Set P))
+    (F : M → N) {U : Set M} (hU : IsOpen U) (hUe : range e ⊆ U)
+    (hF : ContMDiffOn I' I'' ∞ F U)
+    (hinj : InjOn F (range e))
+    (himm : ∀ x, x ∈ range e → Function.Injective (mfderiv I' I'' F x))
+    (hdim : Module.finrank ℝ E' = Module.finrank ℝ E'') :
+    ∃ psi : PartialDiffeomorph I' I'' M N ∞,
+      range e ⊆ psi.source ∧ EqOn psi F (range e) := by
+  have hK : IsCompact (range e) := by
+    simpa only [image_univ] using hP.image he.isEmbedding.continuous
+  have hloc : ∀ x ∈ range e, IsLocalDiffeomorphAt I' I'' ∞ F x := by
+    intro x hx
+    have hinj' : Function.Injective (mfderiv I' I'' F x) := himm x hx
+    have hsurj : Function.Surjective (mfderiv I' I'' F x) :=
+      (LinearMap.injective_iff_surjective_of_finrank_eq_finrank hdim).mp hinj'
+    let A : E' ≃L[ℝ] E'' :=
+      ContinuousLinearEquiv.ofBijective (mfderiv I' I'' F x)
+        (LinearMap.ker_eq_bot.mpr hinj') (LinearMap.range_eq_top.mpr hsurj)
+    have hA : (A : E' →L[ℝ] E'') = mfderiv I' I'' F x := by
+      ext v
+      rfl
+    have hmd : MDifferentiableAt I' I'' F x :=
+      (hF.contMDiffAt (hU.mem_nhds (hUe hx))).mdifferentiableAt (by simp)
+    have hmd' : HasMFDerivAt I' I'' F x (A : E' →L[ℝ] E'') := by
+      rw [hA]
+      exact hmd.hasMFDerivAt
+    exact isLocalDiffeomorphAt_of_contMDiffOn_of_hasMFDerivAt_equiv F hF hU x
+      (hUe hx) A hmd'
+  obtain ⟨V, hV, hKV, hinjV⟩ := hinj.exists_isOpen_superset hK
+    (fun x hx => (hloc x hx).contMDiffAt.continuousAt) (by
+      intro x hx
+      obtain ⟨d, hxd, heq⟩ := hloc x hx
+      exact ⟨d.source, d.open_source.mem_nhds hxd, fun _ hy _ hz he =>
+        d.injOn hy hz ((heq hy).symm.trans (he.trans (heq hz)))⟩)
+  have hW : IsOpen {x : M | IsLocalDiffeomorphAt I' I'' ∞ F x} := by
+    apply isOpen_iff_mem_nhds.mpr
+    intro x hx
+    obtain ⟨d, hxd, heq⟩ := hx
+    filter_upwards [d.open_source.mem_nhds hxd] with y hy
+    exact ⟨d, hy, heq⟩
+  obtain ⟨psi, hsrc, -, hpsi⟩ := exists_partialDiffeomorph_of_injOn (I := I') (J := I'')
+    (hV.inter hW) (fun x => x.2.2) (hinjV.mono inter_subset_left)
+  refine ⟨psi, ?_, ?_⟩
+  · rw [hsrc]
+    exact subset_inter hKV (fun x hx => hloc x hx)
+  · rw [hpsi]
+    exact fun _ _ => rfl
 
 end DifferentialGeometry.Topology.Manifold

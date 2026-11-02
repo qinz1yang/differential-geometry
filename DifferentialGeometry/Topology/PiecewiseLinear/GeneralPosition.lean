@@ -127,7 +127,7 @@ theorem IsPiecewiseAffineOn.min [FiniteDimensional ℝ E] {f g : E → ℝ} {s :
   · rw [min_eq_left hle, max_eq_left (neg_le_neg hle), neg_neg]
   · rw [min_eq_right hle, max_eq_right (neg_le_neg hle), neg_neg]
 
-theorem IsPiecewiseAffineOn.abs [FiniteDimensional ℝ E] {f : E → ℝ} {s : Set E}
+protected theorem IsPiecewiseAffineOn.abs [FiniteDimensional ℝ E] {f : E → ℝ} {s : Set E}
     (hf : IsPiecewiseAffineOn f s) : IsPiecewiseAffineOn (fun x => |f x|) s := by
   have h := hf.max (hf.affine_comp (-AffineMap.id ℝ ℝ))
   change IsPiecewiseAffineOn (fun x => Max.max (f x) (-f x)) s at h
@@ -2298,7 +2298,7 @@ def HasPLCrossingAt (A B : Set E) (x : E) : Prop :=
       (α = 0 ∨ β = 0) ∧ ∀ᶠ y in 𝓝 x,
         (y ∈ A ↔ h y ∈ P ∧ 0 ≤ α (h y)) ∧ (y ∈ B ↔ h y ∈ Q ∧ 0 ≤ β (h y))
 
-theorem HasPLCrossingAt.symm {A B : Set E} {x : E} (hAB : HasPLCrossingAt A B x) :
+protected theorem HasPLCrossingAt.symm {A B : Set E} {x : E} (hAB : HasPLCrossingAt A B x) :
     HasPLCrossingAt B A x := by
   obtain ⟨U, V, h, P, Q, α, β, hU, hV, hxU, hh, hhx, hP, hQ, hI, hsup, hα, hβ, hzero, hlocal⟩ := hAB
   refine ⟨U, V, h, Q, P, β, α, hU, hV, hxU, hh, hhx, hQ, hP, ?_, ?_, ?_, ?_, hzero.symm, ?_⟩
@@ -2651,7 +2651,7 @@ theorem exists_affineIndependent_openSimplex_superset_of_subset_fiber [FiniteDim
     rw [hrangeT] at h
     exact h.trans hdim.symm
 
-theorem HasPLCrossingAt.congr {A B A' B' : Set E} {x : E} (hAB : HasPLCrossingAt A B x)
+protected theorem HasPLCrossingAt.congr {A B A' B' : Set E} {x : E} (hAB : HasPLCrossingAt A B x)
     (hA : ∀ᶠ y in 𝓝 x, y ∈ A ↔ y ∈ A') (hB : ∀ᶠ y in 𝓝 x, y ∈ B ↔ y ∈ B') :
     HasPLCrossingAt A' B' x := by
   obtain ⟨U, V, h, P, Q, α, β, hU, hV, hxU, hh, hhx, hP, hQ, hI, hsup, hα, hβ, hzero, hlocal⟩ := hAB

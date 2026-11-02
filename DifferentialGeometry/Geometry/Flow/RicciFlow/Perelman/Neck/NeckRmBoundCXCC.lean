@@ -3,6 +3,7 @@ import DifferentialGeometry.Geometry.Neck.SpatialNormalization
 import DifferentialGeometry.Geometry.Thurston.EquivariantRoundMetricA3Algebra
 import DifferentialGeometry.Geometry.Neck.NeckRmBoundCXCC
 import DifferentialGeometry.Geometry.Neck.FiniteHornGeometry
+import DifferentialGeometry.Geometry.Curvature.RiemannPerturbation
 
 set_option autoImplicit false
 

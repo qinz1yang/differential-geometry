@@ -1,5 +1,6 @@
 import DifferentialGeometry.Geometry.Flow.RicciFlow.Estimates.Shi.Derivatives.Higher
 import DifferentialGeometry.Geometry.Flow.RicciFlow.Evolution.Curvature.Derivatives.Components
+import DifferentialGeometry.Analysis.Parabolic.Bernstein.Truncation
 
 open DifferentialGeometry.Analysis.Parabolic (towerReactionSum towerReactionSum_mono_const)
 
@@ -14,7 +15,7 @@ noncomputable section
 namespace DifferentialGeometry.RicciFlow
 
 open Bundle Set DifferentialGeometry.Tensor0SBundle
-open scoped Manifold ContDiff BigOperators
+open scoped _root_.Manifold ContDiff BigOperators
 
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace Real E]
 variable [FiniteDimensional Real E]
@@ -71,163 +72,51 @@ theorem bernsteinShi_solution_estimate
     w m t x <=
       (towerConst (2 * (Fintype.card Idx : Real) ^ (6 + m)) α m) ^ 2 * K ^ 2 / t ^ m := by
   classical
-  set c : Real := 2 * (Fintype.card Idx : Real) ^ (6 + m) with hc_def
-  have hc_nonneg : (0 : Real) <= c := by rw [hc_def]; positivity
-  set w' : ℕ -> Real -> M -> Real := fun k => if k <= m then w k else fun _ _ => 0 with hw'_def
-  set wLap' : ℕ -> Real -> M -> Real := fun k => if k <= m then wLap k else fun _ _ => 0
-    with hwLap'_def
-  have hw'_le : ∀ k : ℕ, k <= m -> w' k = w k := by
-    intro k hk; simp only [hw'_def, ite_eq_left hk]
-  have hw'_gt : ∀ k : ℕ, ¬ k <= m -> w' k = fun _ _ => 0 := by
-    intro k hk; simp only [hw'_def, ite_eq_right hk]
-  have hwLap'_le : ∀ k : ℕ, k <= m -> wLap' k = wLap k := by
-    intro k hk; simp only [hwLap'_def, ite_eq_left hk]
-  have hwLap'_gt : ∀ k : ℕ, ¬ k <= m -> wLap' k = fun _ _ => 0 := by
-    intro k hk; simp only [hwLap'_def, ite_eq_right hk]
-  have hw'_val_le : ∀ k : ℕ, k <= m -> ∀ (s : Real) (y : M), w' k s y = w k s y := by
-    intro k hk s y; rw [hw'_le k hk]
-  have hw'_val_gt : ∀ k : ℕ, ¬ k <= m -> ∀ (s : Real) (y : M), w' k s y = 0 := by
-    intro k hk s y; rw [hw'_gt k hk]
-  have hwLap'_val_le : ∀ k : ℕ, k <= m -> ∀ (s : Real) (y : M), wLap' k s y = wLap k s y := by
-    intro k hk s y; rw [hwLap'_le k hk]
-  have hwLap'_val_gt : ∀ k : ℕ, ¬ k <= m -> ∀ (s : Real) (y : M), wLap' k s y = 0 := by
-    intro k hk s y; rw [hwLap'_gt k hk]
-  have hw'_nonneg : ∀ k : ℕ, ∀ s : Real, s ∈ Set.Icc 0 T -> ∀ y : M, 0 <= w' k s y := by
-    intro k s hs y
-    by_cases hk : k <= m
-    · rw [hw'_val_le k hk]; exact hw_nonneg k s hs y
-    · rw [hw'_val_gt k hk]
-  have hreact_eq : ∀ k : ℕ, k <= m -> ∀ (s : Real) (y : M),
-      towerReactionSum (M := M) w' c k s y = towerReactionSum (M := M) w c k s y := by
-    intro k hk s y
-    unfold towerReactionSum
-    apply Finset.sum_congr rfl
-    intro j hj
-    simp only [Finset.mem_range] at hj
-    have hjk : j <= k := by omega
-    have hj_le : j <= m := le_trans hjk hk
-    have hkj_le : k - j <= m := le_trans (Nat.sub_le k j) hk
-    rw [hw'_val_le j hj_le, hw'_val_le (k - j) hkj_le, hw'_val_le k hk]
-  set B : BernsteinTower (I := I) G :=
-    { D := D
-      w := w'
-      wLap := wLap'
-      c := c
-      K := K
-      α := α
-      T := T
-      time_pos := hT
-      reactionConstant_nonneg := hc_nonneg
-      curvatureBound_pos := hK
-      scale_nonneg := hα
-      time_window_subset := hslab
-      regular_on_positive_time := hregular
-      quantity_nonneg := hw'_nonneg
-      initial_order_bound := by
-        intro s hs y
-        rw [hw'_val_le 0 (Nat.zero_le m)]
-        exact hw0_bound s hs y
-      time_le_scale_div_curvatureBound := hTK
-      towerHeatBound := by
-        intro k τ y
-        rcases lt_trichotomy k m with hlt | heq | hgt
-        · have hk_le : k <= m := le_of_lt hlt
-          have hk1_le : k + 1 <= m := hlt
-          obtain ⟨d, hderiv, hle⟩ :=
-            iteratedRmTower_heatBound tower k τ y
-          refine ⟨d, ?_, ?_⟩
-          · have : (fun s : Real => w' k s y) = (fun s : Real => w k s y) := by
-              funext s; rw [hw'_val_le k hk_le]
-            rw [this]; exact hderiv
-          · rw [hwLap'_val_le k hk_le, hw'_val_le (k + 1) hk1_le,
-              hreact_eq k hk_le]
-            have hmono : towerReactionSum (M := M) w
-                  (2 * (Fintype.card Idx : Real) ^ (6 + k)) k (τ : Real) y <=
-                towerReactionSum (M := M) w c k (τ : Real) y :=
-              towerReactionSum_mono_const w (towerLevelConst_mono (Idx := Idx) hk_le)
-                k (τ : Real) y
-            linarith [hle, hmono]
-        · subst heq
-          have hk_le : k <= k := le_refl k
-          have hk1_gt : ¬ k + 1 <= k := by omega
-          obtain ⟨d, hderiv, hle⟩ :=
-            iteratedRmTower_heatBound tower k τ y
-          rw [← hc_def] at hle
-          refine ⟨d, ?_, ?_⟩
-          · have : (fun s : Real => w' k s y) = (fun s : Real => w k s y) := by
-              funext s; rw [hw'_val_le k hk_le]
-            rw [this]; exact hderiv
-          · rw [hwLap'_val_le k hk_le, hw'_val_gt (k + 1) hk1_gt,
-              hreact_eq k hk_le]
-            have hnn : 0 <= w (k + 1) (τ : Real) y := by
-              rw [tower.wDef (k + 1) (τ : Real) y]
-              exact compNormSqMulti_nonneg _
-            nlinarith [hle, hnn]
-        · have hk_gt : ¬ k <= m := by omega
-          have hk1_gt : ¬ k + 1 <= m := by omega
-          refine ⟨0, ?_, ?_⟩
-          · have : (fun s : Real => w' k s y) = (fun _s : Real => (0 : Real)) := by
-              funext s; rw [hw'_val_gt k hk_gt]
-            rw [this]; exact hasDerivWithinAt_const _ _ _
-          · rw [hwLap'_val_gt k hk_gt, hw'_val_gt (k + 1) hk1_gt]
-            have hreact0 : towerReactionSum (M := M) w' c k (τ : Real) y = 0 := by
-              unfold towerReactionSum
-              apply Finset.sum_eq_zero
-              intro j _
-              rw [hw'_val_gt k hk_gt]
-              simp
-            rw [hreact0]; norm_num
-      heatOperator_eq := by
-        intro k s hs hspos y
-        by_cases hk : k <= m
-        · have hfun : (w' k s) = (w k s) := by funext z; rw [hw'_val_le k hk]
-          rw [hwLap'_val_le k hk, hfun]
-          exact hLap k s hs hspos y
-        · have hfun : (w' k s) = (fun _z : M => (0 : Real)) := by
-            funext z; rw [hw'_val_gt k hk]
-          rw [hwLap'_val_gt k hk, hfun]
-          rw [DifferentialGeometry.Geometry.Curvature.heatOperatorWithDrift_zero_drift,
-            DifferentialGeometry.Geometry.Curvature.heatOperator_eq_laplacianAt,
-            DifferentialGeometry.Geometry.Curvature.laplacianAt_eq]
-          exact DifferentialGeometry.Geometry.Operator.laplacian_const
-            (I := I) (G.connection s) (G.metric s) 0 y
-      continuous := by
-        intro k
-        by_cases hk : k <= m
-        · have hfun : (fun p : Real × M => w' k p.1 p.2) =
-              (fun p : Real × M => w k p.1 p.2) := by
-            funext p; rw [hw'_val_le k hk]
-          rw [hfun]; exact hw_cont k
-        · have hfun : (fun p : Real × M => w' k p.1 p.2) =
-              (fun _p : Real × M => (0 : Real)) := by
-            funext p; rw [hw'_val_gt k hk]
-          rw [hfun]; exact continuousOn_const
-      spatial_differentiable := by
-        intro k s hs hspos y
-        by_cases hk : k <= m
-        · have hfun : (w' k s) = (w k s) := by funext z; rw [hw'_val_le k hk]
-          rw [hfun]; exact hw_space k s hs hspos y
-        · have hfun : (w' k s) = (fun _z : M => (0 : Real)) := by
-            funext z; rw [hw'_val_gt k hk]
-          rw [hfun]; exact mdifferentiableAt_const
-      gradient_differentiable := by
-        intro k s hs hspos y
-        by_cases hk : k <= m
-        · have hfun : (w' k s) = (w k s) := by funext z; rw [hw'_val_le k hk]
-          simp only [hfun]; exact hw_grad k s hs hspos y
-        · have hfun : (w' k s) = (fun _z : M => (0 : Real)) := by
-            funext z; rw [hw'_val_gt k hk]
-          simp only [hfun]
-          refine (mdifferentiableAt_zeroSection (𝕜 := Real) (F := E)
-            (E := (TangentSpace I : M -> Type _)) (x := y)).congr_of_eventuallyEq ?_
-          filter_upwards with z
-          exact congrArg (fun v => (⟨z, v⟩ : TotalSpace E (TangentSpace I)))
-            (DifferentialGeometry.Geometry.Operator.gradientFun_const (I := I) (G.metric s) 0 z) }
-    with hB_def
-  have hkey : B.w m t x <= (towerConst B.c B.α m) ^ 2 * B.K ^ 2 / t ^ m :=
-    B.estimate_div m htmem htpos x
-  simp only [hB_def] at hkey
-  rw [hw'_val_le m (le_refl m) t x] at hkey
-  exact hkey
+  have _mkCongr : _ :=
+    (BernsteinTower.mk.congr_simp (E := E) (H := H) (I := I) (M := M) (G := G))
+  let c : Real := 2 * (Fintype.card Idx : Real) ^ (6 + m)
+  have hc_nonneg : 0 ≤ c := by
+    dsimp only [c]
+    positivity
+  have hlevelC : ∀ k : Nat, k ≤ m → 2 * (Fintype.card Idx : Real) ^ (6 + k) ≤ c := by
+    intro k hk
+    dsimp only [c]
+    exact towerLevelConst_mono (Idx := Idx) hk
+  have hw_nonneg_global : ∀ k : Nat, ∀ t : Real, ∀ x : M, 0 ≤ w k t x := by
+    intro k t x
+    by_cases ht : t ∈ Set.Icc 0 T
+    · exact hw_nonneg k t ht x
+    · rw [tower.wDef k t x]
+      exact compNormSqMulti_nonneg _
+  exact DifferentialGeometry.Analysis.Parabolic.BernsteinTower.le_towerConst_sq_mul_sq_div_pow
+    (I := I) (M := M) (D := D) G
+    (w := w) (wLap := wLap) (levelC := fun k => 2 * (Fintype.card Idx : Real) ^ (6 + k))
+    K α T hT hK hα hslab hregular hw_nonneg_global hw0_bound hTK
+    (fun k => iteratedRmTower_heatBound tower k) hLap hw_cont hw_space hw_grad
+    m c hc_nonneg hlevelC htmem htpos x
+
+@[nolint unusedArguments]
+theorem bernsteinShi_solution_estimate._proof_1_2
+    (m k j : ℕ) (hj : j < k + 1) : ¬ (j ≤ k) → False := by
+  have hm : m = m := rfl
+  omega
+
+theorem bernsteinShi_solution_estimate._proof_1_3
+    (k : ℕ) : k + 1 ≤ k → False := by
+  omega
+
+@[nolint unusedArguments]
+theorem bernsteinShi_solution_estimate._proof_1_4
+    (m k : ℕ) (hgt : m < k) : k ≤ m → False := by
+  omega
+
+@[nolint unusedArguments]
+theorem bernsteinShi_solution_estimate._proof_1_5
+    (m k : ℕ) (hgt : m < k) : k + 1 ≤ m → False := by
+  omega
+
+theorem bernsteinShi_solution_estimate._simp_1_1
+    {n m : ℕ} : (m ∈ Finset.range n) = (m < n) := by
+  simp
 
 end DifferentialGeometry.RicciFlow

@@ -190,7 +190,7 @@ theorem lambdaNet_separated (hd : InjectivityRadiusDecay (I := I) X) (D : Real) 
   have h := Metric.edist_le_of_pairwiseDisjoint_eball hρ hSρ hx hy hxy
   simpa only [ρ] using h
 
-theorem RealizesDistance.dist_comm {hd : InjectivityRadiusDecay (I := I) X}
+protected theorem RealizesDistance.dist_comm {hd : InjectivityRadiusDecay (I := I) X}
     (hre : hd.RealizesDistance) (k : Nat) (x y : (X.obj k).M) :
     hd.dist k x y = hd.dist k y x := by
   let : EMetricSpace (X.obj k).M := (X.obj k).emetricSpace
@@ -199,7 +199,7 @@ theorem RealizesDistance.dist_comm {hd : InjectivityRadiusDecay (I := I) X}
   exact (ENNReal.ofReal_eq_ofReal_iff (hre.dist_nonneg k x y)
     (hre.dist_nonneg k y x)).mp this
 
-theorem RealizesDistance.dist_triangle {hd : InjectivityRadiusDecay (I := I) X}
+protected theorem RealizesDistance.dist_triangle {hd : InjectivityRadiusDecay (I := I) X}
     (hre : hd.RealizesDistance) (k : Nat) (x y z : (X.obj k).M) :
     hd.dist k x z ≤ hd.dist k x y + hd.dist k y z := by
   let : EMetricSpace (X.obj k).M := (X.obj k).emetricSpace

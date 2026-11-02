@@ -169,4 +169,26 @@ theorem IsBicollared.exists_mem_nhds_of_inter_frontier_subset {V R O : Set M}
   · exact key Ap Am hAp (hAm.trans interior_subset) hApc hApO hsplit hclAp
   · exact absurd ⟨hAp, hAm⟩ hnotnone
 
+
+theorem mem_interior_union_of_inter_frontier_eq {P Y O : Set M}
+    (hP : IsBicollared (frontier P)) [LocallyConnectedSpace (frontier P)]
+    (hPc : IsClosed P) (hYc : IsClosed Y) (hPreg : P ⊆ closure (interior P))
+    (hYreg : Y ⊆ closure (interior Y)) (hO : IsOpen O)
+    (hPY : O ∩ frontier P = O ∩ frontier Y)
+    (hint : Disjoint (interior P) (interior Y)) {y : M} (hyO : y ∈ O)
+    (hy : y ∈ frontier P) : y ∈ interior (P ∪ Y) := by
+  have hyY : y ∈ frontier Y := (hPY.subset ⟨hyO, hy⟩).2
+  have hRO : O ∩ frontier Y ⊆ P := by
+    intro z hz
+    exact hPc.frontier_subset (hPY.symm.subset hz).2
+  have hyR : y ∈ closure (interior Y) := hYreg (hYc.frontier_subset hyY)
+  obtain ⟨U, hU, -, hUV⟩ :=
+    IsBicollared.exists_mem_nhds_of_inter_frontier_subset hP hPc hYc hPreg hO hRO
+      hint.symm hyO hyR hy
+  exact mem_interior_iff_mem_nhds.mpr
+    (Filter.mem_of_superset hU fun z hz => by
+      by_cases hzP : z ∈ P
+      · exact Or.inl hzP
+      · exact Or.inr (interior_subset (hUV ⟨hz, hzP⟩)))
+
 end DifferentialGeometry.Topology

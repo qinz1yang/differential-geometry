@@ -126,8 +126,8 @@ private theorem harmonicAt_comp_linearIsometryEquiv
     exact hΔ_s (e y) hy
 
 private theorem norm_fderiv_comp_linearIsometryEquiv
-    {E F : Type*} [NormedAddCommGroup E] [InnerProductSpace ℝ E] [FiniteDimensional ℝ E]
-    [NormedAddCommGroup F] [InnerProductSpace ℝ F] [FiniteDimensional ℝ F]
+    {E F : Type*} [NormedAddCommGroup E] [InnerProductSpace ℝ E]
+    [NormedAddCommGroup F] [InnerProductSpace ℝ F]
     [Nontrivial E] [Nontrivial F]
     (e : E ≃ₗᵢ[ℝ] F) {u : F → ℝ} {x : E}
     (hu : DifferentiableAt ℝ u (e x)) :

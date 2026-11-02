@@ -2,6 +2,7 @@ import DifferentialGeometry.Geometry.Connection.Product
 import DifferentialGeometry.Geometry.Curvature.CurvatureOperator.Nullity
 import DifferentialGeometry.Geometry.Curvature.DimensionOne.Flat
 import DifferentialGeometry.Geometry.Curvature.ScalarTrace
+import DifferentialGeometry.Geometry.Curvature.CurvatureOperator.Derivatives.Covariant
 
 noncomputable section
 open Bundle
@@ -9,6 +10,7 @@ open scoped Manifold ContDiff
 open DifferentialGeometry DifferentialGeometry.Geometry.Connection
 open DifferentialGeometry.Geometry.Curvature
 open DifferentialGeometry.Geometry.Metric DifferentialGeometry.Geometry.VectorField DifferentialGeometry.Geometry.Connection
+open DifferentialGeometry.CheegerGromovCompactness
 open DifferentialGeometry.Tensor0SBundle
 
 namespace DifferentialGeometry.Geometry.Curvature
@@ -34,6 +36,28 @@ variable {E H M F K N : Type*}
   [TopologicalSpace K] {J : ModelWithCorners ℝ F K}
   [TopologicalSpace N] [ChartedSpace K N] [IsManifold J ∞ N] [T2Space N]
   [BoundarylessManifold J N]
+
+omit [FiniteDimensional ℝ E] [IsManifold I ∞ M] [T2Space M] [BoundarylessManifold I M]
+    [FiniteDimensional ℝ F] [IsManifold J ∞ N] [T2Space N] [BoundarylessManifold J N] in
+private theorem mvfderiv_prod_fst
+    (f : M → ℝ) (p : M × N) (v : TangentSpace (I.prod J) p)
+    (hf : MDifferentiableAt I 𝓘(ℝ, ℝ) f p.1) :
+    mvfderiv (I.prod J) (fun z : M × N => f z.1) p v = mvfderiv I f p.1 v.1 := by
+  have h := mvfderiv_comp (I := I) (I' := I.prod J) (M := M) (M' := M × N)
+    (f := Prod.fst) (g := f) p hf (mdifferentiableAt_fst (I := I) (I' := J))
+  simp only [mfderiv_fst] at h
+  exact congrArg (fun L : TangentSpace (I.prod J) p →L[ℝ] ℝ => L v) h
+
+omit [FiniteDimensional ℝ E] [IsManifold I ∞ M] [T2Space M] [BoundarylessManifold I M]
+    [FiniteDimensional ℝ F] [IsManifold J ∞ N] [T2Space N] [BoundarylessManifold J N] in
+private theorem mvfderiv_prod_snd
+    (f : N → ℝ) (p : M × N) (v : TangentSpace (I.prod J) p)
+    (hf : MDifferentiableAt J 𝓘(ℝ, ℝ) f p.2) :
+    mvfderiv (I.prod J) (fun z : M × N => f z.2) p v = mvfderiv J f p.2 v.2 := by
+  have h := mvfderiv_comp (I := J) (I' := I.prod J) (M := N) (M' := M × N)
+    (f := Prod.snd) (g := f) p hf (mdifferentiableAt_snd (I := I) (I' := J))
+  simp only [mfderiv_snd] at h
+  exact congrArg (fun L : TangentSpace (I.prod J) p →L[ℝ] ℝ => L v) h
 
 private theorem riemannSec_product
     (g : SmoothRiemannianMetric I M) (h : SmoothRiemannianMetric J N)
@@ -102,6 +126,213 @@ theorem riemannOp_productMetric
   rw [hX', hY', hZ'] at hh
   exact hp.trans (congrArg₂ Prod.mk hg.symm hh.symm)
 
+
+omit [BoundarylessManifold I M] [BoundarylessManifold J N] in
+private theorem covStep_prod_add
+    (g : SmoothRiemannianMetric I M) (h : SmoothRiemannianMetric J N)
+    {r : ℕ}
+    (A : Tensor0SField (𝕜 := ℝ) (E := E) (H := H) (I := I) (M := M)
+      (n := (∞ : WithTop ℕ∞)) r)
+    (B : Tensor0SField (𝕜 := ℝ) (E := F) (H := K) (I := J) (M := N)
+      (n := (∞ : WithTop ℕ∞)) r)
+    (C : Tensor0SField (𝕜 := ℝ) (E := E × F)
+      (I := I.prod J) (M := M × N) (n := (∞ : WithTop ℕ∞)) r)
+    (hC : ∀ (p : M) (q : N)
+      (u : Fin r → TangentSpace (I.prod J) (p, q)),
+      C (p, q) u = A p (fun i => (u i).1) + B q (fun i => (u i).2))
+    (x : M) (y : N)
+    (u : Fin (r + 1) → TangentSpace (I.prod J) (x, y)) :
+    covStep (I := I) g r A x (fun i => (u i).1) +
+        covStep (I := J) h r B y (fun i => (u i).2) =
+      covStep (I := I.prod J) (g.prod h) r C (x, y) u := by
+  classical
+  obtain ⟨X0, hX0⟩ := ContMDiffSection.exists_eq_at (I := I) (F := E)
+    (V := (TangentSpace I : M → Type _)) (n := (⊤ : ℕ∞)) x (u 0).1
+  choose W hW using fun q : Fin r => ContMDiffSection.exists_eq_at (I := I) (F := E)
+    (V := (TangentSpace I : M → Type _)) (n := (⊤ : ℕ∞)) x (u q.succ).1
+  obtain ⟨cX, hcX⟩ := ContMDiffSection.exists_eq_at (I := J) (F := F)
+    (V := (TangentSpace J : N → Type _)) (n := (⊤ : ℕ∞)) y (u 0).2
+  choose cW hcW using fun q : Fin r => ContMDiffSection.exists_eq_at (I := J) (F := F)
+    (V := (TangentSpace J : N → Type _)) (n := (⊤ : ℕ∞)) y (u q.succ).2
+  let Xl : ContMDiffSection (I.prod J) (E × F) ∞
+      (TangentSpace (I.prod J) : M × N → Type _) := productVectorField X0 cX
+  let Wl : Fin r → ContMDiffSection (I.prod J) (E × F) ∞
+      (TangentSpace (I.prod J) : M × N → Type _) :=
+    fun q => productVectorField (W q) (cW q)
+  have hXlpoint : Xl (x, y) = u 0 := by
+    change (X0 x, cX y) = ((u 0).1, (u 0).2)
+    rw [hX0, hcX]
+    rfl
+  have hWlpoint : ∀ q : Fin r, Wl q (x, y) = u q.succ := by
+    intro q
+    change ((W q) x, (cW q) y) = ((u q.succ).1, (u q.succ).2)
+    rw [hW q, hcW q]
+    rfl
+  have hconsL : Fin.cons (X0 x) (fun q : Fin r => W q x) = fun i => (u i).1 := by
+    funext i
+    refine Fin.cases ?_ (fun j => ?_) i
+    · exact hX0
+    · exact hW j
+  have hconsR : Fin.cons (Xl (x, y)) (fun q : Fin r => Wl q (x, y)) = u := by
+    funext i
+    refine Fin.cases ?_ (fun j => ?_) i
+    · exact hXlpoint
+    · exact hWlpoint j
+  have hconsS : Fin.cons (cX y) (fun q : Fin r => cW q y) = fun i => (u i).2 := by
+    funext i
+    refine Fin.cases ?_ (fun j => ?_) i
+    · exact hcX
+    · exact hcW j
+  have hL := covStep_eval_smooth_slots (I := I) g r A X0 W x
+  have hR := covStep_eval_smooth_slots (I := J) h r B cX cW y
+  have hProd := covStep_eval_smooth_slots (I := I.prod J) (g.prod h) r C Xl Wl (x, y)
+  have hgoalL := congrArg (fun w => covStep (I := I) g r A x w) hconsL
+  have hgoalR := congrArg (fun w => covStep (I := J) h r B y w) hconsS
+  have hgoalP := congrArg
+    (fun w => covStep (I := I.prod J) (g.prod h) r C (x, y) w) hconsR
+  have hL' := hgoalL.symm.trans hL
+  have hR' := hgoalR.symm.trans hR
+  have hP' := hgoalP.symm.trans hProd
+  have hFA : MDifferentiableAt (I.prod J) 𝓘(ℝ, ℝ)
+      (fun p : M × N => A p.1 (fun q => W q p.1)) (x, y) :=
+    ((tensor0SField_eval_smooth_slots_contMDiffAt (I := I) A W x).comp (x, y)
+      contMDiffAt_fst).mdifferentiableAt (by simp)
+  have hFB : MDifferentiableAt (I.prod J) 𝓘(ℝ, ℝ)
+      (fun p : M × N => B p.2 (fun q => cW q p.2)) (x, y) :=
+    ((tensor0SField_eval_smooth_slots_contMDiffAt (I := J) B cW y).comp (x, y)
+      contMDiffAt_snd).mdifferentiableAt (by simp)
+  have hderiv :
+      mvfderiv (I := I.prod J) (fun p : M × N => C p (fun q => Wl q p))
+          (x, y) (Xl (x, y)) =
+        mvfderiv (I := I) (fun x' : M => A x' (fun q => W q x')) x (X0 x) +
+          mvfderiv (I := J) (fun y' : N => B y' (fun q => cW q y')) y (cX y) := by
+    have hfun : (fun p : M × N => C p (fun q => Wl q p)) =
+        fun p : M × N =>
+          A p.1 (fun q => W q p.1) + B p.2 (fun q => cW q p.2) := by
+      funext p
+      obtain ⟨x', y'⟩ := p
+      rw [hC x' y' (fun q => Wl q (x', y'))]
+      rfl
+    rw [hfun]
+    change mvfderiv (I := I.prod J)
+        ((fun p : M × N => A p.1 (fun q => W q p.1)) +
+          (fun p : M × N => B p.2 (fun q => cW q p.2))) (x, y) (Xl (x, y)) = _
+    rw [mvfderiv_add hFA hFB]
+    change (mvfderiv (I := I.prod J)
+        (fun p : M × N => A p.1 (fun q => W q p.1)) (x, y)) (Xl (x, y)) +
+        (mvfderiv (I := I.prod J)
+          (fun p : M × N => B p.2 (fun q => cW q p.2)) (x, y)) (Xl (x, y)) = _
+    rw [mvfderiv_prod_fst (I := I) (J := J) (N := N)
+      (f := fun x' : M => A x' (fun q => W q x')) (p := (x, y))
+      (v := Xl (x, y)) (hf := (tensor0SField_eval_smooth_slots_contMDiffAt
+        (I := I) A W x).mdifferentiableAt (by simp))]
+    rw [mvfderiv_prod_snd (I := I) (J := J) (M := M)
+      (f := fun y' : N => B y' (fun q => cW q y')) (p := (x, y))
+      (v := Xl (x, y)) (hf := (tensor0SField_eval_smooth_slots_contMDiffAt
+        (I := J) B cW y).mdifferentiableAt (by simp))]
+    rfl
+  have hcorr :
+      (∑ q : Fin r, A x (Function.update (fun b : Fin r => W b x) q
+          (((leviCivitaConnectionOfMetric (I := I) g) (fun x' : M => W q x') x)
+            (X0 x)))) +
+        (∑ q : Fin r, B y (Function.update (fun b : Fin r => cW b y) q
+          (((leviCivitaConnectionOfMetric (I := J) h) (fun y' : N => cW q y') y)
+            (cX y)))) =
+        ∑ q : Fin r, C (x, y) (Function.update (fun b : Fin r => Wl b (x, y)) q
+          (((leviCivitaConnectionOfMetric (I := I.prod J) (g.prod h))
+            (fun p : M × N => Wl q p) (x, y)) (Xl (x, y)))) := by
+    rw [← Finset.sum_add_distrib]
+    refine Finset.sum_congr rfl (fun q _ => ?_)
+    rw [hC x y (Function.update (fun b : Fin r => Wl b (x, y)) q
+      (((leviCivitaConnectionOfMetric (I := I.prod J) (g.prod h))
+        (fun p : M × N => Wl q p) (x, y)) (Xl (x, y))))]
+    have hconn :
+        ((leviCivitaConnectionOfMetric (I := I.prod J) (g.prod h))
+            (fun p : M × N => Wl q p) (x, y)) (Xl (x, y)) =
+          (((leviCivitaConnectionOfMetric (I := I) g) (fun x' : M => W q x') x)
+              (X0 x),
+            ((leviCivitaConnectionOfMetric (I := J) h) (fun y' : N => cW q y') y)
+              (cX y)) := by
+      change ((leviCivitaConnectionOfMetric (I := I.prod J) (g.prod h))
+          (productVectorField (W q) (cW q)) (x, y))
+          (productVectorField X0 cX (x, y)) = _
+      rw [leviCivita_productVectorField_apply (I := I) (J := J) g h
+        (W q) (cW q) (x, y) (productVectorField X0 cX (x, y))]
+      rfl
+    congr 1
+    · refine congrArg (A x) (funext fun b => ?_)
+      by_cases hb : b = q
+      · rw [hb, Function.update_self, Function.update_self]
+        exact (congrArg Prod.fst hconn).symm
+      · rw [Function.update_of_ne hb, Function.update_of_ne hb]
+        rfl
+    · refine congrArg (B y) (funext fun b => ?_)
+      by_cases hb : b = q
+      · rw [hb, Function.update_self, Function.update_self]
+        exact (congrArg Prod.snd hconn).symm
+      · rw [Function.update_of_ne hb, Function.update_of_ne hb]
+        rfl
+  calc
+    covStep (I := I) g r A x (fun i => (u i).1) +
+        covStep (I := J) h r B y (fun i => (u i).2) =
+        (mvfderiv (I := I) (fun x' : M => A x' (fun q => W q x')) x (X0 x) -
+            ∑ q : Fin r, A x (Function.update (fun b : Fin r => W b x) q
+              (((leviCivitaConnectionOfMetric (I := I) g)
+                (fun x' : M => W q x') x) (X0 x)))) +
+          (mvfderiv (I := J) (fun y' : N => B y' (fun q => cW q y')) y (cX y) -
+            ∑ q : Fin r, B y (Function.update (fun b : Fin r => cW b y) q
+              (((leviCivitaConnectionOfMetric (I := J) h)
+                (fun y' : N => cW q y') y) (cX y)))) := by
+      rw [hL', hR']
+    _ = (mvfderiv (I := I) (fun x' : M => A x' (fun q => W q x')) x (X0 x) +
+          mvfderiv (I := J) (fun y' : N => B y' (fun q => cW q y')) y (cX y)) -
+          ((∑ q : Fin r, A x (Function.update (fun b : Fin r => W b x) q
+              (((leviCivitaConnectionOfMetric (I := I) g)
+                (fun x' : M => W q x') x) (X0 x)))) +
+            ∑ q : Fin r, B y (Function.update (fun b : Fin r => cW b y) q
+              (((leviCivitaConnectionOfMetric (I := J) h)
+                (fun y' : N => cW q y') y) (cX y)))) := by
+      ring
+    _ = mvfderiv (I := I.prod J) (fun p : M × N => C p (fun q => Wl q p))
+          (x, y) (Xl (x, y)) -
+          ∑ q : Fin r, C (x, y) (Function.update (fun b : Fin r => Wl b (x, y)) q
+            (((leviCivitaConnectionOfMetric (I := I.prod J) (g.prod h))
+              (fun p : M × N => Wl q p) (x, y)) (Xl (x, y)))) := by
+      rw [hderiv, hcorr]
+    _ = covStep (I := I.prod J) (g.prod h) r C (x, y) u := hP'.symm
+
+
+omit [BoundarylessManifold I M] [BoundarylessManifold J N] in
+theorem covStep_prod_fst
+    (g : SmoothRiemannianMetric I M) (h : SmoothRiemannianMetric J N)
+    {r : ℕ}
+    (A : Tensor0SField (𝕜 := ℝ) (E := E) (H := H) (I := I) (M := M)
+      (n := (∞ : WithTop ℕ∞)) r)
+    (B : Tensor0SField (𝕜 := ℝ) (E := E × F)
+      (I := I.prod J) (M := M × N) (n := (∞ : WithTop ℕ∞)) r)
+    (hAB : ∀ (p : M) (q : N)
+      (u : Fin r → TangentSpace (I.prod J) (p, q)),
+      B (p, q) u = A p (fun i => (u i).1))
+    (x : M) (y : N)
+    (u : Fin (r + 1) → TangentSpace (I.prod J) (x, y)) :
+    covStep (I := I) g r A x (fun i => (u i).1) =
+      covStep (I := I.prod J) (g.prod h) r B (x, y) u := by
+  let _ : CompleteSpace E := FiniteDimensional.complete ℝ E
+  let _ : CompleteSpace F := FiniteDimensional.complete ℝ F
+  have hh := covStep_prod_add (I := I) (J := J) (M := M) (N := N)
+    (g := g) (h := h) (A := A)
+    (B := (0 : Tensor0SField (𝕜 := ℝ) (E := F) (H := K) (I := J) (M := N)
+      (n := (∞ : WithTop ℕ∞)) r)) (C := B)
+    (fun p q w => by
+      rw [hAB p q w]
+      change A p (fun i => (w i).1) = A p (fun i => (w i).1) + 0
+      rw [add_zero]) x y u
+  rw [covStep_zero] at hh
+  change covStep (I := I) g r A x (fun i => (u i).1) + 0 =
+    covStep (I := I.prod J) (g.prod h) r B (x, y) u at hh
+  rw [add_zero] at hh
+  exact hh
+
 theorem ricciTensor_productMetric
     (g : SmoothRiemannianMetric I M) (h : SmoothRiemannianMetric J N)
     (x : M × N) (v w : TangentSpace (I.prod J) x) :
@@ -143,6 +374,204 @@ theorem metricRm04At_productMetric_apply
       metricRm04StandardAt h x.2 (v 0).2 (v 1).2 (v 2).2 (v 3).2
   rw [eq_inner_riem, eq_inner_riem, eq_inner_riem,
     riemannOp_productMetric, SmoothRiemannianMetric.prod_inner]
+
+
+theorem curvCovDeriv_prod_apply
+    [I.Boundaryless] [J.Boundaryless]
+    (g : SmoothRiemannianMetric I M) (h : SmoothRiemannianMetric J N) (k : ℕ) :
+    ∀ (x : M) (y : N) (u : Fin (k + 4) → TangentSpace (I.prod J) (x, y)),
+      curvCovDeriv (I := I.prod J) (M := M × N) (g.prod h) k (x, y) u =
+        curvCovDeriv (I := I) (M := M) g k x (fun i => (u i).1) +
+          curvCovDeriv (I := J) (M := N) h k y (fun i => (u i).2) := by
+  induction k with
+  | zero =>
+      intro x y u
+      change metricRm04At (I := I.prod J) (g.prod h) (x, y) u =
+        metricRm04At (I := I) g x (fun i => (u i).1) +
+          metricRm04At (I := J) h y (fun i => (u i).2)
+      exact metricRm04At_productMetric_apply (I := I) (J := J) g h (x, y) u
+  | succ k ih =>
+      intro x y u
+      have hstep := covStep_prod_add (I := I) (J := J) (M := M) (N := N)
+        (g := g) (h := h) (A := curvCovDeriv (I := I) (M := M) g k)
+        (B := curvCovDeriv (I := J) (M := N) h k)
+        (C := curvCovDeriv (I := I.prod J) (M := M × N) (g.prod h) k)
+        (fun p q w => ih p q w) x y u
+      rw [curvCovDeriv_succ (I := I.prod J) (M := M × N) (g.prod h) k,
+        curvCovDeriv_succ (I := I) (M := M) g k,
+        curvCovDeriv_succ (I := J) (M := N) h k,
+        curvStep_eq_covStep (I := I.prod J) (M := M × N) (g.prod h) k,
+        curvStep_eq_covStep (I := I) (M := M) g k,
+        curvStep_eq_covStep (I := J) (M := N) h k]
+      exact hstep.symm
+
+
+omit [BoundarylessManifold I M] [BoundarylessManifold J N] in
+private theorem normSq0S_prod_add_ge
+    (g : SmoothRiemannianMetric I M) (h : SmoothRiemannianMetric J N)
+    (p : M × N) (s : ℕ) (hs : 0 < s)
+    (T : Tensor0SSpace s I p.1) (U : Tensor0SSpace s J p.2)
+    (T' : Tensor0SSpace s (I.prod J) p)
+    (hT : ∀ slots : Fin s → TangentSpace (I.prod J) p,
+      T' slots = T (fun i => (slots i).1) + U (fun i => (slots i).2)) :
+    normSq0S g p.1 s T ≤ normSq0S (g.prod h) p s T' := by
+  classical
+  obtain ⟨b₁, hb₁⟩ := exists_orthonormal_basis g p.1
+  obtain ⟨b₂, hb₂⟩ := exists_orthonormal_basis h p.2
+  let b : Module.Basis
+      (Fin (Module.finrank ℝ (TangentSpace I p.1)) ⊕
+        Fin (Module.finrank ℝ (TangentSpace J p.2))) ℝ
+      (TangentSpace (I.prod J) p) := b₁.prod b₂
+  have b_inl (i : Fin (Module.finrank ℝ (TangentSpace I p.1))) :
+      b (Sum.inl i) = (show TangentSpace (I.prod J) p from (b₁ i, 0)) := by
+    apply Prod.ext
+    · exact Module.Basis.prod_apply_inl_fst b₁ b₂ i
+    · exact Module.Basis.prod_apply_inl_snd b₁ b₂ i
+  have b_inr (i : Fin (Module.finrank ℝ (TangentSpace J p.2))) :
+      b (Sum.inr i) = (show TangentSpace (I.prod J) p from (0, b₂ i)) := by
+    apply Prod.ext
+    · exact Module.Basis.prod_apply_inr_fst b₁ b₂ i
+    · exact Module.Basis.prod_apply_inr_snd b₁ b₂ i
+  have hb : ∀ i j, (g.prod h).inner p (b i) (b j) =
+      if i = j then (1 : ℝ) else 0 := by
+    intro i j
+    rcases i with i | i
+    · rcases j with j | j
+      · rw [b_inl, b_inl, SmoothRiemannianMetric.prod_inner]
+        change g.inner p.1 (b₁ i) (b₁ j) + h.inner p.2 0 0 = _
+        rw [hb₁]
+        simp
+      · rw [b_inl, b_inr, SmoothRiemannianMetric.prod_inner]
+        change g.inner p.1 (b₁ i) 0 + h.inner p.2 0 (b₂ j) = _
+        simp
+    · rcases j with j | j
+      · rw [b_inr, b_inl, SmoothRiemannianMetric.prod_inner]
+        change g.inner p.1 0 (b₁ j) + h.inner p.2 (b₂ i) 0 = _
+        simp
+      · rw [b_inr, b_inr, SmoothRiemannianMetric.prod_inner]
+        change g.inner p.1 0 0 + h.inner p.2 (b₂ i) (b₂ j) = _
+        rw [hb₂]
+        simp
+  rw [normSq0S_identity_eq_sum_sq g p.1 s b₁
+      (metricInverseInBasis_identity_of_orthonormal g b₁ hb₁),
+    normSq0S_identity_eq_sum_sq (g.prod h) p s b
+      (metricInverseInBasis_identity_of_orthonormal (g.prod h) b hb)]
+  simp only [component0S_apply]
+  let e : (Fin s → Fin (Module.finrank ℝ (TangentSpace I p.1))) →
+      (Fin s → Fin (Module.finrank ℝ (TangentSpace I p.1)) ⊕
+        Fin (Module.finrank ℝ (TangentSpace J p.2))) :=
+    fun t k => Sum.inl (t k)
+  have he : Function.Injective e := by
+    intro a c hac
+    funext k
+    exact Sum.inl.inj (congrFun hac k)
+  have hU0 (t : Fin s → Fin (Module.finrank ℝ (TangentSpace I p.1))) :
+      U (fun k => (b (e t k)).2) = 0 := by
+    have hz : (fun k => (b (e t k)).2) =
+        (fun _ => (0 : TangentSpace J p.2)) := by
+      funext k
+      change (b (Sum.inl (t k))).2 = (0 : F)
+      exact congrArg Prod.snd (b_inl (t k))
+    rw [hz]
+    exact U.map_coord_zero ⟨0, hs⟩ (by simp)
+  have himage :
+      Finset.sum (Finset.univ.image e) (fun t => (T' (fun k => b (t k))) ^ 2) =
+        Finset.sum Finset.univ
+          (fun t : Fin s → Fin (Module.finrank ℝ (TangentSpace I p.1)) =>
+            (T (fun k => b₁ (t k))) ^ 2) := by
+    rw [Finset.sum_image]
+    · refine Finset.sum_congr rfl (fun t _ => ?_)
+      congr 1
+      rw [hT, hU0, add_zero]
+      congr 1
+      funext k
+      exact congrArg Prod.fst (b_inl (t k))
+    · intro a _ c _ hac
+      exact he hac
+  rw [← himage]
+  apply Finset.sum_le_sum_of_subset_of_nonneg
+  · exact Finset.subset_univ _
+  · intro t _ ht
+    exact sq_nonneg _
+
+theorem curvDerivNorm_le_prod
+    [I.Boundaryless] [J.Boundaryless]
+    (g : SmoothRiemannianMetric I M) (h : SmoothRiemannianMetric J N)
+    (k : ℕ) (x : M) (y : N) :
+    curvDerivNorm (I := I) (M := M) k g x ≤
+      curvDerivNorm (I := I.prod J) (M := M × N) k (g.prod h) (x, y) := by
+  unfold curvDerivNorm
+  apply Real.sqrt_le_sqrt
+  unfold curvDerivNormSq
+  exact normSq0S_prod_add_ge (g := g) (h := h) (p := (x, y))
+    (s := k + 4)
+    (T := curvCovDeriv (I := I) (M := M) g k x)
+    (U := curvCovDeriv (I := J) (M := N) h k y)
+    (T' := curvCovDeriv (I := I.prod J) (M := M × N) (g.prod h) k (x, y))
+    (by omega)
+    (fun slots => curvCovDeriv_prod_apply (I := I) (J := J) g h k x y slots)
+
+
+omit [BoundarylessManifold I M] [BoundarylessManifold J N] in
+theorem iterCov_prod_fst
+    [CompleteSpace E] [CompleteSpace F]
+    (g : SmoothRiemannianMetric I M) (h : SmoothRiemannianMetric J N)
+    {r : ℕ}
+    (A : Tensor0SField (𝕜 := ℝ) (E := E) (H := H) (I := I) (M := M)
+      (n := (∞ : WithTop ℕ∞)) r)
+    (B : Tensor0SField (𝕜 := ℝ) (E := E × F)
+      (I := I.prod J) (M := M × N) (n := (∞ : WithTop ℕ∞)) r)
+    (hAB : ∀ (p : M) (q : N)
+      (u : Fin r → TangentSpace (I.prod J) (p, q)),
+      B (p, q) u = A p (fun i => (u i).1)) :
+    ∀ (m : ℕ) (x : M) (y : N)
+      (u : Fin (r + m) → TangentSpace (I.prod J) (x, y)),
+      iterCov (I := I.prod J) (M := M × N) (g.prod h) r B m (x, y) u =
+        iterCov (I := I) (M := M) g r A m x (fun i => (u i).1) := by
+  intro m
+  induction m with
+  | zero =>
+      intro x y u
+      exact hAB x y u
+  | succ m ih =>
+      intro x y u
+      rw [iterCov_succ (I := I.prod J) (M := M × N) (g.prod h) r B m,
+        iterCov_succ (I := I) (M := M) g r A m]
+      exact (covStep_prod_fst (I := I) (J := J) (g := g) (h := h)
+        (A := iterCov (I := I) (M := M) g r A m)
+        (B := iterCov (I := I.prod J) (M := M × N) (g.prod h) r B m)
+        (fun p q w => ih p q w) x y u).symm
+
+omit [BoundarylessManifold J N] in
+private theorem curvCovDeriv_eq_zero_of_metricRm04At_eq_zero
+    (h : SmoothRiemannianMetric J N)
+    (hflat : ∀ (y : N) (w : Fin 4 → TangentSpace J y), metricRm04At h y w = 0)
+    (k : ℕ) :
+    curvCovDeriv (I := J) (M := N) h k = 0 := by
+  let _ : CompleteSpace F := FiniteDimensional.complete ℝ F
+  induction k with
+  | zero =>
+      refine DFunLike.ext _ _ (fun y => ?_)
+      apply tensor0SSpace_ext
+      intro w
+      exact hflat y w
+  | succ k ih =>
+      rw [curvCovDeriv_succ (I := J) (M := N) h k, ih,
+        curvStep_eq_covStep (I := J) (M := N) h k, covStep_zero]
+
+theorem curvCovDeriv_prod_fst
+    [I.Boundaryless] [J.Boundaryless]
+    (g : SmoothRiemannianMetric I M) (h : SmoothRiemannianMetric J N)
+    (hflat : ∀ (y : N) (w : Fin 4 → TangentSpace J y), metricRm04At h y w = 0)
+    (k : ℕ) (x : M) (y : N)
+    (u : Fin (k + 4) → TangentSpace (I.prod J) (x, y)) :
+    curvCovDeriv (I := I.prod J) (M := M × N) (g.prod h) k (x, y) u =
+      curvCovDeriv (I := I) (M := M) g k x (fun i => (u i).1) := by
+  rw [curvCovDeriv_prod_apply (I := I) (J := J) g h k x y u,
+    curvCovDeriv_eq_zero_of_metricRm04At_eq_zero h hflat k]
+  have hz : (0 : Tensor0SField (𝕜 := ℝ) (E := F) (H := K) (I := J) (M := N)
+      (n := (∞ : WithTop ℕ∞)) (k + 4)) y (fun i => (u i).2) = 0 := rfl
+  rw [hz, add_zero]
 
 set_option backward.isDefEq.respectTransparency false in
 theorem normSq0S_metricRm04At_productMetric_of_eq_zero
@@ -322,5 +751,61 @@ theorem metricRicciAt_productMetric_apply
     DifferentialGeometry.metricRicciAt_apply_eq_ricciTensor (g := g) x.1 (v 0).1 (v 1).1,
     DifferentialGeometry.metricRicciAt_apply_eq_ricciTensor (g := h) x.2 (v 0).2 (v 1).2,
     ricciTensor_productMetric]
+
+
+theorem iterCov_metricRm04_prod_of_flat
+    [I.Boundaryless] [J.Boundaryless]
+    [CompleteSpace E] [CompleteSpace F]
+    (g : SmoothRiemannianMetric I M) (h : SmoothRiemannianMetric J N)
+    (hflat : ∀ (y : N) (w : Fin 4 → TangentSpace J y), metricRm04At h y w = 0) :
+    ∀ (m : ℕ) (x : M × N) (v : Fin (4 + m) → TangentSpace (I.prod J) x),
+      iterCov (I := I.prod J) (M := M × N) (g.prod h) 4 (metricRm04 (g.prod h)) m x v =
+        iterCov (I := I) (M := M) g 4 (metricRm04 g) m x.1
+          (fun i => (v i).1) := by
+  intro m
+  induction m with
+  | zero =>
+      intro x v
+      change metricRm04At (I := I.prod J) (g.prod h) x v =
+        metricRm04At (I := I) g x.1 (fun i => (v i).1)
+      rw [metricRm04At_productMetric_apply (I := I) (J := J) g h x v,
+        hflat x.2 (fun k => (v k).2), add_zero]
+  | succ m ih =>
+      intro x v
+      rw [iterCov_succ (I := I.prod J) (M := M × N) (g.prod h) 4
+          (metricRm04 (g.prod h)) m,
+        iterCov_succ (I := I) (M := M) g 4 (metricRm04 g) m]
+      exact (covStep_prod_fst (I := I) (J := J) (g := g) (h := h)
+        (A := iterCov (I := I) (M := M) g 4 (metricRm04 g) m)
+        (B := iterCov (I := I.prod J) (M := M × N) (g.prod h) 4
+          (metricRm04 (g.prod h)) m)
+        (fun p q w => ih (p, q) w) x.1 x.2 v).symm
+
+theorem iterCov_metricRicci_prod_of_flat
+    [CompleteSpace E] [CompleteSpace F]
+    (g : SmoothRiemannianMetric I M) (h : SmoothRiemannianMetric J N)
+    (hflat : ∀ (y : N) (w : Fin 2 → TangentSpace J y), metricRicciAt h y w = 0) :
+    ∀ (m : ℕ) (x : M × N) (v : Fin (2 + m) → TangentSpace (I.prod J) x),
+      iterCov (I := I.prod J) (M := M × N) (g.prod h) 2 (metricRicci (g.prod h)) m x v =
+        iterCov (I := I) (M := M) g 2 (metricRicci g) m x.1
+          (fun i => (v i).1) := by
+  intro m
+  induction m with
+  | zero =>
+      intro x v
+      change metricRicciAt (I := I.prod J) (g.prod h) x v =
+        metricRicciAt (I := I) g x.1 (fun i => (v i).1)
+      rw [metricRicciAt_productMetric_apply (I := I) (J := J) g h x v,
+        hflat x.2 (fun k => (v k).2), add_zero]
+  | succ m ih =>
+      intro x v
+      rw [iterCov_succ (I := I.prod J) (M := M × N) (g.prod h) 2
+          (metricRicci (g.prod h)) m,
+        iterCov_succ (I := I) (M := M) g 2 (metricRicci g) m]
+      exact (covStep_prod_fst (I := I) (J := J) (g := g) (h := h)
+        (A := iterCov (I := I) (M := M) g 2 (metricRicci g) m)
+        (B := iterCov (I := I.prod J) (M := M × N) (g.prod h) 2
+          (metricRicci (g.prod h)) m)
+        (fun p q w => ih (p, q) w) x.1 x.2 v).symm
 
 end DifferentialGeometry.Geometry.Curvature

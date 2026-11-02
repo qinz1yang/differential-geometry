@@ -11,7 +11,7 @@ open Set
 
 namespace DifferentialGeometry.Topology.PiecewiseLinear
 
-theorem IsAnnulusOn.symm {X : Type*} [TopologicalSpace X] {A A₀ A₁ : Set X}
+protected theorem IsAnnulusOn.symm {X : Type*} [TopologicalSpace X] {A A₀ A₁ : Set X}
     (h : IsAnnulusOn A A₀ A₁) : IsAnnulusOn A A₁ A₀ := by
   obtain ⟨φ, h₀, h₁⟩ := h
   let e := (Homeomorph.refl (Metric.sphere (0 : EuclideanSpace ℝ (Fin 2)) 1)).prodCongr

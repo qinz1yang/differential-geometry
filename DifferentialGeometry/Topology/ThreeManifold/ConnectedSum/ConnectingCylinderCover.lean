@@ -61,14 +61,14 @@ theorem isClosedEmbedding_outerLeft : _root_.Topology.IsClosedEmbedding (outerLe
   let : CompactSpace (outerPunctured c) :=
     isCompact_iff_compactSpace.mp (isClosed_outerPunctured c).isCompact
   have hcont : Continuous (outerLeft c d a) :=
-    (continuous_inl c.toBallChart d.toBallChart a.val.toHomeomorph).comp continuous_subtype_val
+    (ConnectedSumQuotient.continuous_inl c.toBallChart d.toBallChart a.val.toHomeomorph).comp continuous_subtype_val
   exact hcont.isClosedEmbedding ((inl_injective _ _ _).comp Subtype.val_injective)
 
 theorem isClosedEmbedding_outerRight : _root_.Topology.IsClosedEmbedding (outerRight c d a) := by
   let : CompactSpace (outerPunctured d) :=
     isCompact_iff_compactSpace.mp (isClosed_outerPunctured d).isCompact
   have hcont : Continuous (outerRight c d a) :=
-    (continuous_inr c.toBallChart d.toBallChart a.val.toHomeomorph).comp continuous_subtype_val
+    (ConnectedSumQuotient.continuous_inr c.toBallChart d.toBallChart a.val.toHomeomorph).comp continuous_subtype_val
   exact hcont.isClosedEmbedding ((inr_injective _ _ _).comp Subtype.val_injective)
 
 private theorem punctured_radial_of_not_outer (x : c.toBallChart.Punctured)

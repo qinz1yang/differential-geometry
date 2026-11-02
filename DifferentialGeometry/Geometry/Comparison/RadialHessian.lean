@@ -1,6 +1,7 @@
 import DifferentialGeometry.Geometry.Comparison.DistanceIndex
 import DifferentialGeometry.Geometry.Curvature.Coordinates.RiemannTensorBridge
 import DifferentialGeometry.Geometry.Curvature.Metric.SectionalCone
+import DifferentialGeometry.Geometry.Comparison.Hessian.Radial
 
 open DifferentialGeometry.Geometry.Curvature
 open DifferentialGeometry.Geometry.Connection
@@ -63,7 +64,7 @@ private theorem intrinsicJacobi_endpoint_deriv_le
     g.inner (γ L) (covDerivAlong (I := I) g γ J L) (J L) ≤
       g.inner (γ L) (J L) (J L) / L := by
   classical
-  letI : TopologicalSpace (TotalSpace E (TangentSpace I : M → Type _)) := inferInstance
+  let : TopologicalSpace (TotalSpace E (TangentSpace I : M → Type _)) := inferInstance
   dsimp only
   let γ := intrinsicGeodesic (I := I) g hEnorm p u
   let J := intrinsicJacobi (I := I) g hEnorm p u w

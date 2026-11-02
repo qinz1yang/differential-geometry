@@ -3,6 +3,9 @@ import DifferentialGeometry.Geometry.Metric.TensorInner.FiberNorm.Norm
 import DifferentialGeometry.Analysis.Sobolev.TensorHilbert.DeTurckLie.FirstOrderTerm.ConnectionDifferenceBounds
 import DifferentialGeometry.Analysis.Spectral.Tensor.CovGrad.CurvatureCoefficientDifferenceJetTower.PairTrace
 import DifferentialGeometry.Analysis.Sobolev.TensorHilbert.DeTurckLie.Kernel.RaisedGrid
+import DifferentialGeometry.Analysis.Spectral.Intrinsic.DeTurck.Pairing.TopOrder.Algebra
+import DifferentialGeometry.Analysis.Sobolev.TensorHilbert.OperatorField.SlotInsertion
+import DifferentialGeometry.Analysis.Sobolev.TensorHilbert.GridWindow.L2Envelope
 
 open DifferentialGeometry.TensorMetric (coframeS coframeS_apply
   exists_tangent_orthonormalBasis_with_norm_sum fiberNormSqComponent riemannianFiberNormSq
@@ -160,158 +163,7 @@ private lemma palatiniPureDT_eq_trace_fullRaised (g₀ g₁ : SmoothRiemannianMe
         (cometricDoubleTraceField (I := I) g₀ s)
         (endoSlotZeroCcTensor (I := I) (M := M) g₀ (s + 1)
           (metricComparisonEndomorphismField (I := I) (M := M) g₀ g₁)) := by
-  classical
-  apply SmoothCcTensor.ext
-  apply ContMDiffSection.ext
-  intro x
-  apply ContinuousLinearMap.ext
-  intro Z
-  apply Tensor0SSpace.toModel_injective
-  apply ContinuousMultilinearMap.ext
-  intro mm
-  have hLHS : Tensor0SSpace.toModel
-      ((show Tensor0SSpace (s + 2) I x →L[ℝ] Tensor0SSpace s I x from
-        (cometricDoubleTraceCc (I := I) (M := M) g₀ g₁ s).toSection x) Z) mm =
-      ∑ c : Fin (Module.finrank ℝ E),
-        Tensor0SSpace.toModel Z
-          (Fin.cons (tangentSpaceModelContinuousLinearEquiv (I := I) x
-              (smoothOrthoFrame (I := I) g₁ x c x))
-            (Fin.cons (tangentSpaceModelContinuousLinearEquiv (I := I) x
-              (smoothOrthoFrame (I := I) g₁ x c x)) mm)) := by
-    rw [show ((show Tensor0SSpace (s + 2) I x →L[ℝ] Tensor0SSpace s I x from
-        (cometricDoubleTraceCc (I := I) (M := M) g₀ g₁ s).toSection x) Z) =
-        cometricDoubleTraceFib (I := I) g₁ s x Z from rfl]
-    rw [cometricDoubleTraceFib_toModel (I := I) g₁ s x Z]
-    rw [modelDoubleTrace_apply (E := E) s (cometricLmodel (I := I) g₁ x)]
-    rw [cometric_dualTrace_eq_orthoFrame_diag (I := I) g₁ x
-      (mem_smoothOrthoFrameNeighborhood_self (I := I) (M := M) x) (Tensor0SSpace.toModel Z) mm]
-  rw [hLHS]
-  have hRHS : Tensor0SSpace.toModel
-      ((show Tensor0SSpace (s + 2) I x →L[ℝ] Tensor0SSpace s I x from
-        (ccOperatorFieldComp (I := I) (M := M) g₀ (s + 2) (s + 2) s
-          (cometricDoubleTraceField (I := I) g₀ s)
-          (endoSlotZeroCcTensor (I := I) (M := M) g₀ (s + 1)
-            (metricComparisonEndomorphismField (I := I) (M := M) g₀ g₁))).toSection x) Z) mm =
-      ∑ a : Fin (Module.finrank ℝ E),
-        Tensor0SSpace.toModel Z
-          (Fin.cons (tangentSpaceModelContinuousLinearEquiv (I := I) x
-              (metricComparisonEndomorphism (I := I) g₀ g₁ x
-                (smoothOrthoFrame (I := I) g₀ x a x)))
-            (Fin.cons (tangentSpaceModelContinuousLinearEquiv (I := I) x
-              (smoothOrthoFrame (I := I) g₀ x a x)) mm)) := by
-    rw [show ((show Tensor0SSpace (s + 2) I x →L[ℝ] Tensor0SSpace s I x from
-        (ccOperatorFieldComp (I := I) (M := M) g₀ (s + 2) (s + 2) s
-          (cometricDoubleTraceField (I := I) g₀ s)
-          (endoSlotZeroCcTensor (I := I) (M := M) g₀ (s + 1)
-            (metricComparisonEndomorphismField (I := I) (M := M) g₀ g₁))).toSection x) Z) =
-        cometricDoubleTraceFib (I := I) g₀ s x
-          (slotInsertEndoFib (I := I) (M := M) (s + 2) 0 x
-            (metricComparisonEndomorphismField (I := I) (M := M) g₀ g₁ x) Z) from by
-      rw [operatorFieldComposition_toSection]
-      rfl]
-    rw [cometricDoubleTraceFib_toModel (I := I) g₀ s x]
-    rw [modelDoubleTrace_apply (E := E) s (cometricLmodel (I := I) g₀ x)]
-    rw [cometric_dualTrace_eq_orthoFrame_diag (I := I) g₀ x
-      (mem_smoothOrthoFrameNeighborhood_self (I := I) (M := M) x)
-      (Tensor0SSpace.toModel
-        (slotInsertEndoFib (I := I) (M := M) (s + 2) 0 x
-          (metricComparisonEndomorphismField (I := I) (M := M) g₀ g₁ x) Z)) mm]
-    refine Finset.sum_congr rfl fun a _ => ?_
-    rw [slotInsertEndoFib_apply_eval]
-    rw [Fin.update_cons_zero]
-    rfl
-  rw [hRHS]
-  have hGrep : ∀ a : Fin (Module.finrank ℝ E),
-      tangentSpaceModelContinuousLinearEquiv (I := I) x
-          (metricComparisonEndomorphism (I := I) g₀ g₁ x
-            (smoothOrthoFrame (I := I) g₀ x a x)) =
-        ∑ c : Fin (Module.finrank ℝ E),
-          (g₀.inner x (smoothOrthoFrame (I := I) g₀ x a x) (smoothOrthoFrame (I := I) g₁ x c x)) •
-            tangentSpaceModelContinuousLinearEquiv (I := I) x
-              (smoothOrthoFrame (I := I) g₁ x c x) := by
-    intro a
-    have h1 := smoothOrthoFrame_parseval_expand (I := I) (M := M) g₁ x
-      (metricComparisonEndomorphism (I := I) g₀ g₁ x (smoothOrthoFrame (I := I) g₀ x a x))
-    conv_lhs => rw [h1]
-    rw [map_sum]
-    refine Finset.sum_congr rfl fun c _ => ?_
-    rw [map_smul]
-    congr 1
-    rw [g₁.symm x (smoothOrthoFrame (I := I) g₁ x c x)
-      (metricComparisonEndomorphism (I := I) g₀ g₁ x (smoothOrthoFrame (I := I) g₀ x a x))]
-    rw [CurvatureCoefficientDifferenceJetTower.g1_inner_metricComparisonEndomorphism_left (I := I) (M := M) g₀ g₁ x
-      (smoothOrthoFrame (I := I) g₀ x a x) (smoothOrthoFrame (I := I) g₁ x c x)]
-  symm
-  calc (∑ a : Fin (Module.finrank ℝ E),
-        Tensor0SSpace.toModel Z
-          (Fin.cons (tangentSpaceModelContinuousLinearEquiv (I := I) x
-              (metricComparisonEndomorphism (I := I) g₀ g₁ x
-                (smoothOrthoFrame (I := I) g₀ x a x)))
-            (Fin.cons (tangentSpaceModelContinuousLinearEquiv (I := I) x
-              (smoothOrthoFrame (I := I) g₀ x a x)) mm)))
-      = ∑ a : Fin (Module.finrank ℝ E), ∑ c : Fin (Module.finrank ℝ E),
-          (g₀.inner x (smoothOrthoFrame (I := I) g₀ x a x)
-            (smoothOrthoFrame (I := I) g₁ x c x)) *
-          Tensor0SSpace.toModel Z
-            (Fin.cons (tangentSpaceModelContinuousLinearEquiv (I := I) x
-                (smoothOrthoFrame (I := I) g₁ x c x))
-              (Fin.cons (tangentSpaceModelContinuousLinearEquiv (I := I) x
-                (smoothOrthoFrame (I := I) g₀ x a x)) mm)) := by
-        refine Finset.sum_congr rfl fun a _ => ?_
-        rw [hGrep a]
-        exact DifferentialGeometry.Analysis.Sobolev.toModel_cons_sum_smul_deTurckLieConnectionDifferenceDerivative (E := E) (Tensor0SSpace.toModel Z)
-          (Module.finrank ℝ E)
-          (fun c => g₀.inner x (smoothOrthoFrame (I := I) g₀ x a x)
-            (smoothOrthoFrame (I := I) g₁ x c x))
-          (fun c => tangentSpaceModelContinuousLinearEquiv (I := I) x
-            (smoothOrthoFrame (I := I) g₁ x c x))
-          (Fin.cons (tangentSpaceModelContinuousLinearEquiv (I := I) x
-            (smoothOrthoFrame (I := I) g₀ x a x)) mm)
-    _ = ∑ c : Fin (Module.finrank ℝ E), ∑ a : Fin (Module.finrank ℝ E),
-          (g₀.inner x (smoothOrthoFrame (I := I) g₀ x a x)
-            (smoothOrthoFrame (I := I) g₁ x c x)) *
-          Tensor0SSpace.toModel Z
-            (Fin.cons (tangentSpaceModelContinuousLinearEquiv (I := I) x
-                (smoothOrthoFrame (I := I) g₁ x c x))
-              (Fin.cons (tangentSpaceModelContinuousLinearEquiv (I := I) x
-                (smoothOrthoFrame (I := I) g₀ x a x)) mm)) :=
-        Finset.sum_comm
-    _ = ∑ c : Fin (Module.finrank ℝ E),
-          Tensor0SSpace.toModel Z
-            (Fin.cons (tangentSpaceModelContinuousLinearEquiv (I := I) x
-                (smoothOrthoFrame (I := I) g₁ x c x))
-              (Fin.cons (tangentSpaceModelContinuousLinearEquiv (I := I) x
-                (smoothOrthoFrame (I := I) g₁ x c x)) mm)) := by
-        refine Finset.sum_congr rfl fun c _ => ?_
-        have hsum := palatiniToModel_cons_cons_sum_smul (E := E) x (Tensor0SSpace.toModel Z)
-          (tangentSpaceModelContinuousLinearEquiv (I := I) x
-            (smoothOrthoFrame (I := I) g₁ x c x))
-          (Module.finrank ℝ E)
-          (fun a => g₀.inner x (smoothOrthoFrame (I := I) g₀ x a x)
-            (smoothOrthoFrame (I := I) g₁ x c x))
-          (fun a => tangentSpaceModelContinuousLinearEquiv (I := I) x
-            (smoothOrthoFrame (I := I) g₀ x a x)) mm
-        rw [← hsum]
-        congr 2
-        have hrep0 := smoothOrthoFrame_parseval_expand (I := I) (M := M) g₀ x
-          (smoothOrthoFrame (I := I) g₁ x c x)
-        congr 1
-        calc
-          (∑ a : Fin (Module.finrank ℝ E),
-              g₀.inner x (smoothOrthoFrame (I := I) g₀ x a x)
-                  (smoothOrthoFrame (I := I) g₁ x c x) •
-                tangentSpaceModelContinuousLinearEquiv (I := I) x
-                  (smoothOrthoFrame (I := I) g₀ x a x)) =
-              tangentSpaceModelContinuousLinearEquiv (I := I) x
-                (∑ a : Fin (Module.finrank ℝ E),
-                  g₀.inner x (smoothOrthoFrame (I := I) g₀ x a x)
-                      (smoothOrthoFrame (I := I) g₁ x c x) •
-                    smoothOrthoFrame (I := I) g₀ x a x) := by
-                rw [map_sum]
-                simp only [map_smul]
-          _ = tangentSpaceModelContinuousLinearEquiv (I := I) x
-                (smoothOrthoFrame (I := I) g₁ x c x) :=
-              congrArg (tangentSpaceModelContinuousLinearEquiv (I := I) x) hrep0.symm
+  exact pairTrace_decomposition (I := I) (M := M) g₀ g₁ s
 
 def cometricDoublePairTraceCoefficient
     (g₀ g₁ : SmoothRiemannianMetric I M) : SmoothCcTensor g₀ 6 2 :=
@@ -1051,26 +903,12 @@ lemma palatiniTermSlot2_riemannianFiberNormSq_le (g₀ g₁ : SmoothRiemannianMe
       (Module.finrank ℝ E : ℝ) ^ 2 *
         riemannianFiberNormSq (I := I) (M := M) g₀ 1 (2 + j) x
           ((iteratedCovGrad (I := I) g₀ 1 2 j (connectionDifferenceSection (I := I) g₁ g₀)).toSection x) := by
-  rw [palatiniTermSlotEndoCc_two_eq_reindex_slotExtend (I := I) (M := M) g₀
-    (connectionDifferenceEndomorphism (I := I) (M := M) g₀ g₁)]
-  rw [riemannianFiberNormSq_iteratedCovGrad_rsDomDomCongr_both_eq (I := I) (M := M) g₀ 3 4
-    (Equiv.swap (0 : Fin 3) 1) bilinearSlotInsertionCoefficientReindexPermFour
-    (slotExtend (I := I) (M := M) g₀ 2 3
-      (bilinearSlotInsertionCoefficient (I := I) (M := M) g₀ 1 (connectionDifferenceEndomorphism (I := I) (M := M) g₀ g₁))) j x]
-  refine le_trans (riemannianFiberNormSq_iteratedCovGrad_slotExtend_le (I := I) (M := M) g₀ 2 3
-    (bilinearSlotInsertionCoefficient (I := I) (M := M) g₀ 1 (connectionDifferenceEndomorphism (I := I) (M := M) g₀ g₁)) j x) ?_
-  rw [pow_two, mul_assoc]
-  refine mul_le_mul_of_nonneg_left ?_ (Nat.cast_nonneg _)
-  rw [CurvatureCoefficientDifferenceJetTower.termSlotEndoCc_one_eq_reindex_slotExtend (I := I) (M := M) g₀
-    (connectionDifferenceEndomorphism (I := I) (M := M) g₀ g₁)]
-  rw [riemannianFiberNormSq_iteratedCovGrad_rsDomDomCongr_both_eq (I := I) (M := M) g₀ 2 3
-    (Equiv.swap (0 : Fin 2) 1) (finRotate 3).symm
-    (slotExtend (I := I) (M := M) g₀ 1 2
-      (bilinearSlotInsertionCoefficient (I := I) (M := M) g₀ 0 (connectionDifferenceEndomorphism (I := I) (M := M) g₀ g₁))) j x]
-  refine le_trans (riemannianFiberNormSq_iteratedCovGrad_slotExtend_le (I := I) (M := M) g₀ 1 2
-    (bilinearSlotInsertionCoefficient (I := I) (M := M) g₀ 0 (connectionDifferenceEndomorphism (I := I) (M := M) g₀ g₁)) j x) ?_
-  refine mul_le_mul_of_nonneg_left (le_of_eq ?_) (Nat.cast_nonneg _)
-  rw [← connectionDifferenceSection_eq_bilinearSlotInsertionCoefficient_zero (I := I) (M := M) g₀ g₁]
+  exact riemannianFiberNormSq_iteratedCovGrad_bilinearSlotInsertionCoefficient_two_le
+    (I := I) (M := M) g₀
+    (connectionDifferenceEndomorphism (I := I) (M := M) g₀ g₁)
+    (connectionDifferenceSection (I := I) g₁ g₀)
+    (connectionDifferenceSection_eq_bilinearSlotInsertionCoefficient_zero
+      (I := I) (M := M) g₀ g₁).symm j x
 
 omit [NeZero (Module.finrank ℝ E)] [I.Boundaryless] [BoundarylessManifold I M]
     [SigmaCompactSpace M] in
@@ -1163,7 +1001,12 @@ theorem deTurckLieCovariantDerivativeSecondOrderCoefficient_l2 (g₀ g₁ : Smoo
           ((iteratedCovGrad (I := I) g₀ 1 2 j
             (connectionDifferenceSection (I := I) g₁ g₀)).toSection x) := by
   simpa only [deTurckLieCovariantDerivativeSecondOrderCoefficient] using
-    palatiniTermSlot2_riemannianFiberNormSq_le (I := I) (M := M) g₀ g₁ j x
+    riemannianFiberNormSq_iteratedCovGrad_bilinearSlotInsertionCoefficient_two_le
+      (I := I) (M := M) g₀
+      (connectionDifferenceEndomorphism (I := I) (M := M) g₀ g₁)
+      (connectionDifferenceSection (I := I) g₁ g₀)
+      (connectionDifferenceSection_eq_bilinearSlotInsertionCoefficient_zero
+        (I := I) (M := M) g₀ g₁).symm j x
 
 omit [SigmaCompactSpace M] in
 theorem deTurckLieCovariantDerivativeSecondOrderCoefficient_sub_l2
@@ -1194,7 +1037,10 @@ theorem deTurckLieCovariantDerivativeSecondOrderCoefficient_sub_l2
         bilinearSlotInsertionCoefficient (I := I) (M := M) g₀ 2 A by
     dsimp only [A, deTurckLieCovariantDerivativeSecondOrderCoefficient]
     rw [palatiniTermSlot_sub]]
-  exact palatiniTermSlot2_sub_le (I := I) (M := M) g₀ A _ hA j x
+  exact riemannianFiberNormSq_iteratedCovGrad_bilinearSlotInsertionCoefficient_two_le
+    (I := I) (M := M) g₀ A
+    (connectionDifferenceSection (I := I) g₁ g₀ - connectionDifferenceSection (I := I) g₂ g₀)
+    hA j x
 
 private noncomputable def palatiniKernelCLM (gA gB : SmoothRiemannianMetric I M) (x : M) :
     TangentSpace I x →L[ℝ] TangentSpace I x →L[ℝ] TangentSpace I x →L[ℝ] TangentSpace I x :=
@@ -2894,7 +2740,8 @@ theorem exists_deTurckLieCovariantDerivativeTerm_backgroundDifference_perOrder_l
   have hδ₁_lt : δ₁ < 1 := max_lt hδ₀ one_pos
   obtain ⟨C, hC_nn, hpt⟩ := palatiniCovDerivTermDiff_pointwise_gridWindow (I := I) (M := M)
     g₀ g_bg hδ₁_lt
-  obtain ⟨Kg, hKg_nn, hKg⟩ := palatiniL2_tameEnvelope_of_gridWindow (I := I) (M := M) g₀ a ha_super hR
+  obtain ⟨Kg, hKg_nn, hKg⟩ :=
+    exists_l2JetWindow_of_pointwise_gridWindow (I := I) (M := M) g₀ a ha_super hR
   refine ⟨fun i => C i * ∑ k ∈ Finset.range (i + 2), Kg k,
     fun i => mul_nonneg (hC_nn i) (Finset.sum_nonneg fun k _ => hKg_nn k), ?_⟩
   intro g₁ P δ hδ_le hδ htie hPball i
@@ -2910,9 +2757,10 @@ theorem exists_deTurckLieCovariantDerivativeTerm_backgroundDifference_perOrder_l
     have hδ0 : 0 ≤ δ := metricCauchySchwarzBound_nonneg (I := I) (M := M) g₀ x₀ P hδ
     have hδ_le' : δ ≤ δ₁ := le_trans hδ_le (le_max_left _ _)
     rw [hsubj]
-    exact hKg P hPball i (C i) (hC_nn i)
+    exact hKg P hPball 2 2 i
       (deTurckLieConnectionDifferenceDerivCoeffField (I := I) (M := M) g₀ g₁ g_bg -
         deTurckLieConnectionDifferenceDerivCoeffField (I := I) (M := M) g₀ g₁ g₀)
+      (C i) (hC_nn i)
       (fun x => hpt g₁ P htie hδ_le' hδ0 hδ i x)
   · have hM' : IsEmpty M := not_nonempty_iff.mp hM
     have hz : ‖iteratedCovGrad (I := I) g₀ 2 2 i

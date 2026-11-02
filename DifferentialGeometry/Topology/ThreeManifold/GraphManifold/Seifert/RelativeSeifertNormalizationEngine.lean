@@ -92,7 +92,7 @@ namespace Expansion
 
 variable {carrier X prot pred}
 
-def refl {G : S → Prop} {s : S} (h : G s) : Expansion carrier X prot pred G s where
+protected def refl {G : S → Prop} {s : S} (h : G s) : Expansion carrier X prot pred G s where
   Index := PUnit
   stage _ := s
   enum := [PUnit.unit]

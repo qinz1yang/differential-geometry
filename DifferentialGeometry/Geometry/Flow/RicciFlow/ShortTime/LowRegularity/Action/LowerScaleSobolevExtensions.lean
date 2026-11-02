@@ -310,56 +310,11 @@ theorem firstOrderActionThirdToSecondOrder_apply_ccTensorToHs
         (ccTensorToHs (I := I) (M := M) g 2 (3 : ℝ) W) =
       ccTensorToHs (I := I) (M := M) g 2 (2 : ℝ)
         (A.firstOrderAction (I := I) (M := M) W) := by
-  obtain ⟨Ca, _, haction⟩ :=
-    exists_lowerScaleFirstOrderAction_thirdToSecondOrder_bound (I := I) (M := M) hDim g
-  obtain ⟨Cs, _, hspec⟩ :=
-    exists_firstOrderAction_thirdToSecondOrder_spectralSobolev_bound (I := I) (M := M) g
-  let J : ℝ :=
-    covariantJetNormSq (I := I) (M := M) g 2 A.zeroOrderCoefficient +
-      covariantJetNormSq (I := I) (M := M) g 2 A.firstOrderCoefficient
-  let B : ℝ := Real.sqrt J
-  let Q : ℝ := (Ca * B) ^ 2
-  have hJ : 0 ≤ J := by
-    exact add_nonneg
-      (Finset.sum_nonneg fun _ _ => sq_nonneg _)
-      (Finset.sum_nonneg fun _ _ => sq_nonneg _)
-  have hB : 0 ≤ B := Real.sqrt_nonneg _
-  have hBsq : B ^ 2 = J := by
-    simpa only [B] using Real.sq_sqrt hJ
-  have hQ : 0 ≤ Q := sq_nonneg _
-  have hact : ∀ V : SmoothCcTensor g 0 2,
-      covariantJetNormSq (I := I) (M := M) g 2
-          (A.firstOrderAction (I := I) (M := M) V) ≤
-        Q * covariantJetNormSq (I := I) (M := M) g 3 V := by
-    intro V
-    let D : ℝ :=
-      Real.sqrt (covariantJetNormSq (I := I) (M := M) g 3 V)
-    have hV : 0 ≤ covariantJetNormSq (I := I) (M := M) g 3 V :=
-      Finset.sum_nonneg fun _ _ => sq_nonneg _
-    have hD : 0 ≤ D := Real.sqrt_nonneg _
-    have hDsq :
-        D ^ 2 = covariantJetNormSq (I := I) (M := M) g 3 V := by
-      simpa only [D] using Real.sq_sqrt hV
-    calc
-      covariantJetNormSq (I := I) (M := M) g 2
-          (A.firstOrderAction (I := I) (M := M) V) ≤
-          (Ca * B * D) ^ 2 := by
-        apply haction A V B D hB hD
-        · rw [hBsq]
-        · rw [hDsq]
-      _ = Q * covariantJetNormSq (I := I) (M := M) g 3 V := by
-        rw [show (Ca * B * D) ^ 2 = (Ca * B) ^ 2 * D ^ 2 by ring,
-          hDsq]
-  have hdense3 : DenseRange
-      (ccToHsLin (I := I) (M := M) g 2 (3 : ℝ)) :=
-    ccToHsLin_dense (I := I) (M := M) g 2 (by positivity)
-  change
-    ((firstOrderActionCore (I := I) (M := M) g A (2 : ℝ)).extendOfNorm
-        (ccToHsLin (I := I) (M := M) g 2 (3 : ℝ)))
-        ((ccToHsLin (I := I) (M := M) g 2 (3 : ℝ)) W) =
-      (firstOrderActionCore (I := I) (M := M) g A (2 : ℝ)) W
-  apply LinearMap.extendOfNorm_eq hdense3
-  exact ⟨Cs * Real.sqrt Q, hspec A Q hQ hact⟩
+  simpa only [LowerScaleActionCoefficients.firstOrderActionThirdToSecondOrder,
+    firstOrderActionCore, DifferentialGeometry.Analysis.Spectral.firstOrderActionThirdToSecondOrder,
+    LowerScaleActionCoefficients.firstOrderAction, firstOrderCoefficientAction] using
+    DifferentialGeometry.Analysis.Spectral.firstOrderActionThirdToSecondOrder_apply_ccTensorToHs
+      (I := I) (M := M) hDim g A.zeroOrderCoefficient A.firstOrderCoefficient W
 
 theorem firstOrderActionSecondToFirstOrder_apply_ccTensorToHs
     (hDim : Module.finrank ℝ E = 3)

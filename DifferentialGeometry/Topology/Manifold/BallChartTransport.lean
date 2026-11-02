@@ -103,15 +103,15 @@ def BallChartTransport (c : BallChart 3 (𝓡 3) M) (c' : BallChart 3 (𝓡 3) M
   ∃ Φ : Diffeomorph (𝓡 3) (𝓡 3) M M' ∞,
     ∀ x ∈ Metric.closedBall (0 : ballChartModel) 2, Φ (c.chart x) = c'.chart x
 
-theorem BallChartTransport.refl (c : BallChart 3 (𝓡 3) M) : BallChartTransport c c :=
+protected theorem BallChartTransport.refl (c : BallChart 3 (𝓡 3) M) : BallChartTransport c c :=
   ⟨Diffeomorph.refl (𝓡 3) M ∞, fun _ _ => rfl⟩
 
-theorem BallChartTransport.symm {c : BallChart 3 (𝓡 3) M} {c' : BallChart 3 (𝓡 3) M'}
+protected theorem BallChartTransport.symm {c : BallChart 3 (𝓡 3) M} {c' : BallChart 3 (𝓡 3) M'}
     (h : BallChartTransport c c') : BallChartTransport c' c := by
   obtain ⟨Φ, hΦ⟩ := h
   exact ⟨Φ.symm, fun x hx => by rw [← hΦ x hx, Diffeomorph.symm_apply_apply]⟩
 
-theorem BallChartTransport.trans {c : BallChart 3 (𝓡 3) M} {c' : BallChart 3 (𝓡 3) M'}
+protected theorem BallChartTransport.trans {c : BallChart 3 (𝓡 3) M} {c' : BallChart 3 (𝓡 3) M'}
     {c'' : BallChart 3 (𝓡 3) M''} (h : BallChartTransport c c') (h' : BallChartTransport c' c'') :
     BallChartTransport c c'' := by
   obtain ⟨Φ, hΦ⟩ := h
@@ -131,11 +131,11 @@ theorem BallChartIsotopic.toTransport {c c' : BallChart 3 (𝓡 3) M}
   obtain ⟨J, -, -, -, hJ⟩ := h
   exact ⟨J 1, hJ⟩
 
-theorem BallChartIsotopic.refl (c : BallChart 3 (𝓡 3) M) : BallChartIsotopic c c := by
+protected theorem BallChartIsotopic.refl (c : BallChart 3 (𝓡 3) M) : BallChartIsotopic c c := by
   exact ⟨fun _ => Diffeomorph.refl (𝓡 3) M ∞, contMDiff_snd, contMDiff_snd, rfl,
     fun _ _ => rfl⟩
 
-theorem BallChartIsotopic.trans {c c' c'' : BallChart 3 (𝓡 3) M} (h : BallChartIsotopic c c')
+protected theorem BallChartIsotopic.trans {c c' c'' : BallChart 3 (𝓡 3) M} (h : BallChartIsotopic c c')
     (h' : BallChartIsotopic c' c'') : BallChartIsotopic c c'' := by
   obtain ⟨J, hJ, hJi, hJ0, hJ1⟩ := h
   obtain ⟨K, hK, hKi, hK0, hK1⟩ := h'
@@ -147,7 +147,7 @@ theorem BallChartIsotopic.trans {c c' c'' : BallChart 3 (𝓡 3) M} (h : BallCha
   · intro x hx
     simp only [Diffeomorph.coe_trans, Function.comp_apply, hJ1 x hx, hK1 x hx]
 
-theorem BallChartIsotopic.symm {c c' : BallChart 3 (𝓡 3) M} (h : BallChartIsotopic c c') :
+protected theorem BallChartIsotopic.symm {c c' : BallChart 3 (𝓡 3) M} (h : BallChartIsotopic c c') :
     BallChartIsotopic c' c := by
   obtain ⟨J, hJ, hJi, hJ0, hJ1⟩ := h
   refine ⟨fun t => (J t).symm, hJi, ?_, ?_, ?_⟩
@@ -234,14 +234,14 @@ def OrientedBallChartTransport {M : ConnectedClosedOrientedManifold.{u} 3}
       ∀ x ∈ Metric.closedBall (0 : EuclideanSpace ℝ (Fin 3)) 2,
         Φ (c.toBallChart.chart x) = c'.toBallChart.chart x
 
-theorem OrientedBallChartTransport.refl
+protected theorem OrientedBallChartTransport.refl
     {M : ConnectedClosedOrientedManifold.{u} 3}
     (c : OrientedBallChart M.toClosedOrientedManifold) :
     OrientedBallChartTransport c c :=
   ⟨Diffeomorph.refl (𝓡 3) M.Carrier ∞, Diffeomorph.preservesOrientation_refl M.orientation,
     fun _ _ => rfl⟩
 
-theorem OrientedBallChartTransport.symm
+protected theorem OrientedBallChartTransport.symm
     {M : ConnectedClosedOrientedManifold.{u} 3} {M' : ConnectedClosedOrientedManifold.{v} 3}
     {c : OrientedBallChart M.toClosedOrientedManifold}
     {c' : OrientedBallChart M'.toClosedOrientedManifold}
@@ -250,7 +250,7 @@ theorem OrientedBallChartTransport.symm
   exact ⟨Φ.symm, Diffeomorph.preservesOrientation_symm hΦo, fun x hx => by
     rw [← hΦ x hx, Diffeomorph.symm_apply_apply]⟩
 
-theorem OrientedBallChartTransport.trans
+protected theorem OrientedBallChartTransport.trans
     {M : ConnectedClosedOrientedManifold.{u} 3} {M' : ConnectedClosedOrientedManifold.{v} 3}
     {M'' : ConnectedClosedOrientedManifold.{w} 3}
     {c : OrientedBallChart M.toClosedOrientedManifold}

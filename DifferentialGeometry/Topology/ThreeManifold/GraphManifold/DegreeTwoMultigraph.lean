@@ -23,152 +23,216 @@ def dartHead (src tgt : Ed → V) (d : Ed × Bool) : V := bif d.2 then tgt d.1 e
 
 def dartFlip (d : Ed × Bool) : Ed × Bool := (d.1, !d.2)
 
-theorem dartFlip_dartFlip (d : Ed × Bool) : dartFlip (dartFlip d) = d := by
-  simp [dartFlip]
+section
 
-theorem dartFlip_ne (d : Ed × Bool) : dartFlip d ≠ d := by
-  intro h
-  have h2 := congrArg Prod.snd h
-  simp [dartFlip] at h2
+open private dartFlip_dartFlip dartFlip_ne card_dartHead_eq from
+  DifferentialGeometry.Topology.Combinatorics.DegreeTwoMultigraph
+
+private theorem dartFlip_dartFlip_gen (d : Ed × Bool) : dartFlip (dartFlip d) = d :=
+  dartFlip_dartFlip d
+
+theorem dartFlip_dartFlip (d : Ed × Bool) : dartFlip (dartFlip d) = d :=
+  dartFlip_dartFlip_gen d
+
+private theorem dartFlip_ne_gen (d : Ed × Bool) : dartFlip d ≠ d :=
+  dartFlip_ne d
+
+theorem dartFlip_ne (d : Ed × Bool) : dartFlip d ≠ d :=
+  dartFlip_ne_gen d
+
+private theorem card_dartHead_eq_gen [Fintype Ed] [DecidableEq V] (src tgt : Ed → V) (w : V) :
+    (univ.filter (fun d : Ed × Bool => dartHead src tgt d = w)).card =
+      (univ.filter (fun e => src e = w)).card + (univ.filter (fun e => tgt e = w)).card :=
+  card_dartHead_eq src tgt w
 
 theorem card_dartHead_eq [Fintype Ed] [DecidableEq V] (src tgt : Ed → V) (w : V) :
     (univ.filter (fun d : Ed × Bool => dartHead src tgt d = w)).card =
-      (univ.filter (fun e => src e = w)).card + (univ.filter (fun e => tgt e = w)).card := by
-  simp only [Finset.card_filter]
-  rw [Fintype.sum_prod_type]
-  simp only [Fintype.sum_bool, dartHead, Bool.cond_true, Bool.cond_false]
-  rw [Finset.sum_add_distrib, add_comm]
-  congr 1
+      (univ.filter (fun e => src e = w)).card + (univ.filter (fun e => tgt e = w)).card :=
+  card_dartHead_eq_gen src tgt w
+
+end
 
 variable [Fintype Ed] [DecidableEq V] (src tgt : Ed → V)
   (hdeg : ∀ w, (univ.filter (fun d : Ed × Bool => dartHead src tgt d = w)).card = 2)
 
+section
+
+open private exists_dartOther eq_of_ne_of_dartHead_eq from
+  DifferentialGeometry.Topology.Combinatorics.DegreeTwoMultigraph
+
+include hdeg in
+private theorem exists_dartOther_gen (d : Ed × Bool) :
+    ∃ d', d' ≠ d ∧ dartHead src tgt d' = dartHead src tgt d :=
+  exists_dartOther src tgt hdeg d
+
 include hdeg in
 theorem exists_dartOther (d : Ed × Bool) :
-    ∃ d', d' ≠ d ∧ dartHead src tgt d' = dartHead src tgt d := by
-  classical
-  obtain ⟨x, y, hxy, hs⟩ := Finset.card_eq_two.mp (hdeg (dartHead src tgt d))
-  have hmem : ∀ z, z ∈ ({x, y} : Finset (Ed × Bool)) ↔ dartHead src tgt z = dartHead src tgt d := by
-    intro z
-    rw [← hs]
-    simp
-  have hd := (hmem d).mpr rfl
-  rcases Finset.mem_insert.mp hd with hdx | hdy
-  · subst hdx
-    exact ⟨y, hxy.symm, (hmem y).mp (by simp)⟩
-  · rw [Finset.mem_singleton] at hdy
-    subst hdy
-    exact ⟨x, hxy, (hmem x).mp (by simp)⟩
+    ∃ d', d' ≠ d ∧ dartHead src tgt d' = dartHead src tgt d :=
+  exists_dartOther_gen src tgt hdeg d
+
+include hdeg in
+private theorem eq_of_ne_of_dartHead_eq_gen {d a b : Ed × Bool} (ha : a ≠ d) (hb : b ≠ d)
+    (ha' : dartHead src tgt a = dartHead src tgt d) (hb' : dartHead src tgt b = dartHead src tgt d) :
+    a = b :=
+  eq_of_ne_of_dartHead_eq src tgt hdeg ha hb ha' hb'
 
 include hdeg in
 theorem eq_of_ne_of_dartHead_eq {d a b : Ed × Bool} (ha : a ≠ d) (hb : b ≠ d)
     (ha' : dartHead src tgt a = dartHead src tgt d) (hb' : dartHead src tgt b = dartHead src tgt d) :
-    a = b := by
-  classical
-  by_contra hab
-  have hsub : ({d, a, b} : Finset (Ed × Bool)) ⊆
-      univ.filter (fun z : Ed × Bool => dartHead src tgt z = dartHead src tgt d) := by
-    intro z hz
-    simp only [Finset.mem_insert, Finset.mem_singleton] at hz
-    rcases hz with rfl | rfl | rfl <;> simp [ha', hb']
-  have hcard : ({d, a, b} : Finset (Ed × Bool)).card = 3 := by
-    rw [Finset.card_insert_of_notMem, Finset.card_pair hab]
-    simp only [Finset.mem_insert, Finset.mem_singleton, not_or]
-    exact ⟨Ne.symm ha, Ne.symm hb⟩
-  have hle := Finset.card_le_card hsub
-  rw [hcard, hdeg] at hle
-  omega
+    a = b :=
+  eq_of_ne_of_dartHead_eq_gen src tgt hdeg ha hb ha' hb'
+
+end
 
 def dartOther (d : Ed × Bool) : Ed × Bool := Classical.choose (exists_dartOther src tgt hdeg d)
 
+section
+
+open private dartOther_ne dartHead_dartOther dartOther_dartOther from
+  DifferentialGeometry.Topology.Combinatorics.DegreeTwoMultigraph
+
+private theorem dartOther_ne_gen (d : Ed × Bool) : dartOther src tgt hdeg d ≠ d :=
+  dartOther_ne src tgt hdeg d
+
 theorem dartOther_ne (d : Ed × Bool) : dartOther src tgt hdeg d ≠ d :=
-  (Classical.choose_spec (exists_dartOther src tgt hdeg d)).1
+  dartOther_ne_gen src tgt hdeg d
+
+private theorem dartHead_dartOther_gen (d : Ed × Bool) :
+    dartHead src tgt (dartOther src tgt hdeg d) = dartHead src tgt d :=
+  dartHead_dartOther src tgt hdeg d
 
 theorem dartHead_dartOther (d : Ed × Bool) :
     dartHead src tgt (dartOther src tgt hdeg d) = dartHead src tgt d :=
-  (Classical.choose_spec (exists_dartOther src tgt hdeg d)).2
+  dartHead_dartOther_gen src tgt hdeg d
+
+private theorem dartOther_dartOther_gen (d : Ed × Bool) :
+    dartOther src tgt hdeg (dartOther src tgt hdeg d) = d :=
+  dartOther_dartOther src tgt hdeg d
 
 theorem dartOther_dartOther (d : Ed × Bool) :
     dartOther src tgt hdeg (dartOther src tgt hdeg d) = d :=
-  eq_of_ne_of_dartHead_eq src tgt hdeg (dartOther_ne src tgt hdeg _)
-    (Ne.symm (dartOther_ne src tgt hdeg d)) (dartHead_dartOther src tgt hdeg _)
-    (dartHead_dartOther src tgt hdeg d).symm
+  dartOther_dartOther_gen src tgt hdeg d
+
+end
 
 def dartStep : Equiv.Perm (Ed × Bool) :=
   (Function.Involutive.toPerm dartFlip dartFlip_dartFlip).trans
     (Function.Involutive.toPerm (dartOther src tgt hdeg) (dartOther_dartOther src tgt hdeg))
 
+section
+
+open private dartStep_apply dartStep_dartFlip dartStep_dartFlip_dartStep dartHead_dartFlip_iterate iterate_dartFlip_iterate dartFlip_iterate_eq dartFlip_ne_iterate mem_periodicPts_dartStep sameCycle_iterate sameCycle_dartFlip from
+  DifferentialGeometry.Topology.Combinatorics.DegreeTwoMultigraph
+
+private theorem dartStep_apply_gen (d : Ed × Bool) :
+    dartStep src tgt hdeg d = dartOther src tgt hdeg (dartFlip d) :=
+  dartStep_apply src tgt hdeg d
+
 theorem dartStep_apply (d : Ed × Bool) :
-    dartStep src tgt hdeg d = dartOther src tgt hdeg (dartFlip d) := rfl
+    dartStep src tgt hdeg d = dartOther src tgt hdeg (dartFlip d) :=
+  dartStep_apply_gen src tgt hdeg d
+
+private theorem dartStep_dartFlip_gen (z : Ed × Bool) :
+    dartStep src tgt hdeg (dartFlip z) = dartOther src tgt hdeg z :=
+  dartStep_dartFlip src tgt hdeg z
 
 theorem dartStep_dartFlip (z : Ed × Bool) :
-    dartStep src tgt hdeg (dartFlip z) = dartOther src tgt hdeg z := by
-  rw [dartStep_apply, dartFlip_dartFlip]
+    dartStep src tgt hdeg (dartFlip z) = dartOther src tgt hdeg z :=
+  dartStep_dartFlip_gen src tgt hdeg z
+
+private theorem dartStep_dartFlip_dartStep_gen (z : Ed × Bool) :
+    dartStep src tgt hdeg (dartFlip (dartStep src tgt hdeg z)) = dartFlip z :=
+  dartStep_dartFlip_dartStep src tgt hdeg z
 
 theorem dartStep_dartFlip_dartStep (z : Ed × Bool) :
-    dartStep src tgt hdeg (dartFlip (dartStep src tgt hdeg z)) = dartFlip z := by
-  rw [dartStep_dartFlip, dartStep_apply, dartOther_dartOther]
+    dartStep src tgt hdeg (dartFlip (dartStep src tgt hdeg z)) = dartFlip z :=
+  dartStep_dartFlip_dartStep_gen src tgt hdeg z
+
+private theorem dartHead_dartFlip_iterate_gen (x : Ed × Bool) (k : ℕ) :
+    dartHead src tgt (dartFlip ((dartStep src tgt hdeg)^[k] x)) =
+      dartHead src tgt ((dartStep src tgt hdeg)^[k + 1] x) :=
+  dartHead_dartFlip_iterate src tgt hdeg x k
 
 theorem dartHead_dartFlip_iterate (x : Ed × Bool) (k : ℕ) :
     dartHead src tgt (dartFlip ((dartStep src tgt hdeg)^[k] x)) =
-      dartHead src tgt ((dartStep src tgt hdeg)^[k + 1] x) := by
-  rw [iterate_succ_apply', dartStep_apply, dartHead_dartOther]
+      dartHead src tgt ((dartStep src tgt hdeg)^[k + 1] x) :=
+  dartHead_dartFlip_iterate_gen src tgt hdeg x k
+
+private theorem iterate_dartFlip_iterate_gen (i : ℕ) (z : Ed × Bool) :
+    (dartStep src tgt hdeg)^[i] (dartFlip ((dartStep src tgt hdeg)^[i] z)) = dartFlip z :=
+  iterate_dartFlip_iterate src tgt hdeg i z
 
 theorem iterate_dartFlip_iterate (i : ℕ) (z : Ed × Bool) :
-    (dartStep src tgt hdeg)^[i] (dartFlip ((dartStep src tgt hdeg)^[i] z)) = dartFlip z := by
-  induction i with
-  | zero => rfl
-  | succ i ih =>
-    rw [iterate_succ_apply, iterate_succ_apply', dartStep_dartFlip_dartStep, ih]
+    (dartStep src tgt hdeg)^[i] (dartFlip ((dartStep src tgt hdeg)^[i] z)) = dartFlip z :=
+  iterate_dartFlip_iterate_gen src tgt hdeg i z
+
+private theorem dartFlip_iterate_eq_gen (y : Ed × Bool) (m : ℕ)
+    (h : dartFlip y = (dartStep src tgt hdeg)^[m] y) :
+    ∀ k ≤ m, dartFlip ((dartStep src tgt hdeg)^[k] y) = (dartStep src tgt hdeg)^[m - k] y :=
+  dartFlip_iterate_eq src tgt hdeg y m h
 
 theorem dartFlip_iterate_eq (y : Ed × Bool) (m : ℕ)
     (h : dartFlip y = (dartStep src tgt hdeg)^[m] y) :
-    ∀ k ≤ m, dartFlip ((dartStep src tgt hdeg)^[k] y) = (dartStep src tgt hdeg)^[m - k] y := by
-  intro k
-  induction k with
-  | zero => intro _; simpa using h
-  | succ k ih =>
-    intro hk
-    have h1 := ih (by omega)
-    apply (dartStep src tgt hdeg).injective
-    rw [iterate_succ_apply', dartStep_dartFlip_dartStep, h1]
-    have hm : m - k = (m - (k + 1)) + 1 := by omega
-    rw [hm, iterate_succ_apply']
+    ∀ k ≤ m, dartFlip ((dartStep src tgt hdeg)^[k] y) = (dartStep src tgt hdeg)^[m - k] y :=
+  dartFlip_iterate_eq_gen src tgt hdeg y m h
+
+private theorem dartFlip_ne_iterate_gen (y : Ed × Bool) (m : ℕ) :
+    dartFlip y ≠ (dartStep src tgt hdeg)^[m] y :=
+  dartFlip_ne_iterate src tgt hdeg y m
 
 theorem dartFlip_ne_iterate (y : Ed × Bool) (m : ℕ) :
-    dartFlip y ≠ (dartStep src tgt hdeg)^[m] y := by
-  intro h
-  obtain ⟨j, hj | hj⟩ := Nat.even_or_odd' m
-  · subst hj
-    have h2 := dartFlip_iterate_eq src tgt hdeg y (2 * j) h j (by omega)
-    rw [show 2 * j - j = j by omega] at h2
-    exact dartFlip_ne _ h2
-  · subst hj
-    have h2 := dartFlip_iterate_eq src tgt hdeg y (2 * j + 1) h (j + 1) (by omega)
-    rw [show 2 * j + 1 - (j + 1) = j by omega] at h2
-    apply dartOther_ne src tgt hdeg ((dartStep src tgt hdeg)^[j + 1] y)
-    rw [← dartStep_dartFlip, h2]
-    exact (iterate_succ_apply' _ _ _).symm
+    dartFlip y ≠ (dartStep src tgt hdeg)^[m] y :=
+  dartFlip_ne_iterate_gen src tgt hdeg y m
 
-theorem mem_periodicPts_dartStep (x : Ed × Bool) : x ∈ periodicPts (dartStep src tgt hdeg) := by
-  refine mem_periodicPts.mpr ⟨orderOf (dartStep src tgt hdeg), orderOf_pos _, ?_⟩
-  change (dartStep src tgt hdeg)^[orderOf (dartStep src tgt hdeg)] x = x
-  rw [← Equiv.Perm.coe_pow, pow_orderOf_eq_one]
-  rfl
+private theorem mem_periodicPts_dartStep_gen (x : Ed × Bool) : x ∈ periodicPts (dartStep src tgt hdeg) :=
+  mem_periodicPts_dartStep src tgt hdeg x
+
+theorem mem_periodicPts_dartStep (x : Ed × Bool) : x ∈ periodicPts (dartStep src tgt hdeg) :=
+  mem_periodicPts_dartStep_gen src tgt hdeg x
+
+private theorem sameCycle_iterate_gen (x : Ed × Bool) (k : ℕ) :
+    (dartStep src tgt hdeg).SameCycle x ((dartStep src tgt hdeg)^[k] x) :=
+  sameCycle_iterate src tgt hdeg x k
 
 theorem sameCycle_iterate (x : Ed × Bool) (k : ℕ) :
     (dartStep src tgt hdeg).SameCycle x ((dartStep src tgt hdeg)^[k] x) :=
-  ⟨(k : ℤ), by rw [zpow_natCast, Equiv.Perm.coe_pow]⟩
+  sameCycle_iterate_gen src tgt hdeg x k
+
+private theorem sameCycle_dartFlip_gen {x y : Ed × Bool} (h : (dartStep src tgt hdeg).SameCycle x y) :
+    (dartStep src tgt hdeg).SameCycle (dartFlip x) (dartFlip y) :=
+  sameCycle_dartFlip src tgt hdeg h
 
 theorem sameCycle_dartFlip {x y : Ed × Bool} (h : (dartStep src tgt hdeg).SameCycle x y) :
-    (dartStep src tgt hdeg).SameCycle (dartFlip x) (dartFlip y) := by
-  obtain ⟨i, hi⟩ := h.exists_nat_pow_eq
-  rw [Equiv.Perm.coe_pow] at hi
-  subst hi
-  have h2 := iterate_dartFlip_iterate src tgt hdeg i x
-  rw [← h2]
-  exact (sameCycle_iterate src tgt hdeg _ i).symm
+    (dartStep src tgt hdeg).SameCycle (dartFlip x) (dartFlip y) :=
+  sameCycle_dartFlip_gen src tgt hdeg h
+
+end
 
 end DegreeTwoMultigraph
+
+section
+
+open private dartOther from
+  DifferentialGeometry.Topology.Combinatorics.DegreeTwoMultigraph
+
+private theorem dartOther_eq {V : Type v} {Ed : Type u} [Fintype Ed] [DecidableEq V]
+    (src tgt : Ed → V)
+    (hdeg : ∀ w, (univ.filter (fun d : Ed × Bool => DegreeTwoMultigraph.dartHead src tgt d = w)).card = 2)
+    (d : Ed × Bool) :
+    DegreeTwoMultigraph.dartOther src tgt hdeg d = dartOther src tgt hdeg d := rfl
+
+end
+
+section
+
+open private dartStep from
+  DifferentialGeometry.Topology.Combinatorics.DegreeTwoMultigraph
+
+private theorem dartStep_eq {V : Type v} {Ed : Type u} [Fintype Ed] [DecidableEq V]
+    (src tgt : Ed → V)
+    (hdeg : ∀ w, (univ.filter (fun d : Ed × Bool => DegreeTwoMultigraph.dartHead src tgt d = w)).card = 2) :
+    DegreeTwoMultigraph.dartStep src tgt hdeg = dartStep src tgt hdeg := rfl
+
+end
 
 end DifferentialGeometry.Topology.ThreeManifold.GraphManifold

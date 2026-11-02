@@ -134,7 +134,7 @@ def foldWall (i : Fin 3) : Set ℂ := {z | z ∈ σ.triangle ∧ σ.wallSide i z
 
 def reflTwoAux (z : ℂ) : ℂ := exp (-(2 * (σ.θ₂ : ℂ) * I)) * conj (σ.disc σ.vertexTwo z)
 
-def refl : Fin 3 → ℂ → ℂ
+protected def refl : Fin 3 → ℂ → ℂ
   | 0 => fun z => conj z
   | 1 => fun z => exp (2 * (σ.θ₃ : ℂ) * I) * conj z
   | 2 => fun z => σ.discInv σ.vertexTwo (σ.reflTwoAux z)

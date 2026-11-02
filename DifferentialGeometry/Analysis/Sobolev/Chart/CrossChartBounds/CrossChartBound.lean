@@ -1,4 +1,6 @@
 import DifferentialGeometry.Analysis.Sobolev.Chart.ChartTransition.Transition
+import DifferentialGeometry.Analysis.Sobolev.Euclidean.ChainRule.CompactExtension
+import DifferentialGeometry.Analysis.Sobolev.Tools.StrictStrongSupport
 
 noncomputable section
 
@@ -53,6 +55,42 @@ lemma crossChartCompact_isCompact
     IsCompact (crossChartCompact (I := I) (M := M) γ α) :=
   (crossChartCompact_isClosed (I := I) (M := M) γ α).isCompact
 
+
+lemma chartTransitionEuclid_det_fderiv_ne_zero_of_mem
+    [I.Boundaryless] (γ α : M) {y : EuclN}
+    (hy : y ∈ chartOverlapEuclid (I := I) (M := M) γ α) :
+    (fderiv ℝ (chartTransitionEuclid (I := I) (M := M) γ α) y).det ≠ 0 := by
+  have hT_smooth : ContDiffOn ℝ (⊤ : ℕ∞)
+      (chartTransitionEuclid (I := I) (M := M) γ α)
+      (chartOverlapEuclid (I := I) (M := M) γ α) :=
+    chartTransitionEuclid_contDiffOn_overlap (I := I) (M := M) γ α
+  have hS_smooth : ContDiffOn ℝ (⊤ : ℕ∞)
+      (chartTransitionEuclid (I := I) (M := M) α γ)
+      (chartOverlapEuclid (I := I) (M := M) α γ) :=
+    chartTransitionEuclid_contDiffOn_overlap (I := I) (M := M) α γ
+  have hTU : Set.MapsTo (chartTransitionEuclid (I := I) (M := M) γ α)
+      (chartOverlapEuclid (I := I) (M := M) γ α)
+      (chartOverlapEuclid (I := I) (M := M) α γ) :=
+    fun x hx => chartTransitionEuclid_mapsTo_overlap (I := I) (M := M) γ α hx
+  have hTx_open : chartTransitionEuclid (I := I) (M := M) γ α y ∈
+      chartOverlapEuclid (I := I) (M := M) α γ := hTU hy
+  have hTdiff : DifferentiableAt ℝ (chartTransitionEuclid (I := I) (M := M) γ α) y :=
+    (hT_smooth.differentiableOn (by simp : ((⊤ : ℕ∞) : WithTop ℕ∞) ≠ 0) y hy).differentiableAt
+      ((chartOverlapEuclid_isOpen (I := I) (M := M) γ α).mem_nhds hy)
+  have hSdiff : DifferentiableAt ℝ (chartTransitionEuclid (I := I) (M := M) α γ)
+      (chartTransitionEuclid (I := I) (M := M) γ α y) :=
+    (hS_smooth.differentiableOn (by simp : ((⊤ : ℕ∞) : WithTop ℕ∞) ≠ 0) _ hTx_open).differentiableAt
+      ((chartOverlapEuclid_isOpen (I := I) (M := M) α γ).mem_nhds hTx_open)
+  have hleft : (fun z => chartTransitionEuclid (I := I) (M := M) α γ
+      (chartTransitionEuclid (I := I) (M := M) γ α z))
+      =ᶠ[𝓝 y] (fun z => z) := by
+    refine Filter.eventually_of_mem
+      ((chartOverlapEuclid_isOpen (I := I) (M := M) γ α).mem_nhds hy) ?_
+    intro z hz
+    exact chartTransitionEuclid_left_inv (I := I) (M := M) γ α hz
+  exact DifferentialGeometry.Analysis.Sobolev.Euclidean.det_ne_zero_of_eventually_left_inverse
+    hTdiff hSdiff hleft
+
 theorem exists_cross_chart_diffeomorph
     [I.Boundaryless] [CompactSpace M] [T2Space M] [SigmaCompactSpace M]
     (γ α : M) :
@@ -65,14 +103,53 @@ theorem exists_cross_chart_diffeomorph
         ∀ x ∈ crossChartCompact (I := I) (M := M) γ α,
           Φ.toFun ((toEuclidean ∘ extChartAt I γ) x) =
             (toEuclidean ∘ extChartAt I α) x := by
-  have hK_compact : IsCompact (crossChartCompact (I := I) (M := M) γ α) :=
-    crossChartCompact_isCompact (I := I) (M := M) γ α
-  have hK_γ : crossChartCompact (I := I) (M := M) γ α ⊆ (chartAt H γ).source :=
+  classical
+  let K_E : Set EuclN :=
+    (fun x : M => (toEuclidean (E := E)) (extChartAt I γ x)) ''
+      (crossChartCompact (I := I) (M := M) γ α)
+  have hK_compact : IsCompact K_E :=
+    chartImage_isCompact_of_compact_in_source (I := I) (M := M) γ
+      (crossChartCompact_isCompact (I := I) (M := M) γ α)
+      (crossChartCompact_subset_chartAt_source_γ (I := I) (M := M) γ α)
+  have hK_source_γ : crossChartCompact (I := I) (M := M) γ α ⊆ (chartAt H γ).source :=
     crossChartCompact_subset_chartAt_source_γ (I := I) (M := M) γ α
-  have hK_α : crossChartCompact (I := I) (M := M) γ α ⊆ (chartAt H α).source :=
+  have hK_source_α : crossChartCompact (I := I) (M := M) γ α ⊆ (chartAt H α).source :=
     crossChartCompact_subset_chartAt_source_α (I := I) (M := M) γ α
-  exact chartTransition_smoothDiffeoBoundedAtOrder (I := I) (M := M)
-    γ α hK_compact hK_γ hK_α 1
+  have hK_overlap : K_E ⊆ chartOverlapEuclid (I := I) (M := M) γ α :=
+    kEuclid_subset_overlap (I := I) (M := M) γ α hK_source_γ hK_source_α
+  have hT_smooth : ContDiffOn ℝ (⊤ : ℕ∞)
+      (chartTransitionEuclid (I := I) (M := M) γ α)
+      (chartOverlapEuclid (I := I) (M := M) γ α) :=
+    chartTransitionEuclid_contDiffOn_overlap (I := I) (M := M) γ α
+  have hS_smooth : ContDiffOn ℝ (⊤ : ℕ∞)
+      (chartTransitionEuclid (I := I) (M := M) α γ)
+      (chartOverlapEuclid (I := I) (M := M) α γ) :=
+    chartTransitionEuclid_contDiffOn_overlap (I := I) (M := M) α γ
+  have hTU : Set.MapsTo (chartTransitionEuclid (I := I) (M := M) γ α)
+      (chartOverlapEuclid (I := I) (M := M) γ α)
+      (chartOverlapEuclid (I := I) (M := M) α γ) :=
+    fun x hx => chartTransitionEuclid_mapsTo_overlap (I := I) (M := M) γ α hx
+  have hT_inj : Set.InjOn (chartTransitionEuclid (I := I) (M := M) γ α)
+      (chartOverlapEuclid (I := I) (M := M) γ α) :=
+    chartTransitionEuclid_injOn_overlap (I := I) (M := M) γ α
+  have hlocal : ∀ x ∈ K_E,
+      (fderiv ℝ (chartTransitionEuclid (I := I) (M := M) γ α) x).det ≠ 0 :=
+    fun x hx => chartTransitionEuclid_det_fderiv_ne_zero_of_mem (I := I) (M := M) γ α (hK_overlap hx)
+  obtain ⟨U0, V0, hU0_open, hV0_open, hK_U0, _hU0_U, _hK_V0, _hV0_V, Φ, hΦ_eq, _hΦ_eqK⟩ :=
+    DifferentialGeometry.Analysis.Sobolev.Euclidean.exists_smoothDiffeoBoundedAtOrder_of_compact_localDiffeomorph
+      (d := Module.finrank ℝ E) (k := 1) (U := chartOverlapEuclid (I := I) (M := M) γ α)
+      (V := chartOverlapEuclid (I := I) (M := M) α γ)
+      (chartOverlapEuclid_isOpen (I := I) (M := M) γ α) hT_smooth hTU
+      hK_compact hK_overlap (hT_inj.mono hK_overlap) hlocal
+  refine ⟨U0, V0, hU0_open, hV0_open, ?_, Φ, ?_⟩
+  · rintro _ ⟨z, hz, rfl⟩
+    exact hK_U0 ⟨z, hz, rfl⟩
+  · intro z hz
+    have hxU0 : (fun x : M => (toEuclidean (E := E)) (extChartAt I γ x)) z ∈ U0 :=
+      hK_U0 ⟨z, hz, rfl⟩
+    have h1 := hΦ_eq _ hxU0
+    have h2 := chartTransitionEuclid_eq_chartα_image (I := I) (M := M) γ α (hK_source_γ hz)
+    simpa [Function.comp_def] using h1.trans h2
 
 theorem cross_chart_bound_empty
     [I.Boundaryless]

@@ -112,7 +112,7 @@ theorem ClosedStaticThresholds.withChainCaps_refines {D : ClosedEarlyData}
   T₀Low_ge := fun _ _ _ _ _ _ _ => le_max_left _ _
   tailLow_ge := fun _ _ _ _ _ _ _ => le_rfl
 
-theorem ClosedStaticStrategyRefines.trans {D : ClosedEarlyData} {T U W : ClosedStaticThresholds D}
+protected theorem ClosedStaticStrategyRefines.trans {D : ClosedEarlyData} {T U W : ClosedStaticThresholds D}
     (h₁ : ClosedStaticStrategyRefines T U) (h₂ : ClosedStaticStrategyRefines U W) :
     ClosedStaticStrategyRefines T W where
   Nb_eq := h₁.Nb_eq.trans h₂.Nb_eq

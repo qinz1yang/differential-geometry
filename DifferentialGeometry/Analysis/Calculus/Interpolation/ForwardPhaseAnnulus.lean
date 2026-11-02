@@ -107,11 +107,11 @@ def map (r b : ℝ) {φ : ℝ → ℝ} (hφ : ContDiff ℝ ∞ φ)
   z * Complex.exp (((2 * Real.pi * cutoff r b ‖z‖ *
     radialLoopExtension (displacement hφ hp) z : ℝ) : ℂ) * Complex.I)
 
-@[simp] theorem map_zero (r b : ℝ) {φ : ℝ → ℝ} (hφ : ContDiff ℝ ∞ φ)
+@[simp] protected theorem map_zero (r b : ℝ) {φ : ℝ → ℝ} (hφ : ContDiff ℝ ∞ φ)
     (hp : ∀ t : ℝ, φ (t + 1) = φ t + 1) : map r b hφ hp 0 = 0 := by
   simp [map]
 
-@[simp] theorem norm_map (r b : ℝ) {φ : ℝ → ℝ} (hφ : ContDiff ℝ ∞ φ)
+@[simp] protected theorem norm_map (r b : ℝ) {φ : ℝ → ℝ} (hφ : ContDiff ℝ ∞ φ)
     (hp : ∀ t : ℝ, φ (t + 1) = φ t + 1) (z : ℂ) :
     ‖map r b hφ hp z‖ = ‖z‖ := by
   simp [map, Complex.norm_exp, Complex.mul_re]
@@ -262,7 +262,7 @@ theorem bijective_map (r b : ℝ) (φ : ℝ ≃ₜ ℝ)
     (hp : ∀ t : ℝ, φ (t + 1) = φ t + 1) : Bijective (map r b hφ hp) := by
   constructor
   · intro z w hzw
-    have hnorm : ‖z‖ = ‖w‖ := by simpa only [norm_map] using congrArg norm hzw
+    have hnorm : ‖z‖ = ‖w‖ := by simpa only [ForwardPhaseAnnulus.norm_map] using congrArg norm hzw
     by_cases hz : z = 0
     · have hw : w = 0 := norm_eq_zero.mp (by simpa [hz] using hnorm.symm)
       simp [hz, hw]
@@ -300,11 +300,11 @@ theorem bijOn_map_radial (r b : ℝ) (φ : ℝ ≃ₜ ℝ)
     (hp : ∀ t : ℝ, φ (t + 1) = φ t + 1) (S : Set ℝ) :
     BijOn (map r b hφ hp) {z : ℂ | ‖z‖ ∈ S} {z : ℂ | ‖z‖ ∈ S} := by
   refine ⟨fun z hz => ?_, (bijective_map r b φ hφ hm hp).injective.injOn, ?_⟩
-  · simpa only [mem_ofPred_eq, norm_map] using hz
+  · simpa only [mem_ofPred_eq, ForwardPhaseAnnulus.norm_map] using hz
   · intro w hw
     obtain ⟨z, hz⟩ := (bijective_map r b φ hφ hm hp).surjective w
     refine ⟨z, ?_, hz⟩
-    have he : ‖z‖ = ‖w‖ := by simpa only [norm_map] using congrArg norm hz
+    have he : ‖z‖ = ‖w‖ := by simpa only [ForwardPhaseAnnulus.norm_map] using congrArg norm hz
     simpa only [mem_ofPred_eq, he] using hw
 
 theorem exists_annulus_homeomorph {r b : ℝ} (hr : 0 < r)

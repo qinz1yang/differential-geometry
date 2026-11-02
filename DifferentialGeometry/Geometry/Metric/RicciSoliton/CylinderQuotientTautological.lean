@@ -13,6 +13,56 @@ namespace DifferentialGeometry.Geometry
 private instance euclideanThreeFinrankFact :
     Fact (Module.finrank Real (EuclideanSpace Real (Fin 3)) = 2 + 1) := ⟨by simp⟩
 
+private theorem antipodalDiagonal_euclideanSpace_eq_cylinderDiagonal :
+    antipodalDiagonal (EuclideanSpace Real (Fin 3)) =
+      cylinderDiagonalDiffeomorph.toEquiv := by
+  apply Equiv.ext
+  intro x
+  rw [Diffeomorph.coe_toEquiv, cylinderDiagonalDiffeomorph_apply]
+  rfl
+
+private noncomputable def cylinderDiagonalQuotientHomeomorphAntipodal :
+    CylinderDiagonalQuotient ≃ₜ
+      Quotient (MulAction.orbitRel
+        (Subgroup.zpowers (antipodalDiagonal (EuclideanSpace Real (Fin 3))))
+        (Metric.sphere (0 : EuclideanSpace Real (Fin 3)) 1 × Real)) :=
+  Homeomorph.Quotient.congrRight (by
+    intro x y
+    have hcyl : MulAction.orbitRel cylinderDiagonalGroup
+        (Metric.sphere (0 : EuclideanSpace Real (Fin 3)) 1 × Real) x y ↔
+        x = y ∨ x = cylinderDiagonalDiffeomorph y := by
+      rw [MulAction.orbitRel_apply, ← cylinderDiagonalQuotientMap_eq_iff_mem_orbit,
+        cylinderDiagonalQuotientMap_eq_iff]
+    have hgen := antipodalDiagonalGroup_orbitRel_iff
+      (EuclideanSpace Real (Fin 3)) x y
+    rw [hcyl, hgen]
+    constructor
+    · rintro (rfl | h)
+      · exact Or.inl rfl
+      · right
+        rw [h, cylinderDiagonalDiffeomorph_apply, cylinderDiagonal_apply]
+        rfl
+    · rintro (rfl | h)
+      · exact Or.inl rfl
+      · right
+        rw [h]
+        rw [antipodalDiagonal_euclideanSpace_eq_cylinderDiagonal]
+        rfl)
+
+private theorem cylinderDiagonalQuotientHomeomorphAntipodal_apply
+    (x : Metric.sphere (0 : EuclideanSpace Real (Fin 3)) 1 × Real) :
+    cylinderDiagonalQuotientHomeomorphAntipodal (cylinderDiagonalQuotientMap x) =
+      Quotient.mk'' x := by
+  rfl
+
+private noncomputable def cylinderDiagonalTautologicalGeneralHomeomorph :
+    CylinderDiagonalQuotient ≃ₜ
+      RealProjectiveTautologicalSpace (EuclideanSpace Real (Fin 3)) :=
+  (cylinderDiagonalQuotientHomeomorphAntipodal.trans
+    (realProjectiveTautologicalQuotientHomeomorph
+      (A := EuclideanSpace Real (Fin 3)))).trans
+    realProjectiveTautologicalTotalSpaceHomeomorph
+
 private def cylinderDiagonalToTautological :
     CylinderDiagonalQuotient → RealProjectiveTautologicalSpace (EuclideanSpace Real (Fin 3)) :=
   Quotient.lift realProjectiveTautologicalQuotientMap (by
@@ -21,70 +71,42 @@ private def cylinderDiagonalToTautological :
     apply realProjectiveTautologicalQuotientMap_eq_iff.mpr
     exact cylinderDiagonalQuotientMap_eq_iff.mp hq)
 
+private theorem cylinderDiagonalToTautological_eq_general :
+    cylinderDiagonalToTautological = cylinderDiagonalTautologicalGeneralHomeomorph := by
+  funext q
+  induction q using Quotient.inductionOn with
+  | _ x =>
+    change realProjectiveTautologicalQuotientMap x =
+      cylinderDiagonalTautologicalGeneralHomeomorph (cylinderDiagonalQuotientMap x)
+    rw [cylinderDiagonalTautologicalGeneralHomeomorph, Homeomorph.trans_apply,
+      Homeomorph.trans_apply, cylinderDiagonalQuotientHomeomorphAntipodal_apply,
+      realProjectiveTautologicalQuotientHomeomorph_mk, Homeomorph.apply_symm_apply]
+
 private theorem cylinderDiagonalToTautological_bijective :
     Function.Bijective cylinderDiagonalToTautological := by
-  constructor
-  · intro x y
-    induction x using Quotient.inductionOn with
-    | _ x =>
-      induction y using Quotient.inductionOn with
-      | _ y =>
-        intro h
-        apply cylinderDiagonalQuotientMap_eq_iff.mpr
-        exact realProjectiveTautologicalQuotientMap_eq_iff.mp h
-  · intro z
-    obtain ⟨x, hx⟩ := realProjectiveTautologicalQuotientMap_surjective z
-    exact ⟨cylinderDiagonalQuotientMap x, hx⟩
+  rw [cylinderDiagonalToTautological_eq_general]
+  exact cylinderDiagonalTautologicalGeneralHomeomorph.bijective
 
 private def cylinderDiagonalTautologicalEquiv :
     CylinderDiagonalQuotient ≃ RealProjectiveTautologicalSpace (EuclideanSpace Real (Fin 3)) :=
   Equiv.ofBijective cylinderDiagonalToTautological cylinderDiagonalToTautological_bijective
 
-private theorem cylinderDiagonalToTautological_continuous : Continuous cylinderDiagonalToTautological := by
-  exact continuous_quot_lift _ realProjectiveTautologicalQuotientMap_continuous
+private theorem cylinderDiagonalTautologicalEquiv_eq_general :
+    cylinderDiagonalTautologicalEquiv =
+      cylinderDiagonalTautologicalGeneralHomeomorph.toEquiv := by
+  apply Equiv.ext
+  intro q
+  exact congrFun cylinderDiagonalToTautological_eq_general q
+
+private theorem cylinderDiagonalToTautological_continuous :
+    Continuous cylinderDiagonalToTautological := by
+  rw [cylinderDiagonalToTautological_eq_general]
+  exact cylinderDiagonalTautologicalGeneralHomeomorph.continuous
 
 private theorem cylinderDiagonalTautologicalEquiv_symm_continuous :
     Continuous cylinderDiagonalTautologicalEquiv.symm := by
-  apply continuous_iff_continuousAt.mpr
-  intro z
-  obtain ⟨y, hy⟩ := realProjectiveSpaceQuotientMap_surjective z.1.1
-  change realProjectivePlaneQuotientMap y = z.1.1 at hy
-  let hlocal := realProjectiveSpaceQuotientMap_isLocalDiffeomorph
-    (E := EuclideanSpace Real (Fin 3)) (n := 2) y
-  let s (p : RealProjectivePlane) := hlocal.localInverse p
-  have hs : ContinuousAt s z.1.1 := by
-    have h := hlocal.contMDiffAt_localInverse.continuousAt
-    change ContinuousAt s (realProjectivePlaneQuotientMap y) at h
-    rw [hy] at h
-    exact h
-  have hbase : ContinuousAt (fun z : RealProjectiveTautologicalSpace (EuclideanSpace Real (Fin 3)) => z.1.1) z :=
-    continuous_fst.continuousAt.comp continuous_subtype_val.continuousAt
-  have hsection : ContinuousAt (fun z : RealProjectiveTautologicalSpace (EuclideanSpace Real (Fin 3)) =>
-      s z.1.1) z := hs.comp (f := fun z : RealProjectiveTautologicalSpace (EuclideanSpace Real (Fin 3)) => z.1.1) hbase
-  have hvec : ContinuousAt (fun z : RealProjectiveTautologicalSpace (EuclideanSpace Real (Fin 3)) => z.1.2) z :=
-    continuous_snd.continuousAt.comp continuous_subtype_val.continuousAt
-  have hinner : ContinuousAt (fun w : RealProjectiveTautologicalSpace (EuclideanSpace Real (Fin 3)) =>
-      inner Real (s w.1.1 : EuclideanSpace Real (Fin 3)) w.1.2) z :=
-    (continuous_subtype_val.continuousAt.comp hsection).inner hvec
-  have hcoords := hsection.prodMk hinner
-  have hc := cylinderDiagonalQuotientMap_isLocalDiffeomorph.contMDiff.continuous.continuousAt.comp hcoords
-  apply hc.congr_of_eventuallyEq
-  have hright := hlocal.localInverse_eventuallyEq_right
-  change (fun p => realProjectivePlaneQuotientMap (s p)) =ᶠ[𝓝 (realProjectivePlaneQuotientMap y)] id at hright
-  rw [hy] at hright
-  have hevent := hright.comp_tendsto hbase
-  filter_upwards [hevent] with w hw
-  change realProjectivePlaneQuotientMap (s w.1.1) = w.1.1 at hw
-  apply cylinderDiagonalTautologicalEquiv.injective
-  rw [Equiv.apply_symm_apply]
-  change w = realProjectiveTautologicalQuotientMap
-    (s w.1.1, inner Real (s w.1.1 : EuclideanSpace Real (Fin 3)) w.1.2)
-  apply Subtype.ext
-  apply Prod.ext hw.symm
-  exact (realProjectiveTautologicalLine_inner_smul (s w.1.1) w.1.2 (by
-    change w.1.2 ∈ realProjectiveTautologicalLine (realProjectivePlaneQuotientMap (s w.1.1))
-    rw [hw]
-    exact w.2)).symm
+  rw [cylinderDiagonalTautologicalEquiv_eq_general]
+  exact cylinderDiagonalTautologicalGeneralHomeomorph.continuous_invFun
 
 noncomputable def cylinderDiagonalQuotientTautologicalHomeomorph :
     CylinderDiagonalQuotient ≃ₜ RealProjectiveTautologicalSpace (EuclideanSpace Real (Fin 3)) where

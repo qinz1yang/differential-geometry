@@ -9,7 +9,7 @@ noncomputable section
 namespace DifferentialGeometry.RicciFlow.Perelman
 
 open Bundle Filter Set
-open scoped ContDiff Manifold _root_.Topology
+open scoped ContDiff _root_.Manifold _root_.Topology
 open DifferentialGeometry.Geometry.Curvature
 open DifferentialGeometry.Geometry.Connection
 open DifferentialGeometry.Geometry.Riemannian.AlongCurve
@@ -65,7 +65,7 @@ namespace DifferentialGeometry.RicciFlow.Perelman
 open Set Bundle
 open DifferentialGeometry.Geometry.Curvature
 open DifferentialGeometry.Geometry.Riemannian.CovariantDerivativeAlong
-open scoped Manifold ContDiff
+open scoped _root_.Manifold ContDiff
 
 variable {E H M : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimensional ℝ E]
   [TopologicalSpace H] {I : ModelWithCorners ℝ E H} [I.Boundaryless]

@@ -1,6 +1,7 @@
 import Mathlib.MeasureTheory.Integral.Lebesgue.Basic
 import Mathlib.Topology.Instances.ENNReal.Lemmas
 import DifferentialGeometry.Analysis.Integration.Gaussian.VolumeTail
+import DifferentialGeometry.Analysis.Integration.GaussianVolumeBound
 
 set_option autoImplicit false
 noncomputable section
@@ -62,28 +63,6 @@ theorem radial_lintegral_le_inner_add_annuli
     _ ≤ inner * mu {x | d x < r} + ∑' j, annular j * mu (A j) :=
       add_le_add hfirst ((lintegral_iUnion_le A f).trans (ENNReal.tsum_le_tsum hshell))
 
-private theorem gaussian_cost_annular_bound {X : Type*}
-    (d ell : X → ℝ) {r theta B : ℝ} (hr : 0 < r) (htheta : 0 < theta)
-    (hcoercive : ∀ x, collapsedVolumeChi * (d x) ^ 2 / (theta * r ^ 2) - B ≤ ell x)
-    (j : ℕ) (x : X) (hx : r * ((j : ℝ) + 1) ≤ d x) :
-    Real.exp (-ell x) ≤ Real.exp B *
-      Real.exp (-collapsedVolumeChi * ((j : ℝ) + 1) ^ 2 / theta) := by
-  have hj : 0 ≤ (j : ℝ) := Nat.cast_nonneg j
-  have hradial : 0 ≤ r * ((j : ℝ) + 1) := by positivity
-  have hsquare := pow_le_pow_left₀ hradial hx 2
-  have hratio : ((j : ℝ) + 1) ^ 2 / theta ≤ (d x) ^ 2 / (theta * r ^ 2) := by
-    apply (div_le_div_iff₀ htheta (by positivity)).mpr
-    nlinarith [mul_le_mul_of_nonneg_left hsquare htheta.le]
-  have hscaled : collapsedVolumeChi * ((j : ℝ) + 1) ^ 2 / theta ≤
-      collapsedVolumeChi * (d x) ^ 2 / (theta * r ^ 2) := by
-    simpa only [mul_div_assoc] using
-      mul_le_mul_of_nonneg_left hratio collapsedVolumeChi_pos.le
-  have hcost := hcoercive x
-  rw [← Real.exp_add]
-  apply Real.exp_le_exp.mpr
-  simp only [neg_mul, neg_div]
-  linarith
-
 theorem gaussian_lintegral_le_inner_add_cubic_tail
     {X : Type*} [MeasurableSpace X] (mu : Measure X) (d ell : X → ℝ)
     {r theta A B v W : ℝ} (hr : 0 < r) (htheta : 0 < theta)
@@ -98,39 +77,8 @@ theorem gaussian_lintegral_le_inner_add_cubic_tail
         ENNReal.ofReal (A * Real.exp B * W * r ^ 3 *
           ∑' j : ℕ, ((j : ℝ) + 2) ^ 3 *
             Real.exp (-collapsedVolumeChi * ((j : ℝ) + 1) ^ 2 / theta)) := by
-  let a : ℕ → ENNReal := fun j => ENNReal.ofReal
-    (A * Real.exp B * Real.exp (-collapsedVolumeChi * ((j : ℝ) + 1) ^ 2 / theta))
-  have hsum := radial_lintegral_le_inner_add_annuli mu d hr
-    (fun x => ENNReal.ofReal (A * Real.exp (-ell x))) (ENNReal.ofReal A) a
-    (fun x _hx => ENNReal.ofReal_le_ofReal (by
-      have he : Real.exp (-ell x) ≤ 1 := Real.exp_le_one_iff.mpr (by linarith [hnonneg x])
-      nlinarith [mul_le_mul_of_nonneg_left he hA]))
-    (fun j x hx _hupper => ENNReal.ofReal_le_ofReal (by
-      have h := mul_le_mul_of_nonneg_left
-        (gaussian_cost_annular_bound d ell hr htheta hcoercive j x hx) hA
-      simpa only [mul_assoc] using h))
-  apply hsum.trans
-  apply add_le_add
-  · have h := mul_le_mul_of_nonneg_left hinnerVolume (bot_le : (0 : ENNReal) ≤ ENNReal.ofReal A)
-    simpa only [← ENNReal.ofReal_mul hA, mul_assoc] using h
-  · have hterm (j : ℕ) :
-        a j * mu {x | r * ((j : ℝ) + 1) ≤ d x ∧ d x < r * ((j : ℝ) + 2)} ≤
-        ENNReal.ofReal (A * Real.exp B * W * r ^ 3) * ENNReal.ofReal
-          (((j : ℝ) + 2) ^ 3 * Real.exp (-collapsedVolumeChi * ((j : ℝ) + 1) ^ 2 / theta)) := by
-      have hvolume : mu {x | r * ((j : ℝ) + 1) ≤ d x ∧ d x < r * ((j : ℝ) + 2)} ≤
-          ENNReal.ofReal (W * ((j : ℝ) + 2) ^ 3 * r ^ 3) :=
-        (measure_mono (fun _ hx => hx.2)).trans (houterVolume j)
-      have h := mul_le_mul_of_nonneg_left hvolume (bot_le : (0 : ENNReal) ≤ a j)
-      dsimp only [a] at h ⊢
-      rw [← ENNReal.ofReal_mul (by positivity)] at h
-      rw [← ENNReal.ofReal_mul (by positivity)]
-      convert h using 1; congr 1
-      ring
-    have h := ENNReal.tsum_le_tsum hterm
-    rw [ENNReal.tsum_mul_left,
-      ← ENNReal.ofReal_tsum_of_nonneg (fun j => by positivity)
-        (collapsedVolumeTail_summable htheta),
-      ← ENNReal.ofReal_mul (by positivity)] at h
-    exact h
+  exact DifferentialGeometry.Analysis.lintegral_exp_le_of_quadratic_coercivity_and_cubic_volume
+    (c := collapsedVolumeChi) mu d ell hr htheta collapsedVolumeChi_pos hA hW
+    hnonneg hcoercive hinnerVolume houterVolume
 
 end DifferentialGeometry.RicciFlow.Perelman.KappaSolutions

@@ -1,5 +1,6 @@
 import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.TerminalUnionPrimeRegions
 import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.TwoFillingDetection
+import DifferentialGeometry.Topology.Homotopy.RadialAnnulus
 
 set_option autoImplicit false
 noncomputable section
@@ -13,6 +14,48 @@ section Radial
 variable (K : Set ℂ) (c : ℂ) (r : ℝ)
 
 abbrev RadialAnnulus := ↥{z : ℂ | z ∈ K ∧ r ≤ ‖z - c‖}
+
+def radialSphereHomeomorph (hr : 0 < r) :
+    Circle ≃ₜ ↥(Metric.sphere (c : ℂ) r) where
+  toFun := fun t => ⟨c + (r : ℂ) * conj (t : ℂ), by
+    rw [Metric.mem_sphere, dist_eq_norm]
+    rw [add_sub_cancel_left, norm_mul, Complex.norm_real, Real.norm_of_nonneg hr.le,
+      Complex.norm_conj, Circle.norm_coe, mul_one]⟩
+  invFun := circleNormalize (fun z : ↥(Metric.sphere (c : ℂ) r) => conj (z.1 - c))
+    (by fun_prop) (by
+      intro z
+      exact (map_ne_zero conj).2 (by
+        intro hz0
+        have hz := z.2
+        rw [Metric.mem_sphere, dist_eq_norm] at hz
+        rw [hz0, norm_zero] at hz
+        linarith))
+  left_inv t := by
+    apply Circle.coe_injective
+    change conj (c + (r : ℂ) * conj (t : ℂ) - c) /
+      (‖conj (c + (r : ℂ) * conj (t : ℂ) - c)‖ : ℂ) = t
+    rw [add_sub_cancel_left, map_mul, Complex.conj_ofReal, Complex.conj_conj]
+    exact circleNormalize_real_mul hr (Circle.norm_coe t)
+  right_inv z := by
+    apply Subtype.ext
+    change c + (r : ℂ) * conj (conj (z.1 - c) / (‖conj (z.1 - c)‖ : ℂ)) = z.1
+    rw [map_div₀, Complex.conj_conj, Complex.conj_ofReal, Complex.norm_conj]
+    have hz : ‖z.1 - c‖ = r := by
+      have h := z.2
+      rwa [Metric.mem_sphere, dist_eq_norm] at h
+    rw [hz]
+    field_simp [hr.ne']
+    ring
+  continuous_toFun := by fun_prop
+  continuous_invFun := (circleNormalize (fun z : ↥(Metric.sphere (c : ℂ) r) => conj (z.1 - c))
+    (by fun_prop) (by
+      intro z
+      exact (map_ne_zero conj).2 (by
+        intro hz0
+        have hz := z.2
+        rw [Metric.mem_sphere, dist_eq_norm] at hz
+        rw [hz0, norm_zero] at hz
+        linarith))).continuous
 
 def radialAnnulusCircle (hr : 0 < r) (hS : Metric.sphere c r ⊆ K) :
     C(Circle, RadialAnnulus K c r) :=
@@ -102,19 +145,39 @@ def radialAnnulusHomotopyEquiv (hr : 0 < r) (hS : Metric.sphere c r ⊆ K)
 theorem bijective_map_radialAnnulusCircle (hr : 0 < r)
     (hS : Metric.sphere c r ⊆ K) (hK : Convex ℝ K) (t : Circle) :
     Function.Bijective (FundamentalGroup.map (radialAnnulusCircle K c r hr hS) t) := by
-  apply bijective_fundamentalGroup_map_of_homotopyEquiv_leftInverse
-    (radialAnnulusHomotopyEquiv K c r hr hS hK)
-  intro a
-  exact DFunLike.congr_fun (radialAnnulusDirection_circle K c r hr hS) a
+  let e := radialAnnulus_homotopyEquiv_sphere K c r hr hS hK
+  let H : C(Circle, ↥(Metric.sphere (c : ℂ) r)) :=
+    ⟨radialSphereHomeomorph (c := c) (r := r) hr,
+      (radialSphereHomeomorph (c := c) (r := r) hr).continuous⟩
+  have heq : radialAnnulusCircle K c r hr hS = e.invFun.comp H := by
+    apply ContinuousMap.ext
+    intro u
+    apply Subtype.ext
+    rfl
+  have hmap : Function.Bijective (FundamentalGroup.map e.invFun (H t)) := by
+    let E := FundamentalGroupoidFunctor.equivOfHomotopyEquiv e.symm
+    change Function.Bijective (E.functor.map :
+      (FundamentalGroupoid.mk (H t) ⟶ FundamentalGroupoid.mk (H t)) →
+        (E.functor.obj (FundamentalGroupoid.mk (H t)) ⟶
+          E.functor.obj (FundamentalGroupoid.mk (H t))))
+    exact E.fullyFaithfulFunctor.map_bijective _ _
+  rw [heq, DifferentialGeometry.Topology.fundamentalGroup_map_comp]
+  exact hmap.comp (bijective_fundamentalGroupMap_homeomorph
+    (radialSphereHomeomorph (c := c) (r := r) hr) t)
+
+private theorem pathConnectedSpace_radialAnnulus_aux (hr : 0 < r)
+    (hS : Metric.sphere c r ⊆ K) (hK : Convex ℝ K) :
+    PathConnectedSpace (RadialAnnulus K c r) := by
+  have : PathConnectedSpace ↥(Metric.sphere (c : ℂ) r) :=
+    (radialSphereHomeomorph (c := c) (r := r) hr).pathConnectedSpace
+  exact pathConnectedSpace_of_homotopyEquiv
+    (radialAnnulus_homotopyEquiv_sphere K c r hr hS hK).symm
 
 theorem pathConnectedSpace_radialAnnulus (hr : 0 < r)
     (hS : Metric.sphere c r ⊆ K) (hK : Convex ℝ K) :
     PathConnectedSpace (RadialAnnulus K c r) where
-  nonempty := ⟨radialAnnulusCircle K c r hr hS 1⟩
-  joined x y := ⟨((radialAnnulusHomotopy K c r hr hS hK).evalAt x).symm.trans
-    (((PathConnectedSpace.somePath (radialAnnulusDirection K c r hr x)
-      (radialAnnulusDirection K c r hr y)).map (radialAnnulusCircle K c r hr hS).continuous).trans
-        ((radialAnnulusHomotopy K c r hr hS hK).evalAt y))⟩
+  nonempty := (pathConnectedSpace_radialAnnulus_aux K c r hr hS hK).nonempty
+  joined x y := (pathConnectedSpace_radialAnnulus_aux K c r hr hS hK).joined x y
 
 end Radial
 

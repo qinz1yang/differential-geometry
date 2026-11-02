@@ -35,7 +35,7 @@ def flat : BaseCoframe := ⟨fun _ _ => 1, fun _ _ => 1⟩
 
 def hyperbolic : BaseCoframe := ⟨fun _ y => Real.exp (-y), fun _ _ => 1⟩
 
-def round (R : ℝ) : BaseCoframe :=
+protected def round (R : ℝ) : BaseCoframe :=
   ⟨fun x y => 2 * R / (1 + x ^ 2 + y ^ 2), fun x y => 2 * R / (1 + x ^ 2 + y ^ 2)⟩
 
 instance : SMul ℝ BaseCoframe := ⟨fun l σ => ⟨l • σ.xScale, l • σ.yScale⟩⟩
@@ -65,7 +65,7 @@ theorem gaussCurvature_hyperbolic (x y : ℝ) : hyperbolic.gaussCurvature x y = 
   simp
 
 theorem gaussCurvature_round {R : ℝ} (hR : R ≠ 0) (x y : ℝ) :
-    (round R).gaussCurvature x y = 1 / R ^ 2 := by
+    (BaseCoframe.round R).gaussCurvature x y = 1 / R ^ 2 := by
   have hD (a b : ℝ) : 1 + a ^ 2 + b ^ 2 ≠ 0 := by positivity
   have hs (s t : ℝ) : deriv (fun s' => 2 * R / (1 + s' ^ 2 + t ^ 2)) s =
       -(2 * R * (2 * s)) / (1 + s ^ 2 + t ^ 2) ^ 2 := by
@@ -106,7 +106,7 @@ theorem gaussCurvature_round {R : ℝ} (hR : R ≠ 0) (x y : ℝ) :
         ((hasDerivAt_pow 2 y).const_add (1 + x ^ 2)) (hD x y)
     rw [h.deriv]
     simp
-  simp only [gaussCurvature, round, area, hfs, hft, hx, hy]
+  simp only [gaussCurvature, BaseCoframe.round, area, hfs, hft, hx, hy]
   have := hD x y
   field_simp
   ring

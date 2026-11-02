@@ -25,10 +25,10 @@ private instance interiorModel_boundaryless : (interiorModel e).Boundaryless whe
     exact e.surjective.range_eq
 
 private theorem interiorFunction_smooth {f : M → ℝ} (hf : ContMDiff I 𝓘(ℝ, ℝ) ∞ f) :
-    let U := intrinsicInterior I ∞ (by simp) (M := M)
+    let U := Manifold.intrinsicInterior I ∞ (by simp) (M := M)
     let _ := interiorChartedSpace I ∞ (M := U)
     ContMDiff (interiorModel e) 𝓘(ℝ, ℝ) ∞ (fun x : U => f x) := by
-  let U := intrinsicInterior I ∞ (by simp) (M := M)
+  let U := Manifold.intrinsicInterior I ∞ (by simp) (M := M)
   let _ := interiorChartedSpace I ∞ (M := U)
   change ContMDiff (interiorModel e) 𝓘(ℝ, ℝ) ∞ (fun x : U => f x)
   have h : ContMDiff 𝓘(ℝ, E) 𝓘(ℝ, ℝ) ∞ (fun x : U => f x) :=
@@ -38,10 +38,10 @@ private theorem interiorFunction_smooth {f : M → ℝ} (hf : ContMDiff I 𝓘(�
 private theorem interiorFunction_regular {f : M → ℝ} {a : ℝ}
     (hf : ContMDiff I 𝓘(ℝ, ℝ) ∞ f)
     (hr : ∀ x, f x = a → mfderiv I 𝓘(ℝ, ℝ) f x ≠ 0) :
-    let U := intrinsicInterior I ∞ (by simp) (M := M)
+    let U := Manifold.intrinsicInterior I ∞ (by simp) (M := M)
     let _ := interiorChartedSpace I ∞ (M := U)
     ∀ x : U, f x = a → mfderiv (interiorModel e) 𝓘(ℝ, ℝ) (fun y : U => f y) x ≠ 0 := by
-  let U := intrinsicInterior I ∞ (by simp) (M := M)
+  let U := Manifold.intrinsicInterior I ∞ (by simp) (M := M)
   have hgold : ContMDiff I 𝓘(ℝ, ℝ) ∞ (fun x : U => f x) := hf.comp contMDiff_subtype_val
   let _ := interiorChartedSpace I ∞ (M := U)
   let _ : IsManifold 𝓘(ℝ, E) ∞ U := interiorIsManifold I ∞
@@ -67,7 +67,7 @@ private theorem interiorFunction_regular {f : M → ℝ} {a : ℝ}
 private def interiorSublevelHomeomorph {f : M → ℝ} {a : ℝ}
     (hi : {x | f x ≤ a} ⊆ I.interior M) :
     {x : M // f x ≤ a} ≃ₜ
-      {x : intrinsicInterior I ∞ (by simp) (M := M) // f x ≤ a} where
+      {x : Manifold.intrinsicInterior I ∞ (by simp) (M := M) // f x ≤ a} where
   toFun x := ⟨⟨x.val, hi x.property⟩, x.property⟩
   invFun x := ⟨x.val.val, x.property⟩
   left_inv _ := rfl
@@ -81,7 +81,7 @@ def interiorSublevelChartedSpace {f : M → ℝ} {a : ℝ}
     (hr : ∀ x, f x = a → mfderiv I 𝓘(ℝ, ℝ) f x ≠ 0)
     (hi : {x | f x ≤ a} ⊆ I.interior M) :
     ChartedSpace (MorseHalfSpace m) {x : M // f x ≤ a} := by
-  let U := intrinsicInterior I ∞ (by simp) (M := M)
+  let U := Manifold.intrinsicInterior I ∞ (by simp) (M := M)
   let _ := interiorChartedSpace I ∞ (M := U)
   let _ : IsManifold 𝓘(ℝ, E) ∞ U := interiorIsManifold I ∞
   let _ := sublevelChartedSpace (interiorModel e)
@@ -94,7 +94,7 @@ theorem interiorSublevelIsManifold {f : M → ℝ} {a : ℝ}
     (hi : {x | f x ≤ a} ⊆ I.interior M) :
     let _ := interiorSublevelChartedSpace I e hf hr hi
     IsManifold (morseModelWithCornersHalfSpace m) ∞ {x : M // f x ≤ a} := by
-  let U := intrinsicInterior I ∞ (by simp) (M := M)
+  let U := Manifold.intrinsicInterior I ∞ (by simp) (M := M)
   let _ := interiorChartedSpace I ∞ (M := U)
   let _ : IsManifold 𝓘(ℝ, E) ∞ U := interiorIsManifold I ∞
   let _ := sublevelChartedSpace (interiorModel e)
@@ -110,7 +110,7 @@ theorem interiorSublevelBoundary_iff
     (hi : {x | f x ≤ a} ⊆ I.interior M) (x : {x : M // f x ≤ a}) :
     let _ := interiorSublevelChartedSpace I e hf hr hi
     (morseModelWithCornersHalfSpace m).IsBoundaryPoint x ↔ f x = a := by
-  let U := intrinsicInterior I ∞ (by simp) (M := M)
+  let U := Manifold.intrinsicInterior I ∞ (by simp) (M := M)
   let _ := interiorChartedSpace I ∞ (M := U)
   let _ : IsManifold 𝓘(ℝ, E) ∞ U := interiorIsManifold I ∞
   let _ := sublevelChartedSpace (interiorModel e)
@@ -133,7 +133,7 @@ theorem contMDiff_interiorSublevel_inclusion
     let _ := interiorSublevelChartedSpace I e hf hr hi
     ContMDiff (morseModelWithCornersHalfSpace m) I ∞
       (Subtype.val : {x : M // f x ≤ a} → M) := by
-  let U := intrinsicInterior I ∞ (by simp) (M := M)
+  let U := Manifold.intrinsicInterior I ∞ (by simp) (M := M)
   let _ := interiorChartedSpace I ∞ (M := U)
   let _ : IsManifold 𝓘(ℝ, E) ∞ U := interiorIsManifold I ∞
   let _ := sublevelChartedSpace (interiorModel e)
@@ -161,7 +161,7 @@ theorem contMDiff_interiorSublevel_iff
     let _ := interiorSublevelChartedSpace I e hf hr hi
     ContMDiff J (morseModelWithCornersHalfSpace m) ∞ g ↔
       ContMDiff J I ∞ (Subtype.val ∘ g) := by
-  let U := intrinsicInterior I ∞ (by simp) (M := M)
+  let U := Manifold.intrinsicInterior I ∞ (by simp) (M := M)
   let _ := interiorChartedSpace I ∞ (M := U)
   let _ : IsManifold 𝓘(ℝ, E) ∞ U := interiorIsManifold I ∞
   let _ := sublevelChartedSpace (interiorModel e)

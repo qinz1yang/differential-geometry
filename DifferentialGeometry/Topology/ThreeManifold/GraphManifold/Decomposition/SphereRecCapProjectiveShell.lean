@@ -1,5 +1,6 @@
 import DifferentialGeometry.Topology.Manifold.SmoothEmbeddingInterior
 import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition.CycleHalfSpace
+import DifferentialGeometry.Topology.Manifold.PartialDiffeomorph.BallComplement
 
 set_option autoImplicit false
 
@@ -122,9 +123,8 @@ theorem interior_range_eq_compl_image_closedBall
     (hc : Metric.closedBall 0 1 ⊆ c.source)
     (hrange : range f = {x | x ∉ c '' Metric.ball (0 : EuclideanSpace ℝ (Fin 3)) 1}) :
     interior (range f) = (c '' Metric.closedBall 0 1)ᶜ := by
-  rw [hrange]
-  change interior (c '' Metric.ball 0 1)ᶜ = _
-  rw [interior_compl, closure_image_ball_of_partialDiffeomorph c hc]
+  exact DifferentialGeometry.Topology.Manifold.interior_range_eq_compl_image_closedBall
+    (c := c) hc hrange
 
 omit [IsManifold (𝓡∂ 3) ∞ M] in
 theorem mem_image_sphere_of_isBoundaryPoint (hf : IsSmoothEmbedding (𝓡∂ 3) (𝓡 3) ∞ f)
@@ -132,18 +132,8 @@ theorem mem_image_sphere_of_isBoundaryPoint (hf : IsSmoothEmbedding (𝓡∂ 3) 
     (hrange : range f = {x | x ∉ c '' Metric.ball (0 : EuclideanSpace ℝ (Fin 3)) 1})
     {q : M} (hq : (𝓡∂ 3).IsBoundaryPoint q) :
     f q ∈ c '' Metric.sphere (0 : EuclideanSpace ℝ (Fin 3)) 1 := by
-  have hnot : f q ∉ interior (range f) :=
-    not_mem_interior_range_of_isBoundaryPoint (W := NoCuts.carrier Y) (F := f) hf.contMDiff
-      (mfderiv_bijective_of_isSmoothEmbedding hf) hf.isEmbedding.injective hq
-      BoundarylessManifold.isInteriorPoint
-  rw [interior_range_eq_compl_image_closedBall c hc hrange, notMem_compl_iff] at hnot
-  obtain ⟨x, hx, hxq⟩ := hnot
-  have hfq : f q ∈ range f := ⟨q, rfl⟩
-  rw [hrange] at hfq
-  refine ⟨x, ?_, hxq⟩
-  rw [mem_sphere_zero_iff_norm]
-  refine le_antisymm (mem_closedBall_zero_iff.mp hx) (le_of_not_gt fun hlt => hfq ?_)
-  exact ⟨x, mem_ball_zero_iff.mpr hlt, hxq⟩
+  exact DifferentialGeometry.Topology.Manifold.mem_image_sphere_of_isBoundaryPoint
+    (c := c) hf hc hrange hq
 
 omit [CompactSpace M] in
 theorem notMem_image_closedBall_of_isInteriorPoint (hf : IsSmoothEmbedding (𝓡∂ 3) (𝓡 3) ∞ f)
@@ -151,23 +141,15 @@ theorem notMem_image_closedBall_of_isInteriorPoint (hf : IsSmoothEmbedding (𝓡
     (hrange : range f = {x | x ∉ c '' Metric.ball (0 : EuclideanSpace ℝ (Fin 3)) 1})
     {q : M} (hq : (𝓡∂ 3).IsInteriorPoint q) :
     f q ∉ c '' Metric.closedBall (0 : EuclideanSpace ℝ (Fin 3)) 1 := by
-  have hnhds : range f ∈ 𝓝 (f q) := by
-    simpa only [image_univ] using
-      DifferentialGeometry.Topology.immersion_image_mem_nhds (hf.isImmersion.isImmersionAt q)
-        (by simp) hq (s := univ) Filter.univ_mem
-  have hint : f q ∈ interior (range f) := mem_interior_iff_mem_nhds.mpr hnhds
-  rw [interior_range_eq_compl_image_closedBall c hc hrange] at hint
-  exact hint
+  exact DifferentialGeometry.Topology.Manifold.notMem_image_closedBall_of_isInteriorPoint
+    (c := c) hf hc hrange hq
 
 theorem isBoundaryPoint_iff_mem_image_sphere (hf : IsSmoothEmbedding (𝓡∂ 3) (𝓡 3) ∞ f)
     (hc : Metric.closedBall 0 1 ⊆ c.source)
     (hrange : range f = {x | x ∉ c '' Metric.ball (0 : EuclideanSpace ℝ (Fin 3)) 1}) {q : M} :
     (𝓡∂ 3).IsBoundaryPoint q ↔ f q ∈ c '' Metric.sphere (0 : EuclideanSpace ℝ (Fin 3)) 1 := by
-  refine ⟨mem_image_sphere_of_isBoundaryPoint c hf hc hrange, fun h => ?_⟩
-  rcases (𝓡∂ 3).isInteriorPoint_or_isBoundaryPoint q with hq | hq
-  · exact absurd (image_mono sphere_subset_closedBall h)
-      (notMem_image_closedBall_of_isInteriorPoint c hf hc hrange hq)
-  · exact hq
+  exact DifferentialGeometry.Topology.Manifold.isBoundaryPoint_iff_mem_image_sphere
+    (c := c) hf hc hrange
 
 variable {T : Type*} [TopologicalSpace T] [ChartedSpace (EuclideanSpace ℝ (Fin 3)) T]
   [IsManifold (𝓡 3) ∞ T]
@@ -179,74 +161,8 @@ theorem exists_partialDiffeomorph_comp_inv [Nonempty M] (hf : IsSmoothEmbedding 
     (hgb : ∀ q, Bijective (mfderiv (𝓡∂ 3) (𝓡 3) g q)) :
     ∃ Φ : PartialDiffeomorph (𝓡 3) (𝓡 3) Y.Carrier T ∞,
       Φ.source = (c '' Metric.closedBall 0 1)ᶜ ∧ ∀ q, f q ∈ Φ.source → Φ (f q) = g q := by
-  have hYne : Nonempty Y.Carrier := ⟨f (Classical.arbitrary M)⟩
-  set S : Set Y.Carrier := (c '' Metric.closedBall 0 1)ᶜ with hS_def
-  have hS : IsOpen S :=
-    ((isCompact_closedBall (0 : EuclideanSpace ℝ (Fin 3)) 1).image_of_continuousOn
-      (c.contMDiffOn_toFun.continuousOn.mono hc)).isClosed.isOpen_compl
-  let G : Y.Carrier → T := g ∘ Function.invFun f
-  have hGf : G ∘ f = g := by
-    funext q
-    change g (Function.invFun f (f q)) = g q
-    rw [Function.leftInverse_invFun hf.isEmbedding.injective q]
-  have hSf : ∀ y ∈ S, ∃ q, (𝓡∂ 3).IsInteriorPoint q ∧ f q = y := by
-    intro y hy
-    have hyr : y ∈ range f := by
-      rw [hrange]
-      exact fun h => hy (image_mono ball_subset_closedBall h)
-    obtain ⟨q, rfl⟩ := hyr
-    refine ⟨q, ?_, rfl⟩
-    rcases (𝓡∂ 3).isInteriorPoint_or_isBoundaryPoint q with h | h
-    · exact h
-    · exact absurd (image_mono sphere_subset_closedBall
-        (mem_image_sphere_of_isBoundaryPoint c hf hc hrange h)) hy
-  have hGat : ∀ q, (𝓡∂ 3).IsInteriorPoint q → ContMDiffAt (𝓡 3) (𝓡 3) ∞ G (f q) := by
-    intro q hq
-    have hcomp : ContMDiffAt (𝓡∂ 3) (𝓡 3) ∞ (G ∘ f) q := by
-      rw [hGf]
-      exact hg.contMDiffAt
-    exact hf.contMDiffAt_of_comp_of_isInteriorPoint le_rfl (by simp) hq hcomp
-  have hGon : ContMDiffOn (𝓡 3) (𝓡 3) ∞ G S := by
-    intro y hy
-    obtain ⟨q, hq, rfl⟩ := hSf y hy
-    exact (hGat q hq).contMDiffWithinAt
-  have hloc : IsLocalDiffeomorphOn (𝓡 3) (𝓡 3) ∞ G S := by
-    intro y
-    obtain ⟨q, hq, hqy⟩ := hSf y.1 y.2
-    have hyS : f q ∈ S := hqy ▸ y.2
-    change IsLocalDiffeomorphAt (𝓡 3) (𝓡 3) ∞ G y.1
-    rw [← hqy]
-    have hGd : MDifferentiableAt (𝓡 3) (𝓡 3) G (f q) := (hGat q hq).mdifferentiableAt (by simp)
-    have hchain : mfderiv (𝓡∂ 3) (𝓡 3) g q =
-        (mfderiv (𝓡 3) (𝓡 3) G (f q)).comp (mfderiv (𝓡∂ 3) (𝓡 3) f q) := by
-      rw [← hGf]
-      exact mfderiv_comp q hGd (hf.contMDiff.mdifferentiableAt (by simp))
-    have hfb := mfderiv_bijective_of_isSmoothEmbedding hf q
-    let D : EuclideanSpace ℝ (Fin 3) →L[ℝ] EuclideanSpace ℝ (Fin 3) :=
-      mfderiv (𝓡 3) (𝓡 3) G (f q)
-    have hD : Injective D := by
-      intro v w hvw
-      obtain ⟨v', rfl⟩ := hfb.2 v
-      obtain ⟨w', rfl⟩ := hfb.2 w
-      have h' : mfderiv (𝓡∂ 3) (𝓡 3) g q v' = mfderiv (𝓡∂ 3) (𝓡 3) g q w' := by
-        rw [hchain]
-        exact hvw
-      rw [(hgb q).1 h']
-    let A : EuclideanSpace ℝ (Fin 3) ≃L[ℝ] EuclideanSpace ℝ (Fin 3) :=
-      (D.toLinearMap.linearEquivOfInjective hD rfl).toContinuousLinearEquiv
-    exact isLocalDiffeomorphAt_of_contMDiffOn_of_hasMFDerivAt_equiv G hGon hS (f q) hyS A
-      hGd.hasMFDerivAt
-  have hinjOn : InjOn G S := by
-    intro y hy y' hy' h
-    obtain ⟨q, -, rfl⟩ := hSf y hy
-    obtain ⟨q', -, rfl⟩ := hSf y' hy'
-    have h' : (G ∘ f) q = (G ∘ f) q' := h
-    rw [hGf] at h'
-    rw [hginj h']
-  obtain ⟨Φ, hsrc, -, hΦ⟩ := exists_partialDiffeomorph_of_injOn hS hloc hinjOn
-  refine ⟨Φ, hsrc, fun q _ => ?_⟩
-  rw [hΦ]
-  exact congrFun hGf q
+  exact DifferentialGeometry.Topology.Manifold.exists_partialDiffeomorph_comp_inv
+    (n := 3) c hc hf hrange g hg hginj hgb
 
 omit [IsManifold (𝓡∂ 3) ∞ M] [CompactSpace M] [IsManifold (𝓡 3) ∞ T] in
 theorem exists_shellLift (hf : IsSmoothEmbedding (𝓡∂ 3) (𝓡 3) ∞ f)

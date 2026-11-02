@@ -1,6 +1,7 @@
 import Mathlib.Topology.MetricSpace.Contracting
 import Mathlib.Topology.ContinuousMap.Compact
 import DifferentialGeometry.Analysis.Parabolic.QuasiLinear.Semigroup.Contraction
+import DifferentialGeometry.Analysis.FunctionalAnalysis.ContinuousMapComplete
 
 noncomputable section
 
@@ -17,8 +18,7 @@ variable {X : Type*} [NormedAddCommGroup X] [NormedSpace ℝ X]
 
 instance instCompleteSpaceContinuousMapIcc {T : ℝ} :
     CompleteSpace C(↑(Set.Icc (0 : ℝ) T), X) :=
-  (ContinuousMap.isometryEquivBoundedOfCompact
-    (↑(Set.Icc (0 : ℝ) T)) X).completeSpace
+  ContinuousMap.instCompleteSpace
 
 private def pathOfCM {T : ℝ} (hT0 : (0 : ℝ) ≤ T)
     (u : C(↑(Set.Icc (0 : ℝ) T), X)) : ℝ → X :=

@@ -3,6 +3,7 @@ import DifferentialGeometry.Geometry.Collapse.LocalExport.LocalChartPacketsC14Ze
 import DifferentialGeometry.Geometry.Fibration.GlobalBlockMap
 import DifferentialGeometry.Geometry.Fibration.InnerSections
 import DifferentialGeometry.Geometry.Fibration.SlimRankTiers
+import DifferentialGeometry.Geometry.Collapse.FiniteBlockMap
 
 set_option autoImplicit false
 
@@ -29,19 +30,6 @@ section Marker
 
 variable {κ : Type*} {V : κ → Type*} [∀ i, NormedAddCommGroup (V i)]
   [∀ i, InnerProductSpace ℝ (V i)]
-
-theorem blockMap_marker_one {M : Type*} (R ζ : κ → M → ℝ) (η : ∀ i, M → V i) {i : κ}
-    {x y : M} (hR : R i x = R i y) (hR0 : R i y ≠ 0) (hy : ζ i y = 1)
-    (h : blockMap R ζ η x i = blockMap R ζ η y i) : ζ i x = 1 ∧ η i x = η i y := by
-  have h2 : (blockMap R ζ η x i).snd = (blockMap R ζ η y i).snd := by rw [h]
-  have h1 : (blockMap R ζ η x i).fst = (blockMap R ζ η y i).fst := by rw [h]
-  rw [blockMap_apply_snd, blockMap_apply_snd, hR, hy, mul_one] at h2
-  have hx : ζ i x = 1 := by
-    have := mul_left_cancel₀ hR0 (h2.trans (mul_one _).symm)
-    exact this
-  refine ⟨hx, ?_⟩
-  rw [blockMap_apply_fst, blockMap_apply_fst, hR, hy, hx] at h1
-  exact smul_right_injective _ (by rwa [mul_one]) h1
 
 end Marker
 

@@ -58,11 +58,11 @@ theorem isCompact_closedBall_image : IsCompact (c.chart '' Metric.closedBall 0 1
   (isCompact_closedBall (0 : EuclideanSpace ℝ (Fin n)) 1).image_of_continuousOn
     (c.chart.contMDiffOn_toFun.continuousOn.mono c.closedBall_one_subset_source)
 
-def interior [T2Space M] : TopologicalSpace.Opens M :=
+protected def interior [T2Space M] : TopologicalSpace.Opens M :=
   ⟨(c.chart '' Metric.closedBall 0 1)ᶜ, c.isCompact_closedBall_image.isClosed.isOpen_compl⟩
 
 @[simp]
-theorem mem_interior [T2Space M] {x : M} :
+protected theorem mem_interior [T2Space M] {x : M} :
     x ∈ c.interior ↔ x ∉ c.chart '' Metric.closedBall 0 1 := Iff.rfl
 
 def interiorToPunctured [T2Space M] (x : c.interior) : c.Punctured :=
@@ -165,10 +165,10 @@ def interiorRight [T2Space N] : d.interior → ConnectedSumQuotient c d a.toHome
   inr c d a.toHomeomorph ∘ d.interiorToPunctured
 
 theorem continuous_interiorLeft [T2Space M] : Continuous (interiorLeft c d a) :=
-  (continuous_inl c d a.toHomeomorph).comp c.continuous_interiorToPunctured
+  (ConnectedSumQuotient.continuous_inl c d a.toHomeomorph).comp c.continuous_interiorToPunctured
 
 theorem continuous_interiorRight [T2Space N] : Continuous (interiorRight c d a) :=
-  (continuous_inr c d a.toHomeomorph).comp d.continuous_interiorToPunctured
+  (ConnectedSumQuotient.continuous_inr c d a.toHomeomorph).comp d.continuous_interiorToPunctured
 
 theorem interiorLeft_injective [T2Space M] : Function.Injective (interiorLeft c d a) :=
   (inl_injective c d a.toHomeomorph).comp c.interiorToPunctured_injective
@@ -282,12 +282,12 @@ def collarRight : CollarDomain → ConnectedSumQuotient c d a.toHomeomorph :=
   fun p => inr c d a.toHomeomorph (radialRightClamp d (a p.1) p)
 
 theorem continuous_collarLeft : Continuous (collarLeft c d a) :=
-  (continuous_inl c d a.toHomeomorph).comp (continuous_radialLeftClamp c)
+  (ConnectedSumQuotient.continuous_inl c d a.toHomeomorph).comp (continuous_radialLeftClamp c)
 
 theorem continuous_collarRight : Continuous (collarRight c d a) := by
   have hz : Continuous fun p : CollarDomain => a p.1 :=
     Continuous.comp a.toHomeomorph.continuous_toFun continuous_fst
-  exact (continuous_inr c d a.toHomeomorph).comp (continuous_radialRightClamp d _ hz)
+  exact (ConnectedSumQuotient.continuous_inr c d a.toHomeomorph).comp (continuous_radialRightClamp d _ hz)
 
 theorem collarLeft_of_nonneg (p : CollarDomain) (ht : 0 ≤ (p.2 : ℝ)) :
     collarLeft c d a p = collarMap c d a p := by

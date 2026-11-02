@@ -37,14 +37,14 @@ private lemma cross_1_summand_continuous
     {η : E → ℝ} (hη : ContDiff ℝ (⊤ : ℕ∞) η)
     (i j k : Fin d) {h : ℝ} (hh : h ≠ 0) :
     Continuous (fun x : E =>
-      2 * translate k h (fun y => B.a y i j) x * (η x) *
+      2 * Sobolev.translate k h (fun y => B.a y i j) x * (η x) *
         ((fderiv ℝ η x) (EuclideanSpace.single j 1)) *
         diffQuot k h (fun y => (fderiv ℝ u y) (EuclideanSpace.single i 1)) x *
         diffQuot k h u x) := by
   have h_a_cont : Continuous (fun x : E => B.a x i j) := B.continuous_a i j
   have h_translate_a : Continuous
-      (translate k h (fun y => B.a y i j)) := by
-    unfold translate
+      (Sobolev.translate k h (fun y => B.a y i j)) := by
+    unfold Sobolev.translate
     exact h_a_cont.comp (continuous_id.add continuous_const)
   have h_diffQuot_partial_u : Continuous
       (diffQuot k h (fun y => (fderiv ℝ u y) (EuclideanSpace.single i 1))) := by
@@ -73,18 +73,18 @@ private lemma cross_1_summand_compactSupport
     {η : E → ℝ} (hη_support : HasCompactSupport η)
     (i j k : Fin d) (h : ℝ) :
     HasCompactSupport (fun x : E =>
-      2 * translate k h (fun y => B.a y i j) x * (η x) *
+      2 * Sobolev.translate k h (fun y => B.a y i j) x * (η x) *
         ((fderiv ℝ η x) (EuclideanSpace.single j 1)) *
         diffQuot k h (fun y => (fderiv ℝ u y) (EuclideanSpace.single i 1)) x *
         diffQuot k h u x) := by
   have h_step1 : HasCompactSupport (fun x : E =>
-      2 * translate k h (fun y => B.a y i j) x * (η x)) :=
+      2 * Sobolev.translate k h (fun y => B.a y i j) x * (η x)) :=
     hη_support.mul_left
   have h_step2 : HasCompactSupport (fun x : E =>
-      2 * translate k h (fun y => B.a y i j) x * (η x) *
+      2 * Sobolev.translate k h (fun y => B.a y i j) x * (η x) *
         ((fderiv ℝ η x) (EuclideanSpace.single j 1))) := h_step1.mul_right
   have h_step3 : HasCompactSupport (fun x : E =>
-      2 * translate k h (fun y => B.a y i j) x * (η x) *
+      2 * Sobolev.translate k h (fun y => B.a y i j) x * (η x) *
         ((fderiv ℝ η x) (EuclideanSpace.single j 1)) *
         diffQuot k h (fun y => (fderiv ℝ u y) (EuclideanSpace.single i 1)) x) :=
     h_step2.mul_right
@@ -152,7 +152,7 @@ lemma integrable_cross_1_summand
     {η : E → ℝ} (hη : ContDiff ℝ (⊤ : ℕ∞) η) (hη_support : HasCompactSupport η)
     (i j k : Fin d) {h : ℝ} (hh : h ≠ 0) :
     Integrable (fun x : E =>
-      2 * translate k h (fun y => B.a y i j) x * (η x) *
+      2 * Sobolev.translate k h (fun y => B.a y i j) x * (η x) *
         ((fderiv ℝ η x) (EuclideanSpace.single j 1)) *
         diffQuot k h (fun y => (fderiv ℝ u y) (EuclideanSpace.single i 1)) x *
         diffQuot k h u x) volume := by

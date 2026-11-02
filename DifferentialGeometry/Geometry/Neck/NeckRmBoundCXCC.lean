@@ -1,6 +1,7 @@
 import DifferentialGeometry.Geometry.Curvature.HighCurvatureModelWitnesses
 import DifferentialGeometry.Geometry.Neck.SpatialNormalization
 import DifferentialGeometry.Geometry.Thurston.EquivariantRoundMetricA3Algebra
+import DifferentialGeometry.Geometry.Metric.Tensor.Scaling
 
 set_option autoImplicit false
 
@@ -47,10 +48,22 @@ theorem rmNormSq_scaleMetric (c : ℝ) (hc : 0 < c) (g : SmoothRiemannianMetric 
         (metricRm04At (I := I) (scaleMetric (I := I) c hc g) x) =
       (c⁻¹) ^ 2 * normSq0S (I := I) g x 4 (metricRm04At (I := I) g x) := by
   let _ : CompleteSpace E := FiniteDimensional.complete ℝ E
-  have : IsManifold I 1 M := IsManifold.of_le (n := ∞) (by decide)
-  rw [← metricRm04_apply, ← metricRm04_apply, metricRm_scale, normSq0S_smul, normSq0S_scale]
-  field_simp
-
+  have h :=
+    DifferentialGeometry.Geometry.Tensor.sqrt_normSq0S_iterCov_metricRm04_scaleMetric_sq
+      (I := I) (M := M) g (Real.sqrt c) (Real.sqrt_pos.2 hc) 0 x
+  have h' : Real.sqrt
+      (normSq0S (I := I) (M := M) (scaleMetric (I := I) c hc g) x 4
+        (metricRm04At (I := I) (M := M) (scaleMetric (I := I) c hc g) x)) =
+      c⁻¹ * Real.sqrt (normSq0S (I := I) (M := M) g x 4
+        (metricRm04At (I := I) (M := M) g x)) := by
+    simpa [iterCov, metricRm04At, inv_pow, Real.sq_sqrt hc.le] using h
+  have hsquare := congrArg (fun t : ℝ => t ^ 2) h'
+  rw [Real.sq_sqrt (normSq0S_nonneg (I := I) (M := M)
+      (scaleMetric (I := I) c hc g) x 4
+      (metricRm04At (I := I) (M := M) (scaleMetric (I := I) c hc g) x)),
+    mul_pow, Real.sq_sqrt (normSq0S_nonneg (I := I) (M := M) g x 4
+      (metricRm04At (I := I) (M := M) g x))] at hsquare
+  exact hsquare
 end Restrict
 
 private local instance : Fact (Module.finrank ℝ ThreeSpace = 2 + 1) := ⟨by simp⟩

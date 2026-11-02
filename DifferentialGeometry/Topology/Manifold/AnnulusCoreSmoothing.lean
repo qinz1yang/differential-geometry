@@ -4,6 +4,7 @@ Released under Apache 2.0 license as described in the file LICENSE.
 Authors: DifferentialGeometry contributors
 -/
 import DifferentialGeometry.Topology.Manifold.AnnulusCoreSteps
+import DifferentialGeometry.Analysis.Calculus.Inverse.Determinant
 
 open Set Metric Filter Manifold
 open scoped Topology ContDiff Manifold
@@ -17,19 +18,7 @@ theorem det_fderiv_ne_zero_of_eventually_leftInverse {f g : Plane → Plane} {x 
     (hf : DifferentiableAt ℝ f x) (hg : DifferentiableAt ℝ g (f x))
     (h : ∀ᶠ y in 𝓝 x, g (f y) = y) :
     LinearMap.det (fderiv ℝ f x : Plane →ₗ[ℝ] Plane) ≠ 0 := by
-  have h1 : fderiv ℝ (g ∘ f) x = ContinuousLinearMap.id ℝ Plane := by
-    have hev : g ∘ f =ᶠ[𝓝 x] id := h
-    rw [hev.fderiv_eq, fderiv_id]
-  rw [fderiv_comp x hg hf] at h1
-  have hd : LinearMap.det (((fderiv ℝ g (f x)).comp (fderiv ℝ f x) : Plane →L[ℝ] Plane) :
-      Plane →ₗ[ℝ] Plane) = 1 := by
-    rw [h1, ContinuousLinearMap.coe_id, LinearMap.det_id]
-  change LinearMap.det ((fderiv ℝ g (f x) : Plane →ₗ[ℝ] Plane).comp
-    (fderiv ℝ f x : Plane →ₗ[ℝ] Plane)) = 1 at hd
-  rw [LinearMap.det_comp] at hd
-  intro h0
-  rw [h0, mul_zero] at hd
-  exact zero_ne_one hd
+  exact DifferentialGeometry.Analysis.det_fderiv_ne_zero_of_eventually_leftInverse hf hg h
 
 theorem contDiffOn_chart_comp_of_mem_maximalAtlas {S : Type*} [TopologicalSpace S]
     [ChartedSpace Plane S] {c : OpenPartialHomeomorph Plane S}

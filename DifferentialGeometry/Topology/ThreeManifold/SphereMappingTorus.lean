@@ -1,5 +1,6 @@
 import Mathlib.Topology.Homeomorph.Lemmas
 import DifferentialGeometry.Topology.ThreeManifold.StandardFactors
+import DifferentialGeometry.Topology.MappingTorus.Basic
 
 noncomputable section
 
@@ -141,9 +142,12 @@ theorem sphereMappingTorusDescend_bijective (D : SphereMappingTorusIsotopy) :
 
 def sphereMappingTorusHomeomorph (D : SphereMappingTorusIsotopy) :
     SphereMappingTorus D.target ≃ₜ SphereTwo × AddCircle (1 : ℝ) :=
-  Continuous.homeoOfEquivCompactToT2
-    (f := Equiv.ofBijective _ (sphereMappingTorusDescend_bijective D))
-    (continuous_sphereMappingTorusDescend D)
+  MappingTorus.homeomorph D.target.toHomeomorph
+    (fun t => (D.isotopy t).toHomeomorph)
+    (by simpa only [Diffeomorph.coe_toHomeomorph] using D.continuous_apply)
+    (by intro x; rw [D.isotopy_zero]; simp only [Diffeomorph.coe_toHomeomorph, Diffeomorph.coe_refl, id_eq])
+    (by intro x; rw [show (D.isotopy 1).toHomeomorph = D.target.toHomeomorph from
+      congrArg Diffeomorph.toHomeomorph D.isotopy_one])
 
 @[simp]
 theorem sphereMappingTorusHomeomorph_apply (D : SphereMappingTorusIsotopy)

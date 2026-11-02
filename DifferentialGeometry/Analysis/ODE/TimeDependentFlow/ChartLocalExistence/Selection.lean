@@ -2,6 +2,7 @@ import Mathlib.Analysis.ODE.Gronwall
 import Mathlib.Geometry.Manifold.MFDeriv.Basic
 import Mathlib.Geometry.Manifold.IsManifold.InteriorBoundary
 import DifferentialGeometry.Analysis.ODE.TimeDependentFlow.ChartLocalExistence.UniformExistence
+import DifferentialGeometry.Topology.Compactness.FiniteSubcover
 
 namespace DifferentialGeometry.Analysis.ODE
 
@@ -28,8 +29,14 @@ theorem chart_local_picard_flow_selection
             ∀ s : ℝ,
               Φ s x = (chartAt H α).symm
                 (I.symm ((hper α).flow (I ((chartAt H α) x)) s)) := by
-  obtain ⟨T, hT_pos, S, hCoverEq, hTle⟩ :=
-    chart_local_picard_uniform_time X hper
+  obtain ⟨S, hS, T, hT_pos, hTle⟩ :=
+    DifferentialGeometry.Topology.exists_finset_uniform_positive_le_of_compact
+      (K := (Set.univ : Set M)) isCompact_univ (fun α : M => (hper α).U)
+      (fun α => (hper α).isOpen_U)
+      (fun x _ => Set.mem_iUnion.mpr ⟨x, (hper x).mem_U_self⟩)
+      (fun α : M => (hper α).T) (fun α => (hper α).T_pos)
+  have hCoverEq : (⋃ α ∈ S, (hper α).U) = (Set.univ : Set M) :=
+    Set.eq_univ_of_univ_subset hS
   have hMem : ∀ x : M, ∃ α ∈ S, x ∈ (hper α).U := by
     intro x
     have hx : x ∈ (⋃ α ∈ S, (hper α).U) := by

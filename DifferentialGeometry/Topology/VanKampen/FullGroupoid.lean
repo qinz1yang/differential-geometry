@@ -240,7 +240,7 @@ theorem alternateNormalizedChain_eq_assignedChain
   unfold alternateNormalizedChain normalizedChainOf assignedChain
   congr 1
   funext i
-  change normalizeHom
+  change LocalFunctorData.normalizeHom
       ((F.alternate_obj_eq hU hV hcover L hleft hright
         ⟨p (standardTime n i.castSucc)⟩).symm)
       ((F.alternate_obj_eq hU hV hcover L hleft hright
@@ -248,20 +248,20 @@ theorem alternateNormalizedChain_eq_assignedChain
       (L.map (Path.Homotopic.Quotient.mk (standardSubpath p i))) =
         F.sidePathMap hcover (standardSubpath p i) (sigma.side i) (sigma.range_subset i)
   calc
-    normalizeHom
+    LocalFunctorData.normalizeHom
         ((F.alternate_obj_eq hU hV hcover L hleft hright
           ⟨p (standardTime n i.castSucc)⟩).symm)
         ((F.alternate_obj_eq hU hV hcover L hleft hright
           ⟨p (standardTime n i.succ)⟩).symm)
         (L.map (Path.Homotopic.Quotient.mk (standardSubpath p i))) =
-      normalizeHom rfl rfl
+      LocalFunctorData.normalizeHom rfl rfl
         (F.sidePathMap hcover (standardSubpath p i) (sigma.side i)
           (sigma.range_subset i)) := by
         apply normalizeHom_eq_of_heq
         exact F.alternate_map_mk_heq_sidePathMap hU hV hcover L hleft hright
           (standardSubpath p i) (sigma.side i) (sigma.range_subset i)
     _ = F.sidePathMap hcover (standardSubpath p i) (sigma.side i)
-        (sigma.range_subset i) := by simp [normalizeHom]
+        (sigma.range_subset i) := by simp [LocalFunctorData.normalizeHom]
 
 set_option backward.isDefEq.respectTransparency false in
 theorem alternate_map_mk_heq_rawEvaluation

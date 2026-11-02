@@ -111,7 +111,7 @@ attribute [local instance] PointedRiemannianManifold.topology PointedRiemannianM
   PointedRiemannianManifold.smooth PointedRiemannianManifold.t2 PointedRiemannianManifold.sigmaCompact
   PointedRiemannianManifold.t2TangentBundle
 
-theorem HasLocalCurvDerivBound.connectedComponent
+protected theorem HasLocalCurvDerivBound.connectedComponent
     {X : PointedRiemannianManifold.{u, uE, uH} I} {R C : ℝ} {p : ℕ}
     (h : HasLocalCurvDerivBound (I := I) X X.basepoint R p C) :
     HasLocalCurvDerivBound (I := I) X.connectedComponent X.connectedComponent.basepoint R p C := by

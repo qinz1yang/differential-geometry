@@ -6,6 +6,7 @@ Authors: DifferentialGeometry contributors
 import DifferentialGeometry.Topology.PiecewiseLinear.LocallyFiniteHomeomorphTower
 import DifferentialGeometry.Topology.PiecewiseLinear.LocallyFinitePieceTowerExistence
 import DifferentialGeometry.Topology.PiecewiseLinear.ManifoldPointMove
+import DifferentialGeometry.Topology.Exhaustion.HomeomorphLimit
 
 open Set Topology Filter Metric
 
@@ -77,6 +78,12 @@ theorem shell_nonempty [T2Space X] [PreconnectedSpace X] [NoncompactSpace X]
   have hopen : IsOpen (D.core i) := heq.symm ▸ isOpen_interior
   have hclosed : IsClosed (D.core i) := (D.isCompact_core i).isClosed
   exact (D.isCompact_core i).ne_univ (IsClopen.eq_univ ⟨hclosed, hopen⟩ hi)
+
+def toCompactExhaustion (D : CompactCoreExhaustion X) : CompactExhaustion X where
+  toFun := D.core
+  isCompact' := D.isCompact_core
+  subset_interior_succ' := D.core_subset_interior_succ
+  iUnion_eq' := D.iUnion_core
 
 end CompactCoreExhaustion
 
@@ -321,6 +328,14 @@ theorem partialHomeomorph_point (S : SupportedPLHomeomorphSystem (n := n) D) (i 
 
 end SupportedPLHomeomorphSystem
 
+def CompatiblePLHomeomorphExhaustion.toCompatibleHomeomorphExhaustion
+    {D : CompactCoreExhaustion X} (H : CompatiblePLHomeomorphExhaustion (n := n) D) :
+    _root_.DifferentialGeometry.Topology.CompatibleHomeomorphExhaustion
+      D.toCompactExhaustion where
+  stage := H.stage
+  image_core := H.image_core
+  eqOn_core := H.eqOn_core
+
 namespace CompatiblePLHomeomorphExhaustion
 
 variable {D : CompactCoreExhaustion X}
@@ -382,7 +397,7 @@ theorem isPL_limitMap (H : CompatiblePLHomeomorphExhaustion (n := n) D) :
   filter_upwards [D.core_succ_mem_nhds i hxi] with y hy
   exact H.limitMap_eq_stage hy
 
-noncomputable def symm (H : CompatiblePLHomeomorphExhaustion (n := n) D) :
+protected noncomputable def symm (H : CompatiblePLHomeomorphExhaustion (n := n) D) :
     CompatiblePLHomeomorphExhaustion (n := n) D where
   stage i := (H.stage i).symm
   isPL_stage i := isPL_symm_of_homeomorph (H.isPL_stage i)
@@ -446,22 +461,36 @@ noncomputable def limitHomeomorph (H : CompatiblePLHomeomorphExhaustion (n := n)
     (continuous_iff_continuousAt.mpr fun x => by
       simpa only [continuousWithinAt_univ] using (H.symm.isPL_limitMap x).continuousWithinAt)
 
+theorem limitHomeomorph_eq_toCompatibleHomeomorphExhaustion_limitHomeomorph
+    (H : CompatiblePLHomeomorphExhaustion (n := n) D) :
+    H.limitHomeomorph = H.toCompatibleHomeomorphExhaustion.limitHomeomorph := by
+  apply Homeomorph.ext
+  intro x
+  obtain ⟨i, hxi⟩ := D.exists_mem_core x
+  calc
+    H.limitHomeomorph x = H.limitMap x := rfl
+    _ = H.stage i x := H.limitMap_eq_stage hxi
+    _ = H.toCompatibleHomeomorphExhaustion.limitHomeomorph x :=
+      (H.toCompatibleHomeomorphExhaustion.limitHomeomorph_eq_stage hxi).symm
+
 theorem isPL_limitHomeomorph (H : CompatiblePLHomeomorphExhaustion (n := n) D) :
     IsPL n n H.limitHomeomorph := H.isPL_limitMap
 
 theorem limitHomeomorph_eq_stage (H : CompatiblePLHomeomorphExhaustion (n := n) D)
-    {i : ℕ} {x : X} (hx : x ∈ D.core i) : H.limitHomeomorph x = H.stage i x :=
-  H.limitMap_eq_stage hx
+    {i : ℕ} {x : X} (hx : x ∈ D.core i) : H.limitHomeomorph x = H.stage i x := by
+  rw [H.limitHomeomorph_eq_toCompatibleHomeomorphExhaustion_limitHomeomorph]
+  exact H.toCompatibleHomeomorphExhaustion.limitHomeomorph_eq_stage hx
 
 theorem image_limitHomeomorph_core (H : CompatiblePLHomeomorphExhaustion (n := n) D)
-    (i : ℕ) : H.limitHomeomorph '' D.core i = D.core i :=
-  H.image_limitMap_core i
+    (i : ℕ) : H.limitHomeomorph '' D.core i = D.core i := by
+  rw [H.limitHomeomorph_eq_toCompatibleHomeomorphExhaustion_limitHomeomorph]
+  exact H.toCompatibleHomeomorphExhaustion.image_limitHomeomorph_core i
 
 theorem eventually_eqOn_limitHomeomorph_of_isCompact
     (H : CompatiblePLHomeomorphExhaustion (n := n) D) {C : Set X} (hC : IsCompact C) :
     ∀ᶠ i in atTop, EqOn H.limitHomeomorph (H.stage i) C := by
-  filter_upwards [D.core_eventually hC] with i hi
-  exact fun x hx => H.limitHomeomorph_eq_stage (hi hx)
+  rw [H.limitHomeomorph_eq_toCompatibleHomeomorphExhaustion_limitHomeomorph]
+  exact H.toCompatibleHomeomorphExhaustion.eventually_eqOn_limitHomeomorph_of_isCompact hC
 
 end CompatiblePLHomeomorphExhaustion
 

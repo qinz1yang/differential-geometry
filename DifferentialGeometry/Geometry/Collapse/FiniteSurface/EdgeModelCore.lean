@@ -3,6 +3,7 @@ import Mathlib.Geometry.Manifold.ContMDiff.NormedSpace
 import Mathlib.Analysis.InnerProductSpace.Basic
 import Mathlib.Topology.MetricSpace.ProperSpace
 import DifferentialGeometry.Analysis.Calculus.Cutoff.EdgeSublevelProfile
+import DifferentialGeometry.Analysis.Calculus.Cutoff.EnclosedSublevel
 
 set_option autoImplicit false
 
@@ -46,20 +47,20 @@ theorem abs_edgeModelCore_sub_lt (hμ : μ ≤ 1 / 100) (hFr : ∀ x, |F x - r x
   simpa only [edgeModelCore, edgeSublevelProfile_eq_self (le_of_lt h2)] using hFr x
 
 theorem edgeModelCore_le_iff {s : ℝ} (hs : 2 ≤ s) {x : Z} :
-    edgeModelCore F x ≤ s ↔ F x ≤ s :=
-  edgeSublevelProfile_le_iff hs
+    edgeModelCore F x ≤ s ↔ F x ≤ s := by
+  have h := Set.ext_iff.mp
+    (sublevel_comp_of_monotone (Z := Z) (ψ := edgeSublevelProfile) monotone_edgeSublevelProfile
+      (fun t ht => edgeSublevelProfile_le_two ht)
+      (fun t ht => edgeSublevelProfile_eq_self ht) F hs) x
+  simpa only [edgeModelCore, Set.mem_ofPred_eq] using h
 
 theorem edgeModelCore_eq_iff {s : ℝ} (hs : 2 < s) {x : Z} :
     edgeModelCore F x = s ↔ F x = s := by
-  constructor
-  · intro h
-    rcases le_total 2 (F x) with h2 | h2
-    · rwa [edgeModelCore, edgeSublevelProfile_eq_self h2] at h
-    · have := edgeSublevelProfile_le_two h2
-      simp only [edgeModelCore] at h
-      linarith
-  · intro h
-    simp only [edgeModelCore, h, edgeSublevelProfile_eq_self (le_of_lt hs)]
+  have h := Set.ext_iff.mp
+    (level_comp_of_monotone (Z := Z) (ψ := edgeSublevelProfile) monotone_edgeSublevelProfile
+      (fun t ht => edgeSublevelProfile_le_two ht)
+      (fun t ht => edgeSublevelProfile_eq_self ht) F hs) x
+  simpa only [edgeModelCore, Set.mem_ofPred_eq] using h
 
 theorem edgeCoreSublevel_eq (hμ : μ ≤ 1 / 100) (hFr : ∀ x, |F x - r x| < μ) {s : ℝ}
     (hs : s ∈ Icc (3 : ℝ) 6) : edgeCoreSublevel r F s = {x | F x ≤ s} := by

@@ -2,6 +2,8 @@ import DifferentialGeometry.Geometry.Connection.ChartBridge.Scalar.Laplacian
 import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.LGeometry.Cost.UpperSupport.Hessian
 import DifferentialGeometry.Geometry.Metric.Defs
 import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.LGeometry.ReducedLength.LaplacianBound
+import DifferentialGeometry.Geometry.Metric.OrthonormalBasis
+import DifferentialGeometry.Geometry.Operator.Laplacian.Trace
 
 set_option autoImplicit false
 
@@ -100,7 +102,8 @@ theorem laplacian_lRegularizedAction_endpointBranch_le_index_sum
     hKconn.ordConnected.out h0K hbK
   have haK : a ∈ K := hsegK ⟨ha0.le, hab.le⟩
   obtain ⟨basis, hbasis⟩ :=
-    exists_basis_eq_of_metric_orthonormal (I := I) g y (fun i ↦ P i b) (by
+    DifferentialGeometry.Geometry.Riemannian.exists_basis_of_metric_orthonormal
+      (I := I) g y (fun i ↦ P i b) (by
       simpa only [g, y, beta] using hON)
   have hONbasis : ∀ i j,
       g.inner y (basis i) (basis j) = if i = j then 1 else 0 := by
@@ -118,26 +121,9 @@ theorem laplacian_lRegularizedAction_endpointBranch_le_index_sum
       laplacian (I := I) (LeviCivita (I := I) g) g branch y =
         ∑ i : Fin (Module.finrank Real E),
           hessFun (I := I) g branch y (P i b) (P i b) := by
-    have hlap0 := lap_eq_hess_on (I := I) g hUopen hsmooth hyU
-    have htrace :
-        metricTracePair0SAt (I := I) g
-            (hessTensorAt (I := I) g branch y) =
-          ∑ i : Fin (Module.finrank Real E),
-            hessFun (I := I) g branch y (P i b) (P i b) := by
-      rw [metricTracePair0SAt_eq_sum_basis (I := I) g basis
-        (fun i j ↦ if i = j then (1 : Real) else 0)
-        (DifferentialGeometry.Tensor0SBundle.metricInverseInBasis_of_orthonormal (I := I) g basis hONbasis)
-        (hessTensorAt (I := I) g branch y)]
-      simp only [hessTensorAt_apply]
-      refine Finset.sum_congr rfl ?_
-      intro i _
-      rw [Finset.sum_eq_single i]
-      · rw [ite_eq_left rfl, one_mul, hbasis i]
-      · intro j _ hji
-        rw [ite_eq_right (fun hij ↦ hji hij.symm), zero_mul]
-      · intro hi
-        exact absurd (Finset.mem_univ i) hi
-    exact hlap0.trans htrace
+    have h := DifferentialGeometry.Geometry.Operator.laplacian_eq_sum_hess_of_orthonormal
+      (I := I) g hUopen hsmooth hyU basis hONbasis
+    simpa only [hbasis] using h
   have hfield (i : Fin (Module.finrank Real E)) :
       hessFun (I := I) g branch y (P i b) (P i b) ≤
         2 * lRegularizedIndex S T beta (W i) (W i) a b := by

@@ -100,7 +100,7 @@ lemma H1ComplRieszRepr_inner (g : SmoothRiemannianMetric I M)
   change ⟪(InnerProductSpace.toDual ℝ (H1Compl g)).symm φ, w⟫_ℝ = φ w
   exact InnerProductSpace.toDual_symm_apply (𝕜 := ℝ) (E := H1Compl g) (x := w) (y := φ)
 
-noncomputable def resolvent (g : SmoothRiemannianMetric I M) :
+protected noncomputable def resolvent (g : SmoothRiemannianMetric I M) :
     Lp ℝ 2 (riemannianVolumeMeasure (I := I) (M := M) g) →L[ℝ] H1Compl g :=
   (H1ComplRieszRepr (I := I) (M := M) g).comp
     (lpFunctionalCLM (I := I) (M := M) g)
@@ -109,9 +109,9 @@ theorem resolvent_inner_eq_lpFunctional
     (g : SmoothRiemannianMetric I M)
     (f : Lp ℝ 2 (riemannianVolumeMeasure (I := I) (M := M) g))
     (v : H1Compl g) :
-    ⟪resolvent (I := I) (M := M) g f, v⟫_ℝ =
+    ⟪Laplacian.resolvent (I := I) (M := M) g f, v⟫_ℝ =
       ⟪H1ComplToLp (I := I) (M := M) g v, f⟫_ℝ := by
-  unfold resolvent
+  unfold Laplacian.resolvent
   rw [ContinuousLinearMap.comp_apply, H1ComplRieszRepr_inner,
     lpFunctionalCLM_apply]
 
@@ -120,7 +120,7 @@ theorem resolvent_bilin_eq_lpFunctional
     (f : Lp ℝ 2 (riemannianVolumeMeasure (I := I) (M := M) g))
     (v : H1Compl g) :
     H1ComplBilin (I := I) (M := M) g
-        (resolvent (I := I) (M := M) g f) v =
+        (Laplacian.resolvent (I := I) (M := M) g f) v =
       ⟪H1ComplToLp (I := I) (M := M) g v, f⟫_ℝ := by
   rw [H1ComplBilin_apply]
   exact resolvent_inner_eq_lpFunctional (I := I) (M := M) g f v

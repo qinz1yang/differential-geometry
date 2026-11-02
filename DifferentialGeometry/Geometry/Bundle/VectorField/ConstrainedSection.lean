@@ -20,7 +20,6 @@ variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimension
 
 omit [FiniteDimensional ℝ E] in
 private theorem exists_local_section_eq_neg_one
-    [IsManifold I (↑(⊤ : ℕ∞) : WithTop ℕ∞) M]
     [ContMDiffVectorBundle (↑(⊤ : ℕ∞) : WithTop ℕ∞) F V I]
     (φ : ∀ x, V x →L[ℝ] ℝ)
     (hφ : ContMDiff I (I.prod 𝓘(ℝ, F →L[ℝ] ℝ)) (↑(⊤ : ℕ∞) : WithTop ℕ∞)

@@ -1,5 +1,6 @@
 import Mathlib
 import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.LGeometry.Action.Chart.Defs
+import DifferentialGeometry.Analysis.Calculus.Variation.AffinePathAction
 
 set_option autoImplicit false
 
@@ -111,10 +112,6 @@ theorem lRampAct_bound
   let pot : Real → Real := fun r ↦
     2 * (a + r) ^ 2 * S.scalar (τ r)
       ((extChartAt I p).symm (u.toFun r))
-  have hvnorm : ‖v‖ = ‖z - y‖ / L := by
-    rw [show v = (1 / L) • (z - y) by rfl, norm_smul,
-      Real.norm_eq_abs, abs_of_pos (one_div_pos.mpr hL)]
-    rw [one_div, inv_mul_eq_div]
   have huDer : u.deriv =ᵐ[timeMeasure L] fun _ ↦ v := by
     simpa only [u, v] using lRamp_deriv (y := y) (z := z) hL
   have hτc : ContinuousOn τ (Icc (0 : Real) L) := by
@@ -133,11 +130,6 @@ theorem lRampAct_bound
   have hAcont : ContinuousOn A (Icc (0 : Real) L) := by
     exact (chartGramOp_cont (I := I) hS.smoothMetric hJreg p hKchart).comp
       hpair (fun r hr ↦ ⟨⟨r, hr, rfl⟩, ⟨r, hr, rfl⟩⟩)
-  have hkinCont : ContinuousOn kin (Icc (0 : Real) L) := by
-    exact continuousOn_const.mul
-      ((hAcont.clm_apply continuousOn_const).inner continuousOn_const)
-  have hkinInt : IntervalIntegrable kin volume 0 L :=
-    ContinuousOn.intervalIntegrable_of_Icc hL.le hkinCont
   let hSc : ScalarSTContOn (I := I) (M := M) S := ⟨hS.scalarCont⟩
   have hinv : ContinuousOn
       (fun r ↦ (extChartAt I p).symm (u.toFun r)) (Icc (0 : Real) L) :=
@@ -160,8 +152,6 @@ theorem lRampAct_bound
   have hpotCont : ContinuousOn pot (Icc (0 : Real) L) := by
     exact (continuous_const.mul
       ((continuous_const.add continuous_id).pow 2)).continuousOn.mul hscalarCont
-  have hpotInt : IntervalIntegrable pot volume 0 L :=
-    ContinuousOn.intervalIntegrable_of_Icc hL.le hpotCont
   have huDer' : u.deriv =ᵐ[volume.restrict (uIoc (0 : Real) L)]
       fun _ ↦ v := by
     have hm := huDer.filter_mono
@@ -169,69 +159,21 @@ theorem lRampAct_bound
     simpa only [timeMeasure, uIoc_of_le hL.le,
       restrict_Ioc_eq_restrict_Icc] using hm
   have hact : lChartAction S T a p u =
-      (∫ r in (0 : Real)..L, kin r) + ∫ r in (0 : Real)..L, pot r := by
+      ∫ r in (0 : Real)..L, (kin r + pot r) := by
     unfold lChartAction lChartLagrangian
-    rw [intervalIntegral.integral_add]
-    · congr 1
-      · apply intervalIntegral.integral_congr_ae_restrict
-        filter_upwards [huDer'] with r hr
-        rw [hr]
-        simp only [kin, A, τ, smul_apply,
-          real_inner_smul_left]
-    · exact hkinInt.congr_ae (by
-        filter_upwards [huDer'] with r hr
-        rw [hr]
-        simp only [kin, A, τ, smul_apply,
-          real_inner_smul_left])
-    · exact hpotInt
-  have hkinLe : ∀ r ∈ Icc (0 : Real) L,
-      kin r ≤ Cg / 2 * (‖z - y‖ / L) ^ 2 := by
-    intro r hr
-    have hA := hgram r hr
-    have hinner : inner Real (A r v) v ≤
-        Cg * (‖z - y‖ / L) ^ 2 := by
-      calc
-        inner Real (A r v) v ≤ ‖A r v‖ * ‖v‖ := real_inner_le_norm _ _
-        _ ≤ (‖A r‖ * ‖v‖) * ‖v‖ := by
-          gcongr
-          exact (A r).le_opNorm v
-        _ ≤ Cg * (‖z - y‖ / L) ^ 2 := by
-          rw [hvnorm]
-          have hnorm : 0 ≤ ‖z - y‖ / L :=
-            div_nonneg (norm_nonneg _) hL.le
-          calc
-            ‖A r‖ * (‖z - y‖ / L) * (‖z - y‖ / L) ≤
-                Cg * (‖z - y‖ / L) * (‖z - y‖ / L) := by
-              gcongr
-            _ = Cg * (‖z - y‖ / L) ^ 2 := by ring
-    dsimp only [kin]
-    nlinarith
-  have hpotLe : ∀ r ∈ Icc (0 : Real) L, pot r ≤ Cs := by
-    intro r hr
-    exact (le_abs_self (pot r)).trans
-      (by simpa only [pot, τ, u] using hscalar r hr)
-  have hkinBound : (∫ r in (0 : Real)..L, kin r) ≤
-      (Cg / 2 * (‖z - y‖ / L) ^ 2) * L := by
-    have hconst : IntervalIntegrable
-        (fun _ : Real ↦ Cg / 2 * (‖z - y‖ / L) ^ 2) volume 0 L :=
-      intervalIntegrable_const
-    have hm := intervalIntegral.integral_mono_on hL.le hkinInt hconst hkinLe
-    simpa only [intervalIntegral.integral_const, sub_zero, smul_eq_mul,
-      mul_comm L] using hm
-  have hpotBound : (∫ r in (0 : Real)..L, pot r) ≤ Cs * L := by
-    have hconst : IntervalIntegrable (fun _ : Real ↦ Cs) volume 0 L :=
-      intervalIntegrable_const
-    have hm := intervalIntegral.integral_mono_on hL.le hpotInt hconst hpotLe
-    simpa only [intervalIntegral.integral_const, sub_zero, smul_eq_mul,
-      mul_comm L] using hm
-  rw [show lChartAction S T a p (lChartRamp y z hL.le) = lChartAction S T a p u by rfl,
-    hact]
-  calc
-    (∫ r in (0 : Real)..L, kin r) + ∫ r in (0 : Real)..L, pot r ≤
-        (Cg / 2 * (‖z - y‖ / L) ^ 2) * L + Cs * L :=
-      add_le_add hkinBound hpotBound
-    _ = (Cg / 2) * (‖z - y‖ ^ 2 / L) + Cs * L := by
-      field_simp
+    apply intervalIntegral.integral_congr_ae_restrict
+    filter_upwards [huDer'] with r hr
+    rw [hr]
+    simp only [kin, pot, A, τ, smul_apply, real_inner_smul_left]
+  have hcombined : lChartAction S T a p (lChartRamp y z hL.le) =
+      ∫ r in (0 : Real)..L,
+        ((1 / 2 : Real) * inner Real
+          (A r ((1 / L) • (z - y))) ((1 / L) • (z - y)) + pot r) := by
+    simpa only [u, v, kin] using hact
+  rw [hcombined]
+  simpa only [mul_div_assoc] using
+    (DifferentialGeometry.Analysis.Calculus.action_lineMap_le A pot hL hAcont hgram
+      hpotCont hscalar y z)
 
 omit [NeZero (Module.finrank Real E)] [I.Boundaryless] [CompactSpace M] in
 theorem lRampAct_linear

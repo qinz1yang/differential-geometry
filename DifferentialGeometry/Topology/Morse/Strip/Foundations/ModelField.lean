@@ -34,9 +34,9 @@ theorem negPart_add (y z : Fin n → ℝ) : negPart hk (y + z) = negPart hk y + 
   (negPartL hk).map_add y z
 theorem posPart_add (y z : Fin n → ℝ) : posPart hk (y + z) = posPart hk y + posPart hk z :=
   (posPartL hk).map_add y z
-theorem negPart_neg (y : Fin n → ℝ) : negPart hk (-y) = -negPart hk y :=
+protected theorem negPart_neg (y : Fin n → ℝ) : negPart hk (-y) = -negPart hk y :=
   (negPartL hk).map_neg y
-theorem posPart_neg (y : Fin n → ℝ) : posPart hk (-y) = -posPart hk y :=
+protected theorem posPart_neg (y : Fin n → ℝ) : posPart hk (-y) = -posPart hk y :=
   (posPartL hk).map_neg y
 
 theorem morseNorm_sq_eq (y : Fin n → ℝ) :

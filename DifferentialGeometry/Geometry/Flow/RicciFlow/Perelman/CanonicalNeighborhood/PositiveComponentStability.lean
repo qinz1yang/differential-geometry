@@ -5,6 +5,7 @@ import DifferentialGeometry.Geometry.Flow.RicciFlow.Solution.ChartGramContinuity
 import DifferentialGeometry.Geometry.Metric.Family.DistanceContinuity
 import DifferentialGeometry.Geometry.Metric.SolutionBasic
 import DifferentialGeometry.Geometry.Neck.FiniteHornGeometry
+import DifferentialGeometry.Geometry.Metric.ConnectedComponent
 
 noncomputable section
 open Set Filter Manifold
@@ -194,22 +195,6 @@ variable {M : Type u} [TopologicalSpace M] [ChartedSpace ThreeSpace M]
   [IsManifold ThreeModel ∞ M] [T2Space M] [SigmaCompactSpace M]
   {D : RealTimeInterval} {S : SolutionOn (I := ThreeModel) (M := M) D}
 
-omit [SigmaCompactSpace M] in
-private theorem closedBall_subset_compact_component
-    (g : SmoothRiemannianMetric ThreeModel M) (x : M) {U : Set M}
-    (hU : U = connectedComponent x) (hK : IsCompact U) (r : ℝ) :
-    riemannianClosedBallOf g x r ⊆ interior U ∧ IsCompact (riemannianClosedBallOf g x r) := by
-  let _ : LocallyConnectedSpace M := ChartedSpace.locallyConnectedSpace ThreeSpace M
-  have hopen : IsOpen U := hU ▸ isOpen_connectedComponent
-  have hsub : riemannianClosedBallOf g x r ⊆ U := by
-    intro y hy
-    have hr : ENNReal.ofReal r < ENNReal.ofReal (max r 0 + 1) := by
-      apply (ENNReal.ofReal_lt_ofReal_iff (by positivity)).mpr
-      linarith [le_max_left r 0]
-    exact hU.symm ▸ Geometry.Metric.edistOf_ball_subset_connCompOpen g x (max r 0 + 1) (hy.trans_lt hr)
-  exact ⟨by rw [hopen.interior_eq]; exact hsub,
-    hK.of_isClosed_subset (Geometry.Metric.isClosed_riemannianClosedBallOf g x r) hsub⟩
-
 theorem eventually_compact_connectedComponent_reserves
     (hS : IsSolutionOn S) {t : ℝ} (ht : t ∈ D.regular) (x : M)
     {U : Set M} (hU : U = connectedComponent x) (hK : IsCompact U)
@@ -248,7 +233,8 @@ theorem eventually_compact_connectedComponent_reserves
   filter_upwards [hsectional,hcurv,hvol,hout,hradius.eventually (Ioo_mem_nhds hr hrC)] with p hs hcurv hvol hout hradius
   obtain ⟨hpt,hUp,hRp,hpd,hsec,hpn,hsecn⟩ := hs
   exact ⟨hpt,hUp,hRp,hradius.1,hradius.2,hout,
-    closedBall_subset_compact_component (S.base.metric p.1) p.2 hUp hK,hcurv,hvol,hpd,hsec,hpn,hsecn⟩
+    DifferentialGeometry.Geometry.Metric.closedBall_subset_interior_of_isCompact_connectedComponent
+      (S.base.metric p.1) p.2 hUp hK,hcurv,hvol,hpd,hsec,hpn,hsecn⟩
 
 theorem eventually_positiveComponent_reserves
     (hS : IsSolutionOn S) {t : ℝ} (ht : t ∈ D.regular) (x : M)

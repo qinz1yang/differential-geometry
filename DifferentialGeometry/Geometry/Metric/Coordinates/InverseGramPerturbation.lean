@@ -1,6 +1,7 @@
 import Mathlib.Tactic.Ring
 import DifferentialGeometry.Geometry.Metric.Coordinates.JetDifference
 import DifferentialGeometry.Geometry.Operator.Hessian.Trace.ChartInverseGramDerivative
+import DifferentialGeometry.Analysis.Normed.Matrix.Entrywise
 
 noncomputable section
 
@@ -50,11 +51,11 @@ theorem chartInvGramMatrix_entry_sub_abs_le
     have := hM2 p q
     unfold chartInvGramMatrix at this
     exact this
-  have h := Matrix.inv_entry_sub_abs_le_of_entry_bound
+  have h := Matrix.inv_entry_sub_abs_le_of_entry_bound_of_fintype
     (A := DifferentialGeometry.Tensor.Coordinates.chartGramMatrix g₁ α x) (B := DifferentialGeometry.Tensor.Coordinates.chartGramMatrix g₂ α x)
     hA_unit hB_unit hinvA hinvB hD' k l
   unfold chartInvGramMatrix
-  exact h
+  simpa using h
 
 theorem chartInvGramMatrix_entry_sub_abs_le_chartGramDiffSum
     (g₁ g₂ : SmoothRiemannianMetric I M) (α : M) {x : M}

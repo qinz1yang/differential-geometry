@@ -1,5 +1,6 @@
 import DifferentialGeometry.Topology.Homology.Punctures.FundamentalClassRealizationCriterion
 import DifferentialGeometry.Topology.FundamentalGroup.Sphere
+import DifferentialGeometry.Topology.Homology.Relative.Basic
 
 noncomputable section
 
@@ -102,9 +103,12 @@ theorem exists_unique_fundamentalClass_of_locallyConstant_and_connecting_eq_zero
     (hδ : integralRelativeConnecting 2 ({x₀}ᶜ : Set M) = 0)
     (h₃ : Subsingleton (IntegralHomology ({x₀}ᶜ : Set M) 3)) :
     ∃! z : IntegralHomology M 3, ∀ x : M,
-      absoluteToRelative M ({x}ᶜ) 3 z = localOrientationClass o x :=
-  exists_unique_fundamentalClass_of_surjective_and_injective o hprop x₀
-    ((absoluteToRelative_surjective_iff_integralRelativeConnecting_eq_zero x₀).mpr hδ)
+      absoluteToRelative M ({x}ᶜ) 3 z = localOrientationClass o x := by
+  have hsurj : Function.Surjective (absoluteToRelative M ({x₀}ᶜ) 3) := by
+    change Function.Surjective (integralAbsoluteToRelative 3 ({x₀}ᶜ : Set M))
+    exact (DifferentialGeometry.Topology.integralAbsoluteToRelative_surjective_iff_integralRelativeConnecting_eq_zero
+      ({x₀}ᶜ : Set M) 2).mpr hδ
+  exact exists_unique_fundamentalClass_of_surjective_and_injective o hprop x₀ hsurj
     (absoluteToRelative_compl_singleton_injective_of_subsingleton x₀ h₃)
 
 end DifferentialGeometry.RicciFlow.Surgery.Topology

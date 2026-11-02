@@ -8,6 +8,9 @@ import DifferentialGeometry.Analysis.ODE.TimeDependentFlow.ChartLocalExistence.C
 import DifferentialGeometry.Geometry.Connection.ConnectionForm.FiniteRegularity
 import DifferentialGeometry.Geometry.Curvature.Coordinates.MetricJet.SectionalPlane
 import DifferentialGeometry.Geometry.Curvature.Surface.DivergenceForm
+import DifferentialGeometry.Geometry.Curvature.Riemann.FiniteMetric
+import DifferentialGeometry.Geometry.Metric.Pullback.FiniteCoefficients
+import DifferentialGeometry.Topology.Manifold.PartialDiffeomorph.Basic
 
 set_option autoImplicit false
 
@@ -199,3 +202,129 @@ theorem coefficientSectional_eq_zero_of_periodic_of_nonneg (hE : Module.finrank 
 end Kernel
 
 end DifferentialGeometry.Analysis
+
+namespace Bundle.ContMDiffRiemannianMetric
+
+open Bundle Set Filter Function
+open scoped Manifold
+
+section Cover
+
+variable {E H M : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimensional ℝ E]
+  [TopologicalSpace H] {I : ModelWithCorners ℝ E H} [I.Boundaryless]
+  [TopologicalSpace M] [ChartedSpace H M] [IsManifold I 3 M] {n : ℕ∞ω}
+
+theorem sectionalCurvature_comp_eq_coefficientSectional
+    (k : ContMDiffRiemannianMetric I n E (TangentSpace I : M → Type _)) (hn : (2 : ℕ∞ω) ≤ n)
+    {m : ℕ∞ω} (hm : (3 : ℕ∞ω) ≤ m) {f : E → M} {y : E}
+    (hf : IsLocalDiffeomorphAt 𝓘(ℝ, E) I m f y) (v w : E) :
+    k.sectionalCurvature (f y) (mfderiv 𝓘(ℝ, E) I f y v) (mfderiv 𝓘(ℝ, E) I f y w) =
+      DifferentialGeometry.Analysis.coefficientSectional
+        (fun z => (k.inner (f z) : E →L[ℝ] E →L[ℝ] ℝ).bilinearComp
+          (E := E) (F := E) (E' := E) (F' := E)
+          (mfderiv 𝓘(ℝ, E) I f z : E →L[ℝ] E) (mfderiv 𝓘(ℝ, E) I f z : E →L[ℝ] E)) y v w := by
+  have hm0 : m ≠ 0 := fun h => by
+    rw [h] at hm
+    exact absurd hm (by decide)
+  let Ψ := hf.localInverse
+  let e : PartialDiffeomorph I 𝓘(ℝ, E) M E 3 := DifferentialGeometry.PartialDiffeomorph.ofLE Ψ hm
+  have hes : ∀ z, e.symm z = Ψ.symm z := fun _ => rfl
+  have hp : f y ∈ e.source := hf.localInverse_mem_source
+  have hey : e (f y) = y := hf.localInverse_left_inv hf.localInverse_mem_target
+  have hsymm_eq : ∀ z ∈ Ψ.target, e.symm z = f z := by
+    intro z hz
+    have hz' : Ψ.symm z ∈ Ψ.source := Ψ.map_target hz
+    have h1 : Ψ (Ψ.symm z) = z := Ψ.right_inv hz
+    have h2 := hf.localInverse_right_inv hz'
+    rw [h1] at h2
+    rw [hes]
+    exact h2.symm
+  have hnhds : Ψ.target ∈ 𝓝 y := Ψ.open_target.mem_nhds hf.localInverse_mem_target
+  have hcoef : (fun z => (k.inner (e.symm z) : E →L[ℝ] E →L[ℝ] ℝ).bilinearComp
+        (mfderiv 𝓘(ℝ, E) I e.symm z : E →L[ℝ] E) (mfderiv 𝓘(ℝ, E) I e.symm z : E →L[ℝ] E)) =ᶠ[𝓝 y]
+      (fun z => (k.inner (f z) : E →L[ℝ] E →L[ℝ] ℝ).bilinearComp
+        (E := E) (F := E) (E' := E) (F' := E)
+        (mfderiv 𝓘(ℝ, E) I f z : E →L[ℝ] E) (mfderiv 𝓘(ℝ, E) I f z : E →L[ℝ] E)) := by
+    filter_upwards [hnhds] with z hz
+    have hev : (fun z => e.symm z) =ᶠ[𝓝 z] f :=
+      Filter.eventuallyEq_of_mem (Ψ.open_target.mem_nhds hz) fun z' hz' => hsymm_eq z' hz'
+    have hd : mfderiv 𝓘(ℝ, E) I e.symm z = mfderiv 𝓘(ℝ, E) I f z := hev.mfderiv_eq
+    rw [hd, hsymm_eq z hz]
+    rfl
+  have hinv : ∀ u : E, mfderiv I 𝓘(ℝ, E) e (f y) (mfderiv 𝓘(ℝ, E) I f y u) = u := by
+    intro u
+    have hcomp : mfderiv 𝓘(ℝ, E) 𝓘(ℝ, E) (Ψ ∘ f) y =
+        (mfderiv I 𝓘(ℝ, E) Ψ (f y)).comp (mfderiv 𝓘(ℝ, E) I f y) :=
+      mfderiv_comp y (hf.mdifferentiableAt_localInverse hm0) (hf.mdifferentiableAt hm0)
+    have hid : mfderiv 𝓘(ℝ, E) 𝓘(ℝ, E) (Ψ ∘ f) y = ContinuousLinearMap.id ℝ E := by
+      rw [hf.localInverse_eventuallyEq_left.mfderiv_eq]
+      exact mfderiv_id
+    have h := congrArg (fun L : E →L[ℝ] E => L u) (hcomp.symm.trans hid)
+    exact h
+  rw [sectionalCurvature_eq_coefficientSectional k hn e hp, hinv v, hinv w]
+  rw [show e (f y) = y from hey]
+  exact DifferentialGeometry.Analysis.coefficientSectional_congr_of_eventuallyEq' hcoef v w
+
+omit [FiniteDimensional ℝ E] [I.Boundaryless] [IsManifold I 3 M] in
+private theorem mfderiv_add_period {f : E → M} (hf : ContMDiff 𝓘(ℝ, E) I 1 f) {w : E}
+    (hper : ∀ y, f (y + w) = f y) (y : E) :
+    mfderiv 𝓘(ℝ, E) I f (y + w) = mfderiv 𝓘(ℝ, E) I f y := by
+  have htr : mfderiv 𝓘(ℝ, E) 𝓘(ℝ, E) (fun z : E => z + w) y = ContinuousLinearMap.id ℝ E := by
+    rw [mfderiv_eq_fderiv]
+    exact ((hasFDerivAt_id y).add_const w).fderiv
+  have hcomp := mfderiv_comp (I := 𝓘(ℝ, E)) (I' := 𝓘(ℝ, E)) (I'' := I)
+    (f := fun z : E => z + w) (g := f) y (hf.mdifferentiable (by norm_num) (y + w))
+    ((contDiff_id.add contDiff_const : ContDiff ℝ 1 (fun z : E => z + w)).contMDiff.mdifferentiable
+      (by norm_num) y)
+  have hfun : (f ∘ fun z : E => z + w) = f := funext hper
+  rw [hfun, htr] at hcomp
+  exact hcomp.symm
+
+theorem sectionalCurvature_eq_zero_of_periodic_cover (hE : Module.finrank ℝ E = 2)
+    (k : ContMDiffRiemannianMetric I n E (TangentSpace I : M → Type _)) (hn : (2 : ℕ∞ω) ≤ n)
+    {cov : E → M} (hcov : IsLocalDiffeomorph 𝓘(ℝ, E) I ∞ cov) (hsurj : Surjective cov)
+    {v₁ v₂ : E} (hli : LinearIndependent ℝ ![v₁, v₂]) (hper₁ : ∀ y, cov (y + v₁) = cov y)
+    (hper₂ : ∀ y, cov (y + v₂) = cov y) (hK : ∀ x v w, 0 ≤ k.sectionalCurvature x v w) :
+    ∀ x v w, k.sectionalCurvature x v w = 0 := by
+  let B : E → E →L[ℝ] E →L[ℝ] ℝ := fun z => (k.inner (cov z) : E →L[ℝ] E →L[ℝ] ℝ).bilinearComp
+    (E := E) (F := E) (E' := E) (F' := E)
+    (mfderiv 𝓘(ℝ, E) I cov z : E →L[ℝ] E) (mfderiv 𝓘(ℝ, E) I cov z : E →L[ℝ] E)
+  have hF : ∀ y v w, k.sectionalCurvature (cov y) (mfderiv 𝓘(ℝ, E) I cov y v)
+      (mfderiv 𝓘(ℝ, E) I cov y w) = DifferentialGeometry.Analysis.coefficientSectional B y v w :=
+    fun y v w => sectionalCurvature_comp_eq_coefficientSectional k hn (by decide) (hcov y) v w
+  have hsmooth : ContMDiff 𝓘(ℝ, E) I ∞ cov := hcov.contMDiff
+  have hB : ContDiff ℝ 2 B := contDiffOn_univ.mp
+    (contDiffOn_pullback_inner k hn (by decide : (2 : ℕ∞ω) + 1 ≤ ∞) isOpen_univ
+      hsmooth.contMDiffOn)
+  have hinj : ∀ y, Injective (mfderiv 𝓘(ℝ, E) I cov y) := fun y =>
+    ((hcov y).mfderivToContinuousLinearEquiv (by decide)).injective
+  have hsymm : ∀ y u v, B y u v = B y v u := fun y u v => k.symm (cov y) _ _
+  have hpos : ∀ y v, v ≠ 0 → 0 < B y v v := fun y v hv =>
+    k.pos (cov y) _ (fun h => hv (hinj y (h.trans (map_zero _).symm)))
+  let G : M → (E →L[ℝ] E) → (E →L[ℝ] E →L[ℝ] ℝ) := fun p D =>
+    (k.inner p : E →L[ℝ] E →L[ℝ] ℝ).bilinearComp (E := E) (F := E) (E' := E) (F' := E) D D
+  have hper : ∀ {w : E}, (∀ y, cov (y + w) = cov y) → ∀ y, B (y + w) = B y := by
+    intro w hw y
+    have h2 : (mfderiv 𝓘(ℝ, E) I cov (y + w) : E →L[ℝ] E) =
+        (mfderiv 𝓘(ℝ, E) I cov y : E →L[ℝ] E) :=
+      mfderiv_add_period (hsmooth.of_le (by decide)) hw y
+    change G (cov (y + w)) (mfderiv 𝓘(ℝ, E) I cov (y + w)) = G (cov y) (mfderiv 𝓘(ℝ, E) I cov y)
+    exact congrArg₂ G (hw y) h2
+  have hK' : ∀ y, 0 ≤ DifferentialGeometry.Analysis.coefficientSectional B y v₁ v₂ := fun y => by
+    have h := hK (cov y) (mfderiv 𝓘(ℝ, E) I cov y v₁) (mfderiv 𝓘(ℝ, E) I cov y v₂)
+    exact le_of_le_of_eq h (hF y v₁ v₂)
+  have h0 := DifferentialGeometry.Analysis.coefficientSectional_eq_zero_of_periodic_of_nonneg hE hB
+    hsymm hpos hli (hper hper₁) (hper hper₂) hK'
+  intro x v w
+  obtain ⟨y, rfl⟩ := hsurj x
+  let L := (hcov y).mfderivToContinuousLinearEquiv (by decide)
+  have hv : mfderiv 𝓘(ℝ, E) I cov y (L.symm v) = v := L.apply_symm_apply v
+  have hw : mfderiv 𝓘(ℝ, E) I cov y (L.symm w) = w := L.apply_symm_apply w
+  have h := hF y (L.symm v) (L.symm w)
+  rw [hv, hw] at h
+  rw [h]
+  exact h0 y _ _
+
+end Cover
+
+end Bundle.ContMDiffRiemannianMetric

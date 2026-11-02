@@ -151,24 +151,50 @@ theorem subcomplexGeneratedBy_compl_eq_of_faces_cover_of_pure_inter
     omega
 
 open Classical in
-theorem isPLSphere_two_of_isPLBall_faces_cover
-    [FiniteDimensional ℝ E] (R A B : Geometry.SimplicialComplex ℝ E)
+private theorem subcomplexGeneratedBy_compl_eq_of_faces_cover_of_pure_inter_of_isPLBall
+    [FiniteDimensional ℝ E] {n : ℕ} (R A B : Geometry.SimplicialComplex ℝ E)
+    [Finite B.faces] (hB : IsPLBall n B.space)
+    (hBR : B.faces ⊆ R.faces)
+    (hcover : ∀ s ∈ R.faces, s ∈ A.faces ∨ s ∈ B.faces)
+    (hpure : ∀ s, s ∈ A.faces → s ∈ B.faces →
+      ∃ t ∈ A.faces ∩ B.faces, s ⊆ t ∧ t.card = n) :
+    subcomplexGeneratedBy R A.facesᶜ = B := by
+  ext s
+  constructor
+  · rintro ⟨t, ⟨htR, htA⟩, hst, hs⟩
+    rcases hcover t htR with htA' | htB
+    · exact (htA htA').elim
+    · exact B.down_closed htB hst hs
+  · intro hsB
+    obtain ⟨t, htB, hst, htcard⟩ := exists_face_superset_card_eq_of_isPLBall B hB hsB
+    refine ⟨t, ⟨hBR htB, ?_⟩, hst, B.nonempty_of_mem_faces hsB⟩
+    intro htA
+    obtain ⟨u, -, htu, hucard⟩ := hpure t htA htB
+    have hcard := Finset.card_le_card htu
+    omega
+
+open Classical in
+theorem isPLSphere_of_isPLBall_faces_cover
+    [FiniteDimensional ℝ E] {n : ℕ} (hn : 1 ≤ n)
+    (R A B : Geometry.SimplicialComplex ℝ E)
     [Finite R.faces] [Finite A.faces] [Finite B.faces]
-    (hR : IsCombinatorialManifold 2 R)
-    (hA : IsPLBall 2 A.space) (hB : IsPLBall 2 B.space)
+    (hR : IsCombinatorialManifold n R)
+    (hA : IsPLBall n A.space) (hB : IsPLBall n B.space)
     (hAR : A.faces ⊆ R.faces) (hBR : B.faces ⊆ R.faces)
     (hcover : ∀ s ∈ R.faces, s ∈ A.faces ∨ s ∈ B.faces)
     (hpure : ∀ s, s ∈ A.faces → s ∈ B.faces →
-      ∃ t ∈ A.faces ∩ B.faces, s ⊆ t ∧ t.card = 2) :
-    IsPLSphere 2 R.space := by
-  let A' := boundaryRelSubdivision 2 A
-  let I := boundaryComplex 2 A
-  let _ : Finite A'.faces := (boundaryRelSubdivision_faces_finite 2 A).to_subtype
-  let _ : Finite I.faces := (boundaryComplex_faces_finite 2 A).to_subtype
+      ∃ t ∈ A.faces ∩ B.faces, s ⊆ t ∧ t.card = n) :
+    IsPLSphere n R.space := by
+  obtain ⟨m, rfl⟩ := Nat.exists_eq_succ_of_ne_zero (Nat.ne_of_gt hn)
+  let A' := boundaryRelSubdivision (m + 1) A
+  let I := boundaryComplex (m + 1) A
+  let _ : Finite A'.faces := (boundaryRelSubdivision_faces_finite (m + 1) A).to_subtype
+  let _ : Finite I.faces := (boundaryComplex_faces_finite (m + 1) A).to_subtype
   have hcompA : subcomplexGeneratedBy R A.facesᶜ = B :=
-    subcomplexGeneratedBy_compl_eq_of_faces_cover_of_pure_inter R A B hB hBR hcover hpure
+    subcomplexGeneratedBy_compl_eq_of_faces_cover_of_pure_inter_of_isPLBall
+      R A B hB hBR hcover hpure
   have hcompB : subcomplexGeneratedBy R B.facesᶜ = A :=
-    subcomplexGeneratedBy_compl_eq_of_faces_cover_of_pure_inter R B A hA hAR
+    subcomplexGeneratedBy_compl_eq_of_faces_cover_of_pure_inter_of_isPLBall R B A hA hAR
       (fun s hs => (hcover s hs).symm) fun s hsB hsA => by
         obtain ⟨t, ht, hst, htcard⟩ := hpure s hsA hsB
         exact ⟨t, ⟨ht.2, ht.1⟩, hst, htcard⟩
@@ -182,33 +208,34 @@ theorem isPLSphere_two_of_isPLBall_faces_cover
     R B hR hB.isCombinatorialManifoldWithBoundary hBR
   rw [hBA] at hinterA
   rw [hAB] at hinterB
-  have hboundary : boundaryComplex 2 A = boundaryComplex 2 B := by
-    apply eq_of_faces_subset_of_space_eq (boundaryComplex 2 A) (boundaryComplex 2 B) R
-    · exact (boundaryComplex_faces_subset 2 A).trans hAR
-    · exact (boundaryComplex_faces_subset 2 B).trans hBR
+  have hboundary : boundaryComplex (m + 1) A = boundaryComplex (m + 1) B := by
+    apply eq_of_faces_subset_of_space_eq (boundaryComplex (m + 1) A)
+      (boundaryComplex (m + 1) B) R
+    · exact (boundaryComplex_faces_subset (m + 1) A).trans hAR
+    · exact (boundaryComplex_faces_subset (m + 1) B).trans hBR
     · calc
-        (boundaryComplex 2 A).space = A.space ∩ B.space := hinterA.symm
+        (boundaryComplex (m + 1) A).space = A.space ∩ B.space := hinterA.symm
         _ = B.space ∩ A.space := inter_comm _ _
-        _ = (boundaryComplex 2 B).space := hinterB
-  have hAsub : IsSubdivision A' A := boundaryRelSubdivision_isSubdivision 2 A
-  have hA' : IsPLBall 2 A'.space := by
+        _ = (boundaryComplex (m + 1) B).space := hinterB
+  have hAsub : IsSubdivision A' A := boundaryRelSubdivision_isSubdivision (m + 1) A
+  have hA' : IsPLBall (m + 1) A'.space := by
     rw [hAsub.space_eq]
     exact hA
-  have hI1 : I = boundaryComplex 2 A' := by
+  have hI1 : I = boundaryComplex (m + 1) A' := by
     dsimp only [I, A']
     exact (boundaryComplex_boundaryRelSubdivision A
       hA.isCombinatorialManifoldWithBoundary).symm
-  have hI2 : I = boundaryComplex 2 B := by
+  have hI2 : I = boundaryComplex (m + 1) B := by
     simpa only [I] using hboundary
   have hIA' : I.faces ⊆ A'.faces := by
     rw [hI1]
-    exact boundaryComplex_faces_subset 2 A'
+    exact boundaryComplex_faces_subset (m + 1) A'
   have hIB : I.faces ⊆ B.faces := by
     rw [hI2]
-    exact boundaryComplex_faces_subset 2 B
+    exact boundaryComplex_faces_subset (m + 1) B
   have hfull : ∀ s ∈ A'.faces, (∀ v ∈ s, {v} ∈ I.faces) → s ∈ I.faces := by
     intro s hs hv
-    exact boundaryComplex_full_boundaryRelSubdivision 2 A s hs hv
+    exact boundaryComplex_full_boundaryRelSubdivision (m + 1) A s hs hv
   have hsphere := isPLSphere_gluedComplex_of_isPLBall A' B I hA' hB hI1 hI2 hfull
   have hgA : IsPLHomeomorphOn id A'.space A.space := by
     rw [hAsub.space_eq]
@@ -223,8 +250,21 @@ theorem isPLSphere_two_of_isPLBall_faces_cover
     simp only [I, image_id]
   have hmap := isPLHomeomorphOn_gluedMap_of_full A' B I I id id
     (isGlueIso_id I) hIA' hIB hfull id id A.space B.space hgA hgB hcompat hoverlap
-  have hunion : IsPLSphere 2 (A.space ∪ B.space) := hsphere.of_isPLHomeomorphOn hmap
+  have hunion : IsPLSphere (m + 1) (A.space ∪ B.space) := hsphere.of_isPLHomeomorphOn hmap
   rwa [union_space_eq_of_faces_cover R A B hAR hBR hcover] at hunion
+
+open Classical in
+theorem isPLSphere_two_of_isPLBall_faces_cover
+    [FiniteDimensional ℝ E] (R A B : Geometry.SimplicialComplex ℝ E)
+    [Finite R.faces] [Finite A.faces] [Finite B.faces]
+    (hR : IsCombinatorialManifold 2 R)
+    (hA : IsPLBall 2 A.space) (hB : IsPLBall 2 B.space)
+    (hAR : A.faces ⊆ R.faces) (hBR : B.faces ⊆ R.faces)
+    (hcover : ∀ s ∈ R.faces, s ∈ A.faces ∨ s ∈ B.faces)
+    (hpure : ∀ s, s ∈ A.faces → s ∈ B.faces →
+      ∃ t ∈ A.faces ∩ B.faces, s ⊆ t ∧ t.card = 2) :
+    IsPLSphere 2 R.space := by
+  exact isPLSphere_of_isPLBall_faces_cover (by norm_num) R A B hR hA hB hAR hBR hcover hpure
 
 open Classical in
 noncomputable def primalTreeCellFaces (K : Geometry.SimplicialComplex ℝ E)
@@ -496,7 +536,7 @@ theorem IsCombinatorialManifold.isPLSphere_two_of_faceEulerChar_eq_two
       ∃ t ∈ A.faces ∩ B.faces, s ⊆ t ∧ t.card = 2 :=
     fun _ hsA hsB => primalTreeCellComplex_dualCotreeCellComplex_pure_inter K hK hT hsA hsB
   have hsphere : IsPLSphere 2 R.space :=
-    isPLSphere_two_of_isPLBall_faces_cover R A B hR hA hB hAR hBR hcover hpure
+    isPLSphere_of_isPLBall_faces_cover (by norm_num) R A B hR hA hB hAR hBR hcover hpure
   rwa [(secondDerived_isSubdivision K).space_eq] at hsphere
 
 end DifferentialGeometry.Topology.PiecewiseLinear

@@ -2,6 +2,7 @@ import DifferentialGeometry.Geometry.Flow.RicciFlow.Extinction.CurveShortening.E
 import DifferentialGeometry.Geometry.Flow.RicciFlow.Extinction.CurveShortening.LocalExistenceFrontier
 import DifferentialGeometry.Geometry.Metric.Euclidean
 import DifferentialGeometry.Geometry.Metric.Sphere.Round.Metric
+import DifferentialGeometry.Geometry.Curvature.OneDimensional
 
 noncomputable section
 open Bundle Manifold Set Filter
@@ -78,13 +79,19 @@ theorem curvatureVector_eq_zero_of_finrank_eq_one [I.Boundaryless]
     (hE : Module.finrank ℝ E = 1) (g : ℝ → SmoothRiemannianMetric I M) {J : Set ℝ}
     {c : CurveMap M} (hc : c.SmoothOn (I := I) J) (hi : c.ImmersedOn (I := I) J)
     {x t : ℝ} (ht : t ∈ J) : c.curvatureVector g x t = 0 := by
-  obtain ⟨hunit, horth, -⟩ := tangent_curvature_geometry g c J hc hi x t ht
-  refine eq_zero_of_metric_inner_eq_zero_of_finrank_eq_one (p := c.lift x t) ?_ (g t) horth ?_
-  · rw [show Module.finrank ℝ (TangentSpace I (c.lift x t)) = Module.finrank ℝ E from rfl]
-    exact hE
-  · intro hzero
-    rw [hzero] at hunit
-    simp at hunit
+  let _ : CompleteSpace E := inferInstance
+  let _ : SigmaCompactSpace M := inferInstance
+  let _ : T2Space M := inferInstance
+  let γ : ℝ → M := fun y => c.lift y t
+  have hγ : ContMDiff 𝓘(ℝ, ℝ) I ∞ γ :=
+    contMDiffOn_univ.mp (CurveMap.space_slice_contMDiffOn c J hc t ht)
+  have hγi : ∀ y : ℝ, mfderiv 𝓘(ℝ, ℝ) I γ y (1 : ℝ) ≠ 0 := by
+    intro y
+    simpa only [γ, CurveMap.X] using hi y t ht
+  have hzero := DifferentialGeometry.Geometry.Curvature.curvatureVector_eq_zero_of_finrank_eq_one
+    (I := I) hE (g t) hγ hγi x
+  change c.Ds g (c.unitTangent g) x t = 0
+  exact hzero
 
 theorem curveShorteningLocalExistence_of_finrank_eq_one [I.Boundaryless]
     (hE : Module.finrank ℝ E = 1)

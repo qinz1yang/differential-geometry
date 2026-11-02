@@ -106,7 +106,7 @@ theorem nonempty_partialBoundaryThresholdValidity (K : ℕ) :
   obtain ⟨R⟩ := exists_boundaryRegisterWithDetailedErrors (boundaryEarlyData K) (boundaryThresholds K)
   exact ⟨hv, R, hv.β₃_le R⟩
 
-theorem BoundaryStrategyRefines.refl {D : BoundaryEarlyData} (T : BoundaryThresholdsWithDetailedErrors D) :
+protected theorem BoundaryStrategyRefines.refl {D : BoundaryEarlyData} (T : BoundaryThresholdsWithDetailedErrors D) :
     BoundaryStrategyRefines T T where
   ϑUp_le := fun _ => le_rfl
   shortUp_le := fun _ _ => le_rfl

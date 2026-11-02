@@ -42,11 +42,11 @@ theorem laplacianDomainPow_two_preimage_eq
   rw [laplacianDomainPow_succ_mem_iff] at hu_h
   obtain ⟨f, hf⟩ := hu_h
   rw [iteratedResolventL2_one] at hf
-  refine ⟨resolvent (I := I) (M := M) g f, ?_, ?_⟩
+  refine ⟨Laplacian.resolvent (I := I) (M := M) g f, ?_, ?_⟩
   · rw [laplacianDomain_mem_iff]
     exact ⟨f, rfl⟩
   · have h_resolventL2_apply : resolventL2 (I := I) (M := M) g f =
-        H1ComplToLp (I := I) (M := M) g (resolvent (I := I) (M := M) g f) := by
+        H1ComplToLp (I := I) (M := M) g (Laplacian.resolvent (I := I) (M := M) g f) := by
       rfl
     apply resolvent_injective (I := I) (M := M) g
     rw [resolvent_laplacianDomain_preimage_eq]

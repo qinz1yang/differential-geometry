@@ -1,5 +1,8 @@
 import DifferentialGeometry.Geometry.Exponential.Flat.ShortGeodesicPrimitive
 import DifferentialGeometry.Topology.FundamentalGroup.TorusMapDegree
+import DifferentialGeometry.Geometry.Exponential.Flat.TorusClosedGeodesic
+import DifferentialGeometry.External.CanonicalTopology.Topology.LoopSpace.BasedCircle
+import DifferentialGeometry.Topology.FundamentalGroup.MarkedMapComposition
 
 set_option autoImplicit false
 noncomputable section
@@ -17,81 +20,50 @@ theorem exists_primitive_closed_geodesic (g : SmoothRiemannianMetric torusModel 
         (loopLift loop) ∧
       ∃ e : FundamentalGroup Torus (loop 0) ≃* Multiplicative ℤ × Multiplicative ℤ,
         e (loopDegreeClass loop 1) = (Multiplicative.ofAdd 1, 1) := by
-  obtain ⟨F, v₁, v₂, hFc, hFs, hli, hfib, -, hsm, hgeo⟩ :=
-    exists_exp_lattice_torus g hflat ((1 : Circle), (1 : Circle))
-  obtain ⟨h, hh⟩ := exists_homeo_of_lattice_cover F v₁ v₂ hFc hFs hli hfib
-  let φC : C(loopCircle, Circle) := (phiC : C(loopCircle, Circle))
-  let sl : C(Circle, Torus) := Circle.slopeContinuousMap ![1, 0]
-  let hC : C(Torus, Torus) := (h : C(Torus, Torus))
-  let loop : freeLoop Torus := hC.comp (sl.comp φC)
-  have hloop : ∀ s : ℝ, loop (s : loopCircle) = F (s • v₁) := by
-    intro s
-    rw [← hh s]
-    change h (sl (phiC (s : AddCircle (1 : ℝ)))) = _
-    congr 1
-    simp [sl, Circle.slopeContinuousMap, Circle.slopeMap]
-  have hlift : (⇑(loopLift loop) : ℝ → Torus) = fun s : ℝ => F (s • v₁) :=
-    funext fun s => hloop s
-  have hφ0 : φC 0 = 1 := phiC_zero
-  have hs1 : sl 1 = ((1 : Circle), (1 : Circle)) := Circle.slopeContinuousMap_one _
-  have hbase : sl (φC 0) = ((1 : Circle), (1 : Circle)) := by rw [hφ0, hs1]
-  have hh' : hC ((1 : Circle), (1 : Circle)) = loop 0 := by
-    change h _ = h (sl (φC 0))
-    rw [hbase]
-  refine ⟨loop, ?_, ?_, ?_, ?_⟩
-  · have hin : Function.Injective (sl.comp φC) := by
-      intro x y hxy
-      have := congrArg Prod.fst hxy
-      simpa [sl, φC, Circle.slopeContinuousMap, Circle.slopeMap] using this
-    have hemb : _root_.Topology.IsEmbedding (sl.comp φC) :=
-      ((sl.comp φC).continuous.isClosedEmbedding hin).isEmbedding
-    exact h.isEmbedding.comp hemb
-  · rw [hlift]; exact hsm
-  · rw [hlift]; exact hgeo
-  · have ha₀ : fundamentalGroupUnitAddCircleEquivInt
-        (loopDegreeClass (ContinuousMap.id loopCircle) 1) = Multiplicative.ofAdd (1 : ℤ) := by
-      have hgen : loopDegreeClass (ContinuousMap.id loopCircle) 1 =
-          FundamentalGroup.fromPath (Path.Homotopic.Quotient.mk circleGeneratorPath) := by
-        unfold loopDegreeClass
-        change Path.Homotopic.Quotient.mk _ = Path.Homotopic.Quotient.mk _
-        congr 1
-        ext t
-        change ((((1 : ℤ) : ℝ) * (t : ℝ) : ℝ) : loopCircle) = ((t : ℝ) : loopCircle)
-        simp
-      rw [hgen]
-      exact fundamentalGroupUnitAddCircleEquivInt_generator
-    let b : FundamentalGroup Circle 1 :=
-      FundamentalGroup.mapOfEq φC hφ0 (loopDegreeClass (ContinuousMap.id loopCircle) 1)
-    have hdeg : fundamentalGroupCircleEquivInt b = Multiplicative.ofAdd (1 : ℤ) := by
-      have h1 := fundamentalGroupCircleEquivInt_map_addCircle
-        (loopDegreeClass (ContinuousMap.id loopCircle) 1)
-      rw [ha₀] at h1
-      exact h1
-    let e₁ : FundamentalGroup Torus ((1 : Circle), (1 : Circle)) ≃* FundamentalGroup Torus (loop 0) :=
-      fundamentalGroupMulEquivOfHomotopyEquiv h.toHomotopyEquiv ((1 : Circle), (1 : Circle))
-        (loop 0) hh'
-    refine ⟨e₁.symm.trans DifferentialGeometry.Topology.torusFundamentalGroup, ?_⟩
-    have c1 := fundamentalGroup_mapOfEq_comp φC sl hφ0 hs1
-    have c2 := fundamentalGroup_mapOfEq_comp (sl.comp φC) hC
-      ((congrArg sl hφ0).trans hs1) hh'
-    have hcl : loopDegreeClass loop 1 =
-        FundamentalGroup.mapOfEq loop rfl (loopDegreeClass (ContinuousMap.id loopCircle) 1) :=
-      loopDegreeClass_comp loop (ContinuousMap.id loopCircle)
-    have key : loopDegreeClass loop 1 =
-        e₁ (FundamentalGroup.mapOfEq sl hs1 b) := by
-      refine hcl.trans ?_
-      change _ = FundamentalGroup.mapOfEq hC hh' (FundamentalGroup.mapOfEq sl hs1 b)
-      have : FundamentalGroup.mapOfEq loop (rfl : loop 0 = loop 0) =
-          (FundamentalGroup.mapOfEq hC hh').comp
-            ((FundamentalGroup.mapOfEq sl hs1).comp (FundamentalGroup.mapOfEq φC hφ0)) := by
-        rw [← c1, ← c2]
-      have h2 := congrArg (fun f : FundamentalGroup loopCircle (0 : loopCircle) →*
-        FundamentalGroup Torus (loop 0) =>
-          f (loopDegreeClass (ContinuousMap.id loopCircle) 1)) this
-      exact h2
-    rw [key]
-    simp only [MulEquiv.trans_apply, MulEquiv.symm_apply_apply]
-    rw [DifferentialGeometry.Topology.torusFundamentalGroup_map_slope, hdeg]
-    simp
+  let x : Torus := ((1 : Circle), (1 : Circle))
+  let a : FundamentalGroup Torus x :=
+    DifferentialGeometry.Topology.torusFundamentalGroup.symm
+      ((Multiplicative.ofAdd (1 : ℤ)), 1)
+  obtain ⟨p, hp⟩ := Path.Homotopic.Quotient.mk_surjective a
+  let γ : freeLoop Torus := pathToCircle p
+  have hbase : γ 0 = x := pathToCircle_zero p
+  have hpath : intLoop γ 1 = p.cast hbase hbase := by
+    apply Path.ext
+    funext t
+    rw [intLoop_apply, Path.cast_coe]
+    dsimp only [γ]
+    simpa only [Int.cast_one, one_mul] using pathToCircle_coe p t
+  have hloop : loopDegreeClass γ 1 =
+      (Path.Homotopic.Quotient.mk p).cast hbase hbase := by
+    unfold loopDegreeClass
+    rw [hpath, Path.Homotopic.Quotient.mk_cast]
+  have hchange_cast : ∀ {y : Torus} (hy : y = x),
+      fundamentalGroupChangeBasepoint (hy.symm ▸ Path.refl x)
+        ((Path.Homotopic.Quotient.mk p).cast hy hy) = Path.Homotopic.Quotient.mk p := by
+    intro y hy
+    subst hy
+    rw [fundamentalGroupChangeBasepoint_refl]
+    change (Path.Homotopic.Quotient.mk p).cast rfl rfl = Path.Homotopic.Quotient.mk p
+    exact Path.Homotopic.Quotient.cast_rfl_rfl _
+  let e : FundamentalGroup Torus (γ 0) ≃* Multiplicative ℤ × Multiplicative ℤ :=
+    (fundamentalGroupChangeBasepoint (hbase.symm ▸ Path.refl x)).trans
+      DifferentialGeometry.Topology.torusFundamentalGroup
+  have he : e (loopDegreeClass γ 1) = (Multiplicative.ofAdd 1, 1) := by
+    dsimp only [e]
+    rw [hloop]
+    change DifferentialGeometry.Topology.torusFundamentalGroup
+      (fundamentalGroupChangeBasepoint (hbase.symm ▸ Path.refl x)
+        ((Path.Homotopic.Quotient.mk p).cast hbase hbase)) = _
+    rw [hchange_cast hbase]
+    change DifferentialGeometry.Topology.torusFundamentalGroup
+      (Path.Homotopic.Quotient.mk p) = _
+    rw [hp]
+    dsimp only [a]
+    exact (DifferentialGeometry.Topology.torusFundamentalGroup).apply_symm_apply
+      ((Multiplicative.ofAdd (1 : ℤ)), 1)
+  obtain ⟨loop, hemb, hsm, hgeo, hprim, β, hβ⟩ :=
+    DifferentialGeometry.Geometry.Riemannian.Exponential.exists_closed_geodesic_of_primitive_class
+      g hflat γ ⟨e, he⟩
+  exact ⟨loop, hemb, hsm, hgeo, hprim⟩
 
 end DifferentialGeometry.RicciFlow.LongTime

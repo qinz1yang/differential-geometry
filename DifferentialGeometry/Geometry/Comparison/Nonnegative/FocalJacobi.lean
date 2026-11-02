@@ -39,7 +39,7 @@ private theorem sq_le_mul_of_quadratic_nonneg {a b c : ℝ}
 
 omit [FiniteDimensional ℝ E] [NeZero (Module.finrank ℝ E)] [I.Boundaryless]
   [SigmaCompactSpace M] [ConnectedSpace M] in
-theorem inner_self_nonneg (g : SmoothRiemannianMetric I M) (x : M)
+protected theorem inner_self_nonneg (g : SmoothRiemannianMetric I M) (x : M)
     (v : TangentSpace I x) : 0 ≤ g.inner x v v := by
   rcases eq_or_ne v 0 with hv | hv
   · rw [hv]
@@ -48,7 +48,7 @@ theorem inner_self_nonneg (g : SmoothRiemannianMetric I M) (x : M)
 
 omit [FiniteDimensional ℝ E] [NeZero (Module.finrank ℝ E)] [I.Boundaryless]
   [SigmaCompactSpace M] [ConnectedSpace M] in
-theorem inner_add_left (g : SmoothRiemannianMetric I M) (x : M)
+protected theorem inner_add_left (g : SmoothRiemannianMetric I M) (x : M)
     (a b w : TangentSpace I x) :
     g.inner x (a + b) w = g.inner x a w + g.inner x b w := by
   rw [ContinuousLinearMap.map_add (g.inner x) a b]
@@ -56,14 +56,14 @@ theorem inner_add_left (g : SmoothRiemannianMetric I M) (x : M)
 
 omit [FiniteDimensional ℝ E] [NeZero (Module.finrank ℝ E)] [I.Boundaryless]
   [SigmaCompactSpace M] [ConnectedSpace M] in
-theorem inner_add_right (g : SmoothRiemannianMetric I M) (x : M)
+protected theorem inner_add_right (g : SmoothRiemannianMetric I M) (x : M)
     (v a b : TangentSpace I x) :
     g.inner x v (a + b) = g.inner x v a + g.inner x v b :=
   ContinuousLinearMap.map_add (g.inner x v) a b
 
 omit [FiniteDimensional ℝ E] [NeZero (Module.finrank ℝ E)] [I.Boundaryless]
   [SigmaCompactSpace M] [ConnectedSpace M] in
-theorem inner_smul_right (g : SmoothRiemannianMetric I M) (x : M) (c : ℝ)
+protected theorem inner_smul_right (g : SmoothRiemannianMetric I M) (x : M) (c : ℝ)
     (v a : TangentSpace I x) :
     g.inner x v (c • a) = c * g.inner x v a := by
   rw [ContinuousLinearMap.map_smul (g.inner x v) c a]
@@ -71,7 +71,7 @@ theorem inner_smul_right (g : SmoothRiemannianMetric I M) (x : M) (c : ℝ)
 
 omit [FiniteDimensional ℝ E] [NeZero (Module.finrank ℝ E)] [I.Boundaryless]
   [SigmaCompactSpace M] [ConnectedSpace M] in
-theorem inner_neg_left (g : SmoothRiemannianMetric I M) (x : M)
+protected theorem inner_neg_left (g : SmoothRiemannianMetric I M) (x : M)
     (a w : TangentSpace I x) :
     g.inner x (-a) w = -g.inner x a w := by
   rw [ContinuousLinearMap.map_neg (g.inner x) a]
@@ -79,7 +79,7 @@ theorem inner_neg_left (g : SmoothRiemannianMetric I M) (x : M)
 
 omit [FiniteDimensional ℝ E] [NeZero (Module.finrank ℝ E)] [I.Boundaryless]
   [SigmaCompactSpace M] [ConnectedSpace M] in
-theorem inner_neg_right (g : SmoothRiemannianMetric I M) (x : M)
+protected theorem inner_neg_right (g : SmoothRiemannianMetric I M) (x : M)
     (v a : TangentSpace I x) :
     g.inner x v (-a) = -g.inner x v a :=
   ContinuousLinearMap.map_neg (g.inner x v) a
@@ -91,12 +91,12 @@ theorem inner_add_smul_expand (g : SmoothRiemannianMetric I M) (x : M)
     g.inner x (a + s • b) (p + s • q)
       = g.inner x a p + s * (g.inner x a q + g.inner x b p)
         + s ^ 2 * g.inner x b q := by
-  rw [inner_add_left (I := I) g x a (s • b) (p + s • q),
+  rw [Topology.inner_add_left (I := I) g x a (s • b) (p + s • q),
     gInner_smul_left (I := I) g x s b (p + s • q),
-    inner_add_right (I := I) g x a p (s • q),
-    inner_add_right (I := I) g x b p (s • q),
-    inner_smul_right (I := I) g x s a q,
-    inner_smul_right (I := I) g x s b q]
+    Topology.inner_add_right (I := I) g x a p (s • q),
+    Topology.inner_add_right (I := I) g x b p (s • q),
+    Topology.inner_smul_right (I := I) g x s a q,
+    Topology.inner_smul_right (I := I) g x s b q]
   ring
 
 omit [FiniteDimensional ℝ E] [NeZero (Module.finrank ℝ E)] [I.Boundaryless]
@@ -106,7 +106,7 @@ theorem two_inner_le_of_pos (g : SmoothRiemannianMetric I M) (x : M)
     2 * g.inner x v w ≤ c * g.inner x v v + g.inner x w w / c := by
   have hexp := inner_add_smul_expand (I := I) g x v w v w (-(1 / c))
   have hnn : 0 ≤ g.inner x (v + (-(1 / c)) • w) (v + (-(1 / c)) • w) :=
-    inner_self_nonneg (I := I) g x _
+    Topology.inner_self_nonneg (I := I) g x _
   rw [hexp, g.symm x w v] at hnn
   have hcne : c ≠ 0 := ne_of_gt hc
   have hkey : 0 ≤ c * (g.inner x v v + -(1 / c) * (g.inner x v w + g.inner x v w)
@@ -193,7 +193,7 @@ theorem inner_jacobiCurvOp_self_le (g : SmoothRiemannianMetric I M) (γ : ℝ �
       ≤ g.inner (γ t) (S v) v * g.inner (γ t) (S (S v)) (S v) :=
     sq_le_mul_of_quadratic_nonneg hquad
   have hBSvSv : g.inner (γ t) (S (S v)) (S v) ≤ K * g.inner (γ t) (S v) (S v) := hub (S v)
-  have hnn : 0 ≤ g.inner (γ t) (S v) (S v) := inner_self_nonneg (I := I) g (γ t) _
+  have hnn : 0 ≤ g.inner (γ t) (S v) (S v) := Topology.inner_self_nonneg (I := I) g (γ t) _
   have hBvvnn : 0 ≤ g.inner (γ t) (S v) v := hpos v
   rcases eq_or_lt_of_le hnn with hzero | hposn
   · rw [← hzero]
@@ -550,7 +550,7 @@ theorem inner_le_of_covDerivAlong_zero (g : SmoothRiemannianMetric I M)
     have hderiv := inner_deriv_at (I := I) hone g σ
       (fun u : ℝ => covDerivAlong (I := I) g σ J u) J s hσ.contMDiffAt
       (hDJdiff s) (hJdiff s)
-    rw [hd2 s, inner_neg_left (I := I) g (σ s)] at hderiv
+    rw [hd2 s, Topology.inner_neg_left (I := I) g (σ s)] at hderiv
     have heq : -g.inner (σ s) (jacobiCurvOp (I := I) g σ s (J s)) (J s)
         + g.inner (σ s) (covDerivAlong (I := I) g σ J s) (covDerivAlong (I := I) g σ J s)
         = g.inner (σ s) (covDerivAlong (I := I) g σ J s) (covDerivAlong (I := I) g σ J s)
@@ -567,7 +567,7 @@ theorem inner_le_of_covDerivAlong_zero (g : SmoothRiemannianMetric I M)
       (fun u : ℝ => covDerivAlong (I := I) g σ J u)
       (fun u : ℝ => covDerivAlong (I := I) g σ J u) s hσ.contMDiffAt
       (hDJdiff s) (hDJdiff s)
-    rw [hd2 s, inner_neg_left (I := I) g (σ s), inner_neg_right (I := I) g (σ s)] at hderiv
+    rw [hd2 s, Topology.inner_neg_left (I := I) g (σ s), Topology.inner_neg_right (I := I) g (σ s)] at hderiv
     have heq : -g.inner (σ s) (jacobiCurvOp (I := I) g σ s (J s))
           (covDerivAlong (I := I) g σ J s)
         + -g.inner (σ s) (covDerivAlong (I := I) g σ J s)
@@ -608,7 +608,7 @@ theorem inner_le_of_covDerivAlong_zero (g : SmoothRiemannianMetric I M)
   · exact fun s _ =>
       ((continuousAt_const.mul ((hpsiderd s).continuousAt))).continuousWithinAt
   · exact fun s hs => hpos s hs (J s)
-  · exact fun s _ => inner_self_nonneg (I := I) g (σ s) _
+  · exact fun s _ => Topology.inner_self_nonneg (I := I) g (σ s) _
   · rw [hD0]
     simp
   · rw [hD0]
@@ -620,12 +620,12 @@ theorem inner_le_of_covDerivAlong_zero (g : SmoothRiemannianMetric I M)
         (-(jacobiCurvOp (I := I) g σ s (J s)))
         = g.inner (σ s) (jacobiCurvOp (I := I) g σ s (J s))
           (jacobiCurvOp (I := I) g σ s (J s)) := by
-      rw [inner_neg_left (I := I) g (σ s), inner_neg_right (I := I) g (σ s)]
+      rw [Topology.inner_neg_left (I := I) g (σ s), Topology.inner_neg_right (I := I) g (σ s)]
       ring
     have hnegleft : g.inner (σ s) (-(jacobiCurvOp (I := I) g σ s (J s)))
         (covDerivAlong (I := I) g σ J s)
         = -g.inner (σ s) (jacobiCurvOp (I := I) g σ s (J s))
-          (covDerivAlong (I := I) g σ J s) := inner_neg_left (I := I) g (σ s) _ _
+          (covDerivAlong (I := I) g σ J s) := Topology.inner_neg_left (I := I) g (σ s) _ _
     rw [hnegneg, hnegleft] at hyoung
     have hcs := inner_jacobiCurvOp_self_le (I := I) g σ s hK (hpos s hs) (hub s hs) (J s)
     have hcnn : 0 ≤ c := hc.le
@@ -649,8 +649,8 @@ theorem abs_metricRm04StandardAt_diag_le (g : SmoothRiemannianMetric I M) (y : M
   have e3 : vec4 (I := I) v u u v 3 = v := rfl
   have hprod : (∏ a : Fin 4, Real.sqrt (g.inner y (vec4 (I := I) v u u v a)
         (vec4 (I := I) v u u v a))) = g.inner y v v * g.inner y u u := by
-    have hv : 0 ≤ g.inner y v v := inner_self_nonneg (I := I) g y v
-    have hu : 0 ≤ g.inner y u u := inner_self_nonneg (I := I) g y u
+    have hv : 0 ≤ g.inner y v v := Topology.inner_self_nonneg (I := I) g y v
+    have hu : 0 ≤ g.inner y u u := Topology.inner_self_nonneg (I := I) g y u
     rw [Fin.prod_univ_four, e0, e1, e2, e3,
       show Real.sqrt (g.inner y v v) * Real.sqrt (g.inner y u u)
           * Real.sqrt (g.inner y u u) * Real.sqrt (g.inner y v v)
@@ -689,7 +689,7 @@ theorem exists_curvature_bound_closedBall (g : SmoothRiemannianMetric I M)
         ≤ Real.sqrt (Tensor0SBundle.normSq0S (I := I) g y₀ 4
           (metricRm04 (I := I) (M := M) g y₀)) := hmax hymem
     have hnn : 0 ≤ g.inner y v v * g.inner y u u :=
-      mul_nonneg (inner_self_nonneg (I := I) g y v) (inner_self_nonneg (I := I) g y u)
+      mul_nonneg (Topology.inner_self_nonneg (I := I) g y v) (Topology.inner_self_nonneg (I := I) g y u)
     have hrw : ∀ z : M, Tensor0SBundle.normSq0S (I := I) g z 4
         (metricRm04 (I := I) (M := M) g z)
         = Tensor0SBundle.normSq0S (I := I) g z 4

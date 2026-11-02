@@ -131,7 +131,7 @@ def C14StagedRequestsSTG.toStagedRequests (R : C14StagedRequestsSTG) : C14Staged
   cap_pos := R.cap_pos
   e_pos := R.e_pos
 
-def C14StagedRequestsSTG.trivial : C14StagedRequestsSTG where
+protected def C14StagedRequestsSTG.trivial : C14StagedRequestsSTG where
   γ _ := 1
   γc _ := 1
   βc _ := 1

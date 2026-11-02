@@ -1,4 +1,5 @@
 import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition.SphereJointWide
+import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition.CircleBundle
 
 set_option autoImplicit false
 
@@ -118,63 +119,96 @@ def sphereArcFace (σ : Bool) : Set sphereW.Carrier :=
 
 def sphereArcAnnulus (σ : Bool) (q : Metric.sphere (0 : E2) 1 × Icc (0 : ℝ) 1) :
     sphereW.Carrier :=
-  sphereCircleChart ((sphereArcBase σ q.2 : E2), sphereArcCircle q.1)
+  CircleBundle.annulusParam sphereCircleBundle sphereCircleTriv (sphereArcBase σ)
+    (sphereArcCircle q.1, q.2)
+
+theorem sphereArcAnnulus_eq_chart (σ : Bool)
+    (q : Metric.sphere (0 : E2) 1 × Icc (0 : ℝ) 1) :
+    sphereCircleChart ((sphereArcBase σ q.2 : E2), sphereArcCircle q.1) =
+      sphereArcAnnulus σ q := rfl
 
 theorem sphereArcAnnulus_source (σ : Bool) (q : Metric.sphere (0 : E2) 1 × Icc (0 : ℝ) 1) :
     ((sphereArcBase σ q.2 : E2), sphereArcCircle q.1) ∈ sphereCircleChart.source := by
   rw [sphereCircleChart_source]
   exact ⟨(sphereArcBase σ q.2).2, mem_univ _⟩
 
+theorem continuous_sphereArcBase (σ : Bool) : Continuous (sphereArcBase σ) := by
+  have h : Continuous (fun s : Icc (0 : ℝ) 1 => sphereArcBaseE σ s) :=
+    (continuous_sphereArcBaseE σ).comp continuous_subtype_val
+  exact h.subtype_mk (fun s => sphereArcBaseE_mem σ s)
+
+theorem injective_sphereArcBase (σ : Bool) : Injective (sphereArcBase σ) := by
+  intro s t h
+  have h' := congrArg (fun x : sphereCircleBaseOpens => (sphereCircleEquiv (x : E2)).1) h
+  simp only [sphereCircleEquiv_arcBase] at h'
+  exact Subtype.ext (by linarith)
+
 theorem continuous_sphereArcAnnulus (σ : Bool) : Continuous (sphereArcAnnulus σ) := by
-  have hg : Continuous fun q : Metric.sphere (0 : E2) 1 × Icc (0 : ℝ) 1 =>
-      ((sphereArcBase σ q.2 : E2), sphereArcCircle q.1) :=
-    ((continuous_sphereArcBaseE σ).comp (continuous_subtype_val.comp continuous_snd)).prodMk
-      (sphereArcCircle.continuous.comp continuous_fst)
-  exact sphereCircleChart.contMDiffOn.continuousOn.comp_continuous hg (sphereArcAnnulus_source σ)
+  have hpair : Continuous fun q : Metric.sphere (0 : E2) 1 × Icc (0 : ℝ) 1 =>
+      (sphereArcCircle q.1, q.2) :=
+    (sphereArcCircle.continuous.comp continuous_fst).prodMk continuous_snd
+  change Continuous fun q : Metric.sphere (0 : E2) 1 × Icc (0 : ℝ) 1 =>
+    CircleBundle.annulusParam sphereCircleBundle sphereCircleTriv (sphereArcBase σ)
+      (sphereArcCircle q.1, q.2)
+  exact (CircleBundle.continuous_annulusParam sphereCircleBundle sphereCircleTriv
+    (continuous_sphereArcBase σ)).comp hpair
 
 theorem sphereArcAnnulus_injective (σ : Bool) : Injective (sphereArcAnnulus σ) := by
   intro q q' h
-  have h' := sphereCircleChart.injOn (sphereArcAnnulus_source σ q) (sphereArcAnnulus_source σ q') h
-  obtain ⟨h1, h2⟩ := Prod.mk.inj h'
-  have h3 := congrArg (fun v => (sphereCircleEquiv v).1) h1
-  simp only [sphereCircleEquiv_arcBase] at h3
-  exact Prod.ext (sphereArcCircle.injective h2) (Subtype.ext (by linarith))
+  change CircleBundle.annulusParam sphereCircleBundle sphereCircleTriv (sphereArcBase σ)
+      (sphereArcCircle q.1, q.2) =
+    CircleBundle.annulusParam sphereCircleBundle sphereCircleTriv (sphereArcBase σ)
+      (sphereArcCircle q'.1, q'.2) at h
+  have h' := CircleBundle.injective_annulusParam sphereCircleBundle sphereCircleTriv
+    (injective_sphereArcBase σ) h
+  have h1 : sphereArcCircle q.1 = sphereArcCircle q'.1 :=
+    congrArg (fun r : Circle × Icc (0 : ℝ) 1 => r.1) h'
+  have h2 : q.2 = q'.2 :=
+    congrArg (fun r : Circle × Icc (0 : ℝ) 1 => r.2) h'
+  exact Prod.ext (sphereArcCircle.injective h1) h2
 
 theorem sphereArcFace_eq_image (σ : Bool) :
     sphereArcFace σ = sphereCircleChart '' ((Subtype.val '' range (sphereArcBase σ)) ×ˢ univ) :=
   sphereCircleBundle_tube _
 
 theorem range_sphereArcAnnulus (σ : Bool) : range (sphereArcAnnulus σ) = sphereArcFace σ := by
-  rw [sphereArcFace_eq_image]
-  ext x
-  constructor
-  · rintro ⟨q, rfl⟩
-    exact ⟨_, ⟨⟨sphereArcBase σ q.2, ⟨q.2, rfl⟩, rfl⟩, mem_univ _⟩, rfl⟩
-  · rintro ⟨⟨c, θ⟩, ⟨⟨c', ⟨s, rfl⟩, rfl⟩, -⟩, rfl⟩
-    refine ⟨(sphereArcCircle.symm θ, s), ?_⟩
-    change sphereCircleChart _ = sphereCircleChart _
-    rw [Homeomorph.apply_symm_apply]
+  let F : Circle × Icc (0 : ℝ) 1 → sphereW.Carrier :=
+    CircleBundle.annulusParam sphereCircleBundle sphereCircleTriv (sphereArcBase σ)
+  have hpair : Function.Surjective fun q : Metric.sphere (0 : E2) 1 × Icc (0 : ℝ) 1 =>
+      (sphereArcCircle q.1, q.2) := by
+    intro q
+    exact ⟨(sphereArcCircle.symm q.1, q.2),
+      Prod.ext (sphereArcCircle.apply_symm_apply q.1) rfl⟩
+  have hcomp : sphereArcAnnulus σ =
+      F ∘ fun q : Metric.sphere (0 : E2) 1 × Icc (0 : ℝ) 1 =>
+        (sphereArcCircle q.1, q.2) := rfl
+  rw [hcomp, Function.Surjective.range_comp hpair]
+  exact CircleBundle.range_annulusParam sphereCircleBundle sphereCircleTriv
+    (fun _ => rfl) (sphereArcBase σ)
 
 theorem sphereArcAnnulus_image_fibre (σ : Bool) (s : Icc (0 : ℝ) 1) :
     sphereArcAnnulus σ '' {q | q.2 = s} = sphereCircleBundle.fibre (sphereArcBase σ s) := by
-  rw [sphereCircleBundle_fibre]
-  ext x
-  constructor
-  · rintro ⟨q, hq, rfl⟩
-    refine ⟨sphereArcCircle q.1, ?_⟩
-    change q.2 = s at hq
-    change sphereCircleChart _ = sphereCircleChart _
-    rw [hq]
-  · rintro ⟨θ, rfl⟩
-    refine ⟨(sphereArcCircle.symm θ, s), rfl, ?_⟩
-    change sphereCircleChart _ = sphereCircleChart _
-    rw [Homeomorph.apply_symm_apply]
+  let F : Circle × Icc (0 : ℝ) 1 → sphereW.Carrier :=
+    CircleBundle.annulusParam sphereCircleBundle sphereCircleTriv (sphereArcBase σ)
+  have hmap : sphereArcAnnulus σ '' {q | q.2 = s} =
+      F '' {r : Circle × Icc (0 : ℝ) 1 | r.2 = s} := by
+    ext x
+    constructor
+    · rintro ⟨q, hq, rfl⟩
+      exact ⟨(sphereArcCircle q.1, q.2), by simpa using hq, rfl⟩
+    · rintro ⟨⟨θ, t⟩, ht, rfl⟩
+      refine ⟨(sphereArcCircle.symm θ, s), by simp, ?_⟩
+      change F (sphereArcCircle (sphereArcCircle.symm θ), s) = F (θ, t)
+      rw [Homeomorph.apply_symm_apply, ← ht]
+  rw [hmap]
+  exact CircleBundle.image_annulusParam_fibre sphereCircleBundle sphereCircleTriv
+    (fun _ => rfl) (sphereArcBase σ) s
 
 theorem sphereArcAnnulus_proj (σ : Bool) (q : Metric.sphere (0 : E2) 1 × Icc (0 : ℝ) 1) :
     ∃ hx : sphereArcAnnulus σ q ∈ sphereCircleDomain,
       sphereCircleProj ⟨sphereArcAnnulus σ q, hx⟩ = sphereArcBase σ q.2 :=
-  ⟨sphereCircleChart_mem_domain (sphereArcAnnulus_source σ q),
-    Subtype.ext (sphereCircleProj_chart (sphereArcAnnulus_source σ q))⟩
+  CircleBundle.proj_annulusParam sphereCircleBundle sphereCircleTriv
+    (fun _ => rfl) (sphereArcBase σ) (sphereArcCircle q.1, q.2)
 
 theorem sphereArcFace_eq (σ : Bool) :
     sphereArcFace σ =

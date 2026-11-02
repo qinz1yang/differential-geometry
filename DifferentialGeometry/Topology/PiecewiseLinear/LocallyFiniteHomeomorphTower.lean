@@ -5,6 +5,7 @@ Authors: DifferentialGeometry contributors
 -/
 import DifferentialGeometry.Topology.PiecewiseLinear.LocallyFinitePieceTower
 import DifferentialGeometry.Topology.PiecewiseLinear.PLMap
+import DifferentialGeometry.Topology.Exhaustion.HomeomorphLimit
 
 open Set Topology Filter
 
@@ -92,6 +93,23 @@ end PLHomeomorphIncrementSystem
 namespace LocallyFinitePieceTower
 
 variable (T : LocallyFinitePieceTower n X (Set.univ : Set X))
+
+def toCompactExhaustion : CompactExhaustion X where
+  toFun i := T.coreSpace (2 * i)
+  isCompact' i := T.isCompact_core_space (2 * i)
+  subset_interior_succ' i := by
+    intro x hx
+    have hxN : x ∈ T.N (2 * i) := T.core_space_subset (2 * i) hx
+    have hmem : T.coreSpace (2 * i + 2) ∈ 𝓝 x := by
+      simpa only [nhdsWithin_univ] using T.core_space_mem_nhdsWithin hxN
+    simpa only [show 2 * (i + 1) = 2 * i + 2 by omega] using
+      mem_interior_iff_mem_nhds.mpr hmem
+  iUnion_eq' := by
+    apply Subset.antisymm
+    · exact subset_univ _
+    · intro x _
+      obtain ⟨i, hxi⟩ := T.exists_mem_core_space (Set.mem_univ x)
+      exact mem_iUnion.mpr ⟨i, T.core_space_monotone (by omega : i ≤ 2 * i) hxi⟩
 
 open Classical in
 noncomputable def prependEmpty [Nonempty X] :
@@ -232,6 +250,15 @@ theorem eqOn_coreSpace_of_le (H : CompatiblePLHomeomorphTower T) {i j : ℕ} (hi
       intro x hx
       exact (H.eqOn_coreSpace j (T.core_space_monotone hij hx)).trans (ih hx)
 
+def toCompatibleHomeomorphExhaustion (H : CompatiblePLHomeomorphTower T) :
+    _root_.DifferentialGeometry.Topology.CompatibleHomeomorphExhaustion
+      T.toCompactExhaustion where
+  stage i := H.stage (2 * i)
+  image_core i := H.image_coreSpace (2 * i)
+  eqOn_core i := by
+    intro x hx
+    exact H.eqOn_coreSpace_of_le (by omega : 2 * i ≤ 2 * (i + 1)) hx
+
 omit [HasGroupoid X (plGroupoid n)] in
 theorem image_stage_coreSpace_of_le (H : CompatiblePLHomeomorphTower T)
     {i j : ℕ} (hij : i ≤ j) : H.stage j '' T.coreSpace i = T.coreSpace i := by
@@ -282,7 +309,7 @@ theorem isPL_limitMap (H : CompatiblePLHomeomorphTower T) : IsPL n n H.limitMap 
   filter_upwards [hnhds] with y hy
   exact H.limitMap_eq_stage hy
 
-noncomputable def symm (H : CompatiblePLHomeomorphTower T) :
+protected noncomputable def symm (H : CompatiblePLHomeomorphTower T) :
     CompatiblePLHomeomorphTower T where
   stage i := (H.stage i).symm
   isPL_stage i := isPL_symm_of_homeomorph (H.isPL_stage i)
@@ -350,22 +377,59 @@ noncomputable def limitHomeomorph (H : CompatiblePLHomeomorphTower T) : X ≃ₜ
     (continuous_iff_continuousAt.mpr fun x => by
       simpa only [continuousWithinAt_univ] using (H.symm.isPL_limitMap x).continuousWithinAt)
 
+theorem limitHomeomorph_eq_toCompatibleHomeomorphExhaustion_limitHomeomorph
+    (H : CompatiblePLHomeomorphTower T) :
+    H.limitHomeomorph = H.toCompatibleHomeomorphExhaustion.limitHomeomorph := by
+  apply Homeomorph.ext
+  intro x
+  obtain ⟨i, hxi⟩ := T.exists_mem_core_space (Set.mem_univ x)
+  have hx2 : x ∈ T.coreSpace (2 * i) :=
+    T.core_space_monotone (by omega : i ≤ 2 * i) hxi
+  calc
+    H.limitHomeomorph x = H.limitMap x := rfl
+    _ = H.stage (2 * i) x := H.limitMap_eq_stage hx2
+    _ = H.toCompatibleHomeomorphExhaustion.limitHomeomorph x :=
+      (H.toCompatibleHomeomorphExhaustion.limitHomeomorph_eq_stage (by
+        change x ∈ T.coreSpace (2 * i)
+        exact hx2)).symm
+
 theorem isPL_limitHomeomorph (H : CompatiblePLHomeomorphTower T) :
     IsPL n n H.limitHomeomorph := H.isPL_limitMap
 
 theorem limitHomeomorph_eq_stage (H : CompatiblePLHomeomorphTower T) {i : ℕ} {x : X}
-    (hx : x ∈ T.coreSpace i) : H.limitHomeomorph x = H.stage i x :=
-  H.limitMap_eq_stage hx
+    (hx : x ∈ T.coreSpace i) : H.limitHomeomorph x = H.stage i x := by
+  rw [H.limitHomeomorph_eq_toCompatibleHomeomorphExhaustion_limitHomeomorph]
+  have hx2 : x ∈ T.toCompactExhaustion i := by
+    change x ∈ T.coreSpace (2 * i)
+    exact T.core_space_monotone (by omega : i ≤ 2 * i) hx
+  calc
+    H.toCompatibleHomeomorphExhaustion.limitHomeomorph x = H.stage (2 * i) x :=
+      H.toCompatibleHomeomorphExhaustion.limitHomeomorph_eq_stage hx2
+    _ = H.stage i x := H.eqOn_coreSpace_of_le (by omega : i ≤ 2 * i) hx
 
 theorem image_limitHomeomorph_coreSpace (H : CompatiblePLHomeomorphTower T) (i : ℕ) :
-    H.limitHomeomorph '' T.coreSpace i = T.coreSpace i :=
-  H.image_limitMap_coreSpace i
+    H.limitHomeomorph '' T.coreSpace i = T.coreSpace i := by
+  apply Subset.antisymm
+  · rintro y ⟨x, hx, rfl⟩
+    rw [H.limitHomeomorph_eq_stage hx]
+    rw [← H.image_coreSpace i]
+    exact ⟨x, hx, rfl⟩
+  · intro y hy
+    have hy' : y ∈ H.stage i '' T.coreSpace i := by
+      rw [H.image_coreSpace i]
+      exact hy
+    obtain ⟨x, hx, rfl⟩ := hy'
+    exact ⟨x, hx, H.limitHomeomorph_eq_stage hx⟩
 
 theorem eventually_eqOn_limitHomeomorph_of_isCompact (H : CompatiblePLHomeomorphTower T)
     {C : Set X} (hC : IsCompact C) :
     ∀ᶠ i in atTop, EqOn H.limitHomeomorph (H.stage i) C := by
-  filter_upwards [T.core_space_eventually hC (subset_univ C)] with i hi
-  exact fun x hx => H.limitHomeomorph_eq_stage (hi hx)
+  rw [H.limitHomeomorph_eq_toCompatibleHomeomorphExhaustion_limitHomeomorph]
+  filter_upwards [H.toCompatibleHomeomorphExhaustion.eventually_eqOn_limitHomeomorph_of_isCompact hC,
+    T.core_space_eventually hC (subset_univ C)] with i hi hci
+  intro x hx
+  rw [hi hx]
+  exact H.eqOn_coreSpace_of_le (by omega : i ≤ 2 * i) (hci hx)
 
 end CompatiblePLHomeomorphTower
 

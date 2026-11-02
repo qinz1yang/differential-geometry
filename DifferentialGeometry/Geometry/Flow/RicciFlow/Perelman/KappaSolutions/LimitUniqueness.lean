@@ -8,7 +8,7 @@ noncomputable section
 namespace DifferentialGeometry
 
 open Filter Bundle
-open scoped Manifold ContDiff ENNReal Topology
+open scoped Manifold ContDiff ENNReal _root_.Topology
 
 universe u uE uH
 

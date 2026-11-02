@@ -1,5 +1,6 @@
 import Mathlib.Analysis.SpecialFunctions.Pow.Real
 import DifferentialGeometry.Analysis.Parabolic.TensorHeatEquation.Semigroup.Basic
+import DifferentialGeometry.Analysis.InnerProductSpace.WeightedL2
 
 open DifferentialGeometry.Geometry.Curvature
 
@@ -136,6 +137,12 @@ lemma tensorL2Coeff_smul {g : SmoothRiemannianMetric I M} {r s : ℕ}
     tensorL2Coeff (I := I) (M := M) h_compact (c • T) i =
       c * tensorL2Coeff (I := I) (M := M) h_compact T i := by
   rw [tensorL2Coeff_eq_inner, inner_smul_right, tensorL2Coeff_eq_inner]
+
+omit [NeZero (Module.finrank ℝ E)] in
+instance factTensorSobolevWeight {g : SmoothRiemannianMetric I M} {r s : ℕ} (σ : ℝ) :
+    Fact (∀ i : TensorEigenIdx (I := I) (M := M) g r s,
+      0 < tensorSobolevWeight (I := I) (M := M) (g := g) i σ) :=
+  ⟨fun i => tensorSobolevWeight_pos (I := I) (M := M) (g := g) i σ⟩
 
 structure TensorHs (g : SmoothRiemannianMetric I M) (r s : ℕ) (σ : ℝ) where
   coeff : TensorEigenIdx (I := I) (M := M) g r s → ℝ
@@ -284,49 +291,55 @@ instance : Module ℝ (TensorHs (I := I) (M := M) g r s σ) where
   zero_smul S := by ext i; simp
 
 omit [NeZero (Module.finrank ℝ E)] in
+def toWeightedL2 (T : TensorHs (I := I) (M := M) g r s σ) :
+    _root_.DifferentialGeometry.Analysis.WeightedL2
+      (fun i : TensorEigenIdx (I := I) (M := M) g r s =>
+        tensorSobolevWeight (I := I) (M := M) (g := g) i σ) :=
+  ⟨T.coeff, T.weighted_summable⟩
+
+omit [NeZero (Module.finrank ℝ E)] in
+@[simp] lemma toWeightedL2_coeff
+    (T : TensorHs (I := I) (M := M) g r s σ) :
+    (toWeightedL2 (I := I) (M := M) T).coeff = T.coeff := rfl
+
+def ofWeightedL2
+    (T : _root_.DifferentialGeometry.Analysis.WeightedL2
+      (fun i : TensorEigenIdx (I := I) (M := M) g r s =>
+        tensorSobolevWeight (I := I) (M := M) (g := g) i σ)) :
+    TensorHs (I := I) (M := M) g r s σ :=
+  ⟨T.coeff, T.weighted_summable⟩
+
+omit [NeZero (Module.finrank ℝ E)] in
+@[simp] lemma ofWeightedL2_coeff
+    (T : _root_.DifferentialGeometry.Analysis.WeightedL2
+      (fun i : TensorEigenIdx (I := I) (M := M) g r s =>
+        tensorSobolevWeight (I := I) (M := M) (g := g) i σ)) :
+    (ofWeightedL2 (I := I) (M := M) (g := g) (σ := σ) T).coeff = T.coeff := rfl
+
+noncomputable def weightedL2LinearEquiv :
+    TensorHs (I := I) (M := M) g r s σ ≃ₗ[ℝ]
+      _root_.DifferentialGeometry.Analysis.WeightedL2
+        (fun i : TensorEigenIdx (I := I) (M := M) g r s =>
+          tensorSobolevWeight (I := I) (M := M) (g := g) i σ) where
+  toFun := toWeightedL2 (I := I) (M := M)
+  invFun := ofWeightedL2 (I := I) (M := M)
+  left_inv T := by ext i; rfl
+  right_inv T := by ext i; rfl
+  map_add' S T := by ext i; rfl
+  map_smul' c T := by ext i; rfl
+
+omit [NeZero (Module.finrank ℝ E)] in
 lemma weightedProd_summable
     (S T : TensorHs (I := I) (M := M) g r s σ) :
     Summable (fun i : TensorEigenIdx (I := I) (M := M) g r s =>
       tensorSobolevWeight (I := I) (M := M) i σ *
         (S.coeff i * T.coeff i)) := by
-  have hS := S.weighted_summable
-  have hT := T.weighted_summable
-  have h_dom : Summable
-      (fun i : TensorEigenIdx (I := I) (M := M) g r s =>
-        (1 / 2) * (tensorSobolevWeight (I := I) (M := M) i σ *
-            (S.coeff i) ^ 2) +
-          (1 / 2) * (tensorSobolevWeight (I := I) (M := M) i σ *
-            (T.coeff i) ^ 2)) :=
-    (hS.mul_left _).add (hT.mul_left _)
-  refine Summable.of_norm_bounded h_dom ?_
-  intro i
-  have hw : 0 ≤ tensorSobolevWeight (I := I) (M := M) i σ :=
-    tensorSobolevWeight_nonneg (I := I) (M := M) i σ
-  have h_amgm :
-      |tensorSobolevWeight (I := I) (M := M) i σ *
-          (S.coeff i * T.coeff i)| ≤
-        (1 / 2) * (tensorSobolevWeight (I := I) (M := M) i σ *
-            (S.coeff i) ^ 2) +
-          (1 / 2) * (tensorSobolevWeight (I := I) (M := M) i σ *
-            (T.coeff i) ^ 2) := by
-    rw [abs_mul, abs_of_nonneg hw]
-    have h_prod : |S.coeff i * T.coeff i| ≤
-        (1 / 2) * (S.coeff i) ^ 2 + (1 / 2) * (T.coeff i) ^ 2 := by
-      rw [abs_mul]
-      nlinarith [sq_nonneg (|S.coeff i| - |T.coeff i|),
-        abs_nonneg (S.coeff i), abs_nonneg (T.coeff i),
-        sq_abs (S.coeff i), sq_abs (T.coeff i)]
-    calc
-      tensorSobolevWeight (I := I) (M := M) i σ *
-            |S.coeff i * T.coeff i|
-          ≤ tensorSobolevWeight (I := I) (M := M) i σ *
-            ((1 / 2) * (S.coeff i) ^ 2 + (1 / 2) * (T.coeff i) ^ 2) :=
-            mul_le_mul_of_nonneg_left h_prod hw
-      _ = (1 / 2) * (tensorSobolevWeight (I := I) (M := M) i σ *
-              (S.coeff i) ^ 2) +
-            (1 / 2) * (tensorSobolevWeight (I := I) (M := M) i σ *
-              (T.coeff i) ^ 2) := by ring
-  simpa using h_amgm
+  have h := _root_.DifferentialGeometry.Analysis.WeightedL2.weightedProd_summable
+    (toWeightedL2 (I := I) (M := M) S)
+    (toWeightedL2 (I := I) (M := M) T)
+  convert h using 1
+  funext i
+  rw [toWeightedL2_coeff, toWeightedL2_coeff]
 
 def innerFun (S T : TensorHs (I := I) (M := M) g r s σ) : ℝ :=
   ∑' i, tensorSobolevWeight (I := I) (M := M) i σ *
@@ -425,6 +438,22 @@ lemma inner_def (S T : TensorHs (I := I) (M := M) g r s σ) :
       ∑' i, tensorSobolevWeight (I := I) (M := M) i σ *
         (S.coeff i * T.coeff i) := rfl
 
+noncomputable def weightedL2IsometryEquiv :
+    TensorHs (I := I) (M := M) g r s σ ≃ₗᵢ[ℝ]
+      _root_.DifferentialGeometry.Analysis.WeightedL2
+        (fun i : TensorEigenIdx (I := I) (M := M) g r s =>
+          tensorSobolevWeight (I := I) (M := M) (g := g) i σ) :=
+  (weightedL2LinearEquiv (I := I) (M := M) (g := g) (σ := σ)).isometryOfInner (by
+    intro S T
+    rw [_root_.DifferentialGeometry.Analysis.WeightedL2.inner_def, inner_def]
+    rfl)
+
+@[simp] lemma weightedL2IsometryEquiv_apply
+    (T : TensorHs (I := I) (M := M) g r s σ) :
+    weightedL2IsometryEquiv (I := I) (M := M) (g := g) (r := r) (s := s)
+        (σ := σ) T =
+      toWeightedL2 (I := I) (M := M) T := rfl
+
 omit [NeZero (Module.finrank ℝ E)] in
 lemma inner_self_eq (T : TensorHs (I := I) (M := M) g r s σ) :
     (inner ℝ T T : ℝ) =
@@ -438,7 +467,25 @@ theorem norm_sq_eq_tsum
     ‖T‖ ^ 2 =
       ∑' i, tensorSobolevWeight (I := I) (M := M) i σ *
         (T.coeff i) ^ 2 := by
-  rw [← real_inner_self_eq_norm_sq, inner_self_eq]
+  let e : TensorHs (I := I) (M := M) g r s σ ≃ₗᵢ[ℝ]
+      _root_.DifferentialGeometry.Analysis.WeightedL2
+        (fun i : TensorEigenIdx (I := I) (M := M) g r s =>
+          tensorSobolevWeight (I := I) (M := M) (g := g) i σ) :=
+    weightedL2IsometryEquiv (I := I) (M := M) (g := g) (r := r) (s := s) (σ := σ)
+  calc
+    ‖T‖ ^ 2 = ‖e T‖ ^ 2 := by rw [e.norm_map]
+    _ = ∑' i, tensorSobolevWeight (I := I) (M := M) i σ *
+          ((e T).coeff i) ^ 2 :=
+        _root_.DifferentialGeometry.Analysis.WeightedL2.norm_sq_eq_tsum (e T)
+    _ = ∑' i, tensorSobolevWeight (I := I) (M := M) i σ *
+          (T.coeff i) ^ 2 := by
+        rw [show (fun i : TensorEigenIdx (I := I) (M := M) g r s =>
+            tensorSobolevWeight (I := I) (M := M) i σ *
+              ((e T).coeff i) ^ 2) =
+          (fun i => tensorSobolevWeight (I := I) (M := M) i σ *
+            (T.coeff i) ^ 2) from by
+          funext i
+          rw [show (e T).coeff i = T.coeff i from rfl]]
 
 omit [NeZero (Module.finrank ℝ E)] in
 theorem norm_eq_sqrt_tsum
@@ -448,6 +495,11 @@ theorem norm_eq_sqrt_tsum
         (T.coeff i) ^ 2) := by
   rw [← norm_sq_eq_tsum]
   exact (Real.sqrt_sq (norm_nonneg T)).symm
+
+theorem completeSpace :
+    CompleteSpace (TensorHs (I := I) (M := M) g r s σ) :=
+  (weightedL2IsometryEquiv (I := I) (M := M) (g := g) (r := r) (s := s)
+    (σ := σ)).toIsometryEquiv.completeSpace
 
 end TensorHs
 
@@ -622,6 +674,23 @@ omit [NeZero (Module.finrank ℝ E)] in
       (σ := σ) T : _ → ℝ) =
       (fun i => Real.sqrt (tensorSobolevWeight (I := I) (M := M) i σ) *
         T.coeff i) := rfl
+
+theorem rescaleEquivL2_eq_equivLp :
+    rescaleEquivL2 (I := I) (M := M) (g := g) (r := r) (s := s) (σ := σ) =
+      (weightedL2IsometryEquiv (I := I) (M := M) (g := g) (r := r) (s := s)
+        (σ := σ)).trans
+        (_root_.DifferentialGeometry.Analysis.WeightedL2.equivLp
+          (fun i : TensorEigenIdx (I := I) (M := M) g r s =>
+            tensorSobolevWeight (I := I) (M := M) (g := g) i σ)
+          (fun i => tensorSobolevWeight_pos (I := I) (M := M) (g := g) i σ)) := by
+  apply LinearIsometryEquiv.ext
+  intro T
+  apply lp.ext
+  funext i
+  simp [rescaleEquivL2, weightedL2IsometryEquiv, weightedL2LinearEquiv,
+    _root_.DifferentialGeometry.Analysis.WeightedL2.equivLp,
+    _root_.DifferentialGeometry.Analysis.WeightedL2.rescaleEquivLp_apply,
+    toWeightedL2]
 
 instance instCompleteSpace :
     CompleteSpace (TensorHs (I := I) (M := M) g r s σ) :=

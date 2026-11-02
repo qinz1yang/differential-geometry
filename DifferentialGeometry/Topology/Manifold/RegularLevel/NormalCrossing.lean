@@ -237,6 +237,40 @@ def normalCrossingTraceChartedSpace [Fintype ι] (f : ι → M → ℝ) (i : ι)
     (normalCrossingTraceBoundary f i)
     (normalCrossingTraceHP f i hsm hreg hdepth hind hC)
 
+theorem isManifold_trace_of_normalCrossing [Fintype ι] (f : ι → M → ℝ) (i : ι)
+    (hsm : ∀ j, ContMDiff (𝓡 2) 𝓘(ℝ, ℝ) ∞ (f j))
+    (hreg : ∀ j x, f j x = 0 → mfderiv (𝓡 2) 𝓘(ℝ, ℝ) (f j) x ≠ 0)
+    (hdepth : ∀ x, (Finset.univ.filter fun j => f j x = 0).card ≤ 2)
+    (hind : ∀ x j j', j ≠ j' → f j x = 0 → f j' x = 0 →
+      Surjective fun v : TangentSpace (𝓡 2) x =>
+        (mfderiv (𝓡 2) 𝓘(ℝ, ℝ) (f j) x v, mfderiv (𝓡 2) 𝓘(ℝ, ℝ) (f j') x v))
+    (hC : C = normalCrossingCorner f) :
+    letI := normalCrossingTraceChartedSpace f i hsm hreg hdepth hind hC
+    IsManifold (𝓡∂ 1) ∞ (normalCrossingTraceSet C f i) ∧
+    _root_.Manifold.IsSmoothEmbedding (𝓡∂ 1) (𝓡 2) ∞
+      (Subtype.val : normalCrossingTraceSet C f i → M) ∧
+    (CompactSpace C → CompactSpace (normalCrossingTraceSet C f i)) ∧
+    (∀ x : normalCrossingTraceSet C f i,
+      (𝓡∂ 1).IsBoundaryPoint x ↔ normalCrossingTraceBoundary f i x.1) := by
+  let _ := normalCrossingTraceChartedSpace f i hsm hreg hdepth hind hC
+  refine ⟨slice_isManifold _ _ (normalCrossingTraceHP f i hsm hreg hdepth hind hC),
+    ?_, ?_, ?_⟩
+  · have hrank : Module.finrank ℝ (EuclideanSpace ℝ (Fin (0 + 1)) × ℝ) =
+      Module.finrank ℝ (EuclideanSpace ℝ (Fin 2)) := by
+      simp
+    let L : (EuclideanSpace ℝ (Fin (0 + 1)) × ℝ) ≃L[ℝ] EuclideanSpace ℝ (Fin 2) :=
+      ContinuousLinearEquiv.ofFinrankEq hrank
+    have himm := slice_isImmersionOfComplement_val (fun c => c ∈ normalCrossingTraceSet C f i)
+      (normalCrossingTraceBoundary f i) (normalCrossingTraceHP f i hsm hreg hdepth hind hC) L
+      (fun x hx => (exists_normalCrossing_traceChart f i hsm hreg hdepth hind hC x hx).imp fun _ hp =>
+        ⟨hp.1, hp.2.1, hp.2.2.1, hp.2.2.2.2⟩)
+    let _ := normalCrossingTraceChartedSpace f i hsm hreg hdepth hind hC
+    exact ⟨himm.isImmersion, IsEmbedding.subtypeVal⟩
+  · intro hcompact
+    exact isCompact_iff_compactSpace.mp (isCompact_normalCrossingTraceSet hC hsm hcompact)
+  · intro x
+    exact slice_isBoundaryPoint_iff (normalCrossingTraceHP f i hsm hreg hdepth hind hC)
+
 theorem normalCrossingTrace_isManifold [Fintype ι] (f : ι → M → ℝ) (i : ι)
     (hsm : ∀ j, ContMDiff (𝓡 2) 𝓘(ℝ, ℝ) ∞ (f j))
     (hreg : ∀ j x, f j x = 0 → mfderiv (𝓡 2) 𝓘(ℝ, ℝ) (f j) x ≠ 0)
@@ -247,7 +281,7 @@ theorem normalCrossingTrace_isManifold [Fintype ι] (f : ι → M → ℝ) (i : 
     (hC : C = normalCrossingCorner f) :
     letI := normalCrossingTraceChartedSpace f i hsm hreg hdepth hind hC
     IsManifold (𝓡∂ 1) ∞ (normalCrossingTraceSet C f i) :=
-  slice_isManifold _ _ (normalCrossingTraceHP f i hsm hreg hdepth hind hC)
+  (isManifold_trace_of_normalCrossing f i hsm hreg hdepth hind hC).1
 
 theorem normalCrossingTrace_isBoundaryPoint_iff [Fintype ι] (f : ι → M → ℝ) (i : ι)
     (hsm : ∀ j, ContMDiff (𝓡 2) 𝓘(ℝ, ℝ) ∞ (f j))
@@ -259,7 +293,7 @@ theorem normalCrossingTrace_isBoundaryPoint_iff [Fintype ι] (f : ι → M → �
     (hC : C = normalCrossingCorner f) {x : normalCrossingTraceSet C f i} :
     letI := normalCrossingTraceChartedSpace f i hsm hreg hdepth hind hC
     (𝓡∂ 1).IsBoundaryPoint x ↔ normalCrossingTraceBoundary f i x.1 :=
-  slice_isBoundaryPoint_iff (normalCrossingTraceHP f i hsm hreg hdepth hind hC)
+  (isManifold_trace_of_normalCrossing f i hsm hreg hdepth hind hC).2.2.2 x
 
 omit [IsManifold (𝓡 2) ∞ M] in
 theorem normalCrossingTrace_compactSpace (f : ι → M → ℝ) (i : ι)
@@ -278,17 +312,7 @@ theorem normalCrossingTrace_val_isSmoothEmbedding [Fintype ι] (f : ι → M →
     (hC : C = normalCrossingCorner f) :
     letI := normalCrossingTraceChartedSpace f i hsm hreg hdepth hind hC
     _root_.Manifold.IsSmoothEmbedding (𝓡∂ 1) (𝓡 2) ∞
-      (Subtype.val : normalCrossingTraceSet C f i → M) := by
-  have hrank : Module.finrank ℝ (EuclideanSpace ℝ (Fin (0 + 1)) × ℝ) =
-      Module.finrank ℝ (EuclideanSpace ℝ (Fin 2)) := by
-    simp
-  let L : (EuclideanSpace ℝ (Fin (0 + 1)) × ℝ) ≃L[ℝ] EuclideanSpace ℝ (Fin 2) :=
-    ContinuousLinearEquiv.ofFinrankEq hrank
-  have himm := slice_isImmersionOfComplement_val (fun c => c ∈ normalCrossingTraceSet C f i)
-    (normalCrossingTraceBoundary f i) (normalCrossingTraceHP f i hsm hreg hdepth hind hC) L
-    (fun x hx => (exists_normalCrossing_traceChart f i hsm hreg hdepth hind hC x hx).imp fun _ hp =>
-      ⟨hp.1, hp.2.1, hp.2.2.1, hp.2.2.2.2⟩)
-  let _ := normalCrossingTraceChartedSpace f i hsm hreg hdepth hind hC
-  exact ⟨himm.isImmersion, IsEmbedding.subtypeVal⟩
+      (Subtype.val : normalCrossingTraceSet C f i → M) :=
+  (isManifold_trace_of_normalCrossing f i hsm hreg hdepth hind hC).2.1
 
 end DifferentialGeometry.Topology.Manifold

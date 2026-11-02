@@ -4,6 +4,7 @@ import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.Carrier
 import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.CarrierSurgeryPresentation
 import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.CarrierSurgerySeamOrientation
 import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.CarrierSurgeryShrink
+import DifferentialGeometry.Topology.Attachment.AdjunctionSpace
 
 set_option autoImplicit false
 
@@ -192,9 +193,7 @@ theorem rawBoundaryQuotient_connected :
     cases x with
     | inl x => exact Or.inl (mem_range_self x)
     | inr x => exact Or.inr (mem_range_self x)
-  apply connectedSpace_iff_univ.mpr
-  rw [← hcover]
-  exact (isConnected_range hl).union hmeet (isConnected_range hr)
+  exact connectedSpace_of_connected_maps_cover l r hl hr hcover hmeet
 
 theorem rawBoundaryPairing_left_owned :
     ∀ j, (boundaryPortPairing C D hC hD E1 E2 f hrev).gluing.left j ⊆

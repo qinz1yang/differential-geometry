@@ -82,7 +82,7 @@ end Interval
 
 namespace SolutionOn
 
-def cast {D : DifferentialGeometry.Geometry.Curvature.RealTimeInterval}
+protected def cast {D : DifferentialGeometry.Geometry.Curvature.RealTimeInterval}
     (S : SolutionOn (I := I) (M := M) D)
     (D' : DifferentialGeometry.Geometry.Curvature.RealTimeInterval) :
     SolutionOn (I := I) (M := M) D' where

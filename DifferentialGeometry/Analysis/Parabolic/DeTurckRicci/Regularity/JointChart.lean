@@ -3,6 +3,8 @@ import Mathlib.Analysis.Calculus.TangentCone.Real
 import Mathlib.Analysis.Calculus.ContDiff.Comp
 import DifferentialGeometry.Analysis.Spectral.Intrinsic.DeTurckCoefficients.Chart.RemainderPolynomial
 import DifferentialGeometry.Analysis.Calculus.Smoothness.AnisotropicJoint
+import DifferentialGeometry.Geometry.Metric.Family.ChartCurvature.JointSmoothness
+import DifferentialGeometry.Analysis.Calculus.IteratedDerivative.Families
 
 open DifferentialGeometry.Geometry.Curvature
 open DifferentialGeometry.Geometry.Operator
@@ -77,81 +79,9 @@ private theorem param_spatial_jet_continuity_closed
     (G : ℝ × E → ℝ) (T : ℝ) (V : Set E) (hV : IsOpen V)
     (hG : ContDiffOn ℝ ∞ G (Set.Icc 0 T ×ˢ V)) (k : ℕ) :
     ContinuousOn (fun q : ℝ × E => iteratedFDeriv ℝ k (fun y => G (q.1, y)) q.2)
-      (Set.Icc 0 T ×ˢ V) := by
-  classical
-  have hspatial_within_eq_joint :
-      ∀ (t : ℝ), t ∈ Set.Icc 0 T → 0 < T → ∀ (y : E), y ∈ V →
-        iteratedFDerivWithin ℝ k (fun y' => G (t, y')) V y =
-        (iteratedFDerivWithin ℝ k G (Set.Icc 0 T ×ˢ V) (t, y)).compContinuousLinearMap
-          (fun _ => ContinuousLinearMap.inr ℝ ℝ E) := by
-    intro t ht hT y hy
-    set c : ℝ × E := (t, 0) with hc
-    set S : Set (ℝ × E) := (fun w => w + c) ⁻¹' (Set.Icc 0 T ×ˢ V) with hS
-    have hS_eq : S = Set.Icc (-t) (T - t) ×ˢ V := by
-      ext ⟨s, z⟩
-      simp only [S, Set.mem_preimage, Set.mem_prod, Set.mem_Icc, c, Prod.mk_add_mk, add_zero]
-      exact ⟨fun ⟨⟨h1, h2⟩, hv⟩ => ⟨⟨by linarith, by linarith⟩, hv⟩,
-             fun ⟨⟨h1, h2⟩, hv⟩ => ⟨⟨by linarith, by linarith⟩, hv⟩⟩
-    have hG' : ContDiffOn ℝ ∞ (fun w : ℝ × E => G (w + c)) S :=
-      hG.comp (contDiff_id.add contDiff_const).contDiffOn (fun _ hw => hw)
-    have hUD_S : UniqueDiffOn ℝ S := by
-      rw [hS_eq]
-      exact UniqueDiffOn.prod (uniqueDiffOn_Icc (by linarith [ht.1, ht.2])) hV.uniqueDiffOn
-    have hpre_V : (ContinuousLinearMap.inr ℝ ℝ E) ⁻¹' S = V := by
-      rw [hS_eq]; ext y'
-      simp only [Set.mem_preimage, ContinuousLinearMap.inr_apply, Set.mem_prod, Set.mem_Icc]
-      exact ⟨fun ⟨_, hv⟩ => hv, fun hv => ⟨⟨by linarith [ht.1], by linarith [ht.2]⟩, hv⟩⟩
-    have hUD_V : UniqueDiffOn ℝ ((ContinuousLinearMap.inr ℝ ℝ E) ⁻¹' S) := by
-      rw [hpre_V]; exact hV.uniqueDiffOn
-    have hinr_y : (ContinuousLinearMap.inr ℝ ℝ E) y ∈ S := by
-      change (ContinuousLinearMap.inr ℝ ℝ E y) + c ∈ Set.Icc 0 T ×ˢ V
-      simp only [ContinuousLinearMap.inr_apply, c, Prod.mk_add_mk, zero_add, add_zero]
-      exact ⟨ht, hy⟩
-    have h_vadd : c +ᵥ S = Set.Icc 0 T ×ˢ V := by
-      ext p; rw [Set.mem_vadd_set]
-      exact ⟨fun ⟨w, hw, hcw⟩ => by rw [show p = c + w from hcw.symm, add_comm]; exact hw,
-             fun hp => ⟨p - c, by
-                        change p - c + c ∈ Set.Icc 0 T ×ˢ V; rw [sub_add_cancel]; exact hp,
-                        by change c + (p - c) = p; abel⟩⟩
-    conv_lhs => rw [show (fun y' => G (t, y')) = (fun w : ℝ × E => G (w + c)) ∘
-        (ContinuousLinearMap.inr ℝ ℝ E) from by
-          ext y'; simp [c, ContinuousLinearMap.inr_apply]]
-    rw [show V = (ContinuousLinearMap.inr ℝ ℝ E) ⁻¹' S from hpre_V.symm,
-      ContinuousLinearMap.iteratedFDerivWithin_comp_right (ContinuousLinearMap.inr ℝ ℝ E)
-        hG' hUD_S hUD_V hinr_y (by exact_mod_cast le_top)]
-    congr 1
-    simp only [ContinuousLinearMap.inr_apply]
-    rw [iteratedFDerivWithin_comp_add_right k c (0, y), h_vadd, hpre_V]
-    congr 1; simp [c, Prod.mk_add_mk]
-  rcases lt_trichotomy T 0 with hT | rfl | hT_pos
-  · have hempty : Set.Icc (0 : ℝ) T = ∅ := Set.Icc_eq_empty (not_le.mpr hT)
-    rw [hempty, Set.empty_prod]; exact continuousOn_empty _
-  · have hslice : ContDiffOn ℝ ∞ (fun y => G (0, y)) V :=
-      hG.comp (contDiff_prodMk_right 0).contDiffOn
-        (fun y hy => ⟨Set.left_mem_Icc.mpr (le_refl 0), hy⟩)
-    have h_cts : ContinuousOn (iteratedFDerivWithin ℝ k (fun y => G (0, y)) V) V :=
-      hslice.continuousOn_iteratedFDerivWithin (by exact_mod_cast le_top) hV.uniqueDiffOn
-    apply ContinuousOn.congr (h_cts.comp continuousOn_snd (fun q hq => hq.2))
-    rintro ⟨t, y⟩ hq
-    have ht0 : t = 0 := le_antisymm hq.1.2 hq.1.1
-    subst ht0
-    exact (iteratedFDerivWithin_of_isOpen k hV hq.2).symm
-  · have hUD : UniqueDiffOn ℝ (Set.Icc 0 T ×ˢ V) :=
-      UniqueDiffOn.prod (uniqueDiffOn_Icc hT_pos) hV.uniqueDiffOn
-    have h_joint_cts : ContinuousOn (iteratedFDerivWithin ℝ k G (Set.Icc 0 T ×ˢ V))
-        (Set.Icc 0 T ×ˢ V) :=
-      hG.continuousOn_iteratedFDerivWithin (by exact_mod_cast le_top) hUD
-    set Φ : ContinuousMultilinearMap ℝ (fun _ : Fin k => ℝ × E) ℝ →L[ℝ]
-            ContinuousMultilinearMap ℝ (fun _ : Fin k => E) ℝ :=
-      ContinuousMultilinearMap.compContinuousLinearMapL
-        (fun _ : Fin k => ContinuousLinearMap.inr ℝ ℝ E) with hΦ
-    apply (Φ.continuous.comp_continuousOn h_joint_cts).congr
-    rintro ⟨t, y⟩ hq
-    obtain ⟨ht, hy⟩ := hq
-    simp only [Function.comp, hΦ]
-    rw [ContinuousMultilinearMap.compContinuousLinearMapL_apply,
-        ← iteratedFDerivWithin_of_isOpen k hV hy]
-    exact hspatial_within_eq_joint t ht hT_pos y hy
+      (Set.Icc 0 T ×ˢ V) :=
+  DifferentialGeometry.Analysis.IteratedDerivative.continuousOn_iteratedFDeriv_spatial_Icc hV hG k
+
 
 omit [NeZero (Module.finrank ℝ E)] [CompactSpace M] [BoundarylessManifold I M] [I.Boundaryless]
     [T2Space M] [SigmaCompactSpace M] in
@@ -248,19 +178,9 @@ private lemma jointGramDet_contDiffOn
         (DifferentialGeometry.Tensor.Coordinates.chartGramMatrix (I := I) (g_DT q.1) α
           ((extChartAt I α).symm q.2)).det)
       (Set.Icc 0 T ×ˢ interior (extChartAt I α).target) := by
-  classical
-  have hexp : (fun q : ℝ × E =>
-        (DifferentialGeometry.Tensor.Coordinates.chartGramMatrix (I := I) (g_DT q.1) α
-          ((extChartAt I α).symm q.2)).det) =
-      fun q => ∑ σ : Equiv.Perm (Fin (Module.finrank ℝ E)),
-        (Equiv.Perm.sign σ : ℝ) *
-          ∏ k, DifferentialGeometry.Tensor.Coordinates.chartGramMatrix (I := I) (g_DT q.1) α
-            ((extChartAt I α).symm q.2) (σ k) k := by
-    funext q; rw [Matrix.det_apply]; simp [Units.smul_def]
-  rw [hexp]
-  exact ContDiffOn.sum (fun σ _ =>
-    contDiffOn_const.mul
-      (contDiffOn_prod (fun k _ => jointGramEntry_euclidean_contDiffOn T g_DT hJ α (σ k) k)))
+  exact contDiffOn_chartGramDet_of_chartGram (g := g_DT) (S := Set.Icc 0 T) (α := α)
+    (fun i j => jointGramEntry_euclidean_contDiffOn T g_DT hJ α i j)
+
 
 omit [NeZero (Module.finrank ℝ E)] [CompactSpace M] [BoundarylessManifold I M] [I.Boundaryless]
     [T2Space M] [SigmaCompactSpace M] in
@@ -273,40 +193,9 @@ private lemma jointGramAdjugate_contDiffOn
         (DifferentialGeometry.Tensor.Coordinates.chartGramMatrix (I := I) (g_DT q.1) α
           ((extChartAt I α).symm q.2)).adjugate a b)
       (Set.Icc 0 T ×ˢ interior (extChartAt I α).target) := by
-  classical
-  have hexp : (fun q : ℝ × E =>
-        (DifferentialGeometry.Tensor.Coordinates.chartGramMatrix (I := I) (g_DT q.1) α
-          ((extChartAt I α).symm q.2)).adjugate a b) =
-      fun q => ((DifferentialGeometry.Tensor.Coordinates.chartGramMatrix (I := I) (g_DT q.1) α
-          ((extChartAt I α).symm q.2)).updateRow b (Pi.single a (1 : ℝ))).det := by
-    funext q; exact Matrix.adjugate_apply _ _ _
-  rw [hexp]
-  have hexp2 : (fun q : ℝ × E =>
-      ((DifferentialGeometry.Tensor.Coordinates.chartGramMatrix (I := I) (g_DT q.1) α
-          ((extChartAt I α).symm q.2)).updateRow b (Pi.single a (1 : ℝ))).det) =
-      fun q => ∑ σ : Equiv.Perm (Fin (Module.finrank ℝ E)),
-        (Equiv.Perm.sign σ : ℝ) *
-          ∏ k, (DifferentialGeometry.Tensor.Coordinates.chartGramMatrix (I := I) (g_DT q.1) α
-              ((extChartAt I α).symm q.2)).updateRow b (Pi.single a (1 : ℝ)) (σ k) k := by
-    funext q; rw [Matrix.det_apply]; simp [Units.smul_def]
-  rw [hexp2]
-  refine ContDiffOn.sum (fun σ _ => contDiffOn_const.mul (contDiffOn_prod (fun k _ => ?_)))
-  by_cases hσk : σ k = b
-  · have heq : (fun q : ℝ × E =>
-            (DifferentialGeometry.Tensor.Coordinates.chartGramMatrix (I := I) (g_DT q.1) α
-                ((extChartAt I α).symm q.2)).updateRow b
-                (Pi.single a (1 : ℝ)) (σ k) k) =
-          fun _ => (Pi.single (M := fun _ : Fin (Module.finrank ℝ E) => ℝ) a 1) k := by
-        funext q; rw [hσk, Matrix.updateRow_self]
-    rw [heq]; exact contDiffOn_const
-  · have heq : (fun q : ℝ × E =>
-            (DifferentialGeometry.Tensor.Coordinates.chartGramMatrix (I := I) (g_DT q.1) α
-                ((extChartAt I α).symm q.2)).updateRow b
-                (Pi.single a (1 : ℝ)) (σ k) k) =
-          fun q => DifferentialGeometry.Tensor.Coordinates.chartGramMatrix (I := I) (g_DT q.1) α
-            ((extChartAt I α).symm q.2) (σ k) k := by
-        funext q; rw [Matrix.updateRow_ne hσk]
-    rw [heq]; exact jointGramEntry_euclidean_contDiffOn T g_DT hJ α (σ k) k
+  exact contDiffOn_chartGramAdjugate_of_chartGram (g := g_DT) (S := Set.Icc 0 T) (α := α)
+    (fun i j => jointGramEntry_euclidean_contDiffOn T g_DT hJ α i j) a b
+
 
 omit [NeZero (Module.finrank ℝ E)] [CompactSpace M] [BoundarylessManifold I M] [I.Boundaryless]
     [T2Space M] [SigmaCompactSpace M] in
@@ -364,26 +253,9 @@ private lemma invGramOnE_joint_contDiffOn
     ContDiffOn ℝ ∞ (fun q : ℝ × E =>
       DifferentialGeometry.Geometry.Operator.chartInvGramOnE (I := I) (g_DT q.1) α a b q.2)
       (Set.Icc 0 T ×ˢ interior (extChartAt I α).target) := by
-  classical
-  set V := interior ((extChartAt I α).target : Set E) with hV_def
-  set S := Set.Icc (0 : ℝ) T ×ˢ V with hS_def
-  have hcongr : ∀ q ∈ S,
-      DifferentialGeometry.Geometry.Operator.chartInvGramOnE (I := I) (g_DT q.1) α a b q.2 =
-        ((DifferentialGeometry.Tensor.Coordinates.chartGramMatrix (I := I) (g_DT q.1) α
-            ((extChartAt I α).symm q.2)).det)⁻¹ *
-          (DifferentialGeometry.Tensor.Coordinates.chartGramMatrix (I := I) (g_DT q.1) α
-            ((extChartAt I α).symm q.2)).adjugate a b := by
-    rintro ⟨t, y⟩ ⟨_, hy⟩
-    rw [DifferentialGeometry.Geometry.Operator.chartInvGramOnE_def, chartInvGramMatrix]
-    rw [Matrix.inv_def, Matrix.smul_apply, smul_eq_mul, Ring.inverse_eq_inv]
-  refine ContDiffOn.congr ?_ hcongr
-  have hdet_smooth := jointGramDet_contDiffOn T g_DT hJ α
-  have hdet_ne : ∀ q ∈ S, (DifferentialGeometry.Tensor.Coordinates.chartGramMatrix (I := I) (g_DT q.1) α
-      ((extChartAt I α).symm q.2)).det ≠ 0 := by
-    rintro ⟨t, y⟩ ⟨_, hy⟩
-    exact ne_of_gt (DifferentialGeometry.Tensor.Coordinates.chartGramMatrix_det_pos (I := I) (g_DT t) α
-      (symm_mem_baseSet_of_mem_interior_target α hy))
-  exact (hdet_smooth.inv hdet_ne).mul (jointGramAdjugate_contDiffOn T g_DT hJ α a b)
+  exact contDiffOn_chartInvGramOnE_of_chartGram (g := g_DT) (S := Set.Icc 0 T) (α := α)
+    (fun i j => jointGramEntry_euclidean_contDiffOn T g_DT hJ α i j) a b
+
 
 omit [NeZero (Module.finrank ℝ E)] [CompactSpace M] [BoundarylessManifold I M] [I.Boundaryless]
     [T2Space M] [SigmaCompactSpace M] in
@@ -394,26 +266,9 @@ private lemma jointChristoffel_contDiffOn
     ContDiffOn ℝ ∞
       (fun q : ℝ × E => chartChristoffel (I := I) (g_DT q.1) α i j k q.2)
       (Set.Icc 0 T ×ˢ interior (extChartAt I α).target) := by
-  classical
-  have hexp : (fun q : ℝ × E => chartChristoffel (I := I) (g_DT q.1) α i j k q.2) =
-      fun q : ℝ × E => (1 / 2 : ℝ) * ∑ l : Fin (Module.finrank ℝ E),
-        DifferentialGeometry.Geometry.Operator.chartInvGramOnE (I := I) (g_DT q.1) α k l q.2 *
-          (DifferentialGeometry.Tensor.Coordinates.partialDeriv (E := E) i
-              (DifferentialGeometry.Geometry.Operator.chartGramOnE (I := I) (g_DT q.1) α l j) q.2 +
-           DifferentialGeometry.Tensor.Coordinates.partialDeriv (E := E) j
-              (DifferentialGeometry.Geometry.Operator.chartGramOnE (I := I) (g_DT q.1) α l i) q.2 -
-           DifferentialGeometry.Tensor.Coordinates.partialDeriv (E := E) l
-              (DifferentialGeometry.Geometry.Operator.chartGramOnE (I := I)
-                (g_DT q.1) α i j) q.2) := by
-    funext q
-    rw [chartChristoffel_def]
-    simp only [DifferentialGeometry.Geometry.Operator.chartInvGramOnE_def]
-  rw [hexp]
-  refine contDiffOn_const.mul (ContDiffOn.sum (fun l _ => ?_))
-  refine (invGramOnE_joint_contDiffOn T g_DT hJ α k l).mul ?_
-  refine ((gramOnE_partialDeriv_joint_contDiffOn T g_DT hJ α i l j).add
-    (gramOnE_partialDeriv_joint_contDiffOn T g_DT hJ α j l i)).sub
-    (gramOnE_partialDeriv_joint_contDiffOn T g_DT hJ α l i j)
+  exact contDiffOn_chartChristoffel_of_chartGram (g := g_DT) (S := Set.Icc 0 T) (α := α)
+    (fun i j => jointGramEntry_euclidean_contDiffOn T g_DT hJ α i j) i j k
+
 
 omit [NeZero (Module.finrank ℝ E)] [CompactSpace M] [BoundarylessManifold I M] [I.Boundaryless]
     [T2Space M] [SigmaCompactSpace M] in
@@ -691,28 +546,9 @@ private lemma jointChartRiemann_contDiffOn
       (fun q : ℝ × E =>
         DifferentialGeometry.Geometry.Curvature.chartRiemannTensor (I := I) (g_DT q.1) α i j k l q.2)
       (Set.Icc 0 T ×ˢ interior (extChartAt I α).target) := by
-  classical
-  have hexp : (fun q : ℝ × E =>
-        DifferentialGeometry.Geometry.Curvature.chartRiemannTensor (I := I) (g_DT q.1) α i j k l q.2) =
-      fun q : ℝ × E =>
-        DifferentialGeometry.Tensor.Coordinates.partialDeriv (E := E) j
-          (chartChristoffel (I := I) (g_DT q.1) α i k l) q.2 -
-        DifferentialGeometry.Tensor.Coordinates.partialDeriv (E := E) k
-          (chartChristoffel (I := I) (g_DT q.1) α i j l) q.2 +
-        (∑ m : Fin (Module.finrank ℝ E),
-          (chartChristoffel (I := I) (g_DT q.1) α j m l q.2 *
-              chartChristoffel (I := I) (g_DT q.1) α i k m q.2 -
-            chartChristoffel (I := I) (g_DT q.1) α k m l q.2 *
-              chartChristoffel (I := I) (g_DT q.1) α i j m q.2)) := by
-    funext q; rw [DifferentialGeometry.Geometry.Curvature.chartRiemannTensor_def]
-  rw [hexp]
-  refine ((jointChartChristoffel_partialDeriv_contDiffOn T g_DT hJ α j i k l).sub
-    (jointChartChristoffel_partialDeriv_contDiffOn T g_DT hJ α k i j l)).add ?_
-  refine ContDiffOn.sum (fun m _ => ?_)
-  exact ((jointChristoffel_contDiffOn T g_DT hJ α j m l).mul
-      (jointChristoffel_contDiffOn T g_DT hJ α i k m)).sub
-    ((jointChristoffel_contDiffOn T g_DT hJ α k m l).mul
-      (jointChristoffel_contDiffOn T g_DT hJ α i j m))
+  exact contDiffOn_chartRiemannTensor_of_chartGram (g := g_DT) (S := Set.Icc 0 T) (α := α)
+    (fun i j => jointGramEntry_euclidean_contDiffOn T g_DT hJ α i j) i j k l
+
 
 omit [NeZero (Module.finrank ℝ E)] [CompactSpace M] [BoundarylessManifold I M] [I.Boundaryless]
     [T2Space M] [SigmaCompactSpace M] in
@@ -724,14 +560,9 @@ private lemma jointChartRicci_contDiffOn
       (fun q : ℝ × E =>
         DifferentialGeometry.Geometry.Curvature.chartRicciTensor (I := I) (g_DT q.1) α i k q.2)
       (Set.Icc 0 T ×ˢ interior (extChartAt I α).target) := by
-  classical
-  have hexp : (fun q : ℝ × E =>
-        DifferentialGeometry.Geometry.Curvature.chartRicciTensor (I := I) (g_DT q.1) α i k q.2) =
-      fun q : ℝ × E => ∑ j : Fin (Module.finrank ℝ E),
-        DifferentialGeometry.Geometry.Curvature.chartRiemannTensor (I := I) (g_DT q.1) α i j k j q.2 := by
-    funext q; rw [DifferentialGeometry.Geometry.Curvature.chartRicciTensor_def]
-  rw [hexp]
-  exact ContDiffOn.sum (fun j _ => jointChartRiemann_contDiffOn T g_DT hJ α i j k j)
+  exact contDiffOn_chartRicciTensor_of_chartGram (g := g_DT) (S := Set.Icc 0 T) (α := α)
+    (fun i j => jointGramEntry_euclidean_contDiffOn T g_DT hJ α i j) i k
+
 
 omit [NeZero (Module.finrank ℝ E)] [CompactSpace M] [BoundarylessManifold I M] [I.Boundaryless]
     [T2Space M] [SigmaCompactSpace M] in
@@ -761,6 +592,18 @@ private lemma jointChartDeTurckVFComp_partialDeriv_contDiffOn
     (fun q : ℝ × E => DeTurckLinearization.chartDeTurckVFComp (I := I) (g_DT q.1) g_bg α k q.2)
     T (interior (extChartAt I α).target) isOpen_interior hbase m).congr
     (fun ⟨t, y⟩ _ => rfl)
+
+omit [NeZero (Module.finrank ℝ E)] [CompactSpace M] [BoundarylessManifold I M] [I.Boundaryless]
+    [T2Space M] [SigmaCompactSpace M] in
+private lemma jointChartGramOnE_partialDeriv_contDiffOn
+    (T : ℝ) (g_DT : ℝ → SmoothRiemannianMetric I M)
+    (hJ : JointChartGramSmooth (I := I) T g_DT) (α : M)
+    (m i j : Fin (Module.finrank ℝ E)) :
+    ContDiffOn ℝ ∞ (fun q : ℝ × E =>
+      DifferentialGeometry.Tensor.Coordinates.partialDeriv (E := E) m
+        (DifferentialGeometry.Geometry.Operator.chartGramOnE (I := I) (g_DT q.1) α i j) q.2)
+      (Set.Icc 0 T ×ˢ interior (extChartAt I α).target) :=
+  gramOnE_partialDeriv_joint_contDiffOn T g_DT hJ α m i j
 
 omit [NeZero (Module.finrank ℝ E)] [CompactSpace M] [BoundarylessManifold I M] [I.Boundaryless]
     [T2Space M] [SigmaCompactSpace M] in
@@ -798,7 +641,7 @@ private lemma jointChartLieDeTurckComp_contDiffOn
   refine ((ContDiffOn.sum (fun k _ => ?_)).add (ContDiffOn.sum (fun k _ => ?_))).add
     (ContDiffOn.sum (fun k _ => ?_))
   · exact (jointDeTurckVFComp_contDiffOn g_bg T g_DT hJ α k).mul
-      (gramOnE_partialDeriv_joint_contDiffOn T g_DT hJ α k i j)
+      (jointChartGramOnE_partialDeriv_contDiffOn T g_DT hJ α k i j)
   · exact (jointChartGramOnE_contDiffOn T g_DT hJ α k j).mul
       (jointChartDeTurckVFComp_partialDeriv_contDiffOn g_bg T g_DT hJ α i k)
   · exact (jointChartGramOnE_contDiffOn T g_DT hJ α i k).mul

@@ -29,7 +29,12 @@ theorem diskEDist_scaleMetric (c : ℝ) (hc : 0 < c)
       ENNReal.ofReal (Real.sqrt c) * diskEDist g q z w := by
   have h0 : ENNReal.ofReal (Real.sqrt c) ≠ 0 := by
     simpa using Real.sqrt_pos.mpr hc
-  unfold diskEDist
+  change DifferentialGeometry.Geometry.chainEDist (Metric.ball (0 : ℂ) 1)
+      (diskSegLength (scaleMetric c hc g) q) z w =
+    ENNReal.ofReal (Real.sqrt c) *
+      DifferentialGeometry.Geometry.chainEDist (Metric.ball (0 : ℂ) 1)
+        (diskSegLength g q) z w
+  unfold DifferentialGeometry.Geometry.chainEDist
   simp_rw [diskSegLength_scaleMetric, ← Finset.mul_sum,
     ENNReal.mul_iInf_of_ne h0 ENNReal.ofReal_ne_top]
 

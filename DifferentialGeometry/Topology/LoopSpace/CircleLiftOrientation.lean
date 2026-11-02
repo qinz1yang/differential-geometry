@@ -208,7 +208,7 @@ theorem image_coe_Icc_zero_half_eq_of_hasIncreasingCircleLift {ψ : loopCircle �
       linarith [hs.2]
     exact ⟨((t : ℝ) : loopCircle), ⟨t, htmem, rfl⟩, by rw [← hFl t, hFt]⟩
 
-theorem HasIncreasingCircleLift.congr {ψ χ : loopCircle → loopCircle}
+protected theorem HasIncreasingCircleLift.congr {ψ χ : loopCircle → loopCircle}
     (h : HasIncreasingCircleLift ψ) (hc : ∀ theta, χ theta = ψ theta) :
     HasIncreasingCircleLift χ := by
   obtain ⟨F, hFm, hFp, hFl⟩ := h

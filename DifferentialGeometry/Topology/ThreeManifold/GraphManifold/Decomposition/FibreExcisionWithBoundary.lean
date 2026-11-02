@@ -2,6 +2,7 @@ import DifferentialGeometry.Topology.Manifold.HalfSpaceCenteredChart
 import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition.SphereCapCoordinates
 import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.CarrierSurgeryAtlas
 import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.PlanarModels
+import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.Topology.Manifold.TubeExcision
 
 set_option autoImplicit false
 
@@ -35,60 +36,8 @@ theorem isImmersionAtOfComplement_of_comp_partialDiffeomorph
     (hθ : ∀ y, J (θ y) = L (I y)) {p : M} (hp : p ∈ e.source)
     (h : IsImmersionAtOfComplement PUnit.{1} I Z ∞ (f ∘ e) p) :
     IsImmersionAtOfComplement PUnit.{1} J Z ∞ f (e p) := by
-  let α := (e.symm.toOpenPartialHomeomorph.trans h.domChart).trans
-    θ.toHomeomorph.toOpenPartialHomeomorph
-  have hαsource : α.source = e.target ∩ e.symm ⁻¹' h.domChart.source := by
-    simp [α]
-  have hαmax : α ∈ IsManifold.maximalAtlas J ∞ P := by
-    apply α.mem_maximalAtlas_of_contMDiffOn
-    · change ContMDiffOn J J ∞ (θ ∘ h.domChart ∘ e.symm) α.source
-      rw [hαsource]
-      exact θ.contMDiff.comp_contMDiffOn
-        ((contMDiffOn_of_mem_maximalAtlas h.domChart_mem_maximalAtlas).comp
-          (e.symm.contMDiffOn.mono inter_subset_left) inter_subset_right)
-    · change ContMDiffOn J J ∞ (e ∘ h.domChart.symm ∘ θ.symm) α.target
-      have ht : α.target = θ.symm ⁻¹'
-          (h.domChart.target ∩ h.domChart.symm ⁻¹' e.source) := by simp [α]
-      rw [ht]
-      exact (e.contMDiffOn.comp
-        ((contMDiffOn_symm_of_mem_maximalAtlas h.domChart_mem_maximalAtlas).mono
-          inter_subset_left) inter_subset_right).comp θ.symm.contMDiff.contMDiffOn
-            (fun y hy => hy)
-  have hleft : e.symm.toPartialEquiv (e.toPartialEquiv p) = p := e.left_inv hp
-  have hxα : e p ∈ α.source := by
-    rw [hαsource]
-    refine ⟨e.map_source hp, ?_⟩
-    change e.symm (e p) ∈ h.domChart.source
-    rw [hleft]
-    exact h.mem_domChart_source
-  refine IsImmersionAtOfComplement.mk_of_continuousAt (hf (e p)).continuousAt
-    (((L.symm).prodCongr (ContinuousLinearEquiv.refl ℝ PUnit.{1})).trans h.equiv)
-    α h.codChart hxα h.mem_codChart_source hαmax h.codChart_mem_maximalAtlas ?_
-  intro v hv
-  have hy := (α.extend J).map_target hv
-  rw [OpenPartialHomeomorph.extend_source, hαsource] at hy
-  let y := (α.extend J).symm v
-  have hye : y ∈ e.target := hy.1
-  have hym : e.symm y ∈ h.domChart.source := hy.2
-  have hvα : (α.extend J) y = v := (α.extend J).right_inv hv
-  have hvL : (h.domChart.extend I) (e.symm y) = L.symm v := by
-    apply L.injective
-    rw [ContinuousLinearEquiv.apply_symm_apply]
-    exact (hθ (h.domChart (e.symm y))).symm.trans hvα
-  have hvt : L.symm v ∈ (h.domChart.extend I).target := by
-    rw [← hvL]
-    exact (h.domChart.extend I).map_source
-      (by rwa [OpenPartialHomeomorph.extend_source])
-  have hinv : (h.domChart.extend I).symm (L.symm v) = e.symm y := by
-    rw [← hvL]
-    exact (h.domChart.extend I).left_inv
-      (by rwa [OpenPartialHomeomorph.extend_source])
-  have hright : e.toPartialEquiv (e.symm.toPartialEquiv y) = y := e.right_inv hye
-  have hw := h.writtenInCharts hvt
-  change (h.codChart.extend Z) (f (e ((h.domChart.extend I).symm (L.symm v)))) =
-    h.equiv (L.symm v, 0) at hw
-  rw [hinv, hright] at hw
-  exact hw
+  exact DifferentialGeometry.Geometry.Manifold.is_immersion_at_of_comp_partial_diffeomorph
+    e f hf θ L hθ hp h
 
 end Parameter
 
@@ -1124,24 +1073,7 @@ theorem exists_fibreExcisionWithBoundary
       O.source = (φ '' {p : PlaneLift.{u} × Circle | ‖p.1.down‖ ≤ 1})ᶜ ∧
       (∀ x, x ∈ O.source → ι (O x) = x) ∧
       O.target = ι ⁻¹' (φ '' {p : PlaneLift.{u} × Circle | ‖p.1.down‖ ≤ 1})ᶜ := by
-  let := boundedExcisionCharts C φ hφ
-  have := boundedExcisionSmooth C φ hφ
-  let K := fibreExcisionBoundaryCarrier C φ hφ
-  let ι := fibreExcisionBoundaryInclusion C φ hφ
-  let Γ := fibreExcisionBoundaryCollar C φ hφ
-  let O := fibreExcisionBoundaryRetained C φ hφ
-  refine ⟨K, ι, Γ, O, rfl, fibreExcisionBoundaryInclusion_smoothEmbedding C φ hφ,
-    Subtype.range_coe, boundedExcisionVal_mfderiv C φ hφ, ?_,
-    fibreExcisionBoundaryCollar_source C φ hφ, fibreExcisionBoundaryCollar_zero C φ hφ,
-    fibreExcisionBoundaryCollar_inclusion C φ hφ,
-    fibreExcisionBoundaryInclusion_boundary C φ hφ,
-    fibreExcisionBoundary_old_disjoint C φ hφ, rfl,
-    fibreExcisionBoundaryRetained_inclusion C φ hφ, rfl⟩
-  intro x
-  refine ⟨differentialEquivOfBijective (𝓡∂ 3) C.model Subtype.val
-    (boundedExcisionVal_mfderiv C φ hφ) x, rfl, ?_⟩
-  exact orientation_map_manifoldOrientationPullback (𝓡∂ 3) C.model (by simp)
-    Subtype.val (boundedExcisionVal_smooth C φ hφ) (boundedExcisionVal_mfderiv C φ hφ)
-    C.orientation x
+  exact DifferentialGeometry.Topology.exists_compact_manifold_with_boundary_compl_image_tube_of_boundary
+    C φ hφ
 
 end DifferentialGeometry.Topology.ThreeManifold.GraphManifold.CircleFibration

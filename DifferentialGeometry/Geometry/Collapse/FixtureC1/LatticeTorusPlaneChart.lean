@@ -1,4 +1,5 @@
 import DifferentialGeometry.Geometry.Collapse.FixtureC1.LatticeTorusMetric
+import DifferentialGeometry.Geometry.Metric.FlatTorus.Net
 
 set_option autoImplicit false
 
@@ -23,17 +24,17 @@ def planeL : E3 →L[ℝ] ℝ² :=
       map_add' := fun x y => by ext i; simp
       map_smul' := fun c x => by ext i; simp }
 
+private theorem planeL_eq_general : planeL = DifferentialGeometry.FlatTorus.planeL := rfl
+
 @[simp] theorem planeL_apply (x : E3) (i : Fin 2) :
-    planeL x i = x (Fin.castSucc i) := rfl
+    planeL x i = x (Fin.castSucc i) := by
+  simpa only [planeL_eq_general] using DifferentialGeometry.FlatTorus.planeL_apply x i
 
 theorem norm_sq_planeL (x : E3) : ‖x‖ ^ 2 = ‖planeL x‖ ^ 2 + (x 2) ^ 2 := by
-  rw [EuclideanSpace.norm_sq_eq, EuclideanSpace.norm_sq_eq]
-  simp [Fin.sum_univ_three, Fin.sum_univ_two]
+  simpa only [planeL_eq_general] using DifferentialGeometry.FlatTorus.norm_sq_planeL x
 
 theorem norm_planeL_le (x : E3) : ‖planeL x‖ ≤ ‖x‖ := by
-  refine abs_le_of_sq_le_sq' ?_ (norm_nonneg _) |>.2
-  rw [norm_sq_planeL x]
-  nlinarith [sq_nonneg (x 2)]
+  simpa only [planeL_eq_general] using DifferentialGeometry.FlatTorus.norm_planeL_le x
 
 theorem norm_le_norm_planeL_add (x : E3) : ‖x‖ ≤ ‖planeL x‖ + |x 2| := by
   refine abs_le_of_sq_le_sq' ?_ (by positivity) |>.2

@@ -3,6 +3,7 @@ import Mathlib.Topology.Sheaves.LocalPredicate
 import Mathlib.Topology.Homotopy.Lifting
 import DifferentialGeometry.Geometry.Bundle.TangentSpace
 import DifferentialGeometry.Geometry.DifferentialForm.Poincare
+import DifferentialGeometry.Geometry.Coordinates.Calculus.FixedBaseDerivative
 
 set_option autoImplicit false
 
@@ -27,73 +28,40 @@ private theorem eventuallyEq_const_of_mvfderiv_eq_zero
     (hdf : ∀ y ∈ U, ∀ v : TangentSpace I y,
       mvfderiv (I := I) f y v = 0) :
     f =ᶠ[𝓝 x] fun _ => f x := by
-  let z0 : E := extChartAt I x x
-  have htarget : (extChartAt I x).target ∈ 𝓝 z0 :=
-    (isOpen_extChartAt_target x).mem_nhds (mem_extChartAt_target x)
-  have hUcoord : (extChartAt I x).symm ⁻¹' U ∈ 𝓝 z0 := by
-    apply (continuousAt_extChartAt_symm x).preimage_mem_nhds
-    simpa only [z0, (extChartAt I x).left_inv (mem_extChartAt_source x)] using
-      hU.mem_nhds hxU
-  obtain ⟨r, hr, hball⟩ := Metric.mem_nhds_iff.mp (inter_mem htarget hUcoord)
-  let B : Set E := Metric.ball z0 r
-  let q : E → ℝ := f ∘ (extChartAt I x).symm
-  have hBtarget : B ⊆ (extChartAt I x).target := fun z hz =>
-    (hball (by simpa only [B] using hz)).1
-  have hBU : ∀ z ∈ B, (extChartAt I x).symm z ∈ U := fun z hz =>
-    (hball (by simpa only [B] using hz)).2
-  have hqdiff : DifferentiableOn ℝ q B := by
-    intro z hz
-    let y := (extChartAt I x).symm z
-    have hytarget : z ∈ (extChartAt I x).target := hBtarget hz
-    have hyU : y ∈ U := hBU z hz
-    have hsymm : MDifferentiableAt 𝓘(ℝ, E) I (extChartAt I x).symm z :=
-      (mdifferentiableWithinAt_extChartAt_symm hytarget).mdifferentiableAt
-        (by simp [I.range_eq_univ])
-    have hfAt : MDifferentiableAt I 𝓘(ℝ, ℝ) f y :=
-      ((hf y hyU).contMDiffAt (hU.mem_nhds hyU)).mdifferentiableAt (by simp)
-    have hqAt : MDifferentiableAt 𝓘(ℝ, E) 𝓘(ℝ, ℝ) q z :=
-      hfAt.comp z hsymm
-    exact hqAt.differentiableAt.differentiableWithinAt
-  have hqderiv : ∀ z ∈ B, fderiv ℝ q z = 0 := by
-    intro z hz
-    let y := (extChartAt I x).symm z
-    have hytarget : z ∈ (extChartAt I x).target := hBtarget hz
-    have hyU : y ∈ U := hBU z hz
-    have hsymm : MDifferentiableAt 𝓘(ℝ, E) I (extChartAt I x).symm z :=
-      (mdifferentiableWithinAt_extChartAt_symm hytarget).mdifferentiableAt
-        (by simp [I.range_eq_univ])
-    have hfAt : MDifferentiableAt I 𝓘(ℝ, ℝ) f y :=
-      ((hf y hyU).contMDiffAt (hU.mem_nhds hyU)).mdifferentiableAt (by simp)
-    apply ContinuousLinearMap.ext
-    intro w
-    let v : TangentSpace 𝓘(ℝ, E) z :=
-      (tangentSpaceModelContinuousLinearEquiv (I := 𝓘(ℝ, E)) z).symm w
-    have hchain := mvfderiv_comp_apply z hfAt hsymm v
-    have hzero := hdf y hyU
-      (mfderiv 𝓘(ℝ, E) I (extChartAt I x).symm z v)
-    rw [hzero] at hchain
-    have hmodel := mvfderiv_model_apply_eq_fderiv (f := q) v
-    rw [hchain] at hmodel
-    have hv : tangentSpaceModelContinuousLinearEquiv (I := 𝓘(ℝ, E)) z v = w :=
-      ContinuousLinearEquiv.apply_symm_apply _ w
-    rw [hv] at hmodel
-    change fderiv ℝ q z w = 0
-    exact hmodel.symm
-  have hconst : ∀ z ∈ B, q z = q z0 := by
-    intro z hz
-    exact (convex_ball z0 r).is_const_of_fderivWithin_eq_zero hqdiff
-      (fun y hy => by
-        rw [fderivWithin_of_isOpen Metric.isOpen_ball hy, hqderiv y hy]) hz
-      (Metric.mem_ball_self hr)
-  have hpre : (extChartAt I x).source ∩ (extChartAt I x) ⁻¹' B ∈ 𝓝 x :=
-    (isOpen_extChartAt_preimage' x Metric.isOpen_ball).mem_nhds
-      ⟨mem_extChartAt_source x, Metric.mem_ball_self hr⟩
-  filter_upwards [hpre] with y hy
-  have hyright : (extChartAt I x).symm (extChartAt I x y) = y :=
-    (extChartAt I x).left_inv hy.1
-  have hxright : (extChartAt I x).symm z0 = x :=
-    (extChartAt I x).left_inv (mem_extChartAt_source x)
-  simpa only [q, Function.comp_apply, hyright, hxright] using hconst _ hy.2
+  let Uo : TopologicalSpace.Opens M := ⟨U, hU⟩
+  let g : Uo → ℝ := fun y => f y
+  have hfAt : ∀ y : Uo, ContMDiffAt I 𝓘(ℝ, ℝ) ∞ f y := fun y =>
+    (hf y y.2).contMDiffAt (hU.mem_nhds y.2)
+  have hg_smooth : ContMDiff I 𝓘(ℝ, ℝ) ∞ g := by
+    intro y
+    rw [contMDiffAt_subtype_iff (U := Uo) (f := f)]
+    exact hfAt y
+  have hg_diff : MDifferentiable I 𝓘(ℝ, ℝ) g :=
+    hg_smooth.mdifferentiable (by simp)
+  have hf_mfderiv : ∀ y : Uo, mfderiv I 𝓘(ℝ, ℝ) f y = 0 := by
+    intro y
+    ext v
+    have hv := hdf y y.2 v
+    rw [mvfderiv_real_eq_mfderiv] at hv
+    exact (NormedSpace.fromTangentSpace (f y)).injective (by simpa using hv)
+  have hg_zero : ∀ y : Uo, mfderiv I 𝓘(ℝ, ℝ) g y = 0 := by
+    intro y
+    have hfAt' : MDifferentiableAt I 𝓘(ℝ, ℝ) f y :=
+      (hfAt y).mdifferentiableAt (by simp)
+    have hval : MDifferentiableAt I I (Subtype.val : Uo → M) y :=
+      (contMDiff_subtype_val (I := I) (U := Uo) (n := ∞)).mdifferentiableAt (by simp)
+    change mfderiv I 𝓘(ℝ, ℝ) (f ∘ Subtype.val) y = 0
+    rw [mfderiv_comp (x := y) hfAt' hval]
+    rw [hf_mfderiv y]
+    simp
+  have hg_local : IsLocallyConstant g :=
+    isLocallyConstant_of_mfderiv_eq_zero (I := I) (M := Uo) hg_diff hg_zero
+  have heq : g =ᶠ[𝓝 (⟨x, hxU⟩ : Uo)] fun _ => f x :=
+    IsLocallyConstant.iff_eventually_eq g |>.1 hg_local (⟨x, hxU⟩ : Uo)
+  have heqU : ∀ᶠ y : Uo in 𝓝 (⟨x, hxU⟩ : Uo), f y = f x := heq
+  rw [nhds_subtype_eq_comap, eventually_comap] at heqU
+  filter_upwards [heqU, hU.mem_nhds hxU] with y hy hyU
+  exact hy ⟨y, hyU⟩ rfl
 
 private def potentialPrelocal (alpha : DifferentialForm I M 1) :
     TopCat.PrelocalPredicate (X := TopCat.of M) (fun _ => ULift.{uM} ℝ) where

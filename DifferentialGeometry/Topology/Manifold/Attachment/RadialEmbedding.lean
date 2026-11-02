@@ -1,6 +1,7 @@
 import DifferentialGeometry.Geometry.Metric.PolarCoordinates
 import DifferentialGeometry.Topology.Manifold.Attachment.RadialCap
 import DifferentialGeometry.Topology.Manifold.HalfClosedInterval
+import DifferentialGeometry.Topology.Attachment.RadialCap
 
 set_option autoImplicit false
 noncomputable section
@@ -45,7 +46,9 @@ theorem range_retainedRadialMap {L B : ℝ} (hL : 0 < L) :
     rw [retainedRadialMap_norm hL q]
     linarith [q.2.property.1]
   · intro hx
-    obtain ⟨q, hq⟩ := (retainedCylinderHomeomorphShell (B := B) hL).surjective ⟨x, hx⟩
+    obtain ⟨q, hq⟩ :=
+      (DifferentialGeometry.Topology.Attachment.retainedCylinderHomeomorphShell
+        (n := 3) (B := B) hL).surjective ⟨x, hx⟩
     exact ⟨q, congrArg Subtype.val hq⟩
 
 theorem retainedRadialMap_eq_attachment {L B : ℝ} (hL : 0 < L) (hB : 0 < B)

@@ -312,7 +312,7 @@ theorem discTwo_refl_zero (z : ℂ) : σ.discTwo (σ.refl 0 z) = conj (σ.discTw
   σ.coneDisc_vertexTwo_refl_zero z
 
 theorem bridgeZeroC_refl_zero (z : ℂ) : σ.bridgeZeroC (σ.refl 0 z) = conj (σ.bridgeZeroC z) := by
-  have e0 : (σ.refl 0 z).im = z.im := by simp [refl]
+  have e0 : (σ.refl 0 z).im = z.im := by simp [ConeShape.refl]
   have e1 : σ.etaTwoC (σ.refl 0 z) = σ.etaTwoC z := by
     simp only [etaTwoC, coneHeight]
     rw [← discTwo, ← discTwo, σ.discTwo_refl_zero, Complex.norm_conj]

@@ -30,11 +30,11 @@ theorem integral_diffQuot_mul_eq_neg_integral_mul_diffQuot_locally_supported
     continuous_diffQuot_of_continuous (d := d) k (-h) hg_cont
   have h_diffQuot_neg_g_support : HasCompactSupport (diffQuot k (-h) g) :=
     hasCompactSupport_diffQuot_of_hasCompactSupport (d := d) hg_support k (-h)
-  have h_translate_h_f_cont : Continuous (translate k h f) :=
+  have h_translate_h_f_cont : Continuous (Sobolev.translate k h f) :=
     continuous_translate (d := d) k h hf_continuous
-  have h_translate_neg_h_g_cont : Continuous (translate k (-h) g) :=
+  have h_translate_neg_h_g_cont : Continuous (Sobolev.translate k (-h) g) :=
     continuous_translate (d := d) k (-h) hg_cont
-  have h_translate_neg_h_g_support : HasCompactSupport (translate k (-h) g) :=
+  have h_translate_neg_h_g_support : HasCompactSupport (Sobolev.translate k (-h) g) :=
     hasCompactSupport_translate_of_hasCompactSupport (d := d) hg_support k (-h)
   have hfg_int : Integrable (fun x => f x * g x) volume := by
     have hcont : Continuous (fun x : E => f x * g x) := hf_continuous.mul hg_cont
@@ -42,53 +42,53 @@ theorem integral_diffQuot_mul_eq_neg_integral_mul_diffQuot_locally_supported
       hg_support.mul_left
     exact hcont.integrable_of_hasCompactSupport hsupp
   have h_translate_f_g_int :
-      Integrable (fun x => translate k h f x * g x) volume := by
-    have hcont : Continuous (fun x : E => translate k h f x * g x) :=
+      Integrable (fun x => Sobolev.translate k h f x * g x) volume := by
+    have hcont : Continuous (fun x : E => Sobolev.translate k h f x * g x) :=
       h_translate_h_f_cont.mul hg_cont
-    have hsupp : HasCompactSupport (fun x : E => translate k h f x * g x) :=
+    have hsupp : HasCompactSupport (fun x : E => Sobolev.translate k h f x * g x) :=
       hg_support.mul_left
     exact hcont.integrable_of_hasCompactSupport hsupp
   have h_f_translate_g_int :
-      Integrable (fun x => f x * translate k (-h) g x) volume := by
-    have hcont : Continuous (fun x : E => f x * translate k (-h) g x) :=
+      Integrable (fun x => f x * Sobolev.translate k (-h) g x) volume := by
+    have hcont : Continuous (fun x : E => f x * Sobolev.translate k (-h) g x) :=
       hf_continuous.mul h_translate_neg_h_g_cont
-    have hsupp : HasCompactSupport (fun x : E => f x * translate k (-h) g x) :=
+    have hsupp : HasCompactSupport (fun x : E => f x * Sobolev.translate k (-h) g x) :=
       h_translate_neg_h_g_support.mul_left
     exact hcont.integrable_of_hasCompactSupport hsupp
   have hLHS_pointwise : ∀ x : E,
       diffQuot k h f x * g x =
-        (translate k h f x * g x - f x * g x) / h := by
+        (Sobolev.translate k h f x * g x - f x * g x) / h := by
     intro x
     rw [diffQuot_apply_of_ne (d := d) k hh f x]
     change (f (x + h • e) - f x) / h * g x =
-      (translate k h f x * g x - f x * g x) / h
+      (Sobolev.translate k h f x * g x - f x * g x) / h
     change (f (x + h • e) - f x) / h * g x =
       (f (x + h • e) * g x - f x * g x) / h
     rw [div_mul_eq_mul_div, sub_mul]
   have hRHS_pointwise : ∀ x : E,
       f x * diffQuot k (-h) g x =
-        (f x * translate k (-h) g x - f x * g x) / (-h) := by
+        (f x * Sobolev.translate k (-h) g x - f x * g x) / (-h) := by
     intro x
     rw [diffQuot_apply_of_ne (d := d) k hnh g x]
     change f x * ((g (x + (-h) • e) - g x) / (-h)) =
-      (f x * translate k (-h) g x - f x * g x) / (-h)
+      (f x * Sobolev.translate k (-h) g x - f x * g x) / (-h)
     change f x * ((g (x + (-h) • e) - g x) / (-h)) =
       (f x * g (x + (-h) • e) - f x * g x) / (-h)
     rw [mul_div_assoc', mul_sub]
   have hLHS_decomp :
       ∫ x, diffQuot k h f x * g x ∂(volume : Measure E) =
-        ((∫ x, translate k h f x * g x ∂(volume : Measure E)) -
+        ((∫ x, Sobolev.translate k h f x * g x ∂(volume : Measure E)) -
             ∫ x, f x * g x ∂(volume : Measure E)) / h := by
     have heq_fun : (fun x => diffQuot k h f x * g x) =
-        (fun x => (translate k h f x * g x - f x * g x) / h) := by
+        (fun x => (Sobolev.translate k h f x * g x - f x * g x) / h) := by
       ext x; exact hLHS_pointwise x
     rw [heq_fun, integral_div, integral_sub h_translate_f_g_int hfg_int]
   have hRHS_decomp :
       ∫ x, f x * diffQuot k (-h) g x ∂(volume : Measure E) =
-        ((∫ x, f x * translate k (-h) g x ∂(volume : Measure E)) -
+        ((∫ x, f x * Sobolev.translate k (-h) g x ∂(volume : Measure E)) -
             ∫ x, f x * g x ∂(volume : Measure E)) / (-h) := by
     have heq_fun : (fun x => f x * diffQuot k (-h) g x) =
-        (fun x => (f x * translate k (-h) g x - f x * g x) / (-h)) := by
+        (fun x => (f x * Sobolev.translate k (-h) g x - f x * g x) / (-h)) := by
       ext x; exact hRHS_pointwise x
     rw [heq_fun, integral_div, integral_sub h_f_translate_g_int hfg_int]
   have h_subst :
@@ -114,17 +114,17 @@ theorem integral_diffQuot_mul_eq_neg_integral_mul_diffQuot_locally_supported
     refine integral_congr_ae ?_
     filter_upwards with x using hsimp x
   have hLHS_subst :
-      ∫ x, translate k h f x * g x ∂(volume : Measure E) =
-        ∫ x, f x * translate k (-h) g x ∂(volume : Measure E) := by
+      ∫ x, Sobolev.translate k h f x * g x ∂(volume : Measure E) =
+        ∫ x, f x * Sobolev.translate k (-h) g x ∂(volume : Measure E) := by
     have h1 :
-        ∫ x, translate k h f x * g x ∂(volume : Measure E) =
+        ∫ x, Sobolev.translate k h f x * g x ∂(volume : Measure E) =
           ∫ x, f (x + h • e) * g x ∂(volume : Measure E) := by
       refine integral_congr_ae ?_
       filter_upwards with x
       change f (x + h • EuclideanSpace.single k 1) * g x = f (x + h • e) * g x
       rfl
     have h2 :
-        ∫ x, f x * translate k (-h) g x ∂(volume : Measure E) =
+        ∫ x, f x * Sobolev.translate k (-h) g x ∂(volume : Measure E) =
           ∫ x, f x * g (x + (-h) • e) ∂(volume : Measure E) := by
       refine integral_congr_ae ?_
       filter_upwards with x

@@ -1,4 +1,6 @@
 import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition.Models.ExtPortCuspsXPI
+import DifferentialGeometry.Topology.RelativeInterior
+import DifferentialGeometry.Topology.Sublevel
 
 set_option autoImplicit false
 
@@ -93,56 +95,83 @@ theorem exists_scale_below (x : carrierW.Carrier) (hx : 1 / 2 < rad x)
 
 theorem interior_rad_le {c : ℝ} (hc : c < 3) :
     interior {y : carrierW.Carrier | rad y ≤ c} ⊆ {y | rad y < c} := by
-  intro x hx
-  have hxc : rad x ≤ c :=
-    (interior_subset hx : x ∈ {y : carrierW.Carrier | rad y ≤ c})
-  rcases lt_or_eq_of_le hxc with h | h
-  · exact h
-  · exfalso
-    obtain ⟨r, hr1, -, hr3, hr4⟩ :=
-      exists_scale_above x (h ▸ hc) (isOpen_interior.mem_nhds hx) (lt_add_one (rad x))
-    have hy := interior_subset hr4
-    change rad (scalePt x r) ≤ c at hy
-    rw [rad_scalePt_of_mem x (by linarith [(rad_bounds x).1]) hr3] at hy
+  have hfreq : ∀ x, rad x = c → ∃ᶠ y in 𝓝 x, c < rad y := by
+    intro x hx
+    rw [Filter.frequently_iff]
+    intro U hU
+    obtain ⟨r, hrx, -, hrle, hrU⟩ :=
+      exists_scale_above x (hx ▸ hc) hU (b := 3) (hx ▸ hc)
+    refine ⟨scalePt x r, hrU, ?_⟩
+    rw [rad_scalePt_of_mem x (le_of_lt (lt_of_le_of_lt (rad_bounds x).1 hrx)) hrle]
     linarith
+  have hfr := DifferentialGeometry.Topology.frontier_sublevel_eq_level_of_frequently_gt
+    rad continuous_rad c hfreq
+  intro x hx
+  have hxmem : x ∈ {y : carrierW.Carrier | rad y ≤ c} := interior_subset hx
+  have hle : rad x ≤ c := hxmem
+  have hnot : x ∉ frontier {y : carrierW.Carrier | rad y ≤ c} :=
+    Set.disjoint_left.mp disjoint_interior_frontier hx
+  rw [hfr] at hnot
+  exact lt_of_le_of_ne hle hnot
 
 theorem interior_le_rad {c : ℝ} (hc : 1 / 2 < c) :
     interior {y : carrierW.Carrier | c ≤ rad y} ⊆ {y | c < rad y} := by
-  intro x hx
-  have hxc : c ≤ rad x :=
-    (interior_subset hx : x ∈ {y : carrierW.Carrier | c ≤ rad y})
-  rcases lt_or_eq_of_le hxc with h | h
-  · exact h
-  · exfalso
-    obtain ⟨r, -, hr2, hr3, hr4⟩ :=
-      exists_scale_below x (h ▸ hc) (isOpen_interior.mem_nhds hx) (sub_one_lt (rad x))
-    have hy := interior_subset hr4
-    change c ≤ rad (scalePt x r) at hy
-    rw [rad_scalePt_of_mem x hr3 (by linarith [(rad_bounds x).2])] at hy
+  have hfreq : ∀ x, -rad x = -c → ∃ᶠ y in 𝓝 x, -c < -rad y := by
+    intro x hx
+    have hxrad : rad x = c := by linarith
+    rw [Filter.frequently_iff]
+    intro U hU
+    obtain ⟨r, hr1, hr2, hrle, hrU⟩ :=
+      exists_scale_below x (by linarith [hxrad]) hU (a := 1 / 2) (by linarith [hxrad])
+    refine ⟨scalePt x r, hrU, ?_⟩
+    rw [rad_scalePt_of_mem x hrle (by linarith [(rad_bounds x).2])]
     linarith
+  have hfr := DifferentialGeometry.Topology.frontier_sublevel_eq_level_of_frequently_gt
+    (fun y : carrierW.Carrier => -rad y) continuous_rad.neg (-c) hfreq
+  have hset : {y : carrierW.Carrier | -rad y ≤ -c} = {y | c ≤ rad y} := by
+    ext y
+    constructor
+    · intro h
+      change -rad y ≤ -c at h
+      change c ≤ rad y
+      linarith
+    · intro h
+      change c ≤ rad y at h
+      change -rad y ≤ -c
+      linarith
+  have hlev : {y : carrierW.Carrier | -rad y = -c} = {y | rad y = c} := by
+    ext y
+    constructor
+    · intro h
+      change -rad y = -c at h
+      change rad y = c
+      linarith
+    · intro h
+      change rad y = c at h
+      change -rad y = -c
+      linarith
+  rw [hset, hlev] at hfr
+  intro x hx
+  have hxmem : x ∈ {y : carrierW.Carrier | c ≤ rad y} := interior_subset hx
+  have hle : c ≤ rad x := hxmem
+  have hnot : x ∉ frontier {y : carrierW.Carrier | c ≤ rad y} :=
+    Set.disjoint_left.mp disjoint_interior_frontier hx
+  rw [hfr] at hnot
+  exact lt_of_le_of_ne hle (Ne.symm hnot)
 
 theorem not_mem_relInt {A S : Set carrierW.Carrier} {x : carrierW.Carrier}
-    (h : ∀ U ∈ 𝓝 x, ∃ y ∈ U, y ∈ A ∧ y ∉ S) : x ∉ relInt A S := by
-  rintro ⟨x', hx', rfl⟩
-  rw [mem_interior_iff_mem_nhds, mem_nhds_subtype] at hx'
-  obtain ⟨u, hu, hus⟩ := hx'
-  obtain ⟨y, hyu, hyA, hyS⟩ := h u hu
-  exact hyS (hus (show (⟨y, hyA⟩ : A) ∈ Subtype.val ⁻¹' u from hyu))
+    (h : ∀ U ∈ 𝓝 x, ∃ y ∈ U, y ∈ A ∧ y ∉ S) : x ∉ relInt A S :=
+  DifferentialGeometry.Topology.not_mem_relInterior h
 
 theorem mem_relInt_of_isOpen {A S O : Set carrierW.Carrier} (hO : IsOpen O)
     (hOS : A ∩ O ⊆ S) {x : carrierW.Carrier} (hxA : x ∈ A) (hxO : x ∈ O) :
-    x ∈ relInt A S := by
-  refine ⟨⟨x, hxA⟩, ?_, rfl⟩
-  rw [mem_interior_iff_mem_nhds]
-  refine Filter.mem_of_superset ((hO.preimage continuous_subtype_val).mem_nhds hxO) ?_
-  intro y hy
-  exact hOS ⟨y.2, hy⟩
+    x ∈ relInt A S :=
+  DifferentialGeometry.Topology.mem_relInterior_of_isOpen hO hOS hxA hxO
 
-theorem relInt_subset (A S : Set carrierW.Carrier) : relInt A S ⊆ A ∩ S := by
-  rintro _ ⟨x', hx', rfl⟩
-  exact ⟨x'.2, (interior_subset hx' : x' ∈ Subtype.val ⁻¹' S)⟩
+theorem relInt_subset (A S : Set carrierW.Carrier) : relInt A S ⊆ A ∩ S :=
+  DifferentialGeometry.Topology.relInterior_subset A S
 
 theorem relInt_empty (A : Set carrierW.Carrier) : relInt A ∅ = ∅ :=
-  Set.eq_empty_of_subset_empty ((relInt_subset A ∅).trans inter_subset_right)
+  DifferentialGeometry.Topology.relInterior_empty A
 
 end DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition.ExtPortXPI

@@ -2,6 +2,9 @@ import Mathlib.Analysis.SpecialFunctions.Integrals.Basic
 import DifferentialGeometry.Analysis.Calculus.Derivative.ParametricIntervalIntegral
 import DifferentialGeometry.Analysis.Integration.IntervalGreenIdentity
 import DifferentialGeometry.Geometry.Flow.RicciFlow.Extinction.CurveShortening.Evolution
+import DifferentialGeometry.Analysis.Calculus.DiniComparison
+import DifferentialGeometry.Analysis.Integration.Periodic
+import DifferentialGeometry.Analysis.Integration.WeightedComparison
 
 noncomputable section
 open Bundle Manifold Set MeasureTheory Filter
@@ -42,49 +45,8 @@ omit [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimensional ℝ E] [Compl
   [TopologicalSpace H] hBoundary in
 private theorem contDiffOn_paramIntervalIntegral_Icc {s u : ℝ} (hsu : s < u) {F : ℝ → ℝ → ℝ}
     (hF : ContDiffOn ℝ ∞ (fun p : ℝ × ℝ => F p.1 p.2) (univ ×ˢ Icc s u)) :
-    ContDiffOn ℝ ∞ (fun τ : ℝ => ∫ x in (0 : ℝ)..1, F x τ) (Icc s u) := by
-  have hS : UniqueDiffOn ℝ (Icc s u) := uniqueDiffOn_Icc hsu
-  have key : ∀ k : ℕ, ∀ {F : ℝ → ℝ → ℝ},
-      ContDiffOn ℝ ∞ (fun p : ℝ × ℝ => F p.1 p.2) (univ ×ˢ Icc s u) →
-      ContDiffOn ℝ (k : ℕ∞ω) (fun τ : ℝ => ∫ x in (0 : ℝ)..1, F x τ) (Icc s u) := by
-    intro k
-    induction k with
-    | zero =>
-      intro F hF
-      refine contDiffOn_zero.mpr ?_
-      intro t₀ ht₀
-      refine DifferentialGeometry.Analysis.Calculus.continuousWithinAt_paramIntervalIntegral
-        isCompact_Icc ?_ ht₀
-      exact hF.continuousOn.comp
-        (ContinuousOn.prodMk continuousOn_snd continuousOn_fst)
-        (fun p hp => ⟨mem_univ _, hp.1⟩)
-    | succ k ih =>
-      intro F hF
-      have hG : ContDiffOn ℝ ∞
-          (fun p : ℝ × ℝ => derivWithin (fun τ => F p.1 τ) (Icc s u) p.2)
-          (univ ×ˢ Icc s u) := contDiffOn_derivWithin_snd hsu hF
-      have hderiv : ∀ x t, t ∈ Icc s u →
-          HasDerivWithinAt (fun τ => F x τ)
-            (derivWithin (fun τ => F x τ) (Icc s u) t) (Icc s u) t := by
-        intro x t ht
-        have hx : ContDiffWithinAt ℝ ∞ (fun τ : ℝ => F x τ) (Icc s u) t := by
-          have harg : ContDiffWithinAt ℝ ∞ (fun τ : ℝ => (x, τ)) (Icc s u) t :=
-            contDiffWithinAt_const.prodMk contDiffWithinAt_id
-          exact (hF.contDiffWithinAt ⟨mem_univ x, ht⟩).comp t harg
-            (fun τ hτ => ⟨mem_univ x, hτ⟩)
-        exact (hx.differentiableWithinAt (by norm_num)).hasDerivWithinAt
-      have hmain := DifferentialGeometry.Analysis.Calculus.hasDerivWithinAt_unitIntervalIntegral
-        hF.continuousOn hG.continuousOn hderiv
-      rw [Nat.cast_succ, contDiffOn_succ_iff_derivWithin hS]
-      refine ⟨fun t ht => (hmain t ht).differentiableWithinAt, ?_, ?_⟩
-      · intro hk
-        exact absurd hk (by simp)
-      · refine (ih (F := fun x τ => derivWithin (fun r => F x r) (Icc s u) τ) hG).congr
-          (fun t ht => ?_)
-        exact (hmain t ht).derivWithin (hS t ht)
-  rw [contDiffOn_iff_forall_nat_le]
-  intro m _
-  exact key m hF
+    ContDiffOn ℝ ∞ (fun τ : ℝ => ∫ x in (0 : ℝ)..1, F x τ) (Icc s u) :=
+  DifferentialGeometry.Analysis.contDiffOn_paramIntervalIntegral_Icc hsu hF
 
 private theorem ricciTangent_ge_neg (B : RicciBackground (I := I) (M := M) D a b)
     (hwindow : Icc s u ⊆ Icc a b)
@@ -212,7 +174,7 @@ private theorem length_hasDerivWithinAt (B : RicciBackground (I := I) (M := M) D
     (CurveMap.pairingEvolution B hsu hwindow c hc)
   have hv := joint_continuousOn_speed B hwindow c hc
   have hq := CurveMap.q_continuousOn B hsu hwindow c hc
-  have hmain := DifferentialGeometry.Analysis.Calculus.hasDerivWithinAt_unitIntervalIntegral
+  have hmain := DifferentialGeometry.Analysis.Calculus.hasDerivWithinAt_paramIntervalIntegral
     hv (hq.neg.mul hv) (fun x τ hτ => hsp x τ hτ)
   have hfun : c.length B.family.metric =
       fun τ : ℝ => ∫ x in (0 : ℝ)..1, c.speed B.family.metric x τ := by
@@ -572,40 +534,21 @@ private theorem integral_ds_ds_regularizedCurvature_mul_speed_eq_zero
     (v : ℝ) (hv : v ∈ Icc s u) :
     (∫ x in (0 : ℝ)..1, c.ds B.family.metric (c.ds B.family.metric
         (c.regularizedCurvature B.family.metric ε)) x v * c.speed B.family.metric x v) = 0 := by
-  set F : ℝ → ℝ := fun x => c.regularizedCurvature B.family.metric ε x v with hFdef
-  have hFsmooth : ContDiff ℝ ∞ F := regularizedCurvature_slice_contDiff B hsu hwindow c hc ε hε v hv
-  have hFper : Function.Periodic F 1 := fun x => regularizedCurvature_add_period B hwindow c hc ε v hv x
-  set ψ : ℝ → ℝ := fun x => (c.speed B.family.metric x v)⁻¹ * deriv F x with hψdef
-  have hspos : ∀ x : ℝ, 0 < c.speed B.family.metric x v :=
+  have hFsmooth : ContDiff ℝ ∞
+      (fun x : ℝ => c.regularizedCurvature B.family.metric ε x v) :=
+    regularizedCurvature_slice_contDiff B hsu hwindow c hc ε hε v hv
+  have hFper : Function.Periodic
+      (fun x : ℝ => c.regularizedCurvature B.family.metric ε x v) 1 :=
+    fun x => regularizedCurvature_add_period B hwindow c hc ε v hv x
+  have hσsmooth : ContDiff ℝ ∞ (fun x : ℝ => c.speed B.family.metric x v) :=
+    c.speed_contDiff B.family.metric (Icc s u) hc.smooth hc.immersed v hv
+  have hσpos : ∀ x : ℝ, 0 < c.speed B.family.metric x v :=
     fun x => c.speed_pos B.family.metric hc.immersed x v hv
-  have hspos' : ∀ x : ℝ, c.speed B.family.metric x v ≠ 0 := fun x => ne_of_gt (hspos x)
-  have hγ := sliceMDiff c hc.smooth v hv
-  have hψper : Function.Periodic ψ 1 := by
+  have hσper : Function.Periodic (fun x : ℝ => c.speed B.family.metric x v) 1 := by
     intro x
-    have hs : c.speed B.family.metric (x + 1) v = c.speed B.family.metric x v :=
-      c.speed_add_period B.family.metric v x (hγ (x + 1))
-    have hd : deriv F (x + 1) = deriv F x :=
-      deriv_add_period_eq hFper (hFsmooth.differentiable (by simp) (x + 1))
-    simp only [hψdef, hs, hd]
-  have hψsmooth : ContDiff ℝ ∞ ψ := by
-    have hsd : ContDiff ℝ ∞ (fun x : ℝ => c.speed B.family.metric x v) :=
-      c.speed_contDiff B.family.metric (Icc s u) hc.smooth hc.immersed v hv
-    exact (hsd.inv (fun x => hspos' x)).mul (hFsmooth.iterate_deriv 1)
-  have hderiveq : (∫ x in (0 : ℝ)..1, deriv ψ x) = ψ 1 - ψ 0 :=
-    intervalIntegral.integral_deriv_eq_sub
-      (fun x _ => hψsmooth.differentiable (by simp) x)
-      ((hψsmooth.continuous_deriv (by simp)).continuousOn.intervalIntegrable)
-  have hcongr : ∀ x : ℝ, c.ds B.family.metric (c.ds B.family.metric
-      (c.regularizedCurvature B.family.metric ε)) x v * c.speed B.family.metric x v =
-      deriv ψ x := by
-    intro x
-    have h2 : c.ds B.family.metric (c.ds B.family.metric (c.regularizedCurvature B.family.metric ε))
-        x v = (c.speed B.family.metric x v)⁻¹ * deriv ψ x := rfl
-    rw [h2]
-    field_simp [hspos' x]
-  rw [intervalIntegral.integral_congr (fun x _ => hcongr x), hderiveq]
-  have h10 : ψ 1 = ψ 0 := by simpa using hψper 0
-  rw [h10, sub_self]
+    exact c.speed_add_period B.family.metric v x (sliceMDiff c hc.smooth v hv (x + 1))
+  exact DifferentialGeometry.Analysis.intervalIntegral_ds_ds_mul_speed_eq_zero
+    hFsmooth hFper hσsmooth hσpos hσper
 
 private theorem regularizedCurvature_joint (B : RicciBackground (I := I) (M := M) D a b)
     (hsu : s < u) (hwindow : Icc s u ⊆ Icc a b) (c : CurveMap M)
@@ -848,6 +791,9 @@ theorem weighted_regularized_total_curvature_le_of_cutoff_bound
       Θ * (∫ τ in s..t, F τ + (B.C + B.B₀)) + B.C * L * (t - s) := by
   let E := fun τ => ∫ x in p..q,
     φ x τ * c.regularizedCurvature B.family.metric ε x τ * c.speed B.family.metric x τ
+  let W := fun τ => ∫ x in p..q,
+    c.regularizedCurvature B.family.metric ε x τ * c.speed B.family.metric x τ
+  let V := fun τ => ∫ x in p..q, c.speed B.family.metric x τ
   have hEd : ∀ τ ∈ Icc s u, DifferentiableWithinAt ℝ E (Icc s u) τ := fun τ hτ =>
     (hasDerivWithinAt_weighted_regularizedTotalCurvature B hsu hwindow c hc ε hε hpq hτ
       hφc hφtc hφt).differentiableWithinAt
@@ -855,8 +801,8 @@ theorem weighted_regularized_total_curvature_le_of_cutoff_bound
     dsimp only [RicciBackground.C]
     linarith [B.B₀_nonneg, B.B₁_nonneg, B.B₂_nonneg]
   have hCB : 0 ≤ B.C + B.B₀ := add_nonneg hC B.B₀_nonneg
-  have hbound : ∀ τ ∈ Ioo s t,
-      derivWithin E (Icc s u) τ ≤ (F τ + (B.C + B.B₀)) * Θ + B.C * L := by
+  have hboundRaw : ∀ τ ∈ Ioo s t,
+      derivWithin E (Icc s u) τ ≤ (F τ + (B.C + B.B₀)) * W τ + B.C * V τ := by
     intro τ hτ
     have hτ' : τ ∈ Icc s u := ⟨hτ.1.le, hτ.2.le.trans ht.2⟩
     have hw := weighted_regularized_total_curvature_derivWithin_le B hsu hwindow c hc ε hε hpq hτ'
@@ -909,9 +855,7 @@ theorem weighted_regularized_total_curvature_le_of_cutoff_bound
       (((hh.continuous.mul hv.continuous).intervalIntegrable p q).const_mul _)
       ((hv.continuous.intervalIntegrable p q).const_mul _),
       intervalIntegral.integral_const_mul, intervalIntegral.integral_const_mul] at hmono
-    exact hw.trans (hmono.trans (add_le_add
-      (mul_le_mul_of_nonneg_left (hΘ τ hτ) (add_nonneg (hFn τ hτ) hCB))
-      (mul_le_mul_of_nonneg_left (hL τ hτ) hC)))
+    exact hw.trans hmono
   have hsub : Icc s t ⊆ Icc s u := Icc_subset_Icc le_rfl ht.2
   have hEc : ContinuousOn E (Icc s t) := fun τ hτ =>
     ((hEd τ (hsub hτ)).continuousWithinAt).mono hsub
@@ -920,15 +864,26 @@ theorem weighted_regularized_total_curvature_le_of_cutoff_bound
     intro τ hτ
     exact ((hEd τ ⟨hτ.1.le, hτ.2.le.trans ht.2⟩).hasDerivWithinAt.hasDerivAt
       (Icc_mem_nhds hτ.1 (hτ.2.trans_le ht.2))).hasDerivWithinAt
-  have hint : IntervalIntegrable (fun τ => (F τ + (B.C + B.B₀)) * Θ + B.C * L) volume s t :=
-    ((hF.add intervalIntegrable_const).mul_const Θ).add intervalIntegrable_const
-  have hi := intervalIntegral.sub_le_integral_of_hasDeriv_right_of_le ht.1 hEc hEr
-    ((intervalIntegrable_iff_integrableOn_Icc_of_le ht.1).mp hint) hbound
-  rw [intervalIntegral.integral_add ((hF.add intervalIntegrable_const).mul_const Θ)
-    intervalIntegrable_const, intervalIntegral.integral_mul_const, intervalIntegral.integral_const] at hi
-  dsimp only [E] at hi
-  simp only [smul_eq_mul] at hi
-  linarith only [hi]
+  have hderivEq : ∀ τ ∈ Ioo s t,
+      derivWithin E (Icc s t) τ = derivWithin E (Icc s u) τ := by
+    intro τ hτ
+    rw [derivWithin_of_mem_nhds (Icc_mem_nhds hτ.1 hτ.2),
+      derivWithin_of_mem_nhds (Icc_mem_nhds hτ.1 (hτ.2.trans_le ht.2))]
+  have hEr' : ∀ τ ∈ Ioo s t,
+      HasDerivWithinAt E (derivWithin E (Icc s t) τ) (Ioi τ) τ := by
+    intro τ hτ
+    simpa only [hderivEq τ hτ] using hEr τ hτ
+  have hboundRaw' : ∀ τ ∈ Ioo s t,
+      derivWithin E (Icc s t) τ ≤ (F τ + (B.C + B.B₀)) * W τ + B.C * V τ := by
+    intro τ hτ
+    have h := hboundRaw τ hτ
+    rwa [← hderivEq τ hτ] at h
+  have hmain := DifferentialGeometry.Analysis.weighted_integral_le_of_density_inequality
+    (E := E) (W := W) (V := V) (F := F) (K := B.C + B.B₀) (C := B.C) (Θ := Θ) (L := L)
+    ht.1 hC hEc hEr' (fun τ hτ => hΘ τ hτ) (fun τ hτ => hL τ hτ)
+    (fun τ hτ => add_nonneg (hFn τ hτ) hCB) (hF.add intervalIntegrable_const) hboundRaw'
+  dsimp only [E, W, V] at hmain
+  exact hmain
 
 theorem weighted_total_curvature_le_of_cutoff_bound
     (B : RicciBackground (I := I) (M := M) D a b)
@@ -1657,35 +1612,96 @@ theorem totalCurvature_upper_right_slope
     (B.C + B.B₀) * c.totalCurvature B.family.metric v + B.C * c.length B.family.metric v
   have hF : ContinuousOn F (Icc s u) :=
     (hTheta.const_mul _).add (hL.continuousOn.const_mul _)
-  intro ε hε
-  obtain ⟨δ, hδ, hclose⟩ :=
-    Metric.continuousWithinAt_iff.mp (hF t ⟨ht.1, ht.2.le⟩) ε hε
-  refine ⟨δ, hδ, ?_⟩
-  intro h hh htu
-  have hth : t ≤ t + h := le_add_of_nonneg_right hh.1.le
-  have hsub : Icc t (t + h) ⊆ Icc s u := Icc_subset_Icc ht.1 htu
-  have hmono : (∫ v in t..t + h, F v) ≤ h * (F t + ε) := by
+  have htIcc : t ∈ Icc s u := ⟨ht.1, ht.2.le⟩
+  have hdini := DifferentialGeometry.Analysis.upperRightDiniLE_of_sub_le_integral
+    (f := fun τ => c.totalCurvature B.family.metric τ) (G := F) (t := t) ?_ ?_ ?_
+  · rw [DifferentialGeometry.RicciFlow.Extinction.Families.upperRightDiniLE_iff_increment ht.2] at hdini
+    intro ε hε
+    obtain ⟨δ, hδpos, hδsub⟩ := (nhdsGT_basis (0 : ℝ)).mem_iff.mp (hdini ε hε)
+    exact ⟨δ, hδpos, hδsub⟩
+  · rw [Metric.continuousWithinAt_iff]
+    intro ε hε
+    obtain ⟨δ, hδ, hclose⟩ :=
+      Metric.continuousWithinAt_iff.mp (hF.continuousWithinAt htIcc) ε hε
+    refine ⟨min δ (u - t), lt_min hδ (sub_pos.mpr ht.2), ?_⟩
+    intro x hx hdist
+    have hd : x - t < u - t := by
+      rw [Real.dist_eq, abs_of_nonneg (sub_nonneg.mpr hx)] at hdist
+      exact lt_of_lt_of_le hdist (min_le_right _ _)
+    have hxu : x ≤ u := by linarith
+    have hdδ : dist x t < δ := lt_of_lt_of_le hdist (min_le_left _ _)
+    exact hclose ⟨le_trans ht.1 hx, hxu⟩ hdδ
+  · filter_upwards [Ioo_mem_nhdsGT ht.2] with y hy
+    exact (hF.continuousWithinAt ⟨le_trans ht.1 hy.1.le, hy.2.le⟩).continuousAt
+      (Icc_mem_nhds (lt_of_le_of_lt ht.1 hy.1) hy.2)
+  · intro ε hε
+    obtain ⟨δ, hδ, hclose⟩ :=
+      Metric.continuousWithinAt_iff.mp (hF.continuousWithinAt htIcc) ε hε
+    refine ⟨min δ (u - t), lt_min hδ (sub_pos.mpr ht.2), ?_⟩
+    intro h hh
+    have hh0 : 0 < h := hh.1
+    have hth : t ≤ t + h := by linarith
+    have htu' : t + h ≤ u := by linarith [lt_of_lt_of_le hh.2 (min_le_right _ _)]
+    have hsub : Icc t (t + h) ⊆ Icc s u := Icc_subset_Icc ht.1 htu'
     have hle : ∀ v ∈ Icc t (t + h), F v ≤ F t + ε := by
       intro v hv
       have hdist : dist v t < δ := by
         rw [Real.dist_eq, abs_of_nonneg (sub_nonneg.mpr hv.1)]
-        linarith [hv.2, hh.2]
+        linarith [hv.2, lt_of_lt_of_le hh.2 (min_le_left _ _)]
       have habs := hclose (hsub hv) hdist
       rw [Real.dist_eq] at habs
       linarith [(abs_lt.mp habs).2]
-    have hint := intervalIntegral.integral_mono_on hth
-      ((hF.mono hsub).intervalIntegrable_of_Icc hth)
-      (continuous_const.intervalIntegrable (μ := volume) t (t + h)) hle
-    simpa only [intervalIntegral.integral_const, add_sub_cancel_left, smul_eq_mul] using hint
-  have hint := (hbounds t ⟨ht.1, ht.2.le⟩ (t + h) ⟨hth, htu⟩).2.2.1
-  apply (div_le_iff₀ hh.1).mpr
-  change c.totalCurvature B.family.metric (t + h) - c.totalCurvature B.family.metric t ≤
-    (F t + ε) * h
-  change c.totalCurvature B.family.metric (t + h) ≤
-    c.totalCurvature B.family.metric t + ∫ v in t..t + h, F v at hint
-  nlinarith
+    have hmono : (∫ v in t..t + h, F v) ≤ h * (F t + ε) := by
+      have hint := intervalIntegral.integral_mono_on hth
+        ((hF.mono hsub).intervalIntegrable_of_Icc hth)
+        (continuous_const.intervalIntegrable (μ := volume) t (t + h)) hle
+      simpa only [intervalIntegral.integral_const, add_sub_cancel_left, smul_eq_mul] using hint
+    have hint := (hbounds t htIcc (t + h) ⟨hth, htu'⟩).2.2.1
+    change c.totalCurvature B.family.metric (t + h) ≤
+      c.totalCurvature B.family.metric t + ∫ v in t..t + h, F v at hint
+    linarith
 
 section MaxPrincipleHelpers
+
+omit [FiniteDimensional ℝ E] [CompleteSpace E] [SigmaCompactSpace M] [T2Space M] hBoundary in
+private theorem mp_velocity_contMDiff (γ : ℝ → M)
+    (hγ : ContMDiff 𝓘(ℝ, ℝ) I ∞ γ) :
+    ContMDiff 𝓘(ℝ, ℝ) I.tangent ∞
+      (fun x => TotalSpace.mk' E (γ x) (mfderiv 𝓘(ℝ, ℝ) I γ x (1 : ℝ))) := by
+  have hunit : ContMDiff 𝓘(ℝ, ℝ) 𝓘(ℝ, ℝ).tangent ∞
+      (fun x : ℝ => TotalSpace.mk' ℝ
+        (E := (TangentSpace 𝓘(ℝ, ℝ) : ℝ → Type _)) x (1 : ℝ)) := by
+    intro x
+    rw [contMDiffAt_totalSpace]
+    refine ⟨contMDiffAt_id, ?_⟩
+    simpa only [trivializationAt_model_space_apply] using
+      (contMDiffAt_const (c := (1 : ℝ)))
+  change ContMDiff 𝓘(ℝ, ℝ) I.tangent ∞
+    (tangentMap 𝓘(ℝ, ℝ) I γ ∘ fun x : ℝ =>
+      TotalSpace.mk' ℝ (E := (TangentSpace 𝓘(ℝ, ℝ) : ℝ → Type _)) x (1 : ℝ))
+  exact (hγ.contMDiff_tangentMap (le_refl _)).comp hunit
+
+omit [FiniteDimensional ℝ E] [CompleteSpace E] [SigmaCompactSpace M] [T2Space M] hBoundary in
+private theorem mp_inner_contDiff (g : SmoothRiemannianMetric I M) (γ : ℝ → M)
+    (V W : ∀ x, TangentSpace I (γ x))
+    (hg : ContMDiff 𝓘(ℝ, ℝ) I ∞ γ)
+    (hV : ContMDiff 𝓘(ℝ, ℝ) I.tangent ∞
+      (fun x => TotalSpace.mk' E (γ x) (V x)))
+    (hW : ContMDiff 𝓘(ℝ, ℝ) I.tangent ∞
+      (fun x => TotalSpace.mk' E (γ x) (W x))) :
+    ContDiff ℝ ∞ (fun x => g.inner (γ x) (V x) (W x)) := by
+  have htotal : ContMDiff 𝓘(ℝ, ℝ) (I.prod 𝓘(ℝ, ℝ)) ∞
+      (fun x => TotalSpace.mk' ℝ (E := Bundle.Trivial M ℝ)
+        (γ x) (g.inner (γ x) (V x) (W x))) := by
+    apply ContMDiff.clm_bundle_apply₂ (F₁ := E) (F₂ := E)
+    · exact g.contMDiff.comp hg
+    · exact hV
+    · exact hW
+  apply contMDiff_iff_contDiff.mp
+  intro x
+  have hx := htotal x
+  simp only [contMDiffAt_totalSpace] at hx
+  exact hx.2
 
 omit [FiniteDimensional ℝ E] [CompleteSpace E] [SigmaCompactSpace M] [T2Space M] hBoundary in
 private theorem mp_speed_contDiff (c : CurveMap M) (g : ℝ → SmoothRiemannianMetric I M)
@@ -1696,9 +1712,9 @@ private theorem mp_speed_contDiff (c : CurveMap M) (g : ℝ → SmoothRiemannian
     contMDiffOn_univ.mp (CurveMap.space_slice_contMDiffOn c (Icc s u) hc t ht)
   have hX : ContMDiff 𝓘(ℝ, ℝ) I.tangent ∞
       (fun x => TotalSpace.mk' E (c.lift x t) (c.X (I := I) x t)) := by
-    have h := slice_velocity_contMDiff (I := I) (fun x => c.lift x t) hγ
+    have h := mp_velocity_contMDiff (I := I) (fun x => c.lift x t) hγ
     simpa only [CurveMap.X] using h
-  have hinner := slice_inner_contDiff (I := I) (g t) (fun x => c.lift x t)
+  have hinner := mp_inner_contDiff (I := I) (g t) (fun x => c.lift x t)
     (fun x => c.X x t) (fun x => c.X x t) hγ hX hX
   exact hinner.sqrt (fun x => ne_of_gt ((g t).pos (c.lift x t) (c.X x t) (hi x t ht)))
 

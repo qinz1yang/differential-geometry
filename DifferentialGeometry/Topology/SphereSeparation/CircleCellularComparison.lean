@@ -5,6 +5,8 @@ import Mathlib.Algebra.Category.ModuleCat.Projective
 import Mathlib.Algebra.Category.ModuleCat.Products
 import DifferentialGeometry.Topology.SphereSeparation.CircleComparison
 import DifferentialGeometry.Topology.SphereSeparation.SmallChainsPrism
+import DifferentialGeometry.Topology.Homotopy.PuncturedSpace
+import DifferentialGeometry.Topology.Homotopy.PuncturedSphere
 
 set_option autoImplicit false
 
@@ -164,15 +166,8 @@ noncomputable def puncturedLineRadialHomotopy :
     simp
 
 noncomputable def puncturedLineHomotopyEquivCircleZero :
-    ContinuousMap.HomotopyEquiv PuncturedLine CircleZero where
-  toFun := puncturedLineRadialProjection
-  invFun := circleZeroInclusionPuncturedLine
-  left_inv := ⟨puncturedLineRadialHomotopy⟩
-  right_inv := by
-    rw [show puncturedLineRadialProjection.comp circleZeroInclusionPuncturedLine =
-      ContinuousMap.id CircleZero by
-        apply ContinuousMap.ext
-        exact puncturedLineRadialProjection_circleZeroInclusion]
+    ContinuousMap.HomotopyEquiv PuncturedLine CircleZero :=
+  puncturedSpaceHomotopyEquivSphere (E := EuclideanLine)
 
 noncomputable def circleOnePunctureHomeomorph (p : CircleOne) :
     ({p}ᶜ : Set CircleOne) ≃ₜ EuclideanLine := by
@@ -195,26 +190,12 @@ noncomputable def euclideanLinePunctureHomotopyEquivCircleZero
     intro x
     simp only [Set.mem_compl_iff, Set.mem_singleton_iff,
       Homeomorph.coe_subRight, sub_ne_zero])).toHomotopyEquiv.trans
-    puncturedLineHomotopyEquivCircleZero
+    (puncturedSpaceHomotopyEquivSphere (E := EuclideanLine))
 
 noncomputable def circleOneTwoPointComplHomotopyEquivCircleZero
     (p q : CircleOne) (hpq : p ≠ q) :
-    ContinuousMap.HomotopyEquiv ({p, q}ᶜ : Set CircleOne) CircleZero := by
-  let qp : ({p}ᶜ : Set CircleOne) := ⟨q, by simp [hpq.symm]⟩
-  let e := circleOnePunctureHomeomorph p
-  let a : EuclideanLine := e qp
-  let er : ({qp}ᶜ : Set ({p}ᶜ : Set CircleOne)) ≃ₜ
-      ({a}ᶜ : Set EuclideanLine) :=
-    e.subtype (by
-      intro x
-      simp only [Set.mem_compl_iff, Set.mem_singleton_iff]
-      constructor
-      · intro hx h
-        exact hx (e.injective h)
-      · intro hx h
-        exact hx (congr_arg e h))
-  exact ((twoPointComplHomeomorphNestedCompl p q hpq).trans er).toHomotopyEquiv.trans
-    (euclideanLinePunctureHomotopyEquivCircleZero a)
+    ContinuousMap.HomotopyEquiv ({p, q}ᶜ : Set CircleOne) CircleZero :=
+  twoPointCompl_sphere_homotopyEquiv_sphere 1 p q hpq
 
 noncomputable def singularChainsCircleOneTwoPointComplHomotopyEquivCircleZero
     (p q : CircleOne) (hpq : p ≠ q) :

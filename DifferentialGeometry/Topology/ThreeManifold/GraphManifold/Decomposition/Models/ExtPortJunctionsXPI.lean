@@ -1,5 +1,6 @@
 import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition.Models.ExtPortCircleXPI
 import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition.Models.ExtPortRegionsXPI
+import DifferentialGeometry.Geometry.Metric.RadialAnnulus
 
 set_option autoImplicit false
 
@@ -151,17 +152,18 @@ def faceFn :
 
 theorem frontier_circleCbase {c : circleBaseOpens}
     (hc : c ∈ frontier circleCbase) : ‖c.val‖ = 3 / 2 ∨ ‖c.val‖ = 2 := by
-  have hcC : c ∈ circleCbase := isCompact_circleCbase.isClosed.frontier_subset hc
-  by_contra h
-  simp only [not_or] at h
-  have hopen : IsOpen {c' : circleBaseOpens | 3 / 2 < ‖c'.val‖ ∧ ‖c'.val‖ < 2} :=
-    (isOpen_lt continuous_const (continuous_norm.comp continuous_subtype_val)).inter
-      (isOpen_lt (continuous_norm.comp continuous_subtype_val) continuous_const)
-  have hsub : {c' : circleBaseOpens | 3 / 2 < ‖c'.val‖ ∧ ‖c'.val‖ < 2} ⊆ circleCbase :=
-    fun c' hc' => ⟨hc'.1.le, hc'.2.le⟩
-  have hmem : c ∈ {c' : circleBaseOpens | 3 / 2 < ‖c'.val‖ ∧ ‖c'.val‖ < 2} :=
-    ⟨lt_of_le_of_ne hcC.1 (Ne.symm h.1), lt_of_le_of_ne hcC.2 h.2⟩
-  exact hc.2 (interior_maximal hsub hopen hmem)
+  let A : Set (EuclideanSpace ℝ (Fin 2)) := {z | 3 / 2 ≤ ‖z‖ ∧ ‖z‖ ≤ 2}
+  let f : circleBaseOpens → EuclideanSpace ℝ (Fin 2) := fun x => x.val
+  have hf : IsOpenMap f := circleBaseOpens.2.isOpenMap_subtype_val
+  have hpre : f ⁻¹' frontier A = frontier (f ⁻¹' A) :=
+    hf.preimage_frontier_eq_frontier_preimage continuous_subtype_val A
+  have hc' : c.val ∈ frontier A := by
+    have h : c ∈ frontier (f ⁻¹' A) := hc
+    rw [← hpre] at h
+    exact h
+  rw [frontier_radialAnnulus (E := EuclideanSpace ℝ (Fin 2)) (a := 3 / 2) (b := 2)
+    (by norm_num) (by norm_num)] at hc'
+  simpa [A] using hc'
 
 theorem fibre_subset_rad_eq_iff {c : circleBaseOpens} {ρ : ℝ} :
     extportCircle.fibre c ⊆ {x | rad x = ρ} ↔ ‖c.val‖ = ρ := by

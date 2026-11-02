@@ -1,4 +1,6 @@
 import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.TorusBigonJordan
+import DifferentialGeometry.Analysis.Order.Intervals
+import DifferentialGeometry.Topology.FirstExit
 
 set_option autoImplicit false
 
@@ -20,30 +22,46 @@ theorem exists_exit {F : ℝ → ℝ × ℝ} (hF : Continuous F) {I D : Set (ℝ
     (hD : IsClosed D) (hID : I ⊆ D) (hDb : Bornology.IsBounded D) {t₀ : ℝ}
     (hunb : ∀ R : ℝ, ∃ u, t₀ ≤ u ∧ R < ‖F u‖) (h₀ : F t₀ ∈ I) :
     ∃ t', t₀ < t' ∧ F t' ∈ D ∧ F t' ∉ I ∧ ∀ u ∈ Ico t₀ t', F u ∈ I := by
-  set A := {u | t₀ ≤ u ∧ F u ∉ I}
-  have hAc : IsClosed A :=
-    (isClosed_le continuous_const continuous_id).inter (hI.isClosed_compl.preimage hF)
   obtain ⟨R, hR⟩ := hDb.subset_closedBall 0
   obtain ⟨u, hu, huR⟩ := hunb R
-  have hAne : A.Nonempty := by
-    refine ⟨u, hu, fun hI' => ?_⟩
-    have := hR (hID hI')
-    rw [mem_closedBall, dist_zero_right] at this
+  let b : ℝ := u - t₀
+  have hbu : t₀ + b = u := by
+    dsimp only [b]
+    ring
+  have hnotI : F u ∉ I := by
+    intro huI
+    have hbound := hR (hID huI)
+    rw [mem_closedBall, dist_zero_right] at hbound
     linarith
-  have hAb : BddBelow A := ⟨t₀, fun _ hv => hv.1⟩
-  set t' := sInf A
-  have ht'A : t' ∈ A := hAc.csInf_mem hAne hAb
-  have hIco : ∀ v ∈ Ico t₀ t', F v ∈ I := by
-    intro v hv
-    by_contra hv'
-    exact absurd (csInf_le hAb ⟨hv.1, hv'⟩) (not_le.mpr hv.2)
-  have hlt : t₀ < t' := lt_of_le_of_ne ht'A.1 (fun he => ht'A.2 (he ▸ h₀))
-  refine ⟨t', hlt, ?_, ht'A.2, hIco⟩
-  have hcl : IsClosed (F ⁻¹' D) := hD.preimage hF
-  have hsub : Ico t₀ t' ⊆ F ⁻¹' D := fun v hv => hID (hIco v hv)
-  have := hcl.closure_subset_iff.mpr hsub
-  rw [closure_Ico hlt.ne] at this
-  exact this ⟨hlt.le, le_rfl⟩
+  have hbpos : 0 < b := by
+    have htu : t₀ < u := by
+      by_contra h
+      have hueq : u = t₀ := le_antisymm (le_of_not_gt h) hu
+      have huI : F u ∈ I := by simpa only [hueq] using h₀
+      exact hnotI huI
+    dsimp only [b]
+    linarith
+  have hcont : ContinuousOn (fun s : ℝ => F (t₀ + s)) (Icc 0 b) :=
+    (hF.comp (continuous_const.add continuous_id)).continuousOn
+  have hzero : (fun s : ℝ => F (t₀ + s)) 0 ∈ interior I := by
+    rw [hI.interior_eq]
+    simpa only [add_zero] using h₀
+  have hbK : (fun s : ℝ => F (t₀ + s)) b ∉ interior I := by
+    intro hmem
+    exact hnotI (interior_subset (by simpa only [hbu] using hmem))
+  obtain ⟨s, hs, hbefore, hfront⟩ :=
+    DifferentialGeometry.exists_first_exit_frontier_of_not_mem_interior
+      (K := I) hbpos hcont hzero hbK
+  refine ⟨t₀ + s, by linarith [hs.1], ?_, ?_, ?_⟩
+  · exact (hD.closure_subset_iff.mpr hID) (frontier_subset_closure hfront)
+  · rw [← hI.interior_eq]
+    exact hfront.2
+  · intro v hv
+    have hv' : v - t₀ ∈ Ico 0 s := by
+      constructor <;> linarith [hv.1, hv.2]
+    have hsat := interior_subset (hbefore (v - t₀) hv')
+    have hsum : t₀ + (v - t₀) = v := by ring
+    simpa only [hsum] using hsat
 
 theorem exists_exit_left {F : ℝ → ℝ × ℝ} (hF : Continuous F) {I D : Set (ℝ × ℝ)}
     (hI : IsOpen I) (hD : IsClosed D) (hID : I ⊆ D) (hDb : Bornology.IsBounded D) {t₀ : ℝ}
@@ -220,13 +238,7 @@ theorem family_mem_region {ι : Type*} {Γ : ι → ℝ → ℝ × ℝ} {i₀ : 
 
 theorem disjoint_uIcc {x₁ x₂ y₁ y₂ : ℝ} (h₁ : y₁ ∉ uIcc x₁ x₂) (h₂ : y₂ ∉ uIcc x₁ x₂)
     (h₃ : x₁ ∉ uIcc y₁ y₂) : Disjoint (uIcc x₁ x₂) (uIcc y₁ y₂) := by
-  rw [Set.disjoint_left]
-  intro z hz hz'
-  simp only [uIcc, mem_Icc, not_and_or, not_le] at *
-  rcases le_total x₁ x₂ with hx | hx <;> rcases le_total y₁ y₂ with hy | hy <;>
-    simp only [min_eq_left, min_eq_right, max_eq_left, max_eq_right, hx, hy] at * <;>
-    rcases h₁ with h₁ | h₁ <;> rcases h₂ with h₂ | h₂ <;> rcases h₃ with h₃ | h₃ <;>
-    linarith [hz.1, hz.2, hz'.1, hz'.2]
+  exact DifferentialGeometry.Analysis.Order.disjoint_uIcc_of_not_mem h₁ h₂ h₃
 
 theorem disjoint_region {γ' : ℝ → ℝ × ℝ} {t₁' t₂' : ℝ} (h : IsUpperBigon γ c t₁ t₂)
     (h' : IsUpperBigon γ' c t₁' t₂')

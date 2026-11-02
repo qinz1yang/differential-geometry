@@ -1,6 +1,8 @@
 import Mathlib.Analysis.Calculus.ContDiff.Operations
 import Mathlib.Analysis.Calculus.FDeriv.Prod
 import Mathlib.Topology.Algebra.Support
+import Mathlib.Tactic.Linter.Style
+import DifferentialGeometry.Analysis.Calculus.SecondDerivativeComposition
 
 noncomputable section
 
@@ -176,5 +178,42 @@ theorem tsupport_comp_spatial_affine_inverse_subset_of_preimage
   exact ⟨ht, heq ▸ hy⟩
 
 end DifferentialGeometry.Analysis.Calculus
+
+namespace DifferentialGeometry.Analysis
+
+theorem iteratedFDeriv_affine_comp_le {F : Type*} [NormedAddCommGroup F] [NormedSpace ℝ F]
+    {W : ℝ → F} (hW : ContDiff ℝ 2 W) {B : ℝ} (hB : 0 ≤ B)
+    (h1 : ∀ y, ‖fderiv ℝ W y‖ ≤ B)
+    (h2 : ∀ y, ‖fderiv ℝ (fderiv ℝ W) y‖ ≤ B) {σ c : ℝ} (hσ : |σ| ≤ 1)
+    (a : ℝ) {n : ℕ} (hn1 : 1 ≤ n) (hn : n ≤ 2) :
+    ‖iteratedFDeriv ℝ n (fun a => W (σ * a + c)) a‖ ≤ B := by
+  let W' : ℝ → F := fun y => W (y + c)
+  let Lσ : ℝ →L[ℝ] ℝ := σ • ContinuousLinearMap.id ℝ ℝ
+  have hW' : ContDiff ℝ 2 W' := hW.comp (contDiff_id.add contDiff_const)
+  have hd1 : ∀ y, fderiv ℝ W' y = fderiv ℝ W (y + c) := fun y => fderiv_comp_add_right c
+  have hDW' : fderiv ℝ W' = fun y => fderiv ℝ W (y + c) := funext hd1
+  have hd2 : ∀ y, fderiv ℝ (fderiv ℝ W') y = fderiv ℝ (fderiv ℝ W) (y + c) := by
+    intro y
+    rw [hDW']
+    exact fderiv_comp_add_right (f := fderiv ℝ W) c
+  have hL : ‖Lσ‖ ≤ 1 := by
+    refine ContinuousLinearMap.opNorm_le_bound _ zero_le_one fun y => ?_
+    change ‖σ • y‖ ≤ 1 * ‖y‖
+    rw [norm_smul, Real.norm_eq_abs]
+    exact mul_le_mul_of_nonneg_right hσ (norm_nonneg y)
+  obtain ⟨hb1, hb2⟩ := linear_precomp_derivative_bounds Lσ hW' zero_le_one hB hB hL
+    (fun y => (hd1 y).symm ▸ h1 (y + c)) (fun y => (hd2 y).symm ▸ h2 (y + c)) a
+  have hfun : (fun a => W (σ * a + c)) = W' ∘ Lσ := by
+    funext y
+    change W (σ * y + c) = W (σ • y + c)
+    rw [smul_eq_mul]
+  rw [hfun]
+  interval_cases n
+  · rw [norm_iteratedFDeriv_one]
+    simpa using hb1
+  · rw [← norm_iteratedFDeriv_fderiv (n := 1), norm_iteratedFDeriv_one]
+    simpa using hb2
+
+end DifferentialGeometry.Analysis
 
 end

@@ -19,6 +19,12 @@ def ofInitial (P : OrientedThreeStage.{u}) (g : P.Metric) : RawSurgery P g where
   tower := DifferentialGeometry.RicciFlow.Surgery.general_retained_core_tower P g
   event_control := DifferentialGeometry.RicciFlow.Surgery.general_retained_core_tower_control P g
 
+@[ext] theorem ext {F F' : RawSurgery P g} (h : F.tower = F'.tower) : F = F' := by
+  cases F
+  cases F'
+  cases h
+  rfl
+
 abbrev observation (F : RawSurgery P g) : ObservationTower P g :=
   F.tower.toObservationTower
 

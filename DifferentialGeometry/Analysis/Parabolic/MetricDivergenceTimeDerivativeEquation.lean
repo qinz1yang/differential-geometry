@@ -1,4 +1,5 @@
 import DifferentialGeometry.Analysis.Parabolic.MetricDivergenceHigherRegularity
+import DifferentialGeometry.Analysis.Sobolev.Euclidean.WeightedDivergenceGradient
 
 noncomputable section
 
@@ -183,28 +184,30 @@ theorem exists_local_weak_time_derivative_equation_of_metric_divergence_equation
       ((Lp.memLp (V i)).locallyIntegrable (by norm_num))
       ((Lp.memLp (H i j)).locallyIntegrable (by norm_num)) j (hHV i j) φ hφ hφc
       (hφs.trans (prod_mono (subset_univ _) Subset.rfl))
-  have hbase (φ : ℝ × EuStd → ℝ) (hφ : ContDiff ℝ (⊤ : ℕ∞) φ)
+  have hweakNested (φ : ℝ × EuStd → ℝ) (hφ : ContDiff ℝ (⊤ : ℕ∞) φ)
       (hφc : HasCompactSupport φ) (hφs : tsupport φ ⊆ Ioo c d ×ˢ Ω₀) :
       (∫ p, ρ p * U p * fderiv ℝ φ p (1, 0) ∂ν₀) =
-        (∑ ij : Fin (Module.finrank ℝ EuN) × Fin (Module.finrank ℝ EuN),
-          ∫ p, A ij.1 ij.2 p * V ij.1 p * fderiv ℝ φ p (0, EuclideanSpace.single ij.2 1) ∂ν₀) -
+        (∑ i, ∑ j, ∫ p, A i j p * V i p *
+          fderiv ℝ φ p (0, EuclideanSpace.single j 1) ∂ν₀) -
           ∫ p, S p * φ p ∂ν₀ := by
     simpa only [Fintype.sum_prod_type] using hweak₀ φ hφ hφc hφs
-  obtain ⟨C, hC, hCweak⟩ := Sobolev.exists_lp_weak_deriv_weighted_divergence
-    (μ := ν₀) (p := 2)
-    (Finset.univ : Finset (Fin (Module.finrank ℝ EuN) × Fin (Module.finrank ℝ EuN)))
-    (isOpen_Ioo.prod hΩ₀) (by norm_num) (1, 0) (1, 0)
-    (fun ij => (0, EuclideanSpace.single ij.2 1))
-    ((Lp.memLp U).mono_measure hmeasure) ((Lp.memLp R).locallyIntegrable (by norm_num))
-    (Lp.memLp R) (Lp.memLp Ft) (fun ij _ => Lp.memLp (V ij.1))
-    (fun ij _ => (Lp.memLp (DR ij.1)).locallyIntegrable (by norm_num))
-    (fun ij _ => Lp.memLp (H ij.1 ij.2)) (hρ.mono hregion)
-    (fun ij _ => (hA ij.1 ij.2).mono hregion)
-    (fun ij _ => hbounded _ (hdiff (hA ij.1 ij.2) _).continuousOn)
-    (fun ij _ => hbounded _ (hdiff (hdiff (hA ij.1 ij.2) _) _).continuousOn)
-    (hbounded _ (hdiff hρ _).continuousOn) (hbounded _ (hdiff (hdiff hρ _) _).continuousOn)
-    hQtime hQtime (fun ij _ => htime 1 le_rfl (Fin.cons ij.1 e))
-    (fun ij _ => hdiv ij.1 ij.2) hFt hbase
+  obtain ⟨C, hC, hCweak⟩ :=
+    exists_weak_time_derivative_equation_of_weighted_divergence
+      (μ := μ₀) (Ω := Ω₀) hΩ₀ (a := c) (b := d)
+      A ρ (hρ.mono hregion) (fun i j => (hA i j).mono hregion)
+      (fun i j => hbounded _ (hdiff (hA i j) (1, 0)).continuousOn)
+      (fun i j => hbounded _ (hdiff (hdiff (hA i j) (1, 0))
+        (0, EuclideanSpace.single j 1)).continuousOn)
+      (hbounded _ (hdiff hρ (1, 0)).continuousOn)
+      (hbounded _ (hdiff (hdiff hρ (1, 0)) (1, 0)).continuousOn)
+      (U := fun p => U p) (S := fun p => S p) (K := fun i p => V i p)
+      (H := fun i j p => H i j p) (R := fun p => R p)
+      (DR := fun i p => DR i p) (Ft := fun p => Ft p)
+      ((Lp.memLp U).mono_measure hmeasure)
+      (fun i => Lp.memLp (V i)) (fun i j => Lp.memLp (H i j))
+      (Lp.memLp R) (fun i => Lp.memLp (DR i)) (Lp.memLp Ft)
+      hQtime (fun i => htime 1 le_rfl (Fin.cons i e))
+      (fun i j => hdiv i j) hFt hweakNested
   refine ⟨R, DR, H, C, hQtime, ?_, ?_, ?_, ?_⟩
   · intro i
     exact hQweak 0 (by omega) e i
@@ -212,9 +215,9 @@ theorem exists_local_weak_time_derivative_equation_of_metric_divergence_equation
     filter_upwards [hHV i j, aeAE (hV i)] with t ht he
     exact hasWeakPartialDeriv_congr_ae hΩ₀ j he ht
   · filter_upwards [hC, ae_all_iff.mpr hV] with p hp hv
-    simpa only [Fintype.sum_prod_type, hv] using hp
+    simpa only [hv] using hp
   · intro φ hφ hφc hφs
-    simpa only [Fintype.sum_prod_type] using hCweak φ hφ hφc hφs
+    exact hCweak φ hφ hφc hφs
 
 private theorem snoc_empty_eq_cons {ι : Type*} (e : Fin 0 → ι) (i : ι) :
     (Fin.snoc e i : Fin 1 → ι) = Fin.cons i e := by

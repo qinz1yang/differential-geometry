@@ -141,6 +141,7 @@ theorem local_immersion_gauss [I.Boundaryless] [T2Space M]
   have hg := DifferentialGeometry.Geometry.gauss_equation_of_inner_map hrestriction hm x X Y Z W
   rw [DifferentialGeometry.mfderiv_restrict_open F U x] at hg
   have hII := immersionSecondFundamental_eq_secondFundamentalFormAmbientAt_of_contMDiffOn U F hF g h
+  try simp only [← immersionSecondFundamental_eq_chartSecondFundamentalForm]
   rw [hII x X W, hII x Y Z, hII x X Z, hII x Y W]
   exact hg
 

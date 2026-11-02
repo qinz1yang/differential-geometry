@@ -12,6 +12,7 @@ import DifferentialGeometry.Analysis.Integration.Measure.Riemannian.Properties
 import DifferentialGeometry.Geometry.Connection.Realization.ConcreteConnection
 
 open DifferentialGeometry.Geometry.Connection.Realization
+open DifferentialGeometry.Geometry.VectorField
 
 noncomputable section
 

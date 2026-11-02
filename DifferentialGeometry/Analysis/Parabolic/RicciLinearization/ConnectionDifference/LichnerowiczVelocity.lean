@@ -1,6 +1,7 @@
 import DifferentialGeometry.Analysis.Parabolic.RicciLinearization.ConnectionDifference.FibreOperators
 import DifferentialGeometry.Analysis.Parabolic.RicciLinearization.CovariantJetDecomposition.CoefficientFields
 import DifferentialGeometry.Analysis.Parabolic.RicciLinearization.PalatiniDecomposition.PathLinearization
+import DifferentialGeometry.Geometry.Curvature.CurvatureOperator.Ricci.Linearization
 
 open DifferentialGeometry.Analysis.Spectral
 open DifferentialGeometry.Geometry.Curvature
@@ -1474,173 +1475,28 @@ theorem linearizedRicciAt_eq_lichnerowicz_velocitySecondCovGrad
         (operatorFieldApply (I := I) (M := M) g₀ 4 2
           (linearizedRicciSecondOrderFieldLichnerowicz (I := I) g₀ T T' hδ hδ' s)
           (velocitySecondCovGradCc (I := I) g₀ T T' hδ hδ' s)) x v := by
-  classical
-  let g₁ : SmoothRiemannianMetric I M :=
-    metricPerturbationPath (I := I) g₀ T T' hδ hδ' s
-  let W : SmoothCcTensor g₁ 0 2 := realizedVelocityCc (I := I) g₀ T T' hδ hδ' s
-  let D : Tensor0SBundle.Tensor0SSpace 4 I x :=
-    unitEvalSection (I := I) (M := M) g₁ 4 (iteratedCovGrad (I := I) g₁ 0 2 2 W) x
-  let Bc : Module.Basis (Fin (Module.finrank ℝ E)) ℝ (TangentSpace I x) :=
-    DifferentialGeometry.Tensor.Coordinates.centeredChartTangentBasis (I := I) x
-  let Tc : Fin (Module.finrank ℝ E) → TangentSpace I x := fun i =>
-    tangentSharpCovCLM (I := I) (M := M) g₁ x ((DifferentialGeometry.Tensor.Coordinates.chartModelBasis E).cDualBasis i)
-  let Bm : Module.Basis (Fin (Module.finrank ℝ E)) ℝ (TangentSpace I x) :=
-    modelBasisTangent (I := I) x (Module.finBasis ℝ E)
-  let Tm : Fin (Module.finrank ℝ E) → TangentSpace I x := fun k =>
-    tangentSharpCovCLM (I := I) (M := M) g₁ x ((Module.finBasis ℝ E).cDualBasis k)
-  rw [show linearizedRicciSecondOrderFieldLichnerowicz (I := I) g₀ T T' hδ hδ' s =
-      ricciDeTurckPrincipalCoefficient (I := I) (M := M) g₀ g₁ -
-        (1 / 2 : ℝ) • traceHessianCoeff (I := I) (M := M) g₀ g₁ from rfl]
-  rw [lichnerowiczCoefficient_unitModelTangent (I := I) g₀ g₁
-    (velocitySecondCovGradCc (I := I) g₀ T T' hδ hδ' s) x v]
-  have hks := linearizedRicciAt_eq_palatini_covDeriv (I := I) (g₀ := g₀) (T := T) (T' := T')
-    (x := x) (v := v 0) (w := v 1) hδ_lt hδ hδ'_lt hδ' (s₀ := s) hs
-  rw [hks]
-  change (∑ i : Fin (Module.finrank ℝ E),
-      Bc.repr
-        (covDerivLinearizedConn (I := I) g₁ W
-            (smoothExtensionTangent (I := I) x (Bc i))
-            (smoothExtensionTangent (I := I) x (v 0))
-            (smoothExtensionTangent (I := I) x (v 1)) x -
-          covDerivLinearizedConn (I := I) g₁ W
-            (smoothExtensionTangent (I := I) x (v 0))
-            (smoothExtensionTangent (I := I) x (Bc i))
-            (smoothExtensionTangent (I := I) x (v 1)) x) i) =
-    (1 / 2 : ℝ) *
-        (((∑ k : Fin (Module.finrank ℝ E),
-            Tensor0SBundle.Tensor0SSpace.eval D ![Tm k, v 0, v 1, Bm k]) +
-          (∑ k : Fin (Module.finrank ℝ E),
-            Tensor0SBundle.Tensor0SSpace.eval D ![Tm k, v 1, v 0, Bm k])) -
-        (∑ k : Fin (Module.finrank ℝ E),
-          Tensor0SBundle.Tensor0SSpace.eval D ![Tm k, Bm k, v 0, v 1])) -
-      (1 / 2 : ℝ) *
-        (∑ k : Fin (Module.finrank ℝ E),
-          Tensor0SBundle.Tensor0SSpace.eval D ![v 0, v 1, Tm k, Bm k])
-  have hsum : ∀ i : Fin (Module.finrank ℝ E),
-      Bc.repr
-        (covDerivLinearizedConn (I := I) g₁ W
-            (smoothExtensionTangent (I := I) x (Bc i))
-            (smoothExtensionTangent (I := I) x (v 0))
-            (smoothExtensionTangent (I := I) x (v 1)) x -
-          covDerivLinearizedConn (I := I) g₁ W
-            (smoothExtensionTangent (I := I) x (v 0))
-            (smoothExtensionTangent (I := I) x (Bc i))
-            (smoothExtensionTangent (I := I) x (v 1)) x) i =
-        (1 / 2 : ℝ) *
-            (Tensor0SBundle.Tensor0SSpace.eval D ![Bc i, v 0, v 1, Tc i] +
-              Tensor0SBundle.Tensor0SSpace.eval D ![Bc i, v 1, v 0, Tc i] -
-              Tensor0SBundle.Tensor0SSpace.eval D ![Bc i, Tc i, v 0, v 1]) -
-          (1 / 2 : ℝ) *
-            (Tensor0SBundle.Tensor0SSpace.eval D ![v 0, Bc i, v 1, Tc i] +
-              Tensor0SBundle.Tensor0SSpace.eval D ![v 0, v 1, Bc i, Tc i] -
-              Tensor0SBundle.Tensor0SSpace.eval D ![v 0, Tc i, Bc i, v 1]) := by
-    intro i
-    have hrepr : ∀ W₀ : TangentSpace I x,
-        Bc.repr W₀ i = g₁.inner x W₀ (Tc i) := by
-      intro W₀
-      simp only [Bc, Tc, DifferentialGeometry.Tensor.Coordinates.centeredChartTangentBasis_repr]
-      rw [g₁.symm x W₀]
-      rw [tangentSharpCovCLM_inner, DifferentialGeometry.Tensor.Coordinates.centeredChartTangentEquiv_apply,
-        cDualBasis_eq_coord]
-      rfl
-    rw [map_sub, Finsupp.sub_apply, hrepr, hrepr]
-    let Bi : Cₛ^∞⟮I; E, (TangentSpace I : M → Type _)⟯ :=
-      ⟨smoothExtensionTangent (I := I) x (Bc i),
-        smoothExtensionTangent_contMDiff (I := I) x (Bc i)⟩
-    let V0f : Cₛ^∞⟮I; E, (TangentSpace I : M → Type _)⟯ :=
-      ⟨smoothExtensionTangent (I := I) x (v 0),
-        smoothExtensionTangent_contMDiff (I := I) x (v 0)⟩
-    let V1f : Cₛ^∞⟮I; E, (TangentSpace I : M → Type _)⟯ :=
-      ⟨smoothExtensionTangent (I := I) x (v 1),
-        smoothExtensionTangent_contMDiff (I := I) x (v 1)⟩
-    have hBix : (Bi x : TangentSpace I x) = Bc i := by
-      change smoothExtensionTangent (I := I) x (Bc i) x = Bc i
-      exact smoothExtensionTangent_eq (I := I) x (Bc i)
-    have hV0x : (V0f x : TangentSpace I x) = v 0 := by
-      change smoothExtensionTangent (I := I) x (v 0) x = v 0
-      exact smoothExtensionTangent_eq (I := I) x (v 0)
-    have hV1x : (V1f x : TangentSpace I x) = v 1 := by
-      change smoothExtensionTangent (I := I) x (v 1) x = v 1
-      exact smoothExtensionTangent_eq (I := I) x (v 1)
-    have hA := covDerivLinearizedConn_inner_towers (I := I) g₀ T T' hδ_lt hδ hδ'_lt hδ' hs
-      Bi V0f V1f x (Tc i)
-    have hB := covDerivLinearizedConn_inner_towers (I := I) g₀ T T' hδ_lt hδ hδ'_lt hδ' hs
-      V0f Bi V1f x (Tc i)
-    rw [hBix, hV0x, hV1x] at hA hB
-    change g₁.inner x
-        (covDerivLinearizedConn (I := I) g₁ W
-          (smoothExtensionTangent (I := I) x (Bc i))
-          (smoothExtensionTangent (I := I) x (v 0))
-          (smoothExtensionTangent (I := I) x (v 1)) x) (Tc i) =
-      (1 / 2 : ℝ) *
-        (Tensor0SBundle.Tensor0SSpace.eval D ![Bc i, v 0, v 1, Tc i] +
-          Tensor0SBundle.Tensor0SSpace.eval D ![Bc i, v 1, v 0, Tc i] -
-          Tensor0SBundle.Tensor0SSpace.eval D ![Bc i, Tc i, v 0, v 1]) at hA
-    change g₁.inner x
-        (covDerivLinearizedConn (I := I) g₁ W
-          (smoothExtensionTangent (I := I) x (v 0))
-          (smoothExtensionTangent (I := I) x (Bc i))
-          (smoothExtensionTangent (I := I) x (v 1)) x) (Tc i) =
-      (1 / 2 : ℝ) *
-        (Tensor0SBundle.Tensor0SSpace.eval D ![v 0, Bc i, v 1, Tc i] +
-          Tensor0SBundle.Tensor0SSpace.eval D ![v 0, v 1, Bc i, Tc i] -
-          Tensor0SBundle.Tensor0SSpace.eval D ![v 0, Tc i, Bc i, v 1]) at hB
-    exact congrArg₂ (fun a b : ℝ => a - b) hA hB
-  simp_rw [hsum]
-  rw [Finset.sum_sub_distrib, ← Finset.mul_sum, ← Finset.mul_sum,
-    Finset.sum_sub_distrib, Finset.sum_add_distrib, Finset.sum_sub_distrib,
-    Finset.sum_add_distrib]
-  have hTA1 : (∑ i : Fin (Module.finrank ℝ E),
-      Tensor0SBundle.Tensor0SSpace.eval D ![Bc i, v 0, v 1, Tc i]) =
-      ∑ k : Fin (Module.finrank ℝ E),
-        Tensor0SBundle.Tensor0SSpace.eval D ![Tm k, v 0, v 1, Bm k] := by
-    simpa only [Bc, Tc, Bm, Tm] using
-      slotPair_trace_swap_tangent (I := I) g₁ x D (v 0) (v 1)
-  have hTA2 : (∑ i : Fin (Module.finrank ℝ E),
-      Tensor0SBundle.Tensor0SSpace.eval D ![Bc i, v 1, v 0, Tc i]) =
-      ∑ k : Fin (Module.finrank ℝ E),
-        Tensor0SBundle.Tensor0SSpace.eval D ![Tm k, v 1, v 0, Bm k] := by
-    simpa only [Bc, Tc, Bm, Tm] using
-      slotPair_trace_swap_tangent (I := I) g₁ x D (v 1) (v 0)
-  have hTA3 : (∑ i : Fin (Module.finrank ℝ E),
-      Tensor0SBundle.Tensor0SSpace.eval D ![Bc i, Tc i, v 0, v 1]) =
-      ∑ k : Fin (Module.finrank ℝ E),
-        Tensor0SBundle.Tensor0SSpace.eval D ![Tm k, Bm k, v 0, v 1] := by
-    simpa only [Bc, Tc, Bm, Tm, eval_domDomCongr_0312] using
-      slotPair_trace_swap_tangent (I := I) g₁ x
-        (Tensor0SBundle.Tensor0SSpace.domDomCongr D perm40312) (v 0) (v 1)
-  have hTB2 : (∑ i : Fin (Module.finrank ℝ E),
-      Tensor0SBundle.Tensor0SSpace.eval D ![v 0, v 1, Bc i, Tc i]) =
-      ∑ k : Fin (Module.finrank ℝ E),
-        Tensor0SBundle.Tensor0SSpace.eval D ![v 0, v 1, Tm k, Bm k] := by
-    simpa only [Bc, Tc, Bm, Tm, eval_domDomCongr_1203] using
-      slotPair_trace_swap_tangent (I := I) g₁ x
-        (Tensor0SBundle.Tensor0SSpace.domDomCongr D perm41203) (v 0) (v 1)
-  have hmid : (∑ i : Fin (Module.finrank ℝ E),
-      Tensor0SBundle.Tensor0SSpace.eval D ![v 0, Bc i, v 1, Tc i]) =
-      ∑ i : Fin (Module.finrank ℝ E),
-        Tensor0SBundle.Tensor0SSpace.eval D ![v 0, Tc i, Bc i, v 1] := by
-    have hstep1 : ∀ i : Fin (Module.finrank ℝ E),
-        Tensor0SBundle.Tensor0SSpace.eval D ![v 0, Bc i, v 1, Tc i] =
-          Tensor0SBundle.Tensor0SSpace.eval D ![v 0, Bc i, Tc i, v 1] := by
-      intro i
-      change unitModelTangent (I := I) (M := M) g₁ 4
-          (iteratedCovGrad (I := I) g₁ 0 2 2 W) x ![v 0, Bc i, v 1, Tc i] =
-        unitModelTangent (I := I) (M := M) g₁ 4
-          (iteratedCovGrad (I := I) g₁ 0 2 2 W) x ![v 0, Bc i, Tc i, v 1]
-      exact velocity_secondCovGrad_swap23 (I := I) g₀ T T' hδ hδ' s x
-        (v 0) (Bc i) (v 1) (Tc i)
-    calc
-      (∑ i : Fin (Module.finrank ℝ E),
-          Tensor0SBundle.Tensor0SSpace.eval D ![v 0, Bc i, v 1, Tc i]) =
-          ∑ i : Fin (Module.finrank ℝ E),
-            Tensor0SBundle.Tensor0SSpace.eval D ![v 0, Bc i, Tc i, v 1] :=
-        Finset.sum_congr rfl (fun i _ => hstep1 i)
-      _ = ∑ i : Fin (Module.finrank ℝ E),
-          Tensor0SBundle.Tensor0SSpace.eval D ![v 0, Tc i, Bc i, v 1] := by
-        simpa only [Bc, Tc] using
-          slotPair_diag_swap_tangent (I := I) g₁ x D (v 0) (v 1)
-  rw [hTA1, hTA2, hTA3, hTB2, hmid, add_sub_cancel_left]
+  have heq : linearizedRicciAt (I := I) g₀ T T' hδ_lt hδ hδ'_lt hδ' x (v 0) (v 1) s =
+      deriv (fun t => ricciTensor (I := I) (metricPerturbationPath (I := I) g₀ T T' hδ hδ' t)
+        x (v 0) (v 1)) s := by
+    rw [linearizedRicciAt]
+    refine Filter.EventuallyEq.deriv_eq ?_
+    filter_upwards [isOpen_Ioo.mem_nhds hs] with t ht
+    change ricciTensor (I := I)
+        (realizedMetricPath (I := I) g₀ T T' hδ_lt hδ hδ'_lt hδ'
+          (le_max_left 0 (min t 1))
+          (max_le zero_le_one (le_trans (min_le_right t 1) (le_refl 1)))) x (v 0) (v 1) =
+      ricciTensor (I := I) (metricPerturbationPath (I := I) g₀ T T' hδ hδ' t) x (v 0) (v 1)
+    rw [realizedMetricPath_eq_metricPerturbationPath (I := I) g₀ T T' hδ_lt hδ hδ'_lt hδ'
+      (le_max_left 0 (min t 1))
+      (max_le zero_le_one (le_trans (min_le_right t 1) (le_refl 1)))
+      (Icc_subset_metricPerturbationPathDomain hδ_lt hδ'_lt
+        (Set.mem_Icc.mpr ⟨le_max_left 0 (min t 1),
+          max_le zero_le_one (le_trans (min_le_right t 1) (le_refl 1))⟩))]
+    have hclamp : max 0 (min t 1) = t := by
+      rw [min_eq_left ht.2.le, max_eq_right ht.1.le]
+    rw [hclamp]
+  rw [heq]
+  exact (ricci_hasDerivAt_eq_lichnerowicz (I := I) (M := M) g₀ T T' hδ_lt hδ hδ'_lt hδ' hs x v).deriv
 
 end TensorSpectral
 end Parabolic

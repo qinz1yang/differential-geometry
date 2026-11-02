@@ -1,5 +1,6 @@
 import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition.CertificateSides
 import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition.SphereRecLift
+import DifferentialGeometry.Topology.Maps.Proper.FibreNeighborhood
 
 set_option autoImplicit false
 
@@ -494,21 +495,24 @@ theorem isOpen_seamAvoidingSet (c : Fin D.sphereSeamCount) : IsOpen (D.seamAvoid
     (isClosedMap_fst_of_compactSpace (X := N) (Y := Circle)).comp T.toHomeomorph.isClosedMap
   have hgval : ∀ a, (g a).val = D.circ.proj a.val := fun a => D.circ.projection_trivialization b a
   have hbN : b ∈ N := D.circ.mem_neighborhood b
-  have hbG : (⟨b, hbN⟩ : N) ∉ g '' F := by
-    rintro ⟨a, haF, hab⟩
-    have hp : D.circ.proj a.val = b := by rw [← hgval, hab]
-    exact hb a.val hp haF
-  refine ⟨Subtype.val '' (g '' F)ᶜ, ?_, ?_, ⟨⟨b, hbN⟩, hbG, rfl⟩⟩
-  · rintro _ ⟨c', hc', rfl⟩ x hx hxS
+  have hfib : g ⁻¹' {⟨b, hbN⟩} ⊆ Fᶜ := by
+    rintro a ha
+    exact hb a.val (by rw [← hgval a]; exact congrArg Subtype.val ha)
+  obtain ⟨O, hO, hbO, hOsub⟩ :=
+    DifferentialGeometry.Topology.exists_isOpen_fibre_subset_of_isClosedMap
+      hg hF.isOpen_compl hfib
+  refine ⟨Subtype.val '' O, ?_, N.isOpen.isOpenMap_subtype_val O hO, ⟨⟨b, hbN⟩, hbO, rfl⟩⟩
+  · rintro y ⟨y', hy', rfl⟩ x hx hxS
     have hxA : x ∈ A := by
       change D.circ.proj x ∈ N
       rw [hx]
-      exact c'.2
-    apply hc'
-    refine ⟨⟨x, hxA⟩, hxS, Subtype.ext ?_⟩
-    rw [hgval]
-    exact hx
-  · exact N.isOpen.isOpenMap_subtype_val _ (hg F hF).isOpen_compl
+      exact y'.2
+    have hgx : g ⟨x, hxA⟩ = y' := Subtype.ext (by rw [hgval]; exact hx)
+    have hmem : (⟨x, hxA⟩ : A) ∈ g ⁻¹' O := by
+      change g ⟨x, hxA⟩ ∈ O
+      rw [hgx]
+      exact hy'
+    exact hOsub hmem hxS
 
 def seamAvoidingBase (c : Fin D.sphereSeamCount) : TopologicalSpace.Opens D.circ.Base :=
   ⟨D.seamAvoidingSet c, D.isOpen_seamAvoidingSet c⟩

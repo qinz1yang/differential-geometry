@@ -1,6 +1,7 @@
 import DifferentialGeometry.Topology.Manifold.BoundaryTangentFlow.CircleRotation
 import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition.Edges
 import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.Adapters
+import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.Topology.Manifold.ProductBoundary
 
 set_option autoImplicit false
 
@@ -75,16 +76,9 @@ theorem solidChart_mfderiv_bijective (q : UnitDisc.{u} × Circle) :
 theorem solidTorusChart_isBoundaryPoint_iff {q : UnitDisc.{u} × Circle} :
     (𝓡∂ 3).IsBoundaryPoint q ↔ (solidChart q).1 ∈ diskRim := by
   rw [(solidChart.isLocalDiffeomorph q).isBoundaryPoint_iff (by simp)]
-  change ((𝓡∂ 2).prod (𝓡 1)).IsBoundaryPoint (solidChart q) ↔
-    (𝓡∂ 2).IsBoundaryPoint (solidChart q).1
-  rw [ModelWithCorners.isBoundaryPoint_iff_not_isInteriorPoint,
-    ModelWithCorners.isBoundaryPoint_iff_not_isInteriorPoint]
-  change solidChart q ∉ ((𝓡∂ 2).prod (𝓡 1)).interior _ ↔
-    (solidChart q).1 ∉ (𝓡∂ 2).interior _
-  have hc : (𝓡 1).interior Circle = univ := ModelWithCorners.interior_eq_univ
-  rw [ModelWithCorners.interior_prod, mem_prod, hc]
-  simp only [mem_univ, and_true]
-
+  simpa [diskRim] using
+    (DifferentialGeometry.Topology.Manifold.isBoundaryPoint_prod_iff
+      (I := 𝓡∂ 2) (J := 𝓡 1) (m := (solidChart q).1) (n := (solidChart q).2))
 def solidProj (q : UnitDisc.{u} × Circle) : Circle :=
   (solidChart q).2
 
@@ -93,15 +87,14 @@ theorem solidProj_smooth : ContMDiff (𝓡∂ 3) (𝓡 1) ∞ solidProj.{u} :=
 
 theorem solidProj_submersion (q : UnitDisc.{u} × Circle) :
     Surjective (mfderiv (𝓡∂ 3) (𝓡 1) solidProj q) := by
-  have h := solidChart_mfderiv_bijective q
+  have h := DifferentialGeometry.surjective_mfderiv_prod_snd
+    (I := 𝓡∂ 2) (J := 𝓡 1) (solidChart q)
   change Surjective (mfderiv (𝓡∂ 3) (𝓡 1) (Prod.snd ∘ solidChart) q)
-  rw [mfderiv_comp q mdifferentiableAt_snd (solidChart.mdifferentiable (by simp) q),
-    mfderiv_snd]
-  change Surjective (fun v => (mfderiv (𝓡∂ 3) ((𝓡∂ 2).prod (𝓡 1)) solidChart q v).2)
+  rw [mfderiv_comp q mdifferentiableAt_snd (solidChart.mdifferentiable (by simp) q)]
   intro v
-  obtain ⟨w, hw⟩ := h.surjective (0, v)
-  exact ⟨w, congrArg Prod.snd hw⟩
-
+  obtain ⟨w, hw⟩ := h v
+  obtain ⟨u, hu⟩ := (solidChart_mfderiv_bijective q).surjective w
+  exact ⟨u, by rw [ContinuousLinearMap.comp_apply, hu, hw]⟩
 def solidRotation (q : UnitDisc.{u} × Circle) (t : ℝ) : UnitDisc.{u} × Circle :=
   solidChart.symm ((solidChart q).1, Circle.exp t * (solidChart q).2)
 

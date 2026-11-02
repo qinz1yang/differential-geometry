@@ -166,3 +166,155 @@ theorem exists_metric_equivalence_bound_on_icc_of_metricFamilySmoothOn
 end DifferentialGeometry.Geometry.Curvature
 
 end
+
+
+namespace DifferentialGeometry.Geometry.Metric
+
+theorem exists_uniform_metricEquiv_on_compact
+    {X E : Type*} [TopologicalSpace X] [CompactSpace X]
+    [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimensional ℝ E]
+    (G : X → E →L[ℝ] E →L[ℝ] ℝ) (A : ℝ → X → E →L[ℝ] E →L[ℝ] ℝ)
+    (hG : ∀ x v, v ≠ 0 → 0 < G x v v) (hGc : Continuous G)
+    (hA : ∀ t x v, v ≠ 0 → 0 < A t x v v)
+    (hAc : Continuous (fun p : ℝ × X => A p.1 p.2)) {a c : ℝ} :
+    ∃ Λ : ℝ, 1 ≤ Λ ∧ ∀ t ∈ Set.Icc a c, ∀ x v,
+      Λ⁻¹ * G x v v ≤ A t x v v ∧ A t x v v ≤ Λ * G x v v := by
+  classical
+  by_cases hab : a ≤ c
+  · by_cases hX : Nonempty X
+    · let S : Set E := {v | ‖v‖ = 1}
+      have hS : IsCompact S := by
+        simpa [S, Metric.sphere, dist_eq_norm] using isCompact_sphere (0 : E) 1
+      let : CompactSpace (Set.Icc a c) := isCompact_iff_compactSpace.mp isCompact_Icc
+      let : CompactSpace S := isCompact_iff_compactSpace.mp hS
+      let f : (Set.Icc a c) × X × S → ℝ := fun p =>
+        A (p.1.1 : ℝ) p.2.1 p.2.2 p.2.2 / G p.2.1 p.2.2 p.2.2
+      have hf : Continuous f := by
+        have htx : Continuous (fun p : (Set.Icc a c) × X × S =>
+            ((p.1.1 : ℝ), p.2.1)) :=
+          (continuous_subtype_val.comp continuous_fst).prodMk
+            (continuous_fst.comp continuous_snd)
+        have hu : Continuous (fun p : (Set.Icc a c) × X × S =>
+            (p.2.2 : E)) :=
+          continuous_subtype_val.comp (continuous_snd.comp continuous_snd)
+        have hnum : Continuous (fun p : (Set.Icc a c) × X × S =>
+            A (p.1.1 : ℝ) p.2.1 p.2.2 p.2.2) :=
+          ((hAc.comp htx).clm_apply hu).clm_apply hu
+        have hGx : Continuous (fun p : (Set.Icc a c) × X × S => G p.2.1) :=
+          hGc.comp (continuous_fst.comp continuous_snd)
+        have hden : Continuous (fun p : (Set.Icc a c) × X × S =>
+            G p.2.1 p.2.2 p.2.2) :=
+          (hGx.clm_apply hu).clm_apply hu
+        refine hnum.div hden ?_
+        intro p
+        exact ne_of_gt (hG p.2.1 p.2.2 (by
+          intro hv
+          have h1 : (p.2.2 : E) ∈ S := p.2.2.property
+          simp only [S, Set.mem_ofPred_eq] at h1
+          rw [hv] at h1
+          norm_num at h1))
+      by_cases hne : S.Nonempty
+      · obtain ⟨x₀⟩ := hX
+        obtain ⟨u₀, hu₀⟩ := hne
+        have hPne : (Set.univ : Set ((Set.Icc a c) × X × S)).Nonempty :=
+          ⟨(⟨a, le_rfl, hab⟩, x₀, ⟨u₀, hu₀⟩), Set.mem_univ _⟩
+        obtain ⟨pmin, -, hmin⟩ := isCompact_univ.exists_isMinOn hPne hf.continuousOn
+        obtain ⟨pmax, -, hmax⟩ := isCompact_univ.exists_isMaxOn hPne hf.continuousOn
+        let m : ℝ := f pmin
+        let M : ℝ := f pmax
+        have hmpos : 0 < m := by
+          have hden : 0 < G pmin.2.1 pmin.2.2 pmin.2.2 := hG _ _ (by
+            intro hv
+            have h1 : (pmin.2.2 : E) ∈ S := pmin.2.2.property
+            simp only [S, Set.mem_ofPred_eq] at h1
+            rw [hv] at h1
+            norm_num at h1)
+          have hnum : 0 < A (pmin.1.1 : ℝ) pmin.2.1 pmin.2.2 pmin.2.2 := hA _ _ _ (by
+            intro hv
+            have h1 : (pmin.2.2 : E) ∈ S := pmin.2.2.property
+            simp only [S, Set.mem_ofPred_eq] at h1
+            rw [hv] at h1
+            norm_num at h1)
+          exact div_pos hnum hden
+        let Λ : ℝ := max 1 (max M m⁻¹)
+        have hΛ1 : 1 ≤ Λ := le_max_left _ _
+        have hΛM : M ≤ Λ := le_trans (le_max_left _ _) (le_max_right _ _)
+        have hΛm : m⁻¹ ≤ Λ := le_trans (le_max_right _ _) (le_max_right _ _)
+        have hΛpos : 0 < Λ := lt_of_lt_of_le zero_lt_one hΛ1
+        have hΛinv : Λ⁻¹ ≤ m := by
+          rw [inv_le_comm₀ hΛpos hmpos]
+          exact hΛm
+        refine ⟨Λ, hΛ1, ?_⟩
+        intro t ht x v
+        by_cases hv : v = 0
+        · subst v
+          simp
+        · have hvpos : 0 < ‖v‖ := norm_pos_iff.mpr hv
+          let u : S := ⟨(‖v‖⁻¹ : ℝ) • v, by
+            change ‖(‖v‖⁻¹ : ℝ) • v‖ = 1
+            rw [norm_smul, norm_inv, norm_norm, inv_mul_cancel₀ hvpos.ne']⟩
+          have hp : ((⟨t, ht⟩ : Set.Icc a c), x, u) ∈ Set.univ := Set.mem_univ _
+          have hminu : m ≤ A t x u u / G x u u := by
+            simpa [f, m] using hmin hp
+          have hmaxu : A t x u u / G x u u ≤ M := by
+            simpa [f, M] using hmax hp
+          have hGpos : 0 < G x u u := hG x u (by
+            intro hu
+            have h1 : (u : E) ∈ S := u.property
+            simp only [S, Set.mem_ofPred_eq] at h1
+            rw [hu] at h1
+            norm_num at h1)
+          have hAu : m * G x u u ≤ A t x u u := by
+            exact (le_div_iff₀ hGpos).mp hminu
+          have hAu' : A t x u u ≤ M * G x u u := by
+            exact (div_le_iff₀ hGpos).mp hmaxu
+          have huval : (‖v‖ : ℝ) • (u : E) = v := by
+            change (‖v‖ : ℝ) • ((‖v‖⁻¹ : ℝ) • v) = v
+            rw [smul_smul, mul_inv_cancel₀ hvpos.ne', one_smul]
+          have hscaleA : A t x v v = (‖v‖ * ‖v‖) * A t x u u := by
+            have h := congrArg (fun z => A t x z z) huval
+            rw [← h]
+            simp only [ContinuousLinearMap.map_smul, smul_apply, smul_eq_mul]
+            ring
+          have hscaleG : G x v v = (‖v‖ * ‖v‖) * G x u u := by
+            have h := congrArg (fun z => G x z z) huval
+            rw [← h]
+            simp only [ContinuousLinearMap.map_smul, smul_apply, smul_eq_mul]
+            ring
+          have hsq : 0 ≤ ‖v‖ * ‖v‖ := mul_nonneg (norm_nonneg _) (norm_nonneg _)
+          constructor
+          · rw [hscaleA, hscaleG]
+            calc
+              Λ⁻¹ * ((‖v‖ * ‖v‖) * G x u u) ≤ m * ((‖v‖ * ‖v‖) * G x u u) :=
+                mul_le_mul_of_nonneg_right hΛinv (mul_nonneg hsq hGpos.le)
+              _ = (‖v‖ * ‖v‖) * (m * G x u u) := by ring
+              _ ≤ (‖v‖ * ‖v‖) * A t x u u := mul_le_mul_of_nonneg_left hAu hsq
+          · rw [hscaleA, hscaleG]
+            calc
+              (‖v‖ * ‖v‖) * A t x u u ≤ (‖v‖ * ‖v‖) * (M * G x u u) :=
+                mul_le_mul_of_nonneg_left hAu' hsq
+              _ = M * ((‖v‖ * ‖v‖) * G x u u) := by ring
+              _ ≤ Λ * ((‖v‖ * ‖v‖) * G x u u) :=
+                mul_le_mul_of_nonneg_right hΛM (mul_nonneg hsq hGpos.le)
+      · have hzero : ∀ v : E, v = 0 := by
+          intro v
+          by_contra hv
+          have hvpos : 0 < ‖v‖ := norm_pos_iff.mpr hv
+          have : (‖v‖⁻¹ : ℝ) • v ∈ S := by
+            simp only [S, Set.mem_ofPred_eq]
+            rw [norm_smul, norm_inv, norm_norm, inv_mul_cancel₀ hvpos.ne']
+          exact hne ⟨_, this⟩
+        refine ⟨1, le_rfl, ?_⟩
+        intro t ht x v
+        have hv : v = 0 := hzero v
+        subst hv
+        simp
+    · have hEmpty : IsEmpty X := not_nonempty_iff.mp hX
+      refine ⟨1, le_rfl, ?_⟩
+      intro t ht x
+      exact hEmpty.elim x
+  · refine ⟨1, le_rfl, ?_⟩
+    intro t ht
+    exact absurd ht.1 (by linarith [not_le.mp hab, ht.2])
+
+end DifferentialGeometry.Geometry.Metric

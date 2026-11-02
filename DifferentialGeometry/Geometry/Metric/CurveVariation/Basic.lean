@@ -2,6 +2,7 @@ import Mathlib.Geometry.Manifold.Riemannian.Basic
 import Mathlib.Topology.EMetricSpace.BoundedVariation
 import Mathlib.Topology.UnitInterval
 import DifferentialGeometry.Geometry.Metric.Distance.Basic
+import DifferentialGeometry.Topology.EMetricSpace.Variation
 
 noncomputable section
 
@@ -28,19 +29,15 @@ theorem riemannianCurveVariation_comp_le (g : SmoothRiemannianMetric I M)
     (hf : ∀ x y, riemannianEDistOf h (f x) (f y) ≤ L * riemannianEDistOf g x y)
     (γ : ℝ → M) (a b : ℝ) :
     riemannianCurveVariation h (f ∘ γ) a b ≤ L * riemannianCurveVariation g γ a b := by
-  unfold riemannianCurveVariation
-  refine iSup_le fun p => ?_
-  calc
-    _ ≤ ∑ i ∈ Finset.range p.1,
-        (L : ℝ≥0∞) * riemannianEDistOf g (γ (p.2.1 (i + 1))) (γ (p.2.1 i)) :=
-      Finset.sum_le_sum fun i _ => hf _ _
-    _ = (L : ℝ≥0∞) * ∑ i ∈ Finset.range p.1,
-        riemannianEDistOf g (γ (p.2.1 (i + 1))) (γ (p.2.1 i)) :=
-      (Finset.mul_sum ..).symm
-    _ ≤ _ := mul_le_mul_right (α := ℝ≥0∞)
-      (le_iSup (fun q : ℕ × {v : ℕ → ℝ // Monotone v ∧ ∀ i, v i ∈ Icc a b} =>
-        ∑ i ∈ Finset.range q.1,
-          riemannianEDistOf g (γ (q.2.1 (i + 1))) (γ (q.2.1 i))) p) (L : ℝ≥0∞)
+  let : PseudoEMetricSpace M := PseudoEMetricSpace.ofEDist (riemannianEDistOf g)
+    (riemannianEDistOf_self g) (riemannianEDistOf_comm g) (riemannianEDistOf_triangle g)
+  let : TopologicalSpace M := PseudoEMetricSpace.toUniformSpace.toTopologicalSpace
+  let : PseudoEMetricSpace N := PseudoEMetricSpace.ofEDist (riemannianEDistOf h)
+    (riemannianEDistOf_self h) (riemannianEDistOf_comm h) (riemannianEDistOf_triangle h)
+  let : TopologicalSpace N := PseudoEMetricSpace.toUniformSpace.toTopologicalSpace
+  change eVariationOn (f ∘ γ) (Icc a b) ≤ (L : ℝ≥0∞) * eVariationOn γ (Icc a b)
+  exact DifferentialGeometry.Topology.eVariationOn_comp_le
+    (f := f) (L := L) (fun x y => hf x y) γ (Icc a b)
 
 section CurveLengthVariation
 
@@ -214,24 +211,34 @@ theorem riemannianCurveVariation_comp_le_of_mapsTo
     (γ : ℝ → M) (a b : ℝ) (hγ : MapsTo γ (Icc a b) U) :
     riemannianCurveVariation h (fun t => f (γ t)) a b ≤
       ENNReal.ofReal ell * riemannianCurveVariation g γ a b := by
-  unfold riemannianCurveVariation
-  rw [ENNReal.mul_iSup]
-  refine iSup_le fun p => ?_
-  calc ∑ i ∈ Finset.range p.1,
-        riemannianEDistOf h (f (γ (p.2.1 (i + 1)))) (f (γ (p.2.1 i)))
-      ≤ ∑ i ∈ Finset.range p.1, ENNReal.ofReal ell *
-          riemannianEDistOf g (γ (p.2.1 (i + 1))) (γ (p.2.1 i)) :=
-        Finset.sum_le_sum fun i _ =>
-          hf _ (hγ (p.2.2.2 (i + 1))) _ (hγ (p.2.2.2 i))
-    _ = ENNReal.ofReal ell * ∑ i ∈ Finset.range p.1,
-          riemannianEDistOf g (γ (p.2.1 (i + 1))) (γ (p.2.1 i)) :=
-        (Finset.mul_sum ..).symm
-    _ ≤ ⨆ q : ℕ × {u : ℕ → ℝ // Monotone u ∧ ∀ i, u i ∈ Icc a b},
-          ENNReal.ofReal ell * ∑ i ∈ Finset.range q.1,
-            riemannianEDistOf g (γ (q.2.1 (i + 1))) (γ (q.2.1 i)) :=
-        le_iSup (f := fun q : ℕ × {u : ℕ → ℝ // Monotone u ∧ ∀ i, u i ∈ Icc a b} =>
-          ENNReal.ofReal ell * ∑ i ∈ Finset.range q.1,
-            riemannianEDistOf g (γ (q.2.1 (i + 1))) (γ (q.2.1 i))) p
+  let : PseudoEMetricSpace M := PseudoEMetricSpace.ofEDist (riemannianEDistOf g)
+    (riemannianEDistOf_self g) (riemannianEDistOf_comm g) (riemannianEDistOf_triangle g)
+  let : TopologicalSpace M := PseudoEMetricSpace.toUniformSpace.toTopologicalSpace
+  let : PseudoEMetricSpace N := PseudoEMetricSpace.ofEDist (riemannianEDistOf h)
+    (riemannianEDistOf_self h) (riemannianEDistOf_comm h) (riemannianEDistOf_triangle h)
+  let : TopologicalSpace N := PseudoEMetricSpace.toUniformSpace.toTopologicalSpace
+  change eVariationOn (fun t => f (γ t)) (Icc a b) ≤
+    ENNReal.ofReal ell * eVariationOn γ (Icc a b)
+  by_cases hell : 0 ≤ ell
+  · have hcoeff : ENNReal.ofReal ell = (Real.toNNReal ell : ℝ≥0∞) := by
+      rw [ENNReal.ofReal, Real.toNNReal_of_nonneg hell]
+    rw [hcoeff]
+    exact DifferentialGeometry.Topology.eVariationOn_comp_le_of_forall_mem
+      (f := f) (L := Real.toNNReal ell) (s := Icc a b) (γ := γ)
+      (fun x hx y hy => hf (γ x) (hγ hx) (γ y) (hγ hy))
+  · have hellt : ell < 0 := lt_of_not_ge hell
+    have hleft : eVariationOn (fun t => f (γ t)) (Icc a b) = 0 := by
+      unfold eVariationOn
+      refine le_antisymm (iSup_le fun p => ?_) bot_le
+      have hsum : (∑ i ∈ Finset.range p.1,
+          edist (f (γ (p.2.1 (i + 1)))) (f (γ (p.2.1 i)))) = 0 :=
+        Finset.sum_eq_zero fun i _ => by
+          have hle := hf (γ (p.2.1 (i + 1))) (hγ (p.2.2.2 (i + 1)))
+            (γ (p.2.1 i)) (hγ (p.2.2.2 i))
+          rw [ENNReal.ofReal_eq_zero.mpr hellt.le, zero_mul] at hle
+          exact le_antisymm hle bot_le
+      rw [hsum]
+    rw [hleft, ENNReal.ofReal_eq_zero.mpr hellt.le, zero_mul]
 
 theorem riemannianCurveVariation_congr
     (g : SmoothRiemannianMetric I M) {γ δ : ℝ → M} {a b : ℝ}

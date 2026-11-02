@@ -1,11 +1,18 @@
 import DifferentialGeometry.Geometry.Comparison.Volume.BishopGromovBoundaryBuffer
+import DifferentialGeometry.Geometry.Comparison.Volume.AllCentreVolume
+import DifferentialGeometry.Geometry.Comparison.Volume.BishopGromovBoundary
+import DifferentialGeometry.Geometry.Curvature.RicciRestriction
+import DifferentialGeometry.Geometry.TensorField.Defs
+import DifferentialGeometry.Geometry.Measure.OpenSubtypeVolume
+import DifferentialGeometry.Geometry.Metric.ConnectedComponentDistance
+import DifferentialGeometry.Topology.Manifold.ConnectedComponent
 
 set_option autoImplicit false
 
 noncomputable section
 
-open Set TopologicalSpace
-open scoped Manifold ContDiff ENNReal
+open Bundle Set TopologicalSpace
+open scoped Manifold ContDiff ENNReal Bundle
 
 namespace FILL910
 
@@ -13,8 +20,12 @@ universe u
 
 open DifferentialGeometry DifferentialGeometry.Geometry.Riemannian
 open DifferentialGeometry.Geometry.Riemannian.VolumeComparison
+open DifferentialGeometry.Geometry.Curvature
 open DifferentialGeometry.Geometry.Collapse
 open DifferentialGeometry.RicciFlow.Surgery.Topology
+
+attribute [-instance] DifferentialGeometry.Tensor0SBundle.tangentSpaceNormedAddCommGroup
+  DifferentialGeometry.Tensor0SBundle.tangentSpaceNormedSpace
 
 section Closed
 
@@ -94,45 +105,118 @@ theorem A13_all_centre_volume_of_seed_explicit {r₀ w Λ R a : ℝ} (hr₀ : 0 
   have hm2R := hm (2 * R) (by linarith)
   refine ⟨by positivity, ?_⟩
   intro X _ _ _ _ _ g p hseed hsec x hx
-  have hsecx : ∀ q ∈ riemannianBallOf g x (2 * R), SectionalBoundedBelowAt g q (-Λ) := by
-    intro q hq
-    apply hsec q
-    change riemannianEDistOf g p q < ENNReal.ofReal (3 * R)
-    calc riemannianEDistOf g p q ≤ riemannianEDistOf g p x + riemannianEDistOf g x q :=
-          riemannianEDistOf_triangle g p x q
-      _ < ENNReal.ofReal R + ENNReal.ofReal (2 * R) :=
-          ENNReal.add_lt_add_of_le_of_lt (ne_top_of_le_ne_top ENNReal.ofReal_ne_top hx) hx hq
-      _ = ENNReal.ofReal (3 * R) := by
-          rw [← ENNReal.ofReal_add hRpos.le (by linarith)]
-          ring_nf
-  have hseedsub : riemannianBallOf g p r₀ ⊆ riemannianBallOf g x (2 * R) := by
+  let : Bundle.RiemannianBundle (fun y : X ↦ TangentSpace ThreeModel y) :=
+    ⟨g.toRiemannianMetric⟩
+  let : IsContinuousRiemannianBundle ThreeSpace (fun y : X ↦ TangentSpace ThreeModel y) :=
+    ⟨g.inner, g.contMDiff.continuous, fun _ _ _ => rfl⟩
+  have : T3Space X := by
+    let := Manifold.metrizableSpace ThreeModel X
+    infer_instance
+  let : EMetricSpace X := inducedEMetricSpace g
+  let : IsRiemannianManifold ThreeModel X := inducedEMetricSpace_isRiemannianManifold g
+  let : CompleteSpace X := complete_of_compact
+  let : NeZero (Module.finrank ℝ ThreeSpace) :=
+    ⟨by rw [finrank_euclideanSpace_fin]; norm_num⟩
+  have hgX : RiemannianMetricComplete g := RiemannianMetricComplete.of_compact g
+  let C : TopologicalSpace.Opens X := connectedComponentOpen (I := ThreeModel) x
+  let : ConnectedSpace C := connectedComponentOpen_connectedSpace (I := ThreeModel) x
+  let : SigmaCompactSpace C := (isClosed_connectedComponent (x := x)).sigmaCompactSpace
+  have hxle : riemannianEDistOf g p x ≤ ENNReal.ofReal R := hx
+  have hxle' : riemannianEDistOf g x p ≤ ENNReal.ofReal R := by
+    rwa [riemannianEDistOf_comm]
+  have hpC : p ∈ C := by
+    apply DifferentialGeometry.Geometry.Metric.edistOf_ball_subset_connCompOpen g x (R + 1)
+    calc riemannianEDistOf g x p ≤ ENNReal.ofReal R := by
+          rw [riemannianEDistOf_comm]
+          exact hxle
+      _ < ENNReal.ofReal (R + 1) :=
+          (ENNReal.ofReal_lt_ofReal_iff (by linarith)).mpr (by linarith)
+  let pC : C := ⟨p, hpC⟩
+  let xC : C := ⟨x, mem_connectedComponent⟩
+  let gC : SmoothRiemannianMetric ThreeModel C := g.restrictOpen C
+  let : Bundle.RiemannianBundle (fun y : C ↦ TangentSpace ThreeModel y) :=
+    ⟨gC.toRiemannianMetric⟩
+  let : IsContinuousRiemannianBundle ThreeSpace (fun y : C ↦ TangentSpace ThreeModel y) :=
+    ⟨gC.inner, gC.contMDiff.continuous, fun _ _ _ => rfl⟩
+  let : EMetricSpace C := inducedEMetricSpace gC
+  let : PseudoEMetricSpace C := (inducedEMetricSpace gC).toPseudoEMetricSpace
+  let : UniformSpace C := PseudoEMetricSpace.toUniformSpace
+  let : IsRiemannianManifold ThreeModel C := inducedEMetricSpace_isRiemannianManifold gC
+  have hgC : RiemannianMetricComplete gC :=
+    DifferentialGeometry.Geometry.Metric.riemannianMetricComplete_restrictOpen_connCompOpen g x hgX
+  let : CompleteSpace C := hgC.complete
+  have hEnormC : IsMetricNorm (I := ThreeModel) gC := isMetricNorm_of_riemannianBundle gC
+  have hball (q : C) (r : ℝ) :
+      (Subtype.val : C → X) ⁻¹' riemannianBallOf g (q : X) r =
+        riemannianBallOf gC q r := by
+    ext z
+    change riemannianEDistOf g (q : X) (z : X) < ENNReal.ofReal r ↔
+      riemannianEDistOf gC q z < ENNReal.ofReal r
+    rw [DifferentialGeometry.Geometry.Metric.edistOf_restrictOpen_connCompOpen g x q z]
+  have hvolume (q : C) (r : ℝ) (hsub : riemannianBallOf g (q : X) r ⊆ C) :
+      DifferentialGeometry.Geometry.Riemannian.VolumeComparison.ballVolume gC q r =
+        DifferentialGeometry.Geometry.Riemannian.VolumeComparison.ballVolume g (q : X) r := by
+    let : MeasurableSpace X := borel X
+    let : BorelSpace X := ⟨rfl⟩
+    have hmv := DifferentialGeometry.Geometry.Measure.riemannianVolumeMeasure_restrictOpen_preimage_of_subset g C
+      (isOpen_riemannianBallOf g (q : X) r).measurableSet hsub
+    change (Integral.Measure.riemannianVolumeMeasure ThreeModel C gC) (riemannianBallOf gC q r) =
+      (Integral.Measure.riemannianVolumeMeasure ThreeModel X g) (riemannianBallOf g (q : X) r)
+    rw [← hball q r]
+    exact hmv
+  have hsub_p (r : ℝ) (hr0 : 0 ≤ r) (hr : r ≤ 2 * R) :
+      riemannianBallOf g p r ⊆ C := by
     intro y hy
-    change riemannianEDistOf g x y < ENNReal.ofReal (2 * R)
-    calc riemannianEDistOf g x y ≤ riemannianEDistOf g x p + riemannianEDistOf g p y :=
+    apply DifferentialGeometry.Geometry.Metric.edistOf_ball_subset_connCompOpen g x (3 * R + 1)
+    calc riemannianEDistOf g x y ≤
+          riemannianEDistOf g x p + riemannianEDistOf g p y :=
           riemannianEDistOf_triangle g x p y
-      _ < ENNReal.ofReal R + ENNReal.ofReal r₀ := by
-          rw [riemannianEDistOf_comm g x p]
-          exact ENNReal.add_lt_add_of_le_of_lt (ne_top_of_le_ne_top ENNReal.ofReal_ne_top hx) hx hy
-      _ = ENNReal.ofReal (R + r₀) := (ENNReal.ofReal_add hRpos.le hr₀.le).symm
-      _ ≤ ENNReal.ofReal (2 * R) := ENNReal.ofReal_le_ofReal (by linarith)
-  have hcross := localBishopGromov_cross_of_compact_three g x hΛ ha (by linarith) hsecx
-  have hvol2R : ENNReal.ofReal (w * r₀ ^ 3) ≤ ballVolume g x (2 * R) :=
-    hseed.trans (MeasureTheory.measure_mono hseedsub)
-  have hkey : ENNReal.ofReal (modelVolume (-Λ) 3 (2 * R)) *
-      ENNReal.ofReal (w * r₀ ^ 3 * modelVolume (-Λ) 3 a /
-        (a ^ 3 * modelVolume (-Λ) 3 (2 * R)) * a ^ 3) ≤
-      ENNReal.ofReal (modelVolume (-Λ) 3 (2 * R)) * ballVolume g x a := by
-    have heq : modelVolume (-Λ) 3 (2 * R) *
-        (w * r₀ ^ 3 * modelVolume (-Λ) 3 a / (a ^ 3 * modelVolume (-Λ) 3 (2 * R)) * a ^ 3) =
-        w * r₀ ^ 3 * modelVolume (-Λ) 3 a := by
-      field_simp
-    rw [← ENNReal.ofReal_mul hm2R.le, heq, ENNReal.ofReal_mul (by positivity)]
-    calc ENNReal.ofReal (w * r₀ ^ 3) * ENNReal.ofReal (modelVolume (-Λ) 3 a)
-        ≤ ballVolume g x (2 * R) * ENNReal.ofReal (modelVolume (-Λ) 3 a) := by gcongr
-      _ ≤ ENNReal.ofReal (modelVolume (-Λ) 3 (2 * R)) * ballVolume g x a := hcross
-  exact (ENNReal.mul_le_mul_iff_right (ENNReal.ofReal_pos.mpr hm2R).ne'
-    ENNReal.ofReal_ne_top).mp hkey
-
+      _ < ENNReal.ofReal R + ENNReal.ofReal r :=
+          ENNReal.add_lt_add_of_le_of_lt
+            (ne_top_of_le_ne_top ENNReal.ofReal_ne_top hxle') hxle' hy
+      _ = ENNReal.ofReal (R + r) := (ENNReal.ofReal_add hRpos.le hr0).symm
+      _ ≤ ENNReal.ofReal (3 * R + 1) := ENNReal.ofReal_le_ofReal (by linarith)
+  have hsub_x (r : ℝ) : riemannianBallOf g x r ⊆ C :=
+    DifferentialGeometry.Geometry.Metric.edistOf_ball_subset_connCompOpen g x r
+  have hseedC : ENNReal.ofReal (w * r₀ ^ Module.finrank ℝ ThreeSpace) ≤
+      DifferentialGeometry.Geometry.Riemannian.VolumeComparison.ballVolume gC pC r₀ := by
+    rw [hvolume pC r₀ (hsub_p r₀ hr₀.le (by linarith)), finrank_euclideanSpace_fin]
+    simpa only [DifferentialGeometry.Geometry.Riemannian.VolumeComparison.ballVolume,
+      riemannianBallOf, riemannianEDistOf] using hseed
+  have hRicC : ∀ q ∈ riemannianBallOf gC pC (3 * R),
+      ∀ v : TangentSpace ThreeModel q,
+      ((((Module.finrank ℝ ThreeSpace - 1 : ℕ) : ℝ) * (-Λ)) * gC.inner q v v) ≤
+        ricciTensor gC q v v := by
+    intro q hq v
+    have hq' : (q : X) ∈ riemannianBallOf g p (3 * R) := by
+      change riemannianEDistOf g p (q : X) < ENNReal.ofReal (3 * R)
+      change riemannianEDistOf gC pC q < ENNReal.ofReal (3 * R) at hq
+      rw [DifferentialGeometry.Geometry.Metric.edistOf_restrictOpen_connCompOpen g x pC q] at hq
+      exact hq
+    have hv := ricci_lower_of_sectionalBoundedBelowAt g (q : X) (hsec (q : X) hq')
+      (mfderiv ThreeModel ThreeModel (Subtype.val : C → X) q v)
+    rw [SmoothRiemannianMetric.restrictOpen_inner, ricciTensor_restrictOpen]
+    simpa only [mfderiv_subtype_val_apply] using hv
+  have hmain :=
+    DifferentialGeometry.Geometry.Riemannian.VolumeComparison.all_centre_volume_lower_of_seed
+      (E := ThreeSpace) (I := ThreeModel) (M := C) gC hEnormC pC
+      (K := -Λ) (r₀ := r₀) (w := w) (R := R) (a := a)
+      (neg_nonpos.mpr hΛ) hr₀ hw hR ha haR hseedC hRicC
+  have hxC : xC ∈ riemannianClosedBallOf gC pC R := by
+    change riemannianEDistOf gC pC xC ≤ ENNReal.ofReal R
+    rw [DifferentialGeometry.Geometry.Metric.edistOf_restrictOpen_connCompOpen g x pC xC]
+    exact hxle
+  have hxmain := hmain xC hxC
+  rw [finrank_euclideanSpace_fin] at hxmain
+  rw [hvolume xC a (hsub_x a)] at hxmain
+  have hcoef : w * r₀ ^ 3 * modelVolume (-Λ) 3 a /
+      modelVolume (-Λ) 3 (2 * R) =
+      w * r₀ ^ 3 * modelVolume (-Λ) 3 a /
+        (a ^ 3 * modelVolume (-Λ) 3 (2 * R)) * a ^ 3 := by
+    field_simp [ha.ne']
+  rw [← hcoef]
+  simpa only [DifferentialGeometry.Geometry.Riemannian.VolumeComparison.ballVolume,
+    riemannianBallOf, riemannianEDistOf] using hxmain
 theorem A13_all_centre_volume_of_seed {r₀ w Λ R a : ℝ} (hr₀ : 0 < r₀) (hw : 0 < w)
     (hΛ : 0 ≤ Λ) (hR : r₀ ≤ R) (ha : 0 < a) (haR : a ≤ R) :
     ∃ κ : ℝ, 0 < κ ∧

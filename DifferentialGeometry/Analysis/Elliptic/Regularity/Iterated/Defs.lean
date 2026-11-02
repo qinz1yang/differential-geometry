@@ -76,7 +76,7 @@ noncomputable def laplacianDomainPow (g : SmoothRiemannianMetric I M) (k : ℕ) 
   Nat.recAux (motive := fun _ => Submodule ℝ (H1Compl (I := I) (M := M) g))
     ⊤
     (fun k _ => LinearMap.range
-      ((resolvent (I := I) (M := M) g).toLinearMap.comp
+      ((Laplacian.resolvent (I := I) (M := M) g).toLinearMap.comp
         (iteratedResolventL2 (I := I) (M := M) g k).toLinearMap)) k
 
 @[simp] lemma laplacianDomainPow_zero (g : SmoothRiemannianMetric I M) :
@@ -85,7 +85,7 @@ noncomputable def laplacianDomainPow (g : SmoothRiemannianMetric I M) (k : ℕ) 
 lemma laplacianDomainPow_succ (g : SmoothRiemannianMetric I M) (k : ℕ) :
     laplacianDomainPow (I := I) (M := M) g (k + 1) =
       LinearMap.range
-        ((resolvent (I := I) (M := M) g).toLinearMap.comp
+        ((Laplacian.resolvent (I := I) (M := M) g).toLinearMap.comp
           (iteratedResolventL2 (I := I) (M := M) g k).toLinearMap) := rfl
 
 lemma laplacianDomainPow_one (g : SmoothRiemannianMetric I M) :
@@ -100,7 +100,7 @@ lemma laplacianDomainPow_succ_mem_iff (g : SmoothRiemannianMetric I M) (k : ℕ)
     {u : H1Compl (I := I) (M := M) g} :
     u ∈ laplacianDomainPow (I := I) (M := M) g (k + 1) ↔
       ∃ f : Lp ℝ 2 (riemannianVolumeMeasure (I := I) (M := M) g),
-        u = resolvent (I := I) (M := M) g
+        u = Laplacian.resolvent (I := I) (M := M) g
           (iteratedResolventL2 (I := I) (M := M) g k f) := by
   rw [laplacianDomainPow_succ]
   rw [LinearMap.mem_range]

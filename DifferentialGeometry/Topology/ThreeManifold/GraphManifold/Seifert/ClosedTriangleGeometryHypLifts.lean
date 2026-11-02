@@ -182,7 +182,7 @@ def psiC (z : ℂ) : Circle := Circle.exp (-(K.phase.theta z (K.D.f z)))
 def liftP (x : ModelCoordinates) : ℂ × Circle :=
   (K.D.f (hb x), eC (x 2 / K.ℓ) * K.psiC (hb x))
 
-def liftM (x : ModelCoordinates) : ℂ × Circle := conjPair (K.liftP (reflectMap K.c₀ x))
+protected def liftM (x : ModelCoordinates) : ℂ × Circle := conjPair (K.liftP (reflectMap K.c₀ x))
 
 def betaOne (z : ℂ) : ℝ :=
   -(K.ψ₁ z / K.ℓ) -
@@ -368,7 +368,7 @@ theorem liftM_eq_liftP {x : ModelCoordinates} (hV : hb x ∈ K.D.V 0)
   have hz1 : ‖z‖ < 1 := norm_lt_one_of_mem_V K.hσ hV
   have hfl : K.D.f (conj z) = conj (K.D.f z) := K.D.f_refl 0 z hV
   have hθ := K.phase.theta_wallZero (z := z) (z' := conj z) hre (K.ψ₂_conj z hz1)
-  unfold liftM liftP conjPair
+  unfold HypDatum.liftM liftP conjPair
   rw [hb_reflectMap, ← hz, hfl, Complex.conj_conj, reflectMap_two]
   congr 1
   rw [psiC, hfl, mul_inv, ← Circle.exp_neg, neg_neg, eC, eC, ← Circle.exp_neg, ← Circle.exp_add,

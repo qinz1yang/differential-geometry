@@ -1012,3 +1012,29 @@ end Rescaling
 end Perelman
 
 end DifferentialGeometry.RicciFlow
+
+namespace DifferentialGeometry.PDE.RicciFlow.Perelman
+
+open DifferentialGeometry.RicciFlow.Perelman
+
+theorem rescalePinchingFunction_antitone {Φ : ℝ → ℝ} (hΦ : AdmissiblePinchingFunction Φ)
+    {A₀ A : ℝ} (hA₀ : 0 < A₀) (hA : A₀ ≤ A) (v : ℝ) :
+    rescalePinchingFunction A Φ v ≤ rescalePinchingFunction A₀ Φ v := by
+  have hApos : 0 < A := hA₀.trans_le hA
+  unfold rescalePinchingFunction
+  rcases le_or_gt v 0 with hv | hv
+  · have h1 : Φ (A * v) ≤ Φ (A₀ * v) := hΦ.mono (by nlinarith)
+    have h2 : A⁻¹ ≤ A₀⁻¹ := inv_anti₀ hA₀ hA
+    have h3 := hΦ.pos (A * v)
+    calc A⁻¹ * Φ (A * v) ≤ A₀⁻¹ * Φ (A * v) := mul_le_mul_of_nonneg_right h2 h3.le
+      _ ≤ A₀⁻¹ * Φ (A₀ * v) := mul_le_mul_of_nonneg_left h1 (inv_nonneg.mpr hA₀.le)
+  · have hq := hΦ.quotientAntitoneOn (show A₀ * v ∈ Set.Ioi 0 from mul_pos hA₀ hv)
+      (show A * v ∈ Set.Ioi 0 from mul_pos hApos hv) (mul_le_mul_of_nonneg_right hA hv.le)
+    have e1 : A⁻¹ * Φ (A * v) = v * (Φ (A * v) / (A * v)) := by
+      field_simp
+    have e2 : A₀⁻¹ * Φ (A₀ * v) = v * (Φ (A₀ * v) / (A₀ * v)) := by
+      field_simp
+    rw [e1, e2]
+    exact mul_le_mul_of_nonneg_left hq hv.le
+
+end DifferentialGeometry.PDE.RicciFlow.Perelman

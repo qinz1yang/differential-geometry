@@ -2,6 +2,7 @@ import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.KappaSolutions.Anci
 import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.LGeometry.CutLocus.Minimizer.RegularBaseTime
 import DifferentialGeometry.Geometry.Metric.SolutionBasic
 import DifferentialGeometry.Geometry.Neck.ModelWitness
+import Mathlib.Topology.Order.OrderClosed
 
 set_option autoImplicit false
 
@@ -110,7 +111,7 @@ theorem redVolume_anti_Ico_of_base_eq_of_mem_regular
     DifferentialGeometry.RicciFlow.Perelman.redVolume S T x tau₂ ≤
       DifferentialGeometry.RicciFlow.Perelman.redVolume S T x tau₁ :=
   redVolume_anti_Ico_of_base_eq S S' hbase hS' T x htau₁ h12
-    (fun t ht => (lt_or_eq_of_le ht.2).elim
+    (fun _ ht => (lt_or_eq_of_le ht.2).elim
       (fun htT => hslab ⟨ht.1, htT⟩) (fun htT => htT.symm ▸ hT))
 
 end IcoBaseEq
@@ -164,16 +165,18 @@ theorem ancient_reducedVolume_antitone_of_baseTime_continuity
       Tendsto (fun T : ℝ => intrinsicReducedVolume F.S T p tau)
         (𝓝[<] (0 : ℝ)) (𝓝 (intrinsicReducedVolume F.S 0 p tau))) :
     AntitoneOn (intrinsicReducedVolume F.S 0 p) (Set.Ioi 0) := by
-  intro tau₁ h₁ tau₂ h₂ h₁₂
-  have hreg : ∀ T : ℝ, T < 0 →
-      intrinsicReducedVolume F.S T p tau₂ ≤
-        intrinsicReducedVolume F.S T p tau₁ := by
-    intro T hT
-    have hanti := ancient_reducedVolume_antitone_of_regular_base F hF p (T := T)
+  apply antitoneOn_of_frequently_antitoneOn_of_tendsto
+    (l := 𝓝[<] (0 : ℝ))
+    (F := fun T : ℝ => intrinsicReducedVolume F.S T p)
+    (f := intrinsicReducedVolume F.S 0 p)
+    (s := Set.Ioi 0)
+  · apply Filter.Eventually.frequently
+    filter_upwards [self_mem_nhdsWithin] with T hT
+    exact ancient_reducedVolume_antitone_of_regular_base F hF p
       (by simpa only [ancientTimeInterval_regular, Set.mem_Iio] using hT)
-    exact hanti h₁ h₂ h₁₂
-  exact le_of_tendsto_of_tendsto (hcont tau₂ h₂) (hcont tau₁ h₁)
-    (Filter.mem_of_superset self_mem_nhdsWithin fun T hT => hreg T hT)
+  · intro tau htau
+    exact hcont tau htau
+
 
 end AncientTerminal
 

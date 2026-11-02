@@ -66,7 +66,7 @@ theorem iterCov_succ_le_of_connection_change_tower_lt_top
     fun s m => cont_mdiff_on_christoffel_correction_field D hDsm X hX s m
   have hcorrSum_sm : ∀ m : Fin (r + 1) → Idx,
       ContMDiffOn I 𝓘(ℝ, ℝ) ∞ (fun y => ∑ s : Fin r, christoffelCorrectionField D X s y m) u :=
-    fun m => contMDiffOn_finset_sum Finset.univ _ (fun s _ => hcorr_sm s m)
+    fun m => RicciFlow.contMDiffOn_finset_sum Finset.univ _ (fun s _ => hcorr_sm s m)
   have htri : compL2 (iterCovComp (I := I) frame chrH
       (fun z m => iterCovComp (I := I) frame chrH X 1 z m) k x) ≤
       compL2 (iterCovComp (I := I) frame chrH

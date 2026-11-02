@@ -14,7 +14,7 @@ variable {H : Type*} [TopologicalSpace H] {I : ModelWithCorners ℝ E H}
 variable {M : Type*} [TopologicalSpace M] [ChartedSpace H M] [IsManifold I ∞ M]
 
 omit [FiniteDimensional ℝ E] in
-private theorem hasMFDerivWithinAt_of_hasFDerivWithinAt_chartReading
+theorem hasMFDerivWithinAt_of_hasFDerivWithinAt_chartReading
     {c : ℝ → M} {α : M} {s : Set ℝ} {t : ℝ}
     (ht : t ∈ s) (hsrc : ∀ r ∈ s, c r ∈ (chartAt H α).source)
     {L : ℝ →L[ℝ] E}

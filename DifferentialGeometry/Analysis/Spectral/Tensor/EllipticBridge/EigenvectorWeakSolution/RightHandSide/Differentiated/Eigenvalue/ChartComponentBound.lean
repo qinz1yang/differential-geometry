@@ -1,6 +1,7 @@
 import DifferentialGeometry.Analysis.Spectral.Tensor.EllipticBridge.EigenvectorWeakSolution.IteratedRegularity.HigherOrderSobolevBounds
 import DifferentialGeometry.Analysis.Spectral.Tensor.EllipticBridge.EigenvectorWeakSolution.RightHandSide.Differentiated.Energy.OrderDependentBound
 import DifferentialGeometry.Analysis.Spectral.Tensor.EllipticBridge.EigenvectorWeakSolution.RightHandSide.Differentiated.Eigenvalue.SharpSobolevBounds
+import DifferentialGeometry.Analysis.Estimates.ENNReal
 
 open DifferentialGeometry.Analysis.Spectral
 open DifferentialGeometry.Geometry.Curvature
@@ -88,9 +89,25 @@ private lemma iteratedPartial_wkpNorm_le_of_chart_perK
           (chartTargetEuclid (I := I) (M := M) α) :=
     eigenvector_chartComponent_memWkp_arbitrary (I := I) (M := M)
       g r s i ((2 + K') + j) α P₀
-  obtain ⟨_, h_partial⟩ :=
-    eigenvectorChartIteratedPartial_wkpNorm_le_of_memWkp
-      (I := I) (M := M) g r s i α P₀ j (2 + K') h_chart_compact_memWkp idx
+  have hΩ_open : IsOpen (chartTargetEuclid (I := I) (M := M) α) :=
+    chartTargetEuclid_isOpen (I := I) (M := M) α
+  have h_ae := eigenvectorChartIteratedPartial_eq_iterWeakPartial
+    (I := I) (M := M) g r s i α P₀ j idx
+  have h_partial_iter :=
+    (iteratedChosenWeakPartial_memWkp_and_wkpNorm_le
+      (d := Module.finrank ℝ E) (k := 2 + K') (m := j) (p := 2)
+      (by norm_num) hΩ_open h_chart_compact_memWkp idx).2
+  have h_partial : iteratedWeakSobolevNorm (d := Module.finrank ℝ E) (2 + K') 2
+        (eigenvectorChartIteratedPartial (I := I) (M := M)
+          g r s i α P₀ j idx)
+        (chartTargetEuclid (I := I) (M := M) α)
+      ≤ iteratedWeakSobolevNorm (d := Module.finrank ℝ E) ((2 + K') + j) 2
+          (eigenvectorChartComponentFun (I := I) (M := M)
+            g r s i α P₀)
+          (chartTargetEuclid (I := I) (M := M) α) := by
+    rw [wkpNorm_congr_ae (d := Module.finrank ℝ E)
+      (p := 2) (by norm_num) hΩ_open (Filter.EventuallyEq.of_eq h_ae)]
+    exact h_partial_iter
   have h_order_le : (2 + K') + j ≤ K' + m + 3 := by omega
   have h_mono :
       iteratedWeakSobolevNorm (d := Module.finrank ℝ E) ((2 + K') + j) 2
@@ -126,11 +143,8 @@ private lemma exists_ofReal_mul_pow_succ_bound
     (hB : ∃ (D : ℝ) (e : ℕ), 0 ≤ D ∧
       ∀ i, B i ≤ ENNReal.ofReal (D * x i ^ e) * R i) :
     ∃ (C : ℝ) (e : ℕ), 0 ≤ C ∧
-      ∀ i, A i ≤ ENNReal.ofReal (C * x i ^ e) * R i := by
-  obtain ⟨C, hC, hA⟩ := hA
-  obtain ⟨D, e, hD, hB⟩ := hB
-  exact ⟨C * D, e + 1, mul_nonneg hC hD,
-    fun i => ofReal_mul_pow_succ_bound hC (hx i) (hA i) (hB i)⟩
+      ∀ i, A i ≤ ENNReal.ofReal (C * x i ^ e) * R i :=
+  DifferentialGeometry.Analysis.Estimates.exists_ofReal_mul_pow_le_mul_of_le_mul hx hA hB
 
 omit [CompleteSpace E] in
 theorem eigenvectorChartRHSDiff_eLpNorm_le_chartcpt
@@ -428,8 +442,9 @@ theorem eigenvectorChartRHSDiff_wkpNormOne_le_chartcpt
       crossRightConstant crossRightExponent crossRightConstant_nonneg crossRight_bound
       cutoffConstant cutoffExponent cutoffConstant_nonneg cutoff_bound
       Citer eIter hCiter_nn hCiter_bd
-  refine ⟨Cwk * Caggr, eAggr + 1, mul_nonneg hCwk_nn hCaggr_nn, fun i => ?_⟩
-  have hμ_unit : i.fst.val ∈ Set.Ioc (0 : ℝ) 1 := by
+  have h_inv_nn : ∀ i : TensorEigenIdx (I := I) (M := M) g r s,
+      0 ≤ (i.fst.val)⁻¹ := by
+    intro i
     have h_norm :
         ‖tensorResolventEigenbasisVec (I := I) (M := M)
           (tensorResolventL2_isCompactOperator (I := I) (M := M)
@@ -438,36 +453,20 @@ theorem eigenvectorChartRHSDiff_wkpNormOne_le_chartcpt
         (g := g) (r := r) (s := s)
         (tensorResolventL2_isCompactOperator (I := I) (M := M)
           g r s)).norm_eq_one i
-    exact tensorResolvent_eigenvalue_mem_unit_interval (I := I) (M := M) g r s
-      (tensorResolventEigenbasisVec_mem (I := I) (M := M)
-        (tensorResolventL2_isCompactOperator (I := I) (M := M)
-          g r s) i)
-      (by
-        intro h_zero
-        rw [h_zero, norm_zero] at h_norm
-        exact one_ne_zero h_norm.symm)
-  have hμ_pos : 0 < i.fst.val := hμ_unit.1
-  have hμ_le_one : i.fst.val ≤ 1 := hμ_unit.2
-  have hμ_inv_nn : 0 ≤ (i.fst.val)⁻¹ := le_of_lt (inv_pos.mpr hμ_pos)
-  set Rhs : ℝ≥0∞ := ENNReal.ofReal
-      ‖tensorResolventEigenbasisVec (I := I) (M := M)
-        (tensorResolventL2_isCompactOperator (I := I) (M := M)
-          g r s) i‖ with hRhs_def
-  calc iteratedWeakSobolevNorm (d := Module.finrank ℝ E) 1 2
-          (eigenvectorChartRHSDiff (I := I) (M := M)
-            g r s i α P₀ m l)
-          (chartTargetEuclid (I := I) (M := M) α)
-      ≤ ENNReal.ofReal ((i.fst.val)⁻¹ * Cwk) *
-          diffRHSAggregate (I := I) (M := M)
-            g r s i α P₀ m 1 l := hCwk_bd i
-    _ ≤ ENNReal.ofReal ((i.fst.val)⁻¹ * Cwk) *
-          (ENNReal.ofReal (Caggr * (i.fst.val)⁻¹ ^ eAggr) * Rhs) :=
-        mul_le_mul' (le_refl _) (hCaggr_bd i)
-    _ = ENNReal.ofReal ((Cwk * Caggr) * (i.fst.val)⁻¹ ^ (eAggr + 1)) * Rhs := by
-        rw [← mul_assoc, ← ENNReal.ofReal_mul (by positivity)]
-        congr 2
-        rw [pow_succ, mul_comm ((i.fst.val)⁻¹ ^ eAggr) (i.fst.val)⁻¹]
-        ring
+    have hμ_unit : i.fst.val ∈ Set.Ioc (0 : ℝ) 1 :=
+      tensorResolvent_eigenvalue_mem_unit_interval (I := I) (M := M) g r s
+        (tensorResolventEigenbasisVec_mem (I := I) (M := M)
+          (tensorResolventL2_isCompactOperator (I := I) (M := M)
+            g r s) i)
+        (by
+          intro h_zero
+          rw [h_zero, norm_zero] at h_norm
+          exact one_ne_zero h_norm.symm)
+    exact le_of_lt (inv_pos.mpr hμ_unit.1)
+  exact DifferentialGeometry.Analysis.Estimates.exists_ofReal_mul_pow_le_mul_of_le_mul
+    (x := fun (i : TensorEigenIdx (I := I) (M := M) g r s) => (i.fst.val)⁻¹) h_inv_nn
+    ⟨Cwk, hCwk_nn, hCwk_bd⟩
+    ⟨Caggr, eAggr, hCaggr_nn, hCaggr_bd⟩
 
 end TensorSpectral
 end Parabolic

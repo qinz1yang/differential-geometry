@@ -11,7 +11,7 @@ namespace DifferentialGeometry.Topology.PiecewiseLinear
 
 local notation "E3" => EuclideanSpace ℝ (Fin 3)
 
-theorem IsPLAnnulusWithEnds.symm {C J₀ J₁ : Set E3}
+protected theorem IsPLAnnulusWithEnds.symm {C J₀ J₁ : Set E3}
     (h : IsPLAnnulusWithEnds C J₀ J₁) : IsPLAnnulusWithEnds C J₁ J₀ := by
   have hflip : IsPLHomeomorphOn (fun t : ℝ => 1 - t) (Icc 0 1) (Icc 0 1) := by
     refine isPLHomeomorphOn_of_isPiecewiseAffineOn_of_bijOn isHPolytope_Icc.isPolyhedron

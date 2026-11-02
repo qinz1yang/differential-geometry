@@ -29,38 +29,7 @@ theorem range_integralSingularHomologyMap_le_of_continuousOn [T2Space Y] {Z : Ty
         (⟨inclusion h₀, continuous_inclusion h₀⟩ : C(C₀, S))) ≤
       LinearMap.range (integralSingularHomologyMap 1
         (⟨inclusion h₁, continuous_inclusion h₁⟩ : C(C₁, S))) := by
-  have : CompactSpace P := isCompact_iff_compactSpace.mp hP
-  have hmem : ∀ t ∈ Icc (0 : ℝ) 1, ∀ x : P, ((x : Z), t) ∈ P ×ˢ Icc (0 : ℝ) 1 :=
-    fun t ht x => ⟨x.2, ht⟩
-  have h0 : (0 : ℝ) ∈ Icc (0 : ℝ) 1 := left_mem_Icc.mpr zero_le_one
-  have h1 : (1 : ℝ) ∈ Icc (0 : ℝ) 1 := right_mem_Icc.mpr zero_le_one
-  let g₀ : P → C₀ := fun x => ⟨F (x, 0), hC₀ ▸ mem_image_of_mem _ x.2⟩
-  have hg₀c : Continuous g₀ :=
-    (hF.comp_continuous (continuous_subtype_val.prodMk continuous_const) (hmem 0 h0)).subtype_mk _
-  have hg₀ : Function.Bijective g₀ := by
-    refine ⟨fun a b hab => Subtype.ext (hinj₀ a.2 b.2 (congrArg Subtype.val hab)), ?_⟩
-    rintro ⟨c, hc⟩
-    rw [← hC₀] at hc
-    obtain ⟨x, hx, rfl⟩ := hc
-    exact ⟨⟨x, hx⟩, rfl⟩
-  let p₀ : P ≃ₜ C₀ := Continuous.homeoOfEquivCompactToT2 (f := Equiv.ofBijective g₀ hg₀) hg₀c
-  let g : C(C₀, C₁) := ⟨fun c => ⟨F (((p₀.symm c : P) : Z), 1), hC₁ (p₀.symm c).2⟩,
-    (hF.comp_continuous ((continuous_subtype_val.comp p₀.symm.continuous).prodMk
-      continuous_const) fun c => hmem 1 h1 _).subtype_mk _⟩
-  have hhom : ContinuousMap.Homotopic (⟨inclusion h₀, continuous_inclusion h₀⟩ : C(C₀, S))
-      ((⟨inclusion h₁, continuous_inclusion h₁⟩ : C(C₁, S)).comp g) := by
-    refine ⟨{ toFun := fun q => ⟨F (((p₀.symm q.2 : P) : Z), (q.1 : ℝ)), hFS (hmem _ q.1.2 _)⟩
-              continuous_toFun := ?_
-              map_zero_left := ?_
-              map_one_left := ?_ }⟩
-    · exact (hF.comp_continuous ((continuous_subtype_val.comp
-        (p₀.symm.continuous.comp continuous_snd)).prodMk
-        (continuous_subtype_val.comp continuous_fst)) fun q => hmem _ q.1.2 _).subtype_mk _
-    · intro c
-      have hc : ((p₀ (p₀.symm c) : C₀) : Y) = c := congrArg Subtype.val (p₀.apply_symm_apply c)
-      exact Subtype.ext hc
-    · intro c
-      rfl
+  obtain ⟨g, hhom⟩ := exists_homotopic_inclusion_of_continuousOn hP h₀ h₁ hF hFS hinj₀ hC₀ hC₁
   rw [integralSingularHomologyMap_homotopic 1 hhom, integralSingularHomologyMap_comp]
   exact LinearMap.range_comp_le_range _ _
 

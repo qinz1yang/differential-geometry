@@ -31,45 +31,29 @@ theorem rawBundleConnLap_eq_sum_hessian_of_orthonormal
       ∑ i, cov.hessian (LeviCivita g) σ x (e i) (e i) := by
   classical
   by_cases hdim : Module.finrank ℝ E = 0
-  · let _ : IsEmpty (Fin (Module.finrank ℝ E)) := by
-      simp [hdim]
+  · let _ : IsEmpty (Fin (Module.finrank ℝ E)) := by simp [hdim]
     simp [rawBundleConnLap]
   let _ : NeZero (Module.finrank ℝ E) := ⟨hdim⟩
   rw [rawBundleConnLap_eq_sum_hessian g cov hDσ]
   let A := cov.hessian (LeviCivita g) σ x
-  let B : TangentSpace I x →ₗ[ℝ] TangentSpace I x →ₗ[ℝ] V x :=
+  let C : TangentSpace I x →ₗ[ℝ] TangentSpace I x →ₗ[ℝ] V x :=
     { toFun := fun v => (A v).toLinearMap
       map_add' := by intro v w; ext z; simp
       map_smul' := by intro c v; ext z; simp }
-  have hcard : Fintype.card (Fin (Module.finrank ℝ E)) =
-      Module.finrank ℝ (TangentSpace I x) := by rw [Fintype.card_fin]; rfl
-  change (∑ i, B (smoothOrthoFrame g x i x) (smoothOrthoFrame g x i x)) =
-    ∑ i, B (e i) (e i)
-  let D := (tangentMetricData (I := I) g x).metric
-  let : InnerProductSpace.Core ℝ (TangentSpace I x) := D.toCore
-  let : NormedAddCommGroup (TangentSpace I x) :=
-    @InnerProductSpace.Core.toNormedAddCommGroup ℝ (TangentSpace I x) _ _ _ D.toCore
-  let : InnerProductSpace ℝ (TangentSpace I x) :=
-    @InnerProductSpace.ofCore ℝ (TangentSpace I x) _ _ _ D.toCore.toCore
-  have hg (v w : TangentSpace I x) : g.inner x v w = inner ℝ v w := by
-    rw [← TangentMetricData.inner_eq (tangentMetricData (I := I) g x) v w]
-    exact (MetricFiberData.toCore_inner D v w).symm
-  let f := fun i => smoothOrthoFrame g x i x
-  have hf : Orthonormal ℝ f := by
-    rw [orthonormal_iff_ite]
-    intro i j
-    rw [← hg]
-    exact smoothOrthoFrame_orthonormal_at_center g x i j
-  have he' : Orthonormal ℝ e := by
-    rw [orthonormal_iff_ite]
-    intro i j
-    rw [← hg]
-    exact he i j
-  let b := OrthonormalBasis.mk hf
-    (ge_of_eq (hf.linearIndependent.span_eq_top_of_card_eq_finrank hcard))
-  let c := OrthonormalBasis.mk he'
-    (ge_of_eq (he'.linearIndependent.span_eq_top_of_card_eq_finrank hcard))
-  simpa only [b, c, OrthonormalBasis.coe_mk] using b.sum_bilinear_diag_eq c B
+  have hframe : ∀ u : TangentSpace I x,
+      (∑ i : Fin (Module.finrank ℝ E),
+        g.inner x (smoothOrthoFrame g x i x) u •
+          smoothOrthoFrame g x i x) = u :=
+    orthonormal_tangent_expansion g x
+      (fun i => smoothOrthoFrame g x i x)
+      (smoothOrthoFrame_orthonormal_at_center g x)
+  have hparse := parseval_family_sum_bilin_eq g x
+    (W := fun i => smoothOrthoFrame g x i x) hframe e he C
+  change (∑ i : Fin (Module.finrank ℝ E),
+    C (smoothOrthoFrame g x i x) (smoothOrthoFrame g x i x)) =
+      ∑ i : Fin (Module.finrank ℝ E), C (e i) (e i)
+  exact hparse
+
 
 theorem rawBundleConnLap_eq_sum_covariantDerivative_of_orthonormal
     (g : SmoothRiemannianMetric I M) (cov : CovariantDerivative I F V)

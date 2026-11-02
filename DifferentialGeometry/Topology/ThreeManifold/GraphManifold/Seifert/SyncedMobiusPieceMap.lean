@@ -141,7 +141,7 @@ namespace PieceData
 
 variable {F : CircleFibration C U} {M : MobiusBase.{u}} (D : PieceData F M)
 
-def atlas : SmoothBoundaryAtlas (SurfaceModel.model F.base.kind) 2 (range D.ι) :=
+protected def atlas : SmoothBoundaryAtlas (SurfaceModel.model F.base.kind) 2 (range D.ι) :=
   Classical.choice (nonempty_mobiusAtlas M D.hι D.c D.hc D.b D.σ D.hcol D.hint)
 
 theorem isClosed_range : IsClosed (range D.ι) :=

@@ -1,5 +1,6 @@
 import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryPairData
 import DifferentialGeometry.Geometry.Collapse.RescaledLimits.RankExclusion
+import DifferentialGeometry.Geometry.Metric.MetricAgreement
 
 set_option autoImplicit false
 
@@ -37,27 +38,63 @@ theorem completion_attained_data (W : CompactCarrier.{u}) [ConnectedSpace W.Carr
     ballVolume ĝ q r = ENNReal.ofReal (w * r ^ 3) ∧
       ∀ y ∈ riemannianBallOf ĝ q (L * ρ q),
         SectionalBoundedBelowAt ĝ y (-((L * ρ q) ^ 2)⁻¹) := by
-  have hdata := completion_cut_local_data W g ĝ (by norm_num) heq (ρ := 1) one_pos
+  have hdata_u := completion_cut_local_data (a := 4) W g (pieceInteriorMetric W g ⊤)
+    (by norm_num) (fun _ _ => rfl) (ρ := 1) one_pos
   have hbudget : ∀ {C : ℝ}, 0 ≤ C → 24 * C ≤ n →
       ENNReal.ofReal (3 * C * ρ q + 4) < distanceToBoundary W g q :=
     fun hC hn => ofReal_buffer_lt_distanceToBoundary W g ρ hρ hbcp hC hn q hq
-  refine ⟨?_, ?_⟩
-  · have hb := hbudget (C := 2 / 3) (by norm_num) (by linarith)
-    have hrq : ENNReal.ofReal (r * 1 + 4) ≤ distanceToBoundary W g q :=
-      (ENNReal.ofReal_le_ofReal (by nlinarith [hρ q])).trans hb.le
-    have h := (hdata.2.2 q hr.le hrq).1
-    rw [mul_one] at h
-    rw [h, hvol]
-  · have hb := hbudget (C := L / 3) (by positivity) (by linarith)
-    have hr' : 3 * (L / 3) * ρ q = L * ρ q := by ring
-    rw [hr'] at hb
-    have hball := image_val_riemannianBallOf_cut W g ĝ (by norm_num) heq q
-      (mul_nonneg hL (hρ q).le) hb.le
-    have hsub := riemannianBallOf_subset_lt_distanceToBoundary W g
-      (mul_nonneg hL (hρ q).le) (by norm_num) hb.le
+  have hU : IsOpen {x : W.pieceInterior ⊤ | ENNReal.ofReal 4 < distanceToBoundary W g x} :=
+    (isOpen_lt_distanceToBoundary W g 4).preimage continuous_subtype_val
+  have heqU : ∀ x ∈ {x : W.pieceInterior ⊤ |
+      ENNReal.ofReal 4 < distanceToBoundary W g x},
+      (pieceInteriorMetric W g ⊤).inner x = ĝ.inner x :=
+    fun x hx => (heq x hx.le).symm
+  have hb_r := hbudget (C := 2 / 3) (by norm_num) (by linarith)
+  have hbud_r : ENNReal.ofReal (r + 4) ≤ distanceToBoundary W g q :=
+    (ENNReal.ofReal_le_ofReal (by nlinarith [hρ q])).trans hb_r.le
+  have himg_r : Subtype.val '' riemannianBallOf (pieceInteriorMetric W g ⊤) q r =
+      riemannianBallOf g q.val r :=
+    image_val_riemannianBallOf_cut W g (pieceInteriorMetric W g ⊤) (a := 4)
+      (by norm_num) (fun _ _ => rfl) q hr.le hbud_r
+  have hsub_r := riemannianBallOf_subset_lt_distanceToBoundary W g hr.le (by norm_num) hbud_r
+  have hball_u_r : riemannianBallOf (pieceInteriorMetric W g ⊤) q r ⊆
+      {x : W.pieceInterior ⊤ | ENNReal.ofReal 4 < distanceToBoundary W g x} := by
     intro y hy
-    have hy' : y.val ∈ riemannianBallOf g q.val (L * ρ q) := hball ▸ ⟨y, hy, rfl⟩
-    exact ((hdata.1 y (hsub hy') _).1).mpr (hsec _ hy')
+    have hy' : y.val ∈ riemannianBallOf g q.val r := himg_r ▸ ⟨y, hy, rfl⟩
+    exact hsub_r hy'
+  have hgen_r := DifferentialGeometry.Geometry.Metric.ball_eq_and_bounds_transfer_of_eqOn_ball
+    (g := pieceInteriorMetric W g ⊤) (g' := ĝ) hU heqU q hr.le hball_u_r
+  have hvol_u : ballVolume (pieceInteriorMetric W g ⊤) q r = ballVolume g q.val r := by
+    simpa using (hdata_u.2.2 q hr.le (by simpa using hbud_r)).1
+  have hb_s := hbudget (C := L / 3) (by positivity) (by linarith)
+  have hr' : 3 * (L / 3) * ρ q = L * ρ q := by ring
+  rw [hr'] at hb_s
+  have himg_s : Subtype.val '' riemannianBallOf (pieceInteriorMetric W g ⊤) q (L * ρ q) =
+      riemannianBallOf g q.val (L * ρ q) :=
+    image_val_riemannianBallOf_cut W g (pieceInteriorMetric W g ⊤) (a := 4)
+      (by norm_num) (fun _ _ => rfl) q (mul_nonneg hL (hρ q).le) hb_s.le
+  have hsub_s := riemannianBallOf_subset_lt_distanceToBoundary W g
+    (mul_nonneg hL (hρ q).le) (by norm_num) hb_s.le
+  have hball_u_s : riemannianBallOf (pieceInteriorMetric W g ⊤) q (L * ρ q) ⊆
+      {x : W.pieceInterior ⊤ | ENNReal.ofReal 4 < distanceToBoundary W g x} := by
+    intro y hy
+    have hy' : y.val ∈ riemannianBallOf g q.val (L * ρ q) := himg_s ▸ ⟨y, hy, rfl⟩
+    exact hsub_s hy'
+  have hgen_s := DifferentialGeometry.Geometry.Metric.ball_eq_and_bounds_transfer_of_eqOn_ball
+    (g := pieceInteriorMetric W g ⊤) (g' := ĝ) hU heqU q
+    (mul_nonneg hL (hρ q).le) hball_u_s
+  refine ⟨?_, ?_⟩
+  · simpa only [ballVolume] using hgen_r.2.1.trans hvol_u |>.trans hvol
+  · intro y hy
+    let κ : ℝ := -((L * ρ q) ^ 2)⁻¹
+    have hsec_u : ∀ z ∈ riemannianBallOf (pieceInteriorMetric W g ⊤) q (L * ρ q),
+        SectionalBoundedBelowAt (pieceInteriorMetric W g ⊤) z κ := by
+      intro z hz
+      have hzU : z ∈ {x : W.pieceInterior ⊤ |
+          ENNReal.ofReal 4 < distanceToBoundary W g x} := hball_u_s hz
+      have hz' : z.val ∈ riemannianBallOf g q.val (L * ρ q) := himg_s ▸ ⟨z, hz, rfl⟩
+      exact ((hdata_u.1 z hzU κ).1).mpr (hsec _ hz')
+    exact hgen_s.2.2 κ hsec_u y hy
 
 theorem exists_uniform_metric_model_completion {σ : ℝ} (hσ : 0 < σ) (hσ1 : σ < 1) :
     ∃ w₀ : ℝ, 0 < w₀ ∧ w₀ < 4 * Real.pi / 3 ∧ ∃ L₀ : ℝ, 4 ≤ L₀ ∧

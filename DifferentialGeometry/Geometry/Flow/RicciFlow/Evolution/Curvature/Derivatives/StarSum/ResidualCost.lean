@@ -10,7 +10,7 @@ noncomputable section
 
 namespace DifferentialGeometry.RicciFlow
 
-open scoped Manifold ContDiff BigOperators
+open scoped _root_.Manifold ContDiff BigOperators
 
 def rmTowerCost (d k : ℕ) : Real :=
   2 * Real.sqrt (Fintype.card (Fin (4 + k) -> Fin d) : Real) *

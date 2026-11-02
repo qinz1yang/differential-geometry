@@ -75,6 +75,8 @@ import DifferentialGeometry.Geometry.Metric.LieDerivative.Naturality
 import DifferentialGeometry.Geometry.Metric.Pullback.Evaluation.ChainRule
 import DifferentialGeometry.Geometry.Metric.Pullback.Evaluation.Derivative
 import DifferentialGeometry.Geometry.Connection.ChartBridge.Curvature.BasisBracket
+import DifferentialGeometry.Topology.FiberBundle.Trivialization.Continuity
+import DifferentialGeometry.Geometry.Metric.Family.ChartCurvature.JointContinuity
 
 open DifferentialGeometry.Geometry.Curvature
 open DifferentialGeometry.Geometry.Operator
@@ -903,30 +905,16 @@ lemma chartRiemannTensor_joint_continuousOn
     (i j k r : Fin (Module.finrank ℝ E)) :
     ContinuousOn (fun q : ℝ × M =>
       chartRiemannTensor (I := I) (g_DT q.1) α i j k r (extChartAt I α q.2)) Sp := by
-  classical
-  have heq : (fun q : ℝ × M => chartRiemannTensor (I := I) (g_DT q.1) α i j k r
-    (extChartAt I α q.2))
-      = fun q : ℝ × M =>
-          DifferentialGeometry.Tensor.Coordinates.partialDeriv (E := E) j (chartChristoffel (I := I) (g_DT q.1) α i k r)
-              (extChartAt I α q.2) -
-            DifferentialGeometry.Tensor.Coordinates.partialDeriv (E := E) k (chartChristoffel (I := I) (g_DT q.1) α i j r)
-              (extChartAt I α q.2) +
-            (∑ n : Fin (Module.finrank ℝ E),
-              (chartChristoffel (I := I) (g_DT q.1) α j n r (extChartAt I α q.2) *
-                  chartChristoffel (I := I) (g_DT q.1) α i k n (extChartAt I α q.2) -
-                chartChristoffel (I := I) (g_DT q.1) α k n r (extChartAt I α q.2) *
-                  chartChristoffel (I := I) (g_DT q.1) α i j n (extChartAt I α q.2))) := by
-    funext q; rw [chartRiemannTensor_def]
-  rw [heq]
-  refine ContinuousOn.add (ContinuousOn.sub ?_ ?_) ?_
-  · exact jointChristoffelPartial_continuousOn g_DT α Sp hgood h0 h1 h2 j i k r
-  · exact jointChristoffelPartial_continuousOn g_DT α Sp hgood h0 h1 h2 k i j r
-  · refine continuousOn_finsetSum _ (fun n _ => ?_)
-    have hΓ : ∀ a b c : Fin (Module.finrank ℝ E),
-        ContinuousOn (fun q : ℝ × M => chartChristoffel (I := I) (g_DT q.1) α a b c
-          (extChartAt I α q.2)) Sp :=
-      fun a b c => jointChristoffel_continuousOn g_DT α Sp hgood h0 h1 a b c
-    exact ((hΓ j n r).mul (hΓ i k n)).sub ((hΓ k n r).mul (hΓ i j n))
+  have hjet : ∀ (a b : Fin (Module.finrank ℝ E)) (k : ℕ), k ≤ 2 → ContinuousOn (fun q : ℝ × M =>
+      iteratedFDeriv ℝ k (chartGramOnE (I := I) (g_DT q.1) α a b)
+        (extChartAt I α q.2)) Sp := by
+    intro a b k hk
+    interval_cases k
+    · exact h0 a b
+    · exact h1 a b
+    · exact h2 a b
+  exact (DifferentialGeometry.Geometry.Curvature.continuousOn_chart_curvature_tensor_components
+    (I := I) (M := M) (P := ℝ) (g := g_DT) (α := α) (S := Sp) hgood hjet).2.1 i j k r
 
 omit [NeZero (Module.finrank ℝ E)] [CompactSpace M] [BoundarylessManifold I M]
     [I.Boundaryless] [T2Space M] [SigmaCompactSpace M] in
@@ -944,14 +932,16 @@ lemma chartRicciTensor_joint_continuousOn
     (i k : Fin (Module.finrank ℝ E)) :
     ContinuousOn (fun q : ℝ × M =>
       chartRicciTensor (I := I) (g_DT q.1) α i k (extChartAt I α q.2)) Sp := by
-  classical
-  have heq : (fun q : ℝ × M => chartRicciTensor (I := I) (g_DT q.1) α i k (extChartAt I α q.2))
-      = fun q : ℝ × M => ∑ j : Fin (Module.finrank ℝ E),
-          chartRiemannTensor (I := I) (g_DT q.1) α i j k j (extChartAt I α q.2) := by
-    funext q; rw [chartRicciTensor_def]
-  rw [heq]
-  refine continuousOn_finsetSum _ (fun j _ => ?_)
-  exact chartRiemannTensor_joint_continuousOn g_DT α Sp hgood h0 h1 h2 i j k j
+  have hjet : ∀ (a b : Fin (Module.finrank ℝ E)) (k : ℕ), k ≤ 2 → ContinuousOn (fun q : ℝ × M =>
+      iteratedFDeriv ℝ k (chartGramOnE (I := I) (g_DT q.1) α a b)
+        (extChartAt I α q.2)) Sp := by
+    intro a b k hk
+    interval_cases k
+    · exact h0 a b
+    · exact h1 a b
+    · exact h2 a b
+  exact (DifferentialGeometry.Geometry.Curvature.continuousOn_chart_curvature_tensor_components
+    (I := I) (M := M) (P := ℝ) (g := g_DT) (α := α) (S := Sp) hgood hjet).2.2 i k
 
 end JointRicciContinuity
 
@@ -1012,35 +1002,14 @@ theorem moving_chartCoord_jointContinuousWithinAt
       (fun p : ℝ × M => (trivializationAt E (TangentSpace I) α).continuousLinearMapAt ℝ
         ((Φ_fam p.1 : M → M) p.2)
         (mfderiv I I (Φ_fam p.1 : M → M) p.2 (DifferentialGeometry.Tensor.Coordinates.chartBasisVecFiber (I := I) x₀ i p.2))) S p₀ := by
-  classical
-  set e := trivializationAt E (TangentSpace I) α with he
-  set F : ℝ × M → TangentBundle I M := fun p : ℝ × M =>
-    (TotalSpace.mk' E ((Φ_fam p.1 : M → M) p.2)
-      (mfderiv I I (Φ_fam p.1 : M → M) p.2 (DifferentialGeometry.Tensor.Coordinates.chartBasisVecFiber (I := I) x₀ i p.2))
-        : TangentBundle I M) with hF
-  have hsrc0 : F p₀ ∈ e.source := by
-    rw [he, Bundle.Trivialization.mem_source]; exact hbase0
-  have hcontTriv : ContinuousWithinAt (fun b : TangentBundle I M => (e b).2) e.source (F p₀) :=
-    (e.continuousOn.continuousWithinAt hsrc0).snd
-  have hpre : F ⁻¹' e.source ∈ nhdsWithin p₀ S :=
-    htotal.preimage_mem_nhdsWithin (e.open_source.mem_nhds hsrc0)
-  have hcomp : ContinuousWithinAt (fun p : ℝ × M => (e (F p)).2) S p₀ :=
-    hcontTriv.comp_of_preimage_mem_nhdsWithin htotal hpre
-  refine hcomp.congr_of_eventuallyEq ?_ ?_
-  · have hbnhds : e.baseSet ∈ nhds ((Φ_fam p₀.1 : M → M) p₀.2) := e.open_baseSet.mem_nhds hbase0
-    have hpb : (fun p : ℝ × M => (Φ_fam p.1 : M → M) p.2) ⁻¹' e.baseSet ∈ nhdsWithin p₀ S :=
-      horbit.preimage_mem_nhdsWithin hbnhds
-    filter_upwards [hpb] with p hs
-    change e.continuousLinearMapAt ℝ ((Φ_fam p.1 : M → M) p.2)
-        (mfderiv I I (Φ_fam p.1 : M → M) p.2 (DifferentialGeometry.Tensor.Coordinates.chartBasisVecFiber (I := I) x₀ i p.2))
-          = (e (F p)).2
-    rw [hF, e.apply_eq_prod_continuousLinearEquivAt ℝ _ hs,
-      e.coe_continuousLinearEquivAt_eq (R := ℝ) hs]
-  · change e.continuousLinearMapAt ℝ ((Φ_fam p₀.1 : M → M) p₀.2)
-        (mfderiv I I (Φ_fam p₀.1 : M → M) p₀.2 (DifferentialGeometry.Tensor.Coordinates.chartBasisVecFiber (I := I) x₀ i p₀.2))
-          = (e (F p₀)).2
-    rw [hF, e.apply_eq_prod_continuousLinearEquivAt ℝ _ hbase0,
-      e.coe_continuousLinearEquivAt_eq (R := ℝ) hbase0]
+  exact Bundle.Trivialization.continuousWithinAt_continuousLinearMapAt
+    (F := E) (E := fun b : M => TangentSpace I b)
+    (e := trivializationAt E (TangentSpace I) α)
+    (S := S) (a0 := p₀)
+    (f := fun p : ℝ × M => (Φ_fam p.1 : M → M) p.2)
+    (v := fun p : ℝ × M => mfderiv I I (Φ_fam p.1 : M → M) p.2
+      (DifferentialGeometry.Tensor.Coordinates.chartBasisVecFiber (I := I) x₀ i p.2))
+    horbit htotal hbase0
 
 lemma continuousWithinAt_finset_sum {ι : Type*} {N : Type*} [AddCommMonoid N] [TopologicalSpace N]
     [ContinuousAdd N] {f : ι → ℝ → N} (s : Finset ι) {t : Set ℝ} {x : ℝ}
@@ -1357,27 +1326,6 @@ theorem ricci_continuous_in_metric_time
   open RicciContinuityInMetric in
   have hxgood : x ∈ chartLeviCivitaGoodSet (I := I) x :=
     self_mem_chartLeviCivitaGoodSet (I := I) (α := x)
-  have hx_int : extChartAt I x x ∈ interior ((extChartAt I x).target : Set E) :=
-    chartLeviCivitaGoodSet_extChartAt_mem_interior (I := I) hxgood
-  have hx_base : ((extChartAt I x).symm (extChartAt I x x)) ∈
-      (trivializationAt E (TangentSpace I) x).baseSet := by
-    rw [(extChartAt I x).left_inv (chartLeviCivitaGoodSet_mem_extChartAt_source (I := I) hxgood)]
-    exact chartLeviCivitaGoodSet_mem_baseSet (I := I) hxgood
-  have h0 : ∀ a b : Fin (Module.finrank ℝ E),
-      ContinuousOn (fun t : ℝ => iteratedFDeriv ℝ 0
-        (DifferentialGeometry.Geometry.Operator.chartGramOnE (I := I) (g_DT t) x a b)
-        (extChartAt I x x)) (Set.Icc 0 T) :=
-    fun a b => hC2 x x hxgood a b 0 (by norm_num)
-  have h1 : ∀ a b : Fin (Module.finrank ℝ E),
-      ContinuousOn (fun t : ℝ => iteratedFDeriv ℝ 1
-        (DifferentialGeometry.Geometry.Operator.chartGramOnE (I := I) (g_DT t) x a b)
-        (extChartAt I x x)) (Set.Icc 0 T) :=
-    fun a b => hC2 x x hxgood a b 1 (by norm_num)
-  have h2 : ∀ a b : Fin (Module.finrank ℝ E),
-      ContinuousOn (fun t : ℝ => iteratedFDeriv ℝ 2
-        (DifferentialGeometry.Geometry.Operator.chartGramOnE (I := I) (g_DT t) x a b)
-        (extChartAt I x x)) (Set.Icc 0 T) :=
-    fun a b => hC2 x x hxgood a b 2 (by norm_num)
   have hbridge : ∀ t : ℝ,
       ricciTensor (I := I) (g_DT t) x v w =
         ∑ i : Fin (Module.finrank ℝ E),
@@ -1388,6 +1336,35 @@ theorem ricci_continuous_in_metric_time
     intro t
     exact ricciTensor_eq_chartRicciSwap_of_basis_identity (I := I) (g_DT t) x
       (DifferentialGeometry.Geometry.Connection.chartRiemannBasisIdentity_LeviCivita (I := I) (g_DT t) x) v w
+  let Sp : Set (ℝ × M) := Set.Icc 0 T ×ˢ {x}
+  have hgoodSp : ∀ q ∈ Sp, q.2 ∈ chartLeviCivitaGoodSet (I := I) x := by
+    intro q hq
+    have hq2 : q.2 = x := by simpa [Sp] using hq.2
+    rwa [hq2]
+  have hjet : ∀ (a b : Fin (Module.finrank ℝ E)) (k : ℕ), k ≤ 2 →
+      ContinuousOn (fun q : ℝ × M =>
+        iteratedFDeriv ℝ k
+          (DifferentialGeometry.Geometry.Operator.chartGramOnE (I := I) (g_DT q.1) x a b)
+          (extChartAt I x q.2)) Sp := by
+    intro a b k hk
+    have hcont := hC2 x x hxgood a b k hk
+    refine (ContinuousOn.comp hcont continuousOn_fst (fun q hq => hq.1)).congr ?_
+    intro q hq
+    have hq2 : q.2 = x := by simpa [Sp] using hq.2
+    simp only [Function.comp_apply, hq2]
+  have hchart : ∀ i k : Fin (Module.finrank ℝ E), ContinuousOn (fun q : ℝ × M =>
+      chartRicciTensor (I := I) (g_DT q.1) x i k (extChartAt I x q.2)) Sp := by
+    intro i k
+    exact (DifferentialGeometry.Geometry.Curvature.continuousOn_chart_curvature_tensor_components
+      (I := I) (M := M) (P := ℝ) (g := g_DT) (α := x) (S := Sp) hgoodSp hjet).2.2 i k
+  have hparam : ∀ i k : Fin (Module.finrank ℝ E), ContinuousOn (fun s : ℝ =>
+      chartRicciTensor (I := I) (g_DT s) x i k (extChartAt I x x)) (Set.Icc 0 T) := by
+    intro i k
+    exact ContinuousOn.comp'
+      (g := fun q : ℝ × M => chartRicciTensor (I := I) (g_DT q.1) x i k (extChartAt I x q.2))
+      (f := fun s : ℝ => (s, x)) (s := Set.Icc 0 T) (t := Sp)
+      (hchart i k) (ContinuousOn.prodMk continuousOn_id continuousOn_const)
+      (fun s hs => ⟨hs, rfl⟩)
   rw [show (fun s : ℝ => ricciTensor (I := I) (g_DT s) x v w)
         = fun s : ℝ => ∑ i : Fin (Module.finrank ℝ E),
             ∑ k : Fin (Module.finrank ℝ E),
@@ -1398,8 +1375,7 @@ theorem ricci_continuous_in_metric_time
   refine continuousOn_finsetSum _ (fun i _ => ?_)
   refine continuousOn_finsetSum _ (fun k _ => ?_)
   refine ContinuousOn.mul continuousOn_const ?_
-  exact chartRicciTensor_continuous_of_hC2 (I := I) g_DT x i k hx_int (Set.Icc 0 T)
-    hx_base h0 h1 h2
+  exact hparam i k
 
 omit [CompactSpace M] [I.Boundaryless] in
 omit [NeZero (Module.finrank ℝ E)] in
@@ -1439,17 +1415,17 @@ theorem chartScalar_jointContinuousOn [I.Boundaryless]
       ContinuousOn (fun q : ℝ × M => iteratedFDeriv ℝ 2
         (chartGramOnE (I := I) (g_DT q.1) α a b) (extChartAt I α q.2)) Sp) :
     ContinuousOn (fun q : ℝ × M => metricScalarAt (I := I) (g_DT q.1) q.2) Sp := by
-  refine (?_ : ContinuousOn (fun q : ℝ × M =>
-      ∑ i : Fin (Module.finrank ℝ E), ∑ j : Fin (Module.finrank ℝ E),
-        chartInvGramOnE (I := I) (g_DT q.1) α i j (extChartAt I α q.2) *
-          ricciTensor (I := I) (g_DT q.1) q.2
-            (DifferentialGeometry.Tensor.Coordinates.chartBasisVecFiber (I := I) α i q.2)
-            (DifferentialGeometry.Tensor.Coordinates.chartBasisVecFiber (I := I) α j q.2)) Sp).congr
-    (fun q hq => metricScalar_chartTrace_eq (I := I) (g_DT q.1) α (hgood q hq))
-  refine continuousOn_finsetSum _ (fun i _ => continuousOn_finsetSum _ (fun j _ => ?_))
-  exact (JointRicciContinuity.jointInvGram_continuousOn g_DT α Sp hgood
-      (fun a b => JointRicciContinuity.jointGram_continuousOn g_DT α Sp h0 a b) i j).mul
-    (ricciChartFrameComp_jointContinuousOn (I := I) g_DT α Sp hgood h0 h1 h2 i j)
+  have hjet : ∀ (a b : Fin (Module.finrank ℝ E)) (k : ℕ), k ≤ 2 →
+      ContinuousOn (fun q : ℝ × M =>
+        iteratedFDeriv ℝ k (chartGramOnE (I := I) (g_DT q.1) α a b)
+          (extChartAt I α q.2)) Sp := by
+    intro a b k hk
+    interval_cases k
+    · exact h0 a b
+    · exact h1 a b
+    · exact h2 a b
+  exact (DifferentialGeometry.Geometry.Curvature.continuousOn_chart_curvature_components
+    (I := I) (M := M) (P := ℝ) (g := g_DT) (α := α) (S := Sp) hgood hjet).2.2.2
 
 open RicciContinuityInMetric
   DifferentialGeometry.Analysis.Spectral.DeTurckCoefficients in

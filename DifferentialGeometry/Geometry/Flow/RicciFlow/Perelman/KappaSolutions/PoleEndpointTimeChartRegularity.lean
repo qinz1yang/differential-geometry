@@ -1,5 +1,6 @@
 import DifferentialGeometry.Analysis.Calculus.Derivative.LocallyLipschitz
 import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.KappaSolutions.PoleEndpointJointLipschitz
+import DifferentialGeometry.Analysis.Calculus.Derivative.SliceDifferentiability
 
 noncomputable section
 
@@ -114,23 +115,8 @@ private theorem ae_differentiableAt_slices_of_locallyLipschitzOn
         ((DifferentialGeometry.Integral.Measure.modelHaar (E := E)).restrict W),
       DifferentiableAt ℝ (fun t : ℝ => f (t, z.2)) z.1 ∧
       DifferentiableAt ℝ (fun y : E => f (z.1, y)) z.2 := by
-  have hopen : LocallyLipschitzOn (Ioo a c ×ˢ W) f :=
-    hlip.mono fun _ hz => ⟨⟨hz.1.1.le, hz.1.2.le⟩, hz.2⟩
-  have hdiff := hopen.ae_differentiableAt_of_isOpen
-    (μ := (volume : Measure ℝ).prod
-      (DifferentialGeometry.Integral.Measure.modelHaar (E := E)))
-    (isOpen_Ioo.prod hW)
-  rw [Measure.prod_restrict]
-  filter_upwards [ae_restrict_of_ae hdiff,
-    ae_restrict_mem (measurableSet_Ioc.prod hW.measurableSet)] with z hz hzs
-  have hzO : z ∈ Ioo a c ×ˢ W :=
-    ⟨⟨haa.trans hzs.1.1, hzs.1.2.trans_lt hcc⟩, hzs.2⟩
-  have hd : DifferentiableAt ℝ f z := hz hzO
-  have ht := hd.comp z.1 (show DifferentiableAt ℝ (fun t : ℝ => (t, z.2)) z.1 from
-    differentiableAt_id.prodMk (differentiableAt_const z.2))
-  have hs := hd.comp z.2 (show DifferentiableAt ℝ (fun y : E => (z.1, y)) z.2 from
-    (differentiableAt_const z.1).prodMk differentiableAt_id)
-  exact ⟨ht, hs⟩
+  exact DifferentialGeometry.Analysis.ae_differentiableAt_slices_of_locallyLipschitzOn
+    (f := f) hW haa hcc hlip
 
 theorem ae_differentiableAt_poleEndpoint_redLength_limit_slices
     [ConnectedSpace P.M]

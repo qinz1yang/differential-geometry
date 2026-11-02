@@ -781,10 +781,16 @@ theorem curvDiffGrid_integral_ballUniform_window
       exact le_add_of_nonneg_right hvol_nn
 
 def tGridCount (j : ℕ) : ℝ :=
-  ∑ n ∈ Finset.range (j + 1), ((Finset.Nat.antidiagonalTuple n j).card : ℝ)
+  Combinatorics.antidiagonalTupleGridCount j
 
-lemma tGridCount_nonneg (j : ℕ) : 0 ≤ tGridCount j :=
-  Finset.sum_nonneg (fun _ _ => Nat.cast_nonneg _)
+private lemma sum_antidiagonalTuple_card_eq_antidiagonalTupleGridCount (j : ℕ) :
+    (∑ n ∈ Finset.range (j + 1),
+      ((Finset.Nat.antidiagonalTuple n j).card : ℝ)) =
+      Combinatorics.antidiagonalTupleGridCount j := rfl
+
+lemma tGridCount_nonneg (j : ℕ) : 0 ≤ tGridCount j := by
+  rw [show tGridCount j = Combinatorics.antidiagonalTupleGridCount j from rfl]
+  exact Combinatorics.antidiagonalTupleGridCount_nonneg j
 
 lemma antidiagonalTupleGrid_mul_le (b : ℕ → ℝ) (hb : ∀ j, 0 ≤ b j) (j k : ℕ) :
     Combinatorics.antidiagonalTupleGrid b j * Combinatorics.antidiagonalTupleGrid b k ≤
@@ -834,7 +840,10 @@ lemma antidiagonalTupleGrid_mul_le (b : ℕ → ℝ) (hb : ∀ j, 0 ≤ b j) (j 
               refine Finset.sum_le_sum (fun n' hn' => Finset.sum_le_sum (fun e' he' => ?_))
               exact hpair n hn e he n' hn' e' he'
           _ = tGridCount k * Combinatorics.antidiagonalTupleGrid b (j + k) := by
-              rw [tGridCount, Finset.sum_mul]
+              rw [show tGridCount k = ∑ n' ∈ Finset.range (k + 1),
+                  ((Finset.Nat.antidiagonalTuple n' k).card : ℝ) from
+                (sum_antidiagonalTuple_card_eq_antidiagonalTupleGridCount k).symm]
+              rw [Finset.sum_mul]
               exact Finset.sum_congr rfl (fun n' _ => by
                 rw [Finset.sum_const, nsmul_eq_mul])
     _ = ∑ n ∈ Finset.range (j + 1), ((Finset.Nat.antidiagonalTuple n j).card : ℝ) *

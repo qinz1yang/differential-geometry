@@ -1,6 +1,7 @@
 import Mathlib.Analysis.Matrix.Order
 import Mathlib.Analysis.Matrix.PosDef
 import Mathlib.LinearAlgebra.Matrix.BilinearForm
+import Mathlib.Analysis.Matrix.LDL
 
 set_option autoImplicit false
 
@@ -110,6 +111,78 @@ theorem det_le_det_of_posSemidef_of_dotProduct_le {A B : Matrix ι ι ℝ} (hA :
     have hdetA : A.det = 0 := Matrix.exists_mulVec_eq_zero_iff.mp ⟨x, hx0, hAx⟩
     rw [hdetA]
     exact hB.det_nonneg
+theorem det_le_prod_diag_of_posSemidef {n : ℕ} {A : Matrix (Fin n) (Fin n) ℝ}
+    (hA : A.PosSemidef) : A.det ≤ ∏ i, A i i := by
+  by_cases hdet : A.det = 0
+  · rw [hdet]
+    exact Finset.prod_nonneg fun i _ => hA.diag_nonneg
+  · have hpos : A.PosDef := (hA.posDef_iff_det_ne_zero).mpr hdet
+    let L := LDL.lower hpos
+    let B := L * Matrix.diagonal (fun i => Real.sqrt ((LDL.diag hpos) i i))
+    have hDpos : (LDL.diag hpos).PosDef := by
+      rw [LDL.diag_eq_lowerInv_conj hpos]
+      exact hpos.mul_mul_conjTranspose_same
+        (Matrix.vecMul_injective_of_invertible (LDL.lowerInv hpos))
+    have hdiag : ∀ i, 0 ≤ (LDL.diag hpos) i i := fun i => (hDpos.diag_pos (i := i)).le
+    have htriL : L.IsLowerTriangular := LDL.isLowerTriangular_lower hpos
+    have htriD : (Matrix.diagonal (fun i => Real.sqrt ((LDL.diag hpos) i i))).IsLowerTriangular := by
+      intro i j hij
+      rw [Matrix.diagonal_apply_ne]
+      exact ne_of_lt (by simpa using hij)
+    have htriB : B.IsLowerTriangular := htriL.mul htriD
+    have hBdet : B.det = ∏ i, B i i := Matrix.det_of_isLowerTriangular B htriB
+    have hBB : B * Bᴴ = A := by
+      calc
+        B * Bᴴ = L * Matrix.diagonal (fun i => Real.sqrt ((LDL.diag hpos) i i)) *
+            (Matrix.diagonal (fun i => Real.sqrt ((LDL.diag hpos) i i)) * Lᴴ) := by
+          simp only [B, Matrix.conjTranspose_mul, Matrix.diagonal_conjTranspose, star_trivial,
+            Matrix.mul_assoc]
+        _ = L * (Matrix.diagonal (fun i => Real.sqrt ((LDL.diag hpos) i i)) *
+            Matrix.diagonal (fun i => Real.sqrt ((LDL.diag hpos) i i))) * Lᴴ := by
+          simp only [Matrix.mul_assoc]
+        _ = L * LDL.diag hpos * Lᴴ := by
+          congr 2
+          ext i j
+          by_cases hij : i = j
+          · subst j
+            rw [Matrix.mul_apply, Finset.sum_eq_single i]
+            · simpa only [LDL.diag, Matrix.diagonal_apply_eq, pow_two] using
+                Real.sq_sqrt (hdiag i)
+            · intro b _ hb
+              simp only [Matrix.diagonal_apply_ne _ hb, mul_zero]
+            · intro hi
+              exact (hi (Finset.mem_univ i)).elim
+          · rw [show (LDL.diag hpos) i j = 0 by
+              simp only [LDL.diag, Matrix.diagonal_apply_ne _ hij]]
+            rw [Matrix.mul_apply]
+            apply Finset.sum_eq_zero
+            intro k _
+            by_cases hki : k = i
+            · subst k
+              simp only [Matrix.diagonal_apply_eq, Matrix.diagonal_apply_ne _ hij, mul_zero]
+            · simp only [Matrix.diagonal_apply_ne _ (Ne.symm hki), zero_mul]
+        _ = A := by
+          change LDL.lower hpos * LDL.diag hpos *
+            (LDL.lower hpos)ᴴ = A
+          exact LDL.lower_conj_diag hpos
+    have hdetA : A.det = B.det * B.det := by
+      rw [← hBB, Matrix.det_mul, Matrix.det_conjTranspose, star_trivial]
+    rw [hdetA, hBdet, ← Finset.prod_mul_distrib]
+    refine Finset.prod_le_prod₀ (s := Finset.univ) (fun i _ => mul_self_nonneg _) fun i _ => ?_
+    have hrow : A i i = ∑ j, B i j * B i j := by
+      rw [← hBB]
+      simp only [Matrix.mul_apply, Matrix.conjTranspose_apply, star_trivial]
+    rw [hrow]
+    have hmem : i ∈ (Finset.univ : Finset (Fin n)) := Finset.mem_univ i
+    have hnonneg : ∀ j, 0 ≤ B i j * B i j := fun j => mul_self_nonneg _
+    simpa only [pow_two] using Finset.single_le_sum (fun j _ => hnonneg j) hmem
+
+theorem sqrt_det_le_prod_diag_of_posSemidef {n : ℕ} {A : Matrix (Fin n) (Fin n) ℝ}
+    (hA : A.PosSemidef) :
+    Real.sqrt A.det ≤ ∏ i, Real.sqrt (A i i) := by
+  rw [← Real.sqrt_prod (s := Finset.univ) (fun i _ => hA.diag_nonneg (i := i))]
+  exact Real.sqrt_le_sqrt (det_le_prod_diag_of_posSemidef hA)
+
 
 end Matrix
 
@@ -135,5 +208,35 @@ theorem det_toMatrix_le_det_toMatrix (b : Module.Basis ι ℝ V) {B₁ B₂ : Li
     (posSemidef_toMatrix b B₂ hsymm₂ fun v => (hpos₁ v).trans (hle v)) fun x => ?_
   rw [dotProduct_toMatrix_mulVec, dotProduct_toMatrix_mulVec]
   exact hle _
+theorem sqrt_det_gram_le_prod {V : Type*} [AddCommGroup V] [Module ℝ V]
+    {n : ℕ} (B : LinearMap.BilinForm ℝ V) (hBsym : ∀ v w, B v w = B w v)
+    (hBpos : ∀ v, 0 ≤ B v v) (v : Fin n → V) :
+    Real.sqrt (Matrix.det (Matrix.of (fun i j => B (v i) (v j)))) ≤
+      ∏ i, Real.sqrt (B (v i) (v i)) := by
+  let A : Matrix (Fin n) (Fin n) ℝ := Matrix.of (fun i j => B (v i) (v j))
+  have hA : A.PosSemidef := by
+    refine Matrix.PosSemidef.of_dotProduct_mulVec_nonneg ?_ ?_
+    · ext i j
+      simp only [A, Matrix.of_apply]
+      exact hBsym _ _
+    · intro x
+      rw [star_trivial]
+      have hquad : x ⬝ᵥ (A *ᵥ x) =
+          B (∑ i, x i • v i) (∑ j, x j • v j) := by
+        simp only [A, dotProduct, Matrix.mulVec_apply, Matrix.row_apply, Matrix.of_apply]
+        rw [show B (∑ i, x i • v i) = ∑ i, x i • B (v i) by
+          simp only [map_sum, map_smul]]
+        simp only [LinearMap.sum_apply, LinearMap.smul_apply, map_sum, map_smul, smul_eq_mul,
+          Finset.mul_sum]
+        apply Finset.sum_congr rfl
+        intro i _
+        apply Finset.sum_congr rfl
+        intro j _
+        rw [hBsym (v i) (v j)]
+        ring
+      rw [hquad]
+      exact hBpos _
+  simpa only [A, Matrix.of_apply] using sqrt_det_le_prod_diag_of_posSemidef hA
+
 
 end LinearMap.BilinForm

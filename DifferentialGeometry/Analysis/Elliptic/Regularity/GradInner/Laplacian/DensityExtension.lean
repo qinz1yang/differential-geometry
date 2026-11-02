@@ -67,7 +67,7 @@ theorem gradInnerCLM_eq_H1ComplToLp_resolvent_of_smooth_approximation
             (h_smooth_seq n)).oneSubLapClassical) :
     gradInnerCLM (I := I) (M := M) g φ u_h =
       H1ComplToLp (I := I) (M := M) g
-        (resolvent (I := I) (M := M) g
+        (Laplacian.resolvent (I := I) (M := M) g
           (gradInnerLaplacianRhs
             (I := I) (M := M) g φ hu_h)) := by
   classical
@@ -79,30 +79,30 @@ theorem gradInnerCLM_eq_H1ComplToLp_resolvent_of_smooth_approximation
       h_convergence_H1Compl
   have h_RHS_convergence : Tendsto
       (fun n => H1ComplToLp (I := I) (M := M) g
-        (resolvent (I := I) (M := M) g
+        (Laplacian.resolvent (I := I) (M := M) g
           (gradInnerLaplacianRhs (I := I) (M := M) g φ
             (smoothToH1Compl_mem_laplacianDomainPow_two
               (I := I) (M := M) g (h_smooth_seq n)))))
       atTop (𝓝 (H1ComplToLp (I := I) (M := M) g
-        (resolvent (I := I) (M := M) g
+        (Laplacian.resolvent (I := I) (M := M) g
           (gradInnerLaplacianRhs
             (I := I) (M := M) g φ hu_h)))) := by
     have h_resolvent_cont :
-        Continuous (resolvent (I := I) (M := M) g) :=
-      (resolvent (I := I) (M := M) g).continuous
+        Continuous (Laplacian.resolvent (I := I) (M := M) g) :=
+      (Laplacian.resolvent (I := I) (M := M) g).continuous
     have h_H1ComplToLp_cont :
         Continuous (H1ComplToLp (I := I) (M := M) g) :=
       (H1ComplToLp (I := I) (M := M) g).continuous
     have h_composition_cont :
         Continuous (fun f => H1ComplToLp (I := I) (M := M) g
-          (resolvent (I := I) (M := M) g f)) :=
+          (Laplacian.resolvent (I := I) (M := M) g f)) :=
       h_H1ComplToLp_cont.comp h_resolvent_cont
     exact (h_composition_cont.tendsto _).comp h_convergence_candidate
   have h_smooth_eq : ∀ n,
       gradInnerCLM (I := I) (M := M) g φ
         (smoothToH1Compl (I := I) (M := M) g (h_smooth_seq n)) =
       H1ComplToLp (I := I) (M := M) g
-        (resolvent (I := I) (M := M) g
+        (Laplacian.resolvent (I := I) (M := M) g
           (gradInnerLaplacianRhs (I := I) (M := M) g φ
             (smoothToH1Compl_mem_laplacianDomainPow_two
               (I := I) (M := M) g (h_smooth_seq n)))) := fun n =>
@@ -111,7 +111,7 @@ theorem gradInnerCLM_eq_H1ComplToLp_resolvent_of_smooth_approximation
   have h_seq_eq : (fun n => gradInnerCLM (I := I) (M := M) g φ
         (smoothToH1Compl (I := I) (M := M) g (h_smooth_seq n))) =
       (fun n => H1ComplToLp (I := I) (M := M) g
-        (resolvent (I := I) (M := M) g
+        (Laplacian.resolvent (I := I) (M := M) g
           (gradInnerLaplacianRhs (I := I) (M := M) g φ
             (smoothToH1Compl_mem_laplacianDomainPow_two
               (I := I) (M := M) g (h_smooth_seq n))))) := by
@@ -145,7 +145,7 @@ theorem gradInnerCLM_mem_image_laplacianDomain_of_smooth_approximation
       Set.image (H1ComplToLp (I := I) (M := M) g)
         (laplacianDomain (I := I) (M := M) g : Set (H1Compl g)) := by
   classical
-  refine ⟨resolvent (I := I) (M := M) g
+  refine ⟨Laplacian.resolvent (I := I) (M := M) g
     (gradInnerLaplacianRhs (I := I) (M := M) g φ hu_h),
     ?_, ?_⟩
   · exact (laplacianDomain_mem_iff (I := I) (M := M) g).mpr

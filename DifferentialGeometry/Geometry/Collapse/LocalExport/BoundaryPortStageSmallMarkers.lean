@@ -1,4 +1,5 @@
 import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryPortStageTargets
+import DifferentialGeometry.Geometry.Metric.LipschitzScale
 
 set_option autoImplicit false
 
@@ -54,22 +55,18 @@ theorem ratio_bounds_of_cutoff_ne_zero (hΔ : 1 ≤ Δ) (hΛ : 0 ≤ Λ)
     · change 100 * Δ ≤ 1000000 * Δ
       exact mul_le_mul_of_nonneg_right (by norm_num) hΔ0.le
   have hc0 := hρ (markerCentre L a)
-  have hlip := L.lipschitz_scale.dist_le_mul p (markerCentre L a)
-  rw [Real.coe_toNNReal _ hΛ, Real.dist_eq] at hlip
-  have hd : dist p (markerCentre L a) ≤ 1000000 * Δ * ρ (markerCentre L a) :=
+  have hd : dist p (markerCentre L a) ≤
+      1000000 * Δ * ρ (markerCentre L a) :=
     hball.le.trans (mul_le_mul_of_nonneg_right hD hc0.le)
-  have h1 : Λ * dist p (markerCentre L a) ≤ Λ * (1000000 * Δ * ρ (markerCentre L
-      a)) :=
-    mul_le_mul_of_nonneg_left hd hΛ
-  have h2 : Λ * (1000000 * Δ * ρ (markerCentre L a)) ≤ ρ (markerCentre L a) /
-      4 := by
-    rw [← mul_assoc]
-    simpa only [div_mul_eq_mul_div, one_mul] using
-      mul_le_mul_of_nonneg_right hsmall hc0.le
-  have habs := (abs_le.mp (hlip.trans (h1.trans h2)))
+  have hD0 : 0 ≤ 1000000 * Δ := mul_nonneg (by norm_num) hΔ0.le
+  have hΛD : ((Real.toNNReal Λ : NNReal) : ℝ) * (1000000 * Δ) ≤ 1 / 4 := by
+    rw [Real.coe_toNNReal _ hΛ]
+    exact hsmall
+  have h := DifferentialGeometry.Geometry.Metric.ratio_bounds_of_lipschitz_of_dist_le
+    hρ L.lipschitz_scale hD0 hΛD (c := markerCentre L a) (x := p) hd
   constructor
-  · linarith only [habs.1]
-  · linarith only [habs.2]
+  · simpa only [div_mul_eq_mul_div] using h.1
+  · simpa only [div_mul_eq_mul_div] using h.2
 
 theorem cloud_preimage_ratio (hΔ : 1 ≤ Δ) (hΛ : 0 ≤ Λ)
     (hsmall : Λ * (1000000 * Δ) ≤ 1 / 4) (st : Fin 3)

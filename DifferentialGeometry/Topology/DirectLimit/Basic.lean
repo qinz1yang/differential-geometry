@@ -58,7 +58,7 @@ theorem map_apply_irrel {k ℓ : ℕ} (h₁ h₂ : k ≤ ℓ) (x : A k) :
     S.map h₁ x = S.map h₂ x := by
   rw [S.map_proof_irrel h₁ h₂]
 
-def Rel (p q : Σ k, A k) : Prop :=
+protected def Rel (p q : Σ k, A k) : Prop :=
   ∃ (m : ℕ) (hp : p.1 ≤ m) (hq : q.1 ≤ m), S.map hp p.2 = S.map hq q.2
 
 theorem rel_refl (p : Σ k, A k) : S.Rel p p :=

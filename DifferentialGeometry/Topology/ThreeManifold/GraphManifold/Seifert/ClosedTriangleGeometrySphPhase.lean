@@ -67,7 +67,7 @@ def e : ℝ := -(P.k₁ + P.k₂ + P.k₃)
 
 def flatPart : PhaseData := ⟨P.k₁, P.k₂, P.k₃, 0, P.ℓ, P.v₁, P.v₂⟩
 
-def gauge (z u : ℂ) : ℝ :=
+protected def gauge (z u : ℂ) : ℝ :=
   2 * Real.pi / P.ℓ * (PhaseData.chiOne u * psiS P.v₁ z + PhaseData.chiTwo u * psiS P.v₂ z)
 
 def theta (z u : ℂ) : ℝ := P.flatPart.theta z u + P.gauge z u
@@ -83,7 +83,7 @@ theorem theta_wallOne {z z' u : ℂ} (h : 3 / 2 < u.re) (hψ : psiS P.v₁ z' = 
     neg_zero])
   have hs : PhaseData.step u = 1 := PhaseData.step_eq_one (by linarith)
   have h2 : PhaseData.chiTwo u = 0 := by simp [PhaseData.chiTwo, hs]
-  unfold theta gauge
+  unfold theta SphPhaseData.gauge
   rw [PhaseData.chiOne_conj, PhaseData.chiTwo_conj, h2, hψ]
   rw [flatPart_e] at hf
   linear_combination hf
@@ -94,7 +94,7 @@ theorem theta_wallZero {z z' u : ℂ} (h : u.re < -(3 / 2)) (hψ : psiS P.v₂ z
     neg_zero])
   have hs : PhaseData.step u = 0 := PhaseData.step_eq_zero (by linarith)
   have h1 : PhaseData.chiOne u = 0 := by simp [PhaseData.chiOne, hs]
-  unfold theta gauge
+  unfold theta SphPhaseData.gauge
   rw [PhaseData.chiOne_conj, PhaseData.chiTwo_conj, h1, hψ]
   have hf' : P.flatPart.theta z u + P.flatPart.theta z' (conj u) =
       2 * Real.pi * (P.k₁ + P.k₂) := hf
@@ -118,7 +118,7 @@ theorem theta_wallTwo {z z' u : ℂ} (h1 : -(3 / 2) < u.re) (h2 : u.re < 3 / 2)
   have hc1 : PhaseData.chiOne u = PhaseData.step u := by simp [PhaseData.chiOne, he]
   have hc2 : PhaseData.chiTwo u = 1 - PhaseData.step u := by simp [PhaseData.chiTwo, he]
   have hl : PhaseData.lam u = -Real.pi * PhaseData.step u := by simp [PhaseData.lam, hc]
-  unfold theta gauge
+  unfold theta SphPhaseData.gauge
   rw [flat_theta, flat_theta, PhaseData.chi_conj, PhaseData.chiOne_conj, PhaseData.chiTwo_conj,
     PhaseData.lam_conj, hc, hl, hc1, hc2,
     phaseArg_conj_of_gt (show u.re < ((3 / 2 : ℝ) : ℝ) by linarith),
@@ -151,7 +151,7 @@ theorem theta_vertexOne {z u w : ℂ} {p : ℕ} (hu : u = 3 / 2 + w ^ p / 2) (hw
     nlinarith [norm_nonneg u]
   have hs : PhaseData.step u = 1 := PhaseData.step_eq_one hre
   have he : PhaseData.eta u = 1 := PhaseData.eta_eq_one hns
-  unfold theta gauge
+  unfold theta SphPhaseData.gauge
   rw [hf, flatPart_psi, flatPart_e]
   simp only [PhaseData.chiOne, PhaseData.chiTwo, hs, he]
   change P.k₁ * (p * arg w) + 2 * Real.pi / P.ℓ * 0 + P.k₂ * phaseArg (-(3 / 2)) u -
@@ -180,7 +180,7 @@ theorem theta_vertexTwo {z u w : ℂ} {p : ℕ} (hu : u = -(3 / 2) + w ^ p / 2) 
     nlinarith [norm_nonneg u]
   have hs : PhaseData.step u = 0 := PhaseData.step_eq_zero hre
   have he : PhaseData.eta u = 1 := PhaseData.eta_eq_one hns
-  unfold theta gauge
+  unfold theta SphPhaseData.gauge
   rw [hf, flatPart_psi]
   simp only [PhaseData.chiOne, PhaseData.chiTwo, hs, he]
   change P.k₂ * (p * arg w) + 2 * Real.pi / P.ℓ * 0 + P.k₁ * phaseArg (3 / 2) u + _ = _
@@ -190,7 +190,7 @@ theorem theta_outer {z u : ℂ} (h : 9 ≤ normSq u) :
     P.theta z u = -(P.k₃ * phaseArg 0 u) - Real.pi * P.e := by
   have hf := P.flatPart.theta_outer (z := z) h
   have he : PhaseData.eta u = 0 := PhaseData.eta_eq_zero (by linarith)
-  unfold theta gauge
+  unfold theta SphPhaseData.gauge
   rw [hf, flatPart_e]
   simp only [PhaseData.chiOne, PhaseData.chiTwo, he]
   change -(P.k₃ * phaseArg 0 u) - Real.pi * P.e + _ = _
@@ -208,7 +208,7 @@ theorem contDiffAt_theta {z₀ u₀ : ℂ} (h1 : u₀ ∈ phaseDomain (3 / 2))
   have he' : ContDiffAt ℝ ∞ (fun x : ℂ × ℂ => PhaseData.eta x.2) (z₀, u₀) := he
   have hs' : ContDiffAt ℝ ∞ (fun x : ℂ × ℂ => PhaseData.step x.2) (z₀, u₀) := hs
   have hg : ContDiffAt ℝ ∞ (fun x : ℂ × ℂ => P.gauge x.1 x.2) (z₀, u₀) := by
-    unfold gauge PhaseData.chiOne PhaseData.chiTwo
+    unfold SphPhaseData.gauge PhaseData.chiOne PhaseData.chiTwo
     exact contDiffAt_const.mul (((he'.mul hs').mul hψ1).add
       ((he'.mul (contDiffAt_const.sub hs')).mul hψ2))
   exact hf.add hg

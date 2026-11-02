@@ -12,6 +12,8 @@ import DifferentialGeometry.Topology.PiecewiseLinear.ManifoldConnectivity
 import DifferentialGeometry.Topology.PiecewiseLinear.SingularGeneralPosition
 import DifferentialGeometry.Topology.SphereSeparation.PermutationDeletion
 import DifferentialGeometry.Topology.SphereSeparation.BarycentricFacePairing
+import DifferentialGeometry.Topology.Homology.SimplicialChain
+import DifferentialGeometry.Topology.Order.LinearOrderAmalgam
 
 open Set
 
@@ -35,191 +37,6 @@ theorem mem_faceCofaces
   classical
   exact SimplicialComplex.mem_cofaces K.toPreAbstractSimplicialComplex
 
-def incidenceIndex (r : LinearOrder E) (s : Finset E) (v : E) : ℕ :=
-  let _ := r
-  (s.filter fun w => w < v).card
-
-def incidenceSign (r : LinearOrder E) (s : Finset E) (v : E) : ℤ :=
-  (-1 : ℤ) ^ incidenceIndex r s v
-
-theorem incidenceIndex_erase_of_lt (r : LinearOrder E) {s : Finset E} {v w : E}
-    (hv : v ∈ s) (hvw : v < w) :
-    incidenceIndex r (s.erase v) w + 1 = incidenceIndex r s w := by
-  let _ := r
-  classical
-  simp only [incidenceIndex, Finset.filter_erase]
-  exact Finset.card_erase_add_one (Finset.mem_filter.mpr ⟨hv, hvw⟩)
-
-theorem incidenceIndex_erase_of_not_lt (r : LinearOrder E) {s : Finset E} {v w : E}
-    (hvw : ¬ v < w) : incidenceIndex r (s.erase v) w = incidenceIndex r s w := by
-  let _ := r
-  classical
-  simp [incidenceIndex, Finset.filter_erase, hvw]
-
-theorem incidenceSign_pair (r : LinearOrder E) {s : Finset E} {v w : E}
-    (hv : v ∈ s) (hw : w ∈ s) (hvw : v ≠ w) :
-    incidenceSign r s v * incidenceSign r (s.erase v) w =
-      -(incidenceSign r s w * incidenceSign r (s.erase w) v) := by
-  let _ := r
-  rcases lt_or_gt_of_ne hvw with h | h
-  · have hiw := incidenceIndex_erase_of_lt r hv h
-    have hiv := incidenceIndex_erase_of_not_lt r (s := s) (v := w) (w := v) (not_lt_of_ge h.le)
-    simp only [incidenceSign, ← pow_add]
-    rw [hiv]
-    have hp : incidenceIndex r s w = incidenceIndex r (s.erase v) w + 1 := hiw.symm
-    rw [hp]
-    have he : incidenceIndex r (s.erase v) w + 1 + incidenceIndex r s v =
-        (incidenceIndex r s v + incidenceIndex r (s.erase v) w) + 1 := by omega
-    rw [he, pow_succ]
-    ring
-  · have hiv := incidenceIndex_erase_of_lt r hw h
-    have hiw := incidenceIndex_erase_of_not_lt r (s := s) (v := v) (w := w) (not_lt_of_ge h.le)
-    simp only [incidenceSign, ← pow_add]
-    rw [hiw]
-    have hp : incidenceIndex r s v = incidenceIndex r (s.erase w) v + 1 := hiv.symm
-    rw [hp]
-    have he : incidenceIndex r (s.erase w) v + 1 + incidenceIndex r s w =
-        (incidenceIndex r s w + incidenceIndex r (s.erase w) v) + 1 := by omega
-    rw [he, pow_succ]
-    ring
-
-def doubleFaceTerm (r : LinearOrder E) (s u : Finset E) (p : E × E) : ℤ :=
-  if (s.erase p.1).erase p.2 = u then
-    incidenceSign r s p.1 * incidenceSign r (s.erase p.1) p.2
-  else 0
-
-theorem doubleFaceTerm_swap (r : LinearOrder E) {s u : Finset E} {p : E × E}
-    (hp : p ∈ s.offDiag) : doubleFaceTerm r s u p + doubleFaceTerm r s u (p.2, p.1) = 0 := by
-  obtain ⟨hp₁, hp₂, hne⟩ := Finset.mem_offDiag.mp hp
-  rw [doubleFaceTerm, doubleFaceTerm]
-  have herase : (s.erase p.2).erase p.1 = (s.erase p.1).erase p.2 :=
-    Finset.erase_right_comm
-  by_cases h : (s.erase p.1).erase p.2 = u
-  · have h' : (s.erase p.2).erase p.1 = u := herase.trans h
-    rw [ite_eq_left h, ite_eq_left h', incidenceSign_pair r hp₁ hp₂ hne]
-    ring
-  · have h' : (s.erase p.2).erase p.1 ≠ u := fun he => h (herase.symm.trans he)
-    rw [ite_eq_right h, ite_eq_right h', zero_add]
-
-theorem sum_doubleFaceTerm_eq_zero (r : LinearOrder E) (s u : Finset E) :
-    ∑ p ∈ s.offDiag, doubleFaceTerm r s u p = 0 := by
-  classical
-  exact Finset.sum_involution
-    (fun p _ => (p.2, p.1))
-    (fun p hp => doubleFaceTerm_swap r hp)
-    (fun p hp _ => by
-      intro heq
-      exact (Finset.mem_offDiag.mp hp).2.2 (congrArg Prod.fst heq).symm)
-    (fun p hp => by
-      exact Finset.mem_offDiag.mpr
-        ⟨(Finset.mem_offDiag.mp hp).2.1, (Finset.mem_offDiag.mp hp).1,
-          (Finset.mem_offDiag.mp hp).2.2.symm⟩)
-    (fun _ _ => rfl)
-
-def simplexBoundaryCoefficient (r : LinearOrder E) (s t : Finset E) : ℤ :=
-  ∑ v ∈ s, if s.erase v = t then incidenceSign r s v else 0
-
-theorem simplexBoundaryCoefficient_erase (r : LinearOrder E) {s : Finset E} {v : E}
-    (hv : v ∈ s) : simplexBoundaryCoefficient r s (s.erase v) = incidenceSign r s v := by
-  classical
-  rw [simplexBoundaryCoefficient, Finset.sum_eq_single v]
-  · rw [ite_eq_left rfl]
-  · intro w hw hwv
-    rw [ite_eq_right]
-    exact fun he => hwv ((Finset.erase_inj s hw).mp he)
-  · exact fun h => False.elim (h hv)
-
-open Classical in
-theorem simplexBoundaryCoefficient_insert (r : LinearOrder E) {t : Finset E} {v : E}
-    (hv : v ∉ t) :
-    simplexBoundaryCoefficient r (insert v t) t = incidenceSign r (insert v t) v := by
-  have hmem : v ∈ insert v t := Finset.mem_insert_self v t
-  have herase : @Finset.erase E r.toDecidableEq (insert v t) v = t := by
-    ext w
-    simp [hv]
-  calc
-    simplexBoundaryCoefficient r (insert v t) t =
-        simplexBoundaryCoefficient r (insert v t)
-          (@Finset.erase E r.toDecidableEq (insert v t) v) := by rw [herase]
-    _ = incidenceSign r (insert v t) v := simplexBoundaryCoefficient_erase r hmem
-
-open Classical in
-theorem simplexBoundaryCoefficient_pair_cancel
-    (r : LinearOrder E) {a m p b : Finset E}
-    (ham : a ⊆ m) (hamcard : a.card + 1 = m.card)
-    (hmb : m ⊆ b) (hmbcard : m.card + 1 = b.card)
-    (hap : a ⊆ p) (hapcard : a.card + 1 = p.card)
-    (hpb : p ⊆ b) (hmp : m ≠ p) :
-    simplexBoundaryCoefficient r b m * simplexBoundaryCoefficient r m a +
-      simplexBoundaryCoefficient r b p * simplexBoundaryCoefficient r p a = 0 := by
-  obtain ⟨x, hxa, hma⟩ := Finset.exists_eq_insert_iff.mpr ⟨ham, hamcard⟩
-  obtain ⟨y, hym, hbm⟩ := Finset.exists_eq_insert_iff.mpr ⟨hmb, hmbcard⟩
-  obtain ⟨z, hza, hpz⟩ := Finset.exists_eq_insert_iff.mpr ⟨hap, hapcard⟩
-  have hxy : x ≠ y := by
-    intro hxy
-    apply hym
-    rw [← hxy, ← hma]
-    exact Finset.mem_insert_self x a
-  have hzy : z = y := by
-    have hzb : z ∈ b := hpb (hpz ▸ Finset.mem_insert_self z a)
-    rw [← hbm, ← hma, Finset.mem_insert, Finset.mem_insert] at hzb
-    rcases hzb with hzy | hzx | hza'
-    · exact hzy
-    · exact False.elim (hmp (by rw [← hma, ← hpz, hzx]))
-    · exact False.elim (hza hza')
-  have hpa : p = insert y a := by rw [← hpz, hzy]
-  have hxb : x ∈ b := by
-    rw [← hbm, ← hma]
-    exact Finset.mem_insert_of_mem (Finset.mem_insert_self x a)
-  have hyb : y ∈ b := hbm ▸ Finset.mem_insert_self y m
-  have hby : @Finset.erase E r.toDecidableEq b y = m := by
-    rw [← hbm]
-    have hdec : r.toDecidableEq = Classical.decEq E := Subsingleton.elim _ _
-    rw [hdec]
-    ext w
-    simp [hym]
-  have hbx : @Finset.erase E r.toDecidableEq b x = p := by
-    have hbp : b = insert x p := by
-      rw [← hbm, ← hma, hpa, Finset.insert_comm y x]
-    rw [hbp]
-    have hxp : x ∉ p := by
-      rw [hpa]
-      simp [hxy, hxa]
-    have hdec : r.toDecidableEq = Classical.decEq E := Subsingleton.elim _ _
-    rw [hdec]
-    ext w
-    simp [hxp]
-  have hbmCoefficient : simplexBoundaryCoefficient r b m = incidenceSign r b y := by
-    rw [← hby]
-    exact simplexBoundaryCoefficient_erase r hyb
-  have hbpCoefficient : simplexBoundaryCoefficient r b p = incidenceSign r b x := by
-    rw [← hbx]
-    exact simplexBoundaryCoefficient_erase r hxb
-  have hmaCoefficient : simplexBoundaryCoefficient r m a = incidenceSign r m x := by
-    have hxm : x ∈ m := hma ▸ Finset.mem_insert_self x a
-    have hmx : @Finset.erase E r.toDecidableEq m x = a := by
-      rw [← hma]
-      have hdec : r.toDecidableEq = Classical.decEq E := Subsingleton.elim _ _
-      rw [hdec]
-      ext w
-      simp [hxa]
-    rw [← hmx]
-    exact simplexBoundaryCoefficient_erase r hxm
-  have hpaCoefficient : simplexBoundaryCoefficient r p a = incidenceSign r p y := by
-    have hyp : y ∈ p := hpa ▸ Finset.mem_insert_self y a
-    have hpy : @Finset.erase E r.toDecidableEq p y = a := by
-      rw [hpa]
-      have hdec : r.toDecidableEq = Classical.decEq E := Subsingleton.elim _ _
-      rw [hdec]
-      ext w
-      simp [hzy ▸ hza]
-    rw [← hpy]
-    exact simplexBoundaryCoefficient_erase r hyp
-  have hsign := incidenceSign_pair r hyb hxb hxy.symm
-  rw [hby, hbx] at hsign
-  rw [hbmCoefficient, hmaCoefficient, hbpCoefficient, hpaCoefficient, hsign]
-  ring
-
 theorem sum_simplexBoundaryCoefficient_comp_eq_zero
     [AddCommGroup E] [Module ℝ E] (r : LinearOrder E)
     (K : Geometry.SimplicialComplex ℝ E) [Finite K.faces]
@@ -227,35 +44,37 @@ theorem sum_simplexBoundaryCoefficient_comp_eq_zero
     ∑ t ∈ SimplicialComplex.facesOfCard K.toPreAbstractSimplicialComplex (n + 1),
         simplexBoundaryCoefficient r s t * simplexBoundaryCoefficient r t u = 0 := by
   classical
-  simp_rw [simplexBoundaryCoefficient, Finset.sum_mul]
-  rw [Finset.sum_comm]
-  have herase (v : E) (hv : v ∈ s) :
-      s.erase v ∈ SimplicialComplex.facesOfCard K.toPreAbstractSimplicialComplex (n + 1) := by
+  let c : Finset E → ℤ := fun t => if t = s then 1 else 0
+  have hgen := congrFun
+    (SimplicialComplex.orderedBoundary_boundary K.toPreAbstractSimplicialComplex n c) u
+  have hsF : s ∈ SimplicialComplex.facesOfCard
+      K.toPreAbstractSimplicialComplex (n + 2) := by
     rw [SimplicialComplex.mem_facesOfCard]
-    refine ⟨K.down_closed hs (Finset.erase_subset v s) ?_, ?_⟩
-    · have hc := Finset.card_erase_of_mem hv
-      exact Finset.card_pos.mp (by omega)
-    · rw [Finset.card_erase_of_mem hv, hscard]
-      omega
-  calc
-    _ = ∑ v ∈ s, incidenceSign r s v * simplexBoundaryCoefficient r (s.erase v) u := by
-      apply Finset.sum_congr rfl
-      intro v hv
-      simp [herase v hv, simplexBoundaryCoefficient]
-    _ = ∑ v ∈ s, ∑ w ∈ s.erase v, doubleFaceTerm r s u (v, w) := by
-      apply Finset.sum_congr rfl
-      intro v hv
-      rw [simplexBoundaryCoefficient, Finset.mul_sum]
-      apply Finset.sum_congr rfl
-      intro w hw
-      simp only [mul_ite, mul_zero, doubleFaceTerm]
-    _ = ∑ p ∈ s.offDiag, doubleFaceTerm r s u p := by
-      symm
-      apply Finset.sum_finset_product
-      intro p
-      simp only [Finset.mem_offDiag, Finset.mem_erase]
-      tauto
-    _ = 0 := sum_doubleFaceTerm_eq_zero r s u
+    exact ⟨hs, hscard⟩
+  have hleft :
+      SimplicialComplex.orderedBoundary K.toPreAbstractSimplicialComplex n
+        (SimplicialComplex.orderedBoundary K.toPreAbstractSimplicialComplex (n + 1) c) u =
+      ∑ t ∈ SimplicialComplex.facesOfCard K.toPreAbstractSimplicialComplex (n + 1),
+        simplexBoundaryCoefficient r s t * simplexBoundaryCoefficient r t u := by
+    simp [SimplicialComplex.orderedBoundary, c, hsF, mul_comm]
+  rw [hleft] at hgen
+  simpa using hgen
+
+theorem sum_simplexBoundaryCoefficient_comp_eq_zero._proof_1_3 {E : Type*}
+    {n : ℕ} {s : Finset E} (h : n + 2 - 1 ≠ n + 1) : False := by
+  let _ := s
+  omega
+
+theorem sum_simplexBoundaryCoefficient_comp_eq_zero._proof_1_2 {E : Type*}
+    (r : LinearOrder E) {n : ℕ} {s : Finset E}
+    (hscard : s.card = n + 2) :
+    ∀ v : E,
+      @Finset.card E (@Finset.erase E r.toDecidableEq s v) = s.card - 1 →
+      ¬ 0 < @Finset.card E (@Finset.erase E r.toDecidableEq s v) →
+      False := by
+  intro v hv hp
+  rw [hv] at hp
+  omega
 
 noncomputable def orientedBoundary
     [AddCommGroup E] [Module ℝ E] (r : LinearOrder E)
@@ -264,21 +83,23 @@ noncomputable def orientedBoundary
   ∑ s ∈ SimplicialComplex.facesOfCard K.toPreAbstractSimplicialComplex (n + 1),
     c s * simplexBoundaryCoefficient r s t
 
+private theorem orientedBoundary_eq_orderedBoundary
+    [AddCommGroup E] [Module ℝ E] (r : LinearOrder E)
+    (K : Geometry.SimplicialComplex ℝ E) [Finite K.faces]
+    (n : ℕ) (c : Finset E → ℤ) :
+    orientedBoundary r K n c =
+      SimplicialComplex.orderedBoundary K.toPreAbstractSimplicialComplex n c := by
+  funext t
+  simp [orientedBoundary, SimplicialComplex.orderedBoundary, mul_comm]
+
 theorem orientedBoundary_boundary
     [AddCommGroup E] [Module ℝ E] (r : LinearOrder E)
     (K : Geometry.SimplicialComplex ℝ E) [Finite K.faces]
     (n : ℕ) (c : Finset E → ℤ) (u : Finset E) :
     orientedBoundary r K n (orientedBoundary r K (n + 1) c) u = 0 := by
-  classical
-  rw [orientedBoundary]
-  simp_rw [orientedBoundary, Finset.sum_mul]
-  rw [Finset.sum_comm]
-  apply Finset.sum_eq_zero
-  intro s hs
-  obtain ⟨hsK, hscard⟩ :=
-    (SimplicialComplex.mem_facesOfCard K.toPreAbstractSimplicialComplex).mp hs
-  simp_rw [mul_assoc]
-  rw [← Finset.mul_sum, sum_simplexBoundaryCoefficient_comp_eq_zero r K hsK hscard, mul_zero]
+  have h := congrFun
+    (SimplicialComplex.orderedBoundary_boundary K.toPreAbstractSimplicialComplex n c) u
+  simpa only [Pi.zero_apply, ← orientedBoundary_eq_orderedBoundary] using h
 
 open Classical in
 theorem cofaces_eq_singleton_of_cofaceVertices_eq_singleton
@@ -463,226 +284,6 @@ theorem mem_complexVertexFinset
     (K : Geometry.SimplicialComplex ℝ E) [Finite K.faces] (x : E) :
     x ∈ complexVertexFinset K ↔ {x} ∈ K.faces := by
   exact ((Set.toFinite K.faces).preimage Finset.singleton_injective.injOn).mem_toFinset
-
-def finiteOrderRank {X : Type*} (r : LinearOrder X) (V : Finset X) (x : X) : ℕ :=
-  let _ := r
-  (V.filter fun y => y < x).card
-
-theorem finiteOrderRank_mono {X : Type*} (r : LinearOrder X) (V : Finset X)
-    {x y : X} (hxy : @LT.lt X r.toLT x y) :
-    finiteOrderRank r V x ≤ finiteOrderRank r V y := by
-  let _ := r
-  unfold finiteOrderRank
-  apply Finset.card_le_card
-  intro z hz
-  rw [Finset.mem_filter] at hz ⊢
-  exact ⟨hz.1, lt_trans hz.2 hxy⟩
-
-theorem finiteOrderRank_lt_of_mem {X : Type*} (r : LinearOrder X) (V : Finset X)
-    {x y : X} (hx : x ∈ V) (hxy : @LT.lt X r.toLT x y) :
-    finiteOrderRank r V x < finiteOrderRank r V y := by
-  let _ := r
-  unfold finiteOrderRank
-  apply Finset.card_lt_card
-  apply Finset.ssubset_iff_subset_ne.mpr
-  refine ⟨?_, ?_⟩
-  · intro z hz
-    rw [Finset.mem_filter] at hz ⊢
-    exact ⟨hz.1, lt_trans hz.2 hxy⟩
-  · intro heq
-    have hxRight : x ∈ V.filter (fun z => z < y) := Finset.mem_filter.mpr ⟨hx, hxy⟩
-    rw [← heq, Finset.mem_filter] at hxRight
-    exact (lt_irrefl x hxRight.2).elim
-
-theorem finiteOrderRank_eq_of_lt_iff {X : Type*}
-    (r₁ r₂ : LinearOrder X) (V : Finset X) (x : X)
-    (h : ∀ y ∈ V, @LT.lt X r₁.toLT y x ↔ @LT.lt X r₂.toLT y x) :
-    finiteOrderRank r₁ V x = finiteOrderRank r₂ V x := by
-  unfold finiteOrderRank
-  apply congrArg Finset.card
-  ext y
-  simp only [Finset.mem_filter]
-  exact and_congr_right fun hy => h y hy
-
-open Classical in
-noncomputable def orderAmalgamCode {X : Type*}
-    (r₁ r₂ : LinearOrder X) (V₁ V₂ A : Finset X) (x : X) :
-    ℕ ×ₗ (ℕ ×ₗ ℕ) :=
-  if x ∈ A then
-      toLex (finiteOrderRank r₁ A x, toLex (2, 0))
-    else if x ∈ V₁ then
-      toLex (finiteOrderRank r₁ A x, toLex (0, finiteOrderRank r₁ V₁ x))
-    else if x ∈ V₂ then
-      toLex (finiteOrderRank r₂ A x, toLex (1, finiteOrderRank r₂ V₂ x))
-    else
-      toLex (0, toLex (3, 0))
-
-open Classical in
-structure OrderAmalgamTie (X : Type*) where
-  val : X
-
-open Classical in
-noncomputable instance {X : Type*} : LinearOrder (OrderAmalgamTie X) :=
-  linearOrderOfSTO WellOrderingRel
-
-open Classical in
-noncomputable def orderAmalgamKey {X : Type*}
-    (r₁ r₂ : LinearOrder X) (V₁ V₂ A : Finset X) (x : X) :
-    (ℕ ×ₗ (ℕ ×ₗ ℕ)) ×ₗ OrderAmalgamTie X :=
-  toLex (orderAmalgamCode r₁ r₂ V₁ V₂ A x, ⟨x⟩)
-
-open Classical in
-theorem orderAmalgamKey_injective {X : Type*}
-    (r₁ r₂ : LinearOrder X) (V₁ V₂ A : Finset X) :
-    Function.Injective (orderAmalgamKey r₁ r₂ V₁ V₂ A) := by
-  intro x y hxy
-  have hlast := congrArg
-    (fun z : (ℕ ×ₗ (ℕ ×ₗ ℕ)) ×ₗ OrderAmalgamTie X => z.2.val) hxy
-  exact hlast
-
-open Classical in
-@[instance_reducible]
-noncomputable def orderAmalgam {X : Type*}
-    (r₁ r₂ : LinearOrder X) (V₁ V₂ A : Finset X) : LinearOrder X :=
-  LinearOrder.lift' (orderAmalgamKey r₁ r₂ V₁ V₂ A)
-    (orderAmalgamKey_injective r₁ r₂ V₁ V₂ A)
-
-open Classical in
-theorem orderAmalgamCode_lt_of_mem_left {X : Type*}
-    (r₁ r₂ : LinearOrder X) {V₁ V₂ A : Finset X} {x y : X}
-    (hxV : x ∈ V₁) (hyV : y ∈ V₁) (hxy : @LT.lt X r₁.toLT x y) :
-    orderAmalgamCode r₁ r₂ V₁ V₂ A x < orderAmalgamCode r₁ r₂ V₁ V₂ A y := by
-  by_cases hxA : x ∈ A <;> by_cases hyA : y ∈ A
-  · rw [orderAmalgamCode, ite_eq_left hxA, orderAmalgamCode, ite_eq_left hyA,
-      Prod.Lex.toLex_lt_toLex]
-    exact Or.inl (finiteOrderRank_lt_of_mem r₁ A hxA hxy)
-  · rw [orderAmalgamCode, ite_eq_left hxA, orderAmalgamCode, ite_eq_right hyA, ite_eq_left hyV,
-      Prod.Lex.toLex_lt_toLex]
-    exact Or.inl (finiteOrderRank_lt_of_mem r₁ A hxA hxy)
-  · have hmono := finiteOrderRank_mono r₁ A hxy
-    rw [orderAmalgamCode, ite_eq_right hxA, ite_eq_left hxV, orderAmalgamCode, ite_eq_left hyA,
-      Prod.Lex.toLex_lt_toLex]
-    rcases hmono.lt_or_eq with hlt | heq
-    · exact Or.inl hlt
-    · refine Or.inr ⟨heq, ?_⟩
-      rw [Prod.Lex.toLex_lt_toLex]
-      exact Or.inl (by omega)
-  · have hmono := finiteOrderRank_mono r₁ A hxy
-    rw [orderAmalgamCode, ite_eq_right hxA, ite_eq_left hxV, orderAmalgamCode, ite_eq_right hyA,
-      ite_eq_left hyV, Prod.Lex.toLex_lt_toLex]
-    rcases hmono.lt_or_eq with hlt | heq
-    · exact Or.inl hlt
-    · refine Or.inr ⟨heq, ?_⟩
-      rw [Prod.Lex.toLex_lt_toLex]
-      refine Or.inr ⟨rfl, ?_⟩
-      exact finiteOrderRank_lt_of_mem r₁ V₁ hxV hxy
-
-open Classical in
-theorem orderAmalgamCode_lt_of_mem_right {X : Type*}
-    (r₁ r₂ : LinearOrder X) {V₁ V₂ A : Finset X} {x y : X}
-    (hinter : V₁ ∩ V₂ ⊆ A)
-    (hagree : ∀ a ∈ A, ∀ b ∈ A,
-      (@LT.lt X r₁.toLT a b ↔ @LT.lt X r₂.toLT a b))
-    (hxV : x ∈ V₂) (hyV : y ∈ V₂) (hxy : @LT.lt X r₂.toLT x y) :
-    orderAmalgamCode r₁ r₂ V₁ V₂ A x < orderAmalgamCode r₁ r₂ V₁ V₂ A y := by
-  have hArank (z : X) (hz : z ∈ A) :
-      finiteOrderRank r₁ A z = finiteOrderRank r₂ A z :=
-    finiteOrderRank_eq_of_lt_iff r₁ r₂ A z (fun a ha => hagree a ha z hz)
-  by_cases hxA : x ∈ A <;> by_cases hyA : y ∈ A
-  · have hxy₁ : @LT.lt X r₁.toLT x y := (hagree x hxA y hyA).mpr hxy
-    rw [orderAmalgamCode, ite_eq_left hxA, orderAmalgamCode, ite_eq_left hyA,
-      Prod.Lex.toLex_lt_toLex]
-    exact Or.inl (finiteOrderRank_lt_of_mem r₁ A hxA hxy₁)
-  · have hyNotV₁ : y ∉ V₁ := by
-      intro hyV₁
-      exact hyA (hinter (Finset.mem_inter.mpr ⟨hyV₁, hyV⟩))
-    have hlt := finiteOrderRank_lt_of_mem r₂ A hxA hxy
-    rw [orderAmalgamCode, ite_eq_left hxA, orderAmalgamCode, ite_eq_right hyA,
-      ite_eq_right hyNotV₁, ite_eq_left hyV, Prod.Lex.toLex_lt_toLex, hArank x hxA]
-    exact Or.inl hlt
-  · have hxNotV₁ : x ∉ V₁ := by
-      intro hxV₁
-      exact hxA (hinter (Finset.mem_inter.mpr ⟨hxV₁, hxV⟩))
-    have hmono := finiteOrderRank_mono r₂ A hxy
-    rw [orderAmalgamCode, ite_eq_right hxA, ite_eq_right hxNotV₁, ite_eq_left hxV,
-      orderAmalgamCode, ite_eq_left hyA, Prod.Lex.toLex_lt_toLex, hArank y hyA]
-    rcases hmono.lt_or_eq with hlt | heq
-    · exact Or.inl hlt
-    · refine Or.inr ⟨heq, ?_⟩
-      rw [Prod.Lex.toLex_lt_toLex]
-      exact Or.inl (by omega)
-  · have hxNotV₁ : x ∉ V₁ := by
-      intro hxV₁
-      exact hxA (hinter (Finset.mem_inter.mpr ⟨hxV₁, hxV⟩))
-    have hyNotV₁ : y ∉ V₁ := by
-      intro hyV₁
-      exact hyA (hinter (Finset.mem_inter.mpr ⟨hyV₁, hyV⟩))
-    have hmono := finiteOrderRank_mono r₂ A hxy
-    rw [orderAmalgamCode, ite_eq_right hxA, ite_eq_right hxNotV₁, ite_eq_left hxV,
-      orderAmalgamCode, ite_eq_right hyA, ite_eq_right hyNotV₁, ite_eq_left hyV,
-      Prod.Lex.toLex_lt_toLex]
-    rcases hmono.lt_or_eq with hlt | heq
-    · exact Or.inl hlt
-    · refine Or.inr ⟨heq, ?_⟩
-      rw [Prod.Lex.toLex_lt_toLex]
-      refine Or.inr ⟨rfl, ?_⟩
-      exact finiteOrderRank_lt_of_mem r₂ V₂ hxV hxy
-
-open Classical in
-theorem orderAmalgamKey_lt_of_code_lt {X : Type*}
-    (r₁ r₂ : LinearOrder X) (V₁ V₂ A : Finset X) {x y : X}
-    (h : orderAmalgamCode r₁ r₂ V₁ V₂ A x <
-      orderAmalgamCode r₁ r₂ V₁ V₂ A y) :
-    orderAmalgamKey r₁ r₂ V₁ V₂ A x < orderAmalgamKey r₁ r₂ V₁ V₂ A y := by
-  change toLex (orderAmalgamCode r₁ r₂ V₁ V₂ A x, (⟨x⟩ : OrderAmalgamTie X)) <
-    toLex (orderAmalgamCode r₁ r₂ V₁ V₂ A y, (⟨y⟩ : OrderAmalgamTie X))
-  rw [Prod.Lex.toLex_lt_toLex]
-  exact Or.inl h
-
-open Classical in
-theorem orderAmalgam_lt_iff_left {X : Type*}
-    (r₁ r₂ : LinearOrder X) {V₁ V₂ A : Finset X} {x y : X}
-    (hxV : x ∈ V₁) (hyV : y ∈ V₁) :
-    let _ := orderAmalgam r₁ r₂ V₁ V₂ A
-    x < y ↔ @LT.lt X r₁.toLT x y := by
-  change orderAmalgamKey r₁ r₂ V₁ V₂ A x < orderAmalgamKey r₁ r₂ V₁ V₂ A y ↔ _
-  constructor
-  · intro hkey
-    let _ := r₁
-    rcases lt_trichotomy x y with hxy | hxy | hyx
-    · exact hxy
-    · subst y
-      exact False.elim (lt_irrefl _ hkey)
-    · have hreverse := orderAmalgamKey_lt_of_code_lt r₁ r₂ V₁ V₂ A
-        (orderAmalgamCode_lt_of_mem_left r₁ r₂ hyV hxV hyx)
-      exact False.elim (asymm hkey hreverse)
-  · intro hxy
-    exact orderAmalgamKey_lt_of_code_lt r₁ r₂ V₁ V₂ A
-      (orderAmalgamCode_lt_of_mem_left r₁ r₂ hxV hyV hxy)
-
-open Classical in
-theorem orderAmalgam_lt_iff_right {X : Type*}
-    (r₁ r₂ : LinearOrder X) {V₁ V₂ A : Finset X}
-    (hinter : V₁ ∩ V₂ ⊆ A)
-    (hagree : ∀ a ∈ A, ∀ b ∈ A,
-      (@LT.lt X r₁.toLT a b ↔ @LT.lt X r₂.toLT a b))
-    {x y : X} (hxV : x ∈ V₂) (hyV : y ∈ V₂) :
-    let _ := orderAmalgam r₁ r₂ V₁ V₂ A
-    x < y ↔ @LT.lt X r₂.toLT x y := by
-  change orderAmalgamKey r₁ r₂ V₁ V₂ A x < orderAmalgamKey r₁ r₂ V₁ V₂ A y ↔ _
-  constructor
-  · intro hkey
-    let _ := r₂
-    rcases lt_trichotomy x y with hxy | hxy | hyx
-    · exact hxy
-    · subst y
-      exact False.elim (lt_irrefl _ hkey)
-    · have hreverse := orderAmalgamKey_lt_of_code_lt r₁ r₂ V₁ V₂ A
-        (orderAmalgamCode_lt_of_mem_right r₁ r₂ hinter hagree hyV hxV hyx)
-      exact False.elim (asymm hkey hreverse)
-  · intro hxy
-    exact orderAmalgamKey_lt_of_code_lt r₁ r₂ V₁ V₂ A
-      (orderAmalgamCode_lt_of_mem_right r₁ r₂ hinter hagree hxV hyV hxy)
 
 open Classical in
 noncomputable def orientationVertexKey
@@ -5620,142 +5221,6 @@ theorem IsOrientable.simplicialComponent
     IsOrientable n (PiecewiseLinear.simplicialComponent K c) := by
   obtain ⟨o⟩ := h
   exact ⟨o.simplicialComponent c⟩
-
-open Classical in
-theorem isOrientable_iff_forall_simplicialComponent
-    {n : ℕ} (K : Geometry.SimplicialComplex ℝ E) [Finite K.faces] :
-    IsOrientable n K ↔
-      ∀ c : SimplicialComponent K, IsOrientable n (simplicialComponent K c) := by
-  constructor
-  · intro h c
-    exact h.simplicialComponent c
-  · intro h
-    let componentOrder : LinearOrder (SimplicialComponent K) :=
-      linearOrderOfSTO WellOrderingRel
-    let _ := componentOrder
-    let chosen : ∀ c : SimplicialComponent K,
-        CoherentOrientation n (simplicialComponent K c) :=
-      fun c => Classical.choice (h c)
-    let Key :=
-      (SimplicialComponent K ×ₗ (ℕ ×ₗ OrderAmalgamTie E)) ⊕ₗ OrderAmalgamTie E
-    let key : E → Key := fun x =>
-      if hx : {x} ∈ K.faces then
-        toLex (Sum.inl (toLex
-          (simplicialComponentOfVertex K ⟨x, hx⟩,
-            toLex (finiteOrderRank
-              (chosen (simplicialComponentOfVertex K ⟨x, hx⟩)).vertexOrder
-              (complexVertexFinset K) x, ⟨x⟩))))
-      else toLex (Sum.inr ⟨x⟩)
-    let untie : Key → E := fun z =>
-      match ofLex z with
-      | Sum.inl p => (ofLex (ofLex p).2).2.val
-      | Sum.inr x => x.val
-    have untie_key (x : E) : untie (key x) = x := by
-      simp only [key]
-      split <;> rfl
-    have key_injective : Function.Injective key := by
-      intro x y hxy
-      calc
-        x = untie (key x) := (untie_key x).symm
-        _ = untie (key y) := congrArg untie hxy
-        _ = y := untie_key y
-    let r : LinearOrder E := LinearOrder.lift' key key_injective
-    have key_lt_of_component_lt (c : SimplicialComponent K) {x y : E}
-        (hxK : {x} ∈ K.faces) (hyK : {y} ∈ K.faces)
-        (hxc : simplicialComponentOfVertex K ⟨x, hxK⟩ = c)
-        (hyc : simplicialComponentOfVertex K ⟨y, hyK⟩ = c)
-        (hxy : @LT.lt E (chosen c).vertexOrder.toLT x y) :
-        key x < key y := by
-      have hxV : x ∈ complexVertexFinset K := (mem_complexVertexFinset K x).mpr hxK
-      have hrank := finiteOrderRank_lt_of_mem (chosen c).vertexOrder
-        (complexVertexFinset K) hxV hxy
-      dsimp only [key]
-      rw [dite_eq_left hxK, dite_eq_left hyK]
-      apply Sum.Lex.inl
-      apply Prod.Lex.toLex_lt_toLex.mpr
-      refine Or.inr ⟨hxc.trans hyc.symm, ?_⟩
-      apply Prod.Lex.toLex_lt_toLex.mpr
-      have hxorder :
-          (chosen (simplicialComponentOfVertex K ⟨x, hxK⟩)).vertexOrder =
-            (chosen c).vertexOrder :=
-        congrArg (fun d => (chosen d).vertexOrder) hxc
-      have hyorder :
-          (chosen (simplicialComponentOfVertex K ⟨y, hyK⟩)).vertexOrder =
-            (chosen c).vertexOrder :=
-        congrArg (fun d => (chosen d).vertexOrder) hyc
-      exact Or.inl (by rw [hxorder, hyorder]; exact hrank)
-    have horder (c : SimplicialComponent K) (x y : E)
-        (hx : {x} ∈ (simplicialComponent K c).faces)
-        (hy : {y} ∈ (simplicialComponent K c).faces) :
-        (@LT.lt E r.toLT x y ↔ @LT.lt E (chosen c).vertexOrder.toLT x y) := by
-      have hxK : {x} ∈ K.faces := simplicialComponent_faces_subset K c hx
-      have hyK : {y} ∈ K.faces := simplicialComponent_faces_subset K c hy
-      rcases hx with ⟨hxK', vx, hvx, hvxc⟩
-      rcases hy with ⟨hyK', vy, hvy, hvyc⟩
-      have hxc : simplicialComponentOfVertex K ⟨x, hxK⟩ = c := by
-        have hvxeq : vx = x := Finset.mem_singleton.mp hvx
-        subst vx
-        exact hvxc
-      have hyc : simplicialComponentOfVertex K ⟨y, hyK⟩ = c := by
-        have hvyeq : vy = y := Finset.mem_singleton.mp hvy
-        subst vy
-        exact hvyc
-      change key x < key y ↔ _
-      constructor
-      · intro hkey
-        let _ := (chosen c).vertexOrder
-        rcases lt_trichotomy x y with hxy | hxy | hyx
-        · exact hxy
-        · subst y
-          exact False.elim (lt_irrefl _ hkey)
-        · have hreverse := key_lt_of_component_lt c hyK hxK hyc hxc hyx
-          exact False.elim (asymm hkey hreverse)
-      · exact key_lt_of_component_lt c hxK hyK hxc hyc
-    let oriented : ∀ c : SimplicialComponent K,
-        CoherentOrientation n (simplicialComponent K c) :=
-      fun c => (chosen c).withVertexOrder r (horder c)
-    let sign : Finset E → ℤ := fun s =>
-      if hs : s ∈ K.faces then
-        (oriented (simplicialComponentOfFace K hs)).sign s
-      else 0
-    refine ⟨{
-      vertexOrder := r
-      sign := sign
-      sign_top := ?_
-      coherent := ?_ }⟩
-    · intro s hs hscard
-      simp only [sign, dite_eq_left hs]
-      exact (oriented (simplicialComponentOfFace K hs)).sign_top s
-        (mem_simplicialComponentOfFace K hs) hscard
-    · intro t ht htcard hne
-      let c := simplicialComponentOfFace K ht
-      have htC : t ∈ (simplicialComponent K c).faces :=
-        mem_simplicialComponentOfFace K ht
-      have hcofaces := faceCofaces_simplicialComponent K c htC (n + 1)
-      have hneC : (faceCofaces (simplicialComponent K c) t (n + 1)).card ≠ 1 := by
-        rwa [hcofaces]
-      have hzero := (oriented c).coherent t htC htcard hneC
-      rw [orientedBoundary_eq_sum_faceCofaces] at hzero ⊢
-      rw [hcofaces] at hzero
-      calc
-        (∑ s ∈ faceCofaces K t (n + 1),
-            sign s * simplexBoundaryCoefficient r s t) =
-            ∑ s ∈ faceCofaces K t (n + 1),
-              (oriented c).sign s * simplexBoundaryCoefficient r s t := by
-          apply Finset.sum_congr rfl
-          intro s hsco
-          obtain ⟨hsK, -, -⟩ := (mem_faceCofaces K).mp hsco
-          have hscoC : s ∈ faceCofaces (simplicialComponent K c) t (n + 1) := by
-            rw [hcofaces]
-            exact hsco
-          have hsC := (mem_faceCofaces (simplicialComponent K c)).mp hscoC |>.1
-          have hc := simplicialComponentOfFace_eq_of_mem K c hsK hsC
-          have hsign : (oriented (simplicialComponentOfFace K hsK)).sign s =
-              (oriented c).sign s :=
-            congrArg (fun d => (oriented d).sign s) hc
-          simp only [sign, dite_eq_left hsK]
-          rw [hsign]
-        _ = 0 := hzero
 
 end
 

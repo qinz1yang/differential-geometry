@@ -2,6 +2,7 @@ import Mathlib.Algebra.Order.Floor.Semiring
 import DifferentialGeometry.Analysis.Calculus.Cutoff.LocalizedNormalizedBallCutoffs
 import DifferentialGeometry.Geometry.Metric.AffineScaleCover
 import DifferentialGeometry.Geometry.Metric.LargeCloudCover
+import DifferentialGeometry.Analysis.Calculus.Cutoff.NormalizedBallBounds
 
 set_option autoImplicit false
 noncomputable section
@@ -47,8 +48,7 @@ theorem exists_uniform_cloud_normalized_ballCutoff_bounds
   have hD : 0 < D := by dsimp [D]; positivity
   let N : ℕ := ⌈(1 + 2 * A * D) ^ k⌉₊
   let Λ : ℝ≥0 := ⟨A / (10 * ℓ), by positivity⟩
-  choose B hB hbound using fun m : ℕ =>
-    exists_bound_iteratedFDeriv_normalized_ballCutoffs_of_active_card_le.{u,u} m N Λ
+  obtain ⟨B, hB, hbound⟩ := exists_uniform_normalized_ball_cutoff_bounds N Λ
   refine ⟨B, hB, ?_⟩
   intro H _ _ S T hST hS r P _ hdim rmin R δ hrmin hlower hupper hδ hδsmall hscale hcloud
   obtain ⟨I, hIS, hI, hdisj, hcover, hcount⟩ :=
@@ -105,11 +105,24 @@ theorem exists_uniform_cloud_normalized_ballCutoff_bounds
     have hy' : dist y v < ℓ * r x₀ := hy
     have hpos := mul_pos hℓ hr₀
     linarith
-  have h := hbound m H H hI.toFinset (fun i => i) (fun i => 10 * ℓ * r i)
-    (ball v (ℓ * r x₀)) isOpen_ball hactive
-    (fun i hi => by have hrᵢ := hr i (hIS (hI.mem_toFinset.mp hi)); positivity)
-    (r x₀) hr₀ hscale_active hplateau j hj z hz
-  exact h
+  have hactiveI : (I ∩
+      {i | (closedBall i (2 * (10 * ℓ * r i)) ∩ ball v (ℓ * r x₀)).Nonempty}).ncard ≤ N := by
+    simpa only [hI.coe_toFinset] using hactive
+  have hscaleI : ∀ i ∈ I,
+      (closedBall i (2 * (10 * ℓ * r i)) ∩ ball v (ℓ * r x₀)).Nonempty →
+        r x₀ ≤ (Λ : ℝ) * (10 * ℓ * r i) := by
+    intro i hi
+    exact hscale_active i (hI.mem_toFinset.mpr hi)
+  have hρ : ∀ i ∈ I, 0 < 10 * ℓ * r i := by
+    intro i hi
+    have hrᵢ := hr i (hIS hi)
+    positivity
+  have hcoverI : ∀ y ∈ ball v (ℓ * r x₀), ∃ i ∈ I, dist y i ≤ 10 * ℓ * r i := by
+    intro y hy
+    obtain ⟨i, hi, hdist⟩ := hplateau y hy
+    exact ⟨i, hI.mem_toFinset.mp hi, hdist⟩
+  exact hbound H m I hI (fun i => 10 * ℓ * r i) (ball v (ℓ * r x₀)) (r x₀)
+    isOpen_ball hρ hr₀ hactiveI hscaleI hcoverI j hj z hz
 
 end
 end DifferentialGeometry.MetricGeometry
@@ -153,8 +166,7 @@ theorem exists_uniform_large_cloud_normalized_ballCutoff_bounds
   let D : ℝ := 80 * B + 31
   let N : ℕ := ⌈(1 + 2 * B * D * b) ^ k⌉₊
   let Λ : ℝ≥0 := ⟨B / (40 * b), by positivity⟩
-  choose C hC hbound using fun m : ℕ =>
-    exists_bound_iteratedFDeriv_normalized_ballCutoffs_of_active_card_le.{u,u} m N Λ
+  obtain ⟨C, hC, hbound⟩ := exists_uniform_normalized_ball_cutoff_bounds N Λ
   refine ⟨C,hC,?_⟩
   intro H _ _ S T hST hS r P _ hdim rmin R δ hrmin hlower hupper
     hδ hδinterior hscale hcloud
@@ -166,7 +178,7 @@ theorem exists_uniform_large_cloud_normalized_ballCutoff_bounds
   have htwice (i : H) : 2 * (40 * b * r i)=80 * b * r i := by ring
   have hlocalbound (m : ℕ) (x : S) (U : Set H) (hU : IsOpen U)
       (hUsub : U ⊆ ball (x : H) (30 * b * r x))
-      (hplateau : ∀ y ∈ U, ∃ i ∈ hI.toFinset, dist y i ≤ 40 * b * r i)
+      (hplateau : ∀ y ∈ U, ∃ i ∈ I, dist y i ≤ 40 * b * r i)
       (j : ℕ) (hjm : j ≤ m) (z : H) (hz : z ∈ U) :
       (∑ i ∈ hI.toFinset, ‖iteratedFDeriv ℝ j
         (fun y => ballCutoff i (40 * b * r i) (2 * (40 * b * r i)) y /
@@ -177,16 +189,16 @@ theorem exists_uniform_large_cloud_normalized_ballCutoff_bounds
       have hh := (hlocal x).1
       have hc : (1 + 2 * B * D * b) ^ k ≤ (N : ℝ) := Nat.le_ceil _
       exact_mod_cast hh.trans hc
-    have hsubset : ((hI.toFinset : Set H) ∩
+    have hsubset : (I ∩
         {i | (closedBall i (2 * (40 * b * r i)) ∩ U).Nonempty}) ⊆ J := by
       intro i hi
       obtain ⟨y,hy,hyU⟩ := hi.2
-      refine ⟨hI.mem_toFinset.mp hi.1,y,?_,hUsub hyU⟩
+      refine ⟨hi.1,y,?_,hUsub hyU⟩
       simpa only [htwice] using hy
-    have hactive : ((hI.toFinset : Set H) ∩
+    have hactive : (I ∩
         {i | (closedBall i (2 * (40 * b * r i)) ∩ U).Nonempty}).ncard ≤ N :=
       (Set.ncard_le_ncard hsubset (hI.subset (fun _ hi => hi.1))).trans hcard
-    have hsc (i : H) (hi : i ∈ hI.toFinset)
+    have hsc (i : H) (hi : i ∈ I)
         (hmeet : (closedBall i (2 * (40 * b * r i)) ∩ U).Nonempty) :
         r x ≤ (Λ : ℝ) * (40 * b * r i) := by
       have hj : i ∈ J := hsubset ⟨hi,hmeet⟩
@@ -197,9 +209,12 @@ theorem exists_uniform_large_cloud_normalized_ballCutoff_bounds
         field_simp [hbpos.ne']
       rw [heq]
       nlinarith
-    exact hbound m H H hI.toFinset (fun i => i) (fun i => 40 * b * r i) U hU hactive
-      (fun i hi => by have hi' := hr i (hIS (hI.mem_toFinset.mp hi)); positivity)
-      (r x) (hr x x.property) hsc hplateau j hjm z hz
+    have hρ : ∀ i ∈ I, 0 < 40 * b * r i := by
+      intro i hi
+      have hi' := hr i (hIS hi)
+      positivity
+    exact hbound H m I hI (fun i => 40 * b * r i) U (r x) hU hρ
+      (hr x x.property) hactive hsc hplateau j hjm z hz
   constructor
   · intro m x j hj z hz
     apply hlocalbound m x (ball (x : H) (8 * b * r x)) isOpen_ball ?_ ?_ j hj z hz
@@ -210,7 +225,7 @@ theorem exists_uniform_large_cloud_normalized_ballCutoff_bounds
       nlinarith [mul_pos hbpos hxpos]
     · intro y hy
       obtain ⟨i,hi,hri,hdist⟩ := hcover x x.property
-      refine ⟨i,hI.mem_toFinset.mpr hi,?_⟩
+      refine ⟨i,hi,?_⟩
       have ht := dist_triangle y (x : H) i
       have hy' : dist y (x : H) < 8 * b * r x := hy
       have hmul := mul_le_mul_of_nonneg_left hri (by positivity : 0 ≤ 8 * b)
@@ -221,7 +236,7 @@ theorem exists_uniform_large_cloud_normalized_ballCutoff_bounds
     apply hlocalbound m ⟨i,hIS hi⟩ (ball i (30 * b * r i)) isOpen_ball
       (fun _ hy => hy) ?_ j hj z hz
     intro y hy
-    refine ⟨i,hI.mem_toFinset.mpr hi,?_⟩
+    refine ⟨i,hi,?_⟩
     have hi' := hr i (hIS hi)
     have hy' : dist y i < 30 * b * r i := hy
     nlinarith [mul_pos hbpos hi']

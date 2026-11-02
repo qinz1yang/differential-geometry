@@ -2,6 +2,7 @@ import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Contract.EndNeckFiel
 import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.GeometricCutoffGeometryReduction
 import DifferentialGeometry.Geometry.Neck.GeometricCutoffRemainingFields
 import DifferentialGeometry.Topology.ThreeManifold.EventData
+import DifferentialGeometry.Analysis.ParameterSelection.ReciprocalScale
 
 set_option autoImplicit false
 
@@ -231,8 +232,9 @@ theorem CutoffParameters.exists_neckRadius_le_cutoff_scale_gt_with_bound (p : Cu
       q < C * ((p.delta s * (p.withNeckRadius ρ hρ).neckRadius s)^2)⁻¹ ∧
       ((p.delta s * ρ s)^2)⁻¹ ≤
         max ((p.delta s * p.neckRadius s)^2)⁻¹ (4 * (max q 0 + 1) / C) := by
-  obtain ⟨r, hr, hrle, hscale, hbound⟩ := cutoff_scale_shrinking_bound
-    (p.delta_pos s hs) (p.neckRadius_pos s hs) hC q
+  obtain ⟨r, hr, hrle, hscale, hbound⟩ :=
+    DifferentialGeometry.Analysis.ParameterSelection.exists_pos_le_of_lt_mul_inv_sq
+      (p.delta_pos s hs) (p.neckRadius_pos s hs) hC q
   let ρ := fun t => min (p.neckRadius t) r
   have hρ : ∀ t, 0 ≤ t → 0 < ρ t := fun t ht => lt_min (p.neckRadius_pos t ht) hr
   have hρs : ρ s = r := min_eq_right hrle

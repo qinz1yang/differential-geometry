@@ -4,6 +4,7 @@ import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.History.PreparedSpa
 import DifferentialGeometry.Topology.ThreeManifold.EventData
 import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.RecentCutoffArith
 import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.HistoryPrefixChain
+import DifferentialGeometry.Analysis.Order.GeometricBands
 
 set_option autoImplicit false
 noncomputable section
@@ -74,23 +75,9 @@ private theorem radius_eq_on_activation_band (k m : ℕ) (hkm : k + 1 ≤ m)
 private theorem exists_activation_band (N : ℕ) (t : ℝ)
     (ht : activation (N + 1) ≤ t) :
     ∃ k : ℕ, N ≤ k ∧ activation k < t ∧ t ≤ activation (k + 1) := by
-  classical
-  have hex : ∃ j : ℕ, t ≤ activation j :=
-    ⟨Nat.ceil t, (Nat.le_ceil t).trans (nat_le_activation _)⟩
-  cases hfind : Nat.find hex with
-  | zero =>
-    have hupper : t ≤ activation 0 := by simpa only [hfind] using Nat.find_spec hex
-    exact False.elim ((not_le_of_gt (activation_strictMono (Nat.zero_lt_succ N)))
-      (ht.trans hupper))
-  | succ k =>
-    have hupper : t ≤ activation (k + 1) := by
-      simpa only [hfind] using Nat.find_spec hex
-    refine ⟨k, ?_, ?_, hupper⟩
-    · by_contra hNk
-      have hlt : activation (k + 1) < activation (N + 1) :=
-        activation_strictMono (Nat.succ_lt_succ (lt_of_not_ge hNk))
-      exact (not_le_of_gt hlt) (ht.trans hupper)
-    · exact lt_of_not_ge (Nat.find_min hex (by rw [hfind]; omega))
+  simpa only [activation] using
+    DifferentialGeometry.Analysis.Order.exists_geometric_band_ge
+      (r := 3) (c := 5 / 6) (N := N) (by norm_num) (by norm_num) ht
 
 theorem recent_cutoff_decay :
     let q := CutoffParameters.diagonal (fun n => (S.observation n).parameters)

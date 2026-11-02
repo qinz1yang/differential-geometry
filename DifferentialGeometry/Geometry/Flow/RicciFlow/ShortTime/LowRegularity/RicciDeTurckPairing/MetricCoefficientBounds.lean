@@ -2,6 +2,7 @@ import DifferentialGeometry.Analysis.Sobolev.TensorHilbert.OperatorField.JetProd
 import DifferentialGeometry.Geometry.Flow.RicciFlow.ShortTime.LowRegularity.Coefficients.FirstOrderLipschitzBounds
 import DifferentialGeometry.Geometry.Flow.RicciFlow.ShortTime.LowRegularity.Remainder.MoserTameBounds
 import DifferentialGeometry.Geometry.Flow.RicciFlow.ShortTime.LowRegularity.RicciDeTurckPairing.CoefficientBounds
+import DifferentialGeometry.Analysis.Spectral.Tensor.CovGrad.CurvatureCoefficientDifferenceJetTower.PureTraceDifference
 
 noncomputable section
 set_option backward.isDefEq.respectTransparency false
@@ -527,128 +528,81 @@ theorem exists_pureTrace_one_covariantJetNormSq_difference_bound
           (pureTrace (I := I) (M := M) g gT 1 -
             pureTrace (I := I) (M := M) g gU 1) ≤
         (B R * (D3 + D2 + A * D2)) ^ 2 := by
+  have h23 : (2 : ℕ) ≤ 3 := by omega
   obtain ⟨Bi, hBi, hinv⟩ :=
     exists_inverseMetricDifferenceSlotCoefficient_covariantJetNormSq_tame_difference_bound (I := I) (M := M) hDim g hδ₀0 hδ₀
-  obtain ⟨C, hC, happ⟩ := exists_covariantJetNormSq_three_operatorFieldComposition_tame_bound (I := I) (M := M) hDim g 3 3 1
-  let F₁ : SmoothCcTensor g 3 1 := cometricDoubleTraceField (I := I) g 1
-  let J2 : ℝ := covariantJetNormSq (I := I) (M := M) g 2 F₁
-  let J3 : ℝ := covariantJetNormSq (I := I) (M := M) g 3 F₁
   let fr : ℝ := Module.finrank ℝ E
-  let Z : ℝ := C * fr * (J3 + J2)
-  let B : ℝ → ℝ := fun R => Real.sqrt Z * Bi R
-  have hJ2 : 0 ≤ J2 := covariantJetNormSq_nonneg (I := I) (M := M) (m := 2) g F₁
-  have hJ3 : 0 ≤ J3 := covariantJetNormSq_nonneg (I := I) (M := M) (m := 3) g F₁
+  let B : ℝ → ℝ := fun R => Real.sqrt fr * Bi R
   have hfr : 0 ≤ fr := Nat.cast_nonneg _
-  have hZ : 0 ≤ Z := mul_nonneg (mul_nonneg hC hfr) (add_nonneg hJ3 hJ2)
-  refine ⟨B, ?_, ?_⟩
-  · intro R hR
+  have hB : ∀ R : ℝ, 0 ≤ R → 0 ≤ B R := by
+    intro R hR
     exact mul_nonneg (Real.sqrt_nonneg _) (hBi R hR)
-  · intro gT gU T U hT hU hTtie hUtie
-      δT δU hδT_le hδT0 hδT hδU_le hδU0 hδU
-      R A D2 D3 hR hA hD2 hD3 hT2 hU2 hT3 hU3 hTU2 hTU3
-    let Q : ℝ := D3 + D2 + A * D2
-    let Λ := metricComparisonDifferenceEndomorphismField (I := I) g gT -
-      metricComparisonDifferenceEndomorphismField (I := I) g gU
-    let D₁ : SmoothCcTensor g 2 2 :=
-      slotInsertEndoCc (I := I) (M := M) g 1 Λ
-    let D₂ : SmoothCcTensor g 3 3 :=
-      slotInsertEndoCc (I := I) (M := M) g 2 Λ
-    have hQ : 0 ≤ Q :=
-      add_nonneg (add_nonneg hD3 hD2) (mul_nonneg hA hD2)
-    have hD₁eq : D₁ =
-        inverseMetricDifferenceSlotCoefficient (I := I) g gT -
-          inverseMetricDifferenceSlotCoefficient (I := I) g gU := by
-      dsimp only [D₁, Λ]
-      rw [slotInsertEndoCc_sub]
-      change endoSlotZeroCcTensor (I := I) (M := M) g 1
-          (metricComparisonDifferenceEndomorphismField (I := I) g gT) -
-          endoSlotZeroCcTensor (I := I) (M := M) g 1
-            (metricComparisonDifferenceEndomorphismField (I := I) g gU) =
-        inverseMetricDifferenceSlotCoefficient (I := I) g gT - inverseMetricDifferenceSlotCoefficient (I := I) g gU
-      rw [← inverseMetricDifferenceSlotCoefficient_eq_slotInsertEndoCc (I := I) g gT,
-        ← inverseMetricDifferenceSlotCoefficient_eq_slotInsertEndoCc (I := I) g gU]
-    have hD₁3 : covariantJetNormSq (I := I) (M := M) g 3 D₁ ≤
-        (Bi R * Q) ^ 2 := by
-      rw [hD₁eq]
-      simpa only [Q] using
-        hinv gT gU T U hT hU hTtie hUtie
-          hδT_le hδT0 hδT hδU_le hδU0 hδU
-          R A D2 D3 hR hA hD2 hD3 hT2 hU2 hT3 hU3 hTU2 hTU3
-    have hD₁2 : covariantJetNormSq (I := I) (M := M) g 2 D₁ ≤
-        (Bi R * Q) ^ 2 :=
-      (covariantJetNormSq_mono (I := I) (M := M) g (by omega : 2 ≤ 3) D₁).trans hD₁3
-    have hD₂2 : covariantJetNormSq (I := I) (M := M) g 2 D₂ ≤
-        fr * (Bi R * Q) ^ 2 := by
-      calc
-        covariantJetNormSq (I := I) (M := M) g 2 D₂ ≤
-            fr * covariantJetNormSq (I := I) (M := M) g 2 D₁ := by
-          simpa only [D₂, D₁, fr] using
-            covariantJetNormSq_slotInsertEndoCc_succ_le (I := I) (M := M) g 1 2 Λ
-        _ ≤ fr * (Bi R * Q) ^ 2 := mul_le_mul_of_nonneg_left hD₁2 hfr
-    have hD₂3 : covariantJetNormSq (I := I) (M := M) g 3 D₂ ≤
-        fr * (Bi R * Q) ^ 2 := by
-      calc
-        covariantJetNormSq (I := I) (M := M) g 3 D₂ ≤
-            fr * covariantJetNormSq (I := I) (M := M) g 3 D₁ := by
-          simpa only [D₂, D₁, fr] using
-            covariantJetNormSq_slotInsertEndoCc_succ_le (I := I) (M := M) g 1 3 Λ
-        _ ≤ fr * (Bi R * Q) ^ 2 := mul_le_mul_of_nonneg_left hD₁3 hfr
-    have htrace :
-        pureTrace (I := I) (M := M) g gT 1 -
-            pureTrace (I := I) (M := M) g gU 1 =
-          ccOperatorFieldComp (I := I) (M := M) g 3 3 1 F₁ D₂ := by
-      rw [pureTrace_split (I := I) (M := M) g gT 1,
-        pureTrace_split (I := I) (M := M) g gU 1]
-      calc
-        (ccOperatorFieldComp (I := I) (M := M) g 3 3 1 F₁
-              (slotInsertEndoCc (I := I) (M := M) g 2
-                (metricComparisonDifferenceEndomorphismField (I := I) g gT)) + F₁) -
-            (ccOperatorFieldComp (I := I) (M := M) g 3 3 1 F₁
-              (slotInsertEndoCc (I := I) (M := M) g 2
-                (metricComparisonDifferenceEndomorphismField (I := I) g gU)) + F₁) =
+  obtain ⟨B', hB', hbound⟩ :=
+    DifferentialGeometry.Analysis.Spectral.exists_pureTrace_covariantJetNormSq_difference_bound
+      (I := I) (M := M) hDim g 1 B hB
+  refine ⟨B', hB', ?_⟩
+  intro gT gU T U hT hU hTtie hUtie
+    δT δU hδT_le hδT0 hδT hδU_le hδU0 hδU
+    R A D2 D3 hR hA hD2 hD3 hT2 hU2 hT3 hU3 hTU2 hTU3
+  let Q : ℝ := D3 + D2 + A * D2
+  let Λ := metricComparisonDifferenceEndomorphismField (I := I) g gT -
+    metricComparisonDifferenceEndomorphismField (I := I) g gU
+  let D₁ : SmoothCcTensor g 2 2 :=
+    slotInsertEndoCc (I := I) (M := M) g 1 Λ
+  let D₂ : SmoothCcTensor g 3 3 :=
+    slotInsertEndoCc (I := I) (M := M) g 2 Λ
+  have hQ : 0 ≤ Q :=
+    add_nonneg (add_nonneg hD3 hD2) (mul_nonneg hA hD2)
+  let F₁ : SmoothCcTensor g 3 1 := cometricDoubleTraceField (I := I) g 1
+  have htrace_old :
+      (ccOperatorFieldComp (I := I) (M := M) g 3 3 1 F₁
+            (slotInsertEndoCc (I := I) (M := M) g 2
+              (metricComparisonDifferenceEndomorphismField (I := I) g gT)) + F₁) -
+          (ccOperatorFieldComp (I := I) (M := M) g 3 3 1 F₁
+            (slotInsertEndoCc (I := I) (M := M) g 2
+              (metricComparisonDifferenceEndomorphismField (I := I) g gU)) + F₁) =
+        ccOperatorFieldComp (I := I) (M := M) g 3 3 1 F₁
+            (slotInsertEndoCc (I := I) (M := M) g 2
+              (metricComparisonDifferenceEndomorphismField (I := I) g gT)) -
           ccOperatorFieldComp (I := I) (M := M) g 3 3 1 F₁
-              (slotInsertEndoCc (I := I) (M := M) g 2
-                (metricComparisonDifferenceEndomorphismField (I := I) g gT)) -
-            ccOperatorFieldComp (I := I) (M := M) g 3 3 1 F₁
-              (slotInsertEndoCc (I := I) (M := M) g 2
-                (metricComparisonDifferenceEndomorphismField (I := I) g gU)) := by abel
-        _ = ccOperatorFieldComp (I := I) (M := M) g 3 3 1 F₁ D₂ := by
-          rw [← Analysis.Spectral.ccOperatorFieldComp_sub_right]
-          congr 1
-          dsimp only [D₂, Λ]
-          rw [slotInsertEndoCc_sub]
-    rw [htrace]
-    have hmain : covariantJetNormSq (I := I) (M := M) g 3
-        (ccOperatorFieldComp (I := I) (M := M) g 3 3 1 F₁ D₂) ≤
-          Z * (Bi R * Q) ^ 2 := by
-      calc
-        covariantJetNormSq (I := I) (M := M) g 3
-            (ccOperatorFieldComp (I := I) (M := M) g 3 3 1 F₁ D₂) ≤
-          C * (J3 * covariantJetNormSq (I := I) (M := M) g 2 D₂ +
-            J2 * covariantJetNormSq (I := I) (M := M) g 3 D₂) := by
-              simpa only [J2, J3] using happ F₁ D₂
-        _ ≤ C * (J3 * (fr * (Bi R * Q) ^ 2) +
-            J2 * (fr * (Bi R * Q) ^ 2)) := by
-          apply mul_le_mul_of_nonneg_left _ hC
-          exact add_le_add
-            (mul_le_mul_of_nonneg_left hD₂2 hJ3)
-            (mul_le_mul_of_nonneg_left hD₂3 hJ2)
-        _ = Z * (Bi R * Q) ^ 2 := by
-          simp only [Z]
-          ring
+            (slotInsertEndoCc (I := I) (M := M) g 2
+              (metricComparisonDifferenceEndomorphismField (I := I) g gU)) := by abel
+  have hD₁eq : D₁ =
+      inverseMetricDifferenceSlotCoefficient (I := I) g gT -
+        inverseMetricDifferenceSlotCoefficient (I := I) g gU := by
+    dsimp only [D₁, Λ]
+    rw [slotInsertEndoCc_sub]
+    change endoSlotZeroCcTensor (I := I) (M := M) g 1
+        (metricComparisonDifferenceEndomorphismField (I := I) g gT) -
+        endoSlotZeroCcTensor (I := I) (M := M) g 1
+          (metricComparisonDifferenceEndomorphismField (I := I) g gU) =
+      inverseMetricDifferenceSlotCoefficient (I := I) g gT - inverseMetricDifferenceSlotCoefficient (I := I) g gU
+    rw [← inverseMetricDifferenceSlotCoefficient_eq_slotInsertEndoCc (I := I) g gT,
+      ← inverseMetricDifferenceSlotCoefficient_eq_slotInsertEndoCc (I := I) g gU]
+  have hD₁3 : covariantJetNormSq (I := I) (M := M) g 3 D₁ ≤
+      (Bi R * Q) ^ 2 := by
+    rw [hD₁eq]
+    simpa only [Q] using
+      hinv gT gU T U hT hU hTtie hUtie
+        hδT_le hδT0 hδT hδU_le hδU0 hδU
+        R A D2 D3 hR hA hD2 hD3 hT2 hU2 hT3 hU3 hTU2 hTU3
+  have hD₂3 : covariantJetNormSq (I := I) (M := M) g 3 D₂ ≤
+      (B R * Q) ^ 2 := by
     calc
-      covariantJetNormSq (I := I) (M := M) g 3
-          (ccOperatorFieldComp (I := I) (M := M) g 3 3 1 F₁ D₂) ≤
-        Z * (Bi R * Q) ^ 2 := hmain
+      covariantJetNormSq (I := I) (M := M) g 3 D₂ ≤
+          fr * covariantJetNormSq (I := I) (M := M) g 3 D₁ := by
+        simpa only [D₂, D₁, fr] using
+          covariantJetNormSq_slotInsertEndoCc_succ_le (I := I) (M := M) g 1 3 Λ
+      _ ≤ fr * (Bi R * Q) ^ 2 :=
+        mul_le_mul_of_nonneg_left hD₁3 hfr
       _ = (B R * Q) ^ 2 := by
         dsimp only [B]
+        have hfrsq : (Real.sqrt fr) ^ 2 = fr := Real.sq_sqrt hfr
         calc
-          Z * (Bi R * Q) ^ 2 =
-              (Real.sqrt Z) ^ 2 * (Bi R * Q) ^ 2 := by
-            rw [Real.sq_sqrt hZ]
-          _ = (Real.sqrt Z * Bi R * Q) ^ 2 := by ring
-      _ = (B R * (D3 + D2 + A * D2)) ^ 2 := by
-        simp only [Q]
+          fr * (Bi R * Q) ^ 2 = (Real.sqrt fr) ^ 2 * (Bi R * Q) ^ 2 := by rw [hfrsq]
+          _ = (Real.sqrt fr * Bi R * Q) ^ 2 := by ring
+  exact hbound gT gU R A D2 D3 hR hA hD2 hD3 (by
+    simpa only [D₂, Λ, Q, Nat.reduceAdd] using hD₂3)
 
 end RicciDeTurckLowOrder
 

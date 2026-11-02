@@ -39,7 +39,7 @@ structure BoundaryLateRequests where
   εN_pos : ∀ V δ L, 0 < εN V δ L
   rd_pos : ∀ V δ L b e H, 0 < rd V δ L b e H
 
-def BoundaryLateRequests.trivial : BoundaryLateRequests where
+protected def BoundaryLateRequests.trivial : BoundaryLateRequests where
   Lmax _ _ := 0
   βd _ _ _ := 1
   εN _ _ _ := 1

@@ -32,7 +32,7 @@ section General
 
 variable {E : Type} [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimensional ℝ E]
 
-theorem IsPolyhedron.frontier {P : Set E} (hP : IsPolyhedron P) : IsPolyhedron (_root_.frontier P) := by
+protected theorem IsPolyhedron.frontier {P : Set E} (hP : IsPolyhedron P) : IsPolyhedron (_root_.frontier P) := by
   obtain ⟨T, hT, hTcard, hPT⟩ := exists_affineIndependent_openSimplex_superset
     (Module.finrank ℝ E) rfl hP.isCompact.isBounded
   have hΔ : IsPolyhedron (convexHull ℝ (T : Set E)) :=

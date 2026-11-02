@@ -11,6 +11,9 @@ open Set Multiplicative
 open DifferentialGeometry DifferentialGeometry.Topology DifferentialGeometry.Topology.ThreeManifold DifferentialGeometry.Topology.ThreeManifold.GraphManifold
 open scoped Manifold ContDiff Topology ComplexConjugate unitInterval
 
+open private circleHom circleHom_map circleHom_snd from
+  DifferentialGeometry.Topology.VanKampen.SeamGluing
+
 universe u
 
 namespace DifferentialGeometry.Topology.ThreeManifold.Seifert
@@ -252,9 +255,16 @@ end PlanePaths
 section CircleHom
 variable {Y Y' : Type*} [TopologicalSpace Y] [TopologicalSpace Y']
 
+private abbrev circleHomGeneral (ρ : C(Y, Circle)) (y : Y) :
+    FundamentalGroup Y y →* Multiplicative ℤ :=
+  circleHom ρ y
+
 def circleHom (ρ : C(Y, Circle)) (y : Y) : FundamentalGroup Y y →* Multiplicative ℤ :=
   fundamentalGroupCircleEquivInt.toMonoidHom.comp
     (DifferentialGeometry.Topology.markedMap ρ y (PathConnectedSpace.somePath 1 (ρ y)))
+
+private theorem circleHom_eq (ρ : C(Y, Circle)) (y : Y) :
+    circleHom ρ y = circleHomGeneral ρ y := rfl
 
 theorem circleHom_markedMap (ρ : C(Y, Circle)) (y : Y) (f : C(Circle, Y)) (β : Path y (f 1))
     (a : FundamentalGroup Circle 1) :
@@ -264,10 +274,14 @@ theorem circleHom_markedMap (ρ : C(Y, Circle)) (y : Y) (f : C(Circle, Y)) (β :
     markedMap_comp_markedMap]
   exact circleInt_markedMap _ _ a
 
+private theorem circleHom_map_from_general (ρ : C(Y, Circle)) (i : C(Y', Y)) (y : Y')
+    (a : FundamentalGroup Y' y) :
+    circleHom ρ (i y) (FundamentalGroup.map i y a) = circleHom (ρ.comp i) y a :=
+  circleHom_map ρ i y a
+
 theorem circleHom_map (ρ : C(Y, Circle)) (i : C(Y', Y)) (y : Y') (a : FundamentalGroup Y' y) :
     circleHom ρ (i y) (FundamentalGroup.map i y a) = circleHom (ρ.comp i) y a := by
-  simp only [circleHom, MonoidHom.comp_apply]
-  exact congrArg _ (DFunLike.congr_fun (markedMap_comp_map i ρ y _) a)
+  exact circleHom_map_from_general ρ i y a
 
 theorem circleHom_eq_one (f : C(Y, Circle)) (c : Circle)
     (hf : ∀ y, 0 < ((f y : ℂ) * conj (c : ℂ)).re) (y : Y) (a : FundamentalGroup Y y) :
@@ -1342,12 +1356,13 @@ theorem circleHom_markedMap_eq (ρ : C(Y, Circle)) (f : C(X, Y)) (x : X) {y : Y}
   rw [← MonoidHom.comp_apply (DifferentialGeometry.Topology.markedMap ρ y _), markedMap_comp_markedMap]
   exact circleInt_markedMap_eq _ x _ _ a
 
+private theorem circleHom_snd_from_general (g : FundamentalGroup Torus torusBase) :
+    circleHom ContinuousMap.snd torusBase g = (DifferentialGeometry.Topology.torusFundamentalGroup g).2 :=
+  circleHom_snd g
+
 theorem circleHom_snd (g : FundamentalGroup Torus torusBase) :
     circleHom ContinuousMap.snd torusBase g = (DifferentialGeometry.Topology.torusFundamentalGroup g).2 := by
-  rw [circleHom, MonoidHom.comp_apply, MulEquiv.coe_toMonoidHom,
-    circleInt_markedMap_eq _ _ _ (Path.refl (ContinuousMap.snd torusBase))]
-  exact congrArg fundamentalGroupCircleEquivInt
-    (DFunLike.congr_fun (markedMap_refl ContinuousMap.snd torusBase) g)
+  exact circleHom_snd_from_general g
 
 theorem toAdd_torusCoordinates_zero (g : FundamentalGroup Torus torusBase) :
     toAdd (torusCoordinates g) 0 = toAdd (DifferentialGeometry.Topology.torusFundamentalGroup g).1 := by

@@ -1,5 +1,7 @@
 import DifferentialGeometry.Geometry.Fibration.SlimComparisonList
 import DifferentialGeometry.Geometry.Fibration.GraphModelBlocks
+import DifferentialGeometry.Analysis.Calculus.OrthogonalBlockDerivatives
+import DifferentialGeometry.Analysis.Calculus.AffineComposition
 
 set_option autoImplicit false
 
@@ -258,34 +260,8 @@ theorem norm_iteratedFDeriv_orthogonalBlocks_le {ι : Type*} [Fintype ι] {F : �
     (hf : ∀ t, ContDiff ℝ 2 (f t)) {n : ℕ} (hn : n ≤ 2) (a : ℝ) (bd : ι → ℝ)
     (hb : ∀ t, ‖iteratedFDeriv ℝ n (f t) a‖ ≤ bd t) :
     ‖iteratedFDeriv ℝ n (orthogonalBlocks f) a‖ ≤ Real.sqrt (∑ t, bd t ^ 2) := by
-  have hW : ContDiff ℝ 2 (orthogonalBlocks f) := contDiff_orthogonalBlocks hf
-  have hn' : (n : WithTop ℕ∞) ≤ 2 := by exact_mod_cast hn
-  have hcomp : ∀ t (m : Fin n → ℝ), (iteratedFDeriv ℝ n (orthogonalBlocks f) a m) t =
-      iteratedFDeriv ℝ n (f t) a m := by
-    intro t m
-    have hft : f t = (PiLp.proj 2 (𝕜 := ℝ) F t) ∘ orthogonalBlocks f := rfl
-    rw [hft, ContinuousLinearMap.iteratedFDeriv_comp_left _ hW.contDiffAt hn']
-    rfl
-  refine ContinuousMultilinearMap.opNorm_le_bound (Real.sqrt_nonneg _) (fun m => ?_)
-  have hprod : 0 ≤ ∏ j, ‖m j‖ := Finset.prod_nonneg fun j _ => norm_nonneg (m j)
-  have hsq : ‖iteratedFDeriv ℝ n (orthogonalBlocks f) a m‖ ^ 2 ≤
-      (∑ t, bd t ^ 2) * (∏ j, ‖m j‖) ^ 2 := by
-    rw [PiLp.norm_sq_eq_of_L2, Finset.sum_mul]
-    refine Finset.sum_le_sum fun t _ => ?_
-    rw [hcomp]
-    have h1 := (iteratedFDeriv ℝ n (f t) a).le_opNorm m
-    have h2 : ‖iteratedFDeriv ℝ n (f t) a‖ * ∏ j, ‖m j‖ ≤ bd t * ∏ j, ‖m j‖ :=
-      mul_le_mul_of_nonneg_right (hb t) hprod
-    have h3 : 0 ≤ ‖iteratedFDeriv ℝ n (f t) a m‖ := norm_nonneg _
-    calc ‖iteratedFDeriv ℝ n (f t) a m‖ ^ 2 ≤ (bd t * ∏ j, ‖m j‖) ^ 2 :=
-          pow_le_pow_left₀ h3 (h1.trans h2) 2
-      _ = bd t ^ 2 * (∏ j, ‖m j‖) ^ 2 := by ring
-  have hs : 0 ≤ ∑ t, bd t ^ 2 := Finset.sum_nonneg fun t _ => sq_nonneg _
-  have hr := Real.sq_sqrt hs
-  have hp := mul_nonneg (Real.sqrt_nonneg (∑ t, bd t ^ 2)) hprod
-  nlinarith [sq_nonneg (Real.sqrt (∑ t, bd t ^ 2) * ∏ j, ‖m j‖ -
-    ‖iteratedFDeriv ℝ n (orthogonalBlocks f) a m‖), norm_nonneg (iteratedFDeriv ℝ n
-      (orthogonalBlocks f) a m)]
+  exact DifferentialGeometry.Analysis.norm_iteratedFDeriv_orthogonalBlocks_le
+    (E := ℝ) f hf hn a bd hb
 
 theorem norm_iteratedFDeriv_two_eq {E F : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
     [NormedAddCommGroup F] [NormedSpace ℝ F] (f : E → F) (x : E) :
@@ -297,37 +273,16 @@ theorem affine_block_derivative_bounds {W : ℝ → WithLp 2 (ℝ × ℝ)} (hW :
     (h2 : ∀ y, ‖fderiv ℝ (fderiv ℝ W) y‖ ≤ B) {σ c : ℝ} (hσ : |σ| ≤ 1) (a : ℝ) {n : ℕ}
     (hn1 : 1 ≤ n) (hn : n ≤ 2) :
     ‖iteratedFDeriv ℝ n (fun a => sgpBlockEmbed (W (σ * a + c))) a‖ ≤ B := by
-  let W' : ℝ → WithLp 2 (ℝ × ℝ) := fun y => W (y + c)
-  let Lσ : ℝ →L[ℝ] ℝ := σ • ContinuousLinearMap.id ℝ ℝ
-  have hW' : ContDiff ℝ 2 W' := hW.comp (contDiff_id.add contDiff_const)
-  have hd1 : ∀ y, fderiv ℝ W' y = fderiv ℝ W (y + c) := fun y => fderiv_comp_add_right c
-  have hDW' : fderiv ℝ W' = fun y => fderiv ℝ W (y + c) := funext hd1
-  have hd2 : ∀ y, fderiv ℝ (fderiv ℝ W') y = fderiv ℝ (fderiv ℝ W) (y + c) := by
-    intro y
-    rw [hDW']
-    exact fderiv_comp_add_right (f := fderiv ℝ W) c
-  have hL : ‖Lσ‖ ≤ 1 := by
-    refine ContinuousLinearMap.opNorm_le_bound _ zero_le_one fun y => ?_
-    change ‖σ • y‖ ≤ 1 * ‖y‖
-    rw [norm_smul, Real.norm_eq_abs]
-    exact mul_le_mul_of_nonneg_right hσ (norm_nonneg y)
-  obtain ⟨hb1, hb2⟩ := linear_precomp_derivative_bounds Lσ hW' zero_le_one hB hB hL
-    (fun y => (hd1 y).symm ▸ h1 (y + c)) (fun y => (hd2 y).symm ▸ h2 (y + c)) a
-  have hfun : (fun a => W (σ * a + c)) = W' ∘ Lσ := by
-    funext y
-    change W (σ * y + c) = W (σ • y + c)
-    rw [smul_eq_mul]
-  have hh : ContDiff ℝ 2 (fun a => W (σ * a + c)) := by rw [hfun]; exact hW'.comp Lσ.contDiff
-  have hiso : ‖iteratedFDeriv ℝ n (fun a => sgpBlockEmbed (W (σ * a + c))) a‖ =
-      ‖iteratedFDeriv ℝ n (fun a => W (σ * a + c)) a‖ :=
-    sgpBlockEmbed.norm_iteratedFDeriv_comp_left (f := fun a => W (σ * a + c)) hh.contDiffAt
-      (by exact_mod_cast hn)
-  rw [hiso, hfun]
-  interval_cases n
-  · rw [norm_iteratedFDeriv_one]
-    simpa using hb1
-  · rw [norm_iteratedFDeriv_two_eq]
-    simpa using hb2
+  have hlin : ContDiff ℝ 2 (fun a : ℝ => σ * a + c) :=
+    (contDiff_const.mul contDiff_id).add contDiff_const
+  have hinner : ContDiff ℝ 2 (fun a : ℝ => W (σ * a + c)) := hW.comp hlin
+  have hcomp : ‖iteratedFDeriv ℝ n (fun a => sgpBlockEmbed (W (σ * a + c))) a‖ =
+      ‖iteratedFDeriv ℝ n (fun a => W (σ * a + c)) a‖ := by
+    simpa only [Function.comp_def] using
+      sgpBlockEmbed.norm_iteratedFDeriv_comp_left (f := fun a => W (σ * a + c))
+        hinner.contDiffAt (i := n) (by exact_mod_cast hn)
+  rw [hcomp]
+  exact DifferentialGeometry.Analysis.iteratedFDeriv_affine_comp_le hW hB h1 h2 hσ a hn1 hn
 
 theorem own_block_derivative_bounds (a : ℝ) {n : ℕ} (hn1 : 1 ≤ n) (hn : n ≤ 2) :
     ‖iteratedFDeriv ℝ n (fun a : ℝ => (WithLp.toLp 2 (planeAxis a, (1 : ℝ)) :

@@ -46,8 +46,8 @@ theorem hasMFDerivWithinAt_of_hasFDerivWithinAt_chartReading
     (h : HasFDerivWithinAt (fun r => extChartAt I α (c r)) L s t) :
     HasMFDerivWithinAt 𝓘(ℝ, ℝ) I c s t
       ((1 : ℝ →L[ℝ] ℝ).smulRight (trivFromE (I := I) α (c t) (L 1))) :=
-  (DifferentialGeometry.Geometry.hasMFDerivWithinAt_iff_hasFDerivWithinAt_extChartAt
-    (I := I) ht hsrc).mp h
+  DifferentialGeometry.Geometry.hasMFDerivWithinAt_of_hasFDerivWithinAt_chartReading
+    (I := I) ht hsrc h
 
 omit [FiniteDimensional ℝ E] in
 theorem hasFDerivWithinAt_chartReading_of_hasMFDerivWithinAt

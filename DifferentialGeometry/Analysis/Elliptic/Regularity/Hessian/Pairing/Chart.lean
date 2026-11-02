@@ -50,7 +50,7 @@ omit [NeZero (Module.finrank ℝ E)] [CompactSpace M] [I.Boundaryless] [T2Space 
 
 omit [FiniteDimensional ℝ E] [NeZero (Module.finrank ℝ E)] [IsManifold I ∞ M] [CompactSpace M]
     [I.Boundaryless] [T2Space M] [SigmaCompactSpace M] in
-lemma contMDiff_add
+protected lemma contMDiff_add
     (φ v : C^∞⟮I, M; ℝ⟯) :
     ContMDiff I 𝓘(ℝ, ℝ) ∞ (fun x : M => φ x + v x) :=
   φ.contMDiff.add v.contMDiff
@@ -70,7 +70,7 @@ theorem hessPairingChart_continuous
   classical
   unfold hessPairingChart
   have h1 := chartHessFrobeniusSq_continuous (I := I) g
-    (contMDiff_add (I := I) φ v)
+    (HessianPairingChart.contMDiff_add (I := I) φ v)
   have h2 := chartHessFrobeniusSq_continuous (I := I) g
     (contMDiff_sub (I := I) φ v)
   exact (h1.sub h2).div_const 4

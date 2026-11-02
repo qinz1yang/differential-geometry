@@ -171,7 +171,7 @@ def seamRight : Seam → ConnectedSumQuotient c d a := fun x =>
     linarith [x.2.1]))
 
 theorem continuous_seamLeft : Continuous (seamLeft c d a) :=
-  (continuous_inl c d a).comp
+  (ConnectedSumQuotient.continuous_inl c d a).comp
     (continuous_radialFamily' c (fun x : Seam => seamDir x)
       (fun x : Seam => max 1 ‖(x : EuclideanSpace ℝ (Fin 3))‖)
       continuous_seamDir (continuous_const.max (continuous_norm.comp continuous_subtype_val))
@@ -180,7 +180,7 @@ theorem continuous_seamLeft : Continuous (seamLeft c d a) :=
         linarith [x.2.2]))
 
 theorem continuous_seamRight : Continuous (seamRight c d a) :=
-  (continuous_inr c d a).comp
+  (ConnectedSumQuotient.continuous_inr c d a).comp
     (continuous_radialFamily' d (fun x : Seam => a (seamDir x))
       (fun x : Seam => max 1 (2 - ‖(x : EuclideanSpace ℝ (Fin 3))‖))
       (continuous_seamDir_comp a)

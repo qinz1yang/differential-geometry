@@ -584,24 +584,10 @@ theorem ricciBoundedBelow_zero_of_open_restrictions
         (I := I) (g.restrictOpen (I := I) U) 0) :
     DifferentialGeometry.Geometry.Riemannian.BonnetMyers.RicciBoundedBelow
       (I := I) g 0 := by
-  intro x v
-  simp only [zero_mul]
-  obtain ⟨U, hx, hRicU⟩ := h x
-  let : SigmaCompactSpace U := isSigmaCompact_iff_sigmaCompactSpace.mp
-    (DifferentialGeometry.Geometry.isSigmaCompact_of_isOpen I U.isOpen)
-  let xU : U := ⟨x, hx⟩
-  let vU : TangentSpace I xU := v
-  have hRic : 0 ≤ ricciTensor (I := I) (g.restrictOpen (I := I) U) xU vU vU := by
-    simpa only [zero_mul] using hRicU xU vU
-  have hrestrict := DifferentialGeometry.CheegerGromovCompactness.ricciTensor_restrictOpen (I := I) g U xU vU vU
-  have hRic' : 0 ≤ ricciTensor (I := I) g (xU : M)
-      (mfderiv I I (Subtype.val : U → M) xU vU)
-      (mfderiv I I (Subtype.val : U → M) xU vU) := hRic.trans_eq hrestrict
-  have hv : mfderiv I I (Subtype.val : U → M) xU vU = v := by
-    rw [mfderiv_subtype_val_apply]
-  rw [hv] at hRic'
-  change 0 ≤ ricciTensor (I := I) g x v v at hRic'
-  exact hRic'
+  apply DifferentialGeometry.Geometry.Riemannian.BonnetMyers.ricciBoundedBelow_of_open_restrictions (I := I) (κ := 0)
+  intro x
+  obtain ⟨U, hx, hU⟩ := h x
+  exact ⟨U, hx, hU⟩
 
 theorem ricciNonnegative_of_canonicalPointedLimit
     (C : CanonicalPointedRiemannianCGConverges (I := I) X L subseq Phi)

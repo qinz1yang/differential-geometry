@@ -66,8 +66,13 @@ private theorem homologyMap_sphere_comparison (r : ℝ) (hr : 0 < r) (hrR : r < 
     reducedSingularHomologyMap (ModuleCat.of ℤ ℤ)
       (TopCat.ofHom (sphereMap f x R hR.continuousOn hR.nonzero ⟨r,hr,hrR.le⟩)) d := by
   let _ : ContractibleSpace (ball x R) := (convex_ball x R).contractibleSpace ⟨x,mem_ball_self hR.pos⟩
+  change (localBallSphereHomologyIso _ x R hR.pos (ModuleCat.of ℤ ℤ) d).inv ≫
+      hR.relativeHomologyMap (ModuleCat.of ℤ ℤ) (d + 1) ≫
+        (relativeHomologyEuclideanSphereIso (ModuleCat.of ℤ ℤ) (d + 1) d).hom =
+    reducedSingularHomologyMap (ModuleCat.of ℤ ℤ)
+      (TopCat.ofHom (sphereMap f x R hR.continuousOn hR.nonzero ⟨r,hr,hrR.le⟩)) d
   dsimp only [localBallSphereHomologyIso, Iso.trans_inv,
-    localEuclideanSphereHomologyIso, Iso.trans_hom]
+    relativeHomologyEuclideanSphereIso, Iso.trans_hom]
   simp only [Category.assoc]
   have hS := puncturedNeighborhoodSphereHomologyIso_inv
     (EuclideanSpace ℝ (Fin (d + 1))) x (ball x R) (mem_ball_self hR.pos) isOpen_ball

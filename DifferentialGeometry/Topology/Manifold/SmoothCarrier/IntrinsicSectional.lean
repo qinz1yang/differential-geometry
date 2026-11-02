@@ -1,5 +1,6 @@
 import DifferentialGeometry.Geometry.Curvature.Riemann.FiniteMetric
 import DifferentialGeometry.Topology.Manifold.SmoothCarrier.OriginalMetric
+import DifferentialGeometry.Geometry.Curvature.CompatibleAtlas.SectionalCurvature
 
 set_option autoImplicit false
 
@@ -123,9 +124,14 @@ theorem SmoothCarrier.sectionalCurvature_nonneg_of_chart_coefficients
       0 ≤ coefficientSectional (c j) y v w)
     (x : SmoothCarrier A) (v w : TangentSpace 𝓘(ℝ, E) x) :
     0 ≤ G'.sectionalCurvature x v w := by
-  obtain ⟨j, hj⟩ := A.mem_source (SmoothCarrier.toBase A x)
-  have hx : x ∈ (SmoothCarrier.chart A j).source :=
-    (SmoothCarrier.mem_chart_source_iff A j x).mpr hj
+  let _ : IsManifold 𝓘(ℝ, E) 3 (SmoothCarrier A) :=
+    IsManifold.of_le (n := ∞) (by decide)
+  refine DifferentialGeometry.Geometry.sectionalCurvature_nonneg_of_chart_coefficients
+    (I := 𝓘(ℝ, E)) G' hm ?_ x v w
+  intro x'
+  obtain ⟨j, hj⟩ := A.mem_source (SmoothCarrier.toBase A x')
+  have hx : x' ∈ (SmoothCarrier.chart A j).source :=
+    (SmoothCarrier.mem_chart_source_iff A j x').mpr hj
   have hθ : SmoothCarrier.chart A j ∈ IsManifold.maximalAtlas 𝓘(ℝ, E) 3
       (SmoothCarrier A) :=
     IsManifold.subset_maximalAtlas (⟨j, rfl⟩ : SmoothCarrier.chart A j ∈ atlas E (SmoothCarrier A))
@@ -135,28 +141,7 @@ theorem SmoothCarrier.sectionalCurvature_nonneg_of_chart_coefficients
       open_target := (SmoothCarrier.chart A j).open_target
       contMDiffOn_toFun := contMDiffOn_of_mem_maximalAtlas hθ
       contMDiffOn_invFun := contMDiffOn_symm_of_mem_maximalAtlas hθ }
-  let B : E → E →L[ℝ] E →L[ℝ] ℝ := fun y =>
-    (G'.inner (e.symm y) : E →L[ℝ] E →L[ℝ] ℝ).bilinearComp
-      (mfderiv 𝓘(ℝ, E) 𝓘(ℝ, E) e.symm y : E →L[ℝ] E)
-      (mfderiv 𝓘(ℝ, E) 𝓘(ℝ, E) e.symm y : E →L[ℝ] E)
-  have hB : B =ᶠ[𝓝 (e x)] c j := by
-    filter_upwards [e.open_target.mem_nhds (e.map_source hx)] with y hy
-    ext a b
-    exact hreal j y hy a b
-  have hGram : coefficientGram B =ᶠ[𝓝 (e x)] coefficientGram (c j) :=
-    hB.mono fun y hy => congrArg (coefficientGramCLM E) hy
-  rw [G'.sectionalCurvature_eq_coefficientSectional hm e hx]
-  change 0 ≤ coefficientSectional B (e x)
-    (mfderiv 𝓘(ℝ, E) 𝓘(ℝ, E) e x v) (mfderiv 𝓘(ℝ, E) 𝓘(ℝ, E) e x w)
-  have heq : ∀ a b : E, coefficientSectional B (e x) a b =
-      coefficientSectional (c j) (e x) a b := by
-    intro a b
-    unfold coefficientSectional coefficientRm04
-    rw [jet2_congr_of_eventuallyEq hGram, hB.eq_of_nhds]
-  let a : E := mfderiv 𝓘(ℝ, E) 𝓘(ℝ, E) e x v
-  let b : E := mfderiv 𝓘(ℝ, E) 𝓘(ℝ, E) e x w
-  change 0 ≤ coefficientSectional B (e x) a b
-  exact (heq a b).symm ▸ hsign j (e x) (e.map_source hx) a b
+  exact ⟨e, c j, hx, fun y hy => hreal j y hy, fun y hy => hsign j y hy⟩
 
 end DifferentialGeometry.Topology.Manifold
 

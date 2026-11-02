@@ -82,8 +82,8 @@ theorem homeomorphOfChartTransport_bandInterior
         (bandInteriorInclusion c d hcd a x) =
       bandInteriorInclusion c' d' hcd' a x := rfl
 
-variable [ChartedSpace E3 (Quotient c' d' hcd' a)]
-  [IsManifold (𝓡 3) ∞ (Quotient c' d' hcd' a)]
+variable [ChartedSpace E3 (SelfAttachment.Quotient c' d' hcd' a)]
+  [IsManifold (𝓡 3) ∞ (SelfAttachment.Quotient c' d' hcd' a)]
 
 theorem local_maps_of_chart_transport
     (hcore : IsLocalDiffeomorph (𝓡 3) (𝓡 3) ∞ (coreInteriorInclusion c' d' hcd' a))

@@ -1,5 +1,6 @@
 import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.PinchingDriverGate
 import DifferentialGeometry.Topology.ThreeManifold.EventData
+import DifferentialGeometry.Analysis.Calculus.LinearCeiling
 
 set_option autoImplicit false
 
@@ -20,11 +21,8 @@ namespace DifferentialGeometry.RicciFlow.Surgery.Topology
 universe u
 
 theorem conj1_arith {A C Rk ρ2 S : ℝ} (hA : 0 ≤ A) (hC : 0 ≤ C) (hρ1 : 1 ≤ ρ2)
-    (hceil : Rk ≤ ρ2) (hS : (2 * (A + C) + 1) * ρ2 ≤ S) : 2 * max A (C * Rk) < S := by
-  have h1 : A ≤ (A + C) * ρ2 := by nlinarith
-  have h2 : C * Rk ≤ (A + C) * ρ2 := by nlinarith
-  have hmax : max A (C * Rk) ≤ (A + C) * ρ2 := max_le h1 h2
-  nlinarith
+    (hceil : Rk ≤ ρ2) (hS : (2 * (A + C) + 1) * ρ2 ≤ S) : 2 * max A (C * Rk) < S :=
+  DifferentialGeometry.two_mul_max_lt_of_linear_ceiling hA hC hρ1 hceil hS
 
 theorem conj1_of_recent_ceil {P : OrientedThreeStage.{u}} {g : P.Metric}
     (F : DifferentialGeometry.RicciFlow.Surgery.RawSurgery P g) {ε C1 C2 : ℝ} {Ctime : ℝ≥0} {pF q : CutoffParameters}

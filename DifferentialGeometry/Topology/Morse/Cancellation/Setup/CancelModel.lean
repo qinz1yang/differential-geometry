@@ -606,7 +606,7 @@ theorem uq_smul (a : ℝ) (y : Fin n → ℝ) : uq hk hk1 (a • y) = a * uq hk 
   simp only [uq, negPart_smul]; rfl
 
 theorem uq_neg (y : Fin n → ℝ) : uq hk hk1 (-y) = -uq hk hk1 y := by
-  simp only [uq, negPart_neg]; rfl
+  simp only [uq, ModelField.negPart_neg]; rfl
 
 theorem uq_zero : uq hk hk1 (0 : Fin n → ℝ) = 0 := rfl
 
@@ -659,7 +659,7 @@ theorem uq_smul_e₀ (a : ℝ) : uq hk hk1 (a • e₀ hk hk1) = a := by
   rw [uq_smul, uq_e₀, mul_one]
 
 omit hk1 in
-theorem posPart_zero : posPart hk (0 : Fin n → ℝ) = 0 := by ext j; rfl
+protected theorem posPart_zero : posPart hk (0 : Fin n → ℝ) = 0 := by ext j; rfl
 
 variable (δ τ σ : ℝ)
 
@@ -719,7 +719,7 @@ theorem lt_of_βq_ne_zero (hδ : 0 < δ) {y : Fin n → ℝ} (h : βq hk hk1 δ 
 
 theorem βq_zero (hδ : 0 < δ) : βq hk hk1 δ τ σ (0 : Fin n → ℝ) = 1 :=
   βq_eq_one hk hk1 hδ
-    (by rw [uq_zero, posPart_zero, norm_zero]; nlinarith [sq_nonneg δ, sq_nonneg τ])
+    (by rw [uq_zero, CancelModel.posPart_zero, norm_zero]; nlinarith [sq_nonneg δ, sq_nonneg τ])
     (by rw [uq_zero, mul_zero]; linarith)
 
 theorem βq_axis (hδ : 0 < δ) {y : Fin n → ℝ} (hv : posPart hk y = 0)
@@ -825,7 +825,7 @@ theorem qPerturbationField_add_model_ne_zero_of_posPart_ne_zero {r₀ : ℝ} (hr
     (hv : posPart hk y ≠ 0) : modelField k r₀ y + qPerturbationField hk hk1 δ τ σ m ua ub y ≠ 0 := by
   intro h
   have h1 := congrArg (posPart hk) h
-  rw [posPart_modelField_add_qPerturbationField, posPart_zero, neg_eq_zero, smul_eq_zero] at h1
+  rw [posPart_modelField_add_qPerturbationField, CancelModel.posPart_zero, neg_eq_zero, smul_eq_zero] at h1
   rcases h1 with h1 | h1
   · exact (theta_pos hr₀ y).ne' h1
   · exact hv h1

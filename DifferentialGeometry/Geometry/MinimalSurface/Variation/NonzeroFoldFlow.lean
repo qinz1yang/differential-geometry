@@ -2,6 +2,7 @@ import Mathlib.Analysis.Calculus.FDeriv.Equiv
 import Mathlib.Analysis.Normed.Module.FiniteDimension
 import DifferentialGeometry.Geometry.MinimalSurface.Curvature.MeanCurvatureReparametrization
 import DifferentialGeometry.Geometry.MinimalSurface.Variation.TransverseSeamFlux
+import DifferentialGeometry.Topology.Diffeomorph.Flow
 
 set_option autoImplicit false
 noncomputable section
@@ -508,39 +509,35 @@ private theorem exists_flow_of_supported_fold_field
       (∀ t y, y ∉ tsupport Y → Φ t y = y) ∧
       (∀ t, MapsTo (Φ t) W W) ∧
       ∀ y, (mfderiv 𝓘(ℝ, ℝ) 𝓘(ℝ, E) (fun t => Φ t y) 0 (1 : ℝ) : E) = Y y := by
-  classical
-  let : CompleteSpace E := FiniteDimensional.complete ℝ E
-  let hc := Analysis.ODE.exists_globalIntegralCurve_of_compactSupport Y hY hYc.isCompact
-  choose Φ hΦ hΦinv using Analysis.ODE.globalFlow_diffeomorph_of_complete Y hY hc
-  have hsm : ContMDiff (𝓘(ℝ, ℝ).prod 𝓘(ℝ, E)) 𝓘(ℝ, E) ∞
-      (fun q : ℝ × M => Φ q.1 q.2) :=
-    (Analysis.ODE.contMDiff_globalFlow_joint_of_complete Y hY hc).congr
-      (fun q => hΦ q.1 q.2)
-  have hzero (y : M) : Φ 0 y = y :=
-    (hΦ 0 y).trans (Analysis.ODE.curveAt_zero Y hc y)
-  have hfix (t : ℝ) (y : M) (hy : y ∉ tsupport Y) : Φ t y = y := by
-    rw [hΦ t y]
-    exact Analysis.ODE.curveAt_eq_self_of_not_mem_tsupport Y hY hc hy t
-  have hmaps (t : ℝ) : MapsTo (Φ t) W W := by
-    intro y hy
+  let Φ : ℝ → Diffeomorph 𝓘(ℝ, E) 𝓘(ℝ, E) M M ∞ :=
+    fun t => Diffeomorph.compactSupportFlow Y hY hYc t
+  refine ⟨Φ, ?_, ?_, ?_, ?_, ?_⟩
+  · simpa only [Φ] using Diffeomorph.contMDiff_compactSupportFlow Y hY hYc
+  · intro y
+    change (Diffeomorph.compactSupportFlow Y hY hYc 0) y = y
+    rw [Diffeomorph.compactSupportFlow_zero Y hY hYc]
+    rfl
+  · intro t y hy
+    exact (Diffeomorph.compactSupportFlow_eqOn_compl_tsupport Y hY hYc t).1 (by simpa using hy)
+  · intro t y hy
     by_contra hnot
     have hout : Φ t y ∉ tsupport Y := fun hp => hnot (hYW hp)
-    have heq : Φ t y = y := (Φ t).injective (hfix t (Φ t y) hout)
-    exact hnot (heq.symm ▸ hy)
-  refine ⟨Φ, hsm, hzero, hfix, hmaps, ?_⟩
-  intro y
-  have heq : (fun t => Φ t y) = Analysis.ODE.curveAt Y hc y :=
-    funext (fun t => hΦ t y)
-  have hd : (mfderiv 𝓘(ℝ, ℝ) 𝓘(ℝ, E)
-      (Analysis.ODE.curveAt Y hc y) 0 (1 : ℝ) : E) =
-      Y (Analysis.ODE.curveAt Y hc y 0) := by
-    refine (congrArg (fun A : ℝ →L[ℝ] E => A (1 : ℝ))
-      (Analysis.ODE.curveAt_integralCurve Y hc y 0).mfderiv).trans ?_
-    change (1 : ℝ) • (Y (Analysis.ODE.curveAt Y hc y 0) : E) =
-      Y (Analysis.ODE.curveAt Y hc y 0)
-    exact one_smul ℝ _
-  rw [heq]
-  exact hd.trans (congrArg (fun z => (Y z : E)) (Analysis.ODE.curveAt_zero Y hc y))
+    have heq : Φ t (Φ t y) = Φ t y :=
+      (Diffeomorph.compactSupportFlow_eqOn_compl_tsupport Y hY hYc t).1 (by simpa using hout)
+    have hfix : Φ t y = y := (Φ t).injective heq
+    exact hnot (by rw [hfix]; exact hy)
+  · intro y
+    have hcurve := Diffeomorph.isMIntegralCurve_compactSupportFlow Y hY hYc y
+    have hd := (hcurve 0).mfderiv
+    have h := congrArg (fun L : ℝ →L[ℝ] E => L (1 : ℝ)) hd
+    have h0 : (fun t : ℝ => (Diffeomorph.compactSupportFlow Y hY hYc t) y) 0 = y := by
+      change (Diffeomorph.compactSupportFlow Y hY hYc 0) y = y
+      rw [Diffeomorph.compactSupportFlow_zero Y hY hYc]
+      rfl
+    rw [h0] at h
+    have h1 : (ContinuousLinearMap.smulRight (1 : ℝ →L[ℝ] ℝ) (Y y)) (1 : ℝ) = Y y := by
+      rw [ContinuousLinearMap.smulRight_apply, one_apply_eq_self, one_smul]
+    exact h.trans h1
 
 private theorem exists_supported_flow_of_fold_mean_zero
     (g : SmoothRiemannianMetric 𝓘(ℝ, E) M) (u : C(closedDisk, M))

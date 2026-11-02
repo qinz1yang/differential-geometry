@@ -1,6 +1,10 @@
 import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.CanonicalNeighborhood.ModelWitness
 import DifferentialGeometry.Geometry.Flow.RicciFlow.Preservation.RicciPinching
 import DifferentialGeometry.Geometry.Neck.ModelWitness
+import DifferentialGeometry.Geometry.Curvature.EinsteinRigidity
+import DifferentialGeometry.Geometry.Curvature.DimensionThree.Reconstruction.RicciControlsRiemann
+import DifferentialGeometry.Geometry.Metric.MetricFiberData.Defs
+import DifferentialGeometry.Geometry.Metric.TensorInner.Fiber.MetricData
 
 set_option autoImplicit false
 noncomputable section
@@ -131,45 +135,59 @@ private theorem ricci_einstein_of_sharp_lower_bound
     ∀ v w : TangentSpace I x, S.ricciAt b x (vec2 v w) =
       (S.scalar b x / 3) * (S.family.metric b).inner x v w := by
   classical
-  let g := S.family.metric b
-  let Ric := S.ricciAt b x
-  obtain ⟨basis, l1, l2, l3, horth, hdiag⟩ :=
-    ricciEigen3 g Ric hdim (ricci_is_symmetric S b x)
-  have hscalar : S.scalar b x = l1 + l2 + l3 := by
-    rw [SolutionOn.scalar_eq_metricTrace S b x]
-    exact scalar_eq_diag (scalarTrace_delta g Ric horth) hdiag
-  have hlo (i : Fin 3) : S.scalar b x / 3 ≤ ricciDiag3 l1 l2 l3 i i := by
-    have h := hlower (basis i)
-    have hr := hdiag.2 i i
-    rw [ricciCompAt_apply] at hr
-    change S.ricciAt b x (vec2 (basis i) (basis i)) = ricciDiag3 l1 l2 l3 i i at hr
-    change (S.scalar b x / 3) * g.inner x (basis i) (basis i) ≤ _ at h
-    rw [horth i i, hr] at h
-    simpa [delta3] using h
-  have h0 : S.scalar b x / 3 ≤ l1 := by simpa [ricciDiag3] using hlo 0
-  have h1 : S.scalar b x / 3 ≤ l2 := by simpa [ricciDiag3] using hlo 1
-  have h2 : S.scalar b x / 3 ≤ l3 := by simpa [ricciDiag3] using hlo 2
-  have he0 : l1 = S.scalar b x / 3 := by linarith
-  have he1 : l2 = S.scalar b x / 3 := by linarith
-  have he2 : l3 = S.scalar b x / 3 := by linarith
-  let T := ricciEndAt g Ric
-  obtain ⟨hT0, hT1, hT2⟩ := ricciEnd_diagVec g horth hdiag
-  have hTbasis (i : Fin 3) : T (basis i) = (S.scalar b x / 3) • basis i := by
-    fin_cases i
-    · simpa [T, he0] using hT0
-    · simpa [T, he1] using hT1
-    · simpa [T, he2] using hT2
-  have hT : T = (S.scalar b x / 3) •
-      (LinearMap.id : TangentSpace I x →ₗ[ℝ] TangentSpace I x) := by
-    apply basis.ext
-    intro i
-    exact hTbasis i
+  let g : SmoothRiemannianMetric I M := S.family.metric b
+  let Ric : Tensor02At (I := I) (M := M) x := S.ricciAt b x
+  let T : TangentSpace I x →ₗ[ℝ] TangentSpace I x := ricciEndAt g Ric
+  let D := (Tensor0SBundle.tangentMetricData (I := I) g x).metric
+  let _ : InnerProductSpace.Core ℝ (TangentSpace I x) := D.toCore
+  let _ : NormedAddCommGroup (TangentSpace I x) :=
+    @InnerProductSpace.Core.toNormedAddCommGroup ℝ (TangentSpace I x) _ _ _ D.toCore
+  let _ : InnerProductSpace ℝ (TangentSpace I x) :=
+    @InnerProductSpace.ofCore ℝ (TangentSpace I x) _ _ _ D.toCore.toCore
+  have hg : ∀ a b : TangentSpace I x, g.inner x a b = Inner.inner ℝ a b := by
+    intro a b
+    rw [← Tensor0SBundle.TangentMetricData.inner_eq
+      (Tensor0SBundle.tangentMetricData (I := I) g x) a b]
+    change D.inner a b = Inner.inner ℝ a b
+    exact (Tensor0SBundle.MetricFiberData.toCore_inner D a b).symm
+  have hfr : Module.finrank ℝ (TangentSpace I x) = 3 := hdim
+  have htr : LinearMap.trace ℝ (TangentSpace I x) T = S.scalar b x := by
+    change LinearMap.trace ℝ (TangentSpace I x) (ricciEndAt g Ric) = S.scalar b x
+    rw [← metricTrace_eq_ricciEnd g Ric]
+    exact (SolutionOn.scalar_eq_metricTrace S b x).symm
+  have hself : IsSelfAdjoint T := by
+    rw [← LinearMap.isSymmetric_iff_isSelfAdjoint]
+    intro u v
+    rw [← hg (T u) v, ← hg u (T v)]
+    change g.inner x (ricciEndAt g Ric u) v = g.inner x u (ricciEndAt g Ric v)
+    rw [ricciEnd_inner, g.symm x u (ricciEndAt g Ric v), ricciEnd_inner]
+    exact ricci_is_symmetric S b x u v
+  have hhyp : ∀ v : TangentSpace I x,
+      (Module.finrank ℝ (TangentSpace I x) : ℝ)⁻¹ *
+        LinearMap.trace ℝ (TangentSpace I x) T * Inner.inner ℝ v v ≤
+        Inner.inner ℝ (T v) v := by
+    intro v
+    rw [hfr, htr, ← hg v v, ← hg (T v) v]
+    change (3 : ℝ)⁻¹ * S.scalar b x * g.inner x v v ≤
+      g.inner x (ricciEndAt g Ric v) v
+    rw [ricciEnd_inner]
+    have hv := hlower v
+    have hcoef : (3 : ℝ)⁻¹ * S.scalar b x = S.scalar b x / 3 := by ring
+    rw [hcoef]
+    exact hv
+  have hT := eq_smul_id_of_trace_div_finrank_le_inner hself hhyp
+  have hTv : ∀ v : TangentSpace I x, T v = (S.scalar b x / 3) • v := by
+    intro v
+    have happ := congrArg (fun (f : TangentSpace I x →ₗ[ℝ] TangentSpace I x) => f v) hT
+    simp only [LinearMap.smul_apply, LinearMap.id_apply] at happ
+    rw [happ, htr, hfr]
+    congr 1
+    ring
   intro v w
-  calc
-    S.ricciAt b x (vec2 v w) = g.inner x (T v) w := (ricciEnd_inner g Ric v w).symm
-    _ = (S.scalar b x / 3) * (S.family.metric b).inner x v w := by
-      rw [hT]
-      simp [g]
+  calc S.ricciAt b x (vec2 v w) = g.inner x (T v) w := (ricciEnd_inner g Ric v w).symm
+    _ = g.inner x ((S.scalar b x / 3) • v) w := by rw [hTv]
+    _ = (S.scalar b x / 3) * g.inner x v w := by
+      rw [ContinuousLinearMap.map_smul, smul_apply, smul_eq_mul]
 
 theorem ancient_ricci_einstein_of_backward_pinching
     (S : SolutionOn (I := I) (M := M) ancientTimeInterval)

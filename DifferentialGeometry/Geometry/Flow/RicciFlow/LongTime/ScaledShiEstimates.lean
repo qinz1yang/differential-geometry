@@ -6,6 +6,7 @@ import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.CommonFlowGramSmoot
 import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.TracedRegionShiWholeBall
 import DifferentialGeometry.Geometry.Metric.SolutionBasic
 import DifferentialGeometry.Topology.ThreeManifold.TracedRegionShiWholeBall
+import DifferentialGeometry.Geometry.Flow.RicciFlow.Scaling.DerivativeNorm
 
 set_option autoImplicit false
 

@@ -39,7 +39,7 @@ theorem exists_diffeomorph_level_of_vertical_chart [Nonempty S] [CompactSpace S]
   classical
   have hk0 : (k : WithTop ℕ∞) ≠ 0 := by exact_mod_cast (Nat.one_le_iff_ne_zero.mp hk)
   have hD : IsOpen ((univ : Set S) ×ˢ Ioo a b) := isOpen_univ.prod isOpen_Ioo
-  let U := intrinsicInterior I ∞ (by simp) (M := M)
+  let U := Manifold.intrinsicInterior I ∞ (by simp) (M := M)
   let _ := interiorChartedSpace I ∞ (M := U)
   let _ : IsManifold 𝓘(ℝ, E) ∞ U := interiorIsManifold I ∞
   let IJ := (𝓘(ℝ, E)).transContinuousLinearEquiv e

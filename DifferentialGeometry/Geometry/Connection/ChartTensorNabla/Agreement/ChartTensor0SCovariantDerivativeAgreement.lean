@@ -1,5 +1,6 @@
 import DifferentialGeometry.Geometry.Connection.ChartTensorNabla.Tensor0S.ChartTensor0SCovariantDerivative
 import DifferentialGeometry.Geometry.Connection.LeviCivita.Defs
+import DifferentialGeometry.Analysis.Sobolev.Chart.ChartDerivative
 
 open DifferentialGeometry.Geometry.Curvature
 
@@ -57,8 +58,7 @@ private lemma mvfderiv_apply_scalar (f : M → ℝ) (x : M) (v : TangentSpace I 
     mvfderiv (I := I) f x v =
       tangentSpaceModelContinuousLinearEquiv (I := 𝓘(ℝ)) (f x)
         (mfderiv I 𝓘(ℝ) f x v) := by
-  simp only [mvfderiv, ContinuousLinearMap.comp_apply, ContinuousLinearEquiv.coe_coe]
-  simp only [NormedSpace.fromTangentSpace]
+  rw [DifferentialGeometry.Analysis.Sobolev.Chart.mvfderiv_apply_scalar (I := I) f v]
   rfl
 
 omit [FiniteDimensional ℝ E] [CompleteSpace E] [NeZero (Module.finrank ℝ E)] [T2Space M]

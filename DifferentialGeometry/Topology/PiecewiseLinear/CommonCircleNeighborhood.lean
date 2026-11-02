@@ -50,7 +50,7 @@ theorem IsCommonAnnularDerivedNeighborhood.subset_ambient
 
 omit [FiniteDimensional ℝ E] in
 open Classical in
-theorem IsCommonAnnularDerivedNeighborhood.mem_nhdsSetWithin
+protected theorem IsCommonAnnularDerivedNeighborhood.mem_nhdsSetWithin
     {K : Geometry.SimplicialComplex ℝ E} {N J S₀ S₁ : Set E}
     (h : IsCommonAnnularDerivedNeighborhood K N J S₀ S₁) :
     N ∈ nhdsSetWithin J K.space := by

@@ -110,7 +110,7 @@ theorem timeL2Map_add
 
 omit [BoundarylessManifold I M] in
 omit [NeZero (Module.finrank ℝ E)] in
-private lemma homModeCoeff_coeFn {a T : ℝ}
+lemma homModeCoeff_coeFn {a T : ℝ}
     (u₀ : TensorHs (I := I) (M := M) g 0 2 (a + 2))
     (j : TensorEigenIdx (I := I) (M := M) g 0 2) :
     ⇑(homModeCoeff (I := I) (M := M) (a := a) (T := T) u₀ j) =ᵐ[timeMeasure T]

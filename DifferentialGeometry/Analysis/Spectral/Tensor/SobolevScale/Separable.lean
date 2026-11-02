@@ -24,4 +24,17 @@ instance instSeparableSpace (g : SmoothRiemannianMetric I M) (r s : ℕ) (σ : �
     rfl
   exact hd.isSeparable_iff.mp (Set.countable_range b).isSeparable.span
 
+theorem separableSpace (g : SmoothRiemannianMetric I M) (r s : ℕ) (σ : ℝ) :
+    TopologicalSpace.SeparableSpace (TensorHs g r s σ) := by
+  let : Countable (TensorSpectral.TensorNonzeroResolventEigenvalue g r s) :=
+    TensorSpectral.TensorNonzeroResolventEigenvalue.countable_ofCompact g r s
+      (DifferentialGeometry.Analysis.Spectral.tensorResolventL2_isCompactOperator g r s)
+  let : Countable (TensorEigenIdx g r s) := inferInstance
+  let e : TensorHs g r s σ ≃ₗᵢ[ℝ]
+      _root_.DifferentialGeometry.Analysis.WeightedL2
+        (fun i : TensorEigenIdx g r s =>
+          TensorHeatEquation.tensorSobolevWeight (I := I) (M := M) (g := g) i σ) :=
+    TensorHs.weightedL2IsometryEquiv (g := g) (r := r) (s := s) (σ := σ)
+  exact e.toContinuousLinearEquiv.isOpenMap.separableSpace_of_injective e.injective
+
 end DifferentialGeometry.Analysis.Parabolic.TensorHeatEquation.TensorHs

@@ -208,7 +208,7 @@ noncomputable instance : MulAction (LorGrp n) (HUpper n) where
 theorem smul_val (g : LorGrp n) (x : HUpper n) :
     (g • x).val = upperize (matOf g *ᵥ x.val) := rfl
 
-theorem dist_smul (g : LorGrp n) (x y : HUpper n) :
+protected theorem dist_smul (g : LorGrp n) (x y : HUpper n) :
     dist (g • x) (g • y) = dist x y := by
   have hu : lorB (matOf g *ᵥ x.val) (matOf g *ᵥ x.val) = -1 := by
     rw [lorB_matOf_mulVec]; exact x.is_unit
@@ -280,7 +280,7 @@ theorem po_dist_smul (hn : 1 ≤ n) (g : PO n 1) (x y : HUpper n) :
   let := poMulAction hn
   obtain ⟨A, rfl⟩ := QuotientGroup.mk'_surjective (Subgroup.center (LorGrp n)) g
   rw [po_smul_mk hn, po_smul_mk hn]
-  exact dist_smul A x y
+  exact HyperbolicAction.dist_smul A x y
 
 end HyperbolicAction
 

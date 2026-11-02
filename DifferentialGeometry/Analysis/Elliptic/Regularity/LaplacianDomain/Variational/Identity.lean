@@ -389,12 +389,12 @@ private lemma h1Inner_smoothToH1Compl_eq_lpInner_oneSubLap_of_laplacianDomain
   set f : Lp ℝ 2 (riemannianVolumeMeasure (I := I) (M := M) g) :=
     laplacianDomain.preimage (I := I) (M := M) g ⟨u_h, hu_h⟩
   have h_u_eq : (⟨u_h, hu_h⟩ : laplacianDomain (I := I) (M := M) g).val =
-      resolvent (I := I) (M := M) g f :=
+      Laplacian.resolvent (I := I) (M := M) g f :=
     (resolvent_laplacianDomain_preimage_eq (I := I) (M := M) g ⟨u_h, hu_h⟩).symm
   have h_res := resolvent_inner_eq_lpFunctional (I := I) (M := M) g f
     (smoothToH1Compl (I := I) (M := M) g w)
   have h_subst : ⟪u_h, smoothToH1Compl (I := I) (M := M) g w⟫_ℝ =
-      ⟪resolvent (I := I) (M := M) g f,
+      ⟪Laplacian.resolvent (I := I) (M := M) g f,
         smoothToH1Compl (I := I) (M := M) g w⟫_ℝ := by
     rw [show u_h = (⟨u_h, hu_h⟩ : laplacianDomain (I := I) (M := M) g).val from rfl,
       h_u_eq]

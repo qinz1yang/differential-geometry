@@ -6,6 +6,7 @@ import DifferentialGeometry.Analysis.Sobolev.DirichletHs.EnergyDuality
 import DifferentialGeometry.Analysis.Sobolev.TensorHilbert.MetricPerturbation.InverseCometricMultiplier
 import DifferentialGeometry.Geometry.Connection.DivergenceCovariantTrace
 import DifferentialGeometry.Geometry.Operator.Divergence
+import DifferentialGeometry.Analysis.Sobolev.TensorHilbert.MetricPerturbation.MetricComparisonGradient
 
 noncomputable section
 
@@ -61,11 +62,7 @@ private lemma metricComparisonEndomorphism_gradFun
     metricComparisonEndomorphism (I := I_half n) q h x
         (gradFun (I := I_half n) q f x) =
       gradFun (I := I_half n) h f x := by
-  apply gradFun_unique h f
-  intro v
-  rw [metricComparisonEndomorphism_apply, inverseMetricSharpFib_inner,
-    cotangentToDualLinear_apply, cotangentToDual_g0FlatCLM]
-  exact inner_gradFun q f x v
+  exact DifferentialGeometry.Geometry.Operator.metricComparisonEndomorphism_gradFun q h f x
 
 omit [T2Space M] [CompactSpace M] in
 private lemma dirichletCometricDifferenceForm_integrand
@@ -79,8 +76,8 @@ private lemma dirichletCometricDifferenceForm_integrand
         (metricComparisonDifferenceEndomorphism (I := I_half n) q h x
           (gradFun (I := I_half n) q u.toFun x))
         (gradFun (I := I_half n) q v.toFun x) := by
-  rw [← metricComparisonEndomorphism_gradFun q h u.toFun x,
-    ← metricComparisonEndomorphism_gradFun q h v.toFun x]
+  rw [← DifferentialGeometry.Geometry.Operator.metricComparisonEndomorphism_gradFun q h u.toFun x,
+    ← DifferentialGeometry.Geometry.Operator.metricComparisonEndomorphism_gradFun q h v.toFun x]
   rw [h.symm x
     (metricComparisonEndomorphism (I := I_half n) q h x
       (gradFun (I := I_half n) q u.toFun x))
@@ -551,7 +548,7 @@ theorem dirichletCometricDifferenceForm_eq_neg_integral_divergence
     have hgrad : metricComparisonDifferenceEndomorphism (I := I_half n) q h x
         (gradFun (I := I_half n) q v.toFun x) =
         gradFun (I := I_half n) h v.toFun x - gradFun (I := I_half n) q v.toFun x := by
-      have he := metricComparisonEndomorphism_gradFun q h v.toFun x
+      have he := DifferentialGeometry.Geometry.Operator.metricComparisonEndomorphism_gradFun q h v.toFun x
       rw [metricComparisonEndomorphism_eq_diff_add_id] at he
       exact eq_sub_of_add_eq he
     rw [hgrad]

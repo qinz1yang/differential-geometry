@@ -57,8 +57,8 @@ private theorem memLp_indicator_translate_coeff
     {Ω : Set E} {η c : E → ℝ} (hηc : HasCompactSupport η)
     (hc : ContinuousOn c Ω) (k : Fin d) (h : ℝ)
     (hηs : cthickening |h| (tsupport η) ⊆ Ω) :
-    MemLp ((tsupport η).indicator (translate k h c)) ∞ volume := by
-  have hcont : ContinuousOn (translate k h c) (tsupport η) := by
+    MemLp ((tsupport η).indicator (Sobolev.translate k h c)) ∞ volume := by
+  have hcont : ContinuousOn (Sobolev.translate k h c) (tsupport η) := by
     let shift : E → E := fun x => x + h • EuclideanSpace.single k 1
     have hs : Continuous shift := continuous_id.add continuous_const
     exact hc.comp hs.continuousOn (fun x hx => translate_mem_of_support k h hηs hx)
@@ -92,10 +92,10 @@ theorem integral_translate_mul_diffQuot_self_ge
     (hηc : HasCompactSupport η) (k : Fin d) (h : ℝ)
     (hηs : Metric.cthickening |h| (tsupport η) ⊆ Ω) :
     lam * ∫ x, (η x) ^ 2 * ∑ i, (diffQuot k h (g i) x) ^ 2 ≤
-      ∑ i, ∑ j, ∫ x, translate k h (A i j) x * (η x) ^ 2 *
+      ∑ i, ∑ j, ∫ x, Sobolev.translate k h (A i j) x * (η x) ^ 2 *
         diffQuot k h (g i) x * diffQuot k h (g j) x := by
   let v : Fin d → E → ℝ := fun i x => η x * diffQuot k h (g i) x
-  let C : Fin d → Fin d → E → ℝ := fun i j => (tsupport η).indicator (translate k h (A i j))
+  let C : Fin d → Fin d → E → ℝ := fun i j => (tsupport η).indicator (Sobolev.translate k h (A i j))
   have hv (i) : MemLp (v i) 2 volume :=
     memLp_cutoff_mul_diffQuot hΩ (hg i) hη hηc k h hηs
   have hC (i j) : MemLp (C i j) ∞ volume :=
@@ -105,7 +105,7 @@ theorem integral_translate_mul_diffQuot_self_ge
     · simp [v, hx]
     have hxs : x ∈ tsupport η := subset_tsupport η hx
     have hshift := translate_mem_of_support k h hηs hxs
-    have htrans : ∀ i j, translate k h (A i j) x =
+    have htrans : ∀ i j, Sobolev.translate k h (A i j) x =
         A i j (x + h • EuclideanSpace.single k 1) := fun i j => rfl
     simpa only [C, indicator_of_mem hxs, v, htrans] using hcoer _ hshift (fun i => v i x)
   have heq1 : (fun x => ∑ i, (v i x) ^ 2) =
@@ -113,7 +113,7 @@ theorem integral_translate_mul_diffQuot_self_ge
     funext x
     simp only [v, mul_pow, Finset.mul_sum]
   have heq2 (i j) : (fun x => C i j x * v i x * v j x) =
-      fun x => translate k h (A i j) x * (η x) ^ 2 *
+      fun x => Sobolev.translate k h (A i j) x * (η x) ^ 2 *
         diffQuot k h (g i) x * diffQuot k h (g j) x := by
     funext x
     by_cases hx : η x = 0
@@ -131,7 +131,7 @@ private theorem norm_sq_toLp_eq_sum {d : ℕ} (V : Fin d → ℝ) :
   rw [show (WithLp.toLp 2 V : EuclideanSpace ℝ (Fin d)) i = V i from rfl,
     Real.norm_eq_abs, sq_abs]
 
-private theorem inner_matMulE_toLp_eq_sum {d : ℕ} [NeZero d]
+private theorem inner_matMulE_toLp_eq_sum {d : ℕ}
     (M : Matrix (Fin d) (Fin d) ℝ) (V : Fin d → ℝ) :
     ⟪(WithLp.toLp 2 V : EuclideanSpace ℝ (Fin d)),
         DeGiorgi.matMulE M (WithLp.toLp 2 V)⟫_ℝ =

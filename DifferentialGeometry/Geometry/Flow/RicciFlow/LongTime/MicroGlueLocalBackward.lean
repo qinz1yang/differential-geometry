@@ -3,6 +3,7 @@ import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.BoundedCurv
 import DifferentialGeometry.Geometry.Neck.PinchingDatum
 import DifferentialGeometry.Topology.ThreeManifold.EventData
 import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.BoundedCurvatureAtDistanceBoundedThreshold
+import DifferentialGeometry.Topology.EMetricSpace.LocalBallProperty
 
 set_option autoImplicit false
 
@@ -43,11 +44,13 @@ theorem local_ball_property_of_edist_le {M : Type*} [TopologicalSpace M] [Charte
       P z b) :
     ∀ z : M, riemannianEDistOf g y z < ENNReal.ofReal (σ - D / Real.sqrt Q) →
       ∀ b : ℝ, 0 < b → b ≤ σ - D / Real.sqrt Q → P z b := by
-  intro z hz b hb hbσ
+  let _ : PseudoEMetricSpace M :=
+    PseudoEMetricSpace.ofEDist (riemannianEDistOf g)
+      (riemannianEDistOf_self g) (riemannianEDistOf_comm g) (riemannianEDistOf_triangle g)
   have hsq : 0 < Real.sqrt Q := Real.sqrt_pos.mpr hQ
   have hDQ : 0 ≤ D / Real.sqrt Q := div_nonneg hD hsq.le
-  have hσ' : 0 < σ - D / Real.sqrt Q := hb.trans_le hbσ
-  have hxy : riemannianEDistOf g x y ≤ ENNReal.ofReal (D / Real.sqrt Q) := by
+  have hxy : edist x y ≤ ENNReal.ofReal (D / Real.sqrt Q) := by
+    change riemannianEDistOf g x y ≤ ENNReal.ofReal (D / Real.sqrt Q)
     rw [DifferentialGeometry.edistOf_scale] at hnear
     have hmul : ENNReal.ofReal (Real.sqrt Q) * riemannianEDistOf g x y ≤
         ENNReal.ofReal (Real.sqrt Q) * ENNReal.ofReal (D / Real.sqrt Q) := by
@@ -55,15 +58,11 @@ theorem local_ball_property_of_edist_le {M : Type*} [TopologicalSpace M] [Charte
       exact hnear
     exact (ENNReal.mul_le_mul_iff_right (ENNReal.ofReal_pos.mpr hsq).ne'
       ENNReal.ofReal_ne_top).mp hmul
-  apply hloc z _ b hb (by linarith only [hbσ, hDQ])
-  calc riemannianEDistOf g x z ≤ riemannianEDistOf g x y + riemannianEDistOf g y z :=
-        riemannianEDistOf_triangle g x y z
-    _ < ENNReal.ofReal (D / Real.sqrt Q) + ENNReal.ofReal (σ - D / Real.sqrt Q) :=
-        ENNReal.add_lt_add_of_le_of_lt (ne_top_of_le_ne_top ENNReal.ofReal_ne_top hxy) hxy hz
-    _ = ENNReal.ofReal σ := by
-        rw [← ENNReal.ofReal_add hDQ hσ'.le]
-        congr 1
-        ring
+  have hloc' : ∀ z : M, edist x z < ENNReal.ofReal σ →
+      ∀ b : ℝ, 0 < b → b ≤ σ → P z b := by
+    intro z hz b hb hbσ
+    exact hloc z (by exact hz) b hb hbσ
+  exact DifferentialGeometry.local_ball_property_of_edist_le hDQ hxy hloc'
 
 theorem exists_strictMono_edist_map_le {X : PointedRiemannianSeq.{u, 0, 0} ThreeModel}
     {Pl : PointedRiemannianManifold.{u, 0, 0} ThreeModel} {f : ℕ → ℕ}

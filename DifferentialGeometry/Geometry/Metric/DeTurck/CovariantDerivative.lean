@@ -1,5 +1,6 @@
 import DifferentialGeometry.Geometry.Curvature.Bochner.OrthonormalFrameTrace
 import DifferentialGeometry.Geometry.Metric.DeTurck.ConnectionDifference.Identities
+import DifferentialGeometry.Geometry.Metric.OrthonormalFrame.Trace
 
 set_option autoImplicit false
 
@@ -178,15 +179,15 @@ theorem frameCorrection_vanish (g g_bg : SmoothRiemannianMetric I M) (x : M)
         connectionDifference (I := I) g g_bg x
           ((LeviCivita (I := I) g).toFun (smoothOrthoFrame (I := I) g x i) x v)
           (smoothOrthoFrame (I := I) g x i x) = 0 :=
-  skewDiag_zero (I := I) g x
-    (fun i => smoothOrthoFrame (I := I) g x i x)
-    (fun i => (LeviCivita (I := I) g).toFun (smoothOrthoFrame (I := I) g x i) x v)
+  DifferentialGeometry.Geometry.Metric.sum_symm_bilinear_skew_eq_zero
+    (I := I) g x (connectionDifference (I := I) g g_bg x)
+    (fun u w => connectionDifference_symm (I := I) g g_bg x u w)
+    (B := fun i => smoothOrthoFrame (I := I) g x i x)
+    (D := fun i => (LeviCivita (I := I) g).toFun (smoothOrthoFrame (I := I) g x i) x v)
     (fun i j => smoothOrthoFrame_orthonormal_at_center (I := I) g x i j)
     (fun i j => by
       rw [smoothOrthoFrame_cov_skew (I := I) g x i j v]
       exact congrArg Neg.neg (g.symm x _ _))
-    (connectionDifference (I := I) g g_bg x)
-    (fun u w => connectionDifference_symm (I := I) g g_bg x u w)
 
 omit [InnerProductSpace ℝ E] [FiniteDimensional ℝ E] [NeZero (Module.finrank ℝ E)] [SigmaCompactSpace M] [T2Space M] [BoundarylessManifold I M] in
 private theorem cov_sum (cov : CovariantDerivative I E (TangentSpace I : M → Type _))

@@ -63,7 +63,7 @@ theorem curv_op_n_le
     dsimp only [A]
     exact mul_nonneg hC (Finset.prod_nonneg fun _ _ => Real.sqrt_nonneg _)
   have hRR : 0 <= P.metric.inner x R R :=
-    inner_self_nonneg (I := I) P.metric x R
+    HasCurvDerivBound.inner_self_nonneg (I := I) P.metric x R
   have hbound := apply_le (I := I) P hP x (Fin.snoc v R)
   rw [← curvOpN_inner (I := I) P.metric k x v R] at hbound
   have hprod :

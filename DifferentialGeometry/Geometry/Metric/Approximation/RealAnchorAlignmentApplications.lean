@@ -1,4 +1,5 @@
 import DifferentialGeometry.Geometry.Metric.Approximation.RealAnchorAlignment
+import DifferentialGeometry.Analysis.Calculus.ApproximateIsometry
 
 set_option autoImplicit false
 
@@ -10,7 +11,8 @@ namespace DifferentialGeometry.MetricGeometry
 
 theorem neg_anchor_alignment_example :
     ∃ σ : ℝ, (σ = 1 ∨ σ = -1) ∧ ∀ v : ℝ, |v| ≤ 1 → |-v - σ * v| ≤ 4 * 0 :=
-  exists_sign_of_real_anchor_alignment (f := fun t => -t) (a := 1) one_pos (by simp)
+  DifferentialGeometry.Analysis.Calculus.exists_sign_of_distortion_le (f := fun t => -t)
+    (a := 1) one_pos (by simp)
     (fun v w _ _ => by rw [show -v - -w = -(v - w) by ring, abs_neg, sub_self, abs_zero])
 
 def unitLineSplitting :

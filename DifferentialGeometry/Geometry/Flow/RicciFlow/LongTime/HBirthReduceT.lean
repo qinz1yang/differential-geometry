@@ -4,6 +4,7 @@ import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.HShiftReduce
 import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.MicroWholeBallShi
 import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.TubeThread
 import DifferentialGeometry.Topology.ThreeManifold.EventData
+import DifferentialGeometry.Analysis.Calculus.ScaleProduct
 
 set_option autoImplicit false
 
@@ -25,14 +26,9 @@ variable {δ : ℝ → ℝ}
 private theorem hbirth_age_product_le_one_S137 {a K τ r age : ℝ}
     (hr : 0 < r) (hK : 0 < K) (hage0 : 0 ≤ age)
     (ha : a ≤ 9 * K / r ^ 2) (hage : age < τ * r ^ 2)
-    (hτK : 9 * K * τ ≤ 1) : a * age ≤ 1 := by
-  calc
-    a * age ≤ 9 * K / r ^ 2 * (τ * r ^ 2) :=
-      mul_le_mul ha hage.le hage0
-        (div_nonneg (mul_nonneg (by norm_num) hK.le) (sq_nonneg r))
-    _ = (9 * K / r ^ 2 * r ^ 2) * τ := by ring
-    _ = 9 * K * τ := by rw [div_mul_cancel₀ _ (ne_of_gt (pow_pos hr 2))]
-    _ ≤ 1 := hτK
+    (hτK : 9 * K * τ ≤ 1) : a * age ≤ 1 :=
+  DifferentialGeometry.mul_le_one_of_le_div_sq_of_lt_mul_sq hr
+    (mul_pos (by norm_num) hK) hage0 ha hage hτK
 
 private theorem hbirth_scale_bound_S137 {c scale A q r : ℝ}
     (hc : 0 < c) (hr : 0 < r) (h : c * scale ≤ A * (q / r ^ 2)) :

@@ -104,4 +104,33 @@ theorem coneComplex_space_eq_of_convex [DecidableEq E] {C : Set E}
       (inv_le_one₀ hr0).mpr hr, ?_⟩
     rw [add_sub_cancel_left, smul_smul, inv_mul_cancel₀ hr0.ne', one_smul, add_sub_cancel]
 
+
+theorem isConeBase_of_forall_eq_zero_of_ne (K : Geometry.SimplicialComplex ℝ E)
+    (ℓ : E →ₗ[ℝ] ℝ) {a : E} (hK : ∀ x ∈ K.space, ℓ x = 0) (ha : ℓ a ≠ 0) :
+    IsConeBase a K := by
+  classical
+  refine ⟨fun h => ha (hK a h), ?_, ?_⟩
+  · intro σ hσ
+    have haσ : a ∉ σ := fun h =>
+      ha (hK a (K.convexHull_subset_space hσ (subset_convexHull ℝ _ (Finset.mem_coe.mpr h))))
+    have h := (affineIndependent_insert_iff haσ (K.indep hσ)).mpr (by
+      rintro ⟨c, -, hc⟩
+      have h2 := congrArg ℓ hc
+      rw [map_sum] at h2
+      refine ha (h2.symm.trans (Finset.sum_eq_zero fun v hv => ?_))
+      rw [map_smul,
+        hK v (K.convexHull_subset_space hσ (subset_convexHull ℝ _ (Finset.mem_coe.mpr hv))),
+        smul_zero])
+    refine AffineIndependent.mono (t := ((insert a σ : Finset E) : Set E)) h ?_
+    rw [Finset.coe_insert]
+  · intro x hx y hy t _ hyx
+    have h1 := congrArg ℓ hyx
+    rw [map_add, map_smul, map_sub, hK x hx, hK y hy, smul_eq_mul] at h1
+    have ht : t = 1 := by
+      have : (1 - t) * ℓ a = 0 := by linarith
+      rcases mul_eq_zero.mp this with h | h
+      · linarith
+      · exact absurd h ha
+    rw [hyx, ht, one_smul, add_sub_cancel]
+
 end DifferentialGeometry.Topology.PiecewiseLinear

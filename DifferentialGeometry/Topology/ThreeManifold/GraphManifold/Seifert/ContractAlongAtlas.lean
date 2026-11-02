@@ -2,6 +2,7 @@ import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.Contrac
 import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.LensSeam
 import DifferentialGeometry.Geometry.Collapse.BoundaryCollar.CollarLevelTorus
 import DifferentialGeometry.Topology.Manifold.CollarStretch
+import DifferentialGeometry.Topology.Manifold.SmoothBoundaryAtlas.Pullback
 
 set_option autoImplicit false
 set_option backward.isDefEq.respectTransparency false
@@ -366,49 +367,33 @@ variable {E H M X : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
   (C : SmoothBoundaryAtlas I n L) (q : U)
 
 def alongLiftedChart : _root_.OpenPartialHomeomorph X (EuclideanHalfSpace n) :=
-  (h.transOpenPartialHomeomorph (C.chart (h q))).lift_openEmbedding
-    U.isOpen.isOpenEmbedding_subtypeVal
+  SmoothBoundaryAtlas.pullbackChart U L h C q
 
-theorem alongLiftedChart_mem : (q : X) ∈ (alongLiftedChart U L h C q).source := by
-  refine ⟨q, ?_, rfl⟩
-  exact C.mem_source (h q)
+theorem alongLiftedChart_mem : (q : X) ∈ (alongLiftedChart U L h C q).source :=
+  SmoothBoundaryAtlas.pullbackChart_mem U L h C q
 
 variable (f : X → M) (hf : ∀ z : U, (h z).val = f z.val)
 
 include hf in
 theorem alongLiftedChart_source (x : X) (hx : x ∈ (alongLiftedChart U L h C q).source) :
-    f x ∈ (C.ambientChart (h q)).source := by
-  obtain ⟨z, hz, rfl⟩ := hx
-  change (h z).val ∈ (C.ambientChart (h q)).source at hz
-  rwa [hf z] at hz
+    f x ∈ (C.ambientChart (h q)).source :=
+  SmoothBoundaryAtlas.pullbackChart_source U L h C q f hf x hx
 
 include hf in
 theorem alongLiftedChart_forward (x : X) (hx : x ∈ (alongLiftedChart U L h C q).source) :
-    (alongLiftedChart U L h C q x).val = C.ambientChart (h q) (f x) := by
-  obtain ⟨z, hz, rfl⟩ := hx
-  rw [alongLiftedChart, _root_.OpenPartialHomeomorph.lift_openEmbedding_apply]
-  change ((C.chart (h q)) (h z)).val = C.ambientChart (h q) (f z.val)
-  have hh : ((C.chart (h q)) (h z)).val = C.ambientChart (h q) (h z).val :=
-    OpenPartialHomeomorph.restrictSubtypes_apply
-      (C.ambientChart (h q)).toOpenPartialHomeomorph L
-      {v : EuclideanSpace ℝ (Fin n) | 0 ≤ v 0} (h q) (0 : EuclideanHalfSpace n)
-      (C.mem_iff (h q)) (h z) hz
-  exact hh.trans (congrArg (C.ambientChart (h q)) (hf z))
+    (alongLiftedChart U L h C q x).val = C.ambientChart (h q) (f x) :=
+  SmoothBoundaryAtlas.pullbackChart_forward U L h C q f hf x hx
 
 theorem alongLiftedChart_target (y : EuclideanHalfSpace n)
     (hy : y ∈ (alongLiftedChart U L h C q).target) :
-    y.val ∈ (C.ambientChart (h q)).target := hy
+    y.val ∈ (C.ambientChart (h q)).target :=
+  SmoothBoundaryAtlas.pullbackChart_target U L h C q y hy
 
 include hf in
 theorem alongLiftedChart_back (y : EuclideanHalfSpace n)
     (hy : y ∈ (alongLiftedChart U L h C q).target) :
-    f ((alongLiftedChart U L h C q).symm y) = (C.ambientChart (h q)).symm y.val := by
-  change f (h.symm ((C.chart (h q)).symm y)).val = _
-  rw [← hf, h.apply_symm_apply]
-  exact OpenPartialHomeomorph.restrictSubtypes_symm_apply
-    (C.ambientChart (h q)).toOpenPartialHomeomorph L
-    {v : EuclideanSpace ℝ (Fin n) | 0 ≤ v 0} (h q) (0 : EuclideanHalfSpace n)
-    (C.mem_iff (h q)) y hy
+    f ((alongLiftedChart U L h C q).symm y) = (C.ambientChart (h q)).symm y.val :=
+  SmoothBoundaryAtlas.pullbackChart_back U L h C q f hf y hy
 
 end LiftedCharts
 

@@ -257,7 +257,7 @@ theorem integral_gradInner_oneSubLap_smooth_eq_integral_rhs_of_variational
     (hvar_id :
       gradInnerCLM (I := I) (M := M) g φ u_h =
         H1ComplToLp (I := I) (M := M) g
-          (resolvent (I := I) (M := M) g
+          (Laplacian.resolvent (I := I) (M := M) g
             (gradInnerLaplacianRhs
               (I := I) (M := M) g φ hu_h)))
     (w : SmoothScalar g) :
@@ -274,7 +274,7 @@ theorem integral_gradInner_oneSubLap_smooth_eq_integral_rhs_of_variational
   set F : Lp ℝ 2 (riemannianVolumeMeasure (I := I) (M := M) g) :=
     gradInnerLaplacianRhs (I := I) (M := M) g φ hu_h with hF_def
   set w_lift : H1Compl (I := I) (M := M) g :=
-    resolvent (I := I) (M := M) g F with hw_lift_def
+    Laplacian.resolvent (I := I) (M := M) g F with hw_lift_def
   have hw_lift_mem : w_lift ∈ laplacianDomain (I := I) (M := M) g := by
     rw [hw_lift_def]
     exact (laplacianDomain_mem_iff (I := I) (M := M) g).mpr ⟨F, rfl⟩

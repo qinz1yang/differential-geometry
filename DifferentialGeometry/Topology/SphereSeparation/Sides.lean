@@ -1,4 +1,6 @@
 import DifferentialGeometry.Topology.SphereSeparation.Defs
+import DifferentialGeometry.Topology.Separation.ComplementPair
+import DifferentialGeometry.Topology.Separation.Sides
 
 set_option autoImplicit false
 
@@ -9,6 +11,17 @@ open Set
 namespace SphereSides
 
 variable {X : Type*} [TopologicalSpace X] {S C : Set X}
+
+private def toOpenTwoSidedSeparation (d : SphereSides S) :
+    _root_.DifferentialGeometry.Topology.Separation.TwoSidedSeparation S where
+  positiveSide := d.compactSide
+  negativeSide := d.endSide
+  isOpen_positiveSide := d.isOpen_compactSide
+  isOpen_negativeSide := d.isOpen_endSide
+  disjoint := d.disjoint
+  union_eq_compl := d.union_eq_compl
+  frontier_positiveSide := d.frontier_compactSide
+  frontier_negativeSide := d.frontier_endSide
 
 theorem subset_endSide_of_not_isCompact_closure (d : SphereSides S)
     (hC : IsPreconnected C) (hCS : C ⊆ Sᶜ)
@@ -25,51 +38,17 @@ theorem eq_compactSide_or_eq_endSide_of_isOpen_of_closure_subset
     (d : SphereSides S) (hCopen : IsOpen C) (hCconn : IsConnected C)
     (hCcompl : C ⊆ Sᶜ) (hclosure : closure C ⊆ C ∪ S) :
     C = d.compactSide ∨ C = d.endSide := by
-  have hside : C ⊆ d.compactSide ∨ C ⊆ d.endSide :=
-    d.subset_compactSide_or_subset_endSide hCconn.isPreconnected hCcompl
-  rcases hside with hCB | hCE
-  · apply Or.inl
-    apply Set.Subset.antisymm hCB
-    have hcover : d.compactSide ⊆ C ∪ (closure C)ᶜ := by
-      intro x hxB
-      by_cases hxC : x ∈ C
-      · exact Or.inl hxC
-      · refine Or.inr ?_
-        intro hxCl
-        rcases hclosure hxCl with hxC' | hxS
-        · exact hxC hxC'
-        · exact d.compactSide_disjoint_sphere.le_bot ⟨hxB, hxS⟩
-    have hinter : (d.compactSide ∩ C).Nonempty := by
-      obtain ⟨x, hxC⟩ := hCconn.nonempty
-      exact ⟨x, hCB hxC, hxC⟩
-    exact d.isConnected_compactSide.isPreconnected.subset_left_of_subset_union
-      hCopen isClosed_closure.isOpen_compl
-      (by
-        rw [Set.disjoint_left]
-        intro x hxC hxCl
-        exact hxCl (subset_closure hxC))
-      hcover hinter
-  · apply Or.inr
-    apply Set.Subset.antisymm hCE
-    have hcover : d.endSide ⊆ C ∪ (closure C)ᶜ := by
-      intro x hxE
-      by_cases hxC : x ∈ C
-      · exact Or.inl hxC
-      · refine Or.inr ?_
-        intro hxCl
-        rcases hclosure hxCl with hxC' | hxS
-        · exact hxC hxC'
-        · exact d.endSide_disjoint_sphere.le_bot ⟨hxE, hxS⟩
-    have hinter : (d.endSide ∩ C).Nonempty := by
-      obtain ⟨x, hxC⟩ := hCconn.nonempty
-      exact ⟨x, hCE hxC, hxC⟩
-    exact d.isConnected_endSide.isPreconnected.subset_left_of_subset_union
-      hCopen isClosed_closure.isOpen_compl
-      (by
-        rw [Set.disjoint_left]
-        intro x hxC hxCl
-        exact hxCl (subset_closure hxC))
-      hcover hinter
+  let p : _root_.DifferentialGeometry.Topology.SphereSeparation.ComplementPair S :=
+    { left := d.compactSide
+      right := d.endSide
+      isOpen_left := d.isOpen_compactSide
+      isOpen_right := d.isOpen_endSide
+      isConnected_left := d.isConnected_compactSide
+      isConnected_right := d.isConnected_endSide
+      disjoint := d.disjoint
+      union_eq_compl := d.union_eq_compl }
+  exact _root_.DifferentialGeometry.Topology.ComplementPair.eq_left_or_eq_right_of_isOpen_of_closure_subset
+    p hCopen hCconn hCcompl hclosure
 
 theorem compactSide_inter_compactSide_nonempty (d₁ d₂ : SphereSides S) :
     (d₁.compactSide ∩ d₂.compactSide).Nonempty := by
@@ -234,37 +213,8 @@ theorem not_same_side_of_halves
     (hSU : S ⊆ U) (hcover : A ∪ B ∪ S = U) :
     ¬ ((A ⊆ d.compactSide ∧ B ⊆ d.compactSide) ∨
         (A ⊆ d.endSide ∧ B ⊆ d.endSide)) := by
-  rintro (⟨hAB, hBB⟩ | ⟨hAE, hBE⟩)
-  · have hUc : closure d.endSide ⊆ Uᶜ := by
-      refine closure_minimal ?_ hUopen.isClosed_compl
-      intro x hx
-      have hxcompl : x ∈ Sᶜ := d.endSide_subset_compl hx
-      intro hxU
-      have : x ∈ A ∪ B ∪ S := hcover ▸ hxU
-      rcases this with (hxA | hxB) | hxS
-      · exact Set.disjoint_left.mp d.disjoint (hAB hxA) hx
-      · exact Set.disjoint_left.mp d.disjoint (hBB hxB) hx
-      · exact hxcompl hxS
-    have hfront : S ⊆ closure d.endSide := by
-      simpa only [d.frontier_endSide] using
-        (frontier_subset_closure : frontier d.endSide ⊆ closure d.endSide)
-    obtain ⟨x, hxS⟩ := hSne
-    exact (hUc (hfront hxS)) (hSU hxS)
-  · have hUc : closure d.compactSide ⊆ Uᶜ := by
-      refine closure_minimal ?_ hUopen.isClosed_compl
-      intro x hx
-      have hxcompl : x ∈ Sᶜ := d.compactSide_subset_compl hx
-      intro hxU
-      have : x ∈ A ∪ B ∪ S := hcover ▸ hxU
-      rcases this with (hxA | hxB) | hxS
-      · exact Set.disjoint_left.mp d.disjoint hx (hAE hxA)
-      · exact Set.disjoint_left.mp d.disjoint hx (hBE hxB)
-      · exact hxcompl hxS
-    have hfront : S ⊆ closure d.compactSide := by
-      simpa only [d.frontier_compactSide] using
-        (frontier_subset_closure : frontier d.compactSide ⊆ closure d.compactSide)
-    obtain ⟨x, hxS⟩ := hSne
-    exact (hUc (hfront hxS)) (hSU hxS)
+  exact _root_.DifferentialGeometry.Topology.TwoSidedSeparation.not_same_side_of_open_cover
+    (toOpenTwoSidedSeparation d) hSne hUopen hSU hcover
 
 theorem halves_subset_opposite_sides
     (d : SphereSides S) {U A B : Set X} (hSne : S.Nonempty) (hUopen : IsOpen U)
@@ -272,12 +222,8 @@ theorem halves_subset_opposite_sides
     (hApre : IsPreconnected A) (hAc : A ⊆ Sᶜ)
     (hBpre : IsPreconnected B) (hBc : B ⊆ Sᶜ) :
     (A ⊆ d.compactSide ∧ B ⊆ d.endSide) ∨ (A ⊆ d.endSide ∧ B ⊆ d.compactSide) := by
-  rcases d.subset_compactSide_or_subset_endSide hApre hAc with hA | hA <;>
-    rcases d.subset_compactSide_or_subset_endSide hBpre hBc with hB | hB
-  · exact absurd (Or.inl ⟨hA, hB⟩) (not_same_side_of_halves d hSne hUopen hSU hcover)
-  · exact Or.inl ⟨hA, hB⟩
-  · exact Or.inr ⟨hA, hB⟩
-  · exact absurd (Or.inr ⟨hA, hB⟩) (not_same_side_of_halves d hSne hUopen hSU hcover)
+  exact _root_.DifferentialGeometry.Topology.TwoSidedSeparation.subset_opposite_sides_of_open_cover
+    (toOpenTwoSidedSeparation d) hSne hUopen hSU hcover hApre hAc hBpre hBc
 
 end SphereSides
 

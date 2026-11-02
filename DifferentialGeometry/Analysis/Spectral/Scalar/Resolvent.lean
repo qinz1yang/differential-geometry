@@ -31,22 +31,22 @@ variable [I.Boundaryless] [T2Space M] [CompactSpace M]
 noncomputable def resolventL2 (g : SmoothRiemannianMetric I M) :
     Lp ℝ 2 (riemannianVolumeMeasure (I := I) (M := M) g) →L[ℝ]
       Lp ℝ 2 (riemannianVolumeMeasure (I := I) (M := M) g) :=
-  (H1ComplToLp (I := I) (M := M) g).comp (resolvent (I := I) (M := M) g)
+  (H1ComplToLp (I := I) (M := M) g).comp (Laplacian.resolvent (I := I) (M := M) g)
 
 @[simp] lemma resolventL2_apply (g : SmoothRiemannianMetric I M)
     (f : Lp ℝ 2 (riemannianVolumeMeasure (I := I) (M := M) g)) :
     resolventL2 (I := I) (M := M) g f =
-      H1ComplToLp (I := I) (M := M) g (resolvent (I := I) (M := M) g f) := rfl
+      H1ComplToLp (I := I) (M := M) g (Laplacian.resolvent (I := I) (M := M) g f) := rfl
 
 private lemma inner_resolventL2_eq_inner_resolvent
     (g : SmoothRiemannianMetric I M)
     (f h : Lp ℝ 2 (riemannianVolumeMeasure (I := I) (M := M) g)) :
     ⟪resolventL2 (I := I) (M := M) g f, h⟫_ℝ =
-      ⟪resolvent (I := I) (M := M) g f,
-        resolvent (I := I) (M := M) g h⟫_ℝ := by
+      ⟪Laplacian.resolvent (I := I) (M := M) g f,
+        Laplacian.resolvent (I := I) (M := M) g h⟫_ℝ := by
   rw [resolventL2_apply]
   have hvar := resolvent_inner_eq_lpFunctional (I := I) (M := M) g h
-    (resolvent (I := I) (M := M) g f)
+    (Laplacian.resolvent (I := I) (M := M) g f)
   rw [← hvar]
   exact real_inner_comm _ _
 

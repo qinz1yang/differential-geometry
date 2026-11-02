@@ -91,10 +91,10 @@ theorem laplacianDomainPow_succ_exists_resolvent_preimage
   have h_resolventL2_apply : resolventL2 (I := I) (M := M) g
         (iteratedResolventL2 (I := I) (M := M) g k' f) =
       H1ComplToLp (I := I) (M := M) g
-        (resolvent (I := I) (M := M) g
+        (Laplacian.resolvent (I := I) (M := M) g
           (iteratedResolventL2 (I := I) (M := M) g k' f)) := by
     rfl
-  refine ⟨resolvent (I := I) (M := M) g
+  refine ⟨Laplacian.resolvent (I := I) (M := M) g
     (iteratedResolventL2 (I := I) (M := M) g k' f), ?_, ?_⟩
   · rw [laplacianDomainPow_succ_mem_iff]
     refine ⟨f, rfl⟩

@@ -2,6 +2,8 @@ import DifferentialGeometry.Analysis.Integration.Measure.Riemannian.Scaling
 import DifferentialGeometry.Geometry.Collapse.CurvatureScale
 import DifferentialGeometry.Geometry.Comparison.Volume.BishopGromov
 import DifferentialGeometry.Geometry.Curvature.Bochner.Tensor.Basic
+import DifferentialGeometry.Geometry.Comparison.Volume.ModifiedScale
+import DifferentialGeometry.Geometry.Curvature.SectionalRicciBound
 
 set_option autoImplicit false
 
@@ -29,9 +31,10 @@ theorem ricciBoundedBelowOn_of_sectional_three
     {S : Set M} {K : ℝ}
     (hsec : ∀ q ∈ S, SectionalBoundedBelowAt g q K) :
     ricciBoundedBelowOn g S (2 * K) := by
-  intro q hq v
-  simpa only [hdim, Nat.reduceSub, Nat.cast_ofNat] using
-    ricci_lower_of_sectionalBoundedBelowAt g q (hsec q hq) v
+  have h := ricciBoundedBelowOn_of_sectionalBoundedBelowAt g hsec
+  rw [hdim] at h
+  norm_num at h
+  exact h
 
 end Curvature
 
@@ -89,7 +92,11 @@ theorem sectionalThree_ricci_on_ball
     (hsec : ∀ q ∈ riemannianBallOf g p R, SectionalBoundedBelowAt g q K) :
     ricciBoundedBelowOn g
       {q : M | riemannianEDist I p q < ENNReal.ofReal R} (2 * K) := by
-  apply ricciBoundedBelowOn_of_sectional_three g hdim
+  have h := ricciBoundedBelowOn_of_sectionalBoundedBelowAt g
+    (S := {q : M | riemannianEDist I p q < ENNReal.ofReal R}) (K := K) ?_
+  · rw [hdim] at h
+    norm_num at h
+    exact h
   intro q hq
   apply hsec q
   simpa only [riemannianBallOf, mem_ofPred_eq,
@@ -240,25 +247,9 @@ theorem localBishopGromov_relative_ratios_sectional_three
     simpa only [mul_comm] using hcross
 
 theorem sectionalThree_euclidean_le_model {κ r : ℝ} (hκ : 0 ≤ κ) (hr : 0 ≤ r) :
-    euclideanUnitBallVolume 3 * r ^ 3 ≤ modelVolume (-κ) 3 r := by
-  rw [← modelVolume_zero 3 r (by norm_num)]
-  apply intervalIntegral.integral_mono_on_of_le_Ioo hr
-    ((modelArea_continuous 0 3).intervalIntegrable 0 r)
-    ((modelArea_continuous (-κ) 3).intervalIntegrable 0 r)
-  intro t ht
-  have hrad : t ≤ modelRadius (-κ) t := by
-    rw [modelRadius_eq_hypSn_of_nonpos (-κ) t (neg_nonpos.mpr hκ)]
-    let q := Real.sqrt (-(-κ))
-    change t ≤ hyperbolicSn q t
-    by_cases hq : q = 0
-    · simp only [hyperbolicSn, hq, ite_true, le_refl]
-    · have hqpos : 0 < q := lt_of_le_of_ne (Real.sqrt_nonneg _) (Ne.symm hq)
-      rw [hyperbolicSn, ite_eq_right hq, le_div_iff₀ hqpos]
-      simpa only [mul_comm] using
-        (Real.self_le_sinh_iff.mpr (mul_nonneg hqpos.le ht.1.le))
-  simp only [modelArea, modelRadius_zero]
-  exact mul_le_mul_of_nonneg_left (pow_le_pow_left₀ ht.1.le hrad 2)
-    (mul_nonneg (by norm_num) (euclideanUnitBallVolume_pos 3).le)
+    euclideanUnitBallVolume 3 * r ^ 3 ≤ modelVolume (-κ) 3 r :=
+  euclideanUnitBallVolume_mul_pow_le_modelVolume_of_nonpos (n := 3) (by norm_num)
+    (neg_nonpos.mpr hκ) hr
 
 theorem sectionalThree_model_at_inverse_radius {R : ℝ} (hR : 0 < R) :
     modelVolume (-(R ^ 2)⁻¹) 3 R = R ^ 3 * modelVolume (-1) 3 1 := by
@@ -290,28 +281,16 @@ theorem sectionalThree_volume_upper_at_modified_scale
     (Collapse.ballVolume g p (2 * ρ)).toReal / (2 * ρ) ^ 3 ≤
       (3 * ∫ t in (0 : ℝ)..1, Real.sinh t ^ 2) * w := by
   rw [collapseBallVolume_eq_comparison g hEnorm] at hvol ⊢
-  have hR : 0 < 2 * ρ := mul_pos (by norm_num) hρ
-  have hκ : 0 ≤ ((2 * ρ) ^ 2)⁻¹ := inv_nonneg.mpr (sq_nonneg _)
   have hcross := localBishopGromov_real_cross_sectional_three
-    g hEnorm hdim p hκ hr hrρ hsec
-  rw [hvol, ENNReal.toReal_ofReal (mul_pos hw (pow_pos hr 3)).le,
-    sectionalThree_model_at_inverse_radius hR] at hcross
-  have hmodel := sectionalThree_euclidean_le_model hκ hr.le
-  have hstep :
-      ((ballVolume g p (2 * ρ)).toReal * euclideanUnitBallVolume 3) * r ^ 3 ≤
-        ((2 * ρ) ^ 3 * modelVolume (-1) 3 1 * w) * r ^ 3 := by
-    calc
-      _ = (ballVolume g p (2 * ρ)).toReal *
-          (euclideanUnitBallVolume 3 * r ^ 3) := by ring
-      _ ≤ (ballVolume g p (2 * ρ)).toReal *
-          modelVolume (-((2 * ρ) ^ 2)⁻¹) 3 r :=
-        mul_le_mul_of_nonneg_left hmodel ENNReal.toReal_nonneg
-      _ ≤ _ := by nlinarith only [hcross]
-  have hcancel := (mul_le_mul_iff_left₀ (pow_pos hr 3)).mp hstep
-  rw [sectionalThree_model_hyperbolic_integral] at hcancel
-  apply (div_le_iff₀ (pow_pos hR 3)).mpr
-  apply (mul_le_mul_iff_left₀ (euclideanUnitBallVolume_pos 3)).mp
-  nlinarith only [hcancel]
+    g hEnorm hdim p (inv_nonneg.mpr (sq_nonneg _)) hr hrρ hsec
+  have hvol' : (ballVolume g p r).toReal = w * r ^ 3 := by
+    rw [hvol, ENNReal.toReal_ofReal (mul_pos hw (pow_pos hr 3)).le]
+  have hbound := volume_upper_at_modified_scale (n := 3) (by norm_num)
+    (vol := fun r => (ballVolume g p r).toReal) (fun _ => ENNReal.toReal_nonneg)
+    hr hρ hrρ hvol' hcross
+  rw [sectionalThree_model_hyperbolic_integral] at hbound
+  convert hbound using 1
+  field_simp [(euclideanUnitBallVolume_pos 3).ne']
 
 theorem sectionalThree_volume_lower_at_modified_scale
     (g : SmoothRiemannianMetric I M) (hEnorm : IsMetricNorm (I := I) g)
@@ -324,39 +303,26 @@ theorem sectionalThree_volume_lower_at_modified_scale
       w / (24 * ∫ t in (0 : ℝ)..1, Real.sinh t ^ 2) ≤
         (Collapse.ballVolume g p ρ).toReal / ρ ^ 3 := by
   rw [collapseBallVolume_eq_comparison g hEnorm] at hvol ⊢
-  have hI := sectionalThree_hyperbolic_integral_pos
-  have hs : 0 < ρ / 2 := half_pos hρ
-  have hsu : ρ / 2 ≤ u := by linarith
-  have hκ : 0 ≤ (u ^ 2)⁻¹ := inv_nonneg.mpr (sq_nonneg _)
   have hcross := localBishopGromov_real_cross_sectional_three
-    g hEnorm hdim p hκ hs hsu hsec
-  rw [hvol, ENNReal.toReal_ofReal (mul_pos hw (pow_pos hu 3)).le,
-    sectionalThree_model_at_inverse_radius hu] at hcross
-  have hmodel := sectionalThree_euclidean_le_model hκ hs.le
-  have hmono : (ballVolume g p (ρ / 2)).toReal ≤ (ballVolume g p ρ).toReal :=
-    ENNReal.toReal_mono (sectionalThree_ballVolume_finite_of_complete
-      g hEnorm p hρ).ne (sectionalThree_ballVolume_mono g p (by linarith))
-  have hM : 0 < modelVolume (-1) 3 1 :=
-    modelVolume_pos (by norm_num) zero_lt_one ⟨zero_le_one, by norm_num⟩
-  have hstep :
-      u ^ 3 * (w * euclideanUnitBallVolume 3 * (ρ / 2) ^ 3) ≤
-        u ^ 3 * (modelVolume (-1) 3 1 * (ballVolume g p ρ).toReal) := by
-    calc
-      _ = (w * u ^ 3) * (euclideanUnitBallVolume 3 * (ρ / 2) ^ 3) := by ring
-      _ ≤ (w * u ^ 3) * modelVolume (-(u ^ 2)⁻¹) 3 (ρ / 2) :=
-        mul_le_mul_of_nonneg_left hmodel (mul_pos hw (pow_pos hu 3)).le
-      _ ≤ (u ^ 3 * modelVolume (-1) 3 1) * (ballVolume g p (ρ / 2)).toReal :=
-        hcross
-      _ ≤ _ := by
-        simpa only [mul_assoc] using
-          mul_le_mul_of_nonneg_left hmono (mul_pos (pow_pos hu 3) hM).le
-  have hcancel := (mul_le_mul_iff_right₀ (pow_pos hu 3)).mp hstep
-  rw [sectionalThree_model_hyperbolic_integral] at hcancel
+    g hEnorm hdim p (inv_nonneg.mpr (sq_nonneg _)) (half_pos hρ) (by linarith) hsec
+  have hmono : ∀ {r r' : ℝ}, 0 < r → r ≤ r' →
+      (ballVolume g p r).toReal ≤ (ballVolume g p r').toReal := by
+    intro r r' hr hrr'
+    exact ENNReal.toReal_mono
+      (sectionalThree_ballVolume_finite_of_complete g hEnorm p (hr.trans_le hrr')).ne
+      (sectionalThree_ballVolume_mono g p hrr')
+  have hvol' : (ballVolume g p u).toReal = w * u ^ 3 := by
+    rw [hvol, ENNReal.toReal_ofReal (mul_pos hw (pow_pos hu 3)).le]
+  have hbound := volume_lower_at_modified_scale (n := 3) (by norm_num)
+    (vol := fun r => (ballVolume g p r).toReal) hmono
+    (fun _ => ENNReal.toReal_nonneg) hu hρ hρu hvol' hcross
+  have hI := sectionalThree_hyperbolic_integral_pos
+  have hV := sectionalThree_model_hyperbolic_integral 1
+  rw [hV] at hbound
   refine ⟨div_pos hw (mul_pos (by norm_num) hI), ?_⟩
-  apply (div_le_div_iff₀ (mul_pos (by norm_num) hI) (pow_pos hρ 3)).mpr
-  apply (mul_le_mul_iff_left₀ (euclideanUnitBallVolume_pos 3)).mp
-  convert mul_le_mul_of_nonneg_right hcancel (show (0 : ℝ) ≤ 8 by norm_num) using 1 <;>
-    ring
+  convert hbound using 1
+  field_simp [hI.ne', (euclideanUnitBallVolume_pos 3).ne']
+  norm_num
 
 omit [NeZero (Module.finrank ℝ E)] [I.Boundaryless] [T2Space (TangentBundle I M)]
   [RiemannianBundle (fun x : M ↦ TangentSpace I x)]

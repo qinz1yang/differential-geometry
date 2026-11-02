@@ -39,6 +39,7 @@ theorem cutPiece_normalized_transfer_hd (L : DifferentialGeometry.RicciFlow.Long
         (cutPieceMap (L.decomposition j C) i p).val r,
         curvatureDerivativeNorm (L.metric j C i) k q =
           curvatureDerivativeNorm (slices j).normalizedMetric k q') := by
+  have hr_keep := hr
   set U := (slices j).stage.toClosedOrientedManifold.componentOpen C with hUdef
   have hU : IsClosed (U : Set (slices j).stage.toClosedOrientedManifold.Carrier) :=
     ClosedOrientedManifold.isClosed_componentSet (slices j).stage.toClosedOrientedManifold C

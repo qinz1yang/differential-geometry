@@ -846,8 +846,9 @@ theorem PieceEmbedding.exists_ballReparam_eq_necks {W : CompactCarrier.{u}} (B :
     rw [this]
     linarith only []
   let Tℝ := radialCompressDiffeo hδc ha' hla
-  let T := DifferentialGeometry.Topology.Handle.closedCellDiffeomorphOfImageEq Tℝ
-    (radialCompressDiffeo_image_closedBall hδc ha' hla)
+  let T : Diffeomorph (𝓡∂ 3) (𝓡∂ 3) (ClosedCell 3) (ClosedCell 3) ∞ :=
+    DifferentialGeometry.Topology.Handle.closedCellDiffeomorphOfImageEq Tℝ
+      (radialCompressDiffeo_image_closedBall hδc ha' hla)
   have hTval : ∀ x : ClosedCell 3, (T x : EuclideanSpace ℝ (Fin 3)) = Tℝ x := fun x =>
     DifferentialGeometry.Topology.Handle.closedCellDiffeomorphOfImageEq_val _ _ x
   refine ⟨δc, a', hδc, ha', hla, ballCell B e ∘ D ∘ T, ?_, ?_, ?_, ?_, ?_⟩

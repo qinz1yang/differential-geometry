@@ -1,6 +1,7 @@
 import DifferentialGeometry.Analysis.Sobolev.TensorHilbert.OperatorField.ApplicationJetWindow
 import DifferentialGeometry.Analysis.Spectral.Tensor.Estimates.Embedding.H2PointwiseUniform
 import DifferentialGeometry.Analysis.Spectral.Tensor.SobolevScale.Jet.Order.First
+import DifferentialGeometry.Analysis.Sobolev.OperatorField.SecondDerivativePairing
 
 open DifferentialGeometry.TensorMetric (riemannianFiberNormSq)
 
@@ -37,66 +38,8 @@ theorem one_minus_connection_laplacian_squared_pairing_h3_h1_bound
           (oneMinusConnLapSmooth (I := I) g 0 2 W)).toFun A.toFun| ≤
       ‖ccTensorToHs (I := I) (M := M) g 2 (3 : ℝ) W‖ *
         ‖ccTensorToHs (I := I) (M := M) g 2 (1 : ℝ) A‖ := by
-  let L : SmoothCcTensor g 0 2 :=
-    oneMinusConnLapSmooth (I := I) g 0 2 W
-  let V : SmoothCcTensor g 0 2 :=
-    oneMinusConnLapSmooth (I := I) g 0 2 L
-  let y : ℝ := ‖ccTensorToHs (I := I) (M := M) g 2 (3 : ℝ) W‖
-  let z : ℝ := ‖ccTensorToHs (I := I) (M := M) g 2 (1 : ℝ) A‖
-  let a : ℝ := ‖L‖
-  let b : ℝ := ‖covGrad (I := I) (M := M) g 0 2 L‖
-  let c : ℝ := ‖A‖
-  let d : ℝ := ‖covGrad (I := I) (M := M) g 0 2 A‖
-  have hy : 0 ≤ y := norm_nonneg _
-  have hz : 0 ≤ z := norm_nonneg _
-  have ha : 0 ≤ a := norm_nonneg _
-  have hb : 0 ≤ b := norm_nonneg _
-  have hc : 0 ≤ c := norm_nonneg _
-  have hd : 0 ≤ d := norm_nonneg _
-  have hW : y ^ 2 = a ^ 2 + b ^ 2 := by
-    have hodd := smoothCcToTensorHs_odd_norm_sq_eq_toL2_iter_add_covGrad
-      (I := I) (M := M) g 1 W
-    simpa only [y, a, b, L, Nat.reduceMul, Nat.reduceAdd, Nat.cast_ofNat,
-      norm_ccHs_eq_smoothHs, oneMinusConnLapSmoothIter_succ,
-      oneMinusConnLapSmoothIter_zero, SmoothCcTensor.norm_toL2] using hodd
-  have hA : z ^ 2 = c ^ 2 + d ^ 2 := by
-    simpa only [z, c, d] using cc_h1_jet_sq (I := I) (M := M) g A
-  have hcs : a * c + b * d ≤ y * z := by
-    apply (sq_le_sq₀ (add_nonneg (mul_nonneg ha hc) (mul_nonneg hb hd))
-      (mul_nonneg hy hz)).mp
-    rw [mul_pow, hW, hA]
-    calc
-      (a * c + b * d) ^ 2 ≤
-          (a * c + b * d) ^ 2 + (a * d - b * c) ^ 2 :=
-        le_add_of_nonneg_right (sq_nonneg _)
-      _ = (a ^ 2 + b ^ 2) * (c ^ 2 + d ^ 2) := by ring
-  have hsplit := oneMinusConnLapSmooth_l2Inner_eq_add_covGrad
-    (I := I) (M := M) g 0 2 L A
-  change tensorL2Inner (I := I) (M := M) g 0 2 V.toFun A.toFun = _ at hsplit
-  have hp₀ :
-      |tensorL2Inner (I := I) (M := M) g 0 2 L.toFun A.toFun| ≤ a * c := by
-    rw [← SmoothCcTensor.inner_def (I := I) (M := M) L A]
-    exact abs_real_inner_le_norm L A
-  have hp₁ :
-      |tensorL2Inner (I := I) (M := M) g 0 3
-          (covGrad (I := I) (M := M) g 0 2 L).toFun
-          (covGrad (I := I) (M := M) g 0 2 A).toFun| ≤ b * d := by
-    rw [← SmoothCcTensor.inner_def (I := I) (M := M)
-      (covGrad (I := I) (M := M) g 0 2 L)
-      (covGrad (I := I) (M := M) g 0 2 A)]
-    exact abs_real_inner_le_norm _ _
-  change |tensorL2Inner (I := I) (M := M) g 0 2 V.toFun A.toFun| ≤ y * z
-  calc
-    _ = |tensorL2Inner (I := I) (M := M) g 0 2 L.toFun A.toFun +
-        tensorL2Inner (I := I) (M := M) g 0 3
-          (covGrad (I := I) (M := M) g 0 2 L).toFun
-          (covGrad (I := I) (M := M) g 0 2 A).toFun| := congrArg abs hsplit
-    _ ≤ |tensorL2Inner (I := I) (M := M) g 0 2 L.toFun A.toFun| +
-        |tensorL2Inner (I := I) (M := M) g 0 3
-          (covGrad (I := I) (M := M) g 0 2 L).toFun
-          (covGrad (I := I) (M := M) g 0 2 A).toFun| := abs_add_le _ _
-    _ ≤ a * c + b * d := add_le_add hp₀ hp₁
-    _ ≤ y * z := hcs
+  simpa [Function.iterate_succ, Function.iterate_zero] using
+    abs_inner_oneMinusConnLap_pow_le (I := I) (M := M) g 2 2 (by norm_num) W A
 
 theorem operator_field_application_second_covariant_derivative_pairing_h3_bound
     (g : SmoothRiemannianMetric I M) {K₀ K₁ B₀ B₁ : ℝ}

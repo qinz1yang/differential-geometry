@@ -9,6 +9,7 @@ import Mathlib.Topology.Connected.PathConnected
 import Mathlib.Topology.Order.Compact
 import Mathlib.Topology.Order.DenselyOrdered
 import Mathlib.Topology.Subpath
+import DifferentialGeometry.Topology.OpenEmbeddingFrontier
 
 open Set Topology
 
@@ -19,7 +20,7 @@ variable {X : Type*} [TopologicalSpace X]
 def Separates (C H K : Set X) : Prop :=
   ∃ U V : Set X, IsOpen U ∧ IsOpen V ∧ Disjoint U V ∧ U ∪ V = Cᶜ ∧ H ⊆ U ∧ K ⊆ V
 
-theorem Separates.symm {C H K : Set X} (h : Separates C H K) : Separates C K H := by
+protected theorem Separates.symm {C H K : Set X} (h : Separates C H K) : Separates C K H := by
   obtain ⟨U, V, hU, hV, hd, heq, hH, hK⟩ := h
   exact ⟨V, U, hV, hU, hd.symm, (union_comm V U).trans heq, hK, hH⟩
 
@@ -29,6 +30,38 @@ theorem Separates.left_subset_compl {C H K : Set X} (h : Separates C H K) : H �
 
 theorem Separates.right_subset_compl {C H K : Set X} (h : Separates C H K) : K ⊆ Cᶜ :=
   h.symm.left_subset_compl
+
+theorem Separates.image_homeomorph {X Y : Type*} [TopologicalSpace X] [TopologicalSpace Y]
+    (e : X ≃ₜ Y) {C H K : Set X} (hs : Separates C H K) :
+    Separates (e '' C) (e '' H) (e '' K) := by
+  obtain ⟨U, V, hU, hV, hdis, hcov, hHU, hKV⟩ := hs
+  refine ⟨e '' U, e '' V, e.isOpenMap U hU, e.isOpenMap V hV,
+    (disjoint_image_iff e.injective).mpr hdis, ?_, image_mono hHU, image_mono hKV⟩
+  rw [← image_union, hcov, e.image_compl]
+
+theorem eq_univ_of_frontier_subset [PreconnectedSpace X] {U V : Set X}
+    (hU : IsOpen U) (hV : IsOpen V) (hUV : frontier U ⊆ V) (hVU : frontier V ⊆ U)
+    (hne : (U ∪ V).Nonempty) : U ∪ V = univ := by
+  have hcomp : IsOpen (U ∪ V)ᶜ := by
+    rw [isOpen_iff_mem_nhds]
+    intro x hx
+    have hxU : x ∉ U := fun h => hx (Or.inl h)
+    have hxV : x ∉ V := fun h => hx (Or.inr h)
+    have hxclU : x ∉ closure U := by
+      intro hxcl
+      exact hxV (hUV (by rw [frontier]; exact ⟨hxcl, by rwa [hU.interior_eq]⟩))
+    have hxclV : x ∉ closure V := by
+      intro hxcl
+      exact hxU (hVU (by rw [frontier]; exact ⟨hxcl, by rwa [hV.interior_eq]⟩))
+    have hxcomp : x ∈ (closure U ∪ closure V)ᶜ := by
+      simp only [mem_compl_iff, mem_union, not_or]
+      exact ⟨hxclU, hxclV⟩
+    refine Filter.mem_of_superset
+      ((isClosed_closure.union isClosed_closure).isOpen_compl.mem_nhds hxcomp) ?_
+    intro y hy
+    rw [mem_compl_iff, mem_union, not_or] at hy ⊢
+    exact ⟨fun hyU => hy.1 (subset_closure hyU), fun hyV => hy.2 (subset_closure hyV)⟩
+  exact IsClopen.eq_univ ⟨isOpen_compl_iff.mp hcomp, hU.union hV⟩ hne
 
 theorem Separates.mono {C C' H K : Set X} (h : Separates C H K)
     (hC' : IsClosed C') (hCC' : C ⊆ C') (hH : H ⊆ C'ᶜ) (hK : K ⊆ C'ᶜ) :
@@ -330,5 +363,63 @@ theorem Separates.of_frontier_subset_replacement
         · exact Or.inr ⟨hxV, hxN⟩
   exact ⟨U', V', hU', hV', hdis', hcover',
     fun x hx => Or.inl ⟨hHU hx, hHN hx⟩, fun x hx => ⟨hKV hx, hKN hx⟩⟩
+
+private theorem interior_image_eq_image_interior_of_isCompact
+    {E : Type*} [NormedAddCommGroup E] [InnerProductSpace ℝ E] [FiniteDimensional ℝ E]
+    {f : E → E} {A : Set E} (hA : IsCompact A) (hf : ContinuousOn f A) (hinj : InjOn f A) :
+    interior (f '' A) = f '' interior A := by
+  rw [← range_domRestrict f A,
+    interior_range_eq_image_preimage_interior hA _ hf.domRestrict hinj.injective]
+  ext y
+  constructor
+  · rintro ⟨x, hx, rfl⟩
+    exact ⟨x, hx, rfl⟩
+  · rintro ⟨x, hx, rfl⟩
+    exact ⟨⟨x, interior_subset hx⟩, hx, rfl⟩
+
+theorem Separates.image_interior_of_isEmbedding
+    {E : Type*} [NormedAddCommGroup E] [InnerProductSpace ℝ E] [FiniteDimensional ℝ E]
+    {N M M' Y : Set E} {f : E → E} (hf : IsEmbedding (N.domRestrict f))
+    (hMN : M ⊆ N) (hM : IsCompact M) (hM' : f '' M = M') (hYN : Y ⊆ N)
+    {a b : E} (ha : a ∈ N) (hb : b ∈ N)
+    (hsep : Separates (((↑) : interior M → E) ⁻¹' Y)
+      (((↑) : interior M → E) ⁻¹' {a}) (((↑) : interior M → E) ⁻¹' {b})) :
+    Separates (((↑) : interior M' → E) ⁻¹' (f '' Y))
+      (((↑) : interior M' → E) ⁻¹' {f a}) (((↑) : interior M' → E) ⁻¹' {f b}) := by
+  have hcont : ContinuousOn f N := continuousOn_iff_continuous_domRestrict.mpr hf.continuous
+  have hinj : InjOn f N := by
+    intro x hx y hy hxy
+    have hxy' : N.domRestrict f ⟨x, hx⟩ = N.domRestrict f ⟨y, hy⟩ := hxy
+    exact congrArg Subtype.val (hf.injective hxy')
+  have hsub : interior M ⊆ N := interior_subset.trans hMN
+  have hIeq : interior M' = f '' interior M := by
+    rw [← hM']
+    exact interior_image_eq_image_interior_of_isCompact hM (hcont.mono hMN) (hinj.mono hMN)
+  have hg : IsEmbedding (fun x : interior M => f x) := hf.comp (IsEmbedding.inclusion hsub)
+  have hrange : range (fun x : interior M => f x) = interior M' := by
+    rw [hIeq, image_eq_range]
+  let e : interior M ≃ₜ interior M' := hg.toHomeomorph.trans (Homeomorph.setCongr hrange)
+  have he : ∀ x, (e x : E) = f x := by
+    intro x
+    change ((hg.toHomeomorph x : range fun x : interior M => f x) : E) = f x
+    exact hg.toHomeomorph_apply_coe x
+  have hpre : ∀ Z ⊆ N, e '' (((↑) : interior M → E) ⁻¹' Z) =
+      ((↑) : interior M' → E) ⁻¹' (f '' Z) := by
+    intro Z hZN
+    ext y
+    constructor
+    · rintro ⟨x, hx, rfl⟩
+      exact ⟨x, hx, (he x).symm⟩
+    · rintro ⟨w, hw, hwy⟩
+      refine ⟨e.symm y, ?_, e.apply_symm_apply y⟩
+      have hfx : f (e.symm y : E) = f w := by rw [hwy, ← he, e.apply_symm_apply]
+      have hxw : (e.symm y : E) = w := hinj (hsub (e.symm y).2) (hZN hw) hfx
+      change ((e.symm y : interior M) : E) ∈ Z
+      rw [hxw]
+      exact hw
+  have hsep' := hsep.image_homeomorph e
+  rw [hpre Y hYN, hpre {a} (singleton_subset_iff.mpr ha), hpre {b} (singleton_subset_iff.mpr hb),
+    image_singleton, image_singleton] at hsep'
+  exact hsep'
 
 end DifferentialGeometry.Topology

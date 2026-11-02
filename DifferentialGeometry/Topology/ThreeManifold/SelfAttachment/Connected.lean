@@ -63,7 +63,7 @@ variable {M : ClosedOrientedManifold.{u} 3} [ConnectedSpace M.Carrier]
   (a : Sphere (n := 3) ≃ₜ Sphere (n := 3))
 
 theorem pathConnectedSpace_quotient :
-    PathConnectedSpace (Quotient c.toBallChart d.toBallChart hdisj a) := by
+    PathConnectedSpace (SelfAttachment.Quotient c.toBallChart d.toBallChart hdisj a) := by
   let _ : PathConnectedSpace (c.toBallChart.DoublePunctured d.toBallChart) :=
     c.pathConnectedSpace_doublePunctured d hdisj
   let _ : PathConnectedSpace (Sphere (n := 3)) :=
@@ -74,7 +74,7 @@ theorem pathConnectedSpace_quotient :
   exact pathConnectedSpace_adjunctionSpace _ _
 
 theorem connectedSpace_quotient :
-    ConnectedSpace (Quotient c.toBallChart d.toBallChart hdisj a) := by
+    ConnectedSpace (SelfAttachment.Quotient c.toBallChart d.toBallChart hdisj a) := by
   let _ := pathConnectedSpace_quotient c d hdisj a
   infer_instance
 

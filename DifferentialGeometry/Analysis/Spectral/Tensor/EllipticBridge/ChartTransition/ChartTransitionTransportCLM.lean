@@ -2,6 +2,8 @@ import DifferentialGeometry.Analysis.Sobolev.Chart.CrossChartBounds.CrossChartBo
 import DifferentialGeometry.Analysis.Spectral.Tensor.EllipticBridge.AbstractChartPullCutoff
 import DifferentialGeometry.Analysis.Spectral.Tensor.EllipticBridge.ChartTransition.TensorChartTransition
 import DifferentialGeometry.Analysis.Integration.Measure.AEEq
+import DifferentialGeometry.Analysis.Integration.Measure.ChangeOfVariables
+import DifferentialGeometry.Topology.Manifold.InteriorZeroExtension
 
 open DifferentialGeometry.Geometry.Curvature
 
@@ -145,49 +147,76 @@ theorem contMDiff_transportCoeffManifold
     ContMDiff I (𝓘(ℝ, ℝ)) ∞
       (transportCoeffManifold (I := I) (M := M) r s β α P₀ Q) := by
   classical
-  intro x
-  by_cases hx_overlap : x ∈ (chartAt H β).source ∩ (chartAt H α).source
-  · have hcutα : ContMDiffAt I (𝓘(ℝ, ℝ)) ∞
-        (fun y : M => ((chartKernelCutoff (I := I) (M := M) α : C^∞⟮I, M; ℝ⟯) :
-          M → ℝ) y) x :=
-      ((chartKernelCutoff (I := I) (M := M) α : C^∞⟮I, M; ℝ⟯).contMDiff).contMDiffAt
-    have hcutβ : ContMDiffAt I (𝓘(ℝ, ℝ)) ∞
-        (fun y : M => ((chartKernelCutoff (I := I) (M := M) β : C^∞⟮I, M; ℝ⟯) :
-          M → ℝ) y) x :=
-      ((chartKernelCutoff (I := I) (M := M) β : C^∞⟮I, M; ℝ⟯).contMDiff).contMDiffAt
-    have h_overlap_open : IsOpen
-        ((chartAt H β).source ∩ (chartAt H α).source) :=
-      (chartAt H β).open_source.inter (chartAt H α).open_source
-    have hcoeff_on :=
-      contMDiffOn_transitionCoeff (E := E) (I := I) (M := M) r s β α P₀ Q
-    have hcoeff_at : ContMDiffAt I (𝓘(ℝ, ℝ)) ∞
-        (transitionCoeff (E := E) (I := I) (M := M) r s β α P₀ Q) x :=
-      hcoeff_on.contMDiffAt (h_overlap_open.mem_nhds hx_overlap)
-    have hprod : ContMDiffAt I (𝓘(ℝ, ℝ)) ∞
-        (transportCoeffManifold (I := I) (M := M) r s β α P₀ Q) x := by
-      have := (hcutα.mul hcutβ).mul hcoeff_at
-      unfold transportCoeffManifold
-      convert this using 1
-    exact hprod
-  · have hsupp_sub := tsupport_transportCoeffManifold_subset
-      (I := I) (M := M) r s β α P₀ Q
-    have hx_notin : x ∉ tsupport (transportCoeffManifold
-        (I := I) (M := M) r s β α P₀ Q) := by
-      intro hxsupp
-      have hxss := hsupp_sub hxsupp
-      exact hx_overlap ⟨transportSupportSet_subset_sourceβ
-        (I := I) (M := M) α β hxss,
-        transportSupportSet_subset_sourceα (I := I) (M := M) α β hxss⟩
-    refine ContMDiffAt.congr_of_eventuallyEq
-      (f := fun _ : M => (0 : ℝ)) contMDiffAt_const ?_
-    have hopen : IsOpen (tsupport (transportCoeffManifold
-        (I := I) (M := M) r s β α P₀ Q))ᶜ :=
-      (isClosed_tsupport _).isOpen_compl
-    filter_upwards [hopen.mem_nhds hx_notin] with y hy
-    have hy_notin : y ∉ Function.support (transportCoeffManifold
-        (I := I) (M := M) r s β α P₀ Q) := fun h => hy (subset_tsupport _ h)
-    by_contra hne
-    exact hy_notin hne
+  let O : TopologicalSpace.Opens M :=
+    ⟨(chartAt H α).source ∩ (chartAt H β).source,
+      (chartAt H α).open_source.inter (chartAt H β).open_source⟩
+  let g : M → ℝ := transportCoeffManifold (I := I) (M := M) r s β α P₀ Q
+  let f : O → ℝ := fun x => g x
+  have hK : IsCompact (tsupport g) :=
+    (hasCompactSupport_transportCoeffManifold (I := I) (M := M) r s β α P₀ Q).isCompact
+  have hsupp : tsupport f ⊆ Subtype.val ⁻¹' tsupport g := by
+    intro x hx
+    rw [tsupport, closure_subtype] at hx
+    rw [tsupport]
+    refine closure_mono ?_ hx
+    rintro y ⟨z, hz, rfl⟩
+    intro hgz
+    apply hz
+    change g (z : M) = 0
+    exact hgz
+  have hf : ContMDiffOn I (𝓘(ℝ, ℝ)) ∞ f (Subtype.val ⁻¹' (O : Set M)) := by
+    have huniv : ((Subtype.val : O → M) ⁻¹' (O : Set M)) = Set.univ := by
+      ext x
+      exact ⟨fun _ => Set.mem_univ _, fun _ => x.2⟩
+    rw [huniv]
+    have hcutα : ContMDiff I (𝓘(ℝ, ℝ)) ∞
+        (fun x : O => ((chartKernelCutoff (I := I) (M := M) α : C^∞⟮I, M; ℝ⟯) :
+          M → ℝ) x) :=
+      ((chartKernelCutoff (I := I) (M := M) α : C^∞⟮I, M; ℝ⟯).contMDiff).comp
+        contMDiff_subtype_val
+    have hcutβ : ContMDiff I (𝓘(ℝ, ℝ)) ∞
+        (fun x : O => ((chartKernelCutoff (I := I) (M := M) β : C^∞⟮I, M; ℝ⟯) :
+          M → ℝ) x) :=
+      ((chartKernelCutoff (I := I) (M := M) β : C^∞⟮I, M; ℝ⟯).contMDiff).comp
+        contMDiff_subtype_val
+    have hcoeff : ContMDiffOn I (𝓘(ℝ, ℝ)) ∞
+        (fun x : O => transitionCoeff (E := E) (I := I) (M := M) r s β α P₀ Q x)
+        Set.univ := by
+      refine (contMDiffOn_transitionCoeff (E := E) (I := I) (M := M) r s β α P₀ Q).comp
+        (contMDiff_subtype_val (I := I) (U := O) (n := ∞)).contMDiffOn ?_
+      intro x _
+      exact ⟨x.2.2, x.2.1⟩
+    change ContMDiffOn I (𝓘(ℝ, ℝ)) ∞
+      (fun x : O => ((chartKernelCutoff (I := I) (M := M) α : C^∞⟮I, M; ℝ⟯) :
+        M → ℝ) x * ((chartKernelCutoff (I := I) (M := M) β : C^∞⟮I, M; ℝ⟯) :
+          M → ℝ) x * transitionCoeff (E := E) (I := I) (M := M) r s β α P₀ Q x)
+      Set.univ
+    exact contMDiffOn_univ.mpr ((hcutα.mul hcutβ).mul (contMDiffOn_univ.mp hcoeff))
+  have hext : Function.extend Subtype.val f 0 = g := by
+    funext y
+    by_cases hy : y ∈ (O : Set M)
+    · exact DifferentialGeometry.Manifold.extend_zero_val f ⟨y, hy⟩
+    · have hg0 : g y = 0 := by
+        by_contra hgy
+        have hysupp : y ∈ tsupport g := subset_tsupport g hgy
+        have hO : y ∈ (O : Set M) := by
+          have hsub := tsupport_transportCoeffManifold_subset
+            (I := I) (M := M) r s β α P₀ Q hysupp
+          exact ⟨transportSupportSet_subset_sourceα (I := I) (M := M) α β hsub,
+            transportSupportSet_subset_sourceβ (I := I) (M := M) α β hsub⟩
+        exact hy hO
+      exact (DifferentialGeometry.Manifold.extend_zero_eq_zero_of_notMem f hy).trans hg0.symm
+  have hKO : tsupport g ⊆ (O : Set M) := by
+    intro y hy
+    have hsub := tsupport_transportCoeffManifold_subset
+      (I := I) (M := M) r s β α P₀ Q hy
+    exact ⟨transportSupportSet_subset_sourceα (I := I) (M := M) α β hsub,
+      transportSupportSet_subset_sourceβ (I := I) (M := M) α β hsub⟩
+  have hzero := DifferentialGeometry.Manifold.contMDiff_extend_zero_of_tsupport_subset
+    (I := I) (M := M) (V := ℝ) (n := ∞) (O := O) (f := f) (K := tsupport g)
+    (U := (O : Set M)) hK O.isOpen hKO (fun _ hx => hx) hsupp hf
+  rw [hext] at hzero
+  exact hzero
 
 omit [CompleteSpace E] [NeZero (Module.finrank ℝ E)] [I.Boundaryless] in
 private lemma continuous_transportCoeffManifold
@@ -484,8 +513,19 @@ private lemma exists_eLpNorm_transportFun_bound
         ENNReal.ofReal Kchg *
           eLpNorm (f : EuclN → ℝ) 2 ((volume : Measure EuclN).restrict D.Ωβα) := by
     rw [hKchg_def]
-    exact D.Φ.eLpNorm_comp_toFun_le_const (by norm_num) (by norm_num)
-      D.hΩαβ_open (f : EuclN → ℝ)
+    have hle : (1 : WithTop ℕ∞) ≤ ((⊤ : ℕ∞) : WithTop ℕ∞) := by simp
+    have hf : AEStronglyMeasurable (f : EuclN → ℝ)
+        ((volume : Measure EuclN).restrict D.Ωβα) :=
+      (Lp.aestronglyMeasurable f).mono_measure
+        (by rw [chartLebesgueMeasure]
+            exact Measure.restrict_mono D.hΩβα_subset_target le_rfl)
+    exact DifferentialGeometry.Integral.Measure.eLpNorm_comp_le_of_jacobian_lower_bound
+      (d := Module.finrank ℝ E) (p := 2) (by norm_num) (by norm_num)
+      (Ω := D.Ωαβ) (Ω' := D.Ωβα) D.hΩαβ_open
+      (Phi := D.Φ.toFun) (D.Φ.toFun_smooth.of_le hle).contDiffOn
+      D.Φ.bijOn.mapsTo D.Φ.bijOn.injOn
+      (c := D.Φ.jacobianLowerBound) D.Φ.jacobian_lower_bound_pos
+      D.Φ.jacobian_lower (f : EuclN → ℝ) hf
   have h_mono : eLpNorm (f : EuclN → ℝ) 2
       ((volume : Measure EuclN).restrict D.Ωβα) ≤
         eLpNorm (f : EuclN → ℝ) 2 (chartLebesgueMeasure (I := I) (M := M) β) := by

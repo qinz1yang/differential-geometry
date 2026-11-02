@@ -259,14 +259,14 @@ theorem gradInnerCLM_eq_H1ComplToLp_resolvent_of_variational
     (hvar_id :
       gradInnerCLM (I := I) (M := M) g φ u_h =
         H1ComplToLp (I := I) (M := M) g
-          (resolvent (I := I) (M := M) g
+          (Laplacian.resolvent (I := I) (M := M) g
             (gradInnerLaplacianRhs
               (I := I) (M := M) g φ hu_h))) :
     gradInnerCLM (I := I) (M := M) g φ u_h ∈
       Set.image (H1ComplToLp (I := I) (M := M) g)
         (laplacianDomain (I := I) (M := M) g : Set (H1Compl g)) := by
   classical
-  refine ⟨resolvent (I := I) (M := M) g
+  refine ⟨Laplacian.resolvent (I := I) (M := M) g
     (gradInnerLaplacianRhs (I := I) (M := M) g φ hu_h),
     ?_, hvar_id.symm⟩
   exact (laplacianDomain_mem_iff (I := I) (M := M) g).mpr
@@ -277,7 +277,7 @@ omit [NeZero (Module.finrank ℝ E)] in
 theorem smoothGradInnerPreimage_eq_resolvent
     (g : SmoothRiemannianMetric I M) (φ : C^∞⟮I, M; ℝ⟯) (v : SmoothScalar g) :
     smoothGradInnerPreimage (I := I) (M := M) g φ v =
-      resolvent (I := I) (M := M) g
+      Laplacian.resolvent (I := I) (M := M) g
         (smoothToLp (I := I) (M := M) g
           (gradInnerSmoothBundle (I := I) (M := M) g φ v).oneSubLapClassical) := by
   unfold smoothGradInnerPreimage
@@ -291,7 +291,7 @@ theorem gradInnerCLM_smoothToH1Compl_eq_H1ComplToLp_resolvent
     gradInnerCLM (I := I) (M := M) g φ
         (smoothToH1Compl (I := I) (M := M) g v) =
       H1ComplToLp (I := I) (M := M) g
-        (resolvent (I := I) (M := M) g
+        (Laplacian.resolvent (I := I) (M := M) g
           (smoothToLp (I := I) (M := M) g
             (gradInnerSmoothBundle (I := I) (M := M) g φ v).oneSubLapClassical)) := by
   rw [gradInnerCLM_eq_H1ComplToLp_smoothGradInnerPreimage]
@@ -398,7 +398,7 @@ theorem gradInnerCLM_smoothToH1Compl_eq_resolvent_of_rhs_identification
     gradInnerCLM (I := I) (M := M) g φ
         (smoothToH1Compl (I := I) (M := M) g v) =
       H1ComplToLp (I := I) (M := M) g
-        (resolvent (I := I) (M := M) g
+        (Laplacian.resolvent (I := I) (M := M) g
           (gradInnerLaplacianRhs (I := I) (M := M) g φ
             (smoothToH1Compl_mem_laplacianDomainPow_two
               (I := I) (M := M) g v))) := by

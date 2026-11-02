@@ -2,6 +2,7 @@ import DifferentialGeometry.Analysis.Spectral.Tensor.CovGrad.OperatorField.Calcu
 import DifferentialGeometry.Geometry.Curvature.CurvatureOperator.Bounds.Uniform.Proportional
 import DifferentialGeometry.Geometry.Curvature.CurvatureOperator.Bounds.Uniform.SmoothTensor
 import DifferentialGeometry.Geometry.Curvature.RoughLaplacian.Estimates.RankRaisingBilinearGrid
+import DifferentialGeometry.Analysis.Sobolev.JetSummation
 
 open DifferentialGeometry.TensorMetric (riemannianFiberNormSq riemannianFiberNormSq_add_le
   riemannianFiberNormSq_nonneg)
@@ -353,8 +354,20 @@ theorem exists_proportional_diffCurvOp :
 private lemma sum_range_shift_le' (n : ℕ) (f : ℕ → ℝ)
     (hf : ∀ i ∈ Finset.range (n + 1), 0 ≤ f i) :
     ∑ i ∈ Finset.range n, f (i + 1) ≤ ∑ i ∈ Finset.range (n + 1), f i := by
-  rw [Finset.sum_range_succ' f n]
-  exact le_add_of_nonneg_right (hf 0 (Finset.mem_range.2 (Nat.succ_pos n)))
+  let g : ℕ → ℝ := fun i => f (min i n)
+  have hg : ∀ i, 0 ≤ g i := fun i =>
+    hf (min i n) (Finset.mem_range.mpr (Nat.lt_succ_iff.mpr (min_le_right i n)))
+  have hleft : (∑ i ∈ Finset.range n, g (i + 1)) =
+      ∑ i ∈ Finset.range n, f (i + 1) := by
+    refine Finset.sum_congr rfl (fun i hi => ?_)
+    simp [g, Nat.succ_le_of_lt (Finset.mem_range.mp hi)]
+  have hright : (∑ j ∈ Finset.range (n + 1), g j) =
+      ∑ j ∈ Finset.range (n + 1), f j := by
+    refine Finset.sum_congr rfl (fun j hj => ?_)
+    simp [g, Nat.lt_succ_iff.mp (Finset.mem_range.mp hj)]
+  have h := DifferentialGeometry.Analysis.Sobolev.sum_range_shift_le g hg n 1
+  rw [hleft, hright] at h
+  exact h
 
 private lemma grid_four_factor_bound_lg (j : ℕ) (A B T : ℝ)
     (hA : A ≤ (4 : ℝ) ^ j * T) (hB : B ≤ (4 : ℝ) ^ j * T) :

@@ -56,7 +56,7 @@ variable (K : FlatDatum)
 
 section Deck
 
-def deck (n : ℤ) : ModelCoordinates ≃ₘ⟮𝓡 3, 𝓡 3⟯ ModelCoordinates := fibreTranslation (n * K.ℓ)
+protected def deck (n : ℤ) : ModelCoordinates ≃ₘ⟮𝓡 3, 𝓡 3⟯ ModelCoordinates := fibreTranslation (n * K.ℓ)
 
 theorem metric_deck (n : ℤ) :
     Diffeomorph.pullbackMetric K.m.coneProfile.metric (K.deck n) = K.m.coneProfile.metric :=
@@ -80,7 +80,7 @@ theorem liftP_deck (n : ℤ) (x : ModelCoordinates) : K.liftP (K.deck n x) = K.l
   K.liftP_shift n (K.planeOf_deck n x) (K.div_deck n x)
 
 theorem liftM_deck (n : ℤ) (x : ModelCoordinates) : K.liftM (K.deck n x) = K.liftM x := by
-  unfold liftM
+  unfold FlatDatum.liftM
   congr 1
   apply K.liftP_shift (-n)
   · rw [planeOf_reflectMap, planeOf_reflectMap, planeOf_deck]
@@ -306,7 +306,7 @@ theorem liftM_screwThree {y : ModelCoordinates} (hp : planeOf y ∈ patchOne K.D
   have hfl : K.D.f (K.σ.refl 1 z) = conj (K.D.f z) := f_refl' K.D 1 hV
   have hθ := K.phase.theta_wallOne (z := z) (z' := K.σ.refl 1 z) hre
     (K.psi_vertexOne_refl_one z)
-  unfold liftM liftP conjPair
+  unfold FlatDatum.liftM liftP conjPair
   rw [planeOf_reflectMap, K.conj_planeOf_screwThree, ← hz, hfl, Complex.conj_conj,
     reflectMap_two, K.two_screwThree]
   congr 1
@@ -415,7 +415,7 @@ theorem liftM_rotTwoInv {y : ModelCoordinates} (hp : planeOf y ∈ patchTwo K.D)
     simp only [planeCrossC, EuclidShape.vertexTwo, ofReal_re, ofReal_im, sub_im, conj_im,
       add_im, div_ofNat_im, sub_re, conj_re, add_re, div_ofNat_re]
     ring
-  unfold liftM liftP conjPair
+  unfold FlatDatum.liftM liftP conjPair
   rw [planeOf_reflectMap, rotTwoInv, planeOf_ofPlane, Complex.conj_conj, ← hz, hfl,
     Complex.conj_conj, reflectMap_two, ofPlane_apply_two]
   congr 1

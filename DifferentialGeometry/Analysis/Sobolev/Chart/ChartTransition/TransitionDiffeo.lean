@@ -2,6 +2,8 @@ import Mathlib.Analysis.Calculus.ContDiff.Bounds
 import Mathlib.Data.Nat.Choose.Bounds
 import Mathlib.Geometry.Manifold.IsManifold.ExtChartAt
 import DifferentialGeometry.Analysis.Sobolev.Euclidean.ChainRule.CompChainRuleK
+import DifferentialGeometry.Analysis.Integration.Measure.ChangeOfVariables
+import DifferentialGeometry.Analysis.Sobolev.Euclidean.ChainRule.Composition
 
 noncomputable section
 
@@ -98,17 +100,10 @@ lemma toFun_preimage_null
 lemma toFun_quasiMeasurePreserving :
     MeasureTheory.Measure.QuasiMeasurePreserving Φ.toFun
       (volume.restrict Ω) (volume.restrict Ω') := by
-  refine ⟨Φ.continuous_toFun.measurable, ?_⟩
-  refine MeasureTheory.Measure.AbsolutelyContinuous.mk ?_
-  intro s hs_meas hs_zero
-  rw [MeasureTheory.Measure.restrict_apply hs_meas] at hs_zero
-  have hpre_meas : MeasurableSet (Φ.toFun ⁻¹' s) :=
-    Φ.continuous_toFun.measurable hs_meas
-  have h_step1 : ((volume.restrict Ω).map Φ.toFun) s = volume (Φ.toFun ⁻¹' s ∩ Ω) := by
-    rw [MeasureTheory.Measure.map_apply Φ.continuous_toFun.measurable hs_meas,
-        MeasureTheory.Measure.restrict_apply hpre_meas]
-  rw [h_step1]
-  exact Φ.toFun_preimage_null hs_zero
+  exact DifferentialGeometry.Integral.Measure.quasiMeasurePreserving_of_measurable_of_differentiable_leftInverse
+    (d := d) (Ω := Ω) (Ω' := Ω')
+    Φ.continuous_toFun.measurable Φ.differentiable_invFun
+    Φ.bijOn.mapsTo Φ.invFun_bijOn.mapsTo Φ.left_inv Φ.right_inv
 
 def weaken {kmax' : ℕ} (h : kmax' ≤ kmax) :
     SmoothDiffeoBoundedAtOrder d Ω Ω' kmax' where
@@ -223,10 +218,9 @@ theorem SmoothDiffeoBoundedAtOrder.eLpNorm_comp_toFun_le_const
         eLpNorm f p (volume.restrict Ω') := by
   classical
   have hp_zero : p ≠ 0 := by
-    intro hpz; rw [hpz] at hp_one
+    intro hpz
+    rw [hpz] at hp_one
     exact absurd hp_one (by norm_num)
-  set q := p.toReal with hq_def
-  have hq_pos : 0 < q := ENNReal.toReal_pos hp_zero hp_top
   have hjLB_pos : 0 < Φ.jacobianLowerBound := Φ.jacobian_lower_bound_pos
   by_cases hf : AEStronglyMeasurable f (volume.restrict Ω')
   swap
@@ -234,72 +228,13 @@ theorem SmoothDiffeoBoundedAtOrder.eLpNorm_comp_toFun_le_const
       ENNReal.mul_top (ne_of_gt (ENNReal.ofReal_pos.mpr
         (Real.rpow_pos_of_pos (one_div_pos.mpr hjLB_pos) _)))]
     exact le_top
-  have hcomp : AEStronglyMeasurable (fun x => f (Φ.toFun x)) (volume.restrict Ω) :=
-    hf.comp_quasiMeasurePreserving Φ.toFun_quasiMeasurePreserving
-  have hjLB_ne_top : ENNReal.ofReal Φ.jacobianLowerBound ≠ ⊤ := ENNReal.ofReal_ne_top
-  have hΩ_meas : MeasurableSet Ω := hΩ.measurableSet
-  have hint_le :
-      ENNReal.ofReal Φ.jacobianLowerBound *
-          ∫⁻ x, ‖f (Φ.toFun x)‖ₑ ^ q ∂(volume.restrict Ω) ≤
-        ∫⁻ x,
-          ENNReal.ofReal |(fderiv ℝ Φ.toFun x).det| * ‖f (Φ.toFun x)‖ₑ ^ q
-            ∂(volume.restrict Ω) := by
-    rw [← MeasureTheory.lintegral_const_mul' _ _ hjLB_ne_top]
-    refine MeasureTheory.lintegral_mono_ae ?_
-    rw [MeasureTheory.ae_restrict_iff' hΩ_meas]
-    refine Filter.Eventually.of_forall ?_
-    intro x hx
-    have h_le : ENNReal.ofReal Φ.jacobianLowerBound ≤
-        ENNReal.ofReal |(fderiv ℝ Φ.toFun x).det| :=
-      ENNReal.ofReal_le_ofReal (Φ.jacobian_lower x hx)
-    exact mul_le_mul_of_nonneg_right h_le (zero_le)
-  have hchg := Φ.lintegral_image_eq hΩ (fun y => ‖f y‖ₑ ^ q)
-  have hint_le' :
-      ENNReal.ofReal Φ.jacobianLowerBound *
-          ∫⁻ x, ‖f (Φ.toFun x)‖ₑ ^ q ∂(volume.restrict Ω) ≤
-        ∫⁻ y, ‖f y‖ₑ ^ q ∂(volume.restrict Ω') := by
-    rw [hchg]; exact hint_le
-  have h_LHS_pow_eq :
-      ∫⁻ x, ‖f (Φ.toFun x)‖ₑ ^ q ∂(volume.restrict Ω) =
-        eLpNorm (fun x => f (Φ.toFun x)) p (volume.restrict Ω) ^ q := by
-    rw [eLpNorm_eq_eLpNorm' hp_zero hp_top hcomp, hq_def]
-    exact lintegral_rpow_enorm_eq_rpow_eLpNorm' hq_pos
-  have h_RHS_pow_eq :
-      ∫⁻ y, ‖f y‖ₑ ^ q ∂(volume.restrict Ω') =
-        eLpNorm f p (volume.restrict Ω') ^ q := by
-    rw [eLpNorm_eq_eLpNorm' hp_zero hp_top hf, hq_def]
-    exact lintegral_rpow_enorm_eq_rpow_eLpNorm' hq_pos
-  rw [h_LHS_pow_eq, h_RHS_pow_eq] at hint_le'
-  set A : ℝ≥0∞ := eLpNorm (fun x => f (Φ.toFun x)) p (volume.restrict Ω)
-    with hA_def
-  set B : ℝ≥0∞ := eLpNorm f p (volume.restrict Ω') with hB_def
-  set j : ℝ≥0∞ := ENNReal.ofReal Φ.jacobianLowerBound with hj_def
-  have hj_pos : 0 < j := by rw [hj_def]; exact ENNReal.ofReal_pos.mpr hjLB_pos
-  have hj_ne_zero : j ≠ 0 := hj_pos.ne'
-  have hj_ne_top : j ≠ ⊤ := by rw [hj_def]; exact ENNReal.ofReal_ne_top
-  have h_Aq_le : A ^ q ≤ j⁻¹ * B ^ q := by
-    have h1 : A ^ q = j⁻¹ * (j * A ^ q) := by
-      rw [← mul_assoc, ENNReal.inv_mul_cancel hj_ne_zero hj_ne_top, one_mul]
-    rw [h1]
-    gcongr
-  have h_1q_nonneg : (0 : ℝ) ≤ 1 / q := by positivity
-  have h_pow_le : (A ^ q) ^ (1 / q) ≤ (j⁻¹ * B ^ q) ^ (1 / q) :=
-    ENNReal.rpow_le_rpow h_Aq_le h_1q_nonneg
-  have h_LHS_simp : (A ^ q) ^ (1 / q) = A := by
-    rw [← ENNReal.rpow_mul, mul_one_div, div_self hq_pos.ne', ENNReal.rpow_one]
-  have h_RHS_simp : (j⁻¹ * B ^ q) ^ (1 / q) = j⁻¹ ^ (1 / q) * B := by
-    rw [ENNReal.mul_rpow_of_nonneg _ _ h_1q_nonneg]
-    congr 1
-    rw [← ENNReal.rpow_mul, mul_one_div, div_self hq_pos.ne', ENNReal.rpow_one]
-  rw [h_LHS_simp, h_RHS_simp] at h_pow_le
-  have h_inv_real : j⁻¹ = ENNReal.ofReal (1 / Φ.jacobianLowerBound) := by
-    change (ENNReal.ofReal Φ.jacobianLowerBound)⁻¹ =
-      ENNReal.ofReal (1 / Φ.jacobianLowerBound)
-    rw [← ENNReal.ofReal_inv_of_pos hjLB_pos, one_div]
-  rw [h_inv_real,
-      ENNReal.ofReal_rpow_of_pos
-        (by positivity : (0 : ℝ) < 1 / Φ.jacobianLowerBound)] at h_pow_le
-  exact h_pow_le
+  have hPhi1 : ContDiffOn ℝ 1 Φ.toFun Ω := by
+    have hle : (1 : WithTop ℕ∞) ≤ ((⊤ : ℕ∞) : WithTop ℕ∞) := by simp
+    exact (Φ.toFun_smooth.of_le hle).contDiffOn
+  exact DifferentialGeometry.Integral.Measure.eLpNorm_comp_le_of_jacobian_lower_bound
+    (d := d) (p := p) hp_one hp_top hΩ (Phi := Φ.toFun) hPhi1
+    Φ.bijOn.mapsTo Φ.bijOn.injOn
+    (c := Φ.jacobianLowerBound) hjLB_pos Φ.jacobian_lower f hf
 
 variable {d : ℕ} [NeZero d]
 
@@ -635,139 +570,18 @@ theorem SmoothDiffeoBoundedAtOrder.wkpNorm_comp_smooth_le
     iteratedWeakSobolevNorm (d := d) k p (fun x => ψ (Φ.toFun x)) Ω ≤
       ENNReal.ofReal (Φ.wkpCompositionConstant k p) *
         iteratedWeakSobolevNorm (d := d) k p ψ Ω' := by
-  classical
-  set Comp_const : ℝ := (k.factorial : ℝ) * Φ.derivBoundMaxOne ^ k with hComp_const_def
-  have hComp_const_nonneg : 0 ≤ Comp_const :=
-    mul_nonneg (by exact_mod_cast Nat.zero_le _)
-      (pow_nonneg
-        (lt_of_lt_of_le zero_lt_one Φ.derivBoundMaxOne_ge_one).le k)
-  set Kchg : ℝ := (1 / Φ.jacobianLowerBound) ^ (1 / p.toReal) with hKchg_def
-  have hjLB_pos : 0 < Φ.jacobianLowerBound := Φ.jacobian_lower_bound_pos
-  have hKchg_nonneg : 0 ≤ Kchg := by
-    have hjLB_inv_pos : 0 < 1 / Φ.jacobianLowerBound := by positivity
-    exact (Real.rpow_pos_of_pos hjLB_inv_pos _).le
-  set CardSum : ℝ := (Finset.range (k + 1)).sum
-    (fun j => (Fintype.card (Fin j → Fin d) : ℝ)) with hCardSum_def
-  have hCardSum_nn : 0 ≤ CardSum :=
-    Finset.sum_nonneg (fun j _ => by exact_mod_cast Nat.zero_le _)
-  unfold iteratedWeakSobolevNorm
-  have h_each_jβ : ∀ j ∈ Finset.range (k + 1), ∀ β : Fin j → Fin d,
-      eLpNorm
-          (iterWeakPartial (d := d) p j β (fun x => ψ (Φ.toFun x)) Ω) p
-          (volume.restrict Ω) ≤
-        ENNReal.ofReal Comp_const * ENNReal.ofReal Kchg *
-          iteratedWeakSobolevNorm (d := d) k p ψ Ω' := by
-    intro j hj β
-    have hjk : j ≤ k := by rw [Finset.mem_range] at hj; omega
-    have h1 := Φ.eLpNorm_iterWeakPartial_comp_le hp_one hΩ k hk
-      hψ_smooth hψ_compact hψ_support j β hjk
-    have h_per_n : ∀ n,
-        eLpNorm (fun x => ‖iteratedFDeriv ℝ n ψ (Φ.toFun x)‖) p
-            (volume.restrict Ω) ≤
-          ENNReal.ofReal Kchg *
-            eLpNorm (fun y => ‖iteratedFDeriv ℝ n ψ y‖) p
-              (volume.restrict Ω') := fun n =>
-      Φ.eLpNorm_iteratedFDeriv_comp_le hp_one hp_top hΩ (ψ := ψ) n
-    have h_sum_le_chg :
-        ∑ n ∈ Finset.range (k + 1),
-          eLpNorm (fun x => ‖iteratedFDeriv ℝ n ψ (Φ.toFun x)‖) p
-            (volume.restrict Ω) ≤
-          ENNReal.ofReal Kchg *
-            ∑ n ∈ Finset.range (k + 1),
-              eLpNorm (fun y => ‖iteratedFDeriv ℝ n ψ y‖) p
-                (volume.restrict Ω') := by
-      rw [Finset.mul_sum]
-      exact Finset.sum_le_sum (fun n _ => h_per_n n)
-    have h_iter_le := eLpNorm_iteratedFDeriv_le_wkpNorm
-      (d := d) hΩ' hp_one k hψ_smooth hψ_compact hψ_support
-    refine h1.trans ?_
-    refine (mul_le_mul_of_nonneg_left h_sum_le_chg (zero_le)).trans ?_
-    have h_step :
-        ENNReal.ofReal Comp_const *
-          (ENNReal.ofReal Kchg *
-            ∑ n ∈ Finset.range (k + 1),
-              eLpNorm (fun y => ‖iteratedFDeriv ℝ n ψ y‖) p
-                (volume.restrict Ω')) ≤
-          ENNReal.ofReal Comp_const *
-            (ENNReal.ofReal Kchg * iteratedWeakSobolevNorm (d := d) k p ψ Ω') := by
-      gcongr
-    refine h_step.trans ?_
-    rw [show (ENNReal.ofReal Comp_const *
-        (ENNReal.ofReal Kchg * iteratedWeakSobolevNorm (d := d) k p ψ Ω')) =
-        ENNReal.ofReal Comp_const * ENNReal.ofReal Kchg *
-          iteratedWeakSobolevNorm (d := d) k p ψ Ω' from by ring]
-  have h_outer :
-      ∑ j ∈ Finset.range (k + 1),
-        ∑ β : Fin j → Fin d,
-          eLpNorm
-            (iterWeakPartial (d := d) p j β (fun x => ψ (Φ.toFun x)) Ω) p
-            (volume.restrict Ω) ≤
-        ∑ j ∈ Finset.range (k + 1),
-          ∑ _β : Fin j → Fin d,
-            (ENNReal.ofReal Comp_const * ENNReal.ofReal Kchg *
-              iteratedWeakSobolevNorm (d := d) k p ψ Ω') := by
-    refine Finset.sum_le_sum ?_
-    intro j hj
-    refine Finset.sum_le_sum ?_
-    intro β _
-    exact h_each_jβ j hj β
-  refine h_outer.trans ?_
-  have h_inner_const : ∀ j ∈ Finset.range (k + 1),
-      (∑ _β : Fin j → Fin d,
-          (ENNReal.ofReal Comp_const * ENNReal.ofReal Kchg *
-            iteratedWeakSobolevNorm (d := d) k p ψ Ω')) =
-        (Fintype.card (Fin j → Fin d) : ℝ≥0∞) *
-          (ENNReal.ofReal Comp_const * ENNReal.ofReal Kchg *
-            iteratedWeakSobolevNorm (d := d) k p ψ Ω') := by
-    intro j _
-    rw [Finset.sum_const, Finset.card_univ, nsmul_eq_mul]
-  rw [Finset.sum_congr rfl h_inner_const]
-  rw [← Finset.sum_mul]
-  have h_card_sum_eq :
-      (∑ j ∈ Finset.range (k + 1),
-          (Fintype.card (Fin j → Fin d) : ℝ≥0∞)) =
-        ENNReal.ofReal CardSum := by
-    rw [hCardSum_def]
-    rw [show ((Finset.range (k + 1)).sum
-          (fun j => (Fintype.card (Fin j → Fin d) : ℝ))) =
-        ∑ j ∈ Finset.range (k + 1),
-          (Fintype.card (Fin j → Fin d) : ℝ) from rfl]
-    rw [ENNReal.ofReal_sum_of_nonneg
-      (fun j _ => by exact_mod_cast Nat.zero_le _)]
-    refine Finset.sum_congr rfl ?_
-    intro j _
-    exact (ENNReal.ofReal_natCast _).symm
-  rw [h_card_sum_eq]
-  have h_wc : Φ.wkpCompositionConstant k p =
-      CardSum * Comp_const * Kchg * ((k + 1 : ℕ) : ℝ) := rfl
-  rw [h_wc]
-  have hk1_nn : (0 : ℝ) ≤ ((k + 1 : ℕ) : ℝ) := by exact_mod_cast Nat.zero_le _
-  have h_combine :
-      ENNReal.ofReal (CardSum * Comp_const * Kchg * ((k + 1 : ℕ) : ℝ)) =
-      ENNReal.ofReal CardSum * ENNReal.ofReal Comp_const *
-        ENNReal.ofReal Kchg * ENNReal.ofReal ((k + 1 : ℕ) : ℝ) := by
-    rw [ENNReal.ofReal_mul (by positivity : (0 : ℝ) ≤ CardSum * Comp_const * Kchg)]
-    rw [ENNReal.ofReal_mul (by positivity : (0 : ℝ) ≤ CardSum * Comp_const)]
-    rw [ENNReal.ofReal_mul (by positivity : (0 : ℝ) ≤ CardSum)]
-  rw [h_combine]
-  have h_LHS_eq :
-      ENNReal.ofReal CardSum *
-        (ENNReal.ofReal Comp_const * ENNReal.ofReal Kchg *
-          iteratedWeakSobolevNorm (d := d) k p ψ Ω') =
-      ENNReal.ofReal CardSum * ENNReal.ofReal Comp_const *
-        ENNReal.ofReal Kchg * iteratedWeakSobolevNorm (d := d) k p ψ Ω' := by ring
-  rw [h_LHS_eq]
-  have h_k1_ennreal : ENNReal.ofReal ((k + 1 : ℕ) : ℝ) = ((k + 1 : ℕ) : ℝ≥0∞) :=
-    ENNReal.ofReal_natCast (k + 1)
-  rw [h_k1_ennreal]
-  have h_one_le : (1 : ℝ≥0∞) ≤ ((k + 1 : ℕ) : ℝ≥0∞) := by
-    exact_mod_cast Nat.one_le_iff_ne_zero.mpr (Nat.succ_ne_zero k)
-  set A := ENNReal.ofReal CardSum * ENNReal.ofReal Comp_const *
-    ENNReal.ofReal Kchg with hA_def
-  set W := iteratedWeakSobolevNorm (d := d) k p ψ Ω' with hW_def
-  change A * W ≤ A * ((k + 1 : ℕ) : ℝ≥0∞) * W
-  calc A * W = A * 1 * W := by ring
-    _ ≤ A * ((k + 1 : ℕ) : ℝ≥0∞) * W := by gcongr
+  have hd : d ≠ 0 := NeZero.ne d
+  have h_omega : ∀ (j : ℕ), j < k + 1 → ¬ j ≤ k → False := by
+    intro j hj hnot
+    omega
+  have hderiv : ∀ i ≤ k, ∀ x : E, ‖iteratedFDeriv ℝ i Φ.toFun x‖ ≤ Φ.derivBound :=
+    fun i hi x => Φ.iter_deriv_bounded_at i (hi.trans hk) x
+  have h := wkpNorm_comp_smooth_le_of_bounds
+    hΩ hΩ' Φ.deriv_bound_pos Φ.jacobian_lower_bound_pos Φ.toFun_smooth hderiv
+    Φ.bijOn.injOn Φ.bijOn.image_eq Φ.jacobian_lower hp_one hp_top
+    hψ_smooth hψ_compact hψ_support
+  simpa [SmoothDiffeoBoundedAtOrder.wkpCompositionConstant,
+    wkpCompositionConstantOfBounds, SmoothDiffeoBoundedAtOrder.derivBoundMaxOne] using h
 
 theorem MemWkp.comp_smoothDiffeoBoundedAtOrder
     {kmax : ℕ} (k : ℕ) (hk : k ≤ kmax)
@@ -778,304 +592,16 @@ theorem MemWkp.comp_smoothDiffeoBoundedAtOrder
     (hu_compactSupport : HasCompactSupport u)
     (hu_support : tsupport u ⊆ Ω') :
     MemWkp (d := d) k p (fun x => u (Φ.toFun x)) Ω := by
-  classical
-  set K_const : ℝ := Φ.wkpCompositionConstant k p with hK_def
-  have hK_pos : 0 < K_const :=
-    Φ.wkpCompositionConstant_pos k p hp_one hp_top
-  have hK_nonneg : 0 ≤ K_const := hK_pos.le
-  have h_approx : ∀ n : ℕ, ∃ ψ : E → ℝ,
-      ContDiff ℝ (⊤ : ℕ∞) ψ ∧ HasCompactSupport ψ ∧ tsupport ψ ⊆ Ω' ∧
-      iteratedWeakSobolevNorm (d := d) k p (fun x => u x - ψ x) Ω' ≤
-        ENNReal.ofReal ((1 : ℝ) / (n + 1 : ℝ)) := by
-    intro n
-    have h_pos : 0 < (1 : ℝ) / (n + 1 : ℝ) := by positivity
-    exact MemWkp.exists_smooth_compactSupport_approx
-      (d := d) hΩ' k p hp_one hp_top hu hu_compactSupport hu_support _ h_pos
-  let ψ : ℕ → E → ℝ := fun n => (h_approx n).choose
-  have hψ_smooth : ∀ n, ContDiff ℝ (⊤ : ℕ∞) (ψ n) := fun n =>
-    (h_approx n).choose_spec.1
-  have hψ_compact : ∀ n, HasCompactSupport (ψ n) := fun n =>
-    (h_approx n).choose_spec.2.1
-  have hψ_support : ∀ n, tsupport (ψ n) ⊆ Ω' := fun n =>
-    (h_approx n).choose_spec.2.2.1
-  have hψ_close : ∀ n,
-      iteratedWeakSobolevNorm (d := d) k p (fun x => u x - ψ n x) Ω' ≤
-        ENNReal.ofReal ((1 : ℝ) / (n + 1 : ℝ)) := fun n =>
-    (h_approx n).choose_spec.2.2.2
-  have hψ_mem_target : ∀ n, MemWkp (d := d) k p (ψ n) Ω' := fun n =>
-    MemWkp_of_smooth_compactSupport
-      (d := d) hΩ' (hψ_smooth n) (hψ_compact n) (hψ_support n) hp_one k
-  have hψ_comp_mem : ∀ n, MemWkp (d := d) k p (fun x => ψ n (Φ.toFun x)) Ω :=
-    fun n =>
-      Φ.comp_smooth_compactSupport_memWkp hΩ
-        (hψ_smooth n) (hψ_compact n) (hψ_support n) hp_one k
-  have h_cauchy : ∀ ε > 0, ∃ N : ℕ, ∀ m n, N ≤ m → N ≤ n →
-      iteratedWeakSobolevNorm (d := d) k p
-        (fun x => (ψ m (Φ.toFun x)) - (ψ n (Φ.toFun x))) Ω ≤
-        ENNReal.ofReal ε := by
-    intro ε hε
-    have hε_K_pos : 0 < ε / (2 * K_const) := by positivity
-    obtain ⟨N0, hN0_real⟩ := exists_nat_gt (1 / (ε / (2 * K_const)) - 1)
-    have hN1_pos : (0 : ℝ) < (N0 : ℝ) + 1 := by
-      have : 0 < 1 / (ε / (2 * K_const)) := by positivity
-      linarith
-    have hN0_inv : (1 : ℝ) / (N0 + 1 : ℝ) ≤ ε / (2 * K_const) := by
-      rw [div_le_iff₀ hN1_pos]
-      have h1 : (1 : ℝ) = (ε / (2 * K_const)) * (1 / (ε / (2 * K_const))) := by
-        rw [mul_one_div, div_self hε_K_pos.ne']
-      rw [h1]
-      apply mul_le_mul_of_nonneg_left _ hε_K_pos.le
-      linarith
-    refine ⟨N0, ?_⟩
-    intro m n hm hn
-    let δ : E → ℝ := fun x => ψ m x - ψ n x
-    have hδ_smooth : ContDiff ℝ (⊤ : ℕ∞) δ := (hψ_smooth m).sub (hψ_smooth n)
-    have hδ_compact : HasCompactSupport δ := (hψ_compact m).sub (hψ_compact n)
-    have hδ_support : tsupport δ ⊆ Ω' := by
-      have h_support_sub : Function.support δ ⊆
-          Function.support (ψ m) ∪ Function.support (ψ n) := by
-        intro x hx
-        by_cases hxm : x ∈ Function.support (ψ m)
-        · exact Or.inl hxm
-        · right
-          change ψ n x ≠ 0
-          intro hxn
-          apply hx
-          change ψ m x - ψ n x = 0
-          rw [Function.notMem_support.mp hxm, hxn, sub_zero]
-      have h_tsupp_sub : tsupport δ ⊆ tsupport (ψ m) ∪ tsupport (ψ n) := by
-        unfold tsupport
-        refine (closure_mono h_support_sub).trans ?_
-        rw [closure_union]
-      exact h_tsupp_sub.trans (Set.union_subset (hψ_support m) (hψ_support n))
-    have hS1 := Φ.wkpNorm_comp_smooth_le hp_one hp_top hΩ hΩ'
-      k hk hδ_smooth hδ_compact hδ_support
-    have h_δ_alg : δ = (fun x => (u x - ψ n x) - (u x - ψ m x)) := by
-      funext x
-      change ψ m x - ψ n x = u x - ψ n x - (u x - ψ m x)
-      ring
-    have h_uψn_mem : MemWkp (d := d) k p (fun x => u x - ψ n x) Ω' :=
-      MemWkp.sub (d := d) hp_one hΩ' hu (hψ_mem_target n)
-    have h_uψm_mem : MemWkp (d := d) k p (fun x => u x - ψ m x) Ω' :=
-      MemWkp.sub (d := d) hp_one hΩ' hu (hψ_mem_target m)
-    have h_δ_wkp_le :
-        iteratedWeakSobolevNorm (d := d) k p δ Ω' ≤
-          iteratedWeakSobolevNorm (d := d) k p (fun x => u x - ψ n x) Ω' +
-            iteratedWeakSobolevNorm (d := d) k p (fun x => u x - ψ m x) Ω' := by
-      rw [h_δ_alg]
-      have hneg : MemWkp (d := d) k p (fun x => -(u x - ψ m x)) Ω' :=
-        MemWkp.neg (d := d) hp_one hΩ' h_uψm_mem
-      have h_eq :
-          (fun x => u x - ψ n x - (u x - ψ m x)) =
-            (fun x => (u x - ψ n x) + (-(u x - ψ m x))) := by
-        funext x; ring
-      rw [h_eq]
-      have h_add := wkpNorm_add_le (d := d) hp_one hΩ' h_uψn_mem hneg
-      refine h_add.trans ?_
-      have h_neg_eq :
-          iteratedWeakSobolevNorm (d := d) k p (fun x => -(u x - ψ m x)) Ω' =
-            iteratedWeakSobolevNorm (d := d) k p (fun x => u x - ψ m x) Ω' := by
-        have h_eq_smul : (fun x => -(u x - ψ m x)) =
-            (fun x => (-1 : ℝ) * (u x - ψ m x)) := by funext x; ring
-        rw [h_eq_smul, wkpNorm_const_smul (d := d) hp_one hΩ' h_uψm_mem (-1)]
-        simp
-      rw [h_neg_eq]
-    have hψm_close := hψ_close m
-    have hψn_close := hψ_close n
-    have h_n_le : ENNReal.ofReal ((1 : ℝ) / (n + 1 : ℝ)) ≤
-        ENNReal.ofReal ((1 : ℝ) / (N0 + 1 : ℝ)) := by
-      refine ENNReal.ofReal_le_ofReal ?_
-      apply div_le_div_of_nonneg_left zero_le_one hN1_pos
-      have hN0n : (N0 : ℝ) ≤ (n : ℝ) := by exact_mod_cast hn
-      linarith
-    have h_m_le : ENNReal.ofReal ((1 : ℝ) / (m + 1 : ℝ)) ≤
-        ENNReal.ofReal ((1 : ℝ) / (N0 + 1 : ℝ)) := by
-      refine ENNReal.ofReal_le_ofReal ?_
-      apply div_le_div_of_nonneg_left zero_le_one hN1_pos
-      have hN0m : (N0 : ℝ) ≤ (m : ℝ) := by exact_mod_cast hm
-      linarith
-    have h_δ_le_2N0 :
-        iteratedWeakSobolevNorm (d := d) k p δ Ω' ≤
-          ENNReal.ofReal (2 * ((1 : ℝ) / (N0 + 1 : ℝ))) := by
-      refine h_δ_wkp_le.trans ?_
-      refine (add_le_add hψn_close hψm_close).trans ?_
-      refine (add_le_add h_n_le h_m_le).trans ?_
-      have h2 : (2 * ((1 : ℝ) / (N0 + 1 : ℝ))) =
-          ((1 : ℝ) / (N0 + 1 : ℝ)) + ((1 : ℝ) / (N0 + 1 : ℝ)) := by ring
-      rw [h2]
-      have h_pos : 0 ≤ (1 : ℝ) / (N0 + 1 : ℝ) := by positivity
-      rw [ENNReal.ofReal_add h_pos h_pos]
-    have h_δcomp_eq : (fun x => δ (Φ.toFun x)) =
-        (fun x => ψ m (Φ.toFun x) - ψ n (Φ.toFun x)) := by
-      funext x; rfl
-    rw [h_δcomp_eq] at hS1
-    refine hS1.trans ?_
-    refine (mul_le_mul_of_nonneg_left h_δ_le_2N0 (zero_le)).trans ?_
-    rw [← ENNReal.ofReal_mul hK_nonneg]
-    refine ENNReal.ofReal_le_ofReal ?_
-    calc K_const * (2 * ((1 : ℝ) / (N0 + 1 : ℝ)))
-        = (2 * K_const) * ((1 : ℝ) / (N0 + 1 : ℝ)) := by ring
-      _ ≤ (2 * K_const) * (ε / (2 * K_const)) := by
-            apply mul_le_mul_of_nonneg_left hN0_inv
-            positivity
-      _ = ε := by
-            have h_pos : 0 < 2 * K_const := by positivity
-            field_simp
-  obtain ⟨v, hv_mem, hv_tendsto⟩ :=
-    MemWkp.exists_limit_of_wkpNorm_cauchy (d := d) hΩ k p hp_one
-      hψ_comp_mem h_cauchy
-  have h_Lp_close : ∀ n,
-      eLpNorm (fun x => u (Φ.toFun x) - ψ n (Φ.toFun x)) p
-        (volume.restrict Ω) ≤
-        ENNReal.ofReal
-            ((1 / Φ.jacobianLowerBound) ^ (1 / p.toReal)) *
-          ENNReal.ofReal ((1 : ℝ) / (n + 1 : ℝ)) := by
-    intro n
-    have h_chg := Φ.eLpNorm_comp_toFun_le_const hp_one hp_top hΩ
-      (fun x => u x - ψ n x)
-    have h_uψn_mem : MemWkp (d := d) k p (fun x => u x - ψ n x) Ω' :=
-      MemWkp.sub (d := d) hp_one hΩ' hu (hψ_mem_target n)
-    have h_eLp_le_wkp :
-        eLpNorm (fun x => u x - ψ n x) p (volume.restrict Ω') ≤
-          iteratedWeakSobolevNorm (d := d) k p (fun x => u x - ψ n x) Ω' := by
-      have h_zero_le :
-          eLpNorm (fun x => u x - ψ n x) p (volume.restrict Ω') =
-            iteratedWeakSobolevNorm (d := d) 0 p (fun x => u x - ψ n x) Ω' := by
-        rw [wkpNorm_zero]
-      rw [h_zero_le]
-      unfold iteratedWeakSobolevNorm
-      refine Finset.sum_le_sum_of_subset_of_nonneg ?_ ?_
-      · intro j hj
-        rw [Finset.mem_range] at hj ⊢; omega
-      · intros _ _ _; exact zero_le
-    have h_arg_eq : (fun x => u (Φ.toFun x) - ψ n (Φ.toFun x)) =
-        (fun x => (fun y => u y - ψ n y) (Φ.toFun x)) := by funext x; rfl
-    rw [h_arg_eq]
-    refine h_chg.trans ?_
-    refine mul_le_mul_of_nonneg_left ?_ (zero_le)
-    exact h_eLp_le_wkp.trans (hψ_close n)
-  have h_v_eq_uΦ : v =ᵐ[volume.restrict Ω] (fun x => u (Φ.toFun x)) := by
-    have hp_zero_ne : p ≠ 0 := by
-      intro hpz; rw [hpz] at hp_one
-      exact absurd hp_one (by norm_num)
-    have h_zero :
-        eLpNorm (fun x => v x - u (Φ.toFun x)) p (volume.restrict Ω) = 0 := by
-      have h_bound : ∀ n,
-          eLpNorm (fun x => v x - u (Φ.toFun x)) p (volume.restrict Ω) ≤
-            iteratedWeakSobolevNorm (d := d) k p (fun x => v x - ψ n (Φ.toFun x)) Ω +
-            ENNReal.ofReal
-                ((1 / Φ.jacobianLowerBound) ^ (1 / p.toReal)) *
-              ENNReal.ofReal ((1 : ℝ) / (n + 1 : ℝ)) := by
-        intro n
-        have h_decomp :
-            (fun x => v x - u (Φ.toFun x)) = (fun x =>
-              (v x - ψ n (Φ.toFun x)) + (ψ n (Φ.toFun x) - u (Φ.toFun x))) := by
-          funext x; ring
-        rw [h_decomp]
-        refine (eLpNorm_add_le hp_one).trans ?_
-        have h_first :
-            eLpNorm (fun x => v x - ψ n (Φ.toFun x)) p (volume.restrict Ω) ≤
-              iteratedWeakSobolevNorm (d := d) k p (fun x => v x - ψ n (Φ.toFun x)) Ω := by
-          rw [show eLpNorm (fun x => v x - ψ n (Φ.toFun x)) p (volume.restrict Ω) =
-            iteratedWeakSobolevNorm (d := d) 0 p (fun x => v x - ψ n (Φ.toFun x)) Ω from
-            (wkpNorm_zero p _ _).symm]
-          unfold iteratedWeakSobolevNorm
-          refine Finset.sum_le_sum_of_subset_of_nonneg ?_ ?_
-          · intro j hj; rw [Finset.mem_range] at hj ⊢; omega
-          · intros _ _ _; exact zero_le
-        have h_second :
-            eLpNorm (fun x => ψ n (Φ.toFun x) - u (Φ.toFun x)) p
-                (volume.restrict Ω) ≤
-              ENNReal.ofReal
-                  ((1 / Φ.jacobianLowerBound) ^ (1 / p.toReal)) *
-                ENNReal.ofReal ((1 : ℝ) / (n + 1 : ℝ)) := by
-          have h_eq :
-              (fun x => ψ n (Φ.toFun x) - u (Φ.toFun x)) =
-                (fun x => -(u (Φ.toFun x) - ψ n (Φ.toFun x))) := by
-            funext x; ring
-          rw [h_eq]
-          have h_neg :
-              eLpNorm (fun x => -(u (Φ.toFun x) - ψ n (Φ.toFun x))) p
-                  (volume.restrict Ω) =
-                eLpNorm (fun x => u (Φ.toFun x) - ψ n (Φ.toFun x)) p
-                  (volume.restrict Ω) := by
-            rw [show (fun x => -(u (Φ.toFun x) - ψ n (Φ.toFun x))) =
-                fun x => -1 * (u (Φ.toFun x) - ψ n (Φ.toFun x)) from by
-              funext x; ring]
-            rw [show (fun x => -1 * (u (Φ.toFun x) - ψ n (Φ.toFun x))) =
-                ((-1 : ℝ) • fun x => u (Φ.toFun x) - ψ n (Φ.toFun x)) from by
-              funext x; simp [Pi.smul_apply, smul_eq_mul]]
-            rw [eLpNorm_const_smul]
-            simp
-          rw [h_neg]
-          exact h_Lp_close n
-        exact add_le_add h_first h_second
-      apply le_antisymm _ (zero_le)
-      have h_tendsto_first :
-          Filter.Tendsto
-            (fun n => iteratedWeakSobolevNorm (d := d) k p (fun x => v x - ψ n (Φ.toFun x)) Ω)
-            atTop (𝓝 0) := by
-        have h_eq : ∀ n, (fun x => v x - ψ n (Φ.toFun x)) =
-            (fun x => -(ψ n (Φ.toFun x) - v x)) := by
-          intro n; funext x; ring
-        have h_norm_eq : ∀ n,
-            iteratedWeakSobolevNorm (d := d) k p (fun x => v x - ψ n (Φ.toFun x)) Ω =
-              iteratedWeakSobolevNorm (d := d) k p (fun x => ψ n (Φ.toFun x) - v x) Ω := by
-          intro n
-          rw [h_eq n]
-          have hf_mem : MemWkp (d := d) k p
-              (fun x => ψ n (Φ.toFun x) - v x) Ω :=
-            MemWkp.sub (d := d) hp_one hΩ (hψ_comp_mem n) hv_mem
-          rw [show (fun x => -(ψ n (Φ.toFun x) - v x)) =
-              (fun x => (-1 : ℝ) * (ψ n (Φ.toFun x) - v x)) from by
-            funext x; ring]
-          rw [wkpNorm_const_smul (d := d) hp_one hΩ hf_mem (-1)]
-          simp
-        rw [show (fun n => iteratedWeakSobolevNorm (d := d) k p
-              (fun x => v x - ψ n (Φ.toFun x)) Ω) =
-            (fun n => iteratedWeakSobolevNorm (d := d) k p
-              (fun x => ψ n (Φ.toFun x) - v x) Ω) from funext h_norm_eq]
-        exact hv_tendsto
-      have h_tendsto_second :
-          Filter.Tendsto
-            (fun n : ℕ => ENNReal.ofReal
-                ((1 / Φ.jacobianLowerBound) ^ (1 / p.toReal)) *
-              ENNReal.ofReal ((1 : ℝ) / (n + 1 : ℝ)))
-            atTop (𝓝 0) := by
-        have h_inner_tendsto :
-            Filter.Tendsto
-              (fun n : ℕ => ENNReal.ofReal ((1 : ℝ) / (n + 1 : ℝ)))
-              atTop (𝓝 0) := by
-          have h_real : Filter.Tendsto
-              (fun n : ℕ => (1 : ℝ) / (n + 1 : ℝ)) atTop (𝓝 0) :=
-            tendsto_one_div_add_atTop_nhds_zero_nat (𝕜 := ℝ)
-          have h_ofReal := (ENNReal.continuous_ofReal.tendsto 0).comp h_real
-          change Filter.Tendsto
-            (ENNReal.ofReal ∘ fun n : ℕ => (1 : ℝ) / (n + 1 : ℝ)) atTop (𝓝 0)
-          simpa [ENNReal.ofReal_zero] using h_ofReal
-        set C : ℝ≥0∞ := ENNReal.ofReal
-            ((1 / Φ.jacobianLowerBound) ^ (1 / p.toReal)) with hC_def
-        have hC_ne_top : C ≠ ⊤ := by rw [hC_def]; exact ENNReal.ofReal_ne_top
-        have h_const_mul := ENNReal.Tendsto.const_mul (a := C) (b := 0)
-          h_inner_tendsto (Or.inr hC_ne_top)
-        simpa using h_const_mul
-      have h_tendsto_sum :
-          Filter.Tendsto
-            (fun n => iteratedWeakSobolevNorm (d := d) k p (fun x => v x - ψ n (Φ.toFun x)) Ω +
-              ENNReal.ofReal
-                  ((1 / Φ.jacobianLowerBound) ^ (1 / p.toReal)) *
-                ENNReal.ofReal ((1 : ℝ) / (n + 1 : ℝ)))
-            atTop (𝓝 0) := by
-        have := h_tendsto_first.add h_tendsto_second
-        simpa using this
-      exact ge_of_tendsto h_tendsto_sum (Filter.Eventually.of_forall h_bound)
-    have h_diff_zero : (fun x => v x - u (Φ.toFun x)) =ᵐ[volume.restrict Ω]
-        0 := by
-      exact (eLpNorm_eq_zero_iff hp_zero_ne).mp h_zero
-    filter_upwards [h_diff_zero] with x hx
-    have : v x - u (Φ.toFun x) = 0 := hx
-    linarith
-  exact (MemWkp_congr_ae (d := d) hp_one hΩ h_v_eq_uΦ).mp hv_mem
+  have hd : d ≠ 0 := NeZero.ne d
+  have h_omega : ∀ ⦃j : ℕ⦄, j < 0 + 1 → ¬ j < k + 1 → False := by
+    intro j hj hnot
+    omega
+  have hderiv : ∀ i ≤ k, ∀ x : E, ‖iteratedFDeriv ℝ i Φ.toFun x‖ ≤ Φ.derivBound :=
+    fun i hi x => Φ.iter_deriv_bounded_at i (hi.trans hk) x
+  exact (wkpNorm_comp_le_of_bounded_derivatives_with_constant
+    hΩ hΩ' Φ.deriv_bound_pos Φ.jacobian_lower_bound_pos Φ.toFun_smooth hderiv
+    Φ.bijOn.injOn Φ.bijOn.image_eq Φ.jacobian_lower hp_one hp_top
+    hu hu_compactSupport hu_support).1
 
 def SmoothDiffeoBoundedAtOrder.mkFromConcrete
     {kmax : ℕ} {Ω Ω' : Set E}

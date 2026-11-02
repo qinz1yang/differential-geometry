@@ -19,6 +19,7 @@ import Mathlib.Topology.Algebra.Order.LiminfLimsup
 import Mathlib.Topology.Metrizable.ContinuousMap
 import Mathlib.Topology.Order.IsLocallyClosed
 import Mathlib.Topology.UniformSpace.Ascoli
+import DifferentialGeometry.Analysis.Calculus.UniformParameter
 
 set_option autoImplicit false
 
@@ -216,7 +217,8 @@ theorem exists_uniform_scale_interval_cone_radial_witnesses
               {x : M α | 1 / 5 - e < dist x p ∧ dist x p < 9 / 10 + e} ∧
             ∀ q, Real.sqrt (gR.inner q (gradFun gR (fun x => annularCutoff cutoffProfile (F x)) q)
               (gradFun gR (fun x => annularCutoff cutoffProfile (F x)) q)) ≤ L * (1 + ε)) := by
-  refine exists_uniform_scale_interval_of_eventual_witnesses (X := M) _ T ?_
+  refine DifferentialGeometry.Analysis.exists_uniform_parameter_interval_of_eventual_witnesses
+    (X := M) _ T ?_
   intro a ha z
   obtain ⟨b, k, hk, hGH, Hb, hHb, hsec⟩ := hmodel a ha z
   obtain ⟨R₀, hR₀, hall⟩ := exists_scale_eventually_normalized_cone_radial_witnesses

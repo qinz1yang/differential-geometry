@@ -1,5 +1,6 @@
 import Mathlib.Geometry.Manifold.IsManifold.InteriorBoundary
 import Mathlib.Analysis.ODE.ExistUnique
+import DifferentialGeometry.Topology.Compactness.FiniteSubcover
 
 namespace DifferentialGeometry.Analysis.ODE
 
@@ -62,35 +63,14 @@ theorem chart_local_picard_uniform_time
     ∃ T : ℝ, 0 < T ∧
       ∃ S : Finset M, (⋃ α ∈ S, (hper α).U) = (Set.univ : Set M) ∧
         ∀ α ∈ S, T ≤ (hper α).T := by
-  have hCompact : IsCompact (Set.univ : Set M) := isCompact_univ
-  have hOpenU : ∀ α : M, IsOpen ((hper α).U) := fun α => (hper α).isOpen_U
-  have hCover : (Set.univ : Set M) ⊆ ⋃ α : M, (hper α).U := by
-    intro x _
-    refine Set.mem_iUnion.mpr ⟨x, ?_⟩
-    exact (hper x).mem_U_self
-  obtain ⟨S, hS⟩ :=
-    hCompact.elim_finite_subcover (fun α : M => (hper α).U) hOpenU hCover
-  have hCoverEq : (⋃ α ∈ S, (hper α).U) = (Set.univ : Set M) := by
-    apply Set.eq_univ_of_univ_subset
-    exact hS
-  rcases Finset.eq_empty_or_nonempty S with hSempty | hSnonempty
-  · refine ⟨1, by norm_num, S, hCoverEq, ?_⟩
-    intro α hα
-    rw [hSempty] at hα
-    exact absurd hα (Finset.notMem_empty α)
-  · let Tmin : ℝ := S.image (fun α : M => (hper α).T) |>.min' (by
-      rw [Finset.image_nonempty]; exact hSnonempty)
-    have hTmin_pos : 0 < Tmin := by
-      have hmem : Tmin ∈ S.image (fun α : M => (hper α).T) :=
-        Finset.min'_mem _ _
-      rcases Finset.mem_image.mp hmem with ⟨α₀, _, hα₀_eq⟩
-      rw [← hα₀_eq]
-      exact (hper α₀).T_pos
-    have hTmin_le : ∀ α ∈ S, Tmin ≤ (hper α).T := by
-      intro α hα
-      apply Finset.min'_le
-      exact Finset.mem_image.mpr ⟨α, hα, rfl⟩
-    exact ⟨Tmin, hTmin_pos, S, hCoverEq, hTmin_le⟩
+  obtain ⟨S, hS, ε, hε, hεle⟩ :=
+    DifferentialGeometry.Topology.exists_finset_uniform_positive_le_of_compact
+      (K := (Set.univ : Set M)) isCompact_univ (fun α : M => (hper α).U)
+      (fun α => (hper α).isOpen_U)
+      (fun x _ => Set.mem_iUnion.mpr ⟨x, (hper x).mem_U_self⟩)
+      (fun α : M => (hper α).T) (fun α => (hper α).T_pos)
+  refine ⟨ε, hε, S, ?_, hεle⟩
+  exact Set.eq_univ_of_univ_subset hS
 
 omit [FiniteDimensional ℝ E] [IsManifold I ∞ M] [BoundarylessManifold I M] [T2Space M]
     [SigmaCompactSpace M] in

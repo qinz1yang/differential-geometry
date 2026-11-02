@@ -1,6 +1,12 @@
 import Mathlib.Geometry.Manifold.Immersion
 import Mathlib.Geometry.Manifold.LocalDiffeomorph
+import DifferentialGeometry.Topology.Manifold.SmoothEmbeddingComposition
+import DifferentialGeometry.Topology.Manifold.LocalDiffeomorphImmersion
+import DifferentialGeometry.Topology.Embedding.Factor
+import DifferentialGeometry.Topology.Embedding.Graph
+import DifferentialGeometry.Topology.Manifold.AddCircle
 
+open Set
 open scoped ContDiff Topology
 
 namespace Manifold
@@ -173,5 +179,98 @@ theorem IsImmersion.isLocalDiffeomorphOn_comp_of_ne_zero
     J'.toHomeomorph.apply_symm_apply (L (J y))
   exact isImmersionAtOfComplement_isLocalDiffeomorphAt_comp L (modelDiffeomorph L)
     hmodel (hf.isImmersionOfComplement_complement x) hx
+
+
+theorem IsImmersionAt.of_comp_isLocalDiffeomorphAt
+    {E F G : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
+    [NormedAddCommGroup F] [NormedSpace ℝ F]
+    [NormedAddCommGroup G] [NormedSpace ℝ G]
+    [FiniteDimensional ℝ E] [FiniteDimensional ℝ F] [FiniteDimensional ℝ G]
+    {H H' H'' : Type*} [TopologicalSpace H] [TopologicalSpace H']
+    [TopologicalSpace H'']
+    {I : ModelWithCorners ℝ E H} {J : ModelWithCorners ℝ F H'}
+    {K : ModelWithCorners ℝ G H''}
+    [I.Boundaryless] [J.Boundaryless] [K.Boundaryless]
+    {N P M : Type*} [TopologicalSpace N] [ChartedSpace H N] [IsManifold I ∞ N]
+    [TopologicalSpace P] [ChartedSpace H' P] [IsManifold J ∞ P]
+    [TopologicalSpace M] [ChartedSpace H'' M] [IsManifold K ∞ M]
+    {f : N → P} {g : P → M} {x : N}
+    (hf : IsLocalDiffeomorphAt I J ∞ f x)
+    (hgf : IsImmersionAt I K ∞ (g ∘ f) x) :
+    IsImmersionAt J K ∞ g (f x) := by
+  have hloc : IsLocalDiffeomorphAt J I ∞ hf.localInverse (f x) :=
+    hf.localInverse_isLocalDiffeomorphAt
+  have hlocImm : IsImmersionAt J I ∞ hf.localInverse (f x) :=
+    DifferentialGeometry.Topology.Manifold.isImmersionAt_of_isLocalDiffeomorphAt hloc
+  let C := hgf.complement
+  let C' := hlocImm.complement
+  have hgfC : IsImmersionAtOfComplement C I K ∞ (g ∘ f) x :=
+    hgf.isImmersionAtOfComplement_complement
+  have hlocC : IsImmersionAtOfComplement C' J I ∞ hf.localInverse (f x) :=
+    hlocImm.isImmersionAtOfComplement_complement
+  haveI : FiniteDimensional ℝ C :=
+    FiniteDimensional.of_injective
+      ((hgfC.equiv : (E × C) ≃L[ℝ] G).toLinearEquiv.toLinearMap.comp (LinearMap.inr ℝ E C))
+      (hgfC.equiv.injective.comp LinearMap.inr_injective)
+  haveI : FiniteDimensional ℝ C' :=
+    FiniteDimensional.of_injective
+      ((hlocC.equiv : (F × C') ≃L[ℝ] E).toLinearEquiv.toLinearMap.comp (LinearMap.inr ℝ F C'))
+      (hlocC.equiv.injective.comp LinearMap.inr_injective)
+  haveI : CompleteSpace E := FiniteDimensional.complete ℝ E
+  haveI : CompleteSpace F := FiniteDimensional.complete ℝ F
+  haveI : CompleteSpace G := FiniteDimensional.complete ℝ G
+  haveI : CompleteSpace C := FiniteDimensional.complete ℝ C
+  haveI : CompleteSpace C' := FiniteDimensional.complete ℝ C'
+  have hxinv : hf.localInverse (f x) = x :=
+    hf.localInverse_left_inv hf.localInverse_mem_target
+  have hgfC' : IsImmersionAtOfComplement C I K ∞ (g ∘ f) (hf.localInverse (f x)) := by
+    simpa only [hxinv] using hgfC
+  have hcomp : IsImmersionAtOfComplement (C' × C) J K ∞
+      ((g ∘ f) ∘ hf.localInverse) (f x) :=
+    IsImmersionAtOfComplement.comp hlocC hgfC' (by simp)
+  have hcomp' : IsImmersionAt J K ∞ ((g ∘ f) ∘ hf.localInverse) (f x) :=
+    hcomp.isImmersionAt
+  refine hcomp'.congr_of_eventuallyEq ?_
+  filter_upwards [hf.localInverse_eventuallyEq_right] with y hy
+  exact congrArg g hy
+
+
+theorem exists_isOpen_slice_preimage_range
+    {M : Type*} [NormedAddCommGroup M] [NormedSpace ℝ M] [FiniteDimensional ℝ M]
+    {γ : AddCircle (1 : ℝ) → M}
+    (hγ : IsSmoothEmbedding 𝓘(ℝ, ℝ) 𝓘(ℝ, M) ∞ γ)
+    {B : (ℝ × ℝ) ≃ₘ[ℝ] M} {U : Set ℝ} (hU : IsOpen U) (a : ℝ)
+    (hedge : (fun u => B (a, u)) '' U ⊆ Set.range γ) :
+    ∃ V : Set (ℝ × ℝ), IsOpen V ∧ {a} ×ˢ U ⊆ V ∧ V ⊆ Set.univ ×ˢ U ∧
+      ∀ z ∈ V, B z ∈ Set.range γ ↔ z.1 = a := by
+  let O : TopologicalSpace.Opens ℝ := ⟨U, hU⟩
+  let f : O → M := fun u => B (a, u)
+  let A : (ℝ × ℝ) ≃ₘ[ℝ] (ℝ × ℝ) :=
+    (ContinuousLinearEquiv.prodComm ℝ ℝ ℝ).toDiffeomorph
+  have hf₀ := ((IsSmoothEmbedding.of_opens (I := 𝓘(ℝ, ℝ)) (n := ∞) O).graph
+    (contDiff_const : ContDiff ℝ ∞ (fun _ : ℝ => a))).diffeomorph_comp A
+  have hf : IsImmersion 𝓘(ℝ, ℝ) 𝓘(ℝ, M) ∞ f :=
+    hf₀.isImmersion.isLocalDiffeomorphOn_comp_of_ne_zero
+      (fun x => B.isLocalDiffeomorph x) (by simp)
+  have hfsub : Set.range f ⊆ Set.range γ := by
+    rintro y ⟨u, rfl⟩
+    exact hedge ⟨u, u.property, rfl⟩
+  have ho := hf.isOpen_preimage_range_of_range_subset hγ (by simp) rfl hfsub
+  obtain ⟨W, hW, hWeq⟩ := hγ.isEmbedding.isInducing.image_eq_isOpen_inter_range ho
+  rw [image_preimage_eq_inter_range, inter_eq_left.mpr hfsub] at hWeq
+  have hWf : Set.range f ⊆ W := hWeq ▸ inter_subset_left
+  refine ⟨B ⁻¹' W ∩ (Set.univ ×ˢ U), (hW.preimage B.continuous).inter
+    (isOpen_univ.prod hU), ?_, inter_subset_right, ?_⟩
+  · rintro ⟨x, u⟩ ⟨rfl, hu⟩
+    exact ⟨hWf ⟨⟨u, hu⟩, rfl⟩, mem_univ _, hu⟩
+  · intro z hz
+    constructor
+    · intro hzg
+      have hzf : B z ∈ Set.range f := hWeq.symm ▸ ⟨hz.1, hzg⟩
+      obtain ⟨u, hu⟩ := hzf
+      exact (congrArg Prod.fst (B.injective hu)).symm
+    · intro hza
+      exact hedge ⟨z.2, hz.2.2, by rw [← hza]⟩
+
 
 end Manifold

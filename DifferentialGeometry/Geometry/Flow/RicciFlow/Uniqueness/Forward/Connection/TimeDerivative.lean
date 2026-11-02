@@ -18,6 +18,7 @@ import DifferentialGeometry.Geometry.Curvature.DifferenceFields
 import DifferentialGeometry.Geometry.Metric.TensorInner.Tensor0S.Algebra.MetricDifference
 import DifferentialGeometry.Geometry.Operator.Hessian.TraceFormula
 import DifferentialGeometry.Geometry.TensorField.OutputLowering
+import DifferentialGeometry.Geometry.Metric.Family.DualityDerivative
 
 set_option autoImplicit false
 
@@ -106,78 +107,51 @@ theorem connectionDifferenceLow_hasDerivAt
   set b : Module.Basis
       (Fin (Module.finrank Real (TangentSpace I x))) Real (TangentSpace I x) :=
     Module.finBasis Real (TangentSpace I x) with hb
-  set F : Real → TangentSpace I x := fun r =>
+  let F : Real → TangentSpace I x := fun r =>
     CovariantDerivative.difference (metricCov (I := I) (g₁ r))
-      (metricCov (I := I) (g₂ r)) x (v 1) (v 0) with hF
-  set Fdot : TangentSpace I x := (Adot x (v 1)) (v 0) with hFdot
-  have hFderiv : HasDerivAt F Fdot t := hA (v 0) (v 1)
-  have hcomp : ∀ k, HasDerivAt (fun r : Real => b.repr (F r) k) (b.repr Fdot k) t := by
-    intro k
-    have hL : HasDerivAt (fun r : Real =>
-        (LinearMap.toContinuousLinearMap (b.coord k)) (F r))
-        ((LinearMap.toContinuousLinearMap (b.coord k)) Fdot) t :=
-      (LinearMap.toContinuousLinearMap (b.coord k)).hasFDerivAt.comp_hasDerivAt t hFderiv
-    simpa using hL
-  have hmet : ∀ k, HasDerivAt
-      (fun r : Real => (g₁ r).inner x (b k) (v 2))
-      ((-2 : Real) * metricRicciAt (I := I) (g₁ t) x
-        (fun a : Fin 2 => if a = 0 then b k else v 2)) t := fun k => hPDE₁ (b k) (v 2)
-  have hsum : ∀ r : Real,
-      Tensor0SSpace.eval (connectionDifferenceLowAt (I := I) (g₁ r) (g₂ r) x) v =
-        ∑ k, b.repr (F r) k * (g₁ r).inner x (b k) (v 2) := by
-    intro r
-    rw [connectionDifferenceLowAt_apply]
-    have h1 : (g₁ r).inner x (F r) (v 2) =
-        metricTensorField (I := I) (g₁ r) x
-          (fun a : Fin 2 => if a = 0 then F r else v 2) := by
-      rw [metricTensorField_apply]; simp
-    have h2 : ∀ k : Fin (Module.finrank Real (TangentSpace I x)),
-        metricTensorField (I := I) (g₁ r) x
-            (fun a : Fin 2 => if a = 0 then b k else v 2) =
-          (g₁ r).inner x (b k) (v 2) := by
-      intro k; rw [metricTensorField_apply]; simp
-    rw [show
-        (g₁ r).inner x
-            (CovariantDerivative.difference (metricCov (I := I) (g₁ r))
-              (metricCov (I := I) (g₂ r)) x (v 1) (v 0)) (v 2) =
-          (g₁ r).inner x (F r) (v 2) from rfl,
-      h1, tensor02_expand (I := I) (metricTensorField (I := I) (g₁ r) x) b (F r) (v 2)]
-    exact Finset.sum_congr rfl fun k _ => by rw [h2 k]
-  have hderiv : HasDerivAt (fun r : Real => ∑ k, b.repr (F r) k * (g₁ r).inner x (b k) (v 2))
-      (∑ k, (b.repr Fdot k * (g₁ t).inner x (b k) (v 2) +
-        b.repr (F t) k * ((-2 : Real) * metricRicciAt (I := I) (g₁ t) x
-          (fun a : Fin 2 => if a = 0 then b k else v 2)))) t :=
-    HasDerivAt.fun_sum fun k _ => (hcomp k).mul (hmet k)
-  have hval :
-      (∑ k, (b.repr Fdot k * (g₁ t).inner x (b k) (v 2) +
-        b.repr (F t) k * ((-2 : Real) * metricRicciAt (I := I) (g₁ t) x
-          (fun a : Fin 2 => if a = 0 then b k else v 2)))) =
-        Tensor0SSpace.eval (connectionDifferenceDot (I := I) g₁ g₂ Adot t x) v := by
-    rw [Finset.sum_add_distrib, connectionDifferenceDot_apply]
-    have hg : (∑ k, b.repr Fdot k * (g₁ t).inner x (b k) (v 2)) =
-        (g₁ t).inner x Fdot (v 2) := by
-      have h1 : ∀ k : Fin (Module.finrank Real (TangentSpace I x)),
-          (g₁ t).inner x (b k) (v 2) =
-            metricTensorField (I := I) (g₁ t) x
-              (fun a : Fin 2 => if a = 0 then b k else v 2) := by
-        intro k; rw [metricTensorField_apply]; simp
-      have h2 : (g₁ t).inner x Fdot (v 2) =
-          metricTensorField (I := I) (g₁ t) x
-            (fun a : Fin 2 => if a = 0 then Fdot else v 2) := by
-        rw [metricTensorField_apply]; simp
-      rw [h2, tensor02_expand (I := I) (metricTensorField (I := I) (g₁ t) x) b Fdot (v 2)]
-      exact Finset.sum_congr rfl fun k _ => by rw [h1 k]
-    have hr : (∑ k, b.repr (F t) k * ((-2 : Real) * metricRicciAt (I := I) (g₁ t) x
-          (fun a : Fin 2 => if a = 0 then b k else v 2))) =
+      (metricCov (I := I) (g₂ r)) x (v 1) (v 0)
+  let Fdot : TangentSpace I x := (Adot x (v 1)) (v 0)
+  have hF : HasDerivAt F Fdot t := hA (v 0) (v 1)
+  let h : TangentSpace I x →L[Real] TangentSpace I x →L[Real] Real :=
+    (-2 : Real) • DifferentialGeometry.PDE.RicciFlow.tensor0SCurryTwo
+      (metricRicciAt (I := I) (g₁ t) x)
+  have hPDE' : ∀ X Y : TangentSpace I x,
+      HasDerivAt (fun r : Real => (g₁ r).inner x X Y) (h X Y) t := by
+    intro X Y
+    have hh : h X Y =
         (-2 : Real) * metricRicciAt (I := I) (g₁ t) x
-          (fun a : Fin 2 => if a = 0 then F t else v 2) := by
-      rw [tensor02_expand (I := I) (metricRicciAt (I := I) (g₁ t) x) b (F t) (v 2),
-        Finset.mul_sum]
-      exact Finset.sum_congr rfl fun k _ => by ring
-    rw [hg, hr]
-    ring
-  have := hderiv.congr_deriv hval
-  simpa only [hsum] using this
+          (fun a : Fin 2 => if a = 0 then X else Y) := by
+      simp only [h, smul_apply, smul_eq_mul,
+        DifferentialGeometry.PDE.RicciFlow.tensor0SCurryTwo_apply]
+    rw [hh]
+    exact hPDE₁ X Y
+  have hAderiv : HasDerivAt F Fdot t := by
+    have hlow : ∀ l : Fin (Module.finrank Real (TangentSpace I x)),
+        HasDerivAt (fun r : Real => (g₁ r).inner x (F r) (b l))
+          (h (F t) (b l) + (g₁ t).inner x Fdot (b l)) t :=
+      fun l => DifferentialGeometry.PDE.RicciFlow.hasDerivAt_inner_of_hasDerivAt
+        (I := I) g₁ b F Fdot h hPDE' hF (b l)
+    have hgen := DifferentialGeometry.PDE.RicciFlow.hasDerivAt_of_inner_basis_hasDerivAt
+      (I := I) g₁ b F
+      (fun l => h (F t) (b l) + (g₁ t).inner x Fdot (b l)) h hPDE' hlow
+    have hcoef : (fun l => h (F t) (b l) + (g₁ t).inner x Fdot (b l) -
+        h (F t) (b l)) = fun l => (g₁ t).inner x Fdot (b l) := by
+      funext l
+      ring
+    rw [hcoef, DifferentialGeometry.TensorMetric.raiseAt_lower] at hgen
+    exact hgen
+  have hpair := DifferentialGeometry.PDE.RicciFlow.hasDerivAt_inner_of_hasDerivAt
+    (I := I) g₁ b F Fdot h hPDE' hAderiv (v 2)
+  have hfun : (fun r : Real =>
+        Tensor0SSpace.eval (connectionDifferenceLowAt (I := I) (g₁ r) (g₂ r) x) v) =
+      fun r : Real => (g₁ r).inner x (F r) (v 2) := by
+    funext r
+    rw [connectionDifferenceLowAt_apply]
+  rw [hfun]
+  convert hpair using 1
+  rw [connectionDifferenceDot_apply]
+  simp only [h, smul_apply, smul_eq_mul,
+    DifferentialGeometry.PDE.RicciFlow.tensor0SCurryTwo_apply, F, Fdot]
 
 end
 
@@ -263,20 +237,14 @@ theorem connectionDifferenceVec_hasDerivAt [Finite Idx]
         (fun r : Real =>
           CovariantDerivative.difference (metricCov (I := I) (g₁ r))
             (metricCov (I := I) (g₂ r)) x (b j) (b i))
-        ((Adot x (b j)) (b i)) t := by
-    intro i j
-    have hsum : ∀ r : Real,
-        CovariantDerivative.difference (metricCov (I := I) (g₁ r))
-            (metricCov (I := I) (g₂ r)) x (b j) (b i) =
-          ∑ k, b.repr (CovariantDerivative.difference (metricCov (I := I) (g₁ r))
-            (metricCov (I := I) (g₂ r)) x (b j) (b i)) k • b k := fun r =>
-      (b.sum_repr _).symm
-    have htgt : ((Adot x (b j)) (b i)) =
-        ∑ k, b.repr ((Adot x (b j)) (b i)) k • b k := (b.sum_repr _).symm
-    rw [htgt]
-    have := HasDerivAt.fun_sum (u := (Finset.univ : Finset Idx))
-      (fun k (_ : k ∈ (Finset.univ : Finset Idx)) => (hbasis i j k).smul_const (b k))
-    simpa only [← hsum] using this
+        ((Adot x (b j)) (b i)) t :=
+    fun i j => by
+      simpa only [Module.Basis.sum_repr] using
+        DifferentialGeometry.PDE.RicciFlow.hasDerivAt_of_basis_repr_hasDerivAt
+          (I := I) b
+          (fun r => CovariantDerivative.difference (metricCov (I := I) (g₁ r))
+            (metricCov (I := I) (g₂ r)) x (b j) (b i))
+          (fun k => b.repr ((Adot x (b j)) (b i)) k) (hbasis i j)
   have hexp : ∀ r : Real,
       CovariantDerivative.difference (metricCov (I := I) (g₁ r))
           (metricCov (I := I) (g₂ r)) x Y X =

@@ -1,5 +1,6 @@
 import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.ElementarizeWiringPieces
 import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.MobiusBlockPresentation
+import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.Topology.Manifold.SmoothEmbeddingBoundary
 
 set_option autoImplicit false
 
@@ -106,14 +107,8 @@ theorem isBoundaryPoint_of_core_level {B : CompactSurface.{u}} {D : BaseMorseDat
     [IsManifold (SurfaceModel.model k) ∞ X] {g : X → D.core.Carrier}
     (hg : Manifold.IsSmoothEmbedding (SurfaceModel.model k) (SurfaceModel.model D.core.kind) ∞ g)
     {x : X} (hx : D.f (g x).val = D.level 0) : (SurfaceModel.model k).IsBoundaryPoint x := by
-  rw [ModelWithCorners.isBoundaryPoint_iff_not_isInteriorPoint]
-  intro hint
-  have hb := DifferentialGeometry.Topology.Manifold.bijective_mfderiv_of_isImmersionAt _ _
-    g x (hg.isImmersion.isImmersionAt x) (by simp)
-  have hloc := isLocalDiffeomorphAt_of_isInteriorPoint_of_bijective hg.contMDiff hint hb
-  have hi := (hloc.isInteriorPoint_iff (by simp)).mp hint
-  exact ((SurfaceModel.model D.core.kind).isInteriorPoint_iff_not_isBoundaryPoint _).mp hi
-    ((D.core_isBoundaryPoint_iff _).mpr hx)
+  exact Manifold.IsSmoothEmbedding.isBoundaryPoint_of_mem_boundary (by simp) hg
+    ((D.core_isBoundaryPoint_iff (g x)).mpr hx)
 
 structure MobiusCore {B : CompactSurface.{u}} (D : BaseMorseData B) where
   pieces : CorePieces D

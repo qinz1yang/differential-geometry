@@ -2,6 +2,7 @@ import DifferentialGeometry.Geometry.Collapse.BoundaryCollar.CollarSplittingComp
 import DifferentialGeometry.Geometry.Fibration.RawAlignmentZeroApplications
 import DifferentialGeometry.Geometry.Fibration.ZeroConstantComparison
 import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryAffineHeightWitness
+import DifferentialGeometry.Geometry.Comparison.MeanValue
 
 set_option autoImplicit false
 
@@ -48,50 +49,8 @@ theorem abs_sub_le_of_mvfderiv_le_ball (g : SmoothRiemannianMetric 𝓘(ℝ, E3)
       |mvfderiv 𝓘(ℝ, E3) f z v| ≤ M * Real.sqrt (g.inner z v v))
     {x : X} (hx : x ∈ ball p r) :
     |f x - f p| ≤ M * dist p x := by
-  let _ : RiemannianBundle (fun y : X => TangentSpace 𝓘(ℝ, E3) y) := ⟨g.toRiemannianMetric⟩
-  letI : ∀ y : X, NormedAddCommGroup (TangentSpace 𝓘(ℝ, E3) y) := fun y => inferInstance
-  letI : ∀ y : X, ENorm (TangentSpace 𝓘(ℝ, E3) y) := fun y => inferInstance
-  have hriem : ∀ a b : X, Manifold.riemannianEDist 𝓘(ℝ, E3) a b = ENNReal.ofReal (dist a b) :=
-    hmetric
-  have hxr : dist p x < r := by rw [dist_comm]; exact mem_ball.mp hx
-  refine le_of_forall_pos_lt_add fun τ hτ => ?_
-  set τ' : ℝ := min (τ / (2 * M)) (r - dist p x) with hτ'
-  have hτ'0 : 0 < τ' := lt_min (div_pos hτ (mul_pos two_pos hM)) (sub_pos.mpr hxr)
-  have hτ'2 : τ' ≤ r - dist p x := min_le_right _ _
-  have hlt : Manifold.riemannianEDist 𝓘(ℝ, E3) p x < ENNReal.ofReal (dist p x + τ') := by
-    rw [hriem]
-    exact (ENNReal.ofReal_lt_ofReal_iff (add_pos_of_nonneg_of_pos dist_nonneg hτ'0)).mpr
-      (lt_add_of_pos_right _ hτ'0)
-  obtain ⟨γ, hγ0, hγ1, hγ, hlen⟩ :=
-    Manifold.exists_lt_of_riemannianEDist_lt (I := 𝓘(ℝ, E3)) hlt
-  have hin : ∀ t ∈ Icc (0 : ℝ) 1, γ t ∈ ball p r := by
-    intro t ht
-    have h1 := Manifold.riemannianEDist_le_pathELength (I := 𝓘(ℝ, E3))
-      (hγ.mono (Icc_subset_Icc le_rfl ht.2)) hγ0 rfl ht.1
-    have h2 : Manifold.pathELength 𝓘(ℝ, E3) γ 0 t ≤ Manifold.pathELength 𝓘(ℝ, E3) γ 0 1 :=
-      Manifold.pathELength_mono (I := 𝓘(ℝ, E3)) le_rfl ht.2
-    have h3 : Manifold.riemannianEDist 𝓘(ℝ, E3) p (γ t) < ENNReal.ofReal r :=
-      (h1.trans h2).trans_lt
-        (hlen.trans_le (ENNReal.ofReal_le_ofReal (by linarith only [hτ'2])))
-    rw [hriem] at h3
-    rw [mem_ball, dist_comm]
-    exact (ENNReal.ofReal_lt_ofReal_iff_of_nonneg dist_nonneg).mp h3
-  have hcurve := ofReal_abs_sub_le_mul_pathELength (I := 𝓘(ℝ, E3)) g hγ (f := f)
-    (fun t ht => hf _ (hin t ht)) hM
-    (fun t ht v => hb _ (hin t (Ioo_subset_Icc_self ht)) v)
-  have hfin := hcurve.trans (mul_le_mul' le_rfl hlen.le)
-  rw [← ENNReal.ofReal_mul hM.le] at hfin
-  have hreal := (ENNReal.ofReal_le_ofReal_iff
-    (mul_nonneg hM.le (add_nonneg dist_nonneg hτ'0.le))).mp hfin
-  rw [hγ0, hγ1] at hreal
-  rw [mul_add] at hreal
-  have hτ2 : M * τ' ≤ τ / 2 := by
-    have h1 : τ' ≤ τ / (2 * M) := min_le_left _ _
-    calc M * τ' ≤ M * (τ / (2 * M)) := mul_le_mul_of_nonneg_left h1 hM.le
-      _ = τ / 2 := by field_simp
-  have hfin2 : |f x - f p| ≤ M * dist p x + τ / 2 :=
-    hreal.trans (add_le_add_right hτ2 (M * dist p x))
-  linarith only [hfin2, hτ]
+  exact DifferentialGeometry.Geometry.Comparison.abs_sub_le_of_mvfderiv_le_ball
+    (I := 𝓘(ℝ, E3)) g hmetric hM hf hb hx
 
 omit [CompactSpace X] [IsManifold 𝓘(ℝ, E3) ∞ X] in
 theorem mvfderiv_edgeRef_one {f₀ f₁ : X → ℝ} {y : X}

@@ -2,6 +2,7 @@ import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.StandardSolution.Co
 import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.StandardSolution.StandardUniformExistence
 import DifferentialGeometry.Geometry.Metric.InjectivityRadius
 import DifferentialGeometry.Geometry.Metric.SolutionBasic
+import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.StandardSolution.CompleteNoncollapseScope
 
 set_option autoImplicit false
 
@@ -57,63 +58,81 @@ theorem standard_uniform_parabolic_noncollapse :
     (Classical.choose_spec
       DifferentialGeometry.RicciFlow.StandardCap.exists_pos_le_intrinsicInjectivityRadius).1
   refine ⟨standard_solution_nonempty, standardParabolicNoncollapseCoeff_pos, ?_⟩
-  intro S time htimeOne B _hradius hslab hRm
+  intro S time htimeOne B hradius hslab hRm
   have htime := (mem_lifetimeInterval_carrier S.lifetime S.lifetime_pos (time : ℝ)).mp
     time.property
-  have hnonneg : (lifetimeInterval S.lifetime S.lifetime_pos).carrier ⊆ Ici (0 : ℝ) := by
+  obtain ⟨T, htimeT, hT1, hTpos, hTlife⟩ :
+      ∃ T : ℝ, (time : ℝ) < T ∧ T ≤ 1 ∧ 0 < T ∧ ENNReal.ofReal T < S.lifetime := by
+    obtain ⟨r, _hr0, htr, hrl⟩ := ENNReal.lt_iff_exists_real_btwn.mp htime.2
+    have htr' : (time : ℝ) < r :=
+      (ENNReal.ofReal_lt_ofReal_iff_of_nonneg htime.1).mp htr
+    refine ⟨min r 1, lt_min htr' htimeOne, min_le_right _ _, ?_, ?_⟩
+    · exact lt_of_le_of_lt htime.1 (lt_min htr' htimeOne)
+    · exact (ENNReal.ofReal_le_ofReal (min_le_left _ _)).trans_lt hrl
+  let D := lifetimeInterval (ENNReal.ofReal T) (ENNReal.ofReal_pos.mpr hTpos)
+  let S' := S.toSolutionOn.timeRestrict D
+  have hS' : IsSolutionOn S' :=
+    (isSolutionOn_lifetime_restrict (T := ENNReal.ofReal T) (T' := S.lifetime)
+      (ENNReal.ofReal_pos.mpr hTpos) S.lifetime_pos hTlife.le
+      S.toSolutionOn S.isSolutionOn).1
+  have hcompleteT : ∀ t ∈ Ico (0 : ℝ) T,
+      RiemannianMetricComplete (S'.base.metric t) := by
     intro t ht
-    exact ((mem_lifetimeInterval_carrier S.lifetime S.lifetime_pos t).mp ht).1
-  have hleft : 0 ≤ (time : ℝ) - B.radius ^ 2 :=
-    hnonneg (hslab ⟨le_rfl, sub_le_self _ (sq_nonneg _)⟩)
-  have htimePos : 0 < (time : ℝ) := by
-    have hr2 : 0 < B.radius ^ 2 := sq_pos_of_pos B.radius_pos
-    linarith only [hleft, hr2]
-  have hfull : Icc (0 : ℝ) (time : ℝ) ⊆ S.domain :=
-    (Icc_subset_lifetimeInterval_iff S.lifetime S.lifetime_pos (time : ℝ) htime.1).mpr htime.2
-  have hregular : Ioc (0 : ℝ) (time : ℝ) ⊆
-      (lifetimeInterval S.lifetime S.lifetime_pos).regular := by
-    intro t ht
-    exact (mem_lifetimeInterval_regular S.lifetime S.lifetime_pos t).mpr
-      ⟨ht.1, (ENNReal.ofReal_le_ofReal ht.2).trans_lt htime.2⟩
-  have hcomplete : ∀ t ∈ Icc (0 : ℝ) (time : ℝ),
-      RiemannianMetricComplete (I := 𝓡 3) (S.toSolutionOn.base.metric t) :=
-    fun t ht ↦ S.complete t (hfull ht)
-  obtain ⟨Q, _hQ, hbound⟩ := S.curvature_bound (time : ℝ) htime.1 htime.2
-  have hbounded : ∃ Q' : ℝ, ∀ t ∈ Icc (0 : ℝ) (time : ℝ), ∀ z : E3,
-      normSq0S (I := 𝓡 3) (S.toSolutionOn.base.metric t) z 4
-        (S.toSolutionOn.base.rm04 t z) ≤ Q' :=
-    ⟨Q ^ 2, fun t ht z ↦ (Real.sqrt_le_iff.mp (hbound t ht z)).2⟩
-  have hinit : ∀ z : E3, Real.sqrt (normSq0S (I := 𝓡 3)
-      (S.toSolutionOn.base.metric 0) z 4 (S.toSolutionOn.base.rm04 0 z)) ≤
-        parabolicCapCurvatureBound := by
+    have htlife : ENNReal.ofReal t < S.lifetime :=
+      ((ENNReal.ofReal_lt_ofReal_iff_of_nonneg ht.1).mpr ht.2).trans hTlife
+    exact S.complete t
+      ((mem_lifetimeInterval_carrier S.lifetime S.lifetime_pos t).mpr ⟨ht.1, htlife⟩)
+  have hboundedT : ∀ b ∈ Ico (0 : ℝ) T, ∃ Q : ℝ,
+      ∀ t ∈ Icc (0 : ℝ) b, ∀ z : E3,
+        Real.sqrt (FlowMetricBall.rmNormSq S' t z) ≤ Q := by
+    obtain ⟨Q, _hQ, hbound⟩ := S.curvature_bound T hTpos.le hTlife
+    intro b hb
+    exact ⟨Q, fun t ht z => hbound t ⟨ht.1, ht.2.trans hb.2.le⟩ z⟩
+  have hinitT : ∀ z : E3,
+      Real.sqrt (FlowMetricBall.rmNormSq S' 0 z) ≤ parabolicCapCurvatureBound := by
     intro z
     change Real.sqrt (normSq0S (S.metric 0) z 4 (metricRm04 (S.metric 0) z)) ≤ _
     rw [S.initial]
     exact (Classical.choose_spec
       (DifferentialGeometry.RicciFlow.StandardCap.exists_pos_bound_iterCov_metricRm04 0)).2 z
-  have hInj : ∀ p : E3, ENNReal.ofReal parabolicCapInjectivityBound ≤
-      intrinsicInjectivityRadiusOf (S.toSolutionOn.base.metric 0)
-        (hcomplete 0 ⟨le_rfl, htimePos.le⟩) p := by
+  have hInjT : ∀ p : E3, ENNReal.ofReal parabolicCapInjectivityBound ≤
+      intrinsicInjectivityRadiusOf (S'.base.metric 0)
+        (hcompleteT 0 ⟨le_rfl, hTpos⟩) p := by
     intro p
-    simpa only [parabolicCapInjectivityBound, intrinsicInjectivityRadiusOf_model_eq,
+    simpa only [S', D, SolutionOn.timeRestrict_base, parabolicCapInjectivityBound,
+      intrinsicInjectivityRadiusOf_model_eq,
       PartialStandardSolution.toSolutionOn_metric, S.initial] using
         (Classical.choose_spec
           DifferentialGeometry.RicciFlow.StandardCap.exists_pos_le_intrinsicInjectivityRadius).2 p
-  have hRmSq : ∀ t ∈ Icc ((time : ℝ) - B.radius ^ 2) (time : ℝ), ∀ z ∈ B.set,
-      B.radius ^ 4 * FlowMetricBall.rmNormSq S.toSolutionOn t z ≤ 1 := by
+  have hfixed := complete_bounded_geometry_noncollapsed_belowScale
+    (E := E3) (F := E3) (M := E3) 1 1 parabolicCapCurvatureBound
+    parabolicCapInjectivityBound zero_lt_one zero_lt_one hK hc T hTpos hT1
+    S' hS' hcompleteT hboundedT hinitT hInjT
+  let timeD : RealTimeInterval.FlowTime D :=
+    ⟨(time : ℝ), (mem_lifetimeInterval_carrier (ENNReal.ofReal T)
+      (ENNReal.ofReal_pos.mpr hTpos) (time : ℝ)).mpr
+        ⟨htime.1, (ENNReal.ofReal_lt_ofReal_iff_of_nonneg htime.1).mpr htimeT⟩⟩
+  let B' : FlowMetricBall S' timeD := ⟨B.center, B.radius, B.radius_pos⟩
+  have hslabD : Icc ((time : ℝ) - B.radius ^ 2) (time : ℝ) ⊆ D.carrier := by
+    intro t ht
+    have htS : t ∈ S.domain := hslab ht
+    have ht0 : 0 ≤ t :=
+      ((mem_lifetimeInterval_carrier S.lifetime S.lifetime_pos t).mp htS).1
+    have htT : t < T := lt_of_le_of_lt ht.2 htimeT
+    exact (mem_lifetimeInterval_carrier (ENNReal.ofReal T)
+      (ENNReal.ofReal_pos.mpr hTpos) t).mpr
+        ⟨ht0, (ENNReal.ofReal_lt_ofReal_iff_of_nonneg ht0).mpr htT⟩
+  have hRmD : ∀ t ∈ Icc ((time : ℝ) - B.radius ^ 2) (time : ℝ), ∀ z ∈ B'.set,
+      Real.sqrt (FlowMetricBall.rmNormSq S' t z) ≤ (B.radius ^ 2)⁻¹ := by
     intro t ht z hz
-    have hsquare := (Real.sqrt_le_iff.mp (hRm t ht z hz)).2
-    calc
-      _ ≤ B.radius ^ 4 * ((B.radius ^ 2)⁻¹) ^ 2 :=
-        mul_le_mul_of_nonneg_left hsquare (pow_nonneg B.radius_pos.le _)
-      _ = 1 := by
-        rw [inv_pow, ← div_eq_mul_inv, ← pow_mul]
-        norm_num [B.radius_pos.ne']
-  have h := fixed_terminal_ball_noncollapsed_complete 1
-    parabolicCapCurvatureBound parabolicCapInjectivityBound zero_lt_one hK hc
-    S.toSolutionOn S.isSolutionOn time htimePos htimeOne.le
-    hnonneg hfull hregular hcomplete hbounded hinit hInj B hslab hRmSq
-  simpa only [finrank_euclideanSpace, Fintype.card_fin, standardParabolicNoncollapseCoeff] using h
+    exact hRm t ht z hz
+  have hball := hfixed.2 timeD B' hradius hslabD hRmD
+  change B.IsKappaNoncollapsed
+    (boundedGeometryNoncollapseCoeff (Module.finrank ℝ E3) 1
+      parabolicCapCurvatureBound parabolicCapInjectivityBound) at hball
+  simpa only [standardParabolicNoncollapseCoeff, finrank_euclideanSpace, Fintype.card_fin]
+    using hball
+
 
 end DifferentialGeometry.RicciFlow
 

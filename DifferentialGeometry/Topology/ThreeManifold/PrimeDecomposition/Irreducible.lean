@@ -145,7 +145,7 @@ def SphereBoundsBall {X : Type*} [TopologicalSpace X]
     closedBall (0 : EuclideanSpace ℝ (Fin 3)) 1 ⊆ G.source ∧
       G '' sphere (0 : EuclideanSpace ℝ (Fin 3)) 1 = range e
 
-def IsIrreducible (M : ConnectedClosedOrientedManifold.{u} 3) : Prop :=
+protected def IsIrreducible (M : ConnectedClosedOrientedManifold.{u} 3) : Prop :=
   ∀ e : sphere (0 : EuclideanSpace ℝ (Fin 3)) 1 → M.Carrier,
     Manifold.IsSmoothEmbedding (𝓡 2) (𝓡 3) ∞ e → SphereBoundsBall e
 

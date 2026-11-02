@@ -45,7 +45,7 @@ open DifferentialGeometry.Geometry.Connection
 namespace DifferentialGeometry.Analysis.Sobolev
 
 open Bundle
-open scoped Manifold ContDiff NNReal ENNReal Topology BigOperators
+open scoped _root_.Manifold ContDiff NNReal ENNReal _root_.Topology BigOperators
 
 open DifferentialGeometry.Integral.L2
 open DifferentialGeometry.Analysis.Sobolev.Tensor

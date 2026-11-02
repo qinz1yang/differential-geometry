@@ -1,5 +1,6 @@
 import DifferentialGeometry.Analysis.Parabolic.QuasiLinear.TensorMaximalRegularity.Solution.Space
 import DifferentialGeometry.Analysis.Spectral.Intrinsic.HeatSemigroup.Projection.TimeL2EigenProjection
+import DifferentialGeometry.Analysis.Parabolic.TensorHeatEquation.Invariance
 
 noncomputable section
 
@@ -122,7 +123,7 @@ lemma homModeCoeff_eq_exp_mul_coeff {a T : ℝ}
     ⇑(homModeCoeff (I := I) (M := M) (a := a) (T := T) u₀ i) =ᵐ[timeMeasure T]
       fun t => Real.exp (-(TensorEigenIdx.lambda (I := I) (M := M) i) * t) *
         u₀.coeff i :=
-  coeFn_ofContinuousOn _
+  homModeCoeff_coeFn (I := I) (M := M) (a := a) (T := T) u₀ i
 
 open scoped Classical in
 omit [BoundarylessManifold I M] in
@@ -134,12 +135,12 @@ theorem proj_homModeCoeff {a T : ℝ} (N : ℕ)
       if i ∈ eigenIdxFinset (I := I) (M := M) g N then
         homModeCoeff (I := I) (M := M) (a := a) (T := T) u₀ i else 0 := by
   classical
-  have hL := homModeCoeff_eq_exp_mul_coeff (I := I) (M := M) (a := a) (T := T) g
+  have hL := homModeCoeff_coeFn (I := I) (M := M) (a := a) (T := T)
     (spatialEigenProj (I := I) (M := M) g (a + 2) N u₀) i
   by_cases hi : i ∈ eigenIdxFinset (I := I) (M := M) g N
   · rw [ite_eq_left hi]
     refine MeasureTheory.Lp.ext ?_
-    filter_upwards [hL, homModeCoeff_eq_exp_mul_coeff (I := I) (M := M) (a := a) (T := T) g u₀ i]
+    filter_upwards [hL, homModeCoeff_coeFn (I := I) (M := M) (a := a) (T := T) u₀ i]
       with t h1 h2
     rw [h1, h2, spatialProj_coeff, ite_eq_left hi]
   · rw [ite_eq_right hi]

@@ -1,0 +1,56 @@
+import Mathlib.Analysis.Normed.Operator.Basic
+import Mathlib.LinearAlgebra.Dual.Lemmas
+import Mathlib.LinearAlgebra.FiniteDimensional.Lemmas
+
+set_option autoImplicit false
+
+noncomputable section
+
+open Function
+
+namespace DifferentialGeometry.Analysis
+
+theorem exists_bounded_preimage_of_pairing_bound {V F : Type*} [AddCommGroup V] [Module ℝ V]
+    [FiniteDimensional ℝ V] [NormedAddCommGroup F] [NormedSpace ℝ F] [FiniteDimensional ℝ F]
+    (B : V →ₗ[ℝ] V →ₗ[ℝ] ℝ) (hBpos : ∀ v, v ≠ 0 → 0 < B v v) (P : V →ₗ[ℝ] F)
+    (hP : Surjective P) (N : V → ℝ)
+    (hlow : ∀ v, (∀ k, P k = 0 → B v k = 0) → N v ≤ 2 * ‖P v‖) :
+    ∀ y, ∃ w, P w = y ∧ N w ≤ 2 * ‖y‖ := by
+  let Φ : V →ₗ[ℝ] Module.Dual ℝ (LinearMap.ker P) :=
+    { toFun := fun v => (B v).domRestrict (LinearMap.ker P)
+      map_add' := fun v w => by ext k; simp
+      map_smul' := fun c v => by ext k; simp }
+  set W : Submodule ℝ V := LinearMap.ker Φ with hW
+  have hWmem : ∀ v ∈ W, ∀ k, P k = 0 → B v k = 0 := by
+    intro v hv k hk
+    have h := LinearMap.congr_fun (LinearMap.mem_ker.mp hv) ⟨k, hk⟩
+    simpa [Φ] using h
+  have hinj : Injective (P.domRestrict W) := by
+    rw [← LinearMap.ker_eq_bot, LinearMap.ker_eq_bot']
+    intro v hv
+    have hPv : P v = 0 := hv
+    have hB0 : B (v : V) v = 0 := hWmem v v.2 v hPv
+    by_contra hne
+    have hne' : (v : V) ≠ 0 := fun h => hne (Subtype.ext h)
+    exact absurd hB0 (hBpos v hne').ne'
+  have h1 := Φ.finrank_range_add_finrank_ker
+  have h2 := P.finrank_range_add_finrank_ker
+  have h3 : Module.finrank ℝ (LinearMap.range Φ) ≤ Module.finrank ℝ (LinearMap.ker P) :=
+    (Submodule.finrank_le _).trans (Subspace.dual_finrank_eq).le
+  have hrange : LinearMap.range P = ⊤ := LinearMap.range_eq_top.mpr hP
+  have h4 : Module.finrank ℝ (LinearMap.range P) = Module.finrank ℝ F := by
+    rw [hrange, finrank_top]
+  have hWdim : Module.finrank ℝ F ≤ Module.finrank ℝ W := by
+    change Module.finrank ℝ F ≤ Module.finrank ℝ (LinearMap.ker Φ)
+    omega
+  have hrr : LinearMap.range (P.domRestrict W) = ⊤ := by
+    refine Submodule.eq_top_of_finrank_eq (le_antisymm (Submodule.finrank_le _) ?_)
+    rw [LinearMap.finrank_range_of_inj hinj]
+    exact hWdim
+  intro y
+  obtain ⟨w, hw⟩ := LinearMap.range_eq_top.mp hrr y
+  refine ⟨w, hw, ?_⟩
+  have h := hlow w (hWmem w w.2)
+  rwa [show P w = y from hw] at h
+
+end DifferentialGeometry.Analysis

@@ -1,4 +1,5 @@
 import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Cusp.SurgeryStaticSG
+import DifferentialGeometry.Topology.Manifold.IsotopyExtension
 
 set_option autoImplicit false
 noncomputable section
@@ -13,18 +14,17 @@ section Extend
 variable {X D : Type*}
 
 def isotopyExtend (ι : D → X) (Φ : ℝ → ℝ → D → D) (s t : ℝ) : X → X :=
-  Function.extend ι (fun w => ι (Φ s t w)) id
+  DifferentialGeometry.Topology.Manifold.isotopyExtend ι Φ s t
 
 variable {ι : D → X} {Φ : ℝ → ℝ → D → D}
 
 theorem isotopyExtend_apply (hι : Injective ι) (s t : ℝ) (w : D) :
     isotopyExtend ι Φ s t (ι w) = ι (Φ s t w) :=
-  hι.extend_apply _ _ w
+  DifferentialGeometry.Topology.Manifold.isotopyExtend_apply hι s t w
 
 theorem isotopyExtend_of_not_range (s t : ℝ) {x : X} (hx : x ∉ range ι) :
-    isotopyExtend ι Φ s t x = x := by
-  have h : ¬ ∃ w, ι w = x := fun ⟨w, hw⟩ => hx ⟨w, hw⟩
-  simp only [isotopyExtend, Function.extend_apply' _ _ _ h, id]
+    isotopyExtend ι Φ s t x = x :=
+  DifferentialGeometry.Topology.Manifold.isotopyExtend_of_not_range s t hx
 
 theorem isotopyExtend_of_not_mem_image (hι : Injective ι) {C : Set D}
     (hsupp : ∀ s t y, y ∉ C → Φ s t y = y) (s t : ℝ) {x : X} (hx : x ∉ ι '' C) :

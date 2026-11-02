@@ -312,7 +312,7 @@ structure IsGlueIso : Prop where
 
 variable {A₁ A₂ ψ ψ'}
 
-theorem IsGlueIso.symm (h : IsGlueIso A₁ A₂ ψ ψ') : IsGlueIso A₂ A₁ ψ' ψ :=
+protected theorem IsGlueIso.symm (h : IsGlueIso A₁ A₂ ψ ψ') : IsGlueIso A₂ A₁ ψ' ψ :=
   ⟨h.image₂, h.image₁, h.right, h.left⟩
 
 theorem IsGlueIso.singleton_mem (h : IsGlueIso A₁ A₂ ψ ψ') {v : E} (hv : {v} ∈ A₁.faces) :

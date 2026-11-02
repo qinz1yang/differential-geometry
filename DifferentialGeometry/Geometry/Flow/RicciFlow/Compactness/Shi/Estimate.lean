@@ -4,6 +4,7 @@ import DifferentialGeometry.Geometry.Flow.RicciFlow.Evolution.Curvature.Derivati
 import DifferentialGeometry.Geometry.Flow.RicciFlow.Evolution.Curvature.Derivatives.StarSum.SolutionHeatEquation
 import DifferentialGeometry.Geometry.Curvature.Bounds.Tower
 import DifferentialGeometry.Geometry.Metric.SolutionBasic
+import DifferentialGeometry.Analysis.Parabolic.Bernstein.Truncation
 
 open DifferentialGeometry.RicciFlow
 open DifferentialGeometry.Geometry.Curvature
@@ -208,7 +209,7 @@ theorem movingRmBoundSolution
   have htShiftMem : t - t0 ∈ Set.Icc 0 (psi - t0) :=
     ⟨by linarith [hT0Beta, ht.1], by linarith [ht.2]⟩
   have htShiftPos : 0 < t - t0 := by linarith [hT0Beta, ht.1]
-  have hEstimate := BernsteinTower.estimate_of_heat (I := I)
+  have hEstimate := DifferentialGeometry.Analysis.Parabolic.BernsteinTower.le_towerConst_sq_mul_sq_div_pow (I := I)
     (D := D0) (flowG (I := I) S0)
     (w := nablaKRm04NormSqIntrinsic (I := I) S0)
     (wLap := nablaKNormLap (I := I) S0) towerSolutionConst

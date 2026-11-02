@@ -10,7 +10,7 @@ universe u uE uH
 namespace DifferentialGeometry
 namespace CheegerGromovCompactness
 
-open scoped Manifold ContDiff Topology
+open scoped Manifold ContDiff _root_.Topology
 open Filter
 open DifferentialGeometry.Geometry.Curvature
 

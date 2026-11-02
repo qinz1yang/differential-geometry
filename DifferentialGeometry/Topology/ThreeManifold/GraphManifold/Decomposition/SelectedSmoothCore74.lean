@@ -124,7 +124,7 @@ def solid : SelectedSmoothCore74.{u, v} A → SolidParam74.{u, v} A
   | .puncturedRP3 S _ _ _ _ => S
   | .closed S _ _ _ _ _ => S
 
-def IsClosed : SelectedSmoothCore74.{u, v} A → Prop
+protected def IsClosed : SelectedSmoothCore74.{u, v} A → Prop
   | .closed .. => True
   | _ => False
 
@@ -146,7 +146,7 @@ def model {W : CompactCarrier.{u}} (Q : SelectedSmoothCore74.{u, v} A)
 theorem model_isRight_iff {W : CompactCarrier.{u}} {Q : SelectedSmoothCore74.{u, v} A}
     (Ψ : X ≃ₘ⟮𝓡 3, 𝓡 3⟯ X) (e : X ≃ₘ⟮𝓡 3, W.model⟯ W.Carrier) :
     (Q.model Ψ e).isRight = true ↔ Q.IsClosed := by
-  cases Q <;> simp [model, IsClosed]
+  cases Q <;> simp [model, SelectedSmoothCore74.IsClosed]
 
 theorem model_closed {W : CompactCarrier.{u}} (S : SolidParam74.{u, v} A)
     (Qm : ConnectedClosedOrientedManifold.{u} 3) (metric : SmoothRiemannianMetric (𝓡 3) Qm.Carrier)

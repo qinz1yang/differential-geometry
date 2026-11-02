@@ -293,9 +293,16 @@ theorem covariantDeriv_tensor0SModelWithin_one_apply_basis
       fderivWithin 𝕜 α u x (X x) (fun _ : Fin 1 => basis j) -
         ∑ k : Idx, connectionEndomorphismCoeff basis (ΓX x) j k *
           α x (fun _ : Fin 1 => basis k) := by
-  unfold covariantDerivTensor0SModelWithin
-  exact covariantDeriv_tensor0SModelAt_one_apply_basis (𝕜 := 𝕜) (E := E)
-    basis (fderivWithin 𝕜 α u x (X x)) (ΓX x) (α x) j
+  have h := covariantDeriv_tensor0SModelWithin_apply_basis_slots (𝕜 := 𝕜) (E := E)
+    (s := 1) basis X ΓX α u x (fun _ : Fin 1 => j)
+  rw [Fin.sum_univ_one] at h
+  have hfun (k : Idx) : Function.update (fun _ : Fin 1 => basis j) (0 : Fin 1) (basis k) =
+      (fun _ : Fin 1 => basis k) := by
+    funext b
+    fin_cases b
+    simp
+  simp only [hfun] at h
+  simpa using h
 
 omit [CompleteSpace 𝕜] in
 theorem covariantDeriv_tensor0SModelWithin_two_apply_basis
@@ -311,9 +318,26 @@ theorem covariantDeriv_tensor0SModelWithin_two_apply_basis
           A x (fun q : Fin 2 => if q = 0 then basis k else basis l) -
         ∑ k : Idx, connectionEndomorphismCoeff basis (ΓX x) l k *
           A x (fun q : Fin 2 => if q = 0 then basis j else basis k) := by
-  unfold covariantDerivTensor0SModelWithin
-  exact covariantDeriv_tensor0SModelAt_two_apply_basis (𝕜 := 𝕜) (E := E)
-    basis (fderivWithin 𝕜 A u x (X x)) (ΓX x) (A x) j l
+  have h := covariantDeriv_tensor0SModelWithin_apply_basis_slots (𝕜 := 𝕜) (E := E)
+    (s := 2) basis X ΓX A u x (fun q : Fin 2 => if q = 0 then j else l)
+  rw [Fin.sum_univ_two] at h
+  have hslots : (fun a : Fin 2 => basis (if a = 0 then j else l)) =
+      (fun q : Fin 2 => if q = 0 then basis j else basis l) := by
+    funext q
+    by_cases hq : q = 0 <;> simp [hq]
+  rw [hslots] at h
+  have hfun0 (k : Idx) : Function.update (fun q : Fin 2 => if q = 0 then basis j else basis l)
+      (0 : Fin 2) (basis k) = (fun q : Fin 2 => if q = 0 then basis k else basis l) := by
+    funext q
+    fin_cases q <;> simp
+  have hfun1 (k : Idx) : Function.update (fun q : Fin 2 => if q = 0 then basis j else basis l)
+      (1 : Fin 2) (basis k) = (fun q : Fin 2 => if q = 0 then basis j else basis k) := by
+    funext q
+    fin_cases q <;> simp
+  have hone : ((1 : Fin 2) = 0) = False := by decide
+  simp only [hfun0, hfun1, hone, ite_true, ite_false] at h
+  rw [← sub_sub] at h
+  exact h
 
 omit [CompleteSpace 𝕜] in
 theorem covariantDeriv_tensor0SModelWithin_one_apply_basis_clm

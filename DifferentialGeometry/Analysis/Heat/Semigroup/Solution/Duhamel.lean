@@ -1,6 +1,7 @@
 import Mathlib.MeasureTheory.Integral.IntervalIntegral.Basic
 import Mathlib.MeasureTheory.Integral.DominatedConvergence
 import DifferentialGeometry.Analysis.Heat.Semigroup.Defs
+import DifferentialGeometry.Analysis.Parabolic.AbstractSemigroup.Spectral.Duhamel
 
 noncomputable section
 
@@ -20,6 +21,8 @@ variable {M : Type*} [TopologicalSpace M] [ChartedSpace H M] [IsManifold I ∞ M
 open DifferentialGeometry.Integral.Measure
 open DifferentialGeometry.Integral.DivergenceTheorem
 open DifferentialGeometry.Analysis.Laplacian
+open DifferentialGeometry.Analysis.Parabolic
+open DifferentialGeometry.Analysis.Parabolic.QuasiLinear
 
 private local instance : MeasurableSpace E := borel E
 private local instance : BorelSpace E := ⟨rfl⟩
@@ -502,16 +505,34 @@ noncomputable def mildSolution
   heatSemigroup (I := I) (M := M) g t u_0 +
     ∫ s in (0 : ℝ)..t, heatSemigroup (I := I) (M := M) g (t - s) (f s)
 
+private theorem mildSolution_eq_duhamel
+    (g : SmoothRiemannianMetric I M)
+    (u_0 : Lp ℝ 2 (riemannianVolumeMeasure (I := I) (M := M) g))
+    (f : ℝ → Lp ℝ 2 (riemannianVolumeMeasure (I := I) (M := M) g))
+    (t : ℝ) :
+    mildSolution (I := I) (M := M) g u_0 f t =
+      duhamel (abstractSpectralBoundedC0Semigroup
+        (resolventHilbertEigenbasisSigma (I := I) (M := M) g)
+        (fun i => lambda_nonneg (I := I) (M := M) (g := g) i)) u_0 f t := by
+  let b := resolventHilbertEigenbasisSigma (I := I) (M := M) g
+  let hlam : ∀ i, 0 ≤ EigenIdx.lambda (I := I) (M := M) (g := g) i :=
+    fun i => lambda_nonneg (I := I) (M := M) (g := g) i
+  change heatSemigroup (I := I) (M := M) g t u_0 +
+      ∫ s in (0 : ℝ)..t, heatSemigroup (I := I) (M := M) g (t - s) (f s) =
+    duhamel (abstractSpectralBoundedC0Semigroup b hlam) u_0 f t
+  unfold duhamel
+  rfl
+
 @[simp]
 theorem mildSolution_zero
     (g : SmoothRiemannianMetric I M)
     (u_0 : Lp ℝ 2 (riemannianVolumeMeasure (I := I) (M := M) g))
     (f : ℝ → Lp ℝ 2 (riemannianVolumeMeasure (I := I) (M := M) g)) :
     mildSolution (I := I) (M := M) g u_0 f 0 = u_0 := by
-  unfold mildSolution
-  rw [intervalIntegral.integral_same, add_zero]
-  rw [heatSemigroup_zero (I := I) (M := M) g]
-  rfl
+  rw [mildSolution_eq_duhamel (I := I) (M := M) g u_0 f 0]
+  exact duhamel_zero (abstractSpectralBoundedC0Semigroup
+    (resolventHilbertEigenbasisSigma (I := I) (M := M) g)
+    (fun i => lambda_nonneg (I := I) (M := M) (g := g) i)) u_0 f
 
 private lemma integrable_heatSemigroup_apply_f
     (g : SmoothRiemannianMetric I M)
@@ -520,10 +541,12 @@ private lemma integrable_heatSemigroup_apply_f
     IntervalIntegrable
       (fun s : ℝ => heatSemigroup (I := I) (M := M) g (t - s) (f s))
       MeasureTheory.volume 0 t := by
-  have h_cont := heatSemigroup_apply_f_continuous (I := I) (M := M) g hf t
-  have h_uIcc : Set.uIcc (0 : ℝ) t = Set.Icc 0 t := Set.uIcc_of_le ht
-  rw [← h_uIcc] at h_cont
-  exact h_cont.intervalIntegrable
+  let S := abstractSpectralBoundedC0Semigroup
+    (resolventHilbertEigenbasisSigma (I := I) (M := M) g)
+    (fun i => lambda_nonneg (I := I) (M := M) (g := g) i)
+  convert duhamel_integrable S hf ht using 1
+  funext s
+  rfl
 
 theorem mildSolution_add_initial
     (g : SmoothRiemannianMetric I M)
@@ -734,50 +757,14 @@ theorem mildSolution_continuous
     {f : ℝ → Lp ℝ 2 (riemannianVolumeMeasure (I := I) (M := M) g)}
     (hf : Continuous f) :
     ContinuousOn (mildSolution (I := I) (M := M) g u_0 f) (Set.Ici (0 : ℝ)) := by
-  have h_first_cont :=
-    heatSemigroup_continuous_on_nonneg (I := I) (M := M) g u_0
-  have h_clip_eq : ∀ t : ℝ, 0 ≤ t →
-      mildSolution (I := I) (M := M) g u_0 f t =
-        heatSemigroup (I := I) (M := M) g t u_0 +
-          ∫ s in (0 : ℝ)..t, clippedKernel (I := I) (M := M) g f t s := by
-    intro t ht
-    unfold mildSolution
-    congr 1
-    apply intervalIntegral.integral_congr
-    intro s hs
-    rw [Set.uIcc_of_le ht] at hs
-    have h_t_minus_s_nn : 0 ≤ t - s := sub_nonneg.mpr hs.2
-    change heatSemigroup (I := I) (M := M) g (t - s) (f s) =
-      clippedKernel (I := I) (M := M) g f t s
-    unfold clippedKernel
-    rw [max_eq_right h_t_minus_s_nn]
-  have h_kernel_cont := continuous_clippedKernel (I := I) (M := M) g hf
-  have h_int_cont :
-      Continuous (fun t : ℝ =>
-        ∫ s in (0 : ℝ)..t, clippedKernel (I := I) (M := M) g f t s) := by
-    have h := intervalIntegral.continuous_parametric_intervalIntegral_of_continuous
-      (μ := MeasureTheory.volume) (a₀ := (0 : ℝ))
-      (f := clippedKernel (I := I) (M := M) g f) h_kernel_cont
-      (s := id) (continuous_id)
-    exact h
-  intro t₀ ht₀
-  have h_t₀_nn : 0 ≤ t₀ := Set.mem_Ici.mp ht₀
-  have h_clipped_cont : ContinuousWithinAt
-      (fun t : ℝ =>
-        heatSemigroup (I := I) (M := M) g t u_0 +
-          ∫ s in (0 : ℝ)..t, clippedKernel (I := I) (M := M) g f t s)
-      (Set.Ici (0 : ℝ)) t₀ := by
-    have h1 := h_first_cont t₀ ht₀
-    have h2 : ContinuousWithinAt (fun t : ℝ =>
-        ∫ s in (0 : ℝ)..t, clippedKernel (I := I) (M := M) g f t s)
-        (Set.Ici (0 : ℝ)) t₀ := h_int_cont.continuousWithinAt
-    exact h1.add h2
-  apply h_clipped_cont.congr_of_eventuallyEq
-  · rw [Filter.eventuallyEq_iff_exists_mem]
-    refine ⟨Set.Ici (0 : ℝ), self_mem_nhdsWithin, ?_⟩
-    intro t ht
-    exact h_clip_eq t (Set.mem_Ici.mp ht)
-  · exact h_clip_eq t₀ h_t₀_nn
+  let S := abstractSpectralBoundedC0Semigroup
+    (resolventHilbertEigenbasisSigma (I := I) (M := M) g)
+    (fun i => lambda_nonneg (I := I) (M := M) (g := g) i)
+  have hsol : mildSolution (I := I) (M := M) g u_0 f = duhamel S u_0 f := by
+    funext t
+    exact mildSolution_eq_duhamel (I := I) (M := M) g u_0 f t
+  rw [hsol]
+  exact duhamel_continuousOn S u_0 hf
 
 theorem mildSolution_zero_forcing
     (g : SmoothRiemannianMetric I M)

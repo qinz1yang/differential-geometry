@@ -36,19 +36,19 @@ def EuclidAEEq
     (u v : EuclidWkp (d := d) k p hp Ω) : Prop :=
   u.1 =ᵐ[volume.restrict Ω] v.1
 
-theorem EuclidAEEq.rfl
+protected theorem EuclidAEEq.rfl
     {k : ℕ} {p : ℝ≥0∞} {hp : 1 ≤ p}
     {Ω : Set (EuclideanSpace ℝ (Fin d))} [Fact (IsOpen Ω)]
     (u : EuclidWkp (d := d) k p hp Ω) : EuclidAEEq u u :=
   Filter.EventuallyEq.rfl
 
-theorem EuclidAEEq.symm
+protected theorem EuclidAEEq.symm
     {k : ℕ} {p : ℝ≥0∞} {hp : 1 ≤ p}
     {Ω : Set (EuclideanSpace ℝ (Fin d))} [Fact (IsOpen Ω)]
     {u v : EuclidWkp (d := d) k p hp Ω}
     (h : EuclidAEEq u v) : EuclidAEEq v u :=
   Filter.EventuallyEq.symm h
-theorem EuclidAEEq.trans
+protected theorem EuclidAEEq.trans
     {k : ℕ} {p : ℝ≥0∞} {hp : 1 ≤ p}
     {Ω : Set (EuclideanSpace ℝ (Fin d))} [Fact (IsOpen Ω)]
     {u v w : EuclidWkp (d := d) k p hp Ω}

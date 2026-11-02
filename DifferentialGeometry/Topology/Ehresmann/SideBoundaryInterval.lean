@@ -5,6 +5,7 @@ import DifferentialGeometry.Topology.Manifold.OpenSubtype
 import DifferentialGeometry.Topology.Manifold.OpenSubtypeDiffeomorph
 import DifferentialGeometry.Topology.Manifold.RegularLevel.RegularSublevelSlice
 import DifferentialGeometry.Topology.SigmaCompactOpen
+import DifferentialGeometry.Analysis.Calculus.SmoothSign
 
 set_option autoImplicit false
 
@@ -16,55 +17,28 @@ open scoped ContDiff Manifold Topology
 namespace DifferentialGeometry.Topology.Ehresmann
 
 open DifferentialGeometry.Analysis.ODE
+open DifferentialGeometry.Analysis.Calculus
 
 section Profile
 
-def sideProfile (r u : ℝ) : ℝ := Real.smoothTransition (u / r + 1 / 2) - 1 / 2
+def sideProfile (r u : ℝ) : ℝ := smoothSign r u
 
 theorem contDiff_sideProfile (r : ℝ) : ContDiff ℝ ∞ (sideProfile r) :=
-  (Real.smoothTransition.contDiff.comp ((contDiff_id.div_const r).add contDiff_const)).sub
-    contDiff_const
+  smoothSign_contDiff r
 
-theorem sideProfile_nonneg_iff {r : ℝ} (hr : 0 < r) {u : ℝ} : 0 ≤ sideProfile r u ↔ 0 ≤ u := by
-  unfold sideProfile
-  constructor
-  · intro h
-    by_contra hu
-    have harg : u / r + 1 / 2 < 1 / 2 := by
-      have : u / r < 0 := div_neg_of_neg_of_pos (lt_of_not_ge hu) hr
-      linarith
-    linarith [smoothTransition_lt_half harg]
-  · intro hu
-    have harg : 1 / 2 ≤ u / r + 1 / 2 := by
-      have : 0 ≤ u / r := div_nonneg hu hr.le
-      linarith
-    have := Real.smoothTransition.monotone harg
-    rw [DifferentialGeometry.Topology.smoothTransition_half] at this
-    linarith
+theorem sideProfile_nonneg_iff {r : ℝ} (hr : 0 < r) {u : ℝ} : 0 ≤ sideProfile r u ↔ 0 ≤ u :=
+  smoothSign_nonneg_iff hr
 
-theorem sideProfile_le_half (r u : ℝ) : sideProfile r u ≤ 1 / 2 := by
-  unfold sideProfile
-  linarith [Real.smoothTransition.le_one (u / r + 1 / 2)]
+theorem sideProfile_le_half (r u : ℝ) : sideProfile r u ≤ 1 / 2 :=
+  smoothSign_le_half r u
 
 theorem sideProfile_of_le {r : ℝ} (hr : 0 < r) {u : ℝ} (hu : u ≤ -(r / 2)) :
-    sideProfile r u = -(1 / 2) := by
-  unfold sideProfile
-  rw [Real.smoothTransition.zero_of_nonpos]
-  · norm_num
-  · have : u / r ≤ -(1 / 2) := by
-      rw [div_le_iff₀ hr]
-      linarith
-    linarith
+    sideProfile r u = -(1 / 2) :=
+  smoothSign_eq_neg_half hr hu
 
 theorem sideProfile_of_ge {r : ℝ} (hr : 0 < r) {u : ℝ} (hu : r / 2 ≤ u) :
-    sideProfile r u = 1 / 2 := by
-  unfold sideProfile
-  rw [Real.smoothTransition.one_of_one_le]
-  · norm_num
-  · have : 1 / 2 ≤ u / r := by
-      rw [le_div_iff₀ hr]
-      linarith
-    linarith
+    sideProfile r u = 1 / 2 :=
+  smoothSign_eq_half hr hu
 
 theorem neg_half_lt_of_sideProfile_ge {r : ℝ} (hr : 0 < r) {u : ℝ}
     (hu : -(1 / 4) ≤ sideProfile r u) : -(r / 2) < u := by
@@ -73,22 +47,8 @@ theorem neg_half_lt_of_sideProfile_ge {r : ℝ} (hr : 0 < r) {u : ℝ}
   linarith
 
 theorem deriv_sideProfile_eq_zero {r : ℝ} (hr : 0 < r) {u : ℝ} (hu : r / 2 < |u|) :
-    deriv (sideProfile r) u = 0 := by
-  rcases lt_abs.mp hu with h | h
-  · have hev : sideProfile r =ᶠ[𝓝 u] fun _ => 1 / 2 := by
-      filter_upwards [lt_mem_nhds h] with v hv
-      unfold sideProfile
-      rw [Real.smoothTransition.one_of_one_le]
-      · norm_num
-      · have : 1 / 2 ≤ v / r := by
-          rw [le_div_iff₀ hr]
-          linarith
-        linarith
-    rw [hev.deriv_eq, deriv_const]
-  · have hev : sideProfile r =ᶠ[𝓝 u] fun _ => -(1 / 2) := by
-      filter_upwards [gt_mem_nhds (show u < -(r / 2) by linarith)] with v hv
-      exact sideProfile_of_le hr hv.le
-    rw [hev.deriv_eq, deriv_const]
+    deriv (sideProfile r) u = 0 :=
+  smoothSign_deriv_eq_zero hr hu
 
 end Profile
 

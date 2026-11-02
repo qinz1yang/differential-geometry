@@ -38,7 +38,7 @@ variable {S : Set E}
 def IsPLPath {x y : S} (γ : Path x y) : Prop :=
   IsPiecewiseAffineOn (fun t : ℝ => ((γ.extend t : S) : E)) (Icc 0 1)
 
-theorem IsPLPath.cast {x y x' y' : S} {γ : Path x y} (h : IsPLPath γ) (hx : x' = x)
+protected theorem IsPLPath.cast {x y x' y' : S} {γ : Path x y} (h : IsPLPath γ) (hx : x' = x)
     (hy : y' = y) : IsPLPath (γ.cast hx hy) :=
   h
 
@@ -70,7 +70,7 @@ theorem isPLPath_comp_affine {x y : S} {γ : Path x y} (h : IsPLPath γ) (A : �
   rw [univ_inter, hab] at hcomp
   exact hcomp.congr fun t _ => rfl
 
-theorem IsPLPath.trans {x y z : S} {γ₁ : Path x y} {γ₂ : Path y z} (h₁ : IsPLPath γ₁)
+protected theorem IsPLPath.trans {x y z : S} {γ₁ : Path x y} {γ₂ : Path y z} (h₁ : IsPLPath γ₁)
     (h₂ : IsPLPath γ₂) : IsPLPath (γ₁.trans γ₂) := by
   have hl : IsPiecewiseAffineOn (fun t : ℝ => (((γ₁.trans γ₂).extend t : S) : E))
       (Icc 0 (1 / 2)) := by

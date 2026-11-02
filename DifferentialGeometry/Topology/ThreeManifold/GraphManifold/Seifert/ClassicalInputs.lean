@@ -64,16 +64,16 @@ def IsotopicDiffeomorph (φ ψ : M ≃ₘ⟮I, I⟯ M) : Prop :=
 
 namespace IsotopicDiffeomorph
 
-theorem refl (φ : M ≃ₘ⟮I, I⟯ M) : IsotopicDiffeomorph φ φ :=
+protected theorem refl (φ : M ≃ₘ⟮I, I⟯ M) : IsotopicDiffeomorph φ φ :=
   ⟨fun _ => φ, φ.contMDiff.comp contMDiff_snd, φ.symm.contMDiff.comp contMDiff_snd, rfl, rfl⟩
 
-theorem symm {φ ψ : M ≃ₘ⟮I, I⟯ M} (h : IsotopicDiffeomorph φ ψ) : IsotopicDiffeomorph ψ φ := by
+protected theorem symm {φ ψ : M ≃ₘ⟮I, I⟯ M} (h : IsotopicDiffeomorph φ ψ) : IsotopicDiffeomorph ψ φ := by
   obtain ⟨F, hF, hF', h0, h1⟩ := h
   have hr : ContMDiff (𝓘(ℝ).prod I) (𝓘(ℝ).prod I) ∞ (fun q : ℝ × M => (1 - q.1, q.2)) :=
     (contMDiff_const.sub contMDiff_fst).prodMk contMDiff_snd
   exact ⟨fun t => F (1 - t), hF.comp hr, hF'.comp hr, by simpa using h1, by simpa using h0⟩
 
-theorem trans {φ ψ χ : M ≃ₘ⟮I, I⟯ M} (h : IsotopicDiffeomorph φ ψ)
+protected theorem trans {φ ψ χ : M ≃ₘ⟮I, I⟯ M} (h : IsotopicDiffeomorph φ ψ)
     (h' : IsotopicDiffeomorph ψ χ) : IsotopicDiffeomorph φ χ := by
   obtain ⟨F, hF, hF', h0, h1⟩ := h
   obtain ⟨G, hG, hG', h0', h1'⟩ := h'

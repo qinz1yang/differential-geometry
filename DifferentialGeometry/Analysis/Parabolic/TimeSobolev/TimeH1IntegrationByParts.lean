@@ -17,7 +17,7 @@ theorem integration_by_parts (u v : timeH1 X T) (hT : 0 ≤ T) :
   have hadd : (u + v).toFunL2 = u.toFunL2 + v.toFunL2 :=
     (toTimeL2 X T).map_add u v
   rw [toFun_add u v ⟨hT, le_rfl⟩, toFun_add u v ⟨le_rfl, hT⟩,
-    hadd, deriv_add] at huv
+    hadd, timeH1.deriv_add] at huv
   simp only [norm_add_sq_real, inner_add_left, inner_add_right] at huv
   linarith
 

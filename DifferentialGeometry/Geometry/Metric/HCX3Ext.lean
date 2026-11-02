@@ -1,5 +1,6 @@
 import DifferentialGeometry.Geometry.Exponential.QuasiIsometry
 import DifferentialGeometry.Geometry.Exponential.IsotopySpeed
+import DifferentialGeometry.Geometry.Metric.Isotopy.NearIdentity
 
 set_option autoImplicit false
 
@@ -51,40 +52,11 @@ theorem hCX3ext_edistOf [ConnectedSpace M] (A : CkAtlas 𝓘(ℝ, E) M)
               g.inner (Ψ μ 0 p) v v ≤ ε ^ 2) ∧
             (∀ μ ∈ Icc (0 : ℝ) 1, ∀ p : M,
               riemannianEDistOf g p (Ψ μ 0 p) ≤ ENNReal.ofReal ε) := by
-  obtain ⟨ε₀, hε₀, K, hK1, hQI⟩ := quasi_isometry g hEnorm A hD2 hD2A
-  obtain ⟨O, hO, hD2O, ρ, hρ, hmain⟩ := hCX3ext_core g hEnorm A hD1 hD2 hD12 hD2A k hk ε₀ hε₀
-  have hK0 : 0 < K := by linarith
-  refine ⟨O, hO, hD2O, ρ, hρ, fun ε hε => ?_⟩
-  have hεK : ε / K ≤ ε := div_le_self hε.le hK1
-  obtain ⟨ε', hε', h⟩ := hmain (ε / K) (div_pos hε hK0)
-  refine ⟨ε', hε', fun Φ hΦ hdist hclose => ?_⟩
-  obtain ⟨X, G, hXs, hsmall, hsmall1, hX0, hXΦ, hGs, hG1, hG2, hclose2⟩ := h Φ hΦ hdist hclose
-  have heq : ∀ t ∈ Icc (0 : ℝ) 1, ∀ x : M,
-      exp_flow_of_inverse g hEnorm X G 0 t x = scaledExp g hEnorm X t x :=
-    fun t ht x => psi_zero_left g hEnorm X G hG1 ht x
-  have htan : ∀ q, tanLen g (secBundle X q) < ε / K :=
-    fun q => tanLen_lt_of_CkSmall g A hD2A X hX0 (div_pos hε hK0) hsmall q
-  have hfin : K * (ε / K) ^ 2 ≤ ε ^ 2 := by
-    have : K * (ε / K) ^ 2 = ε ^ 2 / K := by field_simp
-    rw [this]
-    exact div_le_self (sq_nonneg ε) hK1
-  refine ⟨X, exp_flow_of_inverse g hEnorm X G, D2, hXs, CkSmall_mono g hsmall le_rfl hεK, hX0, hXΦ, hD2,
-    contMDiff_psi g hEnorm X hXs G hGs, psi_self g hEnorm X G hG2,
-    psi_cocycle g hEnorm X G hG1, fun s t y hy => psi_fixed g hEnorm X G hX0 hG1 s t hy,
-    fun t ht x _ => heq t ht x, ?_, hD2V, heq, ?_, ?_, ?_⟩
-  · intro x hx
-    rw [heq 1 ⟨zero_le_one, le_rfl⟩ x]
-    simp only [scaledExp, one_smul]
-    exact hXΦ x (hDD1 hx)
-  · intro t ht i x hx hxD
-    obtain ⟨h1, h2⟩ := hclose2 t ht i x hx hxD
-    exact ⟨h1, fun j hj => (h2 j hj).trans_le hεK⟩
-  · intro μ hμ p
-    have h := speed_bound g hEnorm X hXs G hGs hG2 hK0.le
-      (fun μ hμ q w => hQI X hXs hX0 hsmall1 μ hμ q w) htan hμ p
-    exact le_trans h hfin
-  · intro μ hμ p
-    exact (psi_displacement g hEnorm X G hG2 htan hμ p).trans (ENNReal.ofReal_le_ofReal hεK)
+  obtain ⟨O, hO, hD2O, hOV, ρ, hρ, hmain⟩ :=
+    DifferentialGeometry.Geometry.Riemannian.Isotopy.exists_compactly_supported_isotopy_of_ck_close_in_open
+      g hEnorm A hD1 hD2 hDD1 hD12 hD2A _hV hD2V k hk
+  exact ⟨O, hO, hD2O, ρ, hρ, hmain⟩
+
 
 end Generic
 

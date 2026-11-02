@@ -51,6 +51,47 @@ theorem torsion_free_apply
   torsion_free_at_apply (I := I) (htf x) hX hY
 
 omit [SigmaCompactSpace M] [T2Space M] in
+theorem difference_symm_of_torsion_eq
+    (cov cov' : CovariantDerivative I E (TangentSpace I : M -> Type _))
+    {x : M} (h : cov.torsion x = cov'.torsion x)
+    (X Y : ContMDiffSection I E (∞ : WithTop ℕ∞) (TangentSpace I : M -> Type _)) :
+    ((CovariantDerivative.difference cov cov' x) (Y x)) (X x) =
+      ((CovariantDerivative.difference cov cov' x) (X x)) (Y x) := by
+  have hdY := IsCovariantDerivativeOn.difference_apply
+    (hcov := cov.isCovariantDerivativeOnUniv) (hcov' := cov'.isCovariantDerivativeOnUniv)
+    (σ := fun p : M => Y p) (x := x) (hx := by trivial)
+    (Y.contMDiff.contMDiffAt.mdifferentiableAt (by simp))
+  have hdX := IsCovariantDerivativeOn.difference_apply
+    (hcov := cov.isCovariantDerivativeOnUniv) (hcov' := cov'.isCovariantDerivativeOnUniv)
+    (σ := fun p : M => X p) (x := x) (hx := by trivial)
+    (X.contMDiff.contMDiffAt.mdifferentiableAt (by simp))
+  have h1 : ((CovariantDerivative.difference cov cov' x) (Y x)) (X x)
+      = (cov (fun p : M => Y p) x) (X x) - (cov' (fun p : M => Y p) x) (X x) := by
+    have h' := congrArg
+      (fun L : TangentSpace I x →L[Real] TangentSpace I x => L (X x)) hdY
+    change ((cov.isCovariantDerivativeOnUniv.difference
+      cov'.isCovariantDerivativeOnUniv x) (Y x)) (X x) = _
+    exact h'
+  have h2 : ((CovariantDerivative.difference cov cov' x) (X x)) (Y x)
+      = (cov (fun p : M => X p) x) (Y x) - (cov' (fun p : M => X p) x) (Y x) := by
+    have h' := congrArg
+      (fun L : TangentSpace I x →L[Real] TangentSpace I x => L (Y x)) hdX
+    change ((cov.isCovariantDerivativeOnUniv.difference
+      cov'.isCovariantDerivativeOnUniv x) (X x)) (Y x) = _
+    exact h'
+  have ht := cov.torsion_apply
+    (x := x) (X := fun p : M => X p) (Y := fun p : M => Y p)
+    (X.contMDiff.contMDiffAt.mdifferentiableAt (by simp))
+    (Y.contMDiff.contMDiffAt.mdifferentiableAt (by simp))
+  have ht' := cov'.torsion_apply
+    (x := x) (X := fun p : M => X p) (Y := fun p : M => Y p)
+    (X.contMDiff.contMDiffAt.mdifferentiableAt (by simp))
+    (Y.contMDiff.contMDiffAt.mdifferentiableAt (by simp))
+  rw [h] at ht
+  rw [h1, h2]
+  linear_combination (norm := module) ht' - ht
+
+omit [SigmaCompactSpace M] [T2Space M] in
 theorem torsion_free_family_apply
     {D : RealTimeInterval}
     {G : MetricConnectionFamilyOn (I := I) (M := M) D}

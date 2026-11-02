@@ -1,6 +1,7 @@
 import DifferentialGeometry.Geometry.Curvature.Coordinates.MetricJet.ChartBridge
 import DifferentialGeometry.Geometry.Flow.RicciFlow.Evolution.Curvature.CovariantDerivativeFields
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Extension.Regularity
+import DifferentialGeometry.Geometry.Curvature.Coordinates.MetricJet.CoordRiemann
+import DifferentialGeometry.Geometry.Metric.Family.ConnectionRegularity
 import DifferentialGeometry.Geometry.Metric.SolutionBasic
 
 open DifferentialGeometry.RicciFlow
@@ -20,7 +21,6 @@ open DifferentialGeometry.Analysis
 open DifferentialGeometry.Integral.DivergenceTheorem
 open DifferentialGeometry.Integral.Measure
 open DifferentialGeometry.Tensor.Coordinates
-open DifferentialGeometry.Analysis.Spectral.DeTurckCoefficients
 open scoped _root_.Manifold ContDiff BigOperators
 
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace Real E]

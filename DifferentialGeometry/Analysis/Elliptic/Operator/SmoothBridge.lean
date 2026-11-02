@@ -19,6 +19,7 @@ import DifferentialGeometry.Geometry.TensorField.Algebra.Contraction
 import DifferentialGeometry.Geometry.TensorField.Coordinates.Expansion
 import DifferentialGeometry.Geometry.TensorField.Field
 import DifferentialGeometry.Geometry.TensorField.PositiveSemidefinite
+import DifferentialGeometry.Analysis.Sobolev.H1.Multiplication
 
 open DifferentialGeometry.Geometry.Operator
 
@@ -205,12 +206,9 @@ theorem smoothScalar_bilin_eq_lpFunctional_smooth
   exact real_inner_comm _ _
 
 theorem denseRange_smoothToH1Compl (g : SmoothRiemannianMetric I M) :
-    DenseRange (smoothToH1Compl (I := I) (M := M) g) := by
-  unfold smoothToH1Compl
-  rw [show (UniformSpace.Completion.toComplL : SmoothScalar g → H1Compl g) =
-      ((↑) : SmoothScalar g → UniformSpace.Completion (SmoothScalar g)) from
-      UniformSpace.Completion.coe_toComplL]
-  exact UniformSpace.Completion.denseRange_coe
+    DenseRange (smoothToH1Compl (I := I) (M := M) g) :=
+  _root_.DifferentialGeometry.Analysis.Sobolev.H1.denseRange_smoothToH1Compl
+    (I := I) (M := M) g
 
 theorem smoothToH1Compl_bilin_eq_lpFunctional
     {g : SmoothRiemannianMetric I M}
@@ -244,7 +242,7 @@ theorem smoothToH1Compl_eq_resolvent_oneSubLap
     {g : SmoothRiemannianMetric I M}
     (u : SmoothScalar g) :
     smoothToH1Compl (I := I) (M := M) g u =
-      resolvent (I := I) (M := M) g
+      Laplacian.resolvent (I := I) (M := M) g
         (smoothToLp (I := I) (M := M) g u.oneSubLapClassical) := by
   apply ext_inner_right ℝ
   intro w
@@ -260,14 +258,14 @@ theorem smoothToH1Compl_eq_resolvent_oneSubLap_of_function
     (u : M → ℝ) (hu : ContMDiff I 𝓘(ℝ, ℝ) ∞ u) :
     smoothToH1Compl (I := I) (M := M) g
         ⟨u, hu⟩ =
-      resolvent (I := I) (M := M) g
+      Laplacian.resolvent (I := I) (M := M) g
         (smoothToLp (I := I) (M := M) g
           (⟨u, hu⟩ : SmoothScalar g).oneSubLapClassical) :=
   smoothToH1Compl_eq_resolvent_oneSubLap (I := I) (M := M) ⟨u, hu⟩
 
 theorem resolvent_smoothToLp_oneSubLapClassical
     {g : SmoothRiemannianMetric I M} (u : SmoothScalar g) :
-    resolvent (I := I) (M := M) g
+    Laplacian.resolvent (I := I) (M := M) g
         (smoothToLp (I := I) (M := M) g u.oneSubLapClassical) =
       smoothToH1Compl (I := I) (M := M) g u :=
   (smoothToH1Compl_eq_resolvent_oneSubLap (I := I) (M := M) u).symm

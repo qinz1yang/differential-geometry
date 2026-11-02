@@ -22,6 +22,7 @@ theorem range_deepCuspMap_subset (b : ℝ) (i : Fin T.count) :
 theorem exists_deepCuspMap_of_tail {b : ℝ} (hb : 0 ≤ b) (i : Fin T.count)
     {q : CuspHalfSpace} (hq : b ≤ q.2.val 0) :
     ∃ q' : CuspHalfSpace, deepCuspMap T b i q' = T.cuspMap i q := by
+  have hb_keep := hb
   refine ⟨(q.1, halfSpaceOneLift (q.2.val 0 - b)), ?_⟩
   change T.cuspMap i (shift b _) = _
   congr 1

@@ -81,7 +81,7 @@ theorem image_qOpenSupportRegion_subset_interior : c.d.χ '' k.qOpenSupportRegio
 theorem q_mem_interior_perturbationSupportRegion : q ∈ interior k.perturbationSupportRegion := by
   refine k.image_qOpenSupportRegion_subset_interior ⟨0, ?_, c.d.hχ0⟩
   refine ⟨by rw [uq_zero]; have := c.uB_pos; nlinarith, ?_, ?_⟩
-  · rw [uq_zero, posPart_zero, norm_zero]; have := k.hδ; nlinarith [sq_nonneg k.τ]
+  · rw [uq_zero, CancelModel.posPart_zero, norm_zero]; have := k.hδ; nlinarith [sq_nonneg k.τ]
   · rw [uq_zero, mul_zero]; linarith [k.hδ]
 
 def openFlowTube : Set M :=

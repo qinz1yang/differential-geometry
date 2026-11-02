@@ -82,7 +82,7 @@ theorem affineIndependent_image_of_injOn_convexHull [DecidableEq F] (A : E →�
     rw [h1, h2, sub_self] at h
     exact h.symm
 
-theorem IsPLHomeomorphOn.congr {f g : E → F} {P : Set E} {Q : Set F} (h : IsPLHomeomorphOn f P Q)
+protected theorem IsPLHomeomorphOn.congr {f g : E → F} {P : Set E} {Q : Set F} (h : IsPLHomeomorphOn f P Q)
     (hfg : EqOn g f P) : IsPLHomeomorphOn g P Q := by
   have hbij : BijOn g P Q := h.bijOn.congr hfg.symm
   refine ⟨hbij, h.isPiecewiseAffineOn.congr hfg,

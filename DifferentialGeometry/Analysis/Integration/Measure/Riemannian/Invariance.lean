@@ -817,7 +817,7 @@ lemma countable_nonempty_support_of_pou
   exact Set.countable_coe_iff.mp this
 
 omit [TopologicalSpace M] in
-lemma tsum_subtype_eq_of_support_subset {s : Set M} {f : M → ℝ≥0∞}
+protected lemma tsum_subtype_eq_of_support_subset {s : Set M} {f : M → ℝ≥0∞}
     (h : Function.support f ⊆ s) :
     ∑' x : M, f x = ∑' x : s, f x.val := by
   classical
@@ -871,7 +871,7 @@ lemma tsum_integral_pou_eq_subtype
       ∑' α : {α : M | (Function.support (ρ α)).Nonempty},
         ∫⁻ x, ENNReal.ofReal (ρ α.val x) * F x ∂(cLM α.val) := by
   classical
-  refine tsum_subtype_eq_of_support_subset (s := {α : M | (Function.support (ρ α)).Nonempty})
+  refine Measure.tsum_subtype_eq_of_support_subset (s := {α : M | (Function.support (ρ α)).Nonempty})
     (f := fun α => ∫⁻ x, ENNReal.ofReal (ρ α x) * F x ∂(cLM α)) ?_
   intro α hα
   simp only [Set.mem_ofPred_eq]
@@ -901,7 +901,7 @@ lemma ofReal_pou_mul_expand_on_subtype
         ENNReal.ofReal (ρ' β.val x)) =
       ∑' β : M, ENNReal.ofReal (ρ' β x) := by
     symm
-    refine tsum_subtype_eq_of_support_subset (s := {β : M | (Function.support (ρ' β)).Nonempty})
+    refine Measure.tsum_subtype_eq_of_support_subset (s := {β : M | (Function.support (ρ' β)).Nonempty})
       (f := fun β => ENNReal.ofReal (ρ' β x)) ?_
     intro β hβ
     simp only [Function.mem_support, ne_eq, ENNReal.ofReal_eq_zero, not_le] at hβ
@@ -975,7 +975,7 @@ theorem riemannianMeasure_eq_of_pou_independent
           (∑' α : Tρ, ENNReal.ofReal (ρ α.val x)) =
             ∑' α : M, ENNReal.ofReal (ρ α x) := by
         symm
-        refine tsum_subtype_eq_of_support_subset (s := Tρ)
+        refine Measure.tsum_subtype_eq_of_support_subset (s := Tρ)
           (f := fun α => ENNReal.ofReal (ρ α x)) ?_
         intro α hα
         simp only [Function.mem_support, ne_eq, ENNReal.ofReal_eq_zero, not_le] at hα

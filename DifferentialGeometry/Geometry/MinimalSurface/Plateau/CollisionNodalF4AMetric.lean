@@ -1,4 +1,5 @@
 import DifferentialGeometry.Geometry.Metric.Construction.SmoothMetricFromCoefficients
+import DifferentialGeometry.Geometry.Metric.Euclidean.Construction
 
 set_option autoImplicit false
 
@@ -14,20 +15,9 @@ variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimension
 theorem exists_modelMetric (b : E → E →L[ℝ] E →L[ℝ] ℝ) (hb : ContDiff ℝ ∞ b)
     (hsymm : ∀ y v w, b y v w = b y w v) (hpos : ∀ y v, v ≠ 0 → 0 < b y v v) :
     ∃ g : SmoothRiemannianMetric 𝓘(ℝ, E) E, ∀ y v w, g.inner y v w = b y v w := by
-  refine smoothMetric_of_localCoeff (I := 𝓘(ℝ, E)) (M := E) b hsymm hpos ?_
-  intro x₀ i j
-  have hframe : ∀ (x : E) (i : Fin (Module.finrank ℝ E)),
-      frameVec (I := 𝓘(ℝ, E)) (M := E) x₀ i x = Module.finBasis ℝ E i := by
-    intro x i
-    unfold frameVec
-    simp
-    rfl
-  have hc : ContDiff ℝ ∞ (fun x : E => b x (Module.finBasis ℝ E i) (Module.finBasis ℝ E j)) :=
-    ((hb.clm_apply contDiff_const).clm_apply contDiff_const)
-  refine (hc.contMDiff.contMDiffOn
-    (s := (trivializationAt E (TangentSpace 𝓘(ℝ, E)) x₀).baseSet)).congr (fun x _ => ?_)
-  simp only [hframe]
-  rfl
+  refine ⟨Riemannian.smoothMetricOfBilinearField b hsymm hpos hb, ?_⟩
+  intro y v w
+  exact Riemannian.smoothMetricOfBilinearField_inner b hsymm hpos hb y v w
 
 def stdForm (E : Type*) [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimensional ℝ E] :
     E →L[ℝ] E →L[ℝ] ℝ :=

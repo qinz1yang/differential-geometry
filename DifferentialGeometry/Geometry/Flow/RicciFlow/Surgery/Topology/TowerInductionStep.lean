@@ -35,7 +35,7 @@ theorem heq_incomingMetric {P Q : OrientedThreeStage.{u}} {a s : ℝ}
 
 namespace SamePresentation
 
-theorem of_eq {P Q : OrientedThreeStage.{u}} {a s : ℝ}
+protected theorem of_eq {P Q : OrientedThreeStage.{u}} {a s : ℝ}
     {E F : MetricCutCapEvent P Q a s} (h : E = F) : E.SamePresentation F :=
   h ▸ MetricCutCapEvent.SamePresentation.refl E
 

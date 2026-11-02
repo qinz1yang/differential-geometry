@@ -1,4 +1,6 @@
 import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.StandardNeckCutCapInstance
+import Mathlib.Geometry.Manifold.Instances.Sphere
+import DifferentialGeometry.Analysis.LinearAlgebra.Basis
 
 set_option autoImplicit false
 noncomputable section
@@ -145,12 +147,6 @@ theorem standardNeckCapAmbientDeriv_eq_smul_incl :
   rw [hpi]
   exact map_smul _ _ _
 
-private theorem hasFDerivAt_standardNeckCapAmbientNormSq :
-    HasFDerivAt (𝕜 := ℝ) (fun v : ChartE3 => ‖v‖ ^ 2) 0 0 := by
-  have h : HasFDerivAt (𝕜 := ℝ) (fun v : ChartE3 => ‖v‖ ^ 2)
-      (2 • innerSL ℝ (0 : ChartE3)) 0 := (hasFDerivAt_id (0 : ChartE3)).norm_sq
-  simpa using h
-
 private theorem standardNeckCapDenAmbient_eq (v : ChartE3) :
     standardNeckCapDenAmbient v = 1 + standardNeckCapAmbientRadius ^ 2 * ‖v‖ ^ 2 := by
   rw [standardNeckCapDenAmbient, standardNeckCapWAmbient, norm_smul,
@@ -171,6 +167,10 @@ private def standardNeckCapAmbientLast (side : Bool) (v : ChartE3) : ℝ :=
 private def standardNeckCapAmbientComponent (j : Fin 3) (v : ChartE3) : ℝ :=
   standardNeckCapAmbientS v * v.ofLp j
 
+private def standardNeckCapCoordFun (side : Bool) (v : ChartE3) : Fin 4 → ℝ :=
+  snocR (fun i : Fin 3 => (standardNeckCapUAmbient v).ofLp i)
+    (if side then -standardNeckCapCAmbient v else standardNeckCapCAmbient v)
+
 private theorem standardNeckCapUAmbient_eq (v : ChartE3) :
     standardNeckCapUAmbient v = standardNeckCapAmbientS v • v := by
   rw [standardNeckCapUAmbient, standardNeckCapAmbientS, standardNeckCapDenAmbient_eq,
@@ -185,6 +185,125 @@ private theorem standardNeckCapCAmbient_eq (v : ChartE3) :
     show ‖standardNeckCapAmbientRadius‖ = standardNeckCapAmbientRadius from
       Real.norm_of_nonneg (Real.sqrt_nonneg (5 / 3)),
     mul_pow, standardNeckCapRadius_sq]
+
+private def standardNeckCapAxis (side : Bool) : ChartE4 :=
+  if side then EuclideanSpace.single (Fin.last 3) (1 : ℝ)
+  else -EuclideanSpace.single (Fin.last 3) (1 : ℝ)
+
+private theorem standardNeckCapInclProjection_last :
+    standardNeckCapInclProjection (Fin.last 3) = 0 := by
+  ext v
+  simp only [standardNeckCapInclProjection]
+  rw [Fin.lastCases_last]
+
+private theorem standardNeckCapInclProjection_castSucc (j : Fin 3) :
+    standardNeckCapInclProjection (Fin.castSucc j) =
+      PiLp.proj (𝕜 := ℝ) 2 (fun _ : Fin 3 => ℝ) j := by
+  ext v
+  simp only [standardNeckCapInclProjection]
+  rw [Fin.lastCases_castSucc]
+
+private theorem standardNeckCapAmbientDeriv_apply (v : ChartE3) (i : Fin 4) :
+    (standardNeckCapAmbientDeriv v).ofLp i =
+      Fin.lastCases 0 (fun j : Fin 3 => (2 * standardNeckCapAmbientRadius) * v.ofLp j) i := by
+  change ((ContinuousLinearMap.pi standardNeckCapFrameProj) v) i = _
+  rw [ContinuousLinearMap.pi_apply]
+  rw [show standardNeckCapFrameProj i =
+      (2 * standardNeckCapAmbientRadius) • standardNeckCapInclProjection i from rfl, smul_apply]
+  cases i using Fin.lastCases with
+  | last =>
+      rw [standardNeckCapInclProjection_last, Fin.lastCases_last]
+      simp
+  | cast j =>
+      rw [standardNeckCapInclProjection_castSucc j, Fin.lastCases_castSucc]
+      simp
+
+private theorem standardNeckCapAmbientDeriv_norm_sq (v : ChartE3) :
+    ‖standardNeckCapAmbientDeriv v‖ ^ 2 =
+      (2 * standardNeckCapAmbientRadius) ^ 2 * ‖v‖ ^ 2 := by
+  rw [EuclideanSpace.norm_sq_eq, EuclideanSpace.norm_sq_eq, Fin.sum_univ_castSucc]
+  simp only [standardNeckCapAmbientDeriv_apply, Fin.sum_univ_three, Fin.lastCases_castSucc,
+    Fin.lastCases_last]
+  simp only [Real.norm_eq_abs]
+  simp only [sq_abs]
+  ring
+
+private theorem standardNeckCapPointAmbient_eq_stereo (side : Bool) :
+    standardNeckCapPointAmbient side =
+      fun v : ChartE3 => stereoInvFunAux (standardNeckCapAxis side)
+        (standardNeckCapAmbientDeriv v) := by
+  funext v
+  cases side
+  · apply WithLp.ofLp_injective 2
+    funext i
+    cases i using Fin.lastCases with
+    | last =>
+      have hden : 4 + (2 * standardNeckCapAmbientRadius) ^ 2 * ‖v‖ ^ 2 ≠ 0 := by positivity
+      conv_lhs => rw [standardNeckCapPointAmbient, WithLp.ofLp_toLp, snocR_last]
+      rw [stereoInvFunAux_apply, standardNeckCapAmbientDeriv_norm_sq]
+      simp only [WithLp.ofLp_add, WithLp.ofLp_smul, Pi.add_apply, Pi.smul_apply]
+      rw [standardNeckCapAmbientDeriv_apply]
+      rw [Fin.lastCases_last]
+      simp [standardNeckCapCAmbient_eq, standardNeckCapAxis, standardNeckCapAmbientT,
+        standardNeckCapRadius_sq]
+      field_simp
+      rw [standardNeckCapRadius_sq]
+      ring
+    | cast j =>
+      have hden : 4 + (2 * standardNeckCapAmbientRadius) ^ 2 * ‖v‖ ^ 2 ≠ 0 := by positivity
+      conv_lhs => rw [standardNeckCapPointAmbient, WithLp.ofLp_toLp, snocR_castSucc]
+      rw [stereoInvFunAux_apply, standardNeckCapAmbientDeriv_norm_sq]
+      simp only [WithLp.ofLp_add, WithLp.ofLp_smul, Pi.add_apply, Pi.smul_apply]
+      rw [standardNeckCapAmbientDeriv_apply]
+      rw [Fin.lastCases_castSucc]
+      have hne : (j.castSucc : Fin 4) ≠ (3 : Fin 4) := by
+        intro h
+        have hval := congrArg Fin.val h
+        simp at hval
+        omega
+      simp [standardNeckCapUAmbient_eq, standardNeckCapAxis, standardNeckCapAmbientS,
+        standardNeckCapRadius_sq, hne]
+      field_simp
+      rw [standardNeckCapRadius_sq]
+      ring
+  · apply WithLp.ofLp_injective 2
+    funext i
+    cases i using Fin.lastCases with
+    | last =>
+      have hden : 4 + (2 * standardNeckCapAmbientRadius) ^ 2 * ‖v‖ ^ 2 ≠ 0 := by positivity
+      conv_lhs => rw [standardNeckCapPointAmbient, WithLp.ofLp_toLp, snocR_last]
+      rw [stereoInvFunAux_apply, standardNeckCapAmbientDeriv_norm_sq]
+      simp only [WithLp.ofLp_add, WithLp.ofLp_smul, Pi.add_apply, Pi.smul_apply]
+      rw [standardNeckCapAmbientDeriv_apply]
+      rw [Fin.lastCases_last]
+      simp [standardNeckCapCAmbient_eq, standardNeckCapAxis, standardNeckCapAmbientT,
+        standardNeckCapRadius_sq]
+      field_simp
+      rw [standardNeckCapRadius_sq]
+      ring
+    | cast j =>
+      have hden : 4 + (2 * standardNeckCapAmbientRadius) ^ 2 * ‖v‖ ^ 2 ≠ 0 := by positivity
+      conv_lhs => rw [standardNeckCapPointAmbient, WithLp.ofLp_toLp, snocR_castSucc]
+      rw [stereoInvFunAux_apply, standardNeckCapAmbientDeriv_norm_sq]
+      simp only [WithLp.ofLp_add, WithLp.ofLp_smul, Pi.add_apply, Pi.smul_apply]
+      rw [standardNeckCapAmbientDeriv_apply]
+      rw [Fin.lastCases_castSucc]
+      have hne : (j.castSucc : Fin 4) ≠ (3 : Fin 4) := by
+        intro h
+        have hval := congrArg Fin.val h
+        simp at hval
+        omega
+      simp [standardNeckCapUAmbient_eq, standardNeckCapAxis, standardNeckCapAmbientS,
+        standardNeckCapRadius_sq, hne]
+      field_simp
+      rw [standardNeckCapRadius_sq]
+      ring
+
+private theorem hasFDerivAt_standardNeckCapAmbientNormSq :
+    HasFDerivAt (𝕜 := ℝ) (fun v : ChartE3 => ‖v‖ ^ 2) 0 0 := by
+  have h : HasFDerivAt (𝕜 := ℝ) (fun v : ChartE3 => ‖v‖ ^ 2)
+      (2 • innerSL ℝ (0 : ChartE3)) 0 := (hasFDerivAt_id (0 : ChartE3)).norm_sq
+  simpa using h
 
 private theorem hasFDerivAt_standardNeckCapAmbientDen :
     HasFDerivAt (𝕜 := ℝ)
@@ -324,18 +443,27 @@ private theorem hasFDerivAt_ofLp_standardNeckCapPointAmbient (side : Bool) :
 
 theorem hasFDerivAt_standardNeckCapPointAmbient (side : Bool) :
     HasFDerivAt (standardNeckCapPointAmbient side) standardNeckCapAmbientDeriv 0 := by
-  have h := (PiLp.hasFDerivAt_toLp (𝕜 := ℝ) 2
-      (WithLp.ofLp (standardNeckCapPointAmbient side (0 : ChartE3)))).comp (0 : ChartE3)
-    (hasFDerivAt_ofLp_standardNeckCapPointAmbient side)
-  have hfun : WithLp.toLp 2 ∘
-      (fun v : ChartE3 => WithLp.ofLp (standardNeckCapPointAmbient side v)) =
-      standardNeckCapPointAmbient side := by
-    funext v
-    rw [Function.comp_apply, WithLp.toLp_ofLp]
-  rw [hfun] at h
-  exact h
+  have h0 : standardNeckCapAmbientDeriv (0 : ChartE3) = 0 := map_zero _
+  have hL : HasFDerivAt standardNeckCapAmbientDeriv standardNeckCapAmbientDeriv
+      (0 : ChartE3) := standardNeckCapAmbientDeriv.hasFDerivAt
+  have houter : HasFDerivAt (stereoInvFunAux (standardNeckCapAxis side))
+      (ContinuousLinearMap.id ℝ ChartE4) (standardNeckCapAmbientDeriv 0) := by
+    rw [h0]
+    exact hasFDerivAt_stereoInvFunAux (standardNeckCapAxis side)
+  have h := HasFDerivAt.comp (f := standardNeckCapAmbientDeriv) (x := (0 : ChartE3))
+    houter hL
+  have hcomp : HasFDerivAt (fun v => stereoInvFunAux (standardNeckCapAxis side)
+      (standardNeckCapAmbientDeriv v)) standardNeckCapAmbientDeriv 0 := by
+    simpa [Function.comp_def] using h
+  rwa [← standardNeckCapPointAmbient_eq_stereo] at hcomp
 
 attribute [local instance] threeBallChartedSpace threeBall_isManifold
+
+theorem contMDiff_standardNeckCapPointAmbient (side : Bool) :
+    ContMDiff 𝓘(ℝ, ChartE3) 𝓘(ℝ, ChartE4) ∞ (standardNeckCapPointAmbient side) := by
+  rw [standardNeckCapPointAmbient_eq_stereo]
+  exact (contDiff_stereoInvFunAux (v := standardNeckCapAxis side) (m := ∞)).contMDiff.comp
+    standardNeckCapAmbientDeriv.contMDiff
 
 private theorem snocR_eq_lastCases {n : ℕ} (f : Fin n → ℝ) (a : ℝ) :
     snocR f a = Fin.lastCases a f := by
@@ -385,10 +513,6 @@ private theorem contDiff_standardNeckCapAmbientLast (side : Bool) :
         funext fun v => by rw [standardNeckCapAmbientLast, standardNeckCapCAmbient_eq]; rfl]
       exact contDiff_standardNeckCapAmbientT.neg
 
-private def standardNeckCapCoordFun (side : Bool) (v : ChartE3) : Fin 4 → ℝ :=
-  snocR (fun i : Fin 3 => (standardNeckCapUAmbient v).ofLp i)
-    (if side then -standardNeckCapCAmbient v else standardNeckCapCAmbient v)
-
 private theorem contMDiff_standardNeckCapCoordFun (side : Bool) :
     ContMDiff 𝓘(ℝ, ChartE3) 𝓘(ℝ, (Fin 4 → ℝ)) ∞ (standardNeckCapCoordFun side) := by
   rw [contMDiff_pi_space]
@@ -400,18 +524,6 @@ private theorem contMDiff_standardNeckCapCoordFun (side : Bool) :
     simp only [standardNeckCapCoordFun, snocR_castSucc]
     exact ((PiLp.proj (𝕜 := ℝ) 2 (fun _ : Fin 3 => ℝ) j).contMDiff).comp
       contDiff_standardNeckCapUAmbient.contMDiff
-
-theorem contMDiff_standardNeckCapPointAmbient (side : Bool) :
-    ContMDiff 𝓘(ℝ, ChartE3) 𝓘(ℝ, ChartE4) ∞ (standardNeckCapPointAmbient side) := by
-  have hE : ContMDiff 𝓘(ℝ, ChartE3) 𝓘(ℝ, ChartE4) ∞
-      (fun v : ChartE3 => (EuclideanSpace.equiv (𝕜 := ℝ) (ι := Fin 4)).symm
-        (standardNeckCapCoordFun side v)) :=
-    ((EuclideanSpace.equiv (𝕜 := ℝ) (ι := Fin 4)).symm :
-      (Fin 4 → ℝ) →L[ℝ] ChartE4).contMDiff.comp (contMDiff_standardNeckCapCoordFun side)
-  refine hE.congr ?_
-  intro v
-  simp only [EuclideanSpace.equiv, PiLp.continuousLinearEquiv_symm_apply, standardNeckCapCoordFun,
-    standardNeckCapPointAmbient, snocR]
 
 def standardNeckCapAmbient (side : Bool) (v : ThreeBall) : ChartE4 :=
   standardNeckCapPointAmbient side (v : ChartE3)
@@ -646,37 +758,43 @@ theorem standardNeckCapFrame_det :
               (Fin.cons ((2 * standardNeckCapAmbientRadius) • EuclideanSpace.single 2 (1 : ℝ))
                 ![])))) =
       -((2 * standardNeckCapAmbientRadius) ^ 3) := by
-  have hframe : Fin.cons (EuclideanSpace.single (Fin.last 3) (1 : ℝ))
-      (Fin.cons ((2 * standardNeckCapAmbientRadius) • EuclideanSpace.single 0 (1 : ℝ))
-        (Fin.cons ((2 * standardNeckCapAmbientRadius) • EuclideanSpace.single 1 (1 : ℝ))
-          (Fin.cons ((2 * standardNeckCapAmbientRadius) • EuclideanSpace.single 2 (1 : ℝ))
-            ![]))) =
-      (fun j : Fin 4 => (if j = 0 then (1 : ℝ) else 2 * standardNeckCapAmbientRadius) •
-        EuclideanSpace.basisFun (Fin 4) ℝ (standardNeckCapFourCycle j)) := by
-    funext j
-    fin_cases j <;>
-      simp [standardNeckCapFourCycle_zero, standardNeckCapFourCycle_one,
-        standardNeckCapFourCycle_two, standardNeckCapFourCycle_three]
-  rw [hframe]
-  have h := AlternatingMap.map_smul_univ (EuclideanSpace.basisFun (Fin 4) ℝ).toBasis.det
-    (fun j : Fin 4 => if j = 0 then (1 : ℝ) else 2 * standardNeckCapAmbientRadius)
-    (fun j : Fin 4 => EuclideanSpace.basisFun (Fin 4) ℝ (standardNeckCapFourCycle j))
-  rw [h]
-  have hperm : (EuclideanSpace.basisFun (Fin 4) ℝ).toBasis.det
-      (fun j : Fin 4 => EuclideanSpace.basisFun (Fin 4) ℝ (standardNeckCapFourCycle j)) = -1 := by
-    change (EuclideanSpace.basisFun (Fin 4) ℝ).toBasis.det
-      (⇑(EuclideanSpace.basisFun (Fin 4) ℝ).toBasis ∘ ⇑standardNeckCapFourCycle) = -1
-    have h2 := AlternatingMap.map_perm (EuclideanSpace.basisFun (Fin 4) ℝ).toBasis.det
-      (⇑(EuclideanSpace.basisFun (Fin 4) ℝ).toBasis) standardNeckCapFourCycle
-    rw [Basis.det_self, standardNeckCapFourCycle_sign] at h2
-    rw [h2]
-    norm_num
-  rw [hperm]
-  have hprod : (∏ i : Fin 4, (if i = 0 then (1 : ℝ) else 2 * standardNeckCapAmbientRadius)) =
-      (2 * standardNeckCapAmbientRadius) ^ 3 := by
-    rw [Fin.prod_univ_succ]
-    norm_num [Fin.prod_univ_succ]
-  rw [hprod, smul_eq_mul, mul_neg, mul_one]
+  have hframe :
+      (![EuclideanSpace.single (Fin.last 3) (1 : ℝ),
+        (2 * standardNeckCapAmbientRadius) • EuclideanSpace.single 0 (1 : ℝ),
+        (2 * standardNeckCapAmbientRadius) • EuclideanSpace.single 1 (1 : ℝ),
+        (2 * standardNeckCapAmbientRadius) • EuclideanSpace.single 2 (1 : ℝ)] : Fin 4 → ChartE4) =
+      (Fin.cons (EuclideanSpace.single (Fin.last 3) (1 : ℝ))
+        (fun i : Fin 3 => (2 * standardNeckCapAmbientRadius) •
+          EuclideanSpace.single (Fin.castSucc i) (1 : ℝ)) : Fin 4 → ChartE4) := by
+    funext i
+    cases i using Fin.cases with
+    | zero => rfl
+    | succ j =>
+        cases j using Fin.cases with
+        | zero => rfl
+        | succ j =>
+            cases j using Fin.cases with
+            | zero => rfl
+            | succ j => fin_cases j; rfl
+  change (EuclideanSpace.basisFun (Fin 4) ℝ).toBasis.det
+      (![EuclideanSpace.single (Fin.last 3) (1 : ℝ),
+        (2 * standardNeckCapAmbientRadius) • EuclideanSpace.single 0 (1 : ℝ),
+        (2 * standardNeckCapAmbientRadius) • EuclideanSpace.single 1 (1 : ℝ),
+        (2 * standardNeckCapAmbientRadius) • EuclideanSpace.single 2 (1 : ℝ)] : Fin 4 → ChartE4) =
+    -((2 * standardNeckCapAmbientRadius) ^ 3)
+  have hdet := Module.Basis.det_cons_last_smul
+    (b := (EuclideanSpace.basisFun (Fin 4) ℝ).toBasis) (n := 3)
+    (a := 2 * standardNeckCapAmbientRadius)
+  have hdet' :
+      (EuclideanSpace.basisFun (Fin 4) ℝ).toBasis.det
+        (Fin.cons (EuclideanSpace.single (Fin.last 3) (1 : ℝ))
+          (fun i : Fin 3 => (2 * standardNeckCapAmbientRadius) •
+            EuclideanSpace.single (Fin.castSucc i) (1 : ℝ))) =
+        (-1 : ℝ) ^ 3 * (2 * standardNeckCapAmbientRadius) ^ 3 := by
+    simpa only [OrthonormalBasis.coe_toBasis, EuclideanSpace.basisFun_apply] using hdet
+  rw [hframe, hdet']
+  norm_num
+
 
 theorem standardNeckCapFrame_det_neg : -((2 * standardNeckCapAmbientRadius) ^ 3) < 0 := by
   have h : (0 : ℝ) < 2 * standardNeckCapAmbientRadius := by

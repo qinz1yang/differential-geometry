@@ -1,6 +1,7 @@
 import DifferentialGeometry.Analysis.Spectral.Intrinsic.DeTurck.Remainder.Defs
 import DifferentialGeometry.Analysis.Spectral.Tensor.CovGrad.OperatorField.Calculus.SecondGradient
 import DifferentialGeometry.Geometry.Metric.TensorInner.FiberNorm.OrthonormalFrame.TensorRS
+import DifferentialGeometry.Geometry.Metric.TensorInner.FrameComparison
 
 open DifferentialGeometry.TensorMetric (coframeS coframeS_apply fiberNormSqComponent
   fiberNormSqSummand fiberNormSqSummand_eq_component_sq riemannianFiberNormSq)
@@ -124,115 +125,9 @@ private lemma sum_sq_component_le_of_orthonormal
       ≤ (∑ a, (c a) ^ 2) / (1 - δ) := (le_div_iff₀ h1mδ).mpr h4
     _ = (1 / (1 - δ)) * ∑ a, (c a) ^ 2 := by ring
 
-private lemma div_pow_div_arith {t : ℝ} (ht : t ≠ 0) (u : ℝ) :
-    (u / t) ^ 2 / t = u ^ 2 / t ^ 3 := by
-  field_simp
-
 private lemma one_div_mul_pow_arith {t : ℝ} (ht : t ≠ 0) (D u : ℝ) :
     (1 / t) * (D * (u / t ^ 3)) = D * (u / t ^ 4) := by
   field_simp
-
-omit [FiniteDimensional ℝ E] [NeZero (Module.finrank ℝ E)] [CompactSpace M] [I.Boundaryless]
-    [BoundarylessManifold I M] [T2Space M] [SigmaCompactSpace M] in
-private lemma weight_row_g0norm_le
-    (g₀ g₁ : SmoothRiemannianMetric I M) (x : M) {δ δW : ℝ}
-    (h1mδ : (0 : ℝ) < 1 - δ) (hδW0 : 0 ≤ δW)
-    (hcomp : ∀ u : TangentSpace I x,
-      (1 - δ) * g₀.inner x u u ≤ g₁.inner x u u)
-    {d : ℕ} (B : Fin d → TangentSpace I x)
-    (hB : ∀ a b, g₁.inner x (B a) (B b) = if a = b then (1 : ℝ) else 0)
-    (hB0 : ∀ a, g₀.inner x (B a) (B a) ≤ 1 / (1 - δ))
-    (Wx : Tensor0SSpace 2 I x)
-    (hWx : ∀ v w : TangentSpace I x,
-      |Tensor0SSpace.eval Wx ![v, w]| ≤
-        δW * Real.sqrt (g₀.inner x v v) * Real.sqrt (g₀.inner x w w))
-    (a : Fin d) :
-    g₀.inner x
-        (∑ b, Tensor0SSpace.eval Wx ![B a, B b] • B b)
-        (∑ b, Tensor0SSpace.eval Wx ![B a, B b] • B b) ≤
-      δW ^ 2 / (1 - δ) ^ 3 := by
-  classical
-  set c : Fin d → ℝ :=
-    fun b => Tensor0SSpace.eval Wx ![B a, B b] with hc_def
-  set w : TangentSpace I x := ∑ b, c b • B b with hw_def
-  set X : ℝ := g₁.inner x w w with hX_def
-  have hX_sum : X = ∑ b, c b * c b := by
-    rw [hX_def, hw_def]
-    exact metric_inner_orthonormal_pair (I := I) (M := M) g₁ x B hB c c
-  have hX0 : 0 ≤ X := by
-    rw [hX_sum]
-    exact Finset.sum_nonneg (fun b _ => mul_self_nonneg _)
-  have hupd : ∀ z : TangentSpace I x, (![B a, z] : Fin 2 → TangentSpace I x) =
-      Function.update ![B a, B a] 1 z := by
-    intro z
-    funext i
-    fin_cases i <;> simp [Function.update]
-  have hWaw : Tensor0SSpace.eval Wx ![B a, w] = X := by
-    rw [hupd w, hw_def]
-    have hms : Tensor0SSpace.eval Wx
-        (Function.update ![B a, B a] 1 (∑ b, c b • B b)) =
-        ∑ b, Tensor0SSpace.eval Wx
-          (Function.update ![B a, B a] 1 (c b • B b)) :=
-      Wx.toMultilinearMap.map_update_sum Finset.univ (1 : Fin 2)
-        (fun b => c b • B b) ![B a, B a]
-    rw [hms]
-    have hterm : ∀ b : Fin d,
-      Tensor0SSpace.eval Wx
-            (Function.update ![B a, B a] 1 (c b • B b)) =
-          c b * c b := by
-      intro b
-      have hcb : Wx ![B a, B b] = c b := by
-        change Tensor0SSpace.eval Wx ![B a, B b] = c b
-        exact (congrFun hc_def b).symm
-      change Wx (Function.update ![B a, B a] 1 (c b • B b)) = c b * c b
-      rw [Tensor0SSpace.map_update_smul Wx ![B a, B a]
-        (1 : Fin 2) (c b) (B b), ← hupd (B b),
-        smul_eq_mul, hcb]
-    rw [Finset.sum_congr rfl (fun b _ => hterm b), ← hX_sum]
-  have hg0w : g₀.inner x w w ≤ X / (1 - δ) := by
-    have h1 := hcomp w
-    rw [← hX_def] at h1
-    rw [le_div_iff₀ h1mδ]
-    nlinarith [h1]
-  have hkey : X ≤ (δW / (1 - δ)) * Real.sqrt X := by
-    have h1 : |Tensor0SSpace.eval Wx ![B a, w]| ≤
-        δW * Real.sqrt (g₀.inner x (B a) (B a)) * Real.sqrt (g₀.inner x w w) :=
-      hWx (B a) w
-    rw [hWaw, abs_of_nonneg hX0] at h1
-    have h2 : Real.sqrt (g₀.inner x (B a) (B a)) ≤ Real.sqrt (1 / (1 - δ)) :=
-      Real.sqrt_le_sqrt (hB0 a)
-    have h3 : Real.sqrt (g₀.inner x w w) ≤ Real.sqrt (X * (1 / (1 - δ))) := by
-      refine Real.sqrt_le_sqrt ?_
-      rw [mul_one_div]
-      exact hg0w
-    have h4 : Real.sqrt (X * (1 / (1 - δ))) =
-        Real.sqrt X * Real.sqrt (1 / (1 - δ)) := Real.sqrt_mul hX0 _
-    have h1mδ_inv_nonneg : (0 : ℝ) ≤ 1 / (1 - δ) := by positivity
-    have h5 : X ≤ δW * Real.sqrt (1 / (1 - δ)) *
-        (Real.sqrt X * Real.sqrt (1 / (1 - δ))) := by
-      calc X ≤ δW * Real.sqrt (g₀.inner x (B a) (B a)) * Real.sqrt (g₀.inner x w w) := h1
-        _ ≤ δW * Real.sqrt (1 / (1 - δ)) * Real.sqrt (g₀.inner x w w) := by
-            have h6 := mul_le_mul_of_nonneg_left h2 hδW0
-            exact mul_le_mul_of_nonneg_right h6 (Real.sqrt_nonneg _)
-        _ ≤ δW * Real.sqrt (1 / (1 - δ)) *
-            (Real.sqrt X * Real.sqrt (1 / (1 - δ))) := by
-            rw [← h4]
-            exact mul_le_mul_of_nonneg_left h3
-              (mul_nonneg hδW0 (Real.sqrt_nonneg _))
-    calc X ≤ δW * Real.sqrt (1 / (1 - δ)) *
-          (Real.sqrt X * Real.sqrt (1 / (1 - δ))) := h5
-      _ = δW * (Real.sqrt (1 / (1 - δ)) * Real.sqrt (1 / (1 - δ))) * Real.sqrt X := by
-          ring
-      _ = δW * (1 / (1 - δ)) * Real.sqrt X := by
-          rw [Real.mul_self_sqrt h1mδ_inv_nonneg]
-      _ = (δW / (1 - δ)) * Real.sqrt X := by ring
-  have hXle : X ≤ (δW / (1 - δ)) ^ 2 := by
-    have hc_nn : (0 : ℝ) ≤ δW / (1 - δ) := div_nonneg hδW0 (le_of_lt h1mδ)
-    nlinarith [hkey, Real.sq_sqrt hX0, Real.sqrt_nonneg X,
-      sq_nonneg (Real.sqrt X - δW / (1 - δ))]
-  calc g₀.inner x w w ≤ X / (1 - δ) := hg0w
-    _ ≤ (δW / (1 - δ)) ^ 2 / (1 - δ) := by gcongr
-    _ = δW ^ 2 / (1 - δ) ^ 3 := div_pow_div_arith (ne_of_gt h1mδ) δW
 
 attribute [-instance] Tensor0SBundle.tensorRSSpaceNormedAddCommGroup
   Tensor0SBundle.tensorRSSpaceNormedSpace in
@@ -276,20 +171,6 @@ theorem riemannianFiberNormSq_curvatureActionMonomialTrace_le
       g₁.inner x (smoothOrthoFrame (I := I) g₁ x a x)
         (smoothOrthoFrame (I := I) g₁ x b x) = if a = b then (1 : ℝ) else 0 :=
     fun a b => smoothOrthoFrame_orthonormal_at_center (I := I) g₁ x a b
-  have hB0 : ∀ a : Fin (Module.finrank ℝ E),
-      g₀.inner x (smoothOrthoFrame (I := I) g₁ x a x)
-        (smoothOrthoFrame (I := I) g₁ x a x) ≤ 1 / (1 - δ) := by
-    intro a
-    have h1 := hcomp (smoothOrthoFrame (I := I) g₁ x a x)
-    have h2 : g₁.inner x (smoothOrthoFrame (I := I) g₁ x a x)
-        (smoothOrthoFrame (I := I) g₁ x a x) = 1 := by
-      rw [hBackground1 a a]
-      simp
-    have h0 : 0 ≤ g₀.inner x (smoothOrthoFrame (I := I) g₁ x a x)
-        (smoothOrthoFrame (I := I) g₁ x a x) :=
-      metric_inner_self_nonneg (I := I) (M := M) g₀ x _
-    rw [le_div_iff₀ h1mδ]
-    nlinarith [h1, h2]
   set Wm : Fin (Module.finrank ℝ E) → Fin (Module.finrank ℝ E) → ℝ :=
     fun a b => Tensor0SSpace.eval (W x)
       ![smoothOrthoFrame (I := I) g₁ x a x,
@@ -488,8 +369,9 @@ theorem riemannianFiberNormSq_curvatureActionMonomialTrace_le
       intro a
       rw [Finset.sum_congr rfl (fun l _ => by rw [hq_eq a l])]
       rw [hpars (∑ b, Wm a b • smoothOrthoFrame (I := I) g₁ x b x)]
-      exact weight_row_g0norm_le (I := I) (M := M) g₀ g₁ x h1mδ hδW0 hcomp
-        (fun a => smoothOrthoFrame (I := I) g₁ x a x) hBackground1 hB0 (W x) (hW x) a
+      exact DifferentialGeometry.TensorMetric.weight_row_g0norm_le
+        (I := I) (M := M) g₀ g₁ x h1mδ hδW0 hcomp
+        (fun a => smoothOrthoFrame (I := I) g₁ x a x) hBackground1 (W x) (hW x) a
     calc ∑ k, ∑ l, (V k l) ^ 2 = ∑ l, ∑ k, (V k l) ^ 2 := Finset.sum_comm
       _ ≤ ∑ l : Fin (Module.finrank ℝ E),
             (1 / (1 - δ)) * ∑ a, (∑ b, Wm a b * A l b) ^ 2 :=

@@ -39,14 +39,14 @@ private theorem order_comm_le (k : ℕ) : (CurvatureExpression.comm k).maxOrder 
     intro q
     split <;> change max (k + 1) 0 ≤ k + 1 <;> omega
 
-theorem CurvatureExpression.maxOrder_residual_le (k : ℕ) : (residual k).maxOrder ≤ k := by
+theorem CurvatureExpression.maxOrder_residual_le (k : ℕ) : (CurvatureExpression.residual k).maxOrder ≤ k := by
   induction k with
   | zero => change 0 ≤ 0; exact le_rfl
   | succ k ih =>
-      have hs := maxOrder_spatialDerivative_le (residual k)
+      have hs := maxOrder_spatialDerivative_le (CurvatureExpression.residual k)
       have hc := order_comm_le k
       have hg := order_gamma_le k
-      simp only [residual, maxOrder]
+      simp only [CurvatureExpression.residual, maxOrder]
       omega
 
 private theorem order_timeLeaf_le (k : ℕ) : (CurvatureExpression.timeLeaf k).maxOrder ≤ k + 2 := by

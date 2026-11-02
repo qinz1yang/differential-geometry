@@ -1,4 +1,5 @@
 import DifferentialGeometry.Geometry.Collapse.StaticRegisterChainCircleFactsAtOCL
+import DifferentialGeometry.Geometry.Bundle.Trivialization
 
 set_option autoImplicit false
 
@@ -19,14 +20,6 @@ variable {EN HN EN' HN' : Type*} [NormedAddCommGroup EN] [NormedSpace ℝ EN] [T
   {I : ModelWithCorners ℝ EN HN} {I' : ModelWithCorners ℝ EN' HN'} {N : Type*}
   [TopologicalSpace N] [ChartedSpace HN N]
 
-def _root_.Diffeomorph.opensCongr {U U' : Opens N} (h : U = U') : U ≃ₘ⟮I, I⟯ U' where
-  toFun x := ⟨x.1, by rw [← h]; exact x.2⟩
-  invFun y := ⟨y.1, by rw [h]; exact y.2⟩
-  left_inv _ := rfl
-  right_inv _ := rfl
-  contMDiff_toFun := (ContMDiff.subtypeVal_comp_iff U' _).mp contMDiff_subtype_val
-  contMDiff_invFun := (ContMDiff.subtypeVal_comp_iff U _).mp contMDiff_subtype_val
-
 def _root_.Diffeomorph.opensTop : (⊤ : Opens N) ≃ₘ⟮I, I⟯ N where
   toFun x := x.1
   invFun y := ⟨y, trivial⟩
@@ -45,23 +38,15 @@ def trivPullback (πw : C(Dw, Bw)) (πx : C(Dx, Bx)) (α : Dw ≃ₘ⟮I, I'⟯ 
     (Ψ : (Opens.comap πx Q) ≃ₘ⟮I', (𝓡 2).prod (𝓡 1)⟯ (Q × Circle)) :
     (Opens.comap πw (Opens.comap ⟨β, β.continuous⟩ Q))
       ≃ₘ⟮I, (𝓡 2).prod (𝓡 1)⟯ ((Opens.comap ⟨β, β.continuous⟩ Q) × Circle) :=
-  (Diffeomorph.opensCongr (I := I) (show Opens.comap πw (Opens.comap ⟨β, β.continuous⟩ Q) =
-      Opens.comap ⟨α, α.continuous⟩ (Opens.comap πx Q) from
-    Opens.ext (Set.ext fun x => by
-      change β (πw x) ∈ Q ↔ πx (α x) ∈ Q
-      rw [hcomm]))).trans
-    ((α.restrictPreimage74 (Opens.comap πx Q)).trans
-      (Ψ.trans ((β.restrictPreimage74 Q).symm.prodCongr (Diffeomorph.refl (𝓡 1) Circle ∞))))
+  Diffeomorph.trivializationPullback πw πx α β hcomm Q Ψ
 
 theorem trivPullback_OCL_proj (πw : C(Dw, Bw)) (πx : C(Dx, Bx)) (α : Dw ≃ₘ⟮I, I'⟯ Dx)
     (β : Bw ≃ₘ⟮𝓡 2, 𝓡 2⟯ Bx) (hcomm : ∀ x, πx (α x) = β (πw x)) (Q : Opens Bx)
     (Ψ : (Opens.comap πx Q) ≃ₘ⟮I', (𝓡 2).prod (𝓡 1)⟯ (Q × Circle))
     (hΨ : ∀ x, (Ψ x).1.1 = πx x.1)
     (x : Opens.comap πw (Opens.comap ⟨β, β.continuous⟩ Q)) :
-    ((trivPullback πw πx α β hcomm Q Ψ x).1).val = πw x.val := by
-  change β.symm (Ψ _).1.1 = πw x.val
-  exact (congrArg β.symm (hΨ _)).trans
-    ((congrArg β.symm (hcomm x.1)).trans (β.symm_apply_apply (πw x.1)))
+    ((trivPullback πw πx α β hcomm Q Ψ x).1).val = πw x.val :=
+  Diffeomorph.trivializationPullback_fst πw πx α β hcomm Q Ψ hΨ x
 
 end Generic
 

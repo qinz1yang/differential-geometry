@@ -144,7 +144,7 @@ set_option backward.isDefEq.respectTransparency false in
 omit [FiniteDimensional ℝ E] [NeZero (Module.finrank ℝ E)] [CompactSpace M] [I.Boundaryless]
     [T2Space M] [SigmaCompactSpace M] in
 private theorem vec_iteratedPartialSnd_set_contMDiffOn_Icc_finiteOrder
-    {V : Type*} [NormedAddCommGroup V] [NormedSpace ℝ V] [FiniteDimensional ℝ V]
+    {V : Type*} [NormedAddCommGroup V] [NormedSpace ℝ V]
     {T : ℝ} (U : Set M) (hT : 0 < T) (Vf : M → ℝ → V) (j N : ℕ)
     (hVf : ContMDiffOn (I.prod 𝓘(ℝ, ℝ)) 𝓘(ℝ, V) ((N + j : ℕ) : WithTop ℕ∞)
       (fun p : M × ℝ => Vf p.1 p.2) (U ×ˢ Set.Icc (0 : ℝ) T)) :

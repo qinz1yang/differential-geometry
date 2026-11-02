@@ -3,6 +3,7 @@ import DifferentialGeometry.Geometry.Flow.RicciFlow.Estimates.MetricComparison
 import DifferentialGeometry.Analysis.Parabolic.Bernstein.CutoffMaximum
 import DifferentialGeometry.Geometry.Flow.RicciFlow.Evolution.Curvature.Derivatives.Evolution.HeatEquation
 import DifferentialGeometry.Geometry.Metric.SolutionBasic
+import DifferentialGeometry.Geometry.Operator.Gradient.Comparison
 
 open DifferentialGeometry.SmoothRiemannianMetric
   (metric_inner_cauchy_schwarz_sq
@@ -314,44 +315,6 @@ structure ShiInitialDistanceCutoff
         (ShiSelfCoupledLowerSupportAt (I := I) (flowG (I := I) S) T A
           (fun s y => B + Dcoef * Real.sqrt (chi y) * Theta s y)
           (fun _ y => chi y) t x)
-
-omit [NeZero (Module.finrank Real E)] [I.Boundaryless] [IsManifold I 1 M]
-  [SigmaCompactSpace M] [T2Space M] in
-private theorem gradientFun_sq_le_of_metric_le
-    (g₀ g₁ : SmoothRiemannianMetric I M) {x : M} {c A : Real}
-    (hc0 : 0 ≤ c) (hA0 : 0 ≤ A)
-    (hle : ∀ v : TangentSpace I x, g₀.inner x v v ≤ c * g₁.inner x v v)
-    (f : M → Real)
-    (hA : g₀.inner x (gradientFun (I := I) g₀ f x)
-      (gradientFun (I := I) g₀ f x) ≤ A) :
-    g₁.inner x (gradientFun (I := I) g₁ f x)
-      (gradientFun (I := I) g₁ f x) ≤ c * A := by
-  set X : TangentSpace I x := gradientFun (I := I) g₁ f x with hX
-  set Y : TangentSpace I x := gradientFun (I := I) g₀ f x with hY
-  have hz0 : 0 ≤ g₁.inner x X X :=
-    metric_inner_self_nonneg (I := I) (M := M) g₁ x X
-  have hbnn : 0 ≤ g₀.inner x X X :=
-    metric_inner_self_nonneg (I := I) (M := M) g₀ x X
-  have hkey : g₁.inner x X X = g₀.inner x Y X := by
-    rw [hX, hY, inner_gradientFun (I := I) g₁ f x X,
-      inner_gradientFun (I := I) g₀ f x X]
-  have hcs : (g₀.inner x Y X) ^ 2 ≤ g₀.inner x Y Y * g₀.inner x X X :=
-    metric_inner_cauchy_schwarz_sq (I := I) (M := M) g₀ x Y X
-  have h1 : (g₁.inner x X X) ^ 2 ≤ (c * A) * g₁.inner x X X := by
-    calc
-      (g₁.inner x X X) ^ 2 = (g₀.inner x Y X) ^ 2 := by rw [hkey]
-      _ ≤ g₀.inner x Y Y * g₀.inner x X X := hcs
-      _ ≤ A * g₀.inner x X X := mul_le_mul_of_nonneg_right hA hbnn
-      _ ≤ A * (c * g₁.inner x X X) :=
-        mul_le_mul_of_nonneg_left (hle X) hA0
-      _ = (c * A) * g₁.inner x X X := by ring
-  rcases eq_or_lt_of_le hz0 with hzero | hpos
-  · rw [← hzero]
-    exact mul_nonneg hc0 hA0
-  · have h2 : g₁.inner x X X * g₁.inner x X X ≤ (c * A) * g₁.inner x X X := by
-      rw [← pow_two]
-      exact h1
-    exact le_of_mul_le_mul_right h2 hpos
 
 omit [IsManifold I 1 M] in
 private theorem exists_initialDistance_calabi_support

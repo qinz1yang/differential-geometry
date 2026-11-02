@@ -7,6 +7,9 @@ import Mathlib.Tactic.NormNum
 import Mathlib.Tactic.FunProp
 import Mathlib.MeasureTheory.Function.LocallyIntegrable
 import DifferentialGeometry.Analysis.Integration.Integral.RegionBetween
+import Mathlib.Analysis.Calculus.Deriv.Mul
+import Mathlib.Analysis.Calculus.LineDeriv.Basic
+import Mathlib.Analysis.Calculus.Deriv.Shift
 
 noncomputable section
 
@@ -15,24 +18,92 @@ open scoped Topology NNReal
 
 namespace LipschitzWith
 
+private theorem lineDeriv_prod_smul_eq_deriv
+    {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
+    (h : ℝ × E → ℝ) (x : ℝ) (v : E) (t : ℝ) :
+    lineDeriv ℝ h (x, t • v) (0, v) =
+      deriv (fun s : ℝ => h (x, s • v)) t := by
+  have hfun : (fun s : ℝ => h ((x, t • v) + s • (0, v))) =
+      fun s : ℝ => h (x, (t + s) • v) := by
+    funext s
+    simp [add_smul]
+  simp only [lineDeriv, hfun]
+  simpa only [add_zero] using
+    (deriv_comp_const_add (f := fun s : ℝ => h (x, s • v)) (a := t) (x := 0))
+
+private theorem lipschitzWith_smul_const
+    {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] (v : E) :
+    LipschitzWith ‖v‖₊ (fun t : ℝ => t • v) := by
+  rw [lipschitzWith_iff_dist_le_mul]
+  intro x y
+  have h : dist (x • v) (y • v) = dist x y * ‖v‖ := by
+    rw [dist_eq_norm, ← sub_smul, norm_smul, Real.norm_eq_abs, dist_eq_norm,
+      Real.norm_eq_abs]
+  rw [h, coe_nnnorm, mul_comm]
+
+theorem ae_integral_lineDeriv_snd_smul_eq_sub
+    {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
+    {K : ℝ≥0} {f : ℝ × E → ℝ} (hf : LipschitzWith K f) (v : E) :
+    ∀ᵐ x : ℝ, ∀ a b : ℝ,
+      (∫ t in a..b, lineDeriv ℝ f (x, t • v) (0, v)) =
+        f (x, b • v) - f (x, a • v) := by
+  filter_upwards [] with x
+  intro a b
+  let g : ℝ → ℝ := fun t => f (x, t • v)
+  have hg : LipschitzWith (K * max 0 ‖v‖₊) g :=
+    hf.comp ((LipschitzWith.const x).prodMk (lipschitzWith_smul_const v))
+  have hac : AbsolutelyContinuousOnInterval g a b :=
+    hg.lipschitzOnWith.absolutelyContinuousOnInterval
+  rw [← hac.integral_deriv_eq_sub]
+  apply intervalIntegral.integral_congr_ae
+  filter_upwards [] with t _
+  exact lineDeriv_prod_smul_eq_deriv f x v t
+
 theorem ae_integral_fderiv_snd_eq_sub
     {K : ℝ≥0} {f : ℝ × ℝ → ℝ} (hf : LipschitzWith K f) :
     ∀ᵐ x : ℝ, ∀ a b : ℝ,
       (∫ y in a..b, fderiv ℝ f (x, y) (0, 1)) = f (x, b) - f (x, a) := by
   have hd : ∀ᵐ x : ℝ, ∀ᵐ y : ℝ, DifferentiableAt ℝ f (x, y) :=
     Measure.ae_ae_of_ae_prod hf.ae_differentiableAt
-  filter_upwards [hd] with x hx
+  filter_upwards [ae_integral_lineDeriv_snd_smul_eq_sub (E := ℝ) hf (1 : ℝ), hd]
+    with x hx hxd
   intro a b
-  have hs : LipschitzWith K (fun y : ℝ => f (x, y)) :=
-    fun a b => by simpa only [Prod.edist_eq, edist_self, zero_max] using hf (x, a) (x, b)
-  have hac : AbsolutelyContinuousOnInterval (fun y : ℝ => f (x, y)) a b :=
-    hs.lipschitzOnWith.absolutelyContinuousOnInterval
-  rw [← hac.integral_deriv_eq_sub]
+  calc
+    (∫ y in a..b, fderiv ℝ f (x, y) (0, 1)) =
+        ∫ y in a..b, lineDeriv ℝ f (x, y) (0, 1) := by
+      apply intervalIntegral.integral_congr_ae
+      filter_upwards [hxd] with y hy _
+      exact (hy.lineDeriv_eq_fderiv (v := (0, 1))).symm
+    _ = f (x, b) - f (x, a) := by
+      simpa using hx a b
+
+private theorem ae_integral_lineDeriv_mul_add_smul_eq_sub
+    {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
+    {K L : ℝ≥0} {f g : ℝ × E → ℝ}
+    (hf : LipschitzWith K f) (hg : LipschitzWith L g) (v : E) :
+    ∀ᵐ x : ℝ, ∀ a b : ℝ,
+      (∫ t in a..b,
+        lineDeriv ℝ f (x, t • v) (0, v) * g (x, t • v) +
+          f (x, t • v) * lineDeriv ℝ g (x, t • v) (0, v)) =
+        f (x, b • v) * g (x, b • v) -
+          f (x, a • v) * g (x, a • v) := by
+  filter_upwards [] with x
+  intro a b
+  let F : ℝ → ℝ := fun t => f (x, t • v)
+  let G : ℝ → ℝ := fun t => g (x, t • v)
+  have hF : LipschitzWith (K * max 0 ‖v‖₊) F :=
+    hf.comp ((LipschitzWith.const x).prodMk (lipschitzWith_smul_const v))
+  have hG : LipschitzWith (L * max 0 ‖v‖₊) G :=
+    hg.comp ((LipschitzWith.const x).prodMk (lipschitzWith_smul_const v))
+  have hacF : AbsolutelyContinuousOnInterval F a b :=
+    hF.lipschitzOnWith.absolutelyContinuousOnInterval
+  have hacG : AbsolutelyContinuousOnInterval G a b :=
+    hG.lipschitzOnWith.absolutelyContinuousOnInterval
+  rw [← hacF.integral_deriv_mul_eq_sub hacG]
   apply intervalIntegral.integral_congr_ae
-  filter_upwards [hx] with y hy _
-  have hp : HasDerivAt (fun t : ℝ => (x, t)) (0, 1) y :=
-    (hasDerivAt_const y x).prodMk (hasDerivAt_id y)
-  exact (hy.hasFDerivAt.comp_hasDerivAt y hp).deriv.symm
+  filter_upwards [] with t _
+  rw [lineDeriv_prod_smul_eq_deriv f x v t,
+    lineDeriv_prod_smul_eq_deriv g x v t]
 
 theorem ae_integral_mul_fderiv_snd_add_eq_boundary
     {K L : ℝ≥0} {f g : ℝ × ℝ → ℝ} (hf : LipschitzWith K f) (hg : LipschitzWith L g) :
@@ -44,26 +115,20 @@ theorem ae_integral_mul_fderiv_snd_add_eq_boundary
     Measure.ae_ae_of_ae_prod hf.ae_differentiableAt
   have hdg : ∀ᵐ x : ℝ, ∀ᵐ y : ℝ, DifferentiableAt ℝ g (x, y) :=
     Measure.ae_ae_of_ae_prod hg.ae_differentiableAt
-  filter_upwards [hdf, hdg] with x hxf hxg
+  filter_upwards [ae_integral_lineDeriv_mul_add_smul_eq_sub hf hg (1 : ℝ), hdf, hdg]
+    with x hx hxf hxg
   intro a b
-  have hsf : LipschitzWith K (fun y : ℝ => f (x, y)) :=
-    fun a b => by simpa only [Prod.edist_eq, edist_self, zero_max] using hf (x, a) (x, b)
-  have hsg : LipschitzWith L (fun y : ℝ => g (x, y)) :=
-    fun a b => by simpa only [Prod.edist_eq, edist_self, zero_max] using hg (x, a) (x, b)
-  have hacf : AbsolutelyContinuousOnInterval (fun y : ℝ => f (x, y)) a b :=
-    hsf.lipschitzOnWith.absolutelyContinuousOnInterval
-  have hacg : AbsolutelyContinuousOnInterval (fun y : ℝ => g (x, y)) a b :=
-    hsg.lipschitzOnWith.absolutelyContinuousOnInterval
-  rw [← hacf.integral_deriv_mul_eq_sub hacg]
-  apply intervalIntegral.integral_congr_ae
-  filter_upwards [hxf, hxg] with y hyf hyg _
-  have hp : HasDerivAt (fun t : ℝ => (x, t)) (0, 1) y :=
-    (hasDerivAt_const y x).prodMk (hasDerivAt_id y)
-  have hfy : deriv (fun t : ℝ => f (x, t)) y = fderiv ℝ f (x, y) (0, 1) :=
-    (hyf.hasFDerivAt.comp_hasDerivAt y hp).deriv
-  have hgy : deriv (fun t : ℝ => g (x, t)) y = fderiv ℝ g (x, y) (0, 1) :=
-    (hyg.hasFDerivAt.comp_hasDerivAt y hp).deriv
-  rw [hfy, hgy]
+  calc
+    (∫ y in a..b, fderiv ℝ f (x, y) (0, 1) * g (x, y) +
+        f (x, y) * fderiv ℝ g (x, y) (0, 1)) =
+        ∫ y in a..b, lineDeriv ℝ f (x, y) (0, 1) * g (x, y) +
+          f (x, y) * lineDeriv ℝ g (x, y) (0, 1) := by
+      apply intervalIntegral.integral_congr_ae
+      filter_upwards [hxf, hxg] with y hyf hyg _
+      rw [← hyf.lineDeriv_eq_fderiv (v := (0, 1)),
+        ← hyg.lineDeriv_eq_fderiv (v := (0, 1))]
+    _ = f (x, b) * g (x, b) - f (x, a) * g (x, a) := by
+      simpa using hx a b
 
 theorem integral_chord_fderiv_snd_eq_boundary
     {K : ℝ≥0} {f : ℝ × ℝ → ℝ} (hf : LipschitzWith K f)

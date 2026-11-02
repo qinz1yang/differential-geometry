@@ -1,5 +1,6 @@
 import DifferentialGeometry.Geometry.Flow.RicciFlow.Extinction.Width.PlateauMorreyFrontier
 import DifferentialGeometry.Geometry.Flow.RicciFlow.Extinction.Width.PlateauUpperComparison
+import DifferentialGeometry.Topology.Diffeomorph.CompactIsotopy
 
 noncomputable section
 
@@ -155,8 +156,10 @@ theorem exists_diskBoundaryVelocityExtension_of_loopFamilyVelocityExtension
       ∀ x : ℝ, (u.isotopyVelocity Φ (Icc a b) t₀ hid
           (diskBoundary (x : Surgery.Topology.Circle)) : E) =
         ((curveOfLoopFamily γ).velocity (I := I) (Icc a b) x t₀ : E) := by
+  obtain ⟨X, hX, hvelIci, hvelIic⟩ := hvel
   obtain ⟨ε, hε, Φ, hΦ, hid, htraj⟩ :=
-    rfs_csf_boundary_isotopy_of_velocityExtension a b γ t₀ ⟨ht₀.1.le, ht₀.2.le⟩ hvel
+    Diffeomorph.exists_isotopy_of_velocityExtension (I := I) (M := Q)
+      a b γ t₀ ⟨ht₀.1.le, ht₀.2.le⟩ X hX hvelIci hvelIic
   have hS : Icc a b ∩ Ioo (t₀ - ε) (t₀ + ε) ∈ 𝓝 t₀ :=
     Filter.inter_mem (Icc_mem_nhds_iff.mpr ⟨ht₀.1, ht₀.2⟩)
       (isOpen_Ioo.mem_nhds ⟨by linarith, by linarith⟩)
@@ -183,8 +186,10 @@ theorem exists_transportedAreaFirstVariation_of_loopFamilyVelocityExtension
       (∀ t ∈ Icc a b ∩ Ioo (t₀ - ε) (t₀ + ε), ∀ z : Surgery.Topology.Circle,
         Φ t (γ t₀ z) = γ t z) ∧
       TransportedAreaFirstVariation W t₀ ⟨ht₀.1.le, ht₀.2⟩ u Φ hid := by
+  obtain ⟨X, hX, hvelIci, hvelIic⟩ := hvel
   obtain ⟨ε, hε, Φ, hΦ, hid, htraj⟩ :=
-    rfs_csf_boundary_isotopy_of_velocityExtension a b γ t₀ ⟨ht₀.1.le, ht₀.2.le⟩ hvel
+    Diffeomorph.exists_isotopy_of_velocityExtension (I := I) (M := Q)
+      a b γ t₀ ⟨ht₀.1.le, ht₀.2.le⟩ X hX hvelIci hvelIic
   have hsub : Ioo a b ∩ Ioo (t₀ - ε) (t₀ + ε) ⊆ Icc a b ∩ Ioo (t₀ - ε) (t₀ + ε) :=
     fun t ht => ⟨⟨ht.1.1.le, ht.1.2.le⟩, ht.2⟩
   have hΦ' := hΦ.mono (Set.prod_mono Subset.rfl hsub)

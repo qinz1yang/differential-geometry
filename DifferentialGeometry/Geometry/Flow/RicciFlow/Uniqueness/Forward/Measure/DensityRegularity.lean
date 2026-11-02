@@ -129,7 +129,7 @@ theorem chartGramDet_jointContMDiffOn {J : Set ℝ} (x₀ : M)
     rw [Matrix.det_apply]
     simp [Units.smul_def]
   rw [hexp]
-  refine contMDiffOn_finsetSum (fun σ _ => ?_)
+  refine RicciFlow.contMDiffOn_finsetSum (fun σ _ => ?_)
   refine ContMDiffOn.mul (contMDiffOn_const (c := ((Equiv.Perm.sign σ : ℤ) : ℝ))) ?_
   exact contMDiffOn_finsetProd (fun k _ => hgram (σ k) k)
 
@@ -153,7 +153,7 @@ theorem chartGramAdj_jointContMDiffOn {J : Set ℝ} (x₀ : M)
     rw [Matrix.adjugate_apply, Matrix.det_apply]
     simp [Units.smul_def]
   rw [hexp]
-  refine contMDiffOn_finsetSum (fun σ _ => ?_)
+  refine RicciFlow.contMDiffOn_finsetSum (fun σ _ => ?_)
   refine ContMDiffOn.mul (contMDiffOn_const (c := ((Equiv.Perm.sign σ : ℤ) : ℝ))) ?_
   refine contMDiffOn_finsetProd (fun k _ => ?_)
   by_cases hσk : σ k = j

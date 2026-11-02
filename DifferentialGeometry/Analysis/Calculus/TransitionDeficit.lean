@@ -1,4 +1,6 @@
 import DifferentialGeometry.Geometry.Neck.CapProfile
+import Mathlib.Analysis.Convex.Deriv
+import Mathlib.LinearAlgebra.AffineSpace.Slope
 
 set_option autoImplicit false
 
@@ -82,17 +84,25 @@ private theorem integral_terminal_speed (s : ℝ) :
 
 theorem terminalAngleDeficit_le_mul_deriv {s : ℝ} (hs : 0 ≤ s) :
     terminalAngleDeficit s ≤ s * deriv terminalAngleDeficit s := by
-  have hmono : Monotone (deriv terminalAngleDeficit) := by
-    intro x y hxy
-    simp only [deriv_terminalAngleDeficit]
-    exact antitone_deriv_angle (by linarith)
-  have hd := (contDiff_infty_iff_deriv.mp contDiff_terminalAngleDeficit).2
-  have h := intervalIntegral.integral_mono_on hs
-    (hd.continuous.intervalIntegrable (μ := MeasureTheory.volume) 0 s)
-    (intervalIntegrable_const (c := deriv terminalAngleDeficit s))
-    (fun t ht => hmono ht.2)
-  simpa only [integral_terminal_speed, intervalIntegral.integral_const,
-    sub_zero, smul_eq_mul] using h
+  rcases eq_or_lt_of_le hs with rfl | hs
+  · simp
+  have hconv : ConvexOn ℝ (Ici 0) terminalAngleDeficit := by
+    refine MonotoneOn.convexOn_of_deriv (convex_Ici 0)
+      contDiff_terminalAngleDeficit.continuous.continuousOn ?_ ?_
+    · rw [interior_Ici]
+      exact (contDiff_terminalAngleDeficit.differentiable (by simp)).differentiableOn
+    · rw [interior_Ici]
+      intro x _ y _ hxy
+      simp only [deriv_terminalAngleDeficit]
+      exact antitone_deriv_angle (by linarith)
+  have h := hconv.slope_le_deriv (x := 0) (y := s) (by simp) (by simpa using hs.le) hs
+    ((contDiff_terminalAngleDeficit.differentiable (by simp)).differentiableAt)
+  rw [slope_def_field] at h
+  simp only [terminalAngleDeficit_zero, sub_zero] at h
+  have hsne : s ≠ 0 := ne_of_gt hs
+  have hm := mul_le_mul_of_nonneg_right h hs.le
+  rw [div_mul_cancel₀ _ hsne] at hm
+  simpa only [mul_comm] using hm
 
 theorem tendsto_terminalAngleDeficit_zero :
     Tendsto terminalAngleDeficit (𝓝 0) (𝓝 0) := by

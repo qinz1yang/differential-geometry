@@ -1,6 +1,7 @@
 import DifferentialGeometry.Analysis.Sobolev.Tools.FrechetKolmogorov
 import DifferentialGeometry.Analysis.Sobolev.Tools.Translation
 import DifferentialGeometry.External.DeGiorgi.SobolevSpace.Approximation
+import DifferentialGeometry.Analysis.Sobolev.TranslationEstimate
 
 noncomputable section
 
@@ -177,7 +178,8 @@ lemma eLpNorm_translate_sub_le_sum_components
   have hStepA :
       eLpNorm (fun x => φ x - φ (x - h)) p volume ≤
         ENNReal.ofReal ‖h‖ * eLpNorm (fun x => ‖fderiv ℝ φ x‖) p volume :=
-    eLpNorm_translate_sub_le_smul_eLpNorm_fderiv (d := d) hp_one hp_top hφ h
+    DifferentialGeometry.Analysis.Sobolev.eLpNorm_sub_translate_le_norm_mul_eLpNorm_fderiv
+      (μ := volume) hp_one hp_top (hφ.of_le (by norm_cast)) h
   have hSym :
       eLpNorm (fun x => φ (x - h) - φ x) p volume =
         eLpNorm (fun x => φ x - φ (x - h)) p volume := by
@@ -372,8 +374,14 @@ theorem eLpNorm_translate_sub_le_of_memW01p
           ∑ i : Fin d,
             eLpNorm (fun x => (fderiv ℝ (φ n) x) (EuclideanSpace.single i 1))
               p volume :=
-    fun n =>
-      eLpNorm_translate_sub_le_sum_components hp_one hp_top (hφ_smooth n) h
+    fun n => by
+      rw [show (fun x => φ n (x - h) - φ n x) =
+        ((fun x => φ n (x - h)) - (fun x => φ n x)) from rfl,
+        eLpNorm_sub_comm]
+      exact
+        (DifferentialGeometry.Analysis.Sobolev.eLpNorm_sub_translate_le_norm_mul_eLpNorm_fderiv
+          (μ := volume) hp_one hp_top ((hφ_smooth n).of_le (by norm_cast)) h).trans
+          (mul_le_mul' le_rfl (eLpNorm_fderiv_le_sum_components hp_one (hφ_smooth n)))
   have hgrad_eLp_eq :
       ∀ n i,
         eLpNorm (fun x => (fderiv ℝ (φ n) x) (EuclideanSpace.single i 1)) p volume =

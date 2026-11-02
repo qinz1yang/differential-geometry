@@ -37,7 +37,7 @@ theorem integral_shifted_principal_ge_local
       lam * ∑ i, (ξ i)^2 ≤ ∑ i, ∑ j, A i j y * ξ i * ξ j)
     (k : Fin d) (h : ℝ) (hηs : cthickening |h| (tsupport η) ⊆ Ω) :
     lam * (∫ x, (η x)^2 * ∑ i, (diffQuot k h (g i) x)^2) ≤
-      ∑ i, ∑ j, ∫ x, translate k h (A i j) x * (η x)^2 *
+      ∑ i, ∑ j, ∫ x, Sobolev.translate k h (A i j) x * (η x)^2 *
         diffQuot k h (g i) x * diffQuot k h (g j) x := by
   exact DifferentialGeometry.Analysis.Elliptic.integral_translate_mul_diffQuot_self_ge
     hΩ hg hA hcoer hη hηc k h hηs
@@ -45,14 +45,14 @@ theorem integral_shifted_principal_ge_local
 private theorem continuousOn_translate_diffQuot
     {Ω K : Set E} {c : E → ℝ} (hc : ContinuousOn c Ω)
     (k : Fin d) (s : ℝ) (hKΩ : cthickening |s| K ⊆ Ω) :
-    ContinuousOn (translate k s c) K ∧ ContinuousOn (diffQuot k s c) K := by
+    ContinuousOn (Sobolev.translate k s c) K ∧ ContinuousOn (diffQuot k s c) K := by
   have hshift : MapsTo (fun x => x + s • EuclideanSpace.single k (1 : ℝ)) K Ω := by
     intro x hx
     apply hKΩ
     apply closedBall_subset_cthickening hx |s|
     rw [mem_closedBall, dist_eq_norm, add_sub_cancel_left, norm_smul]
     simp only [PiLp.norm_single, norm_one, mul_one, Real.norm_eq_abs, le_refl]
-  have hτ : ContinuousOn (translate k s c) K :=
+  have hτ : ContinuousOn (Sobolev.translate k s c) K :=
     hc.comp (continuous_id.add continuous_const).continuousOn hshift
   refine ⟨hτ, ?_⟩
   by_cases hs : s = 0
@@ -62,7 +62,7 @@ private theorem continuousOn_translate_diffQuot
   have hbase : K ⊆ Ω := (self_subset_cthickening _).trans hKΩ
   apply ((hτ.sub (hc.mono hbase)).div_const s).congr
   intro x _
-  simp only [diffQuot_apply_of_ne k hs, translate, Pi.sub_apply]
+  simp only [diffQuot_apply_of_ne k hs, Sobolev.translate, Pi.sub_apply]
 
 theorem integral_sq_cutoff_diffQuot_eq_restrict
     {η u : E → ℝ} (k : Fin d) (s : ℝ) :
@@ -78,14 +78,14 @@ theorem abs_integral_nirenberg_flux_sub_principal_le_local
     (hη : ContDiff ℝ (⊤ : ℕ∞) η) (hηc : HasCompactSupport η)
     (k j : Fin d) (s : ℝ) (hηs : cthickening |s| (tsupport η) ⊆ Ω)
     {L ε : ℝ} (hε : 0 < ε)
-    (hτ : ∀ x ∈ tsupport η, |translate k s c x| ≤ L)
+    (hτ : ∀ x ∈ tsupport η, |Sobolev.translate k s c x| ≤ L)
     (hδ : ∀ x ∈ tsupport η, |diffQuot k s c x| ≤ L)
     (hηb : ∀ x, |η x| ≤ 1)
     (hηd : ∀ x ∈ tsupport η, |fderiv ℝ η x (EuclideanSpace.single j 1)| ≤ L) :
-    |(∫ x, (translate k s c x * diffQuot k s g x + diffQuot k s c x * g x) *
+    |(∫ x, (Sobolev.translate k s c x * diffQuot k s g x + diffQuot k s c x * g x) *
         ((η x)^2 * diffQuot k s v x +
           2 * η x * fderiv ℝ η x (EuclideanSpace.single j 1) * diffQuot k s u x)) -
-      ∫ x, translate k s c x * (η x)^2 * diffQuot k s g x * diffQuot k s v x| ≤
+      ∫ x, Sobolev.translate k s c x * (η x)^2 * diffQuot k s g x * diffQuot k s v x| ≤
       ε * (∫ x, (η x * diffQuot k s g x)^2) + ε * (∫ x, (η x * diffQuot k s v x)^2) +
         ((4 * ε)⁻¹ * L^2 + L^4) * (∫ x in tsupport η, (g x)^2) +
         (ε⁻¹ * L^4 + 1) * (∫ x in tsupport η, (diffQuot k s u x)^2) := by
@@ -107,14 +107,14 @@ theorem abs_integral_nirenberg_flux_sub_principal_le_local
     ((ae_restrict_mem hK).mono fun x hx => hδ x hx)
     (Filter.Eventually.of_forall hηb)
     ((ae_restrict_mem hK).mono fun x hx => hηd x hx) hε
-  have hleft : (∫ x in K, (translate k s c x * (η x * diffQuot k s g x) +
+  have hleft : (∫ x in K, (Sobolev.translate k s c x * (η x * diffQuot k s g x) +
       diffQuot k s c x * η x * g x) *
         (η x * diffQuot k s v x + 2 * fderiv ℝ η x (EuclideanSpace.single j 1) * diffQuot k s u x)) =
-      ∫ x, (translate k s c x * diffQuot k s g x + diffQuot k s c x * g x) *
+      ∫ x, (Sobolev.translate k s c x * diffQuot k s g x + diffQuot k s c x * g x) *
         ((η x)^2 * diffQuot k s v x +
           2 * η x * fderiv ℝ η x (EuclideanSpace.single j 1) * diffQuot k s u x) := by
     calc
-      _ = ∫ x in K, (translate k s c x * diffQuot k s g x + diffQuot k s c x * g x) *
+      _ = ∫ x in K, (Sobolev.translate k s c x * diffQuot k s g x + diffQuot k s c x * g x) *
           ((η x)^2 * diffQuot k s v x +
             2 * η x * fderiv ℝ η x (EuclideanSpace.single j 1) * diffQuot k s u x) := by
         apply integral_congr_ae
@@ -122,11 +122,11 @@ theorem abs_integral_nirenberg_flux_sub_principal_le_local
         ring
       _ = _ := setIntegral_eq_integral_of_forall_compl_eq_zero fun x hx => by
         simp [image_eq_zero_of_notMem_tsupport hx]
-  have hright : (∫ x in K, translate k s c x * (η x * diffQuot k s g x) *
+  have hright : (∫ x in K, Sobolev.translate k s c x * (η x * diffQuot k s g x) *
       (η x * diffQuot k s v x)) =
-      ∫ x, translate k s c x * (η x)^2 * diffQuot k s g x * diffQuot k s v x := by
+      ∫ x, Sobolev.translate k s c x * (η x)^2 * diffQuot k s g x * diffQuot k s v x := by
     calc
-      _ = ∫ x in K, translate k s c x * (η x)^2 * diffQuot k s g x * diffQuot k s v x := by
+      _ = ∫ x in K, Sobolev.translate k s c x * (η x)^2 * diffQuot k s g x * diffQuot k s v x := by
         apply integral_congr_ae
         filter_upwards with x
         ring
@@ -142,10 +142,10 @@ theorem abs_integral_nirenberg_lower_order_flux_le_local
     (hc : ContinuousOn c Ω) (hη : Continuous η) (hηc : HasCompactSupport η)
     (k : Fin d) (s : ℝ) (hηs : cthickening |s| (tsupport η) ⊆ Ω)
     {L ε : ℝ} (hε : 0 < ε)
-    (hτ : ∀ x ∈ tsupport η, |translate k s c x| ≤ L)
+    (hτ : ∀ x ∈ tsupport η, |Sobolev.translate k s c x| ≤ L)
     (hδ : ∀ x ∈ tsupport η, |diffQuot k s c x| ≤ L)
     (hηb : ∀ x, |η x| ≤ 1) :
-    |∫ x, (translate k s c x * diffQuot k s g x + diffQuot k s c x * g x) *
+    |∫ x, (Sobolev.translate k s c x * diffQuot k s g x + diffQuot k s c x * g x) *
         ((η x)^2 * diffQuot k s u x)| ≤
       ε * (∫ x, (η x * diffQuot k s g x)^2) + L^2 / 2 * (∫ x in tsupport η, (g x)^2) +
         ((4 * ε)⁻¹ * L^2 + 1 / 2) * (∫ x in tsupport η, (diffQuot k s u x)^2) := by
@@ -162,12 +162,12 @@ theorem abs_integral_nirenberg_lower_order_flux_le_local
     ((ae_restrict_mem hK).mono fun x hx => hτ x hx)
     ((ae_restrict_mem hK).mono fun x hx => hδ x hx)
     (Filter.Eventually.of_forall hηb) hε
-  have heq : (∫ x in K, (translate k s c x * (η x * diffQuot k s g x) +
+  have heq : (∫ x in K, (Sobolev.translate k s c x * (η x * diffQuot k s g x) +
       diffQuot k s c x * η x * g x) * (η x * diffQuot k s u x)) =
-      ∫ x, (translate k s c x * diffQuot k s g x + diffQuot k s c x * g x) *
+      ∫ x, (Sobolev.translate k s c x * diffQuot k s g x + diffQuot k s c x * g x) *
         ((η x)^2 * diffQuot k s u x) := by
     calc
-      _ = ∫ x in K, (translate k s c x * diffQuot k s g x + diffQuot k s c x * g x) *
+      _ = ∫ x in K, (Sobolev.translate k s c x * diffQuot k s g x + diffQuot k s c x * g x) *
           ((η x)^2 * diffQuot k s u x) := by
         apply integral_congr_ae
         filter_upwards with x
@@ -307,11 +307,11 @@ theorem integral_nirenberg_flux_lower_bound_local
       lam * ∑ i, (ξ i)^2 ≤ ∑ i, ∑ j, A i j y * ξ i * ξ j)
     (k : Fin d) (s a : ℝ) (hηs : cthickening |s| (tsupport η) ⊆ Ω)
     (hAL : ∀ i j x, x ∈ tsupport η →
-      |translate k s (A i j) x| ≤ L ∧ |diffQuot k s (A i j) x| ≤ L)
+      |Sobolev.translate k s (A i j) x| ≤ L ∧ |diffQuot k s (A i j) x| ≤ L)
     (hRL : ∀ i j x, x ∈ tsupport η →
-      |translate k s (R i j) x| ≤ L ∧ |diffQuot k s (R i j) x| ≤ L)
+      |Sobolev.translate k s (R i j) x| ≤ L ∧ |diffQuot k s (R i j) x| ≤ L)
     (hBL : ∀ i x, x ∈ tsupport η →
-      |translate k s (B i) x| ≤ L ∧ |diffQuot k s (B i) x| ≤ L)
+      |Sobolev.translate k s (B i) x| ≤ L ∧ |diffQuot k s (B i) x| ≤ L)
     (hηd : ∀ j x, x ∈ tsupport η → |fderiv ℝ η x (EuclideanSpace.single j 1)| ≤ L) :
     let ε := lam / (2 * (3 * (d : ℝ) + 1))
     let Cg := (d : ℝ) * ((4 * ε)⁻¹ * L^2 + L^4) + (d : ℝ) * (L^2 / 2) + L^2 / 2
@@ -319,13 +319,13 @@ theorem integral_nirenberg_flux_lower_bound_local
       (d : ℝ) * ((4 * ε)⁻¹ * L^2 + 1/2) + |a|
     let C := max 0 (max Cg Cw)
     0 ≤ C ∧ lam / 2 * (∑ i, ∫ x, (η x * diffQuot k s (g i) x)^2) ≤
-      (∑ i, ∑ j, ((∫ x, (translate k s (A i j) x * diffQuot k s (g i) x +
+      (∑ i, ∑ j, ((∫ x, (Sobolev.translate k s (A i j) x * diffQuot k s (g i) x +
         diffQuot k s (A i j) x * g i x) *
           ((η x)^2 * diffQuot k s (g j) x +
             2 * η x * fderiv ℝ η x (EuclideanSpace.single j 1) * diffQuot k s u x)) +
-        ∫ x, (translate k s (R i j) x * diffQuot k s (g i) x +
+        ∫ x, (Sobolev.translate k s (R i j) x * diffQuot k s (g i) x +
           diffQuot k s (R i j) x * g i x) * ((η x)^2 * diffQuot k s u x))) -
-      (∑ i, ∫ x, (translate k s (B i) x * diffQuot k s (g i) x +
+      (∑ i, ∫ x, (Sobolev.translate k s (B i) x * diffQuot k s (g i) x +
         diffQuot k s (B i) x * g i x) * ((η x)^2 * diffQuot k s u x)) +
       a * (∫ x, diffQuot k s u x * ((η x)^2 * diffQuot k s u x)) +
       C * ((∑ i, ∫ x in tsupport η, (g i x)^2) + ∫ x in tsupport η, (diffQuot k s u x)^2) := by
@@ -334,12 +334,12 @@ theorem integral_nirenberg_flux_lower_bound_local
   let En₀ := fun i => ∫ x, (η x * diffQuot k s (g i) x)^2
   let G₀ := fun i => ∫ x in tsupport η, (g i x)^2
   let W := ∫ x in tsupport η, (diffQuot k s u x)^2
-  let P₀ := fun i j => ∫ x, translate k s (A i j) x * (η x)^2 * diffQuot k s (g i) x * diffQuot k s (g j) x
-  let F₀ := fun i j => ∫ x, (translate k s (A i j) x * diffQuot k s (g i) x + diffQuot k s (A i j) x * g i x) *
+  let P₀ := fun i j => ∫ x, Sobolev.translate k s (A i j) x * (η x)^2 * diffQuot k s (g i) x * diffQuot k s (g j) x
+  let F₀ := fun i j => ∫ x, (Sobolev.translate k s (A i j) x * diffQuot k s (g i) x + diffQuot k s (A i j) x * g i x) *
     ((η x)^2 * diffQuot k s (g j) x + 2 * η x * fderiv ℝ η x (EuclideanSpace.single j 1) * diffQuot k s u x)
-  let Q₀ := fun i j => ∫ x, (translate k s (R i j) x * diffQuot k s (g i) x + diffQuot k s (R i j) x * g i x) *
+  let Q₀ := fun i j => ∫ x, (Sobolev.translate k s (R i j) x * diffQuot k s (g i) x + diffQuot k s (R i j) x * g i x) *
     ((η x)^2 * diffQuot k s u x)
-  let B₀ := fun i => ∫ x, (translate k s (B i) x * diffQuot k s (g i) x + diffQuot k s (B i) x * g i x) *
+  let B₀ := fun i => ∫ x, (Sobolev.translate k s (B i) x * diffQuot k s (g i) x + diffQuot k s (B i) x * g i x) *
     ((η x)^2 * diffQuot k s u x)
   let r := a * (∫ x, diffQuot k s u x * ((η x)^2 * diffQuot k s u x))
   have hE : (∫ x, (η x)^2 * ∑ i, (diffQuot k s (g i) x)^2) = ∑ i, En₀ i := by
@@ -415,7 +415,7 @@ theorem integral_coefficient_mul_nirenberg_flux_eq_local
     (k j : Fin d) (h : ℝ) (hηs : cthickening |h| (tsupport η) ⊆ Ω) :
     -(∫ x in Ω, a x * g x * diffQuot k (-h) (fun y => (η y)^2 * diffQuot k h v y +
       2 * η y * fderiv ℝ η y (EuclideanSpace.single j 1) * diffQuot k h u y) x) =
-    ∫ x, (translate k h a x * diffQuot k h g x + diffQuot k h a x * g x) *
+    ∫ x, (Sobolev.translate k h a x * diffQuot k h g x + diffQuot k h a x * g x) *
       ((η x)^2 * diffQuot k h v x +
         2 * η x * fderiv ℝ η x (EuclideanSpace.single j 1) * diffQuot k h u x) := by
   let G := fun x => (η x)^2 * diffQuot k h v x +
@@ -448,11 +448,11 @@ theorem integral_normalized_multiplier_nirenberg_flux_eq_local
     -(∫ x in Ω, g x * C x * (P x * diffQuot k (-h) (fun y => (η y)^2 * diffQuot k h v y +
       2 * η y * fderiv ℝ η y (EuclideanSpace.single j 1) * diffQuot k h u y) x +
         Q x * nirenbergTestFunction k h η u x)) =
-      (∫ x, (translate k h A x * diffQuot k h g x +
+      (∫ x, (Sobolev.translate k h A x * diffQuot k h g x +
         diffQuot k h A x * g x) *
           ((η x)^2 * diffQuot k h v x +
             2 * η x * fderiv ℝ η x (EuclideanSpace.single j 1) * diffQuot k h u x)) +
-      ∫ x, (translate k h (fun y => C y * Q y) x * diffQuot k h g x +
+      ∫ x, (Sobolev.translate k h (fun y => C y * Q y) x * diffQuot k h g x +
         diffQuot k h (fun y => C y * Q y) x * g x) * ((η x)^2 * diffQuot k h u x) := by
   let G := fun y => (η y)^2 * diffQuot k h v y +
     2 * η y * fderiv ℝ η y (EuclideanSpace.single j 1) * diffQuot k h u y

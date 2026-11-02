@@ -913,7 +913,7 @@ private theorem continuous_circleQuotLift {Y : Type v} [TopologicalSpace Y]
 private def circleLift {Y : Type v} [TopologicalSpace Y] [LocallyCompactSpace Y]
     (φ : C(Y × Icc (0 : ℝ) (0 + 1), X))
     (hφ : ∀ y : Y, φ (y, zeroPt) = φ (y, onePt)) :
-    C(Y × Circle, X) where
+    C(Y × Topology.Circle, X) where
   toFun q := circleQuotLift φ hφ (q.1, AddCircle.homeoIccQuot (1 : ℝ) 0 q.2)
   continuous_toFun :=
     (continuous_circleQuotLift φ hφ).comp
@@ -921,7 +921,7 @@ private def circleLift {Y : Type v} [TopologicalSpace Y] [LocallyCompactSpace Y]
         ((AddCircle.homeoIccQuot (1 : ℝ) 0).continuous.comp continuous_snd))
 
 private theorem homeoIccQuot_coe {t : ℝ} (ht : t ∈ Ico (0 : ℝ) (0 + 1)) :
-    AddCircle.homeoIccQuot (1 : ℝ) 0 (t : Circle) =
+    AddCircle.homeoIccQuot (1 : ℝ) 0 (t : Topology.Circle) =
       Quot.mk (AddCircle.EndpointIdent (1 : ℝ) 0) ⟨t, Ico_subset_Icc_self ht⟩ := by
   have h := congr_fun (AddCircle.equivIccQuot_comp_mk_eq_toIcoMod (1 : ℝ) 0) t
   simp only [Function.comp_apply] at h
@@ -932,7 +932,7 @@ private theorem homeoIccQuot_coe {t : ℝ} (ht : t ∈ Ico (0 : ℝ) (0 + 1)) :
 
 private theorem circleLift_apply {Y : Type v} [TopologicalSpace Y] [LocallyCompactSpace Y]
     (φ : C(Y × Icc (0 : ℝ) (0 + 1), X))
-    (hφ : ∀ y : Y, φ (y, zeroPt) = φ (y, onePt)) (q : Y × Circle) :
+    (hφ : ∀ y : Y, φ (y, zeroPt) = φ (y, onePt)) (q : Y × Topology.Circle) :
     circleLift φ hφ q =
       circleQuotLift φ hφ (q.1, AddCircle.homeoIccQuot (1 : ℝ) 0 q.2) := rfl
 
@@ -940,7 +940,7 @@ private theorem circleLift_coe {Y : Type v} [TopologicalSpace Y] [LocallyCompact
     (φ : C(Y × Icc (0 : ℝ) (0 + 1), X))
     (hφ : ∀ y : Y, φ (y, zeroPt) = φ (y, onePt))
     (y : Y) {t : ℝ} (ht : t ∈ Ico (0 : ℝ) (0 + 1)) :
-    circleLift φ hφ (y, (t : Circle)) = φ (y, ⟨t, Ico_subset_Icc_self ht⟩) := by
+    circleLift φ hφ (y, (t : Topology.Circle)) = φ (y, ⟨t, Ico_subset_Icc_self ht⟩) := by
   rw [circleLift_apply, homeoIccQuot_coe ht]
   simp only [circleQuotLift]
 
@@ -967,7 +967,7 @@ private theorem genLoopCircleCurry_cube_coe (c : GenLoop (Fin 3) X x)
     (p : I^(Fin 2)) (t : I) :
     ((DifferentialGeometry.Topology.genLoopCircleCurry 1 x c :
       GenLoop (Fin 2) (BasedContinuousLoop x) (basedConstantLoop x)) p).1
-        ((t : ℝ) : Circle) = c ![p 0, p 1, t] := by
+        ((t : ℝ) : Topology.Circle) = c ![p 0, p 1, t] := by
   have h := DifferentialGeometry.Topology.genLoopCircleCurry_coe 1 x c p t
   rw [cubeCircleCoordinates_one] at h
   exact h
@@ -975,7 +975,7 @@ private theorem genLoopCircleCurry_cube_coe (c : GenLoop (Fin 3) X x)
 theorem exists_unique_cubeAdjunct (c : GenLoop (Fin 3) X x) :
     ∃! A : GenLoop (Fin 2) (BasedContinuousLoop x) (basedConstantLoop x),
       ∀ p : I^(Fin 2), ∀ t : I,
-        (A p).1 ((t : ℝ) : Circle) = c ![p 0, p 1, t] := by
+        (A p).1 ((t : ℝ) : Topology.Circle) = c ![p 0, p 1, t] := by
   refine ⟨DifferentialGeometry.Topology.genLoopCircleCurry 1 x c, ?_, ?_⟩
   · exact genLoopCircleCurry_cube_coe c
   · intro A hA
@@ -998,7 +998,7 @@ private theorem cubeAdjunct_eq_genLoopCircleCurry (c : GenLoop (Fin 3) X x) :
   ((Classical.choose_spec (exists_unique_cubeAdjunct c)).2 _ (genLoopCircleCurry_cube_coe c)).symm
 
 theorem cubeAdjunct_apply (c : GenLoop (Fin 3) X x) (p : I^(Fin 2)) (t : I) :
-    (cubeAdjunct c p).1 ((t : ℝ) : Circle) = c ![p 0, p 1, t] := by
+    (cubeAdjunct c p).1 ((t : ℝ) : Topology.Circle) = c ![p 0, p 1, t] := by
   rw [cubeAdjunct_eq_genLoopCircleCurry]
   exact genLoopCircleCurry_cube_coe c p t
 
@@ -1221,7 +1221,7 @@ theorem positiveFreeLoopClass_nontrivial (o : TangentOrientationSection M) (q : 
 omit [ChartedSpace ThreeSpace M] [IsManifold ThreeModel ∞ M] hT2 hCompact hConnected in
 theorem every_continuousLoop_contractible (γ : ContinuousFreeLoop M) : IsContractibleLoop γ := by
   let pγ : Path (γ 0) (γ 0) :=
-    { toFun := fun u : I => γ ((u : ℝ) : Circle)
+    { toFun := fun u : I => γ ((u : ℝ) : Topology.Circle)
       continuous_toFun :=
         γ.continuous.comp ((AddCircle.continuous_mk' (1 : ℝ)).comp continuous_subtype_val)
       source' := rfl

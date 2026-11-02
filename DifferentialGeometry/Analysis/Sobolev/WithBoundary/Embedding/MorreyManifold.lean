@@ -26,6 +26,7 @@ import DifferentialGeometry.Analysis.Multilinear.Curry.Basic
 import DifferentialGeometry.Analysis.Multilinear.Smoothness.LinearIsometry
 import DifferentialGeometry.Geometry.TensorField.Product.Basis
 import DifferentialGeometry.Analysis.Sobolev.Euclidean.Embedding.Derivative.SobolevNorm
+import DifferentialGeometry.Analysis.Sobolev.Manifold.ChartExtension
 
 noncomputable section
 
@@ -259,20 +260,41 @@ private lemma contDiff_chartSmoothExt
     (h_int : chartSmoothExtInteriorSupport (n := n) (M := M) α f) :
     ContDiff ℝ ∞ (chartSmoothExt (n := n) (M := M) α f) := by
   classical
-  rw [contDiff_iff_contDiffAt]
-  intro y
-  set K : Set EuN := (extChartAt I_hs α) '' (tsupport f) with hK_def
-  by_cases hyK : y ∈ K
-  · have hy_int : y ∈
-        DifferentialGeometry.Analysis.Sobolev.Euclidean.interiorHalfSpace
-          (chartTargetEuclid (n := n) (M := M) α) :=
-      chartSmoothExtInteriorSupport_image_subset_interior
-        (n := n) (M := M) hf_support h_int hyK
-    exact contDiffAt_chartSmoothExt_of_mem_interior_target
-      (n := n) (M := M) α hf hy_int
-  · have hf_compact : IsCompact (tsupport f) := (isClosed_tsupport _).isCompact
-    exact contDiffAt_chartSmoothExt_of_notMem_image_tsupport
-      (n := n) (M := M) α hf_support hf_compact hyK
+  have hf_int : tsupport f ⊆ (modelWithCornersEuclideanHalfSpace n).interior M := by
+    intro x hx
+    have hxsrc : x ∈ (chartAt (EuclideanHalfSpace n) α).source := hf_support hx
+    have hxhalf : extChartAt I_hs α x ∈
+        DifferentialGeometry.Analysis.Sobolev.Euclidean.openHalfSpace (d := n) :=
+      h_int ⟨x, hx, rfl⟩
+    have hxsource : extChartAt I_hs α x ∈ (extChartAt I_hs α).target :=
+      (extChartAt I_hs α).map_source (by
+        rw [DifferentialGeometry.Integral.Measure.extChartAt_source_eq_chartAt_source]
+        exact hxsrc)
+    have hxsource' : extChartAt I_hs α x ∈
+        I_hs '' (chartAt (EuclideanHalfSpace n) α).target := by
+      simpa only [extChartAt, (chartAt (EuclideanHalfSpace n) α).extend_target'] using hxsource
+    rcases hxsource' with ⟨y, hy, hyz⟩
+    have hzint : extChartAt I_hs α x ∈ interior (extChartAt I_hs α).target := by
+      rw [← hyz]
+      refine (chartAt (EuclideanHalfSpace n) α).mem_interior_extend_target hy ?_
+      rw [hyz, interior_range_modelWithCornersEuclideanHalfSpace]
+      exact hxhalf
+    exact ((modelWithCornersEuclideanHalfSpace n).isInteriorPoint_iff_of_mem_atlas (n := ∞)
+      (e := chartAt (EuclideanHalfSpace n) α) (x := x) (by simp)
+      (chart_mem_atlas (EuclideanHalfSpace n) α) hxsrc).mpr hzint
+  have hgen : ContDiff ℝ ∞
+      (DifferentialGeometry.Analysis.Sobolev.Chart.chartSmoothExt
+        (I := I_hs) (M := M) α f) :=
+    DifferentialGeometry.Analysis.Sobolev.Chart.contDiff_chartSmoothExt_of_tsupport_subset_interior
+      (I := I_hs) (M := M) α hf hf_support hf_int
+  have hcomp : ContDiff ℝ ∞ (fun y : EuN =>
+      DifferentialGeometry.Analysis.Sobolev.Chart.chartSmoothExt (I := I_hs) (M := M) α f
+        (toEuclidean (E := EuN) y)) :=
+    hgen.comp (ContinuousLinearEquiv.contDiff (toEuclidean (E := EuN)))
+  convert hcomp using 1
+  funext y
+  simp only [chartSmoothExt, DifferentialGeometry.Analysis.Sobolev.Chart.chartSmoothExt,
+    ContinuousLinearEquiv.symm_apply_apply]
 
 omit [IsManifold I_hs ∞ M] in
 private lemma tsupport_pou_mul_subset_chart_source

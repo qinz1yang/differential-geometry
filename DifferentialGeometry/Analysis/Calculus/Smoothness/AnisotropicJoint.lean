@@ -282,7 +282,7 @@ lemma AnisotropicJointContDiffOn.joint {k : ℕ} {T : ℝ} {V : Set X} {W : ℝ 
     ContDiffOn ℝ (k : ℕ) (fun q : ℝ × X => W q.1 q.2)
       (Set.Icc (0 : ℝ) T ×ˢ V) := h.2 []
 
-lemma AnisotropicJointContDiffOn.congr {k : ℕ} {T : ℝ} {V : Set X} (hV : IsOpen V)
+protected lemma AnisotropicJointContDiffOn.congr {k : ℕ} {T : ℝ} {V : Set X} (hV : IsOpen V)
     {W₁ : ℝ → X → ℝ} (W₂ : ℝ → X → ℝ) (h : AnisotropicJointContDiffOn k T V W₁)
     (heq : ∀ t ∈ Set.Icc (0 : ℝ) T, Set.EqOn (W₁ t) (W₂ t) V) :
     AnisotropicJointContDiffOn k T V W₂ := by

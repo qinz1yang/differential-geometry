@@ -40,7 +40,7 @@ theorem integral_weight_mul_nirenbergTestFunction_eq
     (hv : MemLp v 2 volume) (hη : Continuous η) (hηc : HasCompactSupport η)
     (k : Fin d) (h : ℝ) :
     (∫ x, a x * u x * nirenbergTestFunction k h η v x) =
-      -∫ x, (translate k h a x * diffQuot k h u x + diffQuot k h a x * u x) *
+      -∫ x, (Sobolev.translate k h a x * diffQuot k h u x + diffQuot k h a x * u x) *
         (η x ^ 2 * diffQuot k h v x) := by
   rw [integral_mul_nirenbergTestFunction_eq hau hv hη hηc k h]
   simp only [NirenbergEuclidean.diffQuot_mul]
@@ -71,11 +71,11 @@ theorem integral_mul_nirenbergTestFunction_comm
 private theorem weighted_diffQuot_coercivity_pointwise
     {a u η : E → ℝ} (k : Fin d) (h : ℝ) {lam A : ℝ} (hlam : 0 < lam)
     (hA : 0 ≤ A) (x : E)
-    (ha : η x ≠ 0 → lam ≤ translate k h a x)
+    (ha : η x ≠ 0 → lam ≤ Sobolev.translate k h a x)
     (hda : η x ≠ 0 → |diffQuot k h a x| ≤ A) :
     lam / 2 * (η x * diffQuot k h u x)^2 -
         A^2 / (2 * lam) * (η x * u x)^2 ≤
-      (translate k h a x * diffQuot k h u x + diffQuot k h a x * u x) *
+      (Sobolev.translate k h a x * diffQuot k h u x + diffQuot k h a x * u x) *
         (η x ^ 2 * diffQuot k h u x) := by
   by_cases hη : η x = 0
   · simp [hη]
@@ -96,12 +96,12 @@ private theorem weighted_diffQuot_coercivity_pointwise
   have hinv := mul_le_mul_of_nonneg_left hsq (le_of_lt (one_div_pos.mpr hlam))
   have heq : A^2 / (2 * lam) = (1 / lam) * A^2 / 2 := by ring
   have htarget : lam / 2 * r^2 - A^2 / (2 * lam) * s^2 ≤
-      translate k h a x * r^2 + b * s * r := by
+      Sobolev.translate k h a x * r^2 + b * s * r := by
     rw [heq]
     rw [mul_pow] at hab'
     nlinarith
   calc
-    _ ≤ translate k h a x * r^2 + b * s * r := htarget
+    _ ≤ Sobolev.translate k h a x * r^2 + b * s * r := htarget
     _ = _ := by dsimp [r, s, b]; ring
 
 theorem neg_integral_weight_mul_nirenbergTestFunction_ge
@@ -109,7 +109,7 @@ theorem neg_integral_weight_mul_nirenbergTestFunction_ge
     (hau : MemLp (fun x => a x * u x) 2 volume)
     (hη : Continuous η) (hηc : HasCompactSupport η)
     (k : Fin d) (h : ℝ) {lam A : ℝ} (hlam : 0 < lam) (hA : 0 ≤ A)
-    (ha : ∀ x, η x ≠ 0 → lam ≤ translate k h a x)
+    (ha : ∀ x, η x ≠ 0 → lam ≤ Sobolev.translate k h a x)
     (hda : ∀ x, η x ≠ 0 → |diffQuot k h a x| ≤ A) :
     lam / 2 * (∫ x, (η x * diffQuot k h u x)^2) -
         A^2 / (2 * lam) * (∫ x, (η x * u x)^2) ≤
@@ -123,7 +123,7 @@ theorem neg_integral_weight_mul_nirenbergTestFunction_ge
   have hηdqSq : Integrable (fun x => (η x * diffQuot k h u x)^2) volume := by
     exact (hηdq.integrable_mul hηdq).congr (Filter.Eventually.of_forall fun x => by simp [pow_two])
   have hR : Integrable (fun x =>
-      (translate k h a x * diffQuot k h u x + diffQuot k h a x * u x) *
+      (Sobolev.translate k h a x * diffQuot k h u x + diffQuot k h a x * u x) *
         (η x ^ 2 * diffQuot k h u x)) volume := by
     have ht := (memLp_diffQuot_two k h hau).integrable_mul (memLp_sq_mul_diffQuot hη hηc hu k h)
     exact ht.congr (Filter.Eventually.of_forall fun x => by simp [NirenbergEuclidean.diffQuot_mul])
@@ -179,7 +179,7 @@ theorem integral_weight_mul_nirenbergTestFunction_eq_local
     (hη : Continuous η) (hηc : HasCompactSupport η) (k : Fin d) (h : ℝ)
     (hηs : cthickening |h| (tsupport η) ⊆ Ω) :
     (∫ x in Ω, a x * u x * nirenbergTestFunction k h η v x) =
-      -∫ x, (translate k h a x * diffQuot k h u x + diffQuot k h a x * u x) *
+      -∫ x, (Sobolev.translate k h a x * diffQuot k h u x + diffQuot k h a x * u x) *
         (η x ^ 2 * diffQuot k h v x) := by
   rw [integral_mul_nirenbergTestFunction_eq_local hΩ hau hv hη hηc k h hηs]
   simp only [NirenbergEuclidean.diffQuot_mul]
@@ -218,7 +218,7 @@ theorem neg_integral_weight_mul_nirenbergTestFunction_ge_local
     (hη : Continuous η) (hηc : HasCompactSupport η) (k : Fin d) (h : ℝ)
     (hηs : cthickening |h| (tsupport η) ⊆ Ω)
     {lam A : ℝ} (hlam : 0 < lam) (hA : 0 ≤ A)
-    (ha : ∀ x, η x ≠ 0 → lam ≤ translate k h a x)
+    (ha : ∀ x, η x ≠ 0 → lam ≤ Sobolev.translate k h a x)
     (hda : ∀ x, η x ≠ 0 → |diffQuot k h a x| ≤ A) :
     lam / 2 * (∫ x, (η x * diffQuot k h u x)^2) -
         A^2 / (2 * lam) * (∫ x, (η x * u x)^2) ≤

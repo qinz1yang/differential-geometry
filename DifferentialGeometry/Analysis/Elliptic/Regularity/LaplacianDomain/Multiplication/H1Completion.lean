@@ -588,7 +588,7 @@ private theorem smoothMulH1Compl_smoothToH1Compl_eq_resolvent_leibnizCompensated
     (g : SmoothRiemannianMetric I M) (φ : C^∞⟮I, M; ℝ⟯) (uT : SmoothScalar g) :
     smoothMulH1Compl (I := I) (M := M) g φ
         (smoothToH1Compl (I := I) (M := M) g uT) =
-      resolvent (I := I) (M := M) g
+      Laplacian.resolvent (I := I) (M := M) g
         (leibnizCompensatedSourceOfSmoothFactor (I := I) (M := M) g φ
           (smoothToH1Compl (I := I) (M := M) g uT)
           (smoothToH1Compl_mem_laplacianDomain (I := I) (M := M) uT)) := by
@@ -698,7 +698,7 @@ private lemma smoothMulH1ComplInner_eq_rewrittenRHS_smoothToH1Compl
       smoothMulH1Compl (I := I) (M := M) g φ
         (smoothToH1Compl (I := I) (M := M) g vT)⟫_ℝ := by
     have h_resolvent :
-        resolvent (I := I) (M := M) g
+        Laplacian.resolvent (I := I) (M := M) g
           (laplacianDomain.preimage (I := I) (M := M) g
             ⟨smoothToH1Compl (I := I) (M := M) g uT,
               smoothToH1Compl_mem_laplacianDomain (I := I) (M := M) uT⟩) =
@@ -710,7 +710,7 @@ private lemma smoothMulH1ComplInner_eq_rewrittenRHS_smoothToH1Compl
           laplacianDomain.preimage (I := I) (M := M) g
             ⟨smoothToH1Compl (I := I) (M := M) g uT,
               smoothToH1Compl_mem_laplacianDomain (I := I) (M := M) uT⟩⟫_ℝ =
-        ⟪resolvent (I := I) (M := M) g
+        ⟪Laplacian.resolvent (I := I) (M := M) g
           (laplacianDomain.preimage (I := I) (M := M) g
             ⟨smoothToH1Compl (I := I) (M := M) g uT,
               smoothToH1Compl_mem_laplacianDomain (I := I) (M := M) uT⟩),
@@ -780,7 +780,7 @@ private lemma rewrittenRHS_eq_original_RHS_on_laplacianDomain
     rw [H1ComplToLp_smoothMulH1Compl, H1ComplToLp_smoothToH1Compl]
   rw [h_lpCompat]
   have h_resolvent_eq :
-      resolvent (I := I) (M := M) g
+      Laplacian.resolvent (I := I) (M := M) g
         (laplacianDomain.preimage (I := I) (M := M) g ⟨u_h, hu_h⟩) = u_h :=
     resolvent_laplacianDomain_preimage_eq (I := I) (M := M) g ⟨u_h, hu_h⟩
   rw [show
@@ -788,7 +788,7 @@ private lemma rewrittenRHS_eq_original_RHS_on_laplacianDomain
       (smoothMulH1Compl (I := I) (M := M) g φ
         (smoothToH1Compl (I := I) (M := M) g vT)),
       laplacianDomain.preimage (I := I) (M := M) g ⟨u_h, hu_h⟩⟫_ℝ =
-    ⟪resolvent (I := I) (M := M) g
+    ⟪Laplacian.resolvent (I := I) (M := M) g
       (laplacianDomain.preimage (I := I) (M := M) g ⟨u_h, hu_h⟩),
       smoothMulH1Compl (I := I) (M := M) g φ
         (smoothToH1Compl (I := I) (M := M) g vT)⟫_ℝ from
@@ -819,26 +819,26 @@ theorem smoothMulH1Compl_eq_resolvent_leibnizCompensatedSourceOfSmoothFactor
     (g : SmoothRiemannianMetric I M) (φ : C^∞⟮I, M; ℝ⟯)
     {u_h : H1Compl g} (hu_h : u_h ∈ laplacianDomain (I := I) (M := M) g) :
     smoothMulH1Compl (I := I) (M := M) g φ u_h =
-      resolvent (I := I) (M := M) g
+      Laplacian.resolvent (I := I) (M := M) g
         (leibnizCompensatedSourceOfSmoothFactor (I := I) (M := M) g φ u_h hu_h) := by
   have h_dense := denseRange_smoothToH1Compl (I := I) (M := M) g
   refine ext_inner_left ℝ ?_
   intro w
   refine h_dense.induction_on (p := fun w =>
       ⟪w, smoothMulH1Compl (I := I) (M := M) g φ u_h⟫_ℝ =
-        ⟪w, resolvent (I := I) (M := M) g
+        ⟪w, Laplacian.resolvent (I := I) (M := M) g
           (leibnizCompensatedSourceOfSmoothFactor (I := I) (M := M) g φ u_h hu_h)⟫_ℝ) w ?_ ?_
   · refine isClosed_eq ?_ ?_
     · exact (continuous_innerSL_right (I := I) (M := M) g
         (smoothMulH1Compl (I := I) (M := M) g φ u_h))
     · exact (continuous_innerSL_right (I := I) (M := M) g
-        (resolvent (I := I) (M := M) g
+        (Laplacian.resolvent (I := I) (M := M) g
           (leibnizCompensatedSourceOfSmoothFactor (I := I) (M := M) g φ u_h hu_h)))
   · intro vT
     rw [real_inner_comm (smoothMulH1Compl (I := I) (M := M) g φ u_h)
       (smoothToH1Compl (I := I) (M := M) g vT)]
     rw [real_inner_comm
-      (resolvent (I := I) (M := M) g
+      (Laplacian.resolvent (I := I) (M := M) g
         (leibnizCompensatedSourceOfSmoothFactor (I := I) (M := M) g φ u_h hu_h))
       (smoothToH1Compl (I := I) (M := M) g vT)]
     rw [smoothMulH1ComplInner_eq_lpFunctional_smoothToH1Compl

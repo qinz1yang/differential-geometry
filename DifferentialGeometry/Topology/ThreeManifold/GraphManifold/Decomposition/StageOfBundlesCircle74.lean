@@ -1,5 +1,6 @@
 import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition.StageOfBundlesEdge74
 import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition.StageOfBundlesTriv74
+import DifferentialGeometry.Topology.FiberBundle.Proper
 
 set_option autoImplicit false
 
@@ -20,62 +21,24 @@ namespace CircleBundle
 
 variable (R : CircleBundle W)
 
+private theorem isCompact_preimage_proj {K : Set R.Base} (hK : IsCompact K) :
+    IsCompact (R.proj ⁻¹' K) := by
+  have : LocallyCompactSpace R.Base :=
+    ChartedSpace.locallyCompactSpace (EuclideanSpace ℝ (Fin 2)) R.Base
+  exact DifferentialGeometry.Topology.FiberBundle.isCompact_preimage_of_locallyTrivial
+    R.proj.continuous (fun b => by
+      refine ⟨R.neighborhood b, (R.neighborhood b).isOpen.mem_nhds (R.mem_neighborhood b), ?_⟩
+      exact ⟨(R.trivialization b).toHomeomorph, fun x => R.projection_trivialization b x⟩) hK
+
 theorem isCompact_preimage_nbhd (c : R.Base) {K : Set R.Base} (hK : IsCompact K)
     (hKN : K ⊆ R.neighborhood c) :
     IsCompact (Subtype.val '' (R.proj ⁻¹' K) : Set W.Carrier) := by
-  let N := R.neighborhood c
-  have hKc : IsCompact (Subtype.val ⁻¹' K : Set N) :=
-    Topology.IsEmbedding.subtypeVal.isCompact_iff.2
-      (by rw [image_preimage_eq_of_subset (fun y hy => ⟨⟨y, hKN hy⟩, rfl⟩)]; exact hK)
-  have hprod : IsCompact ((Subtype.val ⁻¹' K : Set N) ×ˢ (univ : Set Circle)) :=
-    hKc.prod isCompact_univ
-  have himg : IsCompact ((R.trivialization c).symm '' ((Subtype.val ⁻¹' K : Set N) ×ˢ
-      (univ : Set Circle))) :=
-    hprod.image (R.trivialization c).symm.continuous
-  have himg2 : IsCompact (Subtype.val '' (Subtype.val '' ((R.trivialization c).symm ''
-      ((Subtype.val ⁻¹' K : Set N) ×ˢ (univ : Set Circle)))) : Set W.Carrier) :=
-    (himg.image continuous_subtype_val).image continuous_subtype_val
-  convert himg2 using 1
-  ext x
-  constructor
-  · rintro ⟨y, hy, rfl⟩
-    have hyN : y ∈ TopologicalSpace.Opens.comap R.proj N := hKN hy
-    refine ⟨y, ⟨⟨y, hyN⟩, ⟨R.trivialization c ⟨y, hyN⟩, ⟨?_, mem_univ _⟩,
-      Diffeomorph.symm_apply_apply _ _⟩, rfl⟩, rfl⟩
-    change ((R.trivialization c ⟨y, hyN⟩).1 : R.Base) ∈ K
-    rw [R.projection_trivialization c ⟨y, hyN⟩]
-    exact hy
-  · rintro ⟨y, ⟨a, ⟨p, hp, rfl⟩, rfl⟩, rfl⟩
-    refine ⟨((R.trivialization c).symm p).1, ?_, rfl⟩
-    have h := R.projection_trivialization c ((R.trivialization c).symm p)
-    rw [Diffeomorph.apply_symm_apply] at h
-    have hp1 : (p.1 : R.Base) ∈ K := hp.1
-    change R.proj ((R.trivialization c).symm p).1 ∈ K
-    rw [← h]
-    exact hp1
+  let _ := hKN
+  exact (R.isCompact_preimage_proj hK).image continuous_subtype_val
 
 theorem proj_proper {K : Set R.Base} (hK : IsCompact K) :
-    IsCompact (Subtype.val '' (R.proj ⁻¹' K) : Set W.Carrier) := by
-  have hloc : LocallyCompactSpace R.Base :=
-    ChartedSpace.locallyCompactSpace (EuclideanSpace ℝ (Fin 2)) R.Base
-  have hcov : ∀ c : R.Base, ∃ L : Set R.Base, L ∈ nhds c ∧ L ⊆ R.neighborhood c ∧ IsCompact L :=
-    fun c => local_compact_nhds ((R.neighborhood c).isOpen.mem_nhds (R.mem_neighborhood c))
-  choose L hLn hLN hLc using hcov
-  obtain ⟨t, htK, htcov⟩ := hK.elim_nhds_subcover L fun c _ => hLn c
-  have hunion : (Subtype.val '' (R.proj ⁻¹' K) : Set W.Carrier) =
-      ⋃ c ∈ (t : Set R.Base), Subtype.val '' (R.proj ⁻¹' (K ∩ L c)) := by
-    ext x
-    constructor
-    · rintro ⟨y, hy, rfl⟩
-      obtain ⟨c, hct, hyc⟩ := mem_iUnion₂.1 (htcov hy)
-      exact mem_iUnion₂.2 ⟨c, hct, y, ⟨hy, hyc⟩, rfl⟩
-    · intro hx
-      obtain ⟨c, -, y, hy, rfl⟩ := mem_iUnion₂.1 hx
-      exact ⟨y, hy.1, rfl⟩
-  rw [hunion]
-  exact t.finite_toSet.isCompact_biUnion fun c hc =>
-    R.isCompact_preimage_nbhd c (hK.inter_right (hLc c).isClosed)
-      (inter_subset_right.trans (hLN c))
+    IsCompact (Subtype.val '' (R.proj ⁻¹' K) : Set W.Carrier) :=
+  (R.isCompact_preimage_proj hK).image continuous_subtype_val
 
 end CircleBundle
 

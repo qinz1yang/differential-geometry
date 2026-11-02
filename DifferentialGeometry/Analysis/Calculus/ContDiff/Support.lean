@@ -1,5 +1,7 @@
 import Mathlib.Analysis.Calculus.ContDiff.Basic
 import Mathlib.Topology.Algebra.Support
+import Mathlib.Analysis.Calculus.ContDiff.Comp
+import Mathlib.Analysis.Calculus.FDeriv.Const
 
 open Set
 
@@ -39,3 +41,22 @@ theorem ContDiffOn.indicator_of_tsupport_subset (hf : ContDiffOn 𝕜 n f (s ∩
     (hf.congr fun x hx => indicator_of_mem hx f) hs
   intro x hx
   exact hfs ⟨hsub hx.1, hx.2⟩
+
+namespace DifferentialGeometry.Analysis
+
+theorem exists_fderiv_fderiv_bound_of_contDiff_two_of_hasCompactSupport
+    {E F : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
+    [NormedAddCommGroup F] [NormedSpace ℝ F] {f : E → F}
+    (hf : ContDiff ℝ 2 f) (hs : HasCompactSupport f) :
+    ∃ A B : ℝ, 0 ≤ A ∧ 0 ≤ B ∧ ∀ x,
+      ‖fderiv ℝ f x‖ ≤ A ∧ ‖fderiv ℝ (fderiv ℝ f) x‖ ≤ B := by
+  have hD : ContDiff ℝ 1 (fderiv ℝ f) := hf.fderiv_right (by norm_num)
+  have hDD : ContDiff ℝ 0 (fderiv ℝ (fderiv ℝ f)) := hD.fderiv_right (by norm_num)
+  have hs1 : HasCompactSupport (fderiv ℝ f) := hs.fderiv ℝ
+  have hs2 : HasCompactSupport (fderiv ℝ (fderiv ℝ f)) := hs1.fderiv ℝ
+  obtain ⟨A, hA⟩ := hD.continuous.bounded_above_of_compact_support hs1
+  obtain ⟨B, hB⟩ := hDD.continuous.bounded_above_of_compact_support hs2
+  exact ⟨max A 0, max B 0, le_max_right _ _, le_max_right _ _, fun x =>
+    ⟨(hA x).trans (le_max_left _ _), (hB x).trans (le_max_left _ _)⟩⟩
+
+end DifferentialGeometry.Analysis

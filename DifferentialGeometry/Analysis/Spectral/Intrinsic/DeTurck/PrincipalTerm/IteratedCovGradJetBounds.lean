@@ -33,6 +33,7 @@ import DifferentialGeometry.Geometry.Curvature.RoughLaplacian.MovingFrame.Contra
 import DifferentialGeometry.Geometry.Curvature.RoughLaplacian.MovingFrame.CurvatureTracePairing
 import DifferentialGeometry.Geometry.Curvature.RoughLaplacian.MovingFrame.RemainderDivergenceForm
 import DifferentialGeometry.Geometry.Curvature.SecondOrderDefect.MetricTraceIntertwining
+import DifferentialGeometry.Analysis.Estimates.WeightedSums
 
 open DifferentialGeometry.TensorMetric (
   riemannianFiberNormSq riemannianFiberNormSq_nonneg)
@@ -201,21 +202,9 @@ theorem termJet_jetProduct_le (g₀ : SmoothRiemannianMetric I M) (n p q : ℕ)
       (∑ j ∈ Finset.range q, ‖iteratedCovGrad (I := I) g₀ 0 2 j u₀‖) ≤
     (∑ j ∈ Finset.range (n + 1), ‖iteratedCovGrad (I := I) g₀ 0 2 j u₀‖) *
       (∑ j ∈ Finset.range (n + 2), ‖iteratedCovGrad (I := I) g₀ 0 2 j u₀‖) := by
-  have hnn : ∀ m : ℕ, 0 ≤ ∑ j ∈ Finset.range m, ‖iteratedCovGrad (I := I) g₀ 0 2 j u₀‖ :=
-    fun m => Finset.sum_nonneg (fun j _ => norm_nonneg _)
-  rcases le_total p q with hle | hle
-  · have hp' : p ≤ n + 1 := by omega
-    exact mul_le_mul (termJet_jetSum_mono (I := I) (M := M) g₀ 2 hp' u₀)
-      (termJet_jetSum_mono (I := I) (M := M) g₀ 2 hq u₀) (hnn q) (hnn (n + 1))
-  · have hq' : q ≤ n + 1 := by omega
-    calc (∑ j ∈ Finset.range p, ‖iteratedCovGrad (I := I) g₀ 0 2 j u₀‖) *
-          (∑ j ∈ Finset.range q, ‖iteratedCovGrad (I := I) g₀ 0 2 j u₀‖)
-        = (∑ j ∈ Finset.range q, ‖iteratedCovGrad (I := I) g₀ 0 2 j u₀‖) *
-          (∑ j ∈ Finset.range p, ‖iteratedCovGrad (I := I) g₀ 0 2 j u₀‖) := mul_comm _ _
-      _ ≤ (∑ j ∈ Finset.range (n + 1), ‖iteratedCovGrad (I := I) g₀ 0 2 j u₀‖) *
-          (∑ j ∈ Finset.range (n + 2), ‖iteratedCovGrad (I := I) g₀ 0 2 j u₀‖) :=
-        mul_le_mul (termJet_jetSum_mono (I := I) (M := M) g₀ 2 hq' u₀)
-          (termJet_jetSum_mono (I := I) (M := M) g₀ 2 hp u₀) (hnn p) (hnn (n + 1))
+  exact DifferentialGeometry.Analysis.Estimates.sum_range_mul_sum_range_le_of_add_le
+    (fun j => ‖iteratedCovGrad (I := I) g₀ 0 2 j u₀‖)
+    (fun j => norm_nonneg _) n p q hp hq hpq
 
 end Spectral
 end Analysis

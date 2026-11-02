@@ -53,64 +53,42 @@ theorem not_both_normalHalves_subset_of_twoSidedCover
     have : e x ∈ closure B := by rw [hBcl]; exact Or.inr ⟨x, rfl⟩
     exact (hcl this) c.image_mem_neighborhood
 
-namespace EmbeddedSphereNormalChart
-
-end EmbeddedSphereNormalChart
-
 theorem EmbeddedSphereNormalChart.exists_connectedHalves_subset
     (c₀ : EmbeddedSphereNormalChart e x)
     {O : Set N} (hO : IsOpen O) (hxO : e x ∈ O) :
     ∃ c : EmbeddedSphereNormalChart e x, IsConnected c.positiveHalf ∧
       IsConnected c.negativeHalf ∧ c.neighborhood ⊆ O := by
-  let h := c₀.normalForm
-  let z₀ : EuclideanThree := h.codChart (e x)
-  have hO' : IsOpen (O ∩ c₀.neighborhood) := hO.inter c₀.isOpen_neighborhood
-  have hsub' : O ∩ c₀.neighborhood ⊆ h.codChart.source := fun y hy =>
-    c₀.neighborhood_subset_codChart_source hy.2
-  have himg : IsOpen (h.codChart '' (O ∩ c₀.neighborhood)) :=
-    h.codChart.isOpen_image_of_subset_source hO' hsub'
-  have hz₀ : z₀ ∈ h.codChart '' (O ∩ c₀.neighborhood) :=
-    ⟨e x, ⟨hxO, c₀.image_mem_neighborhood⟩, rfl⟩
-  obtain ⟨ε, hε, hball⟩ := Metric.isOpen_iff.1 himg z₀ hz₀
-  have hballTarget : Metric.ball z₀ ε ⊆ h.codChart.target := by
-    intro z hz
-    obtain ⟨y, hy, hyz⟩ := hball hz
-    rw [← hyz]
-    exact h.codChart.map_source (c₀.neighborhood_subset_codChart_source hy.2)
-  let O' : Set N := h.codChart.symm '' Metric.ball z₀ ε
-  have hO'open : IsOpen O' :=
-    h.codChart.isOpen_image_symm_of_subset_target Metric.isOpen_ball hballTarget
-  have hO'sub : O' ⊆ c₀.neighborhood := by
-    rintro y ⟨z, hz, rfl⟩
-    obtain ⟨y', hy', hy'z⟩ := hball hz
-    rw [← hy'z, h.codChart.left_inv (c₀.neighborhood_subset_codChart_source hy'.2)]
-    exact hy'.2
-  have hO'O : O' ⊆ O := by
-    rintro y ⟨z, hz, rfl⟩
-    obtain ⟨y', hy', hy'z⟩ := hball hz
-    rw [← hy'z, h.codChart.left_inv (c₀.neighborhood_subset_codChart_source hy'.2)]
-    exact hy'.1
-  let c : EmbeddedSphereNormalChart e x := {
-    normalForm := h
-    neighborhood := O'
-    isOpen_neighborhood := hO'open
-    image_mem_neighborhood :=
-      ⟨z₀, Metric.mem_ball_self hε, h.codChart.left_inv h.mem_codChart_source⟩
-    neighborhood_subset_codChart_source := fun y hy => by
-      obtain ⟨z, hz, rfl⟩ := hy
-      exact h.codChart.map_target (hballTarget hz)
-    tangent_mem_domChart_target := fun y hy => c₀.tangent_mem_domChart_target y (hO'sub hy)
-    neighborhood_inter_range_subset_image := fun _ hy =>
-      c₀.neighborhood_inter_range_subset_image ⟨hO'sub hy.1, hy.2⟩ }
-  refine ⟨c, ?_, ?_, fun y hy => hO'O hy⟩
-  · apply EmbeddedSphereNormalChart.isConnected_positiveHalf_of_neighborhood_eq_chart_symm_ball
-      c ε hε
-    · simpa [c, h, z₀] using hballTarget
-    · rfl
-  · apply EmbeddedSphereNormalChart.isConnected_negativeHalf_of_neighborhood_eq_chart_symm_ball
-      c ε hε
-    · simpa [c, h, z₀] using hballTarget
-    · rfl
+  let g : DifferentialGeometry.Manifold.EmbeddedHypersurface.EmbeddedHypersurfaceNormalChart
+      (m := 2) e x :=
+    { normalForm := c₀.normalForm
+      neighborhood := c₀.neighborhood
+      isOpen_neighborhood := c₀.isOpen_neighborhood
+      image_mem_neighborhood := c₀.image_mem_neighborhood
+      neighborhood_subset_codChart_source := c₀.neighborhood_subset_codChart_source
+      tangent_mem_domChart_target := c₀.tangent_mem_domChart_target
+      neighborhood_inter_range_subset_image := c₀.neighborhood_inter_range_subset_image }
+  obtain ⟨c, hpos, hneg, hcO⟩ := g.exists_connectedHalves_subset (x := x) hO hxO
+  let c' : EmbeddedSphereNormalChart e x :=
+    { normalForm := c.normalForm
+      neighborhood := c.neighborhood
+      isOpen_neighborhood := c.isOpen_neighborhood
+      image_mem_neighborhood := c.image_mem_neighborhood
+      neighborhood_subset_codChart_source := c.neighborhood_subset_codChart_source
+      tangent_mem_domChart_target := c.tangent_mem_domChart_target
+      neighborhood_inter_range_subset_image := c.neighborhood_inter_range_subset_image }
+  refine ⟨c', ?_, ?_, ?_⟩
+  · simpa [c', g, EmbeddedSphereNormalChart.positiveHalf,
+      EmbeddedSphereNormalChart.normalCoordinate,
+      DifferentialGeometry.Manifold.EmbeddedHypersurface.EmbeddedHypersurfaceNormalChart.positiveHalf,
+      DifferentialGeometry.Manifold.EmbeddedHypersurface.EmbeddedHypersurfaceNormalChart.normalCoordinate]
+      using hpos
+  · simpa [c', g, EmbeddedSphereNormalChart.negativeHalf,
+      EmbeddedSphereNormalChart.normalCoordinate,
+      DifferentialGeometry.Manifold.EmbeddedHypersurface.EmbeddedHypersurfaceNormalChart.negativeHalf,
+      DifferentialGeometry.Manifold.EmbeddedHypersurface.EmbeddedHypersurfaceNormalChart.normalCoordinate]
+      using hneg
+  · simpa [c'] using hcO
+
 
 theorem exists_normalChart_connectedHalves_subset
     {e : SphereTwo → N} (he : IsSmoothEmbedding (𝓡 2)

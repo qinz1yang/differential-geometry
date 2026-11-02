@@ -1,6 +1,7 @@
 import Mathlib.Analysis.Calculus.ContDiff.Deriv
 import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHornGeometry
 import DifferentialGeometry.Geometry.Neck.FiniteHornGeometry
+import DifferentialGeometry.Analysis.Calculus.IteratedDerivative.WithinTower
 
 set_option autoImplicit false
 noncomputable section
@@ -24,30 +25,7 @@ private theorem timeJets_restrict (J : ℕ → ℝ → ℝ) {a b c : ℝ}
       J (k + 1) s = derivWithin (J k) (Set.Icc a c) s) :
     ∀ k s, s ∈ Set.Icc b c →
       J (k + 1) s = derivWithin (J k) (Set.Icc b c) s := by
-  have hsmooth : ∀ k, ContDiffOn ℝ ∞ (J k) (Set.Ioo a c) := by
-    intro k
-    induction k with
-    | zero => exact hzero
-    | succ k hk =>
-      apply (hk.deriv_of_isOpen isOpen_Ioo (by simp)).congr
-      intro s hs
-      exact (hstep k s ⟨hs.1.le, hs.2.le⟩).trans
-        (derivWithin_of_mem_nhds (Icc_mem_nhds hs.1 hs.2))
-  intro k s hs
-  rw [hstep k s ⟨hab.le.trans hs.1, hs.2⟩]
-  rcases hs.2.eq_or_lt with heq | hlt
-  · subst s
-    apply derivWithin_congr_set
-    filter_upwards [Ioi_mem_nhds hbc] with t ht
-    have hbt : b < t := ht
-    apply propext
-    change (a ≤ t ∧ t ≤ c) ↔ (b ≤ t ∧ t ≤ c)
-    simp only [(hab.trans hbt).le, hbt.le, true_and]
-  · have hsin : s ∈ Set.Ioo a c := ⟨hab.trans_le hs.1, hlt⟩
-    have hd : DifferentiableAt ℝ (J k) s :=
-      ((hsmooth k).contDiffAt (isOpen_Ioo.mem_nhds hsin)).differentiableAt (by simp)
-    rw [hd.derivWithin (uniqueDiffOn_Icc (hab.trans hbc) s ⟨hsin.1.le, hs.2⟩),
-      hd.derivWithin (uniqueDiffOn_Icc hbc s hs)]
+  exact DifferentialGeometry.Analysis.timeJets_restrict J hab hbc hzero hstep
 
 variable {M : Type u} [TopologicalSpace M] [ChartedSpace ThreeSpace M]
   [IsManifold I3 ∞ M] [T2Space M]

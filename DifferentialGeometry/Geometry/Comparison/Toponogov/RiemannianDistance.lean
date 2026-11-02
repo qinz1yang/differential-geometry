@@ -89,7 +89,7 @@ variable [T2Space M] [T2Space (TangentBundle I M)] [SigmaCompactSpace M]
 
 omit [NeZero (Module.finrank ℝ E)] [I.Boundaryless] [T2Space M]
     [T2Space (TangentBundle I M)] [SigmaCompactSpace M] in
-theorem RealizedMinimizingConnector.edist_ne_top
+protected theorem RealizedMinimizingConnector.edist_ne_top
     {g : SmoothRiemannianMetric I M} {p q : M}
     (c : RealizedMinimizingConnector (I := I) g p q) :
     riemannianEDistOf (I := I) g p q ≠ ⊤ := by

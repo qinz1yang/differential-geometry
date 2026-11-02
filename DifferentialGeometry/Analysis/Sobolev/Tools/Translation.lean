@@ -1,4 +1,5 @@
 import Mathlib
+import DifferentialGeometry.Analysis.Sobolev.TranslationEstimate
 
 noncomputable section
 
@@ -396,67 +397,7 @@ theorem eLpNorm_translate_sub_le_smul_eLpNorm_fderiv
     eLpNorm (fun x => φ x - φ (x - h)) p volume ≤
       ENNReal.ofReal ‖h‖ *
         eLpNorm (fun x => ‖fderiv ℝ φ x‖) p volume := by
-  classical
-  have hp_ne : p ≠ 0 := by
-    intro h0
-    rw [h0] at hp_one
-    exact absurd hp_one (by norm_num : ¬ (1 : ℝ≥0∞) ≤ 0)
-  set pr : ℝ := p.toReal with hpr_def
-  have hpr_pos : 0 < pr := ENNReal.toReal_pos hp_ne hp_top
-  have hpr_ge_one : 1 ≤ pr := by
-    have := ENNReal.toReal_mono hp_top hp_one
-    simpa using this
-  have hp_eq : p = ENNReal.ofReal pr := by
-    rw [hpr_def]
-    exact (ENNReal.ofReal_toReal hp_top).symm
-  have hp0_pr : ENNReal.ofReal pr ≠ 0 :=
-    (ENNReal.ofReal_pos.mpr hpr_pos).ne'
-  have hp_top_pr : ENNReal.ofReal pr ≠ ∞ := ENNReal.ofReal_ne_top
-  have hpr_toReal : (ENNReal.ofReal pr).toReal = pr :=
-    ENNReal.toReal_ofReal hpr_pos.le
-  have hLHS :
-      eLpNorm (fun x => φ x - φ (x - h)) p volume =
-        (∫⁻ x : E, (‖φ x - φ (x - h)‖ₑ : ℝ≥0∞) ^ pr) ^ (1 / pr) := by
-    have hmeas : AEStronglyMeasurable (fun x : E => φ x - φ (x - h)) volume :=
-      (hφ.continuous.sub
-        (hφ.continuous.comp (continuous_id.sub (continuous_const (y := h))))).aestronglyMeasurable
-    rw [hp_eq, eLpNorm_eq_lintegral_rpow_enorm_toReal hp0_pr hp_top_pr hmeas]
-    simp [hpr_toReal]
-  have hRHS :
-      eLpNorm (fun x => ‖fderiv ℝ φ x‖) p volume =
-        (∫⁻ x : E, (‖fderiv ℝ φ x‖ₑ : ℝ≥0∞) ^ pr) ^ (1 / pr) := by
-    rw [hp_eq, eLpNorm_eq_lintegral_rpow_enorm_toReal hp0_pr hp_top_pr
-      (hφ.continuous_fderiv (by simp)).norm.aestronglyMeasurable]
-    have hcongr :
-        ∀ x : E, (‖‖fderiv ℝ φ x‖‖ₑ : ℝ≥0∞) = (‖fderiv ℝ φ x‖ₑ : ℝ≥0∞) := by
-      intro x
-      rw [Real.enorm_eq_ofReal (norm_nonneg _), ofReal_norm]
-    rw [hpr_toReal]
-    have hcongr_lint :
-        (∫⁻ x : E, (‖‖fderiv ℝ φ x‖‖ₑ : ℝ≥0∞) ^ pr) =
-          ∫⁻ x : E, (‖fderiv ℝ φ x‖ₑ : ℝ≥0∞) ^ pr := by
-      refine lintegral_congr_ae ?_
-      filter_upwards with x
-      rw [hcongr x]
-    rw [hcongr_lint]
-  rw [hLHS, hRHS]
-  have hLR := lintegral_rpow_translate_sub_le (d := d) hφ hpr_ge_one h
-  have hpr_inv_nn : 0 ≤ 1 / pr := by positivity
-  have hPow :
-      (∫⁻ x : E, (‖φ x - φ (x - h)‖ₑ : ℝ≥0∞) ^ pr) ^ (1 / pr) ≤
-        (ENNReal.ofReal ‖h‖ ^ pr *
-          ∫⁻ x : E, (‖fderiv ℝ φ x‖ₑ : ℝ≥0∞) ^ pr) ^ (1 / pr) :=
-    ENNReal.rpow_le_rpow hLR hpr_inv_nn
-  have hMul_rpow :
-      (ENNReal.ofReal ‖h‖ ^ pr *
-          ∫⁻ x : E, (‖fderiv ℝ φ x‖ₑ : ℝ≥0∞) ^ pr) ^ (1 / pr) =
-        ENNReal.ofReal ‖h‖ *
-          (∫⁻ x : E, (‖fderiv ℝ φ x‖ₑ : ℝ≥0∞) ^ pr) ^ (1 / pr) := by
-    rw [ENNReal.mul_rpow_of_nonneg _ _ hpr_inv_nn,
-      ← ENNReal.rpow_mul]
-    have hcancel : pr * (1 / pr) = 1 := by
-      field_simp
-    rw [hcancel, ENNReal.rpow_one]
-  exact hPow.trans hMul_rpow.le
+  exact DifferentialGeometry.Analysis.Sobolev.eLpNorm_sub_translate_le_norm_mul_eLpNorm_fderiv
+    (μ := volume) hp_one hp_top (hφ.of_le (by norm_cast)) h
 
 end DifferentialGeometry.Analysis.Sobolev

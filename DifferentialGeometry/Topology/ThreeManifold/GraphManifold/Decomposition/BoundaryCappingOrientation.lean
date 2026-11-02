@@ -1,5 +1,6 @@
 import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition.BoundaryCappingCommutation
 import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.CarrierSurgerySeamOrientation
+import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.Topology.Manifold.BoundaryOrientationNaturality
 
 set_option autoImplicit false
 
@@ -33,55 +34,9 @@ private theorem cappingCollarPullback_comp {C Q : CompactCarrier.{u}}
       Orientation.map (Fin 3) (carrierSurgeryPatchTangentEquiv l (hl.symm ▸ hp)).symm
         (C.orientation.orientation (l p)) =
       Orientation.map (Fin 3) (carrierSurgeryPatchTangentEquiv r (hr.symm ▸ hp)).symm
-        (Q.orientation.orientation (r p)) := by
-  obtain ⟨OL, hOL⟩ := exists_surgeryHalfCollarOrientation l hl
-  obtain ⟨OR, hOR⟩ := exists_surgeryHalfCollarOrientation r hr
-  obtain ⟨A, hA, hAo⟩ := hpos
-  let L := carrierSurgeryPatchTangentEquiv l
-    (hl.symm ▸ (show p0.val ∈ halfCollarSource from p0.property))
-  let R := carrierSurgeryPatchTangentEquiv r
-    (hr.symm ▸ (show p0.val ∈ halfCollarSource from p0.property))
-  have hder : R = L.trans A := by
-    apply LinearEquiv.ext
-    intro v
-    have hg : (r : Torus × EuclideanHalfSpace 1 → Q.Carrier) =ᶠ[𝓝 p0.val] f ∘ l := by
-      filter_upwards [surgeryHalfDomain.isOpen.mem_nhds p0.property] with p hp
-      exact he p hp
-    change mfderiv halfCollarModel Q.model r p0.val v = A (L v)
-    rw [hg.mfderiv_eq]
-    change mfderiv halfCollarModel Q.model (f ∘ l) p0.val v = A (L v)
-    rw [mfderiv_comp_apply p0.val (hf.mdifferentiableAt (by simp))
-      (l.mdifferentiableAt (by simp)
-        (hl.symm ▸ (show p0.val ∈ halfCollarSource from p0.property))), ← hA]
-    rfl
-  have hpoint : OL.orientation p0 = OR.orientation p0 := by
-    apply (Orientation.map (Fin 3) R).injective
-    rw [hder, DifferentialGeometry.orientation_map_trans, hOL]
-    have hR0 := hOR p0
-    rw [show carrierSurgeryPatchTangentEquiv r
-        (hr.symm ▸ (show p0.val ∈ halfCollarSource from p0.property)) = L.trans A
-        from hder] at hR0
-    apply hAo.trans
-    calc
-      Q.orientation.orientation (f (l p0.val)) = Q.orientation.orientation (r p0.val) := by
-        rw [he p0.val p0.property]
-      _ = _ := hR0.symm
-  have hsame : OL = OR := OL.eq_of_eq_at OR p0 hpoint
-  intro p hp
-  let q : surgeryHalfDomain := ⟨p, hp⟩
-  have hL := hOL q
-  have hR := hOR q
-  rw [← hL, ← hR, hsame]
-  rw [← Orientation.map_symm (ι := Fin 3)
-      (carrierSurgeryPatchTangentEquiv l (hl.symm ▸ hp)),
-    ← Orientation.map_symm (ι := Fin 3)
-      (carrierSurgeryPatchTangentEquiv r (hr.symm ▸ hp))]
-  exact (Equiv.symm_apply_apply
-      (Orientation.map (Fin 3) (carrierSurgeryPatchTangentEquiv l (hl.symm ▸ hp)))
-      (OR.orientation q)).trans
-    (Equiv.symm_apply_apply
-      (Orientation.map (Fin 3) (carrierSurgeryPatchTangentEquiv r (hr.symm ▸ hp)))
-      (OR.orientation q)).symm
+        (Q.orientation.orientation (r p)) :=
+  DifferentialGeometry.Topology.Manifold.boundary_orientation_eq_of_orientation_preserving_comp
+    l r hl hr f p0 (hf.mdifferentiableAt (by simp)) he hpos
 
 private def cappingMatchedCollar {C : CompactCarrier.{u}}
     (l : PartialDiffeomorph halfCollarModel C.model

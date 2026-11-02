@@ -1,4 +1,6 @@
 import DifferentialGeometry.Geometry.Curvature.Bounds.RicciOperatorNorm
+import DifferentialGeometry.Geometry.Curvature.RicciRestriction
+import DifferentialGeometry.Geometry.Curvature.Bounds.RicciRiemannNorm
 
 open DifferentialGeometry.Geometry.Curvature
 
@@ -33,46 +35,29 @@ theorem ricciLower_of_rm
         (metricRm04At (I := I) (M := M) g x)) ≤ Rm) :
     RicciBoundedBelow (I := I) g
       (-((Module.finrank ℝ E : ℝ) ^ 2 * Rm)) := by
-  classical
   intro x v
-  obtain ⟨basis, hON⟩ := DifferentialGeometry.Tensor0SBundle.exists_orthonormal_basis (I := I) g x
-  let A : ℝ := Real.sqrt (Tensor0SBundle.normSq0S (I := I) g x 4
-    (metricRm04At (I := I) (M := M) g x))
-  have hfinrank : Module.finrank ℝ (TangentSpace I x) = Module.finrank ℝ E := by
-    have hx : x ∈ (trivializationAt E (TangentSpace I) x).baseSet := by
-      rw [TangentBundle.trivializationAt_baseSet]
-      exact mem_chart_source H x
-    exact ((trivializationAt E (TangentSpace I) x).linearEquivAt ℝ x hx).finrank_eq
-  have hcomp : ∀ i j,
-      |metricRicciAt (I := I) (M := M) g x
-          (vec2 (I := I) (basis i) (basis j))| ≤
-        (Module.finrank ℝ E : ℝ) * A := by
-    intro i j
-    simpa [A, hfinrank] using metricRicciComp_le (I := I) g basis hON i j
-  have hunit : ∀ u : TangentSpace I x, g.inner x u u = 1 →
-      |metricRicciAt (I := I) (M := M) g x (vec2 (I := I) u u)| ≤
-        (Module.finrank ℝ E : ℝ) ^ 2 * A := by
-    intro u hu
-    have h := ricci_unitSphere_le_of_componentBound
-      (I := I) g (metricRicciAt (I := I) (M := M) g x) basis hON
-      (mul_nonneg (Nat.cast_nonneg _) (Real.sqrt_nonneg _)) hcomp u hu
-    simpa [A, hfinrank, pow_two, mul_assoc] using h
-  have hquad := tensor02_quadForm_abs_le_of_unit_bound
-    (I := I) g (metricRicciAt (I := I) (M := M) g x) hunit v
-  rw [metricRicciAt_apply_eq_ricciTensor (I := I) g x v v] at hquad
-  have hinner : 0 ≤ g.inner x v v := by
-    rcases eq_or_ne v 0 with hv | hv
-    · subst v
-      simp
-    · exact (g.pos x v hv).le
-  have hcoef :
-      (Module.finrank ℝ E : ℝ) ^ 2 * A ≤
-        (Module.finrank ℝ E : ℝ) ^ 2 * Rm :=
-    mul_le_mul_of_nonneg_left (hRm x) (sq_nonneg _)
-  have habs : |ricciTensor (I := I) g x v v| ≤
-      ((Module.finrank ℝ E : ℝ) ^ 2 * Rm) * g.inner x v v :=
-    hquad.trans (mul_le_mul_of_nonneg_right hcoef hinner)
-  simpa only [neg_mul] using (abs_le.mp habs).1
+  have h := abs_ricciTensor_le_of_riemann_tensor_norm_le (I := I) g hRm x v
+  simpa [neg_mul] using (abs_le.mp h).1
+
+omit [NeZero (Module.finrank ℝ E)] [SigmaCompactSpace M] in
+theorem ricciBoundedBelow_of_open_restrictions
+    (g : SmoothRiemannianMetric I M) {κ : ℝ}
+    (h : ∀ x : M, ∃ U : TopologicalSpace.Opens M, x ∈ U ∧
+      RicciBoundedBelow (I := I) (g.restrictOpen U) κ) :
+    RicciBoundedBelow (I := I) g κ := by
+  intro x v
+  obtain ⟨U, hxU, hU⟩ := h x
+  let vU : TangentSpace I (⟨x, hxU⟩ : U) := v
+  have hpoint := hU ⟨x, hxU⟩ vU
+  have hinner : (((g.restrictOpen U).inner ⟨x, hxU⟩) vU) vU = ((g.inner x) v) v :=
+    SmoothRiemannianMetric.restrictOpen_inner g U ⟨x, hxU⟩ vU vU
+  have hric : (((ricciTensor (g.restrictOpen U) ⟨x, hxU⟩)) vU) vU =
+      ((ricciTensor g x) v) v := by
+    rw [ricciTensor_restrictOpen,
+      DifferentialGeometry.mfderiv_subtype_val (I := I) U ⟨x, hxU⟩]
+    rfl
+  rw [hinner, hric] at hpoint
+  exact hpoint
 
 end BonnetMyers
 end Riemannian

@@ -2,6 +2,7 @@ import DifferentialGeometry.Geometry.Connection.LeviCivita.DifferenceNormBounds
 import DifferentialGeometry.Geometry.Curvature.Bounds.MixedMetricDerivative
 import DifferentialGeometry.Geometry.Flow.RicciFlow.Estimates.Shi.ConnectionDifferenceBound
 import DifferentialGeometry.Geometry.Metric.SolutionBasic
+import DifferentialGeometry.Geometry.Comparison.DifferenceDensity
 
 set_option autoImplicit false
 
@@ -32,52 +33,10 @@ theorem forwardUniqueDensity_le_of_metric_curvature_connection_bounds
     forwardUniqueDensity (I := I) g₁ g₂ t x ≤
       (2 * (Module.finrank ℝ E : ℝ) + 2 * C ^ 2 * (Module.finrank ℝ E : ℝ)) + A +
         (2 * R₁ + 2 * (Module.finrank ℝ E : ℝ) ^ 7 * C ^ 6 * R₂) := by
-  let n : ℝ := Module.finrank ℝ E
-  have hn : 0 ≤ n := Nat.cast_nonneg _
-  have hC0 : 0 ≤ C := zero_le_one.trans hC
-  have hself (g : SmoothRiemannianMetric I M) :
-      normSq0S (I := I) g x 2 (metricTensorField (I := I) g x) = n := by
-    obtain ⟨basis, hON⟩ := exists_orthonormal_basis (I := I) g x
-    have hinv := metricInverseInBasis_of_orthonormal (I := I) g basis hON
-    have hfield : metricTensorField (I := I) g x = metricTensor0S (I := I) g x := by
-      ext v
-      rw [metricTensorField_apply, metricTensor0S_apply]
-    rw [hfield]
-    have hcard := normSq0S_metricTensor0S_eq_card (I := I) g basis _ hinv
-    rw [Fintype.card_fin,
-      show Module.finrank ℝ (TangentSpace I x) = Module.finrank ℝ E from rfl] at hcard
-    exact hcard
-  have hbackground : normSq0S (I := I) (g₁ t) x 2
-      (metricTensorField (I := I) (g₂ t) x) ≤ C ^ 2 * n := by
-    have h := normSq0S_upper_le_of_equiv (I := I) (g₂ t) (g₁ t)
-      x 2 hC (metric_equiv_symm (I := I) (g₁ t) (g₂ t) x hC heq)
-      (metricTensorField (I := I) (g₂ t) x)
-    simpa only [hself] using h
-  have hmetric : metricDiffSq (I := I) (g₁ t) (g₂ t) x ≤ 2 * n + 2 * C ^ 2 * n := by
-    have h := _root_.DifferentialGeometry.Tensor0SBundle.normSq0S_sub_le (I := I) (g₁ t) x 2
-      (metricTensorField (I := I) (g₁ t) x) (metricTensorField (I := I) (g₂ t) x)
-    rw [hself] at h
-    change normSq0S (I := I) (g₁ t) x 2
-      (metricTensorField (I := I) (g₁ t) x - metricTensorField (I := I) (g₂ t) x) ≤ _
-    nlinarith only [h, hbackground]
-  have hcross : normSq0S (I := I) (g₁ t) x 4
-      (CovariantDerivative.riemannCurvature04At (I := I) (g₁ t)
-        (metricCov (I := I) (g₂ t)) (metricCov_smooth (I := I) (g₂ t)) x) ≤
-      n ^ 7 * C ^ 6 * R₂ :=
-    (norm_sq_cross_curvature_le (I := I) (g₁ t) (g₂ t) x hC heq).trans
-      (mul_le_mul_of_nonneg_left hR₂ (by positivity))
-  have hriemann : rmDiffSq (I := I) (g₁ t) (g₂ t) x ≤
-      2 * R₁ + 2 * n ^ 7 * C ^ 6 * R₂ := by
-    have h := _root_.DifferentialGeometry.Tensor0SBundle.normSq0S_sub_le (I := I) (g₁ t) x 4
-      (metricRm04At (I := I) (g₁ t) x)
-      (CovariantDerivative.riemannCurvature04At (I := I) (g₁ t)
-        (metricCov (I := I) (g₂ t)) (metricCov_smooth (I := I) (g₂ t)) x)
-    change normSq0S (I := I) (g₁ t) x 4
-      (metricRm04At (I := I) (g₁ t) x -
-        CovariantDerivative.riemannCurvature04At (I := I) (g₁ t)
-          (metricCov (I := I) (g₂ t)) (metricCov_smooth (I := I) (g₂ t)) x) ≤ _
-    nlinarith only [h, hR₁, hcross]
-  exact add_le_add (add_le_add hmetric hA) hriemann
+  simpa only [forwardUniqueDensity,
+    DifferentialGeometry.Geometry.Comparison.metricDifferenceDensity]
+    using DifferentialGeometry.Geometry.Comparison.metricDifferenceDensity_le_of_curvature_connection_bounds
+      (I := I) (M := M) (g₁ t) (g₂ t) x hC heq hR₁ hR₂ hA
 
 theorem forwardUniqueDensity_uniform_bound_of_curvature_connection_bounds
     (g₁ g₂ : ℝ → SmoothRiemannianMetric I M)

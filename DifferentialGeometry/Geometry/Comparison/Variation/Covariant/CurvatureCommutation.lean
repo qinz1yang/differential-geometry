@@ -1008,34 +1008,6 @@ lemma slice_secondCovDeriv_central_chartRep_differentiableAt
     rw [hYeq, hZdef]
   exact (hbridge.differentiableAt_iff).mpr hZ_diff
 
-open DifferentialGeometry.Geometry.Riemannian.CovariantDerivativeAlong in
-omit [NeZero (Module.finrank ℝ E)] [T2Space M] [SigmaCompactSpace M] in
-lemma variationField_covDeriv_chartRep_differentiableAt
-    (g : SmoothRiemannianMetric I M) (f : ℝ → ℝ → M)
-    (hf : IsSmoothVariation (I := I) f) (t : ℝ) :
-    DifferentiableAt ℝ
-      (chartRepAt (I := I) (fun v : ℝ => f 0 v)
-        (fun v : ℝ => covDerivAlong (I := I) g (fun w : ℝ => f 0 w)
-          (fun w : ℝ => mfderiv (𝓘(ℝ, ℝ)) I (fun u : ℝ => f u w) 0 (1 : ℝ)) v) t) t := by
-  have hcentral : ContMDiff 𝓘(ℝ, ℝ) I (8 : ℕ) (fun s : ℝ => f 0 s) :=
-    (hf : ContMDiff _ _ _ _).comp (contMDiff_const.prodMk contMDiff_id)
-  let V : ∀ s : ℝ, TangentSpace I (f 0 s) := fun s =>
-    mfderiv 𝓘(ℝ, ℝ) I (fun u : ℝ => f u s) 0 (1 : ℝ)
-  have hrep : ContDiffAt ℝ 2
-      (chartRepAt (I := I) (fun s : ℝ => f 0 s) V t) t := by
-    have hjoint := chartCoord_transverseVelocity_contDiffAt (I := I) f hf t
-    have hincl : ContDiffAt ℝ 2 (fun s : ℝ => ((0 : ℝ), s)) t :=
-      (contDiff_const.prodMk contDiff_id).contDiffAt
-    exact hjoint.comp t hincl
-  have hV : ContMDiffAt 𝓘(ℝ, ℝ) I.tangent 2
-      (fun s => (TotalSpace.mk' E (E := (TangentSpace I : M → Type _))
-        (f 0 s) (V s) : TangentBundle I M)) t :=
-    contMDiffAt_tangentField_iff.mpr
-      ⟨hcentral.contMDiffAt.of_le (by norm_num), hrep⟩
-  exact (mdifferentiableAt_tangentField_iff.mp
-    ((contMDiffAt_covDerivAlong (I := I) g (m := 1) (n := 2)
-      (by norm_num) hV).mdifferentiableAt one_ne_zero)).2
-
 end Variation
 end Riemannian
 end Geometry

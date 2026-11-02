@@ -162,7 +162,7 @@ theorem integral_inner_grad_eq_neg_integral_laplacian_mul
     rw [hx, Real.inner_apply]
   rw [hUint] at hpair
   have hres : ⟪u, ψH⟫_ℝ = ⟪ψLp, P⟫_ℝ := by
-    have hu_eq : (u : H1Compl g) = resolvent (I := I) (M := M) g P :=
+    have hu_eq : (u : H1Compl g) = Laplacian.resolvent (I := I) (M := M) g P :=
       (resolvent_laplacianDomain_preimage_eq (I := I) (M := M) g ⟨u, hu⟩).symm
     rw [hu_eq, resolvent_inner_eq_lpFunctional]
     rw [H1ComplToLp_smoothToH1Compl]

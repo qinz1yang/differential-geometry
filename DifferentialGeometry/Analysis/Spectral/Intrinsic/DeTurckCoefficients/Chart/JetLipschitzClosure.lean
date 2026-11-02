@@ -38,7 +38,7 @@ structure HasChartJetLip
         (interior (extChartAt I α).target) y
 
 omit [NeZero (Module.finrank ℝ E)] in
-theorem HasChartJetLip.congr
+protected theorem HasChartJetLip.congr
     {g₁ g₂ : SmoothRiemannianMetric I M} {α : M} {K : Set E}
     {F F' : SmoothRiemannianMetric I M → E → ℝ} {d : ℕ}
     (hF : HasChartJetLip g₁ g₂ α K F d)

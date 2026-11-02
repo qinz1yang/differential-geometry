@@ -148,8 +148,17 @@ theorem totalNabla0SRealizes_domDomCongr [T2Space M] [IsManifold I 1 M] [IsManif
   change (nablaZ x).domDomCongr (frontExtendEquiv e) (Fin.cons (X x) slots) = _
   rw [Tensor0SSpace.domDomCongr_apply]
   simp only [cons_apply_frontExtendEquiv]
-  exact (hZ X x (slots ∘ e)).trans
-    (nabla0SFun_domDomCongr (I := I) cov X e Z x slots).symm
+  have h := congrArg
+    (fun T => T (Fin.cons (X x) slots : Fin (s' + 1) → TangentSpace I x))
+    (totalNabla0SFun_domDomCongr (I := I) cov e Z x)
+  rw [Tensor0SSpace.domDomCongr_apply] at h
+  have harg : (fun i : Fin (s + 1) =>
+      (Fin.cons (X x) slots : Fin (s' + 1) → TangentSpace I x) (frontExtendEquiv e i)) =
+      (Fin.cons (X x) (slots ∘ e) : Fin (s + 1) → TangentSpace I x) := by
+    funext i
+    exact cons_apply_frontExtendEquiv e (X x) slots i
+  rw [harg, totalNabla0SFun_apply_section, totalNabla0SFun_apply_section] at h
+  exact (hZ X x (slots ∘ e)).trans h.symm
 
 omit [CompleteSpace E] in
 theorem totalNabla0SRealizes_unique [T2Space M] {s : ℕ}

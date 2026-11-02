@@ -1,6 +1,7 @@
 import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Kappa.KappaEventInduction
 import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.LGeometry.Action.EventWindowPreimagePair
 import DifferentialGeometry.Topology.ThreeManifold.EventData
+import DifferentialGeometry.Analysis.Calculus.Real.Sqrt
 
 set_option autoImplicit false
 
@@ -32,10 +33,8 @@ theorem two_le_eventLevelE {A : ℝ} (hA : 0 ≤ A) : 2 ≤ eventLevelE A := by
 
 theorem le_div_sqrt_two_of_sq_le {k r : ℝ} (hk : 0 ≤ k) (hr : 0 < r)
     (hhalf : k ^ 2 ≤ r ^ 2 / 2) : k ≤ r / Real.sqrt 2 := by
-  have hsqrt : 0 < Real.sqrt 2 := by positivity
-  have hb2 : (r / Real.sqrt 2) ^ 2 = r ^ 2 / 2 := by
-    rw [div_pow, Real.sq_sqrt (by norm_num)]
-  exact (sq_le_sq₀ hk (div_pos hr hsqrt).le).mp (by rw [hb2]; exact hhalf)
+  have hk0 : 0 ≤ k := hk
+  exact DifferentialGeometry.le_div_sqrt_two_of_sq_le hr hhalf
 
 theorem seedTrace_isRmControlled {H : ObservedHistory.{u}} {t : Icc (0 : ℝ) H.horizon}
     {p : (H.stageAt t).Carrier} {r : ℝ} (hsmall : hasSmallParabolicCurvature H t p r)
@@ -138,7 +137,7 @@ theorem eventLowSublevelContact_of_nodeData {P : OrientedThreeStage.{u}} {g : P.
     rw [hevent]
     exact (H.mem_stageDomain_iff (H.stageTime i.succ) i.succ).mpr
       (H.activeStage_stageTime i.succ)
-  have hkE : k ≤ nodeE i := (le_div_sqrt_two_of_sq_le hk.le hr hk2).trans hEge
+  have hkE : k ≤ nodeE i := (DifferentialGeometry.RicciFlow.LongTime.le_div_sqrt_two_of_sq_le hk.le hr hk2).trans hEge
   have hsqrtClock : Real.sqrt (t.val - H.time i.succ) = k := by
     have hclock : t.val - H.time i.succ = k ^ 2 := by linarith only [hevent]
     rw [hclock, Real.sqrt_sq hk.le]

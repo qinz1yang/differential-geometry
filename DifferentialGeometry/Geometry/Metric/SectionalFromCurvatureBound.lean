@@ -11,6 +11,9 @@ import DifferentialGeometry.Geometry.Metric.TensorInner.FiberMetric.Tensor0SMetr
 import DifferentialGeometry.Geometry.Metric.TensorInner.Tensor0S.Coordinates.MetricComparison
 import DifferentialGeometry.Geometry.Curvature.Bochner.Tensor.Basic
 import DifferentialGeometry.Geometry.Curvature.Algebraic.SectionalLowerBound
+import DifferentialGeometry.Geometry.Comparison.SectionalLowerBound
+import DifferentialGeometry.Geometry.Curvature.Bounds.SectionalNorm
+import DifferentialGeometry.Geometry.Curvature.SectionalOrthonormalization
 
 open DifferentialGeometry.Geometry.Curvature
 open DifferentialGeometry.Geometry.Connection
@@ -39,11 +42,12 @@ omit [NeZero (Module.finrank Real E)] [I.Boundaryless] [SigmaCompactSpace M] in
 theorem metricRm04StandardAt_sub_smul_self
     (g : SmoothRiemannianMetric I M) (x : M) (v w : TangentSpace I x) (c : Real) :
     metricRm04StandardAt (I := I) (M := M) g x v (w - c • v) (w - c • v) v =
-      metricRm04StandardAt (I := I) (M := M) g x v w w v :=
-  IsAlgCurvForm.sectional_sub_smul_self
-    (mem_algebraicCurvatureTensorSubmodule.mp
-      (metricRm04At_mem_algebraicCurvatureTensorSubmodule (I := I) (M := M) g x))
-    v w c
+      metricRm04StandardAt (I := I) (M := M) g x v w w v := by
+  simpa using
+    (DifferentialGeometry.Geometry.IsAlgCurvForm.pair_shear
+      (mem_algebraicCurvatureTensorSubmodule.mp
+        (metricRm04At_mem_algebraicCurvatureTensorSubmodule (I := I) (M := M) g x))
+      v w 1 c)
 
 omit [NeZero (Module.finrank Real E)] [I.Boundaryless] [IsManifold I 2 M]
   [IsManifold I 3 M] [SigmaCompactSpace M] [T2Space M] in
@@ -88,62 +92,16 @@ theorem sectionalBoundedBelowAt_neg_sqrt_of_normSq0S_le
     (g : SmoothRiemannianMetric I M) (y : M) {C : Real}
     (hC : normSq0S (I := I) g y 4 (metricRm04At (I := I) (M := M) g y) ≤ C) :
     SectionalBoundedBelowAt (I := I) g y (-Real.sqrt C) := by
-  classical
-  intro v w
-  set N : Real :=
-    Real.sqrt (normSq0S (I := I) g y 4 (metricRm04At (I := I) (M := M) g y)) with hN
-  have hN0 : 0 ≤ N := Real.sqrt_nonneg _
-  have hNC : N ≤ Real.sqrt C := Real.sqrt_le_sqrt hC
-  have harea : 0 ≤ g.inner y v v * g.inner y w w - g.inner y v w ^ 2 := by
-    have hcs := _root_.DifferentialGeometry.SmoothRiemannianMetric.metric_inner_cauchy_schwarz_sq
-      (I := I) (M := M) g y v w
-    linarith
-  have hvv : 0 ≤ g.inner y v v :=
-    DifferentialGeometry.metric_inner_self_nonneg
-      (I := I) (M := M) g y v
-  rcases eq_or_lt_of_le hvv with hv0 | hvpos
-  · have hv : v = 0 := by
-      by_contra hne
-      exact absurd (g.pos y v hne) (by rw [← hv0]; exact lt_irrefl 0)
-    have hzero : metricRm04StandardAt (I := I) (M := M) g y v w w v = 0 := by
-      have h : (metricRm04At (I := I) (M := M) g y) (vec4 (I := I) v w w v) = 0 :=
-        ContinuousMultilinearMap.map_coord_zero _ 0 (by simp [vec4, hv])
-      exact h
-    rw [hzero, ← hv0]
-    have hvw : g.inner y v w = 0 := by rw [hv]; simp
-    rw [hvw]
-    simp
-  · set c : Real := g.inner y v w / g.inner y v v with hc
-    set u : TangentSpace I y := w - c • v with hu
-    have huu : g.inner y u u =
-        g.inner y w w - g.inner y v w ^ 2 / g.inner y v v := by
-      have hexp : g.inner y u u =
-          g.inner y w w - 2 * c * g.inner y v w + c ^ 2 * g.inner y v v := by
-        rw [hu]
-        simp only [map_sub, sub_apply, map_smul, smul_apply, smul_eq_mul]
-        rw [g.symm y v w]
-        ring
-      rw [hexp, hc]
-      field_simp
-      ring
-    have hprod : g.inner y v v * g.inner y u u =
-        g.inner y v v * g.inner y w w - g.inner y v w ^ 2 := by
-      rw [huu]
-      field_simp
-    have hkey := abs_metricRm04StandardAt_le (I := I) g y v u
-    rw [metricRm04StandardAt_sub_smul_self (I := I) g y v w c] at hkey
-    rw [hprod] at hkey
-    have hlow : -(N * (g.inner y v v * g.inner y w w - g.inner y v w ^ 2)) ≤
-        metricRm04StandardAt (I := I) (M := M) g y v w w v :=
-      neg_le_of_abs_le hkey
-    have hmul : N * (g.inner y v v * g.inner y w w - g.inner y v w ^ 2) ≤
-        Real.sqrt C * (g.inner y v v * g.inner y w w - g.inner y v w ^ 2) :=
-      mul_le_mul_of_nonneg_right hNC harea
-    have hgoal : -Real.sqrt C *
-        (g.inner y v v * g.inner y w w - g.inner y v w ^ 2) ≤
-        -(N * (g.inner y v v * g.inner y w w - g.inner y v w ^ 2)) := by
-      linarith
-    exact le_trans hgoal hlow
+  let _h2 : IsManifold I 2 M := inferInstance
+  let _h3 : IsManifold I 3 M := inferInstance
+  let N : Real :=
+    Real.sqrt (normSq0S (I := I) g y 4 (metricRm04At (I := I) (M := M) g y))
+  have hN : SectionalBoundedBelowAt (I := I) g y (-N) :=
+    DifferentialGeometry.Geometry.Curvature.sectionalBoundedBelowAt_neg_of_sqrt_normSq0S_le
+      (I := I) (M := M) g y (C := N) le_rfl
+  refine DifferentialGeometry.Geometry.Riemannian.SectionalBoundedBelowAt.mono hN ?_
+  dsimp only [N]
+  linarith [Real.sqrt_le_sqrt hC]
 
 end Sectional
 

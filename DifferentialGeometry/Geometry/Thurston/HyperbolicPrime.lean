@@ -150,7 +150,7 @@ theorem isIrreducible_of_nonpos (P : ConnectedClosedOrientedManifold.{u} 3)
     (hc : DifferentialGeometry.RiemannianMetricComplete g)
     (hR : ∀ (x : P.Carrier) (v Y : TangentSpace (𝓡 3) x),
       g.inner x (riemannOp (LeviCivita (I := 𝓡 3) g) x v Y Y) v ≤ 0) :
-    IsIrreducible P := by
+    ThreeManifold.IsIrreducible P := by
   obtain ⟨p, hp, hsurj, hlocal⟩ := exists_isCoveringMap_of_nonpos P g hc hR
   exact isIrreducible_of_isCoveringMap P hp hsurj hlocal
 
@@ -176,7 +176,7 @@ theorem exists_isCoveringMap_of_hyperbolic (P : ConnectedClosedOrientedManifold.
 
 theorem isIrreducible_of_hyperbolicStructure (P : ConnectedClosedOrientedManifold.{u} 3)
     (g : DifferentialGeometry.Geometry.GeometricStructure (𝓡 3) P.Carrier) (hg : g.model = .hyperbolic) :
-    IsIrreducible P := by
+    ThreeManifold.IsIrreducible P := by
   obtain ⟨p, hp, hsurj, hlocal⟩ := exists_isCoveringMap_of_hyperbolic P g hg
   exact isIrreducible_of_isCoveringMap P hp hsurj hlocal
 

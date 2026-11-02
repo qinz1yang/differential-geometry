@@ -1,5 +1,6 @@
 import DifferentialGeometry.Geometry.HarmonicMap.MinimalGraphDifference
 import DifferentialGeometry.Geometry.HarmonicMap.TangentGraphGerms
+import DifferentialGeometry.Geometry.MinimalSurface.Plateau.Embeddedness.GraphHeightDifference
 
 set_option autoImplicit false
 
@@ -66,44 +67,5 @@ theorem CuspIncompressibility.ConsumerAudit.confHarm_elliptic_height_difference
               ((![1, Complex.I] : Fin 2 → ℂ) j)) +
             (∑ i : Fin 2, beta y i * fderiv ℝ w y
               ((![1, Complex.I] : Fin 2 → ℂ) i)) + c y * w y = 0 := by
-  classical
-  intro U p s ξ Q proj X F lift
-  change U a = U b at hvalue
-  have hs : IsOpen s := hsmI.continuousOn.isOpen_inter_preimage
-    isOpen_ball (chartAt E p).open_source
-  have haS : a ∈ s := ⟨ha, mem_chart_source E p⟩
-  have hbS : b ∈ s := by
-    refine ⟨hb, ?_⟩
-    change U b ∈ (chartAt E p).source
-    rw [← hvalue]
-    exact mem_chart_source E p
-  have hU : ContMDiffOn 𝓘(ℝ, ℂ) 𝓘(ℝ, E) ∞ U s :=
-    hsmI.mono inter_subset_left
-  have hconf : ∀ z ∈ s, DiskMapConformalAt g U z := fun z hz => hconfI z hz.1
-  have htension : ∀ z ∈ s, diskMapTension g U z = 0 := fun z hz => hharmI z hz.1
-  have hchart : ∀ z ∈ s, U z ∈ (chartAt E p).source := fun _ hz => hz.2
-  with_reducible
-    obtain ⟨N, e₁, e₂, O, hNN, hPN, hsplit, hae₁, hbe₂, he₁s, he₂s,
-      hdisj, he₁, he₂, hei₁, hei₂, hOo, haO, hOsub, hsegment⟩ :=
-      chartLeadingPlaneProjection_exists_tangent_collision_germs g hd3 hs hU hconf
-        haS hbS hab hvalue hchart hDa hDb hnot
-  have hO₁ : O ⊆ e₁.target := hOsub.trans inter_subset_left
-  have hO₂ : O ⊆ e₂.target := hOsub.trans inter_subset_right
-  with_reducible
-    have hdata := chartLeadingPlaneProjection_two_graphs_height_difference g
-      hs hU hconf htension (a := a) (p := p) hchart (b := ξ) N hNN hPN hsplit
-      e₁ e₂ he₁s he₂s he₁ he₂ hei₁ hei₂ hOo
-      hO₁ hO₂ hsegment
-  with_reducible
-    obtain ⟨hh₁, hh₂, hw, hrecon, _, hA, hbeta, hc, hpde⟩ := hdata
-  with_reducible
-    refine ⟨N, e₁, e₂, O, hNN, hPN, hsplit, hae₁, hbe₂, he₁s, he₂s,
-      hdisj, he₁, he₂, hei₁, hei₂, hOo, haO, hOsub, hh₁, hh₂, hw, ?_,
-      _, _, _, fun i j => (hA i j).1, hbeta, hc, ?_⟩
-  · intro y hy
-    with_reducible
-      exact ⟨(hrecon y hy).1.symm, (hrecon y hy).2.1.symm⟩
-  · intro y hy
-    have hpoint := hpde y hy
-    with_reducible
-      exact ⟨hpoint.2.2.1, hpoint.2.2.2.2.2.2.2.2⟩
+  exact graph_height_difference_elliptic_equation hsmI hconfI hharmI hd3
+    ha hb hab hvalue hDa hDb hnot

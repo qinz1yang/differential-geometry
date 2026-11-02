@@ -1,6 +1,7 @@
 import Mathlib.Geometry.Manifold.LocalDiffeomorph
 import DifferentialGeometry.Topology.Manifold.Orientation
 import DifferentialGeometry.Topology.Manifold.SmoothOrientationPullback
+import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.Topology.Manifold.OrientationDiffeomorph
 
 set_option autoImplicit false
 noncomputable section
@@ -20,13 +21,6 @@ private theorem orientation_reindex_trans (e : ι ≃ ι') (e' : ι' ≃ ι'')
   induction o using Module.Ray.ind with
   | h v hv => rfl
 
-private theorem orientation_map_reindex (e : ι ≃ ι') (L : E ≃ₗ[ℝ] F)
-    (o : Orientation ℝ E ι) :
-    Orientation.reindex ℝ F e (Orientation.map ι L o) =
-      Orientation.map ι' L (Orientation.reindex ℝ E e o) := by
-  induction o using Module.Ray.ind with
-  | h v hv => rfl
-
 variable {n : ℕ}
 
 theorem tangentOrientationEquiv_reindex_eq_iff (L : E ≃ₗ[ℝ] F)
@@ -43,7 +37,7 @@ theorem tangentOrientationEquiv_reindex_eq_iff (L : E ≃ₗ[ℝ] F)
   have hmain : tangentOrientationEquiv L (Orientation.reindex ℝ E (finCongr hE.symm) oE) =
       Orientation.reindex ℝ F (finCongr hF.symm) (Orientation.map (Fin n) L oE) := by
     rw [tangentOrientationEquiv, Equiv.trans_apply]
-    rw [(orientation_map_reindex (finCongr hE.symm) L oE).symm]
+    rw [(Orientation.map_reindex (finCongr hE.symm) L oE).symm]
     rw [orientation_reindex_trans, hkey]
   rw [hmain]
   exact (Orientation.reindex ℝ F (finCongr hF.symm)).injective.eq_iff
@@ -152,8 +146,13 @@ theorem orientation_map_reindex_of_tangentOrientationEquiv
     (h : tangentOrientationEquiv L oE = oF) :
     Orientation.map (Fin n) L (Orientation.reindex ℝ E (finCongr hE) oE) =
       Orientation.reindex ℝ F (finCongr hF) oF := by
-  rw [← h]
-  induction oE using Module.Ray.ind with
-  | h vol hvol => rfl
+  rw [← h, ← Orientation.map_reindex (finCongr hE) L oE]
+  change Orientation.reindex ℝ F (finCongr hE)
+      (Orientation.map (Fin (Module.finrank ℝ E)) L oE) =
+    Orientation.reindex ℝ F (finCongr hF)
+      (Orientation.reindex ℝ F (finCongr L.finrank_eq)
+        (Orientation.map (Fin (Module.finrank ℝ E)) L oE))
+  rw [orientation_reindex_trans]
+  congr 1
 
 end DifferentialGeometry.Topology.Manifold

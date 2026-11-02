@@ -119,11 +119,11 @@ private def lowerBand (p : CollarDomain) : Band (n := 3) :=
 private def upperBand (p : CollarDomain) : Band (n := 3) :=
   (p.1, ⟨min 1 (1 + p.2.val), le_min (by norm_num) (by linarith [p.2.2.1]), min_le_left _ _⟩)
 
-def lowerCollar (p : CollarDomain) : Quotient c d hdisj a :=
+def lowerCollar (p : CollarDomain) : SelfAttachment.Quotient c d hdisj a :=
   if p.2.val ≤ 0 then coreInclusion c d hdisj a (lowerCore c d hdisj p)
   else bandInclusion c d hdisj a (lowerBand p)
 
-def upperCollar (p : CollarDomain) : Quotient c d hdisj a :=
+def upperCollar (p : CollarDomain) : SelfAttachment.Quotient c d hdisj a :=
   if 0 ≤ p.2.val then coreInclusion c d hdisj a (upperCore c d hdisj a p)
   else bandInclusion c d hdisj a (upperBand p)
 

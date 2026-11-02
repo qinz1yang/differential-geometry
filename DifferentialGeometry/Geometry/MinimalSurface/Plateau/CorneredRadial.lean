@@ -1,5 +1,6 @@
 import Mathlib.Analysis.InnerProductSpace.Basic
 import Mathlib.Analysis.Complex.Basic
+import DifferentialGeometry.Geometry.Metric.RadialExtension
 
 set_option autoImplicit false
 noncomputable section
@@ -99,24 +100,21 @@ theorem radialExtension_bilipschitz_univ {β : ℂ → ℂ} {K : ℝ} (hK : 1 �
     (hβS : MapsTo β (Metric.sphere 0 1) (Metric.sphere 0 1)) (x y : ℂ) :
     dist (radialExtension β x) (radialExtension β y) ≤ K * dist x y ∧
       dist x y ≤ K * dist (radialExtension β x) (radialExtension β y) := by
-  obtain ⟨ξ, hξ, hx⟩ := exists_mem_sphere_eq_norm_smul x
-  obtain ⟨η, hη, hy⟩ := exists_mem_sphere_eq_norm_smul y
-  have hEx : radialExtension β x = ‖x‖ • β ξ := by
-    conv_lhs => rw [hx]
-    exact radialExtension_smul β (norm_nonneg x) hξ
-  have hEy : radialExtension β y = ‖y‖ • β η := by
-    conv_lhs => rw [hy]
-    exact radialExtension_smul β (norm_nonneg y) hη
-  have hξn : ‖ξ‖ = 1 := mem_sphere_zero_iff_norm.mp hξ
-  have hηn : ‖η‖ = 1 := mem_sphere_zero_iff_norm.mp hη
-  have haξ : ‖β ξ‖ = 1 := mem_sphere_zero_iff_norm.mp (hβS hξ)
-  have haη : ‖β η‖ = 1 := mem_sphere_zero_iff_norm.mp (hβS hη)
-  obtain ⟨h₁, h₂⟩ := hβ ξ hξ η hη
-  rw [dist_eq_norm, dist_eq_norm] at h₁ h₂
-  have hxy : x - y = ‖x‖ • ξ - ‖y‖ • η := by rw [← hx, ← hy]
-  rw [hEx, hEy, dist_eq_norm, dist_eq_norm, hxy]
-  exact ⟨radial_norm_sub_le (norm_nonneg x) (norm_nonneg y) hK haξ haη hξn hηn h₁,
-    radial_norm_sub_le (norm_nonneg x) (norm_nonneg y) hK hξn hηn haξ haη h₂⟩
+  let βs : Metric.sphere (0 : ℂ) 1 → Metric.sphere (0 : ℂ) 1 :=
+    fun x => ⟨β (x : ℂ), hβS x.property⟩
+  have hβs : ∀ x y : Metric.sphere (0 : ℂ) 1,
+      dist (βs x) (βs y) ≤ K * dist x y ∧
+        dist x y ≤ K * dist (βs x) (βs y) := by
+    intro x y
+    simpa [βs, Subtype.dist_eq] using hβ x x.property y y.property
+  have hEq : ∀ z : ℂ, radialExtension β z = radialExtensionOnSphere βs z := by
+    intro z
+    obtain ⟨ξ, hξ, hz⟩ := exists_mem_sphere_eq_norm_smul z
+    rw [hz, radialExtension_smul β (norm_nonneg z) hξ,
+      radialExtensionOnSphere_smul βs (norm_nonneg z) hξ]
+  have hdist := radialExtension_dist_le βs hK hβs
+  rw [hEq x, hEq y]
+  exact hdist x y
 
 theorem radial_extension_bilipschitz {β : ℂ → ℂ}
     (hβ : BilipschitzOn β (Metric.sphere 0 1))
@@ -125,23 +123,32 @@ theorem radial_extension_bilipschitz {β : ℂ → ℂ}
       BijOn (radialExtension β) (Metric.closedBall 0 1) (Metric.closedBall 0 1) ∧
       EqOn (radialExtension β) β (Metric.sphere 0 1) := by
   obtain ⟨K, hK, hKβ⟩ := hβ.exists_one_le
-  have hglob := radialExtension_bilipschitz_univ hK hKβ hβS.mapsTo
-  refine ⟨⟨⟨K, zero_le_one.trans hK⟩, fun x _ y _ => hglob x y⟩, ⟨?_, ?_, ?_⟩,
+  let βs : Metric.sphere (0 : ℂ) 1 → Metric.sphere (0 : ℂ) 1 :=
+    fun x => ⟨β (x : ℂ), hβS.mapsTo x.property⟩
+  have hβs : ∀ x y : Metric.sphere (0 : ℂ) 1,
+      dist (βs x) (βs y) ≤ K * dist x y ∧
+        dist x y ≤ K * dist (βs x) (βs y) := by
+    intro x y
+    simpa [βs, Subtype.dist_eq] using hKβ x x.property y y.property
+  have hbij : Function.Bijective βs := by
+    constructor
+    · intro x y hxy
+      apply Subtype.ext
+      exact hβS.injOn x.property y.property (congrArg Subtype.val hxy)
+    · intro y
+      obtain ⟨x, hx, hxy⟩ := hβS.surjOn y.property
+      refine ⟨⟨x, hx⟩, ?_⟩
+      exact Subtype.ext hxy
+  have hEq : ∀ z : ℂ, radialExtension β z = radialExtensionOnSphere βs z := by
+    intro z
+    obtain ⟨ξ, hξ, hz⟩ := exists_mem_sphere_eq_norm_smul z
+    rw [hz, radialExtension_smul β (norm_nonneg z) hξ,
+      radialExtensionOnSphere_smul βs (norm_nonneg z) hξ]
+  have hmain := radialExtension_bilipschitz βs hK hβs hbij
+  refine ⟨⟨⟨K, zero_le_one.trans hK⟩, fun x _ y _ => ?_⟩, ?_,
     radialExtension_eqOn_sphere β⟩
-  · intro z hz
-    rw [mem_closedBall_zero_iff, norm_radialExtension hβS.mapsTo]
-    exact mem_closedBall_zero_iff.mp hz
-  · intro x _ y _ hxy
-    have h := (hglob x y).2
-    rw [hxy, dist_self, mul_zero] at h
-    exact dist_le_zero.mp h
-  · intro w hw
-    obtain ⟨ω, hω, hwω⟩ := exists_mem_sphere_eq_norm_smul w
-    obtain ⟨ξ, hξ, hβξ⟩ := hβS.surjOn hω
-    refine ⟨‖w‖ • ξ, ?_, ?_⟩
-    · rw [mem_closedBall_zero_iff, norm_smul, mem_sphere_zero_iff_norm.mp hξ, mul_one,
-        norm_norm]
-      exact mem_closedBall_zero_iff.mp hw
-    · rw [radialExtension_smul β (norm_nonneg w) hξ, hβξ, ← hwω]
+  · rw [hEq x, hEq y]
+    exact hmain.1 x y
+  · exact hmain.2.1.congr (fun z _ => (hEq z).symm)
 
 end DifferentialGeometry.Geometry

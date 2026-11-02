@@ -50,7 +50,7 @@ variable {f g : M → ℝ} {a b : ℝ}
 
 omit [TopologicalSpace M]
 
-theorem refl (f : M → ℝ) (a b : ℝ) : ModifiedWithin f a b f :=
+protected theorem refl (f : M → ℝ) (a b : ℝ) : ModifiedWithin f a b f :=
   ⟨fun _ _ => rfl, fun _ hx => hx⟩
 
 theorem preimage_Ioo (h : ModifiedWithin f a b g) : g ⁻¹' Ioo a b = f ⁻¹' Ioo a b := by
@@ -98,7 +98,7 @@ theorem preimage_Iic_right (h : ModifiedWithin f a b g) : g ⁻¹' Iic b = f ⁻
     exact ⟨fun _ => hx.2.le, fun _ => hg.2.le⟩
   · simp only [mem_preimage, h.eqOn hx]
 
-theorem trans {k : M → ℝ} (h₁ : ModifiedWithin f a b g) (h₂ : ModifiedWithin g a b k) :
+protected theorem trans {k : M → ℝ} (h₁ : ModifiedWithin f a b g) (h₂ : ModifiedWithin g a b k) :
     ModifiedWithin f a b k := by
   refine ⟨fun x hx => ?_, fun x hx => h₂.mapsTo (h₁.mapsTo hx)⟩
   have hx' : x ∈ (g ⁻¹' Ioo a b)ᶜ := by

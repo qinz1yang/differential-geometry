@@ -44,7 +44,7 @@ private theorem sqrt_le_of_sq_le_mul {q A : Real}
   · exact le_of_mul_le_mul_right (by simpa [pow_two] using h) hqpos
 
 omit [FiniteDimensional ℝ E] in
-theorem inner_self_nonneg
+protected theorem inner_self_nonneg
     {M : Type u} [TopologicalSpace M] [ChartedSpace H M]
     [IsManifold I ∞ M] (g : SmoothRiemannianMetric I M)
     (x : M) (v : TangentSpace I x) :
@@ -129,7 +129,7 @@ theorem riemann_op_le
     dsimp [A]
     positivity
   have hRR : 0 <= P.metric.inner x R R :=
-    inner_self_nonneg (I := I) P.metric x R
+    HasCurvDerivBound.inner_self_nonneg (I := I) P.metric x R
   have hbound := apply_le (I := I) P hP x
     (DifferentialGeometry.Geometry.Curvature.vec4 (I := I) X Y Z R)
   rw [curvZero_apply] at hbound
@@ -192,7 +192,7 @@ theorem nabla_riemann_op_le
     dsimp [A]
     positivity
   have hRR : 0 <= P.metric.inner x R R :=
-    inner_self_nonneg (I := I) P.metric x R
+    HasCurvDerivBound.inner_self_nonneg (I := I) P.metric x R
   have hbound := apply_le (I := I) P hP x
     (DifferentialGeometry.Geometry.Curvature.vec5 (I := I) D X Y Z R)
   rw [curvOne_apply] at hbound

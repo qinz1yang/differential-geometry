@@ -15,7 +15,7 @@ namespace DifferentialGeometry
 
 open Bundle Manifold Set TopologicalSpace
 open DifferentialGeometry.Geometry.Curvature
-open scoped Manifold ContDiff Topology
+open scoped Manifold ContDiff _root_.Topology
 
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace Real E]
   [FiniteDimensional Real E]
@@ -757,7 +757,7 @@ end DifferentialGeometry
 namespace DifferentialGeometry.Geometry
 
 open Bundle Manifold Set TopologicalSpace
-open scoped Manifold ContDiff Topology
+open scoped Manifold ContDiff _root_.Topology
 
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace Real E]
   [FiniteDimensional Real E]

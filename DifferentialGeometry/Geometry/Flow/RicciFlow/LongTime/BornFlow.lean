@@ -39,12 +39,13 @@ theorem bornPatch_isTracedRegion (H : ObservedHistory.{u}) (t : Icc (0 : ℝ) H.
         ∃ B : BackwardPointTrace H (H.activeStage v) (H.activeStage t) (H.activeStage_mono hvt) x,
           B.isRmBoundedBy (hat := hvt) K) :
     H.isTracedRegion t w ρ ((t : ℝ) - ustar) K := by
-  refine ⟨hρ, sub_pos.mpr hlt, ustar, hut, by ring, fun x hx => ?_⟩
+  refine DifferentialGeometry.PDE.RicciFlow.Surgery.Topology.ObservedHistory.isTracedRegion_of_forall_exists_boundedTrace
+    H t w hρ (sub_pos.mpr hlt) ustar hut (by ring) ?_
+  intro x hx
   rcases hall x hx with ⟨B, hB⟩ | ⟨v, hvt, hvu, B, hB⟩
-  · exact ⟨B.restrictFirst (H.activeStage_mono hau) (H.activeStage_mono hut),
+  · exact ⟨ustar, hut, le_rfl, B.restrictFirst (H.activeStage_mono hau) (H.activeStage_mono hut),
       BackwardPointTrace.isRmBoundedBy.restrictFirst B hB hau hut⟩
-  · exact ⟨B.restrictFirst (H.activeStage_mono hvu) (H.activeStage_mono hut),
-      BackwardPointTrace.isRmBoundedBy.restrictFirst B hB hvu hut⟩
+  · exact ⟨v, hvt, hvu, B, hB⟩
 
 theorem bornPatch_commonFlow (H : ObservedHistory.{u}) (t : Icc (0 : ℝ) H.horizon)
     (w : (H.stageAt t).Carrier) {ρ K : ℝ} (hρ : 0 < ρ)

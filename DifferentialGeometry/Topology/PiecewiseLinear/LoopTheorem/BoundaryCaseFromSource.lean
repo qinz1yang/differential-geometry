@@ -4,6 +4,7 @@ Released under Apache 2.0 license as described in the file LICENSE.
 Authors: DifferentialGeometry contributors
 -/
 import DifferentialGeometry.Topology.PiecewiseLinear.LoopTheorem.BoundaryWordWitnessOfCell
+import DifferentialGeometry.Topology.Homotopy.PathReparametrization
 
 open Set Topology
 open DifferentialGeometry.Topology
@@ -38,41 +39,8 @@ private theorem map_source_homotopy {Q : Type w} [TopologicalSpace Q]
 private theorem source_homotopic_of_injective_of_range_subset
     {Q : Type w} [TopologicalSpace Q] [T2Space Q] {p q : Q}
     {P₀ P₁ : Path p q} (hP₀ : Function.Injective ⇑P₀)
-    (hP₁ : Set.range ⇑P₁ ⊆ Set.range ⇑P₀) : P₁.Homotopic P₀ := by
-  have hemb : Topology.IsEmbedding ⇑P₀ :=
-    (P₀.continuous.isClosedEmbedding hP₀).toIsEmbedding
-  have hmem : ∀ t : unitInterval, P₁ t ∈ Set.range ⇑P₀ := by
-    intro t
-    exact hP₁ (Set.mem_range_self t)
-  obtain ⟨φ, hcont, hzero, hone, happ⟩ :
-      ∃ φ : unitInterval → unitInterval, Continuous φ ∧ φ 0 = 0 ∧ φ 1 = 1 ∧
-        ∀ t, P₀ (φ t) = P₁ t := by
-    refine ⟨fun t => hemb.toHomeomorph.symm ⟨P₁ t, hmem t⟩,
-      hemb.toHomeomorph.symm.continuous.comp (P₁.continuous.subtype_mk hmem), ?_, ?_, ?_⟩
-    · change hemb.toHomeomorph.symm ⟨P₁ 0, hmem 0⟩ = 0
-      have hval : (⟨P₁ 0, hmem 0⟩ : Set.range ⇑P₀) = ⟨P₀ 0, Set.mem_range_self 0⟩ :=
-        Subtype.ext (P₁.source.trans P₀.source.symm)
-      rw [hval]
-      exact hemb.toHomeomorph_symm_apply 0
-    · change hemb.toHomeomorph.symm ⟨P₁ 1, hmem 1⟩ = 1
-      have hval : (⟨P₁ 1, hmem 1⟩ : Set.range ⇑P₀) = ⟨P₀ 1, Set.mem_range_self 1⟩ :=
-        Subtype.ext (P₁.target.trans P₀.target.symm)
-      rw [hval]
-      exact hemb.toHomeomorph_symm_apply 1
-    · intro t
-      change P₀ (hemb.toHomeomorph.symm ⟨P₁ t, hmem t⟩) = P₁ t
-      obtain ⟨s, hs⟩ := hmem t
-      have hval : (⟨P₁ t, hmem t⟩ : Set.range ⇑P₀) = ⟨P₀ s, Set.mem_range_self s⟩ :=
-        Subtype.ext hs.symm
-      rw [hval, hemb.toHomeomorph_symm_apply s]
-      exact hs
-  have hre : P₀.reparam φ hcont hzero hone = P₁ := by
-    ext t
-    exact happ t
-  have hhom : P₀.Homotopic (P₀.reparam φ hcont hzero hone) :=
-    ⟨Path.Homotopy.reparam P₀ φ hcont hzero hone⟩
-  rw [hre] at hhom
-  exact hhom.symm
+    (hP₁ : Set.range ⇑P₁ ⊆ Set.range ⇑P₀) : P₁.Homotopic P₀ :=
+  DifferentialGeometry.Topology.Path.source_homotopic_of_injective_of_range_subset hP₀ hP₁
 
 theorem push_source_homotopy {Q : Type w} [TopologicalSpace Q] [T2Space Q]
     (f : Q → X) (hf : Continuous f) {p q : Q} {P₀ P₁ : Path p q}
@@ -81,7 +49,7 @@ theorem push_source_homotopy {Q : Type w} [TopologicalSpace Q] [T2Space Q]
     (hP : ∀ t, P t = f (P₀ t)) (hP₁X : ∀ t, P₁X t = f (P₁ t)) :
     P₁X.Homotopic P := by
   exact map_source_homotopy f hf hP hP₁X
-    (source_homotopic_of_injective_of_range_subset hP₀ hP₁)
+    (DifferentialGeometry.Topology.Path.source_homotopic_of_injective_of_range_subset hP₀ hP₁)
 
 theorem push_source_homotopy_reverse {Q : Type w} [TopologicalSpace Q] [T2Space Q]
     (f : Q → X) (hf : Continuous f) {p q : Q} {P₀ : Path p q} {P₁ : Path q p}
@@ -100,7 +68,7 @@ theorem push_source_homotopy_reverse {Q : Type w} [TopologicalSpace Q] [T2Space 
     intro s t hst
     exact unitInterval.symm_bijective.injective (hP₀ hst)
   exact map_source_homotopy f hf hPrev hP₁X
-    (source_homotopic_of_injective_of_range_subset hP₀symm hP₁symm)
+    (DifferentialGeometry.Topology.Path.source_homotopic_of_injective_of_range_subset hP₀symm hP₁symm)
 
 private theorem witness_of_pushed_two_arcs
     {a b : X} {P : Path a b} {Q : Path b a} {P' : Path a b} {Q' : Path b a}

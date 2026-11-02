@@ -8,6 +8,8 @@ import DifferentialGeometry.Geometry.Curvature.Coordinates.MetricJet.ChartBridge
 import DifferentialGeometry.Geometry.Metric.Convergence.Coordinates.GoodFrame
 import DifferentialGeometry.Geometry.Metric.Convergence.CovariantDerivative.Continuity
 import DifferentialGeometry.Geometry.Metric.Convergence.CovariantDerivative.TimeRegularity
+import DifferentialGeometry.Analysis.Calculus.Compactness.ChartCompactness
+import DifferentialGeometry.Analysis.Calculus.IteratedDerivative.BumpMul
 
 open DifferentialGeometry.RicciFlow
 open DifferentialGeometry.Geometry.Curvature
@@ -25,7 +27,7 @@ namespace DifferentialGeometry
 attribute [local instance] Fintype.ofFinite Classical.propDecidable
 namespace CheegerGromovCompactness
 
-open scoped Manifold ContDiff Topology
+open scoped Manifold ContDiff _root_.Topology
 open Bundle DifferentialGeometry.Tensor0SBundle DifferentialGeometry.TensorLieDeriv
 
 open DifferentialGeometry.Integral.Measure
@@ -43,20 +45,25 @@ variable [VectorBundle Real E (TangentSpace I : M → Type _)]
 variable [ContMDiffVectorBundle 1 E (TangentSpace I : M → Type _) I]
 
 omit [CompleteSpace E] in
+theorem clm_eq_sum_coord {m : ℕ}
+    (bE : Module.Basis (Fin m) Real E) (L : E →L[Real] Real) :
+    L = ∑ i : Fin m, (L (bE i)) • LinearMap.toContinuousLinearMap (bE.coord i) := by
+  ext w
+  rw [sum_apply]
+  simp only [smul_apply, LinearMap.coe_toContinuousLinearMap',
+    Module.Basis.coord_apply, smul_eq_mul]
+  conv_lhs => rw [← bE.sum_repr w]
+  rw [map_sum]
+  refine Finset.sum_congr rfl (fun i _ => ?_)
+  rw [map_smul, smul_eq_mul, mul_comm]
+
+omit [CompleteSpace E] in
 theorem opNorm_le_sum_coord {n : ℕ}
     (bE : Module.Basis (Fin n) Real E) (L : E →L[Real] Real) :
     ‖L‖ ≤ ∑ i : Fin n, ‖LinearMap.toContinuousLinearMap (bE.coord i)‖ * |L (bE i)| := by
-  have hL : L = ∑ i : Fin n, (L (bE i)) • LinearMap.toContinuousLinearMap (bE.coord i) := by
-    ext w
-    rw [sum_apply]
-    simp only [smul_apply, LinearMap.coe_toContinuousLinearMap',
-      Module.Basis.coord_apply, smul_eq_mul]
-    conv_lhs => rw [← bE.sum_repr w]
-    rw [map_sum]
-    refine Finset.sum_congr rfl (fun i _ => ?_)
-    rw [map_smul, smul_eq_mul, mul_comm]
   calc ‖L‖
-      = ‖∑ i : Fin n, (L (bE i)) • LinearMap.toContinuousLinearMap (bE.coord i)‖ := by rw [← hL]
+      = ‖∑ i : Fin n, (L (bE i)) • LinearMap.toContinuousLinearMap (bE.coord i)‖ := by
+          conv_lhs => rw [clm_eq_sum_coord bE L]
     _ ≤ ∑ i : Fin n, ‖(L (bE i)) • LinearMap.toContinuousLinearMap (bE.coord i)‖ :=
         norm_sum_le _ _
     _ = ∑ i : Fin n, ‖LinearMap.toContinuousLinearMap (bE.coord i)‖ * |L (bE i)| := by
@@ -352,19 +359,6 @@ theorem fderiv_comp_le_tower
   calc (Ccoord * D ^ (p + 3)) * Cp1 + (Ccoord * ((p + 2 : ℕ) * D ^ (p + 2))) * Cp
       ≤ CV * Cp1 + CV * Cp := add_le_add h1 h2
     _ = CV * (Cp1 + Cp) := by ring
-
-omit [CompleteSpace E] in
-theorem clm_eq_sum_coord {m : ℕ}
-    (bE : Module.Basis (Fin m) Real E) (L : E →L[Real] Real) :
-    L = ∑ i : Fin m, (L (bE i)) • LinearMap.toContinuousLinearMap (bE.coord i) := by
-  ext w
-  rw [sum_apply]
-  simp only [smul_apply, LinearMap.coe_toContinuousLinearMap',
-    Module.Basis.coord_apply, smul_eq_mul]
-  conv_lhs => rw [← bE.sum_repr w]
-  rw [map_sum]
-  refine Finset.sum_congr rfl (fun i _ => ?_)
-  rw [map_smul, smul_eq_mul, mul_comm]
 
 omit [I.Boundaryless] [IsManifold I 2 M] [VectorBundle ℝ E (TangentSpace I : M → Type _)]
     [ContMDiffVectorBundle 1 E (TangentSpace I : M → Type _) I] in
@@ -782,53 +776,14 @@ theorem iteratedFDeriv_comp_le_tower
   exact Finset.sum_le_sum fun q _ => hb q y hy
 
 omit [FiniteDimensional ℝ E] [CompleteSpace E] in
-theorem bumpMul_contDiff {χ g : E → Real} {U : Set E} (hU : IsOpen U)
-    (hχ : ContDiff Real (∞ : WithTop ℕ∞) χ) (htsupp : tsupport χ ⊆ U)
-    (hg : ContDiffOn Real (∞ : WithTop ℕ∞) g U) :
-    ContDiff Real (∞ : WithTop ℕ∞) (fun x : E => χ x * g x) := by
-  rw [contDiff_iff_contDiffAt]
-  intro x
-  by_cases hx : x ∈ U
-  · exact (hχ.contDiffAt).mul (hg.contDiffAt (hU.mem_nhds hx))
-  · have hx' : x ∉ tsupport χ := fun h => hx (htsupp h)
-    refine (contDiffAt_const (c := (0 : Real))).congr_of_eventuallyEq ?_
-    filter_upwards [(isClosed_tsupport χ).isOpen_compl.mem_nhds hx'] with z hz
-    have hχz : χ z = 0 := image_eq_zero_of_notMem_tsupport hz
-    simp [hχz]
-
-omit [FiniteDimensional ℝ E] [CompleteSpace E] in
 theorem norm_iteratedFDeriv_bumpMul_le {χ gg : E → Real} (r : ℕ)
     (hχ : ContDiff Real (∞ : WithTop ℕ∞) χ) (hgg : ContDiff Real (∞ : WithTop ℕ∞) gg)
     {Bχ Background : Real} (hBχ0 : 0 ≤ Bχ) (hBackground0 : 0 ≤ Background)
     (hχbd : ∀ x ∈ tsupport χ, ∀ i : ℕ, i ≤ r → ‖iteratedFDeriv Real i χ x‖ ≤ Bχ)
     (hgbd : ∀ x ∈ tsupport χ, ∀ j : ℕ, j ≤ r → ‖iteratedFDeriv Real j gg x‖ ≤ Background)
     (x : E) :
-    ‖iteratedFDeriv Real r (fun y : E => χ y * gg y) x‖ ≤ 2 ^ r * Bχ * Background := by
-  refine le_trans (norm_iteratedFDeriv_mul_le hχ hgg x (by exact_mod_cast le_top)) ?_
-  have hterm : ∀ i ∈ Finset.range (r + 1),
-      (r.choose i : Real) * ‖iteratedFDeriv Real i χ x‖
-          * ‖iteratedFDeriv Real (r - i) gg x‖
-        ≤ (r.choose i : Real) * (Bχ * Background) := by
-    intro i hi
-    have hir : i ≤ r := Nat.lt_succ_iff.1 (Finset.mem_range.1 hi)
-    by_cases hx : x ∈ tsupport χ
-    · rw [mul_assoc]
-      refine mul_le_mul_of_nonneg_left ?_ (by positivity)
-      exact mul_le_mul (hχbd x hx i hir) (hgbd x hx (r - i) (Nat.sub_le r i))
-        (norm_nonneg _) hBχ0
-    · have hχx : iteratedFDeriv Real i χ x = 0 := by
-        have heq : χ =ᶠ[nhds x] (fun _ => (0 : Real)) := by
-          filter_upwards [(isClosed_tsupport χ).isOpen_compl.mem_nhds hx] with z hz
-          exact image_eq_zero_of_notMem_tsupport hz
-        rw [(heq.iteratedFDeriv Real i).eq_of_nhds]
-        simp [iteratedFDeriv_fun_zero]
-      rw [hχx]
-      simp only [norm_zero, mul_zero, zero_mul]
-      positivity
-  refine le_trans (Finset.sum_le_sum hterm) (le_of_eq ?_)
-  rw [← Finset.sum_mul, ← Nat.cast_sum, Nat.sum_range_choose]
-  push_cast
-  ring
+    ‖iteratedFDeriv Real r (fun y : E => χ y * gg y) x‖ ≤ 2 ^ r * Bχ * Background :=
+  norm_iteratedFDeriv_mul_le_of_tsupport_bound r hχ hgg hBχ0 hBackground0 hχbd hgbd x
 
 omit [IsManifold I 2 M] in
 theorem metricComp_iter_le
@@ -1594,110 +1549,53 @@ theorem exists_chart_component_precompactness_family
           (fun w : M => (covDerivOfField (I := I) gRef
             (Tensor0SBundle.metricTensorField (I := I) (gSeq k)) 0) w (fun a => V a w)) x) := by
   classical
-  let _ : NormalSpace E := inferInstance
-  let _ : LocallyCompactSpace E := inferInstance
-  set target := (extChartAt I x₀).target with htgt
-  have htgt_open : IsOpen target := isOpen_extChartAt_target (I := I) x₀
-  set EK₀ : Set E := extChartAt I x₀ '' K₀ with hEK₀
-  have hEK₀compact : IsCompact EK₀ :=
-    hK₀.image_of_continuousOn ((continuousOn_extChartAt (I := I) x₀).mono
-      (by rw [extChartAt_source]; exact hK₀chart))
-  have hEK₀target : EK₀ ⊆ target := by
-    rintro z ⟨y, hy, rfl⟩
-    exact (extChartAt I x₀).map_source (by rw [extChartAt_source]; exact hK₀chart hy)
-  obtain ⟨L, hLcpt, hEK₀L, hLt⟩ := exists_compact_between hEK₀compact htgt_open hEK₀target
-  obtain ⟨χM, hχ1, hχ0, -⟩ :=
-    exists_contMDiffMap_one_nhds_of_subset_interior (I := 𝓘(Real, E)) (M := E)
-      (n := (⊤ : ℕ∞)) hEK₀compact.isClosed hEK₀L
-  set χ : E → Real := (χM : E → Real) with hχdef
-  have hχcd : ContDiff Real (∞ : WithTop ℕ∞) χ :=
-    contMDiff_iff_contDiff.mp (χM.contMDiff.of_le (by exact_mod_cast le_top))
-  have hχLsub : tsupport χ ⊆ L :=
-    closure_minimal (fun x hx => by by_contra hxL; exact hx (hχ0 x hxL)) hLcpt.isClosed
-  have hχcompact : IsCompact (tsupport χ) :=
-    hLcpt.of_isClosed_subset (isClosed_tsupport χ) hχLsub
-  have hχtsupp : tsupport χ ⊆ target := subset_trans hχLsub hLt
-  obtain ⟨V₂, hV₂o, htsχV₂, hV₂t⟩ :=
-    normal_exists_closure_subset (isClosed_tsupport χ) htgt_open hχtsupp
-  obtain ⟨χ1M, hχ1one, hχ1zero, -⟩ :=
-    exists_contMDiffMap_one_nhds_of_subset_interior (I := 𝓘(Real, E)) (M := E)
-      (n := (⊤ : ℕ∞)) (isClosed_tsupport χ) (by rw [hV₂o.interior_eq]; exact htsχV₂)
-  set χ1 : E → Real := (χ1M : E → Real) with hχ1def
-  have hχ1cd : ContDiff Real (∞ : WithTop ℕ∞) χ1 :=
-    contMDiff_iff_contDiff.mp (χ1M.contMDiff.of_le (by exact_mod_cast le_top))
-  have hχ1tsupp : tsupport χ1 ⊆ target := by
-    refine subset_trans (closure_mono ?_) hV₂t
-    intro x hx; by_contra hxV; exact hx (hχ1zero x hxV)
-  set cr : ℕ → E → Real := fun k =>
+  let target : Set E := (extChartAt I x₀).target
+  have htarget : IsOpen target := isOpen_extChartAt_target (I := I) x₀
+  let F : ℕ → E → Real := fun k =>
     writtenInExtChartAt I 𝓘(Real, Real) x₀
       (fun w : M => (covDerivOfField (I := I) gRef
         (Tensor0SBundle.metricTensorField (I := I) (gSeq k)) 0) w (fun a => V a w))
-    with hcr
-  have hcrOn : ∀ k, ContDiffOn Real (∞ : WithTop ℕ∞) (cr k) target := by
+  have hF : ∀ k : ℕ, ContDiffOn Real (∞ : WithTop ℕ∞) (F k) target := by
     intro k z hz
-    have : ContDiffAt Real (∞ : WithTop ℕ∞) (cr k) z := by
-      have hzsrc : (extChartAt I x₀).symm z ∈ (chartAt H x₀).source := by
-        rw [← extChartAt_source (I := I)]; exact (extChartAt I x₀).map_target hz
-      have := contDiffAt_chartRep (I := I) _
-        (covDerivOfField_eval_contMDiff (I := I) gRef
-          (Tensor0SBundle.metricTensorField (I := I) (gSeq k)) 0 V) x₀ hzsrc
-      rwa [(extChartAt I x₀).right_inv hz] at this
-    exact this.contDiffWithinAt
-  refine ⟨fun k => fun x => χ x * cr k x, χ, ?_, ?_, ?_, fun k => rfl⟩
-  · exact fun k => bumpMul_contDiff htgt_open hχcd hχtsupp (hcrOn k)
-  · intro r
-    set Kc : Set M := (extChartAt I x₀).symm '' (tsupport χ) with hKcdef
-    have hKccpt : IsCompact Kc :=
-      hχcompact.image_of_continuousOn
-        ((continuousOn_extChartAt_symm (I := I) x₀).mono hχtsupp)
-    have hKcsrc : Kc ⊆ (chartAt H x₀).source := by
+    have hzsrc : (extChartAt I x₀).symm z ∈ (chartAt H x₀).source := by
+      rw [← extChartAt_source (I := I)]
+      exact (extChartAt I x₀).map_target hz
+    have hcd := contDiffAt_chartRep (I := I) _
+      (covDerivOfField_eval_contMDiff (I := I) gRef
+        (Tensor0SBundle.metricTensorField (I := I) (gSeq k)) 0 V) x₀ hzsrc
+    simpa only [F, (extChartAt I x₀).right_inv hz] using hcd.contDiffWithinAt
+  have hFbd : ∀ r : ℕ, ∀ L : Set E, IsCompact L → L ⊆ target →
+      ∃ M : Real, ∀ k : ℕ, ∀ x ∈ L, ‖iteratedFDeriv Real r (F k) x‖ ≤ M := by
+    intro r L hL hLU
+    let Kc : Set M := (extChartAt I x₀).symm '' L
+    have hKc : IsCompact Kc :=
+      hL.image_of_continuousOn ((continuousOn_extChartAt_symm (I := I) x₀).mono hLU)
+    have hKchart : Kc ⊆ (chartAt H x₀).source := by
       rintro w ⟨z, hz, rfl⟩
       rw [← extChartAt_source (I := I)]
-      exact (extChartAt I x₀).map_target (hχtsupp hz)
-    obtain ⟨Bχ, hBχ0, hBχ⟩ : ∃ Bχ : Real, 0 ≤ Bχ ∧ ∀ x ∈ tsupport χ, ∀ i : ℕ, i ≤ r →
-        ‖iteratedFDeriv Real i χ x‖ ≤ Bχ := by
-      have hbd : ∀ i : ℕ, ∃ Bi : Real, ∀ x ∈ tsupport χ,
-          ‖iteratedFDeriv Real i χ x‖ ≤ Bi := by
-        intro i
-        obtain ⟨Bi, hBi⟩ := hχcompact.bddAbove_image
-          ((hχcd.continuous_iteratedFDeriv (by exact_mod_cast le_top)).norm).continuousOn
-        exact ⟨Bi, fun x hx => hBi ⟨x, hx, rfl⟩⟩
-      choose Bi hBi using hbd
-      refine ⟨∑ i ∈ Finset.range (r + 1), max (Bi i) 0,
-        Finset.sum_nonneg (fun i _ => le_max_right _ _), fun x hx i hir => ?_⟩
-      exact le_trans (le_trans (hBi i x hx) (le_max_left _ _))
-        (Finset.single_le_sum (fun ii _ => le_max_right _ _)
-          (Finset.mem_range.2 (Nat.lt_succ_of_le hir)))
-    choose Mr hMr0 hMrb using fun j =>
-      metricComp_iteratedFDeriv_le (I := I) gRef gSeq hbdd x₀ hKccpt hKcsrc V j
-    refine ⟨2 ^ r * Bχ * ∑ j ∈ Finset.range (r + 1), Mr j, fun k x => ?_⟩
-    set ggk : E → Real := fun x => χ1 x * cr k x with hggk
-    have hggcd : ContDiff Real (∞ : WithTop ℕ∞) ggk :=
-      bumpMul_contDiff htgt_open hχ1cd hχ1tsupp (hcrOn k)
-    have hΦeq : (fun x : E => χ x * cr k x) = fun x : E => χ x * ggk x := by
-      funext z
-      by_cases hz : χ z = 0
-      · simp [hz]
-      · have hzts : z ∈ tsupport χ := subset_tsupport _ hz
-        have hχ1z : χ1 z = 1 := hχ1one.self_of_nhdsSet z hzts
-        simp [ggk, hχ1z]
-    have hgbd : ∀ z ∈ tsupport χ, ∀ j : ℕ, j ≤ r →
-        ‖iteratedFDeriv Real j ggk z‖ ≤ ∑ j ∈ Finset.range (r + 1), Mr j := by
-      intro z hz j hjr
-      have hgerm : ggk =ᶠ[nhds z] cr k := by
-        filter_upwards [hχ1one.filter_mono (nhds_le_nhdsSet hz)] with w hw
-        simp [ggk, hw]
-      rw [(hgerm.iteratedFDeriv Real j).eq_of_nhds]
-      have hbnd := hMrb j k ((extChartAt I x₀).symm z) ⟨z, hz, rfl⟩
-      rw [(extChartAt I x₀).right_inv (hχtsupp hz)] at hbnd
-      exact le_trans hbnd
-        (Finset.single_le_sum (fun jj _ => hMr0 jj)
-          (Finset.mem_range.2 (Nat.lt_succ_of_le hjr)))
-    simp only [hΦeq]
-    exact norm_iteratedFDeriv_bumpMul_le (χ := χ) (gg := ggk) r hχcd hggcd
-      hBχ0 (Finset.sum_nonneg (fun j _ => hMr0 j)) hBχ hgbd x
+      exact (extChartAt I x₀).map_target (hLU hz)
+    obtain ⟨M, -, hM⟩ :=
+      metricComp_iteratedFDeriv_le (I := I) gRef gSeq hbdd x₀ hKc hKchart V r
+    refine ⟨M, fun k x hx => ?_⟩
+    have hxK : (extChartAt I x₀).symm x ∈ Kc := ⟨x, hx, rfl⟩
+    have hxright : extChartAt I x₀ ((extChartAt I x₀).symm x) = x :=
+      (extChartAt I x₀).right_inv (hLU hx)
+    simpa only [F, hxright] using hM k ((extChartAt I x₀).symm x) hxK
+  let K : Set E := extChartAt I x₀ '' K₀
+  have hK : IsCompact K :=
+    hK₀.image_of_continuousOn ((continuousOn_extChartAt (I := I) x₀).mono
+      (by rw [extChartAt_source]; exact hK₀chart))
+  have hKU : K ⊆ target := by
+    rintro z ⟨y, hy, rfl⟩
+    exact (extChartAt I x₀).map_source (by rw [extChartAt_source]; exact hK₀chart hy)
+  obtain ⟨_, _, χ, _, _, hχcd, _, hχK, hFcd, hFbd', _⟩ :=
+    exists_chart_smooth_convergence htarget F hF hFbd hK hKU
+  refine ⟨fun k => fun x => χ x * F k x, χ, hFcd, ?_, ?_, ?_⟩
+  · simpa only [F] using hFbd'
   · intro y hy
-    exact hχ1.self_of_nhdsSet _ ⟨y, hy, rfl⟩
+    exact hχK (extChartAt I x₀ y) ⟨y, hy, rfl⟩
+  · intro k
+    rfl
 
 omit [IsManifold I 2 M] in
 theorem exists_chart_cInfConvergence

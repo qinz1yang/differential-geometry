@@ -1,6 +1,7 @@
 import DifferentialGeometry.Geometry.Geodesic.Naturality.LocalIsometry.Rigidity
 import DifferentialGeometry.Geometry.Metric.Pullback.Euclidean
 import DifferentialGeometry.Geometry.Metric.RicciSoliton.Models
+import DifferentialGeometry.Geometry.Metric.Product.Isometry
 
 set_option autoImplicit false
 
@@ -194,6 +195,75 @@ theorem mfderiv_roundThreeCylinderCentralSliceDiffeomorph_horizontal_apply
   rw [mfderiv_roundThreeCylinderCentralSliceInclusion] at hleft hright
   exact hleft.symm.trans hright
 
+private theorem roundThreeCylinder_isometry_splitting
+    (Φ : RoundThreeCylinder
+      ≃ₘ⟮(𝓡 2).prod 𝓘(ℝ, ℝ), (𝓡 2).prod 𝓘(ℝ, ℝ)⟯
+        RoundThreeCylinder)
+    (hpotential : ∀ x,
+      roundThreeCylinderShrinkerPotential (Φ x) =
+        roundThreeCylinderShrinkerPotential x)
+    (hmetric : Diffeomorph.pullbackMetric roundThreeCylinderShrinkerMetric Φ =
+      roundThreeCylinderShrinkerMetric) :
+    ∃ ψ : ℝ ≃ₘ⟮𝓘(ℝ, ℝ), 𝓘(ℝ, ℝ)⟯ ℝ,
+      Φ = (roundThreeCylinderCentralSliceDiffeomorph Φ hpotential).prodCongr ψ ∧
+      Diffeomorph.pullbackMetric roundTwoSphereShrinkerMetric
+        (roundThreeCylinderCentralSliceDiffeomorph Φ hpotential) =
+        roundTwoSphereShrinkerMetric ∧
+      (ψ = Diffeomorph.refl 𝓘(ℝ, ℝ) ℝ ∞ ∨
+        ψ = (ContinuousLinearEquiv.neg ℝ).toDiffeomorph) := by
+  let : Nonempty (Metric.sphere (0 : EuclideanSpace ℝ (Fin 3)) 1) :=
+    ⟨⟨EuclideanSpace.single 0 1, by simp [PiLp.norm_single]⟩⟩
+  let : PreconnectedSpace
+      (Metric.sphere (0 : EuclideanSpace ℝ (Fin 3)) 1) :=
+    Subtype.preconnectedSpace
+      (isPreconnected_sphere
+        (Module.one_lt_rank_of_one_lt_finrank (by simp :
+          1 < Module.finrank ℝ (EuclideanSpace ℝ (Fin 3))))
+        (0 : EuclideanSpace ℝ (Fin 3)) 1)
+  have hconv : StrictConvexOn ℝ Set.univ (fun s : ℝ => 1 + s ^ 2 / 4) := by
+    refine ⟨convex_univ, ?_⟩
+    intro x _ y _ hxy a b ha hb hab
+    simp only [smul_eq_mul]
+    change 1 + (a * x + b * y) ^ 2 / 4 <
+      a * (1 + x ^ 2 / 4) + b * (1 + y ^ 2 / 4)
+    have hs : 0 < (x - y) ^ 2 := sq_pos_of_ne_zero (sub_ne_zero.mpr hxy)
+    nlinarith [mul_pos ha hb, hs]
+  have hmin : ∀ s : ℝ, (fun t : ℝ => 1 + t ^ 2 / 4) 0 ≤
+      (fun t : ℝ => 1 + t ^ 2 / 4) s := by
+    intro s
+    dsimp
+    nlinarith [sq_nonneg s]
+  have hmetric' : Diffeomorph.pullbackMetric
+      (roundTwoSphereShrinkerMetric.prod (euclideanMetric (E := ℝ))) Φ =
+      roundTwoSphereShrinkerMetric.prod (euclideanMetric (E := ℝ)) := by
+    simpa only [roundThreeCylinderShrinkerMetric] using hmetric
+  have hfΦ : ∀ x : RoundThreeCylinder,
+      (fun s : ℝ => 1 + s ^ 2 / 4) (Φ x).2 =
+        (fun s : ℝ => 1 + s ^ 2 / 4) x.2 := by
+    intro x
+    simpa only [roundThreeCylinderShrinkerPotential_apply] using hpotential x
+  obtain ⟨φ, ψ, hΦ, hφmetric, hψ⟩ :=
+    DifferentialGeometry.Geometry.isometry_prod_real_eq_prodCongr_of_preserves_height
+      roundTwoSphereShrinkerMetric hconv hmin Φ hmetric' hfΦ
+  have hψ0 : ψ 0 = 0 := by
+    rcases hψ with hψ | hψ <;> simp [hψ]
+  have hφeq : φ = roundThreeCylinderCentralSliceDiffeomorph Φ hpotential := by
+    apply Diffeomorph.ext
+    intro y
+    have hpoint : Φ (y, 0) = (φ y, 0) := by
+      have h := congrArg
+        (fun F : RoundThreeCylinder
+          ≃ₘ⟮(𝓡 2).prod 𝓘(ℝ, ℝ), (𝓡 2).prod 𝓘(ℝ, ℝ)⟯
+            RoundThreeCylinder => F (y, 0)) hΦ
+      simpa only [Diffeomorph.coe_prodCongr, hψ0, Prod.map_apply] using h
+    have := congrArg Prod.fst hpoint
+    change φ y = (Φ (y, 0)).1
+    exact this.symm
+  refine ⟨ψ, ?_, ?_, hψ⟩
+  · nth_rewrite 1 [hΦ]
+    rw [hφeq]
+  · simpa only [hφeq] using hφmetric
+
 attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
   Tensor0SBundle.tangentSpaceNormedSpace in
 set_option backward.isDefEq.respectTransparency false in
@@ -228,22 +298,8 @@ theorem roundThreeCylinderCentralSliceDiffeomorph_pullbackMetric
     Diffeomorph.pullbackMetric roundTwoSphereShrinkerMetric
         (roundThreeCylinderCentralSliceDiffeomorph Φ hpotential) =
       roundTwoSphereShrinkerMetric := by
-  apply SmoothRiemannianMetric.ext_inner
-  intro y v w
-  rw [Diffeomorph.pullbackMetric_inner]
-  have hinner := congrArg
-    (fun g : SmoothRiemannianMetric
-        ((𝓡 2).prod 𝓘(Real, Real)) RoundThreeCylinder =>
-      g.inner (y, 0)
-        (roundThreeCylinderHorizontal y 0 v)
-        (roundThreeCylinderHorizontal y 0 w)) hmetric
-  rw [Diffeomorph.pullbackMetric_inner,
-    mfderiv_roundThreeCylinderCentralSliceDiffeomorph_horizontal_apply,
-    mfderiv_roundThreeCylinderCentralSliceDiffeomorph_horizontal_apply,
-    roundThreeCylinderCentralSliceDiffeomorph_apply,
-    roundThreeCylinderShrinkerMetric_inner_horizontal_horizontal,
-    roundThreeCylinderShrinkerMetric_inner_horizontal_horizontal] at hinner
-  exact hinner
+  obtain ⟨ψ, -, hφ, -⟩ := roundThreeCylinder_isometry_splitting Φ hpotential hmetric
+  exact hφ
 
 private def roundThreeCylinderVertical
     (y : Metric.sphere (0 : EuclideanSpace Real (Fin 3)) 1) (s : Real)
@@ -320,6 +376,25 @@ private theorem roundThreeCylinderShrinkerMetric_inner_vertical_horizontal
     mfderiv_fst_roundThreeCylinderVertical]
   have hzero := map_zero (roundTwoSphereShrinkerMetric.inner y)
   exact congrArg (fun L => L v) hzero
+
+private theorem mfderiv_roundThreeCylinderCentralSliceDiffeomorph_horizontal
+    (Φ : RoundThreeCylinder
+      ≃ₘ⟮(𝓡 2).prod 𝓘(Real, Real), (𝓡 2).prod 𝓘(Real, Real)⟯
+        RoundThreeCylinder)
+    (hpotential : ∀ x,
+      roundThreeCylinderShrinkerPotential (Φ x) =
+        roundThreeCylinderShrinkerPotential x)
+    (y : Metric.sphere (0 : EuclideanSpace Real (Fin 3)) 1)
+    (v : TangentSpace (𝓡 2) y) :
+    mfderiv ((𝓡 2).prod 𝓘(Real, Real))
+        ((𝓡 2).prod 𝓘(Real, Real)) Φ (y, 0)
+          (roundThreeCylinderHorizontal y 0 v) =
+      roundThreeCylinderHorizontal
+        (roundThreeCylinderCentralSliceDiffeomorph Φ hpotential y) 0
+        (mfderiv (𝓡 2) (𝓡 2)
+          (roundThreeCylinderCentralSliceDiffeomorph Φ hpotential) y v) := by
+  exact mfderiv_roundThreeCylinderCentralSliceDiffeomorph_horizontal_apply
+    Φ hpotential y v
 
 private def roundThreeCylinderLineUnit :
     TangentSpace 𝓘(Real, Real) (0 : Real) :=
@@ -565,7 +640,7 @@ private theorem mfderiv_roundThreeCylinderDiffeomorph_vertical_unit
             (roundThreeCylinderHorizontal y 0 u) =
         roundThreeCylinderHorizontal (φ y) 0 a := by
     simpa only [p, φ, hLu] using
-      mfderiv_roundThreeCylinderCentralSliceDiffeomorph_horizontal_apply
+      mfderiv_roundThreeCylinderCentralSliceDiffeomorph_horizontal
         Φ hpotential y u
   have hbase : Φ p = q := by
     simpa only [p, q, φ] using
@@ -642,249 +717,14 @@ theorem roundThreeCylinderDiffeomorph_eq_prodCongr_refl_or_neg
       Φ =
         (roundThreeCylinderCentralSliceDiffeomorph Φ hpotential).prodCongr
           (ContinuousLinearEquiv.neg Real).toDiffeomorph := by
-  let φ := roundThreeCylinderCentralSliceDiffeomorph Φ hpotential
-  let ψneg : Real ≃ₘ⟮𝓘(Real, Real), 𝓘(Real, Real)⟯ Real :=
-    (ContinuousLinearEquiv.neg Real).toDiffeomorph
-  have hφmetric :
-      Diffeomorph.pullbackMetric roundTwoSphereShrinkerMetric φ =
-        roundTwoSphereShrinkerMetric := by
-    simpa only [φ] using
-      roundThreeCylinderCentralSliceDiffeomorph_pullbackMetric
-        Φ hpotential hmetric
-  have hnegmetric :
-      Diffeomorph.pullbackMetric (euclideanMetric (E := Real))
-          ψneg =
-        euclideanMetric := by
-    have hdiffeo :
-        ψneg =
-          (LinearIsometryEquiv.neg Real : Real ≃ₗᵢ[Real] Real).toContinuousLinearEquiv.toDiffeomorph := by
-      dsimp only [ψneg]
-      apply Diffeomorph.ext
-      intro x
-      rfl
-    rw [hdiffeo]
-    exact
-      LinearIsometryEquiv.pullbackMetric_euclidean
-        (E := Real) (LinearIsometryEquiv.neg Real)
-  have hreflmetric :
-      Diffeomorph.pullbackMetric roundThreeCylinderShrinkerMetric
-          (φ.prodCongr (Diffeomorph.refl 𝓘(Real, Real) Real ∞)) =
-        roundThreeCylinderShrinkerMetric := by
-    rw [roundThreeCylinderShrinkerMetric,
-      Diffeomorph.pullbackMetric_prodCongr,
-      hφmetric, Diffeomorph.pullbackMetric_refl]
-  have hprodnegmetric :
-      Diffeomorph.pullbackMetric roundThreeCylinderShrinkerMetric
-          (φ.prodCongr ψneg) =
-        roundThreeCylinderShrinkerMetric := by
-    rw [roundThreeCylinderShrinkerMetric,
-      Diffeomorph.pullbackMetric_prodCongr,
-      hφmetric, hnegmetric]
-  let y : Metric.sphere (0 : EuclideanSpace Real (Fin 3)) 1 :=
-    ⟨EuclideanSpace.single 0 1, by simp [PiLp.norm_single]⟩
-  obtain ⟨ε, hε, hunit⟩ :=
-    mfderiv_roundThreeCylinderDiffeomorph_vertical_unit
-      Φ hpotential hmetric y
-  have hhorizontal
-      (v : TangentSpace (𝓡 2) y) :
-      mfderiv ((𝓡 2).prod 𝓘(Real, Real))
-          ((𝓡 2).prod 𝓘(Real, Real)) Φ (y, 0)
-            (roundThreeCylinderHorizontal y 0 v) =
-        roundThreeCylinderHorizontal (φ y) 0
-          (mfderiv (𝓡 2) (𝓡 2) φ y v) := by
-    simpa only [φ] using
-      mfderiv_roundThreeCylinderCentralSliceDiffeomorph_horizontal_apply
-        Φ hpotential y v
-  rcases hε with rfl | rfl
+  obtain ⟨ψ, hΦ, -, hψ⟩ := roundThreeCylinder_isometry_splitting Φ hpotential hmetric
+  rcases hψ with hψ | hψ
   · left
-    have hvertical
-        (a : TangentSpace 𝓘(Real, Real) (0 : Real)) :
-        mfderiv ((𝓡 2).prod 𝓘(Real, Real))
-            ((𝓡 2).prod 𝓘(Real, Real)) Φ (y, 0)
-              (roundThreeCylinderVertical y 0 a) =
-          roundThreeCylinderVertical (φ y) 0
-            (show Real from a) := by
-      have hraw :=
-        mfderiv_roundThreeCylinderDiffeomorph_vertical_of_unit
-          Φ hpotential y 1 hunit a
-      have hcoef : (show Real from a) * 1 = (show Real from a) :=
-        mul_one _
-      with_unfolding_all
-        exact hraw.trans (congrArg
-          (fun b : Real => roundThreeCylinderVertical (φ y) 0 b) hcoef)
-    have hpoint :
-        Φ (y, 0) =
-          (φ.prodCongr (Diffeomorph.refl 𝓘(Real, Real) Real ∞)) (y, 0) := by
-      change Φ (y, 0) = (φ y, 0)
-      simpa only [φ] using
-        roundThreeCylinderCentralSliceDiffeomorph_apply Φ hpotential y
-    have hmfderiv :
-        mfderiv ((𝓡 2).prod 𝓘(Real, Real))
-            ((𝓡 2).prod 𝓘(Real, Real)) Φ (y, 0) =
-          mfderiv ((𝓡 2).prod 𝓘(Real, Real))
-            ((𝓡 2).prod 𝓘(Real, Real))
-              (φ.prodCongr (Diffeomorph.refl 𝓘(Real, Real) Real ∞))
-              (y, 0) := by
-      apply ContinuousLinearMap.ext
-      intro z
-      let u : TangentSpace (𝓡 2) y :=
-        mfderiv ((𝓡 2).prod 𝓘(Real, Real)) (𝓡 2)
-          Prod.fst (y, 0) z
-      let a : TangentSpace 𝓘(Real, Real) (0 : Real) :=
-        mfderiv ((𝓡 2).prod 𝓘(Real, Real)) 𝓘(Real, Real)
-          Prod.snd (y, 0) z
-      have hz : z = roundThreeCylinderHorizontal y 0 u +
-          roundThreeCylinderVertical y 0 a := by
-        simpa only [u, a] using roundThreeCylinderTangent_decompose y 0 z
-      have hΦapply :
-          mfderiv ((𝓡 2).prod 𝓘(Real, Real))
-              ((𝓡 2).prod 𝓘(Real, Real)) Φ (y, 0) z =
-            roundThreeCylinderHorizontal (φ y) 0
-                (mfderiv (𝓡 2) (𝓡 2) φ y u) +
-              roundThreeCylinderVertical (φ y) 0 (show Real from a) := by
-        calc
-          _ = mfderiv ((𝓡 2).prod 𝓘(Real, Real))
-              ((𝓡 2).prod 𝓘(Real, Real)) Φ (y, 0)
-                (roundThreeCylinderHorizontal y 0 u +
-                  roundThreeCylinderVertical y 0 a) :=
-            congrArg _ hz
-          _ = _ := by
-            rw [map_add, hhorizontal, hvertical]
-            rfl
-      have hprodapply :
-          mfderiv ((𝓡 2).prod 𝓘(Real, Real))
-              ((𝓡 2).prod 𝓘(Real, Real))
-                (φ.prodCongr (Diffeomorph.refl 𝓘(Real, Real) Real ∞))
-                (y, 0) z =
-            roundThreeCylinderHorizontal (φ y) 0
-                (mfderiv (𝓡 2) (𝓡 2) φ y u) +
-              roundThreeCylinderVertical (φ y) 0 (show Real from a) := by
-        calc
-          _ = mfderiv ((𝓡 2).prod 𝓘(Real, Real))
-              ((𝓡 2).prod 𝓘(Real, Real))
-                (φ.prodCongr (Diffeomorph.refl 𝓘(Real, Real) Real ∞))
-                (y, 0)
-                (roundThreeCylinderHorizontal y 0 u +
-                  roundThreeCylinderVertical y 0 a) :=
-            congrArg _ hz
-          _ = _ := by
-            with_unfolding_all
-              rw [map_add,
-                mfderiv_prodCongr_roundThreeCylinderHorizontal,
-                mfderiv_prodCongr_roundThreeCylinderVertical,
-                mfderiv_realReflDiffeomorph_zero]
-              rfl
-      with_unfolding_all exact hΦapply.trans hprodapply.symm
-    exact roundThreeCylinderDiffeomorph_eq_of_point_mfderiv
-      Φ (φ.prodCongr (Diffeomorph.refl 𝓘(Real, Real) Real ∞))
-      hmetric hreflmetric (y, 0) hpoint hmfderiv
+    nth_rewrite 1 [hΦ]
+    rw [hψ]
   · right
-    have hvertical
-        (a : TangentSpace 𝓘(Real, Real) (0 : Real)) :
-        mfderiv ((𝓡 2).prod 𝓘(Real, Real))
-            ((𝓡 2).prod 𝓘(Real, Real)) Φ (y, 0)
-              (roundThreeCylinderVertical y 0 a) =
-          roundThreeCylinderVertical (φ y) 0
-            (-(show Real from a)) := by
-      have hraw :=
-        mfderiv_roundThreeCylinderDiffeomorph_vertical_of_unit
-          Φ hpotential y (-1) hunit a
-      have hcoef : (show Real from a) * (-1) = -(show Real from a) := by
-        rw [mul_neg, mul_one]
-      with_unfolding_all
-        exact hraw.trans (congrArg
-          (fun b : Real => roundThreeCylinderVertical (φ y) 0 b) hcoef)
-    have hpoint :
-        Φ (y, 0) =
-          (φ.prodCongr ψneg) (y, 0) := by
-      calc
-        Φ (y, 0) = (φ y, 0) := by
-          simpa only [φ] using
-            roundThreeCylinderCentralSliceDiffeomorph_apply Φ hpotential y
-        _ = (φ.prodCongr ψneg) (y, 0) := by
-          dsimp only [ψneg]
-          apply Prod.ext
-          · rfl
-          · simp
-    have hmfderiv :
-        mfderiv ((𝓡 2).prod 𝓘(Real, Real))
-            ((𝓡 2).prod 𝓘(Real, Real)) Φ (y, 0) =
-          mfderiv ((𝓡 2).prod 𝓘(Real, Real))
-              ((𝓡 2).prod 𝓘(Real, Real))
-              (φ.prodCongr ψneg)
-              (y, 0) := by
-      apply ContinuousLinearMap.ext
-      intro z
-      let u : TangentSpace (𝓡 2) y :=
-        mfderiv ((𝓡 2).prod 𝓘(Real, Real)) (𝓡 2)
-          Prod.fst (y, 0) z
-      let a : TangentSpace 𝓘(Real, Real) (0 : Real) :=
-        mfderiv ((𝓡 2).prod 𝓘(Real, Real)) 𝓘(Real, Real)
-          Prod.snd (y, 0) z
-      have hz : z = roundThreeCylinderHorizontal y 0 u +
-          roundThreeCylinderVertical y 0 a := by
-        simpa only [u, a] using roundThreeCylinderTangent_decompose y 0 z
-      have hΦapply :
-          mfderiv ((𝓡 2).prod 𝓘(Real, Real))
-              ((𝓡 2).prod 𝓘(Real, Real)) Φ (y, 0) z =
-            roundThreeCylinderHorizontal (φ y) 0
-                (mfderiv (𝓡 2) (𝓡 2) φ y u) +
-              roundThreeCylinderVertical (φ y) 0
-                (-(show Real from a)) := by
-        calc
-          _ = mfderiv ((𝓡 2).prod 𝓘(Real, Real))
-              ((𝓡 2).prod 𝓘(Real, Real)) Φ (y, 0)
-                (roundThreeCylinderHorizontal y 0 u +
-                  roundThreeCylinderVertical y 0 a) :=
-            congrArg _ hz
-          _ = _ := by
-            rw [map_add, hhorizontal, hvertical]
-            rfl
-      have hprodpoint : (φ.prodCongr ψneg) (y, 0) = (φ y, 0) := by
-        change (φ y, ψneg 0) = (φ y, 0)
-        apply Prod.ext
-        · rfl
-        · simp [ψneg]
-      have hprodapply :
-          mfderiv ((𝓡 2).prod 𝓘(Real, Real))
-              ((𝓡 2).prod 𝓘(Real, Real))
-                (φ.prodCongr ψneg) (y, 0) z =
-            roundThreeCylinderHorizontal (φ y) 0
-                (mfderiv (𝓡 2) (𝓡 2) φ y u) +
-              roundThreeCylinderVertical (φ y) 0
-                (-(show Real from a)) := by
-        rw [hprodpoint]
-        calc
-          _ = mfderiv ((𝓡 2).prod 𝓘(Real, Real))
-              ((𝓡 2).prod 𝓘(Real, Real))
-                (φ.prodCongr ψneg) (y, 0)
-                (roundThreeCylinderHorizontal y 0 u +
-                  roundThreeCylinderVertical y 0 a) :=
-            congrArg _ hz
-          _ = _ := by
-            rw [map_add,
-              mfderiv_prodCongr_roundThreeCylinderHorizontal,
-              mfderiv_prodCongr_roundThreeCylinderVertical]
-            have hψzero : ψneg 0 = 0 := by
-              simp [ψneg]
-            rw [hψzero]
-            have hψderiv :
-                mfderiv 𝓘(Real, Real) 𝓘(Real, Real) ψneg 0 a =
-                  show TangentSpace 𝓘(Real, Real) (0 : Real) from
-                    -(show Real from a) := by
-              simpa only [ψneg] using mfderiv_realNegDiffeomorph_zero a
-            have hsum := congrArg
-              (fun b : TangentSpace 𝓘(Real, Real) (0 : Real) =>
-                roundThreeCylinderHorizontal (φ y) 0
-                    (mfderiv (𝓡 2) (𝓡 2) φ y u) +
-                  roundThreeCylinderVertical (φ y) 0 b)
-              hψderiv
-            exact hprodpoint.symm ▸ hsum
-      with_unfolding_all exact hΦapply.trans hprodapply.symm
-    simpa only [ψneg] using
-      roundThreeCylinderDiffeomorph_eq_of_point_mfderiv
-        Φ (φ.prodCongr ψneg)
-        hmetric hprodnegmetric (y, 0) hpoint hmfderiv
+    nth_rewrite 1 [hΦ]
+    rw [hψ]
 
 attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
   Tensor0SBundle.tangentSpaceNormedSpace in

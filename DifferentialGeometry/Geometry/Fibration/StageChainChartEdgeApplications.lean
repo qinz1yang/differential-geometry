@@ -24,7 +24,7 @@ theorem exists_bounded_preimage_line_fst :
         (LinearMap.inl ℝ ℝ ℝ ∘ₗ LinearMap.fst ℝ ℝ ℝ) w‖ ≤ 0 * (|w.1| + |w.2|) := by
   have hL : Module.finrank ℝ (LinearMap.range (LinearMap.inl ℝ ℝ ℝ)) = 1 := by
     rw [LinearMap.finrank_range_of_inj LinearMap.inl_injective, Module.finrank_self]
-  refine exists_bounded_preimage_line (e := 0) _ hL
+  refine DifferentialGeometry.Analysis.exists_bounded_preimage_line (e := 0) _ hL
     (LinearMap.inl ℝ ℝ ℝ ∘ₗ LinearMap.fst ℝ ℝ ℝ) (LinearMap.inl ℝ ℝ ℝ ∘ₗ LinearMap.fst ℝ ℝ ℝ)
     (fun w => ⟨w.1, rfl⟩) (fun w => |w.1| + |w.2|) (fun t w => ?_) ((1 : ℝ), (0 : ℝ)) (by simp) ?_
     (by simp)

@@ -54,7 +54,7 @@ structure C14BdryStagedRequestsBSTG where
   εN_pos : ∀ P V, 0 < εN P V
   rd_pos : ∀ P V a e, 0 < rd P V a e
 
-def C14BdryStagedRequestsBSTG.trivial : C14BdryStagedRequestsBSTG where
+protected def C14BdryStagedRequestsBSTG.trivial : C14BdryStagedRequestsBSTG where
   toSTG := C14StagedRequestsSTG.trivial
   βd _ _ := 1
   εN _ _ := 1

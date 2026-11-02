@@ -5,6 +5,7 @@ import DifferentialGeometry.Geometry.MinimalSurface.Plateau.MorreyDisk
 import DifferentialGeometry.Geometry.MinimalSurface.Plateau.SmoothExtension
 import DifferentialGeometry.Geometry.MinimalSurface.Variation.ParamAreaCalculusWS
 import DifferentialGeometry.Geometry.MinimalSurface.Variation.ParamNormalFamilyWS
+import DifferentialGeometry.Analysis.Calculus.Variation.ParametricIntegral
 
 set_option autoImplicit false
 noncomputable section
@@ -222,8 +223,12 @@ theorem area_variation_nonneg_of_family (g : SmoothRiemannianMetric 𝓘(ℝ, E)
     change C + ∫ z in K, f (0, z) ≤ C + ∫ z in K, f (t, z)
     rw [← harea0]
     exact hle
-  exact integral_second_nonneg_of_isLocalMin (K := K) (T := T) (Ω := Ω₁) (f := f)
-    hK hTo hΩ₁ hsub hf h0T' C hlocmin
+  haveI : IsFiniteMeasure (volume.restrict K) :=
+    isFiniteMeasure_restrict.mpr hK.measure_ne_top
+  obtain ⟨h1, h2, h3, h4⟩ :=
+    DifferentialGeometry.Analysis.integral_deriv_eq_zero_and_second_deriv_nonneg_of_isLocalMin
+      (volume : Measure ℂ) hK hTo hΩ₁ hsub hf h0T' C hlocmin
+  exact ⟨h2, h1, h3, h4⟩
 
 open Riemannian.CovariantDerivativeAlong in
 theorem area_variation_nonneg [T2Space M] (hdim : Module.finrank ℝ E = 3)

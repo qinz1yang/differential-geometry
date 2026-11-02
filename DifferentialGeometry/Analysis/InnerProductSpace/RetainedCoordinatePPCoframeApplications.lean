@@ -36,8 +36,8 @@ theorem exists_bounded_preimage_fst (y : ℝ) :
     simp only [euclidBilin, LinearMap.mk₂_apply, mul_zero, mul_one, zero_add] at h
     simp only [LinearMap.fst_apply, h, abs_zero, add_zero, Real.norm_eq_abs]
     linarith [abs_nonneg v.1]
-  obtain ⟨w, hw, hN⟩ := exists_bounded_preimage euclidBilin hpos (LinearMap.fst ℝ ℝ ℝ)
-    hsurj (fun v => |v.1| + |v.2|) hlow y
+  obtain ⟨w, hw, hN⟩ := exists_bounded_preimage_of_pairing_bound euclidBilin hpos
+    (LinearMap.fst ℝ ℝ ℝ) hsurj (fun v => |v.1| + |v.2|) hlow y
   exact ⟨w, hw, hN⟩
 
 theorem retained_coordinate_tilted_line :

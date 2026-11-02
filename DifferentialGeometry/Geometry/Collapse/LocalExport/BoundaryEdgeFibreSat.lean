@@ -1,6 +1,7 @@
 import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryCircleCornersInteriorConfigG6C
 import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryHorizontalFaceBCF
 import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryV2bConsumersBGR
+import DifferentialGeometry.Topology.FiberBundle.ProductChart
 
 set_option autoImplicit false
 
@@ -34,43 +35,7 @@ theorem exists_open_nbhd_image_of_chart {E Q Wt H : Type*} [TopologicalSpace E]
     (hφr : range φ = X ∩ f ⁻¹' range σ) (hφf : ∀ x z, f (φ (x, z)) = σ x)
     {U' : Set Wt} (hU' : IsOpen U') {q : Wt} (hqX : q ∈ X) (hqy : f q = σ x₀) (hqU : q ∈ U') :
     ∃ V : Set H, IsOpen V ∧ f q ∈ V ∧ V ∩ Bs ⊆ f '' (X ∩ U') := by
-  have hqr : q ∈ range φ := by
-    rw [hφr]
-    exact ⟨hqX, ⟨x₀, hqy.symm⟩⟩
-  obtain ⟨⟨x₁, z₁⟩, rfl⟩ := hqr
-  have hopen : IsOpen (φ ⁻¹' U') := hU'.preimage hφc
-  obtain ⟨N, M, hN, hM, hx₁N, hz₁M, hsub⟩ := isOpen_prod_iff.mp hopen x₁ z₁ hqU
-  obtain ⟨V₀, hV₀, hV₀N⟩ := hσ.isInducing.isOpen_iff.mp hN
-  have hV₀' : V₀ ∩ range σ = σ '' N := by
-    ext y
-    constructor
-    · rintro ⟨hy, x, rfl⟩
-      exact ⟨x, by rw [← hV₀N]; exact hy, rfl⟩
-    · rintro ⟨x, hx, rfl⟩
-      exact ⟨by have := hV₀N ▸ hx; exact this, x, rfl⟩
-  refine ⟨V₀ ∩ O, hV₀.inter hO, ⟨?_, ?_⟩, ?_⟩
-  · have : σ x₁ ∈ V₀ ∩ range σ := by
-      rw [hV₀']
-      exact ⟨x₁, hx₁N, rfl⟩
-    rw [hφf x₁ z₁]
-    exact this.1
-  · rw [hφf x₁ z₁]
-    have : σ x₁ ∈ range σ := mem_range_self x₁
-    rw [hσr] at this
-    exact this.2
-  · rintro y ⟨⟨hyV, hyO⟩, hyB⟩
-    have hyr : y ∈ range σ := by
-      rw [hσr]
-      exact ⟨hyB, hyO⟩
-    have hyN : y ∈ σ '' N := by
-      rw [← hV₀']
-      exact ⟨hyV, hyr⟩
-    obtain ⟨x, hxN, rfl⟩ := hyN
-    refine ⟨φ (x, z₁), ⟨?_, ?_⟩, hφf x z₁⟩
-    · have : φ (x, z₁) ∈ range φ := mem_range_self _
-      rw [hφr] at this
-      exact this.1
-    · exact hsub ⟨hxN, hz₁M⟩
+  exact exists_open_image_of_product_chart σ φ O x₀ hσ hO hσr hφc hφr hφf hU' hqX hqy hqU
 
 namespace BoundaryGaf02ChainE
 
@@ -196,10 +161,10 @@ theorem exists_open_nbhd_image_slim {Bs : Bases C.toChain}
   have hy : C.toChain.stageMap 2 q ∈ Bs.base 2 := Bs.image_eq 2 ▸ mem_image_of_mem _ hqX
   rcases WF.slim_chart _ hy with h | h
   · obtain ⟨σ, φ, O, h0, -, hσ, -, hO, hrσ, hφ, hr, hf⟩ := h
-    exact exists_open_nbhd_image_of_chart σ φ O 0 hσ hO hrσ
+    exact exists_open_image_of_product_chart σ φ O 0 hσ hO hrσ
       (hφ.isEmbedding.continuous) hr hf hU' hqX h0.symm hqU
   · obtain ⟨σ, φ, O, h0, -, hσ, -, hO, hrσ, hφ, hr, hf⟩ := h
-    exact exists_open_nbhd_image_of_chart σ φ O 0 hσ hO hrσ
+    exact exists_open_image_of_product_chart σ φ O 0 hσ hO hrσ
       (hφ.isEmbedding.continuous) hr hf hU' hqX h0.symm hqU
 
 theorem relInterior_piece_of_stageMap_two_eq {Bs : Bases C.toChain}

@@ -1,4 +1,5 @@
 import DifferentialGeometry.Geometry.Exponential.TransferField
+import DifferentialGeometry.Geometry.Exponential.TransferIsotopy
 
 set_option autoImplicit false
 
@@ -74,7 +75,7 @@ theorem transfer_isotopy_of_Ck_close (A : CkAtlas I M)
                   (scaledExp g hEnorm X t)) x‖ < ε) := by
   obtain ⟨O, hO, hD2O, ρ, hρ, χ, _, _, _, _, hfield⟩ :=
     exists_CkSmall_transfer_field g hEnorm A hD1 hD2 hD12 k
-  obtain ⟨η, hη, hiso⟩ := transfer_isotopy_of_field g hEnorm A hD
+  obtain ⟨η, hη, hgood⟩ := transfer_family_good g hEnorm A hD
     (hDD1.trans ((hD12.trans interior_subset).trans hD2A))
   obtain ⟨δ, B, hδ, hB, hbound⟩ := transfer_isotopy_Ck_bound g hEnorm A k
   refine ⟨O, hO, hD2O, ρ, hρ, ?_⟩
@@ -92,7 +93,10 @@ theorem transfer_isotopy_of_Ck_close (A : CkAtlas I M)
   obtain ⟨v, _, _, hXs, hXΦ, hX0, hsmall⟩ := hfield Φ hΦ hdist hclose
   let X : ∀ p : M, TangentSpace I p := fun p => χ p • secOf v p
   obtain ⟨Ψ, C, hC, hΨ, hself, hcoc, hsupp, heq, _, _⟩ :=
-    hiso X hXs (CkSmall_mono g hsmall hk hση)
+    DifferentialGeometry.Geometry.Riemannian.Exponential.exists_ambientIsotopy_of_smallDisplacement
+      g hEnorm hXs hD (isOpen_iUnion fun i => A.isOpen_U i)
+      (hDD1.trans ((hD12.trans interior_subset).trans hD2A))
+      (fun t ht => hgood X hXs (CkSmall_mono g hsmall hk hση) t ht)
   refine ⟨X, Ψ, C, hXs, CkSmall_mono g hsmall le_rfl hσε, hX0, hXΦ,
     hC, hΨ, hself, hcoc, hsupp, heq, ?_, ?_⟩
   · intro x hx

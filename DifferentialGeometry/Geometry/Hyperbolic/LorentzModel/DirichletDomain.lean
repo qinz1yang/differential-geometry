@@ -349,10 +349,8 @@ theorem exists_inv_smul_mem_dirichletDomain (hn : 1 ≤ n) (Γ : Subgroup (PO n 
     refine hfin.subset ?_
     rintro γ ⟨y, ⟨x, hxK, rfl⟩, hyL⟩
     exact ⟨x, Or.inl hxK, Or.inr (by simpa only [Subgroup.smul_def] using hyL)⟩
-  obtain ⟨γ₀, hγ₀⟩ :=
-    DifferentialGeometry.Geometry.Metric.exists_inv_smul_mem_dirichletDomain
-      (G := Γ) (X := HUpper n) basepointH x
-  refine ⟨γ₀, ?_⟩
-  simpa only [dirichletDomain, Subgroup.smul_def, Subgroup.coe_inv] using hγ₀
+  simpa only [dirichletDomain, Subgroup.smul_def, Subgroup.coe_inv] using
+    (DifferentialGeometry.Geometry.Metric.exists_inv_smul_mem_dirichletDomain
+      (G := Γ) (X := HUpper n) basepointH x)
 
 end DifferentialGeometry.DirichletDomain

@@ -107,6 +107,30 @@ theorem memLp_top_and_spatial_fderiv_of_contDiffOn
     exact (hs.mono (prod_mono hJS hΩU)).memLp_top_of_subset_isCompact
       (hJ.prod hΩc) (hJ.measurableSet.prod hΩ) (prod_mono Subset.rfl subset_closure)
 
+
+section
+
+open scoped ContDiff
+
+variable {E F : Type*}
+  [NormedAddCommGroup E] [NormedSpace ℝ E] [MeasurableSpace E] [BorelSpace E]
+  [NormedAddCommGroup F] [NormedSpace ℝ F]
+
+theorem memLp_top_spatial_fderiv_of_contDiffOn
+    {b : ℝ × E → F} {S : Set ℝ} {U : Set E}
+    (hS : IsOpen S) (hU : IsOpen U) (hb : ContDiffOn ℝ 1 b (S ×ˢ U))
+    {J : Set ℝ} {Ω : Set E} (hJ : IsCompact J) (hΩ : MeasurableSet Ω)
+    (hΩc : IsCompact (closure Ω)) (hJsub : J ⊆ S) (hΩsub : closure Ω ⊆ U)
+    (v : E) (μ : Measure (ℝ × E)) :
+    MemLp (fun p : ℝ × E => fderiv ℝ (fun x => b (p.1, x)) p.2 v) ∞
+      (μ.restrict (J ×ˢ Ω)) :=
+  (memLp_top_and_spatial_fderiv_of_contDiffOn
+    (Z := ℝ) (E := E) (F := F) (S := S) (J := J) (U := U) (Ω := Ω)
+    hS hJ hJsub hU hΩ hΩc hΩsub (A := fun t x => b (t, x))
+    (hA := hb) (μ := μ)).2 v
+
+end
+
 end DifferentialGeometry.Analysis
 
 end

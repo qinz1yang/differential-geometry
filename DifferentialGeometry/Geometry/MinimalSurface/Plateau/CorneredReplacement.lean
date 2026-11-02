@@ -4,6 +4,7 @@ import DifferentialGeometry.Analysis.Calculus.Interpolation.FiniteClosedCover
 import DifferentialGeometry.Geometry.Measure.Area.LocalReparametrization
 import DifferentialGeometry.Geometry.MinimalSurface.Plateau.CorneredRadial
 import DifferentialGeometry.Geometry.MinimalSurface.Plateau.SmoothExtension
+import DifferentialGeometry.Topology.Frontier
 
 set_option autoImplicit false
 noncomputable section
@@ -34,18 +35,8 @@ theorem BilipschitzOn.lipschitzOnWith_invFunOn {b : ℂ → ℂ} {S T : Set ℂ}
 
 theorem image_interior_of_bijOn_frontier {B : ℂ → ℂ} {K₁ K₂ : Set ℂ}
     (hK₂ : IsClosed K₂) (hBK : BijOn B K₂ K₁)
-    (hBfr : BijOn B (frontier K₂) (frontier K₁)) : B '' interior K₂ = interior K₁ := by
-  rw [← self_sdiff_frontier K₂, ← self_sdiff_frontier K₁]
-  ext y
-  constructor
-  · rintro ⟨x, ⟨hx, hxf⟩, rfl⟩
-    refine ⟨hBK.mapsTo hx, fun hyf => hxf ?_⟩
-    obtain ⟨x', hx', hxx'⟩ := hBfr.surjOn hyf
-    have hx'K : x' ∈ K₂ := hK₂.frontier_subset hx'
-    rwa [hBK.injOn hx'K hx hxx'] at hx'
-  · rintro ⟨hy, hyf⟩
-    obtain ⟨x, hx, rfl⟩ := hBK.surjOn hy
-    exact ⟨x, ⟨hx, fun hxf => hyf (hBfr.mapsTo hxf)⟩, rfl⟩
+    (hBfr : BijOn B (frontier K₂) (frontier K₁)) : B '' interior K₂ = interior K₁ :=
+  DifferentialGeometry.Topology.image_interior_of_bijOn_frontier hK₂ hBK hBfr
 
 variable {E M : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
   [FiniteDimensional ℝ E] [TopologicalSpace M] [ChartedSpace E M]

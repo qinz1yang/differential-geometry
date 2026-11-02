@@ -47,4 +47,26 @@ theorem integralRelativeConnecting_liftCycles_apply (n : ℕ) (A : Set X)
     hz z rfl a ha n ((ComplexShape.down ℕ).next_eq' (by rfl))
   exact congrArg (fun f => f (ULift.up 1)) h
 
+theorem integralRelativeConnecting_eq_zero_iff_inclusion_injective {X : Type*}
+    [TopologicalSpace X] (A : Set X) (n : ℕ) :
+    integralRelativeConnecting n A = 0 ↔
+      Function.Injective (integralSingularHomologyMap n (singularSubspaceInclusion A)) := by
+  have hex := LinearMap.exact_iff.mp (integralRelative_exact_subspace n A)
+  constructor
+  · intro h
+    rw [← LinearMap.ker_eq_bot, hex, h, LinearMap.range_zero]
+  · intro h
+    rw [← LinearMap.range_eq_bot, ← hex, LinearMap.ker_eq_bot.mpr h]
+
+theorem integralAbsoluteToRelative_surjective_iff_integralRelativeConnecting_eq_zero {X : Type*}
+    [TopologicalSpace X] (A : Set X) (n : ℕ) :
+    Function.Surjective (integralAbsoluteToRelative (n + 1) A) ↔
+      integralRelativeConnecting n A = 0 := by
+  have hex := LinearMap.exact_iff.mp (integralRelative_exact_relative n A)
+  constructor
+  · intro h
+    rw [← LinearMap.ker_eq_top, hex, LinearMap.range_eq_top.mpr h]
+  · intro h
+    rw [← LinearMap.range_eq_top, ← hex, h, LinearMap.ker_zero]
+
 end DifferentialGeometry.Topology

@@ -6,6 +6,7 @@ Authors: DifferentialGeometry contributors
 import DifferentialGeometry.Topology.PiecewiseLinear.BallStarring
 import DifferentialGeometry.Topology.PiecewiseLinear.CompactEmbeddingApproximation
 import DifferentialGeometry.Topology.PiecewiseLinear.LoopTheorem.CrossQuarterTurn
+import DifferentialGeometry.Topology.PiecewiseLinear.LocalConnectedness
 
 open Set Topology
 
@@ -550,63 +551,8 @@ theorem IsPLBall.exists_isOpen_isPreconnected_inter_interior
     {Dom : Set (EuclideanSpace ℝ (Fin 2))} (hDom : IsPLBall 2 Dom) {x : EuclideanSpace ℝ (Fin 2)}
     (hx : x ∈ Dom) {V₀ : Set (EuclideanSpace ℝ (Fin 2))} (hV₀ : V₀ ∈ 𝓝 x) :
     ∃ V : Set (EuclideanSpace ℝ (Fin 2)), IsOpen V ∧ x ∈ V ∧ V ⊆ V₀ ∧
-      IsPreconnected (V ∩ interior Dom) := by
-  obtain ⟨φ, hφ⟩ := hDom
-  have hφc : ContinuousOn φ (Convexity.StdSimplex.coordinateSet ℝ (Fin 3)) := hφ.isPiecewiseAffineOn.continuousOn
-  have hinv : ContinuousOn (Function.invFunOn φ (Convexity.StdSimplex.coordinateSet ℝ (Fin 3))) Dom := by
-    have h := continuousOn_invFunOn_image_of_isCompact (Convexity.StdSimplex.isCompact_coordinateSet ℝ (Fin 3)) hφc
-      hφ.bijOn.injOn
-    rwa [hφ.bijOn.image_eq] at h
-  have hxex : ∃ a ∈ Convexity.StdSimplex.coordinateSet ℝ (Fin 3), φ a = x := hφ.bijOn.surjOn hx
-  obtain ⟨hy, hφy⟩ := Function.invFunOn_pos hxex
-  have hcw : φ ⁻¹' interior V₀ ∈
-      𝓝[Convexity.StdSimplex.coordinateSet ℝ (Fin 3)] Function.invFunOn φ (Convexity.StdSimplex.coordinateSet ℝ (Fin 3)) x :=
-    hφc _ hy (by rw [hφy]; exact isOpen_interior.mem_nhds (mem_interior_iff_mem_nhds.mpr hV₀))
-  obtain ⟨r, hr, hrsub⟩ := Metric.mem_nhdsWithin_iff.mp hcw
-  obtain ⟨V₁, hV₁, hV₁eq⟩ := continuousOn_iff'.mp hinv
-    (Metric.ball (Function.invFunOn φ (Convexity.StdSimplex.coordinateSet ℝ (Fin 3)) x) r) Metric.isOpen_ball
-  refine ⟨V₁ ∩ interior V₀, hV₁.inter isOpen_interior, ⟨?_, ?_⟩,
-    inter_subset_right.trans interior_subset, ?_⟩
-  · have hxmem : x ∈ Function.invFunOn φ (Convexity.StdSimplex.coordinateSet ℝ (Fin 3)) ⁻¹'
-        Metric.ball (Function.invFunOn φ (Convexity.StdSimplex.coordinateSet ℝ (Fin 3)) x) r ∩ Dom :=
-      ⟨Metric.mem_ball_self hr, hx⟩
-    rw [hV₁eq] at hxmem
-    exact hxmem.1
-  · exact mem_interior_iff_mem_nhds.mpr hV₀
-  · have hint : φ '' openSimplex (stdVertices 1) = interior Dom :=
-      hφ.image_openSimplex_eq_interior
-    have heq : (V₁ ∩ interior V₀) ∩ interior Dom =
-        φ '' (openSimplex (stdVertices 1) ∩
-          Metric.ball (Function.invFunOn φ (Convexity.StdSimplex.coordinateSet ℝ (Fin 3)) x) r) := by
-      ext z
-      constructor
-      · rintro ⟨⟨hzV₁, -⟩, hzint⟩
-        have hzDom : z ∈ Dom := interior_subset hzint
-        rw [← hint] at hzint
-        obtain ⟨w, hw, rfl⟩ := hzint
-        have hwS : w ∈ Convexity.StdSimplex.coordinateSet ℝ (Fin 3) := openSimplex_stdVertices_subset_stdSimplex hw
-        have hball : φ w ∈ Function.invFunOn φ (Convexity.StdSimplex.coordinateSet ℝ (Fin 3)) ⁻¹'
-            Metric.ball (Function.invFunOn φ (Convexity.StdSimplex.coordinateSet ℝ (Fin 3)) x) r ∩ Dom := by
-          rw [hV₁eq]
-          exact ⟨hzV₁, hzDom⟩
-        refine ⟨w, ⟨hw, ?_⟩, rfl⟩
-        have := hball.1
-        rwa [mem_preimage, hφ.bijOn.injOn.leftInvOn_invFunOn hwS] at this
-      · rintro ⟨w, ⟨hw, hwr⟩, rfl⟩
-        have hwS : w ∈ Convexity.StdSimplex.coordinateSet ℝ (Fin 3) := openSimplex_stdVertices_subset_stdSimplex hw
-        have hφwDom : φ w ∈ Dom := hφ.bijOn.mapsTo hwS
-        refine ⟨⟨?_, ?_⟩, hint ▸ ⟨w, hw, rfl⟩⟩
-        · have hmem : φ w ∈ Function.invFunOn φ (Convexity.StdSimplex.coordinateSet ℝ (Fin 3)) ⁻¹'
-              Metric.ball (Function.invFunOn φ (Convexity.StdSimplex.coordinateSet ℝ (Fin 3)) x) r ∩ Dom := by
-            refine ⟨?_, hφwDom⟩
-            rw [mem_preimage, hφ.bijOn.injOn.leftInvOn_invFunOn hwS]
-            exact hwr
-          rw [hV₁eq] at hmem
-          exact hmem.1
-        · exact hrsub ⟨hwr, hwS⟩
-    rw [heq]
-    exact ((convex_openSimplex _).inter (convex_ball _ _)).isPreconnected.image _
-      (hφc.mono (inter_subset_left.trans openSimplex_stdVertices_subset_stdSimplex))
+      IsPreconnected (V ∩ interior Dom) :=
+  IsPLBall.exists_isOpen_isPreconnected_inter_interior_of_finiteDimensional hDom hx hV₀
 
 section Structure
 

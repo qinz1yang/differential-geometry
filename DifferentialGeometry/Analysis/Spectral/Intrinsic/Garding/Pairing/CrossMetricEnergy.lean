@@ -1,6 +1,7 @@
 import DifferentialGeometry.Analysis.Integration.L2.Basic
 import DifferentialGeometry.Analysis.Spectral.Intrinsic.Garding.Scalar.HessianBound
 import DifferentialGeometry.Geometry.Metric.Convergence.Curvature.LaplacianDifference
+import DifferentialGeometry.Geometry.Metric.Convergence.HessianEnergy
 
 open DifferentialGeometry.Geometry.Curvature
 open DifferentialGeometry.Geometry.Connection
@@ -246,110 +247,49 @@ theorem cross_energy_le
                 (reprScalar0_smooth (I := I) (M := M) v hv) x))
             ∂(riemannianVolumeMeasure (I := I) (M := M) q) <=
           C * ‖v‖ ^ 2 := by
-  classical
   obtain ⟨Ce, hEq⟩ :=
     DifferentialGeometry.CheegerGromovCompactness.metricUniformEquivalentOn_of_compact
       (I := I) q k
-  have hEq' :=
-    DifferentialGeometry.CheegerGromovCompactness.metricUniformEquivalentOn_symm
-      (I := I) hEq
   obtain ⟨R, hR0, hR⟩ :=
     DifferentialGeometry.CheegerGromovCompactness.metricDerivNorm_bddOn
       (I := I) isCompact_univ 1 q k k
+  obtain ⟨Ceq, hCeq, hgen⟩ :=
+    DifferentialGeometry.Geometry.Metric.exists_hessianEnergy_le_of_metricUniformlyEquivalent
+      (I := I) (M := M) Ce R hEq.1 hR0
   obtain ⟨CH, hCH, hHess⟩ := hessSec_energy_le (I := I) (M := M) q
-  let A : Real := (3 / 2 : Real) * (Real.sqrt (Ce ^ 3) * R)
-  let Kc : Real := A ^ 2
-  let AH : Real := 2 * Ce ^ 2
-  let AD : Real := 2 * Ce ^ 2 * Kc + Ce
-  let C : Real := AH * CH + AD
-  have hCe0 : 0 <= Ce := le_trans zero_le_one hEq.1
-  have hKc0 : 0 <= Kc := by
-    dsimp only [Kc]
-    exact sq_nonneg A
-  have hAH0 : 0 <= AH := by
-    dsimp only [AH]
-    exact mul_nonneg (by norm_num) (sq_nonneg Ce)
-  have hAD0 : 0 <= AD := by
-    dsimp only [AD]
-    exact add_nonneg
-      (mul_nonneg (mul_nonneg (by positivity) (sq_nonneg Ce)) hKc0) hCe0
+  let C : Real := Ceq * (CH + 1)
   have hC0 : 0 <= C := by
     dsimp only [C]
-    exact add_nonneg (mul_nonneg hAH0 hCH) hAD0
+    exact mul_nonneg hCeq (by linarith)
   refine ⟨C, hC0, ?_⟩
   intro v hv
   let f : M -> Real := reprScalar0 (I := I) (M := M) v hv
   let hf : ContMDiff I 𝓘(Real, Real) ∞ f :=
     reprScalar0_smooth (I := I) (M := M) v hv
-  let Hk : M -> Real := fun x =>
-    normSq0S (I := I) k x 2 (leviHessSec (I := I) k f hf x)
   let Hq : M -> Real := fun x =>
     normSq0S (I := I) q x 2 (leviHessSec (I := I) q f hf x)
-  let Dk : M -> Real := fun x =>
-    normSq0S (I := I) k x 1 (duSec (I := I) f hf x)
   let Dq : M -> Real := fun x =>
     normSq0S (I := I) q x 1 (duSec (I := I) f hf x)
-  let lhs : M -> Real := fun x => Hk x + Dk x
-  let rhs : M -> Real := fun x => AH * Hq x + AD * Dq x
-  have hpoint : ∀ x : M, lhs x <= rhs x := by
-    intro x
-    simpa only [lhs, rhs, Hk, Hq, Dk, Dq, AH, AD, Kc, A] using
-      cross_point_le (I := I) (M := M) q k Ce R hEq hR0 hf x
-        (hR 1 le_rfl x (Set.mem_univ x))
-  have hHkEq : Hk = fun x => chartHessFrobeniusSq (I := I) k f x := by
-    funext x
-    exact hessSec_normSq (I := I) k hf x
   have hHqEq : Hq = fun x => chartHessFrobeniusSq (I := I) q f x := by
     funext x
     exact hessSec_normSq (I := I) q hf x
-  have hDkEq : Dk = fun x => normGradSqFun (I := I) k f x := by
-    funext x
-    simp only [Dk, duSec_apply, normSq0S_eq_inner,
-      inner0S_differential1FormFun_pair_eq_grad_inner, normGradSqFun_def]
-    rfl
   have hDqEq : Dq = fun x => normGradSqFun (I := I) q f x := by
     funext x
     simp only [Dq, duSec_apply, normSq0S_eq_inner,
       inner0S_differential1FormFun_pair_eq_grad_inner, normGradSqFun_def]
     rfl
-  have hHkCont : Continuous Hk := by
-    rw [hHkEq]
-    exact chartHessFrobeniusSq_continuous (I := I) k hf
   have hHqCont : Continuous Hq := by
     rw [hHqEq]
     exact chartHessFrobeniusSq_continuous (I := I) q hf
-  have hDkCont : Continuous Dk := by
-    rw [hDkEq]
-    exact normGradSqFun_continuous (I := I) k hf
   have hDqCont : Continuous Dq := by
     rw [hDqEq]
     exact normGradSqFun_continuous (I := I) q hf
-  have hlhsCont : Continuous lhs := hHkCont.add hDkCont
-  have hrhsCont : Continuous rhs :=
-    (continuous_const.mul hHqCont).add (continuous_const.mul hDqCont)
-  have hlhsInt : Integrable lhs
-      (riemannianVolumeMeasure (I := I) (M := M) q) :=
-    integrable_of_continuous_compactSpace (I := I) (M := M) q hlhsCont
   have hHqInt : Integrable Hq
       (riemannianVolumeMeasure (I := I) (M := M) q) :=
     integrable_of_continuous_compactSpace (I := I) (M := M) q hHqCont
   have hDqInt : Integrable Dq
       (riemannianVolumeMeasure (I := I) (M := M) q) :=
     integrable_of_continuous_compactSpace (I := I) (M := M) q hDqCont
-  have hrhsInt : Integrable rhs
-      (riemannianVolumeMeasure (I := I) (M := M) q) :=
-    integrable_of_continuous_compactSpace (I := I) (M := M) q hrhsCont
-  have hint :
-      (∫ x, lhs x ∂(riemannianVolumeMeasure (I := I) (M := M) q)) <=
-        ∫ x, rhs x ∂(riemannianVolumeMeasure (I := I) (M := M) q) :=
-    integral_mono_ae hlhsInt hrhsInt (Filter.Eventually.of_forall hpoint)
-  have hrhsEq :
-      (∫ x, rhs x ∂(riemannianVolumeMeasure (I := I) (M := M) q)) =
-        AH * (∫ x, Hq x ∂(riemannianVolumeMeasure (I := I) (M := M) q)) +
-          AD * (∫ x, Dq x ∂(riemannianVolumeMeasure (I := I) (M := M) q)) := by
-    rw [show rhs = fun x => AH * Hq x + AD * Dq x from rfl]
-    rw [integral_add (hHqInt.const_mul AH) (hDqInt.const_mul AD),
-      integral_const_mul, integral_const_mul]
   have hH :
       (∫ x, Hq x ∂(riemannianVolumeMeasure (I := I) (M := M) q)) <=
         CH * ‖v‖ ^ 2 := by
@@ -358,6 +298,20 @@ theorem cross_energy_le
       (∫ x, Dq x ∂(riemannianVolumeMeasure (I := I) (M := M) q)) <=
         ‖v‖ ^ 2 := by
     simpa only [Dq, f, hf] using du_energy_le (I := I) (M := M) q v hv
+  have henergy :
+      (∫ x, Hq x + Dq x ∂(riemannianVolumeMeasure (I := I) (M := M) q)) <=
+        (CH + 1) * ‖v‖ ^ 2 := by
+    rw [integral_add hHqInt hDqInt]
+    nlinarith
+  have hgen' := hgen q k hEq
+    (fun x => hR 1 le_rfl x (Set.mem_univ x)) f hf
+  have hgen'' :
+      (∫ x, (normSq0S (I := I) k x 2
+              (leviHessSec (I := I) k f hf x) +
+            normSq0S (I := I) k x 1 (duSec (I := I) f hf x))
+          ∂(riemannianVolumeMeasure (I := I) (M := M) q)) <=
+        Ceq * ((CH + 1) * ‖v‖ ^ 2) :=
+    hgen'.trans (mul_le_mul_of_nonneg_left henergy hCeq)
   calc
     (∫ x, (normSq0S (I := I) k x 2
             (leviHessSec (I := I) k
@@ -368,15 +322,12 @@ theorem cross_energy_le
               (reprScalar0 (I := I) (M := M) v hv)
               (reprScalar0_smooth (I := I) (M := M) v hv) x))
           ∂(riemannianVolumeMeasure (I := I) (M := M) q)) =
-        ∫ x, lhs x ∂(riemannianVolumeMeasure (I := I) (M := M) q) := by
+        ∫ x, (normSq0S (I := I) k x 2
+              (leviHessSec (I := I) k f hf x) +
+            normSq0S (I := I) k x 1 (duSec (I := I) f hf x))
+          ∂(riemannianVolumeMeasure (I := I) (M := M) q) := by
       rfl
-    _ <= ∫ x, rhs x ∂(riemannianVolumeMeasure (I := I) (M := M) q) := hint
-    _ = AH * (∫ x, Hq x ∂(riemannianVolumeMeasure (I := I) (M := M) q)) +
-        AD * (∫ x, Dq x ∂(riemannianVolumeMeasure (I := I) (M := M) q)) := hrhsEq
-    _ <= AH * (CH * ‖v‖ ^ 2) + AD * ‖v‖ ^ 2 :=
-      add_le_add
-        (mul_le_mul_of_nonneg_left hH hAH0)
-        (mul_le_mul_of_nonneg_left hD hAD0)
+    _ <= Ceq * ((CH + 1) * ‖v‖ ^ 2) := hgen''
     _ = C * ‖v‖ ^ 2 := by
       simp only [C]
       ring

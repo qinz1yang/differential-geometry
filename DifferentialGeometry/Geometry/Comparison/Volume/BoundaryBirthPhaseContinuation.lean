@@ -2,6 +2,7 @@ import DifferentialGeometry.Geometry.Comparison.Volume.BoundaryJointJacobiFrame
 import DifferentialGeometry.Geometry.Comparison.Volume.BoundaryOriginalPhaseMatching
 import DifferentialGeometry.Geometry.Comparison.Volume.BoundaryPhaseJacobiLinearFrame
 import DifferentialGeometry.Analysis.Calculus.Smoothness.AnisotropicJoint
+import DifferentialGeometry.Geometry.Geodesic.Flow.Phase
 
 set_option autoImplicit false
 
@@ -52,38 +53,15 @@ theorem boundaryBirth_phase_continuation (g : SmoothRiemannianMetric I M) :
   let k := boundaryInteriorAtlasMetric g
   dsimp only
   intro V ρ hρ hgeo v₀ a hva
-  let R := fun q : E × ℝ => (ρ q : M)
-  have hval := DifferentialGeometry.Manifold.contMDiff_intrinsicInterior_val I ∞
-    Analysis.inftyW_ne_zero (M := M)
-  have hR : ContMDiffOn (𝓘(ℝ, E).prod 𝓘(ℝ)) I ∞ R V :=
-    hval.comp_contMDiffOn hρ
-  have henter : ∀ q ∈ V, I.IsInteriorPoint (R q) := fun q _hq => (ρ q).property
-  have hRgeo : ∀ q ∈ V, HasGeodesicEquationAt g (fun r => R (q.1, r)) q.2 := by
-    intro q hq
-    have hslice : ContMDiffAt 𝓘(ℝ) 𝓘(ℝ, E) ∞ (fun r => ρ (q.1, r)) q.2 :=
-      (hρ.contMDiffAt (V.isOpen.mem_nhds hq)).comp q.2
-        (contMDiffAt_const.prodMk contMDiffAt_id)
-    exact (boundaryInteriorAtlas_geodesicEquation_iff g (fun r => ρ (q.1, r))
-      q.2 hslice).mp (hgeo q hq)
-  obtain ⟨σ, W₀, ε, hv₀, hε, hσ, hbase, hmatch⟩ :=
-    boundary_original_phase_flow_matches g V R hR henter hRgeo v₀ a hva
-  let W : Opens E := ⟨(W₀ : Set E) ∩ {v : E | (v, a) ∈ V},
-    W₀.isOpen.inter (V.isOpen.preimage (continuous_id.prodMk continuous_const))⟩
-  have hpoint (v : E) (hv : v ∈ W₀) (s : ℝ) (hs : s ∈ Metric.ball 0 ε) :
-      boundaryPhasePoint k σ v s = ρ (v, s + a) :=
-    Subtype.ext (hmatch v hv s hs).2
-  refine ⟨σ, W, ε, ⟨hv₀, hva⟩, hε, hσ.mono inter_subset_left, ?_, ?_, ?_⟩
-  · intro v hv
-    exact ⟨hv.2, Subtype.ext (hbase v hv.1)⟩
+  obtain ⟨σ, W, ε, hv, hε, hσ, hbase, _hvel, hmatch, _hinit⟩ :=
+    DifferentialGeometry.Geometry.Riemannian.Geodesic.exists_geodesicFlowPhase_eqOn
+      (g := k) (V := V) (ρ := ρ) hρ hgeo hva
+  refine ⟨σ, W, ε, hv, hε, hσ, hbase, ?_, ?_⟩
   · intro v hv s hs
-    refine ⟨(hmatch v hv.1 s hs).1, hpoint v hv.1 s hs, ?_⟩
-    intro w
-    have heq : (fun u => boundaryPhasePoint k σ u s) =ᶠ[𝓝 v]
-        (fun u => ρ (u, s + a)) :=
-      eventually_of_mem (W₀.isOpen.mem_nhds hv.1) (fun u hu => hpoint u hu s hs)
-    have hd := heq.mfderiv_eq (I := 𝓘(ℝ, E)) (I' := 𝓘(ℝ, E))
-    exact congrArg (fun A : E →L[ℝ] E => A w) hd
+    obtain ⟨hdom, hpoint, hjac⟩ := hmatch v hv s hs
+    exact ⟨hdom, hpoint, hjac⟩
   · intro v hv w t ht
-    exact boundaryPhaseJacobiLinear_jacobi k W₀ σ hσ v hv.1 w t ht
+    exact DifferentialGeometry.Geometry.Riemannian.Geodesic.isJacobiAt_geodesicFlowPhase
+      (g := k) (W := W) (σ := σ) hσ hv w t ht
 
 end DifferentialGeometry.Geometry.Riemannian.VolumeComparison

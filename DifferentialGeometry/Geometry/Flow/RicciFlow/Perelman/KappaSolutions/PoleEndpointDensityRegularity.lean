@@ -4,6 +4,7 @@ import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.KappaSolutions.Pole
 import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.KappaSolutions.PoleEndpointDensityWeakEquation
 import DifferentialGeometry.Geometry.Metric.SolutionBasic
 import DifferentialGeometry.Geometry.Neck.ModelWitness
+import DifferentialGeometry.Analysis.Calculus.ChartRegularity
 
 noncomputable section
 
@@ -257,25 +258,14 @@ private theorem contMDiffAt_of_contDiffOn_compact_chart
           f (q.1, (extChartAt I x).symm ((toEuclidean (E := E)).symm q.2)))
         (Ioo a c ×ˢ Ω)) :
     ContMDiffAt (𝓘(ℝ, ℝ).prod I) 𝓘(ℝ, ℝ) ∞ f (t, x) := by
-  obtain ⟨r, _, hΩ, hyΩ, hΩc, hΩt, hJ, _, _, _, _⟩ :=
-    exists_compact_euclidean_chart_ball (I := I) x
-  let y := toEuclidean (E := E) (extChartAt I x x)
-  let Ω : Set (EuclideanSpace ℝ (Fin (Module.finrank ℝ E))) := Metric.ball y r
-  let J := (extChartAt I x).symm '' ((toEuclidean (E := E)).symm '' closure Ω)
-  have hΩJ : MapsTo (extChartAt I x).symm
-      ((toEuclidean (E := E)).symm '' closure Ω) J :=
-    fun z hz => ⟨z, hz, rfl⟩
-  have hs : ContDiffOn ℝ (⊤ : ℕ∞)
-      (fun q : ℝ × EuclideanSpace ℝ (Fin (Module.finrank ℝ E)) =>
-        f (q.1, (extChartAt I x).symm ((toEuclidean (E := E)).symm q.2)))
-      (Ioo a c ×ˢ Ω) :=
-    hlocal Ω hΩ hΩc hΩt J hJ hΩJ
-  have hsAt : ContDiffAt ℝ (⊤ : ℕ∞)
-      (fun q : ℝ × EuclideanSpace ℝ (Fin (Module.finrank ℝ E)) =>
-        f (q.1, (extChartAt I x).symm ((toEuclidean (E := E)).symm q.2))) (t, y) :=
-    hs.contDiffAt ((isOpen_Ioo.prod hΩ).mem_nhds ⟨ht, hyΩ⟩)
-  exact contMDiffAt_of_contDiffAt_toEuclidean_product_chart_of_mem_source
-    (I := I) (n := ∞) (f := f) (mem_extChartAt_source x) t hsAt
+  exact DifferentialGeometry.Analysis.contMDiffAt_of_contDiffOn_compact_product_chart
+    (I := I) (f := f) (t := t) (x := x) (s := Ioo a c) isOpen_Ioo ht
+    (fun Ω hΩ hΩc hΩt =>
+      hlocal Ω hΩ hΩc hΩt
+        ((extChartAt I x).symm '' ((toEuclidean (E := E)).symm '' closure Ω))
+        ((hΩc.image (toEuclidean (E := E)).symm.continuous).image_of_continuousOn
+          ((continuousOn_extChartAt_symm x).mono hΩt))
+        (fun z hz => ⟨z, hz, rfl⟩))
 
 end DifferentialGeometry.Analysis.Sobolev.Chart
 

@@ -113,15 +113,14 @@ private theorem tensor_iterCov_normSq_contMDiffOn
   filter_upwards [self_mem_nhdsWithin, mem_nhdsWithin_of_mem_nhds hu] with q hq hqu
   exact ⟨hq.1, hqu⟩
 
-theorem exists_pos_bound_iterCov_on_compact_time
+theorem contMDiffOn_normSq_iterCov
     {D : RealTimeInterval} {g : ℝ → SmoothRiemannianMetric I M}
     (hg : MetricFamilySmoothOn (I := I) (M := M) D g)
-    {r : ℕ} (A : Tensor0SField (I := I) (M := M) ∞ r) (k : ℕ)
-    {K : Set ℝ} {L : Set M} (hK : IsCompact K) (hL : IsCompact L)
-    (hKreg : K ⊆ D.regular) :
-    ∃ C : ℝ, 0 < C ∧ ∀ t ∈ K, ∀ x ∈ L,
-      Real.sqrt (normSq0S (g t) x (r + k)
-        (iterCov (g t) r A k x)) ≤ C := by
+    {r : ℕ} (A : Tensor0SField (I := I) (M := M) ∞ r) (k : ℕ) :
+    ContMDiffOn (𝓘(ℝ, ℝ).prod I) 𝓘(ℝ) ∞
+      (fun p : ℝ × M =>
+        normSq0S (g p.1) p.2 (r + k) (iterCov (g p.1) r A k p.2))
+      (D.regular ×ˢ (univ : Set M)) := by
   have hmetric : ContMDiffOn (𝓘(ℝ, ℝ).prod I)
       (I.prod 𝓘(ℝ, E →L[ℝ] E →L[ℝ] ℝ)) ∞
       (fun p : ℝ × M => (⟨p.2, (g p.1).inner p.2⟩ :
@@ -131,7 +130,18 @@ theorem exists_pos_bound_iterCov_on_compact_time
     intro p hp
     exact (hg.metricCLMSmoothAt (D.regular_isOpen.mem_nhds hp.1)).contMDiffWithinAt
   have hgram := chartGramMatrix_joint_contMDiffOn g D.regular hmetric
-  have hn := tensor_iterCov_normSq_contMDiffOn g D.regular D.regular_isOpen.uniqueDiffOn hgram A k
+  exact tensor_iterCov_normSq_contMDiffOn g D.regular D.regular_isOpen.uniqueDiffOn hgram A k
+
+theorem exists_pos_bound_iterCov_on_compact_time
+    {D : RealTimeInterval} {g : ℝ → SmoothRiemannianMetric I M}
+    (hg : MetricFamilySmoothOn (I := I) (M := M) D g)
+    {r : ℕ} (A : Tensor0SField (I := I) (M := M) ∞ r) (k : ℕ)
+    {K : Set ℝ} {L : Set M} (hK : IsCompact K) (hL : IsCompact L)
+    (hKreg : K ⊆ D.regular) :
+    ∃ C : ℝ, 0 < C ∧ ∀ t ∈ K, ∀ x ∈ L,
+      Real.sqrt (normSq0S (g t) x (r + k)
+        (iterCov (g t) r A k x)) ≤ C := by
+  have hn := contMDiffOn_normSq_iterCov hg A k
   have hc := hn.continuousOn.sqrt.mono (prod_mono hKreg (subset_univ L))
   obtain ⟨C, hC⟩ := (hK.prod hL).exists_bound_of_continuousOn hc
   refine ⟨max 1 C, zero_lt_one.trans_le (le_max_left _ _), ?_⟩

@@ -66,87 +66,87 @@ theorem gluedObj_eq_right (hcover : U ∪ V = univ) {x : X} (hx : x ∈ V) :
       rfl
   · simp [gluedObj, hxU]
 
-def normalizeHom {a a' b b' : G} (ha : a = a') (hb : b = b') (f : a' ⟶ b') : a ⟶ b :=
+protected def normalizeHom {a a' b b' : G} (ha : a = a') (hb : b = b') (f : a' ⟶ b') : a ⟶ b :=
   eqToHom ha ≫ f ≫ eqToHom hb.symm
 
 @[simp]
 theorem normalizeHom_id {a a' : G} (ha : a = a') :
-    normalizeHom ha ha (𝟙 a') = 𝟙 a := by
+    LocalFunctorData.normalizeHom ha ha (𝟙 a') = 𝟙 a := by
   subst ha
-  simp [normalizeHom]
+  simp [LocalFunctorData.normalizeHom]
 
 theorem normalizeHom_comp {a a' b b' c c' : G}
     (ha : a = a') (hb : b = b') (hc : c = c')
     (f : a' ⟶ b') (g : b' ⟶ c') :
-    normalizeHom ha hc (f ≫ g) = normalizeHom ha hb f ≫ normalizeHom hb hc g := by
+    LocalFunctorData.normalizeHom ha hc (f ≫ g) = LocalFunctorData.normalizeHom ha hb f ≫ LocalFunctorData.normalizeHom hb hc g := by
   subst ha
   subst hb
   subst hc
-  simp [normalizeHom]
+  simp [LocalFunctorData.normalizeHom]
 
 theorem normalizeHom_heq {a a' b b' : G} (ha : a = a') (hb : b = b')
-    (f : a' ⟶ b') : normalizeHom ha hb f ≍ f :=
+    (f : a' ⟶ b') : LocalFunctorData.normalizeHom ha hb f ≍ f :=
   (CategoryTheory.conj_eqToHom_iff_heq _ _ ha hb).1 rfl
 
 theorem normalizeHom_normalizeHom {a a' a'' b b' b'' : G}
     (ha : a = a') (ha' : a' = a'') (hb : b = b') (hb' : b' = b'')
     (f : a'' ⟶ b'') :
-    normalizeHom ha hb (normalizeHom ha' hb' f) =
-      normalizeHom (ha.trans ha') (hb.trans hb') f := by
+    LocalFunctorData.normalizeHom ha hb (LocalFunctorData.normalizeHom ha' hb' f) =
+      LocalFunctorData.normalizeHom (ha.trans ha') (hb.trans hb') f := by
   subst a'
   subst a''
   subst b'
   subst b''
-  simp [normalizeHom]
+  simp [LocalFunctorData.normalizeHom]
 
 theorem normalizeHom_eq_of_heq {a a' a'' b b' b'' : G}
     (ha' : a = a') (ha'' : a = a'') (hb' : b = b') (hb'' : b = b'')
     (f : a' ⟶ b') (g : a'' ⟶ b'') (hfg : f ≍ g) :
-    normalizeHom ha' hb' f = normalizeHom ha'' hb'' g := by
+    LocalFunctorData.normalizeHom ha' hb' f = LocalFunctorData.normalizeHom ha'' hb'' g := by
   subst a'
   subst a''
   subst b'
   subst b''
   cases hfg
-  simp [normalizeHom]
+  simp [LocalFunctorData.normalizeHom]
 
 noncomputable def normalizedChain {n : ℕ} (obj localObj : Fin (n + 1) → G)
     (hObj : ∀ i, obj i = localObj i)
     (mapSucc : ∀ i : Fin n, localObj i.castSucc ⟶ localObj i.succ) :
     ComposableArrows G n :=
   ComposableArrows.mkOfObjOfMapSucc obj
-    (fun i => normalizeHom (hObj i.castSucc) (hObj i.succ) (mapSucc i))
+    (fun i => LocalFunctorData.normalizeHom (hObj i.castSucc) (hObj i.succ) (mapSucc i))
 
 noncomputable def normalizedChainOf {n : ℕ} (obj : Fin (n + 1) → G)
     (L : ComposableArrows G n) (hObj : ∀ i, obj i = L.obj i) : ComposableArrows G n :=
   ComposableArrows.mkOfObjOfMapSucc obj
-    (fun i => normalizeHom (hObj i.castSucc) (hObj i.succ) (L.map' i (i + 1)))
+    (fun i => LocalFunctorData.normalizeHom (hObj i.castSucc) (hObj i.succ) (L.map' i (i + 1)))
 
 set_option backward.isDefEq.respectTransparency false in
 theorem normalizedChainOf_hom {n : ℕ} (obj : Fin (n + 1) → G)
     (L : ComposableArrows G n) (hObj : ∀ i, obj i = L.obj i) :
     (normalizedChainOf obj L hObj).hom =
-      normalizeHom (hObj 0) (hObj (Fin.last n)) L.hom := by
+      LocalFunctorData.normalizeHom (hObj 0) (hObj (Fin.last n)) L.hom := by
   let N := normalizedChainOf obj L hObj
   let α : N ⟶ L := ComposableArrows.homMk
     (fun i => eqToHom (hObj i)) (by
       intro i hi
       dsimp only [N, normalizedChainOf]
       rw [ComposableArrows.mkOfObjOfMapSucc_map_succ _ _ i hi]
-      simp [normalizeHom])
+      simp [LocalFunctorData.normalizeHom])
   have hnat := ComposableArrows.naturality' α 0 n (Nat.zero_le n) le_rfl
   change N.hom ≫ eqToHom (hObj (Fin.last n)) = eqToHom (hObj 0) ≫ L.hom at hnat
-  change N.hom = normalizeHom (hObj 0) (hObj (Fin.last n)) L.hom
+  change N.hom = LocalFunctorData.normalizeHom (hObj 0) (hObj (Fin.last n)) L.hom
   apply (cancel_mono (eqToHom (hObj (Fin.last n)))).1
   rw [hnat]
-  simp [normalizeHom]
+  simp [LocalFunctorData.normalizeHom]
 
 set_option backward.isDefEq.respectTransparency false in
 theorem normalizedChain_hom {n : ℕ} (obj localObj : Fin (n + 1) → G)
     (hObj : ∀ i, obj i = localObj i)
     (mapSucc : ∀ i : Fin n, localObj i.castSucc ⟶ localObj i.succ) :
     (normalizedChain obj localObj hObj mapSucc).hom =
-      normalizeHom (hObj 0) (hObj (Fin.last n))
+      LocalFunctorData.normalizeHom (hObj 0) (hObj (Fin.last n))
         (ComposableArrows.mkOfObjOfMapSucc localObj mapSucc).hom := by
   let N := normalizedChain obj localObj hObj mapSucc
   let L := ComposableArrows.mkOfObjOfMapSucc localObj mapSucc
@@ -156,13 +156,13 @@ theorem normalizedChain_hom {n : ℕ} (obj localObj : Fin (n + 1) → G)
       dsimp only [N, L, normalizedChain]
       rw [ComposableArrows.mkOfObjOfMapSucc_map_succ _ _ i hi,
         ComposableArrows.mkOfObjOfMapSucc_map_succ _ _ i hi]
-      simp [normalizeHom])
+      simp [LocalFunctorData.normalizeHom])
   have hnat := ComposableArrows.naturality' α 0 n (Nat.zero_le n) le_rfl
   change N.hom ≫ eqToHom (hObj (Fin.last n)) = eqToHom (hObj 0) ≫ L.hom at hnat
-  change N.hom = normalizeHom (hObj 0) (hObj (Fin.last n)) L.hom
+  change N.hom = LocalFunctorData.normalizeHom (hObj 0) (hObj (Fin.last n)) L.hom
   apply (cancel_mono (eqToHom (hObj (Fin.last n)))).1
   rw [hnat]
-  simp [normalizeHom]
+  simp [LocalFunctorData.normalizeHom]
 
 end LocalFunctorData
 
@@ -426,7 +426,7 @@ def CoverAssignment.refine {X : Type u} [TopologicalSpace X] {x y : X}
     rw [hidx]
     exact (range_standardSubpath_refined_subset p hn hk i r).trans (σ.range_subset i)
 
-def CoverAssignment.trans {X : Type u} [TopologicalSpace X] {x y z : X}
+protected def CoverAssignment.trans {X : Type u} [TopologicalSpace X] {x y z : X}
     {p : _root_.Path x y} {q : _root_.Path y z} {U V : Set X} {n : ℕ}
     (hn : 0 < n) (σ : CoverAssignment p U V n) (τ : CoverAssignment q U V n) :
     CoverAssignment (p.trans q) U V (2 * n) where
@@ -466,7 +466,7 @@ noncomputable def leftPathMap (hcover : U ∪ V = univ) {x y : X}
     F.gluedObj hcover x ⟶ F.gluedObj hcover y :=
   let px : x ∈ U := hp ⟨0, p.source⟩
   let py : y ∈ U := hp ⟨1, p.target⟩
-  normalizeHom (F.gluedObj_eq_left hcover px) (F.gluedObj_eq_left hcover py)
+  LocalFunctorData.normalizeHom (F.gluedObj_eq_left hcover px) (F.gluedObj_eq_left hcover py)
     (F.left.map (Path.Homotopic.Quotient.mk (pathIn U p hp)))
 
 noncomputable def rightPathMap (hcover : U ∪ V = univ) {x y : X}
@@ -474,7 +474,7 @@ noncomputable def rightPathMap (hcover : U ∪ V = univ) {x y : X}
     F.gluedObj hcover x ⟶ F.gluedObj hcover y :=
   let px : x ∈ V := hp ⟨0, p.source⟩
   let py : y ∈ V := hp ⟨1, p.target⟩
-  normalizeHom (F.gluedObj_eq_right hcover px) (F.gluedObj_eq_right hcover py)
+  LocalFunctorData.normalizeHom (F.gluedObj_eq_right hcover px) (F.gluedObj_eq_right hcover py)
     (F.right.map (Path.Homotopic.Quotient.mk (pathIn V p hp)))
 
 theorem leftPathMap_refl (hcover : U ∪ V = univ) {x : X}
@@ -486,7 +486,7 @@ theorem leftPathMap_refl (hcover : U ∪ V = univ) {x : X}
     rfl
   unfold leftPathMap
   rw [hq]
-  change normalizeHom _ _ (F.left.map (𝟙 _)) = _
+  change LocalFunctorData.normalizeHom _ _ (F.left.map (𝟙 _)) = _
   rw [F.left.map_id]
   apply normalizeHom_id
 
@@ -499,7 +499,7 @@ theorem rightPathMap_refl (hcover : U ∪ V = univ) {x : X}
     rfl
   unfold rightPathMap
   rw [hq]
-  change normalizeHom _ _ (F.right.map (𝟙 _)) = _
+  change LocalFunctorData.normalizeHom _ _ (F.right.map (𝟙 _)) = _
   rw [F.right.map_id]
   apply normalizeHom_id
 
@@ -840,7 +840,7 @@ theorem assignedChain_eq (hcover : U ∪ V = univ) {x y : X}
 noncomputable def assignedEvaluation (hcover : U ∪ V = univ) {x y : X}
     (p : _root_.Path x y) {n : ℕ} (hn : 0 < n) (σ : CoverAssignment p U V n) :
     F.gluedObj hcover x ⟶ F.gluedObj hcover y :=
-  normalizeHom
+  LocalFunctorData.normalizeHom
     (by simp [assignedChain, standardTime_zero])
     (by
       change F.gluedObj hcover y = F.gluedObj hcover (p (standardTime n (Fin.last n)))
@@ -1003,11 +1003,11 @@ theorem assignedEvaluation_trans (hcover : U ∪ V = univ)
       F.gluedObj hcover ((p.trans q) (standardTime (2 * n) (Fin.last (2 * n))))
     rw [standardTime_last (Nat.mul_pos (by omega) hn), (p.trans q).target]
   have hpEval : F.assignedEvaluation hcover p hn σ =
-      normalizeHom h0 hmid (R.map' 0 n (hjn := by omega)) := by
+      LocalFunctorData.normalizeHom h0 hmid (R.map' 0 n (hjn := by omega)) := by
     unfold assignedEvaluation
     apply normalizeHom_eq_of_heq _ _ _ _ _ _ hpHom
   have hqEval : F.assignedEvaluation hcover q hn τ =
-      normalizeHom hmid h2 (R.map' n (2 * n)) := by
+      LocalFunctorData.normalizeHom hmid h2 (R.map' n (2 * n)) := by
     unfold assignedEvaluation
     apply normalizeHom_eq_of_heq _ _ _ _ _ _ hqHom
   rw [hpEval, hqEval, ← normalizeHom_comp]

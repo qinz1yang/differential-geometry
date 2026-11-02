@@ -1,6 +1,7 @@
 import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition.SphereCapBoundary
 import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition.SphereCapSmoothFold
 import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition.FibreExcisionWithBoundary
+import DifferentialGeometry.Topology.Manifold.PartialDiffeomorph.Immersion
 
 set_option autoImplicit false
 
@@ -396,7 +397,7 @@ theorem sphereCapBall_isSmoothEmbedding (i : Fin B.sphereCount) :
     have hp : p ∈ sphereCapBallCollar.{u}.source := sphereCapBallCollar.map_target ht
     have he : sphereCapBallCollar.{u} p = x := sphereCapBallCollar.right_inv ht
     rw [← he]
-    apply CircleFibration.isImmersionAtOfComplement_of_comp_partialDiffeomorph sphereCapBallCollar.{u} (B.sphereCapBall i)
+    apply DifferentialGeometry.PartialDiffeomorph.isImmersionAt_of_comp sphereCapBallCollar.{u} (B.sphereCapBall i)
       (B.sphereCapBall_smooth hA i) capHalfProductDiffeomorph
       DifferentialGeometry.Manifold.euclideanHalfSpaceProdCoordinates
       DifferentialGeometry.Manifold.euclideanHalfSpaceProdHomeomorph_model hp
@@ -446,7 +447,7 @@ theorem sphereCapCore_isSmoothEmbedding :
         change (0 : ℝ) < 1
         exact zero_lt_one
       rw [← hz]
-      apply CircleFibration.isImmersionAtOfComplement_of_comp_partialDiffeomorph (B.sphere i) B.sphereCapCore
+      apply DifferentialGeometry.PartialDiffeomorph.isImmersionAt_of_comp (B.sphere i) B.sphereCapCore
         (B.sphereCapCore_smooth hA) capHalfProductDiffeomorph
         DifferentialGeometry.Manifold.euclideanHalfSpaceProdCoordinates
         DifferentialGeometry.Manifold.euclideanHalfSpaceProdHomeomorph_model hp

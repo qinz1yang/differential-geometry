@@ -1,4 +1,5 @@
 import DifferentialGeometry.Geometry.Collapse.BoundaryCollar.CollarOverlapVertical
+import DifferentialGeometry.Topology.Connected.Separation
 
 set_option autoImplicit false
 
@@ -381,19 +382,11 @@ theorem NearlyCuspidalBoundary.overlap_cover [ConnectedSpace W.Carrier]
       hHηi hpi hpjz hpiz hp.symm q.1 (H := 97) (by norm_num) (by norm_num)
     refine ⟨q', show q'.2.val 0 < 97 by linarith, ?_⟩
     rw [hq'x, ← hq', ← cusp_eq_lift]
-  have hcl : closure (Ui ∪ Uj) ⊆ Ui ∪ Uj := by
-    rw [closure_union, closure_eq_self_union_frontier Ui, closure_eq_self_union_frontier Uj]
-    rintro x ((hx | hx) | (hx | hx))
-    · exact Or.inl hx
-    · exact Or.inr (hfi hx)
-    · exact Or.inr hx
-    · exact Or.inl (hfj hx)
-  have hclopen : IsClopen (Ui ∪ Uj) :=
-    ⟨closure_subset_iff_isClosed.mp hcl, hUio.union hUjo⟩
   have hne : (Ui ∪ Uj).Nonempty := ⟨(B.collar i).toFun pi, Or.inl ⟨pi, by
     change pi.2.val 0 < 97
     linarith, rfl⟩⟩
-  have huniv := hclopen.eq_univ hne
+  have huniv : Ui ∪ Uj = univ :=
+    DifferentialGeometry.Topology.eq_univ_of_frontier_subset hUio hUjo hfi hfj hne
   have hy : y ∈ Ui ∪ Uj := by
     rw [huniv]
     exact mem_univ y

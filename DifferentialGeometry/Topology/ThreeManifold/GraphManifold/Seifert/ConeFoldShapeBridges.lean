@@ -125,7 +125,7 @@ theorem discOne_refl_one (z : ℂ) : σ.discOne (σ.refl 1 z) = conj (σ.discOne
   σ.coneDisc_vertexOne_refl_one z
 
 theorem refl_one_im (z : ℂ) : (σ.refl 1 z).im = z.im := by
-  simp [refl]
+  simp [ConeShape.refl]
 
 theorem refl_one_mem_domOne {z : ℂ} (hz : z ∈ σ.domOne) : σ.refl 1 z ∈ σ.domOne := by
   refine ⟨by rw [refl_one_im]; exact hz.1, ?_⟩
@@ -198,9 +198,9 @@ theorem contDiffAt_bridgeZero {z : ℂ} (hz : 0 < z.im) : ContDiffAt ℝ ∞ σ.
 
 theorem bridgeZero_refl_zero (z : ℂ) : σ.bridgeZero (σ.refl 0 z) = conj (σ.bridgeZero z) := by
   have e1 : cuspZeroHeight (σ.refl 0 z) = cuspZeroHeight z := by
-    simp [cuspZeroHeight, refl, normSq_apply]
-  have e2 : (σ.refl 0 z).im = z.im := by simp [refl]
-  have e3 : (σ.refl 0 z).re = -z.re := by simp [refl]
+    simp [cuspZeroHeight, ConeShape.refl, normSq_apply]
+  have e2 : (σ.refl 0 z).im = z.im := by simp [ConeShape.refl]
+  have e3 : (σ.refl 0 z).re = -z.re := by simp [ConeShape.refl]
   rw [bridgeZero, bridgeZero, e1, e2, e3, outerBridge_neg]
 
 theorem norm_bridgeZero_sub {z : ℂ} (hz : 0 < z.im) :
@@ -304,7 +304,7 @@ theorem refl_two_eq_cusp (hθ : σ.θ₂ = 0) {z : ℂ} (hz : 0 < z.im) :
     have := congrArg Complex.im h
     simp at this
     linarith
-  simp only [refl, σ.cusp_centre hθ]
+  simp only [ConeShape.refl, σ.cusp_centre hθ]
   push_cast
   field_simp
   ring

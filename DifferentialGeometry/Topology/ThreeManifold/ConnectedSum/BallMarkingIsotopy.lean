@@ -29,14 +29,14 @@ def Isotopic : Prop :=
 
 namespace Transport
 
-theorem refl : B.Transport B :=
+protected theorem refl : B.Transport B :=
   ⟨Diffeomorph.refl (𝓡 3) M.Carrier ∞, fun _ _ _ => rfl⟩
 
 end Transport
 
 namespace Isotopic
 
-theorem refl : B.Isotopic B :=
+protected theorem refl : B.Isotopic B :=
   ⟨fun _ => Diffeomorph.refl (𝓡 3) M.Carrier ∞, contMDiff_snd, contMDiff_snd, rfl,
     fun _ _ _ => rfl⟩
 

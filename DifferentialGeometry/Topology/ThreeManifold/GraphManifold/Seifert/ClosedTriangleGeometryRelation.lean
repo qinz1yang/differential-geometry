@@ -135,7 +135,7 @@ namespace FoldRel
 
 variable {g : SmoothRiemannianMetric I X} {N : Set X} {F : X → M}
 
-theorem refl (hN : IsOpen N) {y : X} (hy : y ∈ N) : FoldRel g N F y y :=
+protected theorem refl (hN : IsOpen N) {y : X} (hy : y ∈ N) : FoldRel g N F y y :=
   ⟨Diffeomorph.refl I X ∞, Diffeomorph.pullbackMetric_refl g, rfl, N, hN, hy, subset_rfl,
     fun _ hz => hz, fun _ _ => rfl⟩
 
@@ -153,7 +153,7 @@ theorem isometry_trans {γ γ' : X ≃ₘ⟮I, I⟯ X} (hγ : Diffeomorph.pullba
     Diffeomorph.pullbackMetric g (γ.trans γ') = g := by
   rw [← Diffeomorph.pullbackMetric_trans, hγ', hγ]
 
-theorem symm {y y' : X} (h : FoldRel g N F y y') : FoldRel g N F y' y := by
+protected theorem symm {y y' : X} (h : FoldRel g N F y y') : FoldRel g N F y' y := by
   obtain ⟨γ, hγ, hyy, U, hU, hyU, hUN, hmaps, hF⟩ := h
   refine ⟨γ.symm, isometry_symm hγ, ?_, γ.symm ⁻¹' U, hU.preimage γ.symm.continuous, ?_, ?_, ?_,
     ?_⟩
@@ -171,7 +171,7 @@ theorem symm {y y' : X} (h : FoldRel g N F y y') : FoldRel g N F y' y := by
     rw [Diffeomorph.apply_symm_apply] at this
     exact this.symm
 
-theorem trans {y y' y'' : X} (h : FoldRel g N F y y') (h' : FoldRel g N F y' y'') :
+protected theorem trans {y y' y'' : X} (h : FoldRel g N F y y') (h' : FoldRel g N F y' y'') :
     FoldRel g N F y y'' := by
   obtain ⟨γ, hγ, hyy, U, hU, hyU, hUN, hmaps, hF⟩ := h
   obtain ⟨γ', hγ', hyy', U', hU', hyU', hUN', hmaps', hF'⟩ := h'
@@ -188,8 +188,8 @@ theorem trans {y y' y'' : X} (h : FoldRel g N F y y') (h' : FoldRel g N F y' y''
     change F (γ' (γ z)) = F z
     rw [hF' _ hz.2, hF _ hz.1]
 
-theorem of_eq {y y' : X} (hN : IsOpen N) (hy : y ∈ N) (h : y = y') : FoldRel g N F y y' :=
-  h ▸ refl hN hy
+protected theorem of_eq {y y' : X} (hN : IsOpen N) (hy : y ∈ N) (h : y = y') : FoldRel g N F y y' :=
+  h ▸ FoldRel.refl hN hy
 
 theorem mem_left {y y' : X} (h : FoldRel g N F y y') : y ∈ N := by
   obtain ⟨_, _, _, U, _, hyU, hUN, _⟩ := h

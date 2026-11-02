@@ -3,6 +3,8 @@ import DifferentialGeometry.Geometry.Metric.Pullback.Immersion
 import DifferentialGeometry.Geometry.MinimalSurface.Curvature.DiskTensionTrace
 import DifferentialGeometry.Geometry.Submanifold.SecondFundamentalForm.Composition
 import DifferentialGeometry.Topology.Manifold.ImmersionCriterion
+import DifferentialGeometry.Topology.Embedding.LocalDiffeomorph
+import DifferentialGeometry.Topology.Manifold.InverseFunction
 
 set_option autoImplicit false
 
@@ -271,23 +273,40 @@ private theorem exists_original_immersion_locus
         (mfderiv 𝓘(ℝ, ℂ) 𝓘(ℝ, ℂ) ψB q : ℂ →L[ℝ] ℂ) := by
     rw [hcomp]
     exact mfderiv_comp q (hUB.mdifferentiable (by simp) _) (hψB.mdifferentiable (by simp) _)
+  have hFsm : ContMDiff 𝓘(ℝ, ℂ) 𝓘(ℝ, E) ∞ (fun q : N => F q) := by
+    rw [hcomp]
+    exact hUB.comp hψB
   have hirank (q : N) : Function.Injective
       (mfderiv 𝓘(ℝ, ℂ) 𝓘(ℝ, E) UB (ψB q) : ℂ →L[ℝ] E) := by
-    let D : ℂ →L[ℝ] ℂ := mfderiv 𝓘(ℝ, ℂ) 𝓘(ℝ, ℂ) ψB q
-    have hD : Function.Surjective D := by
-      change Function.Surjective (mfderiv 𝓘(ℝ, ℂ) 𝓘(ℝ, ℂ) ψB q : ℂ →L[ℝ] ℂ)
-      rw [hdψ]
-      exact hsurj q
-    intro v w hvw
-    obtain ⟨a, ha⟩ := hD v
-    obtain ⟨b, hb⟩ := hD w
-    have hab : a = b := hiF q (by
-      rw [hdf]
-      change (mfderiv 𝓘(ℝ, ℂ) 𝓘(ℝ, E) UB (ψB q) : ℂ →L[ℝ] E) (D a) =
-        (mfderiv 𝓘(ℝ, ℂ) 𝓘(ℝ, E) UB (ψB q) : ℂ →L[ℝ] E) (D b)
-      rw [ha, hb]
-      exact hvw)
-    exact ha.symm.trans ((congrArg D hab).trans hb)
+    have hψInv (y : N) : (mfderiv 𝓘(ℝ, ℂ) 𝓘(ℝ, ℂ) ψB y).IsInvertible := by
+      let D : ℂ →L[ℝ] ℂ := mfderiv 𝓘(ℝ, ℂ) 𝓘(ℝ, ℂ) ψB y
+      have hD : Function.Surjective D := by
+        change Function.Surjective (mfderiv 𝓘(ℝ, ℂ) 𝓘(ℝ, ℂ) ψB y : ℂ →L[ℝ] ℂ)
+        rw [hdψ]
+        exact hsurj y
+      have hDinj : Function.Injective D :=
+        (LinearMap.injective_iff_surjective_of_finrank_eq_finrank (by rfl)).mpr hD
+      have hker : D.ker = ⊥ := LinearMap.ker_eq_bot.mpr hDinj
+      have hrange : D.range = ⊤ := LinearMap.range_eq_top.mpr hD
+      let A : ℂ ≃L[ℝ] ℂ := ContinuousLinearEquiv.ofBijective D hker hrange
+      exact ⟨A, rfl⟩
+    have hloc : IsLocalDiffeomorphAt 𝓘(ℝ, ℂ) 𝓘(ℝ, ℂ) ∞ ψB q := by
+      obtain ⟨Φ, hxΦ, -, hEqΦ⟩ :=
+        DifferentialGeometry.Coordinates.exists_partialDiffeomorph_of_contMDiffOn_infty
+          (I := 𝓘(ℝ, ℂ)) (J := 𝓘(ℝ, ℂ)) (f := ψB) (U := univ)
+          isOpen_univ (mem_univ q) hψB.contMDiffOn (fun y _ => by
+            have hmdiff : MDifferentiableAt 𝓘(ℝ, ℂ) 𝓘(ℝ, ℂ) ψB y :=
+              hψB.mdifferentiableAt (by simp)
+            rw [← fderivWithin_univ, ← (𝓘(ℝ, ℂ)).range_eq_univ,
+              ← hmdiff.mfderiv_abuse]
+            exact hψInv y)
+      exact ⟨Φ, hxΦ, hEqΦ⟩
+    have himmF : IsImmersionAt 𝓘(ℝ, ℂ) 𝓘(ℝ, E) ∞ (fun q : N => F q) q :=
+      DifferentialGeometry.Topology.Manifold.isImmersionAt_of_injective_mfderiv
+        (by simp) hFsm q (hiF q)
+    have himm : IsImmersionAt 𝓘(ℝ, ℂ) 𝓘(ℝ, E) ∞ (UB ∘ ψB) q := by
+      simpa only [hcomp] using himmF
+    exact (IsImmersionAt.of_comp_isLocalDiffeomorphAt hloc himm).mfderiv_injective (by simp)
   let A : Set B := {p | _root_.Manifold.IsImmersionAt 𝓘(ℝ, ℂ) 𝓘(ℝ, E) ∞ UB p}
   have hA : IsOpen A := IsOpen.isImmersionAt
   let P : TopologicalSpace.Opens ℂ :=

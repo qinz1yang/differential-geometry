@@ -1,5 +1,6 @@
 import DifferentialGeometry.Geometry.Curvature.CurvatureOperator.Identities.ContractedBianchi
 import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.StandardSolution.RicciFamilyRegularity
+import DifferentialGeometry.Analysis.Matrix.ContDiff
 
 set_option autoImplicit false
 noncomputable section
@@ -15,13 +16,7 @@ private theorem matrixDet_contDiffOn
     (A : V → Matrix ι ι ℝ) (K : Set V)
     (hA : ∀ i j, ContDiffOn ℝ ∞ (fun p => A p i j) K) :
     ContDiffOn ℝ ∞ (fun p => (A p).det) K := by
-  have he : (fun p => (A p).det) =
-      (fun p => ∑ σ : Equiv.Perm ι, (Equiv.Perm.sign σ : ℝ) * ∏ i, A p (σ i) i) := by
-    funext p
-    simp only [Matrix.det_apply, Units.smul_def, zsmul_eq_mul]
-  rw [he]
-  exact ContDiffOn.sum fun σ _ => contDiffOn_const.mul
-    (contDiffOn_prod fun i _ => hA (σ i) i)
+  exact DifferentialGeometry.Analysis.contDiffOn_matrix_det hA
 
 private theorem matrixInverseEntry_contDiffOn
     {V : Type*} [NormedAddCommGroup V] [NormedSpace ℝ V]
@@ -30,24 +25,9 @@ private theorem matrixInverseEntry_contDiffOn
     (hA : ∀ i j, ContDiffOn ℝ ∞ (fun p => A p i j) K)
     (hdet : ∀ p ∈ K, (A p).det ≠ 0) (i j : ι) :
     ContDiffOn ℝ ∞ (fun p => (A p)⁻¹ i j) K := by
-  have hadj : ContDiffOn ℝ ∞ (fun p => (A p).adjugate i j) K := by
-    have he : (fun p => (A p).adjugate i j) =
-        fun p => ((A p).updateRow j (Pi.single i (1 : ℝ))).det := by
-      funext p
-      exact Matrix.adjugate_apply _ _ _
-    rw [he]
-    apply matrixDet_contDiffOn
-    intro a b
-    by_cases hab : a = j
-    · subst a
-      simpa only [Matrix.updateRow_self] using
-        (contDiffOn_const (c := (Pi.single (M := fun _ : ι => ℝ) i (1 : ℝ)) b) (s := K))
-    · simpa only [Matrix.updateRow_ne hab] using hA a b
-  have hs := ((matrixDet_contDiffOn A K hA).inv hdet).mul hadj
-  apply hs.congr
-  intro p _
-  simp only [Matrix.inv_def, Matrix.smul_apply, Ring.inverse_eq_inv, smul_eq_mul]
-  rfl
+  have hfull := DifferentialGeometry.Analysis.contDiffOn_matrix_inv_of_det_ne_zero
+    (n := ι) (X := V) (A := A) (s := K) hA hdet
+  exact (contDiffOn_pi.mp (contDiffOn_pi.mp hfull i) j)
 
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimensional ℝ E]
 
@@ -57,17 +37,23 @@ theorem cartesianInverseMetric_contDiffOn
     (i j : Fin (Module.finrank ℝ E)) :
     ContDiffOn ℝ ∞ (fun p : ℝ × E => chartInvGramMatrix (g p.1) p.2 p.2 i j)
       (K ×ˢ (univ : Set E)) := by
-  apply matrixInverseEntry_contDiffOn
-  · intro a b
+  let A : ℝ × E → Matrix (Fin (Module.finrank ℝ E)) (Fin (Module.finrank ℝ E)) ℝ :=
+    fun p => DifferentialGeometry.Tensor.Coordinates.chartGramMatrix (I := 𝓘(ℝ, E)) (g p.1) p.2 p.2
+  have hA : ∀ a b, ContDiffOn ℝ ∞ (fun p => A p a b) (K ×ˢ (univ : Set E)) := by
+    intro a b
     have hpair := (hg.clm_apply (contDiffOn_const (c := DifferentialGeometry.Tensor.Coordinates.chartModelBasis E a))).clm_apply
       (contDiffOn_const (c := DifferentialGeometry.Tensor.Coordinates.chartModelBasis E b))
     apply hpair.congr
     intro p _
-    simp only [DifferentialGeometry.Tensor.Coordinates.chartGramMatrix_apply, DifferentialGeometry.Tensor.Coordinates.chartBasisVecFiber, TangentBundle.symmL_model_space]
+    simp only [A, DifferentialGeometry.Tensor.Coordinates.chartGramMatrix_apply, DifferentialGeometry.Tensor.Coordinates.chartBasisVecFiber, TangentBundle.symmL_model_space]
     rfl
-  · intro p _
+  have hdet : ∀ p ∈ K ×ˢ (univ : Set E), (A p).det ≠ 0 := by
+    intro p _
     exact ne_of_gt (DifferentialGeometry.Tensor.Coordinates.chartGramMatrix_det_pos (g p.1) p.2
       (FiberBundle.mem_baseSet_trivializationAt' p.2))
+  have hfull := DifferentialGeometry.Analysis.contDiffOn_matrix_inv_of_det_ne_zero hA hdet
+  change ContDiffOn ℝ ∞ (fun p : ℝ × E => (A p)⁻¹ i j) (K ×ˢ (univ : Set E))
+  exact (contDiffOn_pi.mp (contDiffOn_pi.mp hfull i) j)
 
 theorem scalarFamily_contDiffOn
     (g : ℝ → SmoothRiemannianMetric 𝓘(ℝ, E) E) (K : Set ℝ)

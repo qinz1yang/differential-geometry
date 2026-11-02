@@ -1,4 +1,5 @@
 import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.TorusMappingClass
+import DifferentialGeometry.Analysis.Calculus.Deriv.LocalSign
 
 set_option autoImplicit false
 
@@ -17,37 +18,16 @@ section Deriv
 variable {h : ℝ → ℝ} {d t : ℝ}
 
 theorem eventually_lt_right_of_hasDerivAt_pos (hd : HasDerivAt h d t) (hpos : 0 < d) :
-    ∀ᶠ u in 𝓝[>] t, h t < h u := by
-  have hs : Tendsto (slope h t) (𝓝[>] t) (𝓝 d) :=
-    (hasDerivAt_iff_tendsto_slope.mp hd).mono_left
-      (nhdsWithin_mono _ fun u hu => ne_of_gt hu)
-  filter_upwards [hs.eventually (lt_mem_nhds hpos), self_mem_nhdsWithin] with u hu hut
-  rw [slope_def_field] at hu
-  have hut' : 0 < u - t := sub_pos.mpr hut
-  have := (div_pos_iff.mp hu).resolve_right fun h' => absurd h'.2 (not_lt.mpr hut'.le)
-  linarith [this.1]
+    ∀ᶠ u in 𝓝[>] t, h t < h u :=
+  hd.eventually_lt_right_of_pos hpos
 
 theorem eventually_lt_left_of_hasDerivAt_pos (hd : HasDerivAt h d t) (hpos : 0 < d) :
-    ∀ᶠ u in 𝓝[<] t, h u < h t := by
-  have hs : Tendsto (slope h t) (𝓝[<] t) (𝓝 d) :=
-    (hasDerivAt_iff_tendsto_slope.mp hd).mono_left
-      (nhdsWithin_mono _ fun u hu => ne_of_lt hu)
-  filter_upwards [hs.eventually (lt_mem_nhds hpos), self_mem_nhdsWithin] with u hu hut
-  rw [slope_def_field] at hu
-  have hut' : u - t < 0 := sub_neg.mpr hut
-  have := (div_pos_iff.mp hu).resolve_left fun h' => absurd h'.2 (not_lt.mpr hut'.le)
-  linarith [this.1]
+    ∀ᶠ u in 𝓝[<] t, h u < h t :=
+  hd.eventually_lt_left_of_pos hpos
 
 theorem exists_lt_of_hasDerivAt_ne (hd : HasDerivAt h d t) (hne : d ≠ 0) {δ : ℝ}
-    (hδ : 0 < δ) : ∃ u ∈ Ioo (t - δ) (t + δ), h t < h u := by
-  rcases lt_or_gt_of_ne hne with hneg | hpos
-  · have hd' : HasDerivAt (fun u => -h u) (-d) t := hd.neg
-    obtain ⟨u, hu, hu'⟩ := ((eventually_lt_left_of_hasDerivAt_pos hd' (by linarith)).and
-      (Ioo_mem_nhdsLT (show t - δ < t by linarith))).exists
-    exact ⟨u, ⟨hu'.1, by linarith [hu'.2]⟩, by linarith⟩
-  · obtain ⟨u, hu, hu'⟩ := ((eventually_lt_right_of_hasDerivAt_pos hd hpos).and
-      (Ioo_mem_nhdsGT (show t < t + δ by linarith))).exists
-    exact ⟨u, ⟨by linarith [hu'.1], hu'.2⟩, hu⟩
+    (hδ : 0 < δ) : ∃ u ∈ Ioo (t - δ) (t + δ), h t < h u :=
+  hd.exists_lt_of_ne hne hδ
 
 theorem exists_Ioo_of_eventually_nhdsLT {P : ℝ → Prop} (hP : ∀ᶠ u in 𝓝[<] t, P u) :
     ∃ δ > 0, ∀ u ∈ Ioo (t - δ) t, P u := by
@@ -71,20 +51,17 @@ theorem hasDerivAt_snd_comp {γ : ℝ → ℝ × ℝ} {γ' : ℝ × ℝ} {t : �
 
 theorem fderiv_injective_of_diffeomorph (Φ : (ℝ × ℝ) ≃ₘ[ℝ] (ℝ × ℝ)) (p : ℝ × ℝ) :
     Function.Injective (fderiv ℝ Φ p) := by
-  have h1 : ContDiff ℝ ∞ Φ := contMDiff_iff_contDiff.mp Φ.contMDiff
-  have h2 : ContDiff ℝ ∞ Φ.symm := contMDiff_iff_contDiff.mp Φ.symm.contMDiff
-  have hd1 := (h1.differentiable (by simp) p).hasFDerivAt
-  have hd2 := (h2.differentiable (by simp) (Φ p)).hasFDerivAt
-  have hcomp := hd2.comp p hd1
-  have hid : (⇑Φ.symm ∘ ⇑Φ) = id := funext fun x => Φ.symm_apply_apply x
-  rw [hid] at hcomp
-  have huniq := hcomp.unique (hasFDerivAt_id p)
+  have h : (mfderiv 𝓘(ℝ, ℝ × ℝ) 𝓘(ℝ, ℝ × ℝ) Φ p).IsInvertible :=
+    Φ.isInvertible_mfderiv (n := ∞) (by simp)
   intro u v huv
-  have := DFunLike.congr_fun huniq u
-  have := DFunLike.congr_fun huniq v
-  simp only [ContinuousLinearMap.comp_apply, ContinuousLinearMap.id_apply] at *
-  rw [← this, ← huv]
-  exact (DFunLike.congr_fun huniq u).symm
+  have h' : (mfderiv 𝓘(ℝ, ℝ × ℝ) 𝓘(ℝ, ℝ × ℝ) Φ p)
+        ((NormedSpace.fromTangentSpace (𝕜 := ℝ) p).symm u) =
+      (mfderiv 𝓘(ℝ, ℝ × ℝ) 𝓘(ℝ, ℝ × ℝ) Φ p)
+        ((NormedSpace.fromTangentSpace (𝕜 := ℝ) p).symm v) := by
+    rw [mfderiv_eq_fderiv (𝕜 := ℝ) (f := Φ) (x := p)]
+    change (fderiv ℝ Φ p) u = (fderiv ℝ Φ p) v
+    exact huv
+  exact h.injective h'
 
 theorem hasDerivAt_diffeomorph_horizontal (Φ : (ℝ × ℝ) ≃ₘ[ℝ] (ℝ × ℝ)) (y t : ℝ) :
     HasDerivAt (fun u => Φ (u, y)) (fderiv ℝ Φ (t, y) (1, 0)) t := by

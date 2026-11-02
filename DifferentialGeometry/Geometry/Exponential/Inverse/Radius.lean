@@ -422,59 +422,6 @@ theorem inv_exp_mfderiv
   simpa only [expf, invf, uE, wE, wT,
     tangentSpaceModelContinuousLinearEquiv_symm_apply] using hE
 
-theorem branchRadius_infAt
-    {g : SmoothRiemannianMetric I M}
-    {hEnorm : IsMetricNorm (I := I) (M := M) g}
-    {p : M}
-    (B : ExponentialInverseBranch (I := I) g hEnorm p)
-    {u : TangentSpace I p}
-    (hu : tangentSpaceModelContinuousLinearEquiv (I := I) p u ∈ B.hom.source)
-    (hu_pos : 0 < g.inner p u u) :
-    ContMDiffAt I 𝓘(Real, Real) ∞
-      (branchRadius (I := I) g B)
-      (expMapIntrinsic (I := I) g hEnorm p u) := by
-  let q : M := expMapIntrinsic (I := I) g hEnorm p u
-  let invf : M → E := B.inv
-  let U : Set M := B.dom
-  have hUopen : IsOpen U := B.hom.open_target
-  have hqU : q ∈ U := by
-    rw [show q = B.hom (tangentSpaceModelContinuousLinearEquiv (I := I) p u) from
-      B.hom_eq hu]
-    exact B.hom.map_source hu
-  have hinv : ContMDiffAt I 𝓘(Real, E) ∞ invf q := by
-    have hinf : ContMDiffOn I 𝓘(Real, E) ∞ invf U := by
-      simpa only [invf, U] using B.inv_contMDiffOn
-    exact hinf.contMDiffAt (hUopen.mem_nhds hqU)
-  have hinv_eq :
-      B.inv q = tangentSpaceModelContinuousLinearEquiv (I := I) p u := by
-    simpa only [q, ContinuousLinearEquiv.symm_apply_apply] using B.left_inv hu
-  let gp : E →L[Real] E →L[Real] Real := modelMetricInner (I := I) g p
-  have hinner : ContMDiffAt I 𝓘(Real, Real) ∞
-      (fun z : M => modelMetricInner (I := I) g p (invf z) (invf z)) q := by
-    have hg : ContMDiffAt I
-        𝓘(Real, E →L[Real] E →L[Real] Real) ∞
-        (fun _ : M => gp) q :=
-      contMDiffAt_const
-    have hinner' := (hg.clm_apply hinv).clm_apply hinv
-    refine hinner'.congr_of_eventuallyEq ?_
-    exact Filter.Eventually.of_forall fun _ => rfl
-  have hinner_ne :
-      modelMetricInner (I := I) g p (invf q) (invf q) ≠ 0 := by
-    rw [show invf q = tangentSpaceModelContinuousLinearEquiv (I := I) p u from hinv_eq,
-      modelMetricInner_apply, ContinuousLinearEquiv.symm_apply_apply]
-    exact hu_pos.ne'
-  have hsqrt : ContMDiffAt I 𝓘(Real, Real) ∞
-      (fun z : M => Real.sqrt
-        (modelMetricInner (I := I) g p (invf z) (invf z))) q := by
-    exact ((Real.contDiffAt_sqrt hinner_ne).contMDiffAt).comp q hinner
-  have heq :
-      branchRadius (I := I) g B =ᶠ[𝓝 q]
-        (fun z : M => Real.sqrt
-          (modelMetricInner (I := I) g p (invf z) (invf z))) := by
-    filter_upwards [hUopen.mem_nhds hqU] with z hz
-    simp only [branchRadius, invf]
-  simpa only [q] using hsqrt.congr_of_eventuallyEq heq
-
 theorem branchRadius_open
     {g : SmoothRiemannianMetric I M}
     {hEnorm : IsMetricNorm (I := I) (M := M) g}
@@ -615,7 +562,7 @@ theorem grad_branchEnergy
       hrightT
   exact hgauss.symm.trans hpair
 
-theorem branchRadius_diff
+theorem branchRadius_gradient_eq_radialVelocity
     {g : SmoothRiemannianMetric I M}
     {hEnorm : IsMetricNorm (I := I) (M := M) g}
     {p : M}
@@ -623,32 +570,112 @@ theorem branchRadius_diff
     {u : TangentSpace I p}
     (hu : tangentSpaceModelContinuousLinearEquiv (I := I) p u ∈ B.hom.source)
     (hu_pos : 0 < g.inner p u u) :
-    MDifferentiableAt I 𝓘(Real, Real)
+    ContMDiffAt I 𝓘(Real, Real) ∞
+        (branchRadius (I := I) g B)
+        (expMapIntrinsic (I := I) g hEnorm p u) ∧
+      gradientFun (I := I) g
+          (branchRadius (I := I) g B)
+          (expMapIntrinsic (I := I) g hEnorm p u) =
+        (Real.sqrt (g.inner p u u))⁻¹ •
+          (intrinsicVelocityLift (I := I) g hEnorm p u 1).snd := by
+  constructor
+  · let q : M := expMapIntrinsic (I := I) g hEnorm p u
+    let invf : M → E := B.inv
+    let U : Set M := B.dom
+    have hUopen : IsOpen U := B.hom.open_target
+    have hqU : q ∈ U := by
+      rw [show q = B.hom (tangentSpaceModelContinuousLinearEquiv (I := I) p u) from
+        B.hom_eq hu]
+      exact B.hom.map_source hu
+    have hinv : ContMDiffAt I 𝓘(Real, E) ∞ invf q := by
+      have hinf : ContMDiffOn I 𝓘(Real, E) ∞ invf U := by
+        simpa only [invf, U] using B.inv_contMDiffOn
+      exact hinf.contMDiffAt (hUopen.mem_nhds hqU)
+    have hinv_eq :
+        B.inv q = tangentSpaceModelContinuousLinearEquiv (I := I) p u := by
+      simpa only [q, ContinuousLinearEquiv.symm_apply_apply] using B.left_inv hu
+    let gp : E →L[Real] E →L[Real] Real := modelMetricInner (I := I) g p
+    have hinner : ContMDiffAt I 𝓘(Real, Real) ∞
+        (fun z : M => modelMetricInner (I := I) g p (invf z) (invf z)) q := by
+      have hg : ContMDiffAt I
+          𝓘(Real, E →L[Real] E →L[Real] Real) ∞
+          (fun _ : M => gp) q :=
+        contMDiffAt_const
+      have hinner' := (hg.clm_apply hinv).clm_apply hinv
+      refine hinner'.congr_of_eventuallyEq ?_
+      exact Filter.Eventually.of_forall fun _ => rfl
+    have hinner_ne :
+        modelMetricInner (I := I) g p (invf q) (invf q) ≠ 0 := by
+      rw [show invf q = tangentSpaceModelContinuousLinearEquiv (I := I) p u from hinv_eq,
+        modelMetricInner_apply, ContinuousLinearEquiv.symm_apply_apply]
+      exact hu_pos.ne'
+    have hsqrt : ContMDiffAt I 𝓘(Real, Real) ∞
+        (fun z : M => Real.sqrt
+          (modelMetricInner (I := I) g p (invf z) (invf z))) q := by
+      exact ((Real.contDiffAt_sqrt hinner_ne).contMDiffAt).comp q hinner
+    have heq :
+        branchRadius (I := I) g B =ᶠ[𝓝 q]
+          (fun z : M => Real.sqrt
+            (modelMetricInner (I := I) g p (invf z) (invf z))) := by
+      filter_upwards [hUopen.mem_nhds hqU] with z hz
+      simp only [branchRadius, invf]
+    simpa only [q] using hsqrt.congr_of_eventuallyEq heq
+  · let q : M := expMapIntrinsic (I := I) g hEnorm p u
+    let e : M → Real := branchEnergy (I := I) g B
+    let e2 : M → Real := (2 : Real) • e
+    have hq : q ∈ B.dom := by
+      rw [show q = B.hom (tangentSpaceModelContinuousLinearEquiv (I := I) p u) from
+        B.hom_eq hu]
+      exact B.hom.map_source hu
+    have he_diff : MDifferentiableAt I 𝓘(Real, Real) e q := by
+      exact (branchEnergy_deriv (I := I) B hq).mdifferentiableAt
+    have he2_diff : MDifferentiableAt I 𝓘(Real, Real) e2 q := by
+      exact he_diff.const_smul 2
+    have he2_val : e2 q = g.inner p u u := by
+      simp only [e2, e, Pi.smul_apply, smul_eq_mul, q,
+        branchEnergy_exp (I := I) B hu]
+      ring
+    have hsqrt_diff : DifferentiableAt Real Real.sqrt (e2 q) := by
+      rw [he2_val]
+      exact (Real.hasDerivAt_sqrt hu_pos.ne').differentiableAt
+    rw [branchRadius_eq (I := I) g B]
+    change gradientFun (I := I) g
+        (fun z : M => Real.sqrt (e2 z)) q =
+      (Real.sqrt (g.inner p u u))⁻¹ •
+        (intrinsicVelocityLift (I := I) g hEnorm p u 1).snd
+    rw [gradientFun_comp (I := I) g hsqrt_diff he2_diff,
+      gradientFun_const_smul (I := I) g 2 he_diff,
+      show gradientFun (I := I) g e q =
+          (intrinsicVelocityLift (I := I) g hEnorm p u 1).snd by
+        simpa only [e, q] using grad_branchEnergy (I := I) B hu,
+      he2_val,
+      (Real.hasDerivAt_sqrt hu_pos.ne').deriv]
+    have hsqrt_ne : Real.sqrt (g.inner p u u) ≠ 0 :=
+      Real.sqrt_ne_zero'.mpr hu_pos
+    have hcoeff :
+        (1 / (2 * Real.sqrt (g.inner p u u))) * 2 =
+          (Real.sqrt (g.inner p u u))⁻¹ := by
+      field_simp
+    exact (smul_smul
+      (1 / (2 * Real.sqrt (g.inner p u u))) 2
+      (intrinsicVelocityLift (I := I) g hEnorm p u 1).snd).trans
+        (congrArg
+          (fun c : Real =>
+            c • (intrinsicVelocityLift (I := I) g hEnorm p u 1).snd)
+          hcoeff)
+
+theorem branchRadius_infAt
+    {g : SmoothRiemannianMetric I M}
+    {hEnorm : IsMetricNorm (I := I) (M := M) g}
+    {p : M}
+    (B : ExponentialInverseBranch (I := I) g hEnorm p)
+    {u : TangentSpace I p}
+    (hu : tangentSpaceModelContinuousLinearEquiv (I := I) p u ∈ B.hom.source)
+    (hu_pos : 0 < g.inner p u u) :
+    ContMDiffAt I 𝓘(Real, Real) ∞
       (branchRadius (I := I) g B)
-      (expMapIntrinsic (I := I) g hEnorm p u) := by
-  let q : M := expMapIntrinsic (I := I) g hEnorm p u
-  let e : M → Real := branchEnergy (I := I) g B
-  let e2 : M → Real := (2 : Real) • e
-  have hq : q ∈ B.dom := by
-    rw [show q = B.hom (tangentSpaceModelContinuousLinearEquiv (I := I) p u) from
-      B.hom_eq hu]
-    exact B.hom.map_source hu
-  have he_diff : MDifferentiableAt I 𝓘(Real, Real) e q :=
-    (branchEnergy_deriv (I := I) B hq).mdifferentiableAt
-  have he2_diff : MDifferentiableAt I 𝓘(Real, Real) e2 q :=
-    he_diff.const_smul 2
-  have he2_val : e2 q = g.inner p u u := by
-    simp only [e2, e, Pi.smul_apply, smul_eq_mul, q,
-      branchEnergy_exp (I := I) B hu]
-    ring
-  have hsqrt : DifferentiableAt Real Real.sqrt (e2 q) := by
-    rw [he2_val]
-    exact (Real.hasDerivAt_sqrt hu_pos.ne').differentiableAt
-  rw [branchRadius_eq (I := I) g B]
-  change MDifferentiableAt I 𝓘(Real, Real) (fun z : M => Real.sqrt (e2 z)) q
-  exact
-    (hsqrt.hasFDerivAt.hasMFDerivAt.comp q
-      he2_diff.hasMFDerivAt).mdifferentiableAt
+      (expMapIntrinsic (I := I) g hEnorm p u) :=
+  (branchRadius_gradient_eq_radialVelocity B hu hu_pos).1
 
 theorem grad_branchRadius
     {g : SmoothRiemannianMetric I M}
@@ -662,50 +689,21 @@ theorem grad_branchRadius
         (branchRadius (I := I) g B)
         (expMapIntrinsic (I := I) g hEnorm p u) =
       (Real.sqrt (g.inner p u u))⁻¹ •
-        (intrinsicVelocityLift (I := I) g hEnorm p u 1).snd := by
-  let q : M := expMapIntrinsic (I := I) g hEnorm p u
-  let e : M → Real := branchEnergy (I := I) g B
-  let e2 : M → Real := (2 : Real) • e
-  have hq : q ∈ B.dom := by
-    rw [show q = B.hom (tangentSpaceModelContinuousLinearEquiv (I := I) p u) from
-      B.hom_eq hu]
-    exact B.hom.map_source hu
-  have he_diff : MDifferentiableAt I 𝓘(Real, Real) e q := by
-    exact (branchEnergy_deriv (I := I) B hq).mdifferentiableAt
-  have he2_diff : MDifferentiableAt I 𝓘(Real, Real) e2 q := by
-    exact he_diff.const_smul 2
-  have he2_val : e2 q = g.inner p u u := by
-    simp only [e2, e, Pi.smul_apply, smul_eq_mul, q,
-      branchEnergy_exp (I := I) B hu]
-    ring
-  have hsqrt_diff : DifferentiableAt Real Real.sqrt (e2 q) := by
-    rw [he2_val]
-    exact (Real.hasDerivAt_sqrt hu_pos.ne').differentiableAt
-  rw [branchRadius_eq (I := I) g B]
-  change gradientFun (I := I) g
-      (fun z : M => Real.sqrt (e2 z)) q =
-    (Real.sqrt (g.inner p u u))⁻¹ •
-      (intrinsicVelocityLift (I := I) g hEnorm p u 1).snd
-  rw [gradientFun_comp (I := I) g hsqrt_diff he2_diff,
-    gradientFun_const_smul (I := I) g 2 he_diff,
-    show gradientFun (I := I) g e q =
-        (intrinsicVelocityLift (I := I) g hEnorm p u 1).snd by
-      simpa only [e, q] using grad_branchEnergy (I := I) B hu,
-    he2_val,
-    (Real.hasDerivAt_sqrt hu_pos.ne').deriv]
-  have hsqrt_ne : Real.sqrt (g.inner p u u) ≠ 0 :=
-    Real.sqrt_ne_zero'.mpr hu_pos
-  have hcoeff :
-      (1 / (2 * Real.sqrt (g.inner p u u))) * 2 =
-        (Real.sqrt (g.inner p u u))⁻¹ := by
-    field_simp
-  exact (smul_smul
-    (1 / (2 * Real.sqrt (g.inner p u u))) 2
-    (intrinsicVelocityLift (I := I) g hEnorm p u 1).snd).trans
-      (congrArg
-        (fun c : Real =>
-          c • (intrinsicVelocityLift (I := I) g hEnorm p u 1).snd)
-        hcoeff)
+        (intrinsicVelocityLift (I := I) g hEnorm p u 1).snd :=
+  (branchRadius_gradient_eq_radialVelocity B hu hu_pos).2
+
+theorem branchRadius_diff
+    {g : SmoothRiemannianMetric I M}
+    {hEnorm : IsMetricNorm (I := I) (M := M) g}
+    {p : M}
+    (B : ExponentialInverseBranch (I := I) g hEnorm p)
+    {u : TangentSpace I p}
+    (hu : tangentSpaceModelContinuousLinearEquiv (I := I) p u ∈ B.hom.source)
+    (hu_pos : 0 < g.inner p u u) :
+    MDifferentiableAt I 𝓘(Real, Real)
+      (branchRadius (I := I) g B)
+      (expMapIntrinsic (I := I) g hEnorm p u) :=
+  (branchRadius_gradient_eq_radialVelocity B hu hu_pos).1.mdifferentiableAt (by decide)
 
 end Exponential
 end Riemannian

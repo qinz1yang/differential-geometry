@@ -8,7 +8,7 @@ import DifferentialGeometry.Analysis.Sobolev.Embedding.Tensor.Cm
 namespace DifferentialGeometry.Analysis.Parabolic
 
 open Bundle
-open scoped Manifold ContDiff
+open scoped _root_.Manifold ContDiff
 open DifferentialGeometry.Integral.Measure
 open DifferentialGeometry.Analysis.Parabolic.TimeSobolev
 

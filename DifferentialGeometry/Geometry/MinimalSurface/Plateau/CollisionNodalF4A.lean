@@ -1,6 +1,7 @@
 import DifferentialGeometry.Analysis.Elliptic.HarmonicMap.AnalyticRegularityF3C
 import DifferentialGeometry.Geometry.MinimalSurface.Plateau.CollisionNodalF4AModel
 import DifferentialGeometry.Geometry.MinimalSurface.Plateau.Embeddedness.SheetCoincidenceDiskR3B
+import DifferentialGeometry.Geometry.MinimalSurface.Plateau.Collision.Nodal
 
 set_option autoImplicit false
 
@@ -20,167 +21,10 @@ section Pred
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
 variable {M : Type u} [TopologicalSpace M] [ChartedSpace E M]
 
-def IsCollisionNodalSm (F : ℂ → M) (z w : ℂ) : Prop :=
-  ∃ (ρ : ℝ) (k : ℕ) (Γ : Fin (2 * k) → ℝ → ℂ) (v : Fin (2 * k) → ℂ), 0 < ρ ∧ 1 ≤ k ∧
-    Disjoint (Metric.ball z ρ) (Metric.ball w ρ) ∧
-    Metric.ball z ρ ⊆ Metric.ball 0 1 ∧ Metric.ball w ρ ⊆ Metric.ball 0 1 ∧
-    InjOn F (Metric.ball z ρ) ∧ InjOn F (Metric.ball w ρ) ∧
-    (∀ m, Γ m 0 = z ∧ ContDiffOn ℝ 1 (Γ m) (Icc 0 ρ) ∧ InjOn (Γ m) (Icc 0 ρ) ∧ v m ≠ 0 ∧
-      HasDerivWithinAt (Γ m) (v m) (Icc 0 ρ) 0 ∧ MapsTo (Γ m) (Ico 0 ρ) (Metric.ball z ρ)) ∧
-    (∀ m m', m ≠ m' → ¬ SameRay ℝ (v m) (v m') ∧
-      ∀ r ∈ Icc 0 ρ, ∀ r' ∈ Icc 0 ρ, Γ m r = Γ m' r' → r = 0 ∧ r' = 0) ∧
-    (∀ z' ∈ Metric.ball z ρ,
-      (∃ w' ∈ Metric.ball w ρ, F z' = F w') ↔ ∃ m, ∃ r ∈ Ico 0 ρ, z' = Γ m r) ∧
-    (∀ m, ∀ r ∈ Ioo 0 ρ, ∀ w' ∈ Metric.ball w ρ, F (Γ m r) = F w' →
-      Function.Surjective
-        ((show ℂ →L[ℝ] E from mfderiv 𝓘(ℝ, ℂ) 𝓘(ℝ, E) F (Γ m r)).coprod
-          (-(show ℂ →L[ℝ] E from mfderiv 𝓘(ℝ, ℂ) 𝓘(ℝ, E) F w')))) ∧
-    ∀ m, ContDiffOn ℝ ∞ (Γ m) (Icc 0 ρ)
-
-theorem IsCollisionNodalSm.toCollisionNodal {F : ℂ → M} {z w : ℂ}
-    (h : IsCollisionNodalSm (E := E) F z w) :
-    IsCollisionNodalHalfOpen (E := E) F z w := by
-  obtain ⟨ρ, k, Γ, v, h1, h2, h3, h4, h5, h6, h7, h8, h9, h10, h11, -⟩ := h
-  exact ⟨ρ, k, Γ, v, h1, h2, h3, h4, h5, h6, h7, h8, h9, h10, h11⟩
-
 end Pred
 
 variable {E M : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimensional ℝ E]
   [TopologicalSpace M] [ChartedSpace E M] [IsManifold 𝓘(ℝ, E) ∞ M]
-
-theorem pairwise_nodal_smooth_of_analytic_morrey (hd3 : Module.finrank ℝ E = 3)
-    {P : Set M} (hPo : IsOpen P) {𝒜 : Set (OpenPartialHomeomorph M E)}
-    (h𝒜 : IsAnalyticCompatibleAtlas P 𝒜) {G : SmoothRiemannianMetric 𝓘(ℝ, E) M}
-    {F : ℂ → M} (hsmI : ContMDiffOn 𝓘(ℝ, ℂ) 𝓘(ℝ, E) ∞ F (ball (0 : ℂ) 1))
-    (hconf : ∀ z ∈ ball (0 : ℂ) 1, DiskMapConformalAt G F z)
-    (hharm : ∀ z ∈ ball (0 : ℂ) 1, diskMapTension G F z = 0)
-    (hrank : ∀ z ∈ ball (0 : ℂ) 1, Function.Injective (mfderiv 𝓘(ℝ, ℂ) 𝓘(ℝ, E) F z))
-    (hP : ∀ z ∈ ball (0 : ℂ) 1, F z ∈ P)
-    (hFa : ∀ e ∈ 𝒜, AnalyticOn ℝ (fun z => e (F z))
-      (ball (0 : ℂ) 1 ∩ F ⁻¹' (e.source ∩ P)))
-    (hnc : ∀ V₁ V₂ : Set ℂ, IsOpen V₁ → IsOpen V₂ → V₁.Nonempty → Disjoint V₁ V₂ →
-      V₁ ⊆ ball (0 : ℂ) 1 → V₂ ⊆ ball (0 : ℂ) 1 → InjOn F V₁ → InjOn F V₂ →
-      ¬ F '' V₁ ⊆ F '' V₂) :
-    ∀ z ∈ ball (0 : ℂ) 1, ∀ w ∈ ball (0 : ℂ) 1, z ≠ w → F z = F w →
-      IsCollisionNodalSm (E := E) F z w := by
-  intro z hz w hw hzw hFzw
-  obtain ⟨e, he, hze⟩ := h𝒜.exists_mem_source (hP z hz)
-  have hemax : e ∈ IsManifold.maximalAtlas 𝓘(ℝ, E) ∞ M := h𝒜.mem_maximalAtlas e he
-  let s : Set ℂ := ball (0 : ℂ) 1 ∩ F ⁻¹' (e.source ∩ P)
-  have hso : IsOpen s :=
-    hsmI.continuousOn.isOpen_inter_preimage isOpen_ball (e.open_source.inter hPo)
-  have hzs : z ∈ s := ⟨hz, hze, hP z hz⟩
-  have hws : w ∈ s := ⟨hw, by rw [← hFzw]; exact hze, hP w hw⟩
-  have hFs : ∀ z' ∈ s, F z' ∈ e.source := fun z' hz' => hz'.2.1
-  have hs_ball : s ⊆ ball (0 : ℂ) 1 := inter_subset_left
-  obtain ⟨g', s', hs'o, hzs', hs'sub, hX', hconf', hharm', hback⟩ := chart_transfer G hemax hso
-    hFs (hsmI.mono hs_ball) (fun z' hz' => hconf z' (hs_ball hz'))
-    (fun z' hz' => hharm z' (hs_ball hz')) hzs
-  have hws' : w ∈ s' := hback w hws (by rw [hFzw])
-  have hs's : s' ⊆ s := hs'sub
-  let X : ℂ → E := e ∘ F
-  have hXa : AnalyticOnNhd ℝ X s' :=
-    (hso.analyticOn_iff_analyticOnNhd.mp (hFa e he)).mono hs'sub
-  have hFc : ∀ z' ∈ s', ContMDiffAt 𝓘(ℝ, ℂ) 𝓘(ℝ, E) ∞ F z' := fun z' hz' =>
-    hsmI.contMDiffAt (isOpen_ball.mem_nhds (hs_ball (hs'sub hz')))
-  have hrankX : ∀ z' ∈ s', Function.Injective (fderiv ℝ X z') := by
-    intro z' hz' v v' h
-    apply hrank z' (hs_ball (hs'sub hz'))
-    have h1 := mfderiv_symm_comp hemax (hFc z' hz') (hFs z' (hs'sub hz')) v
-    have h2 := mfderiv_symm_comp hemax (hFc z' hz') (hFs z' (hs'sub hz')) v'
-    rw [← h1, ← h2]
-    exact congrArg _ h
-  have hncX : ∀ V₁ V₂ : Set ℂ, IsOpen V₁ → IsOpen V₂ → V₁.Nonempty → Disjoint V₁ V₂ → V₁ ⊆ s' →
-      V₂ ⊆ s' → InjOn X V₁ → InjOn X V₂ → ¬ X '' V₁ ⊆ X '' V₂ := by
-    intro V₁ V₂ hV₁ hV₂ hne hdisj hV₁s hV₂s hi₁ hi₂ hsub
-    refine hnc V₁ V₂ hV₁ hV₂ hne hdisj (hV₁s.trans (hs'sub.trans hs_ball))
-      (hV₂s.trans (hs'sub.trans hs_ball)) ?_ ?_ ?_
-    · intro z₁ h₁ z₂ h₂ h
-      exact hi₁ h₁ h₂ (congrArg e h)
-    · intro z₁ h₁ z₂ h₂ h
-      exact hi₂ h₁ h₂ (congrArg e h)
-    · rintro _ ⟨z₁, h₁, rfl⟩
-      obtain ⟨z₂, h₂, hz₂⟩ := hsub ⟨z₁, h₁, rfl⟩
-      refine ⟨z₂, h₂, ?_⟩
-      exact e.injOn (hFs z₂ (hs'sub (hV₂s h₂))) (hFs z₁ (hs'sub (hV₁s h₁))) hz₂
-  have hvX : X z = X w := congrArg e hFzw
-  let Tmap : ℂ → ℂ →L[ℝ] E := fun p => mfderiv 𝓘(ℝ, ℂ) 𝓘(ℝ, E) F p
-  let Rfun : ℂ → ℂ → Prop := fun z' w' => F z' = F w'
-  let Tfun : ℂ → ℂ → Prop := fun z' w' =>
-    Function.Surjective ((Tmap z').coprod (-(Tmap w')))
-  obtain ⟨rz, hrz, hinjz⟩ := exists_injOn_ball_of_injective_fderiv
-    (((hX'.contMDiffAt (hs'o.mem_nhds hzs')).contDiffAt).of_le (by norm_num)) (hrankX z hzs')
-  obtain ⟨rw, hrw, hinjw⟩ := exists_injOn_ball_of_injective_fderiv
-    (((hX'.contMDiffAt (hs'o.mem_nhds hws')).contDiffAt).of_le (by norm_num)) (hrankX w hws')
-  obtain ⟨εz, hεz, hεzsub⟩ := Metric.isOpen_iff.mp hs'o z hzs'
-  obtain ⟨εw, hεw, hεwsub⟩ := Metric.isOpen_iff.mp hs'o w hws'
-  have hdzw : 0 < dist z w / 2 := half_pos (dist_pos.mpr hzw)
-  let r₁ : ℝ := min (min rz rw) (min (min εz εw) (dist z w / 2))
-  have hr₁pos : 0 < r₁ := lt_min (lt_min hrz hrw) (lt_min (lt_min hεz hεw) hdzw)
-  obtain ⟨k, r₂, S, c, d, v, v', hk, hr₂pos, hr₂₁, hSpos, hc0, hd0, hcC, hcinj, hcv, hdC, hdv,
-    hpair, hR, hcover, hT, hmem, hsmooth⟩ := collision_arcs_model hd3 g' hs'o hX' hXa hconf'
-      hharm' hrankX hncX hzs' hws' hzw hvX hr₁pos
-  have hr₁rz : r₁ ≤ rz := (min_le_left _ _).trans (min_le_left _ _)
-  have hr₁rw : r₁ ≤ rw := (min_le_left _ _).trans (min_le_right _ _)
-  have hr₁εz : r₁ ≤ εz := ((min_le_right _ _).trans (min_le_left _ _)).trans (min_le_left _ _)
-  have hr₁εw : r₁ ≤ εw := ((min_le_right _ _).trans (min_le_left _ _)).trans (min_le_right _ _)
-  have hr₁d : r₁ ≤ dist z w / 2 := (min_le_right _ _).trans (min_le_right _ _)
-  have hbz : ∀ ρ, ρ ≤ r₁ → ball z ρ ⊆ s' := fun ρ hρ =>
-    (_root_.Metric.ball_subset_ball (hρ.trans hr₁εz)).trans hεzsub
-  have hbw : ∀ ρ, ρ ≤ r₁ → ball w ρ ⊆ s' := fun ρ hρ =>
-    (_root_.Metric.ball_subset_ball (hρ.trans hr₁εw)).trans hεwsub
-  have hR' : ∀ m, ∀ t ∈ Ico 0 S, Rfun (c m t) (d m t) := by
-    intro m t ht
-    have hm := hmem m t ⟨ht.1, ht.2.le⟩
-    exact e.injOn (hFs _ (hs'sub hm.1)) (hFs _ (hs'sub hm.2)) (hR m t ht)
-  have hcover' : ∀ z' ∈ ball z r₂, ∀ w' ∈ ball w r₂, Rfun z' w' →
-      ∃ m, ∃ t ∈ Ico 0 S, z' = c m t ∧ w' = d m t :=
-    fun z' hz' w' hw' h => hcover z' hz' w' hw' (congrArg e h)
-  have hT' : ∀ z' ∈ ball z r₂, ∀ w' ∈ ball w r₂, Rfun z' w' → z' ≠ z → Tfun z' w' := by
-    intro z' hz' w' hw' h hne
-    have hz'' : z' ∈ s' := hbz r₂ hr₂₁ hz'
-    have hw'' : w' ∈ s' := hbw r₂ hr₂₁ hw'
-    exact coprod_surjective_transfer hemax (hFc z' hz'') (hFc w' hw'') (hFs z' (hs'sub hz''))
-      (hFs w' (hs'sub hw'')) h (hT z' hz' w' hw' (congrArg e h) hne)
-  obtain ⟨ρ, hρ, hρr, Γ, u, harc, hpr, hiff, htr, hσ⟩ := ballify (R := Rfun) (T := Tfun)
-    (z := z) (w := w) hr₂pos hk hSpos c d v v' hc0 hd0 hcC hcinj hcv hdC hdv hpair hR' hcover' hT'
-  have hρ₁ : ρ ≤ r₁ := hρr.trans hr₂₁
-  refine ⟨ρ, k, Γ, u, hρ, hk, ?_, ?_, ?_, ?_, ?_, harc, hpr, hiff, htr, ?_⟩
-  · refine Metric.ball_disjoint_ball ?_
-    have hρd : ρ ≤ dist z w / 2 := hρ₁.trans hr₁d
-    linarith only [hρd]
-  · exact (hbz ρ hρ₁).trans (hs'sub.trans hs_ball)
-  · exact (hbw ρ hρ₁).trans (hs'sub.trans hs_ball)
-  · intro a ha b hb h
-    exact hinjz (_root_.Metric.ball_subset_ball (hρ₁.trans hr₁rz) ha) (_root_.Metric.ball_subset_ball (hρ₁.trans hr₁rz) hb)
-      (congrArg e h)
-  · intro a ha b hb h
-    exact hinjw (_root_.Metric.ball_subset_ball (hρ₁.trans hr₁rw) ha) (_root_.Metric.ball_subset_ball (hρ₁.trans hr₁rw) hb)
-      (congrArg e h)
-  · intro m
-    obtain ⟨σ, hσpos, hσS, hΓ⟩ := hσ m
-    have hmaps : MapsTo (fun r : ℝ => σ * r) (Icc 0 ρ) (Icc 0 S) := fun r hr =>
-      ⟨mul_nonneg hσpos.le hr.1, (mul_le_mul_of_nonneg_left hr.2 hσpos.le).trans hσS⟩
-    exact ((hsmooth m).comp (contDiff_const.mul contDiff_id).contDiffOn hmaps).congr
-      (fun r _ => hΓ r)
-
-theorem pairwise_nodal_of_analytic_morrey (hd3 : Module.finrank ℝ E = 3)
-    {P : Set M} (hPo : IsOpen P) {𝒜 : Set (OpenPartialHomeomorph M E)}
-    (h𝒜 : IsAnalyticCompatibleAtlas P 𝒜) {G : SmoothRiemannianMetric 𝓘(ℝ, E) M}
-    {F : ℂ → M} (hsmI : ContMDiffOn 𝓘(ℝ, ℂ) 𝓘(ℝ, E) ∞ F (ball (0 : ℂ) 1))
-    (hconf : ∀ z ∈ ball (0 : ℂ) 1, DiskMapConformalAt G F z)
-    (hharm : ∀ z ∈ ball (0 : ℂ) 1, diskMapTension G F z = 0)
-    (hrank : ∀ z ∈ ball (0 : ℂ) 1, Function.Injective (mfderiv 𝓘(ℝ, ℂ) 𝓘(ℝ, E) F z))
-    (hP : ∀ z ∈ ball (0 : ℂ) 1, F z ∈ P)
-    (hFa : ∀ e ∈ 𝒜, AnalyticOn ℝ (fun z => e (F z))
-      (ball (0 : ℂ) 1 ∩ F ⁻¹' (e.source ∩ P)))
-    (hnc : ∀ V₁ V₂ : Set ℂ, IsOpen V₁ → IsOpen V₂ → V₁.Nonempty → Disjoint V₁ V₂ →
-      V₁ ⊆ ball (0 : ℂ) 1 → V₂ ⊆ ball (0 : ℂ) 1 → InjOn F V₁ → InjOn F V₂ →
-      ¬ F '' V₁ ⊆ F '' V₂) :
-    ∀ z ∈ ball (0 : ℂ) 1, ∀ w ∈ ball (0 : ℂ) 1, z ≠ w → F z = F w →
-      IsCollisionNodalHalfOpen (E := E) F z w := fun z hz w hw hzw h =>
-  (pairwise_nodal_smooth_of_analytic_morrey hd3 hPo h𝒜 hsmI hconf hharm hrank hP hFa hnc
-    z hz w hw hzw h).toCollisionNodal
 
 open DifferentialGeometry.Analysis.Elliptic.HarmonicMap DifferentialGeometry.Topology in
 theorem pairwise_nodal_smooth_of_morrey_disk [T2Space M] (hd3 : Module.finrank ℝ E = 3)

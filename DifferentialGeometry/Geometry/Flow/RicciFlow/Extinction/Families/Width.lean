@@ -4,11 +4,14 @@ import DifferentialGeometry.Analysis.Calculus.FaceLimit
 import DifferentialGeometry.Geometry.Flow.RicciFlow.Extinction.Width.SurgeryWidthEvolution
 import DifferentialGeometry.Geometry.Metric.SolutionBasic
 import DifferentialGeometry.Topology.ThreeManifold.EventData
+import DifferentialGeometry.Analysis.ODE.AffineComparison
+import DifferentialGeometry.Analysis.ODE.Comparison.GapComparison
 
 noncomputable section
 open Bundle Manifold Set MeasureTheory Filter
 open scoped Manifold ContDiff Topology
 open DifferentialGeometry.Geometry.Curvature
+open DifferentialGeometry.Analysis.ODE
 open DifferentialGeometry.Geometry.Riemannian.CovariantDerivativeAlong
 namespace DifferentialGeometry.RicciFlow.Extinction.Families
 open Surgery.Topology CurveShortening
@@ -238,21 +241,8 @@ theorem componentAffine_hasDerivWithinAt
     HasDerivWithinAt (fun v => componentAffine P F c s v z)
       (-2 * Real.pi - componentHalfScalar P F c t * componentAffine P F c s t z)
       (Icc l r) t := by
-  have hcont := componentFactor_continuousOn F c hf hs
-  have hfac : HasDerivWithinAt (componentFactor P F c s)
-      (componentHalfScalar P F c t * componentFactor P F c s t) (Icc l r) t := by
-    change HasDerivWithinAt (fun v => Real.exp (∫ r in s..v, componentHalfScalar P F c r))
-      (componentHalfScalar P F c t * Real.exp (∫ r in s..t, componentHalfScalar P F c r))
-      (Icc l r) t
-    simpa only [mul_comm] using (Analysis.intervalIntegral_hasDerivWithinAt hf hs ht).exp
-  have hne : componentFactor P F c s t ≠ 0 := (Real.exp_pos _).ne'
-  have hd := (hfac.inv hne).mul
-    ((hasDerivWithinAt_const t (Icc l r) z).sub
-      ((Analysis.intervalIntegral_hasDerivWithinAt hcont hs ht).const_mul (2 * Real.pi)))
-  convert! hd using 1
-  simp only [componentAffine, Pi.inv_apply, Pi.sub_apply]
-  field_simp [hne]
-  ring
+  simpa only [componentAffine, componentFactor, affineComparisonMap, affineComparisonFactor]
+    using affineComparisonMap_hasDerivWithinAt (rho := componentHalfScalar P F c) hf hs ht z
 
 theorem incoming_component_smooth_width (G : P.IncomingSlab a b)
     (c : ConnectedComponents P.Carrier)

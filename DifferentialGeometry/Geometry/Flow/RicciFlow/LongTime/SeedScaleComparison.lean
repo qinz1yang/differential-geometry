@@ -242,6 +242,8 @@ import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.KappaSolutions.Ordi
 import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.KappaSolutions.PoleEndpointDensityMeasure
 import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.Noncollapsing.Persistence.TimeSpan
 import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.ChildCorePuncturedFrontier
+import DifferentialGeometry.Analysis.Calculus.CanonicalScale
+import DifferentialGeometry.Geometry.Metric.ThresholdLocalization
 
 set_option autoImplicit false
 noncomputable section
@@ -260,54 +262,39 @@ theorem scalar_le_of_threshold_points {M : Type*} [TopologicalSpace M]
     (hE : ∀ y ∈ riemannianBallOf g p ρ, metricScalarAt g y = q →
       ∀ z ∈ riemannianBallOf g y (2 * ρ), metricScalarAt g z ≤ K * q) :
     ∀ z ∈ riemannianBallOf g p ρ, metricScalarAt g z ≤ max q (K * q) := by
+  have hmain : ∀ z : M, riemannianEDistOf g p z < ENNReal.ofReal ρ →
+      metricScalarAt g z ≤ max q (K * q) := by
+    refine DifferentialGeometry.Geometry.Metric.le_max_of_level_set_local_bound
+      (X := M) (d := fun x y => riemannianEDistOf g x y)
+      (fun x => riemannianEDistOf_self g x)
+      (fun x y => riemannianEDistOf_comm g x y)
+      (fun x y z => riemannianEDistOf_triangle g x y z)
+      (p := p) (ρ := ρ) (q := q) (K := K) hρ ?_ ?_ hp ?_
+    · exact isPathConnected_riemannianBallOf g p hρ
+    · exact (metricScalar_smooth g).continuous.continuousOn
+    · intro y hy hyq z hz
+      exact hE y hy hyq z hz
   intro z hz
-  rcases le_or_gt (metricScalarAt g z) q with hzq | hzq
-  · exact hzq.trans (le_max_left _ _)
-  have hconn := (isPathConnected_riemannianBallOf g p hρ).isConnected.isPreconnected
-  have hpmem : p ∈ riemannianBallOf g p ρ := by
-    change riemannianEDistOf g p p < ENNReal.ofReal ρ
-    rw [riemannianEDistOf_self]
-    exact ENNReal.ofReal_pos.mpr hρ
-  have hcont : Continuous (fun x : M => metricScalarAt g x) := (metricScalar_smooth g).continuous
-  obtain ⟨y, hy, hyq⟩ := hconn.intermediate_value hpmem hz hcont.continuousOn ⟨hp, hzq.le⟩
-  have hzy : z ∈ riemannianBallOf g y (2 * ρ) := by
-    change riemannianEDistOf g y z < ENNReal.ofReal (2 * ρ)
-    have h1 : riemannianEDistOf g y p < ENNReal.ofReal ρ := by
-      rw [riemannianEDistOf_comm]
-      exact hy
-    have h2 : riemannianEDistOf g p z < ENNReal.ofReal ρ := hz
-    calc riemannianEDistOf g y z ≤ riemannianEDistOf g y p + riemannianEDistOf g p z :=
-          riemannianEDistOf_triangle g y p z
-      _ < ENNReal.ofReal ρ + ENNReal.ofReal ρ := ENNReal.add_lt_add h1 h2
-      _ = ENNReal.ofReal (2 * ρ) := by rw [two_mul, ENNReal.ofReal_add hρ.le hρ.le]
-  exact (hE y hy hyq z hzy).trans (le_max_right _ _)
+  exact hmain z hz
 
 theorem canonicalScale_of_small_radius {ρ : ℝ → ℝ} (hanti : AntitoneOn ρ (Ici 0))
     (hpos : ∀ t, 0 ≤ t → 0 < ρ t) {K₁ T t r : ℝ} (hK₁ : 0 < K₁) (hT : 0 < T)
     (ht0 : 0 ≤ t) (htT : t ≤ T) (hr : 0 < r)
     (hrt : r ≤ (Real.sqrt (K₁ / T) * ρ T) * Real.sqrt t) :
     (ρ t ^ 2)⁻¹ ≤ K₁ * (r ^ 2)⁻¹ := by
+  have hrt' : r ≤ (K₁ / T) ^ (1 / 2 : ℝ) * ρ T * t ^ (1 / 2 : ℝ) := by
+    simpa only [Real.sqrt_eq_rpow, mul_assoc] using hrt
+  have hgen := DifferentialGeometry.Analysis.inv_rpow_le_mul_inv_rpow_of_antitone
+    (ρ := ρ) hanti hpos (p := 2) (K := K₁) (T := T) (t := t) (r := r)
+    (by norm_num) hK₁ hT ht0 htT hr hrt'
   have hρt : 0 < ρ t := hpos t ht0
-  have hρT : 0 < ρ T := hpos T hT.le
-  have hmono : ρ T ≤ ρ t := hanti (mem_Ici.2 ht0) (mem_Ici.2 hT.le) htT
-  have hKT : 0 ≤ K₁ / T := div_nonneg hK₁.le hT.le
-  have hsq : r ^ 2 ≤ (K₁ / T) * ρ T ^ 2 * t := by
-    have h := pow_le_pow_left₀ hr.le hrt 2
-    rw [mul_pow, mul_pow, Real.sq_sqrt hKT, Real.sq_sqrt ht0] at h
-    exact h
-  have hstep : (K₁ / T) * ρ T ^ 2 * t ≤ K₁ * ρ t ^ 2 := by
-    have htT' : t / T ≤ 1 := (div_le_one hT).2 htT
-    have hρsq : ρ T ^ 2 ≤ ρ t ^ 2 := pow_le_pow_left₀ hρT.le hmono 2
-    have hexp : (K₁ / T) * ρ T ^ 2 * t = K₁ * ρ T ^ 2 * (t / T) := by
-      field_simp
-    rw [hexp]
-    have htT0 : 0 ≤ t / T := div_nonneg ht0 hT.le
-    calc K₁ * ρ T ^ 2 * (t / T) ≤ K₁ * ρ T ^ 2 * 1 :=
-          mul_le_mul_of_nonneg_left htT' (by positivity)
-      _ = K₁ * ρ T ^ 2 := mul_one _
-      _ ≤ K₁ * ρ t ^ 2 := mul_le_mul_of_nonneg_left hρsq hK₁.le
-  have hfin : r ^ 2 ≤ K₁ * ρ t ^ 2 := hsq.trans hstep
-  rw [inv_eq_one_div, ← div_eq_mul_inv, div_le_div_iff₀ (pow_pos hρt 2) (pow_pos hr 2)]
-  linarith
+  have hρpow : Real.rpow (ρ t) (-2) = (ρ t ^ 2)⁻¹ := by
+    simpa only [Real.rpow_eq_pow, Real.rpow_two] using
+      (Real.rpow_neg (x := ρ t) (y := 2) hρt.le)
+  have hrpow : Real.rpow r (-2) = (r ^ 2)⁻¹ := by
+    simpa only [Real.rpow_eq_pow, Real.rpow_two] using
+      (Real.rpow_neg (x := r) (y := 2) hr.le)
+  rw [hρpow, hrpow] at hgen
+  exact hgen
 
 end DifferentialGeometry.RicciFlow.LongTime

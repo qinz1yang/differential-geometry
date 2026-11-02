@@ -1,5 +1,6 @@
 import DifferentialGeometry.Geometry.Fibration.StageFirstPlanes
 import DifferentialGeometry.Geometry.Fibration.StagePlanesApplications
+import DifferentialGeometry.Geometry.Collapse.FiniteBlockMap
 
 set_option autoImplicit false
 
@@ -55,26 +56,7 @@ theorem own_block_fderiv {κ : Type*} [Finite κ] (f : ℝ² → BlockSpace (fun
     (t : κ) (hown : ∀ u, f u t = WithLp.toLp 2 (u, (1 : ℝ))) (u₀ : ℝ²)
     (hd : DifferentiableAt ℝ f u₀) (v : ℝ²) :
     fderiv ℝ f u₀ v t = WithLp.toLp 2 (v, (0 : ℝ)) := by
-  have := Fintype.ofFinite κ
-  have hp : HasFDerivAt (fun y : ℝ² => ((y, (1 : ℝ)) : ℝ² × ℝ))
-      ((ContinuousLinearMap.id ℝ ℝ²).prod 0) u₀ :=
-    (hasFDerivAt_id u₀).prodMk (hasFDerivAt_const (1 : ℝ) u₀)
-  have h2 := ((WithLp.prodContinuousLinearEquiv 2 ℝ ℝ² ℝ).symm :
-    (ℝ² × ℝ) →L[ℝ] WithLp 2 (ℝ² × ℝ)).hasFDerivAt.comp u₀ hp
-  have h1 : HasFDerivAt (fun u => blockProjCLM (V := fun _ : κ => ℝ²) t (f u))
-      ((blockProjCLM (V := fun _ : κ => ℝ²) t).comp (fderiv ℝ f u₀)) u₀ :=
-    (blockProjCLM (V := fun _ : κ => ℝ²) t).hasFDerivAt.comp _ hd.hasFDerivAt
-  have heq : (fun u => blockProjCLM (V := fun _ : κ => ℝ²) t (f u)) =
-      (((WithLp.prodContinuousLinearEquiv 2 ℝ ℝ² ℝ).symm : (ℝ² × ℝ) →L[ℝ] WithLp 2 (ℝ² × ℝ)) ∘
-        fun y : ℝ² => ((y, (1 : ℝ)) : ℝ² × ℝ)) := by
-    funext u
-    rw [blockProjCLM_apply, hown u]
-    rfl
-  rw [heq] at h1
-  have h3 := congrArg (fun L : ℝ² →L[ℝ] WithLp 2 (ℝ² × ℝ) => L v) (h1.unique h2)
-  simp only [ContinuousLinearMap.comp_apply, blockProjCLM_apply] at h3
-  rw [h3]
-  rfl
+  exact fderiv_apply_own_block f t (ContinuousLinearMap.id ℝ ℝ²) 1 hown u₀ hd v
 
 section Row
 

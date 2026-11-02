@@ -33,7 +33,7 @@ def ballChartStraighteningAwayFromCompact : Prop :=
     Disjoint (b'.chart '' Metric.closedBall (0 : ThreeSpace) 1) C →
     ballChartIsotopicAwayFromCompact b b' C
 
-theorem BallEmbeddingAmbientIsotopic.trans {ι : Type u} {U : Type u}
+protected theorem BallEmbeddingAmbientIsotopic.trans {ι : Type u} {U : Type u}
     [TopologicalSpace U] [ChartedSpace ThreeSpace U] [IsManifold ThreeModel ∞ U]
     {o : ManifoldOrientation ThreeModel U 3} {e e' e'' : ι → OrientedBallEmbedding U o}
     (h : BallEmbeddingAmbientIsotopic ι U o e e')

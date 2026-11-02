@@ -75,34 +75,6 @@ theorem exists_regularized_composed_family
     change _ ≤ (L : ℝ) ^ 2 * regularLeastArea g (Γ k) at hb
     linarith
 
-theorem classWidth_postcompose_le_familyMaximum
-    (g : SmoothRiemannianMetric 𝓘(ℝ, E) M) (h : SmoothRiemannianMetric 𝓘(ℝ, F) N)
-    (e : M → EuclideanSpace ℝ (Fin n))
-    (he : ContMDiff 𝓘(ℝ, E) 𝓘(ℝ, EuclideanSpace ℝ (Fin n)) ∞ e)
-    (hemb : _root_.Topology.IsEmbedding e)
-    (hi : ∀ p, Injective (mfderiv 𝓘(ℝ, E) 𝓘(ℝ, EuclideanSpace ℝ (Fin n)) e p))
-    (a : N → EuclideanSpace ℝ (Fin m))
-    (ha : ContMDiff 𝓘(ℝ, F) 𝓘(ℝ, EuclideanSpace ℝ (Fin m)) ∞ a)
-    (hamb : _root_.Topology.IsEmbedding a)
-    (hai : ∀ p, Injective (mfderiv 𝓘(ℝ, F) 𝓘(ℝ, EuclideanSpace ℝ (Fin m)) a p))
-    (f : M → N) {L : ℝ≥0}
-    (hf : ∀ x y, riemannianEDistOf h (f x) (f y) ≤ (L : ℝ≥0∞) * riemannianEDistOf g x y)
-    (ξ : loopFamilyClass M)
-    (Γ : regularSphereFamily e (he.of_le (by exact_mod_cast le_top)))
-    (hΓ : Γ ∈ regularFamilyRepresentatives e (he.of_le (by exact_mod_cast le_top)) hemb ξ) :
-    classWidth h a (ha.of_le (by exact_mod_cast le_top)) hamb
-      (LoopFamily.postcompose ⟨f, continuous_of_riemannian_map_lipschitz g h hf⟩ ξ) ≤
-      (L : ℝ) ^ 2 * regularFamilyMaximum g e (he.of_le (by exact_mod_cast le_top)) Γ := by
-  apply le_of_forall_pos_le_add
-  intro ε hε
-  obtain ⟨S, _, hS, harea, _⟩ := exists_regularized_composed_family
-    g h e he hemb hi a ha hamb f hf ξ Γ hΓ hε
-  obtain ⟨k, hk⟩ := regularFamilyMaximum_attained h a ha hamb hai S
-  have hW := classWidth_le_familyMaximum h a ha hamb hai _ hS
-  have hB := mul_le_mul_of_nonneg_left (regularLeastArea_le_familyMaximum g e he hemb hi Γ k)
-    (sq_nonneg (L : ℝ))
-  linarith [harea k]
-
 theorem classWidth_postcompose_le
     (g : SmoothRiemannianMetric 𝓘(ℝ, E) M) (h : SmoothRiemannianMetric 𝓘(ℝ, F) N)
     (e : M → EuclideanSpace ℝ (Fin n))
@@ -121,14 +93,65 @@ theorem classWidth_postcompose_le
       (L : ℝ) ^ 2 * classWidth g e (he.of_le (by exact_mod_cast le_top)) hemb ξ := by
   apply le_of_forall_pos_le_add
   intro ε hε
+  have hhalf : 0 < ε / 2 := by positivity
   have hden : 0 < (L : ℝ) ^ 2 + 1 := by positivity
-  obtain ⟨Γ, hΓ, hmax⟩ := exists_regularFamily_maximum_lt g e he hemb ξ (div_pos hε hden)
-  have hbound := classWidth_postcompose_le_familyMaximum g h e he hemb hi a ha hamb hai f hf ξ Γ hΓ
-  have hb := mul_le_mul_of_nonneg_left hmax.le (sq_nonneg (L : ℝ))
-  have hc : (L : ℝ) ^ 2 * (ε / ((L : ℝ) ^ 2 + 1)) ≤ ε := by
+  let δ : ℝ := (ε / 2) / ((L : ℝ) ^ 2 + 1)
+  have hδ : 0 < δ := div_pos hhalf hden
+  obtain ⟨Γ, hΓ, hmax⟩ := exists_regularFamily_maximum_lt g e he hemb ξ hδ
+  obtain ⟨S, _, hS, harea, _⟩ := exists_regularized_composed_family
+    g h e he hemb hi a ha hamb f hf ξ Γ hΓ hhalf
+  have hclass := classWidth_le_familyMaximum h a ha hamb hai
+    (LoopFamily.postcompose ⟨f, continuous_of_riemannian_map_lipschitz g h hf⟩ ξ) (Γ := S) hS
+  have hfam : regularFamilyMaximum h a (ha.of_le (by exact_mod_cast le_top)) S ≤
+      (L : ℝ) ^ 2 * regularFamilyMaximum g e (he.of_le (by exact_mod_cast le_top)) Γ + ε / 2 := by
+    apply (regularFamilyMaximum_isLUB h a ha hamb hai S).2
+    rintro _ ⟨k, rfl⟩
+    have hk := harea k
+    have hΓk := regularLeastArea_le_familyMaximum g e he hemb hi Γ k
+    have hmul := mul_le_mul_of_nonneg_left hΓk (sq_nonneg (L : ℝ))
+    linarith
+  have hmul : (L : ℝ) ^ 2 * regularFamilyMaximum g e (he.of_le (by exact_mod_cast le_top)) Γ ≤
+      (L : ℝ) ^ 2 * classWidth g e (he.of_le (by exact_mod_cast le_top)) hemb ξ + ε / 2 := by
+    have hc : (L : ℝ) ^ 2 * δ ≤ ε / 2 := by
+      dsimp [δ]
+      calc
+        (L : ℝ) ^ 2 * ((ε / 2) / ((L : ℝ) ^ 2 + 1)) ≤
+            ((L : ℝ) ^ 2 + 1) * ((ε / 2) / ((L : ℝ) ^ 2 + 1)) := by
+          gcongr
+          linarith
+        _ = ε / 2 := mul_div_cancel₀ (ε / 2) hden.ne'
     calc
-      _ ≤ ((L : ℝ) ^ 2 + 1) * (ε / ((L : ℝ) ^ 2 + 1)) := by gcongr; linarith
-      _ = ε := mul_div_cancel₀ ε hden.ne'
+      (L : ℝ) ^ 2 * regularFamilyMaximum g e (he.of_le (by exact_mod_cast le_top)) Γ ≤
+          (L : ℝ) ^ 2 *
+            (classWidth g e (he.of_le (by exact_mod_cast le_top)) hemb ξ + δ) :=
+        mul_le_mul_of_nonneg_left hmax.le (sq_nonneg (L : ℝ))
+      _ = (L : ℝ) ^ 2 * classWidth g e (he.of_le (by exact_mod_cast le_top)) hemb ξ +
+          (L : ℝ) ^ 2 * δ := by ring
+      _ ≤ (L : ℝ) ^ 2 * classWidth g e (he.of_le (by exact_mod_cast le_top)) hemb ξ +
+          ε / 2 := by linarith
   linarith
+
+theorem classWidth_postcompose_le_familyMaximum
+    (g : SmoothRiemannianMetric 𝓘(ℝ, E) M) (h : SmoothRiemannianMetric 𝓘(ℝ, F) N)
+    (e : M → EuclideanSpace ℝ (Fin n))
+    (he : ContMDiff 𝓘(ℝ, E) 𝓘(ℝ, EuclideanSpace ℝ (Fin n)) ∞ e)
+    (hemb : _root_.Topology.IsEmbedding e)
+    (hi : ∀ p, Injective (mfderiv 𝓘(ℝ, E) 𝓘(ℝ, EuclideanSpace ℝ (Fin n)) e p))
+    (a : N → EuclideanSpace ℝ (Fin m))
+    (ha : ContMDiff 𝓘(ℝ, F) 𝓘(ℝ, EuclideanSpace ℝ (Fin m)) ∞ a)
+    (hamb : _root_.Topology.IsEmbedding a)
+    (hai : ∀ p, Injective (mfderiv 𝓘(ℝ, F) 𝓘(ℝ, EuclideanSpace ℝ (Fin m)) a p))
+    (f : M → N) {L : ℝ≥0}
+    (hf : ∀ x y, riemannianEDistOf h (f x) (f y) ≤ (L : ℝ≥0∞) * riemannianEDistOf g x y)
+    (ξ : loopFamilyClass M)
+    (Γ : regularSphereFamily e (he.of_le (by exact_mod_cast le_top)))
+    (hΓ : Γ ∈ regularFamilyRepresentatives e (he.of_le (by exact_mod_cast le_top)) hemb ξ) :
+    classWidth h a (ha.of_le (by exact_mod_cast le_top)) hamb
+      (LoopFamily.postcompose ⟨f, continuous_of_riemannian_map_lipschitz g h hf⟩ ξ) ≤
+      (L : ℝ) ^ 2 * regularFamilyMaximum g e (he.of_le (by exact_mod_cast le_top)) Γ := by
+  have hW := classWidth_postcompose_le g h e he hemb hi a ha hamb hai f hf ξ
+  have hfam := classWidth_le_familyMaximum g e he hemb hi ξ hΓ
+  exact hW.trans (mul_le_mul_of_nonneg_left hfam (sq_nonneg (L : ℝ)))
+
 
 end DifferentialGeometry.Geometry

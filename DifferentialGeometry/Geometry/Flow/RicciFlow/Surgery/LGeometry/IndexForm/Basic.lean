@@ -441,7 +441,7 @@ variable {H : ObservedHistory.{u}} {first last : Fin (H.eventCount + 1)} {T v : 
   {α : (j : H.StageInterval first last) → ℝ → (H.stage j.val).Carrier}
   (ch : H.LWindowChain T v α)
 
-abbrev Field : Type := (k : ℕ) → (s : ℝ) → TangentSpace ThreeModel (ch.γ k s)
+protected abbrev Field : Type := (k : ℕ) → (s : ℝ) → TangentSpace ThreeModel (ch.γ k s)
 
 def historyLIndex (Y Y' : ch.Field) : ℝ :=
   ∑ k ∈ Finset.range ch.n,

@@ -38,6 +38,7 @@ import DifferentialGeometry.Geometry.Operator.Hessian.Trace.ChartGramRegularity
 import DifferentialGeometry.Geometry.TensorField.Coordinates.CoordinateBasis
 import DifferentialGeometry.Geometry.TensorField.Coordinates.Field
 import DifferentialGeometry.Geometry.TensorField.Defs
+import DifferentialGeometry.Geometry.Metric.Convergence.ChartCurvature
 
 set_option autoImplicit false
 noncomputable section
@@ -106,22 +107,8 @@ private theorem mapCInfConv_chartRiemann_of_gram
     (i j k l : CoordinateIdx (𝕜 := ℝ) E) :
     MapCInfConvergenceOnCompacts W (fun n => chartRiemannTensor (I := I) (g n) p i j k l)
       (chartRiemannTensor (I := I) g₀ p i j k l) := by
-  have h := mapCInfConvergence_chartJetOperator g g₀ p hW hWt hgram
-    (fun J => jetRiemann (chartModelBasis E) J i j k l)
-    (fun _ hJ => contDiffAt_jetRiemann (chartModelBasis E) hJ i j k l)
-  have heq (m : SmoothRiemannianMetric I M) (y : E) (hy : y ∈ W) :
-      chartRiemannTensor (I := I) m p i j k l y =
-        jetRiemann (chartModelBasis E) (jet2 (chartGramPi (I := I) m p) y) i j k l := by
-    have hc : ContDiffOn ℝ ∞ (chartGramPi (I := I) m p) W :=
-      contDiffOn_pi.mpr fun u => contDiffOn_pi.mpr fun v =>
-        (chartGramOnE_contDiffOn (I := I) m p u v).mono hWt
-    have hd := hc.fderiv_of_isOpen hW (m := ∞) (by simp)
-    exact chartRiemann_eq_jet m p ((interior_maximal hWt hW) hy)
-      ((hc.contDiffAt (hW.mem_nhds hy)).differentiableAt (by simp))
-      (Filter.eventually_of_mem (hW.mem_nhds hy) fun z hz =>
-        (hc.contDiffAt (hW.mem_nhds hz)).differentiableAt (by simp))
-      ((hd.contDiffAt (hW.mem_nhds hy)).differentiableAt (by simp)) i j k l
-  exact h.congr hW (fun n y hy => heq (g n) y hy) (fun y hy => heq g₀ y hy)
+  exact DifferentialGeometry.Geometry.Metric.mapCInfConvergence_chartRiemann_of_gram
+    g g₀ p hW hWt hgram i j k l
 
 omit [SigmaCompactSpace M] in
 private theorem chartRmComponent_eq (g : SmoothRiemannianMetric I M) (p : M)
@@ -160,20 +147,10 @@ private theorem mapCInfConv_chartRmComponent_of_gram
     MapCInfConvergenceOnCompacts W
       (fun n y => chartTensorComponent (metricRm04 (I := I) (g n)) p y slots)
       (fun y => chartTensorComponent (metricRm04 (I := I) g₀) p y slots) := by
-  have hR (l : CoordinateIdx (𝕜 := ℝ) E) :=
-    mapCInfConv_chartRiemann_of_gram g g₀ p hW hWt hgram (slots 2) (slots 0) (slots 1) l
-  have hRc (m : SmoothRiemannianMetric I M) (l : CoordinateIdx (𝕜 := ℝ) E) :=
-    chartRiemann_smooth m p hW hWt (slots 2) (slots 0) (slots 1) l
-  have hGc (m : SmoothRiemannianMetric I M) (l : CoordinateIdx (𝕜 := ℝ) E) :=
-    (chartGramOnE_contDiffOn (I := I) m p (slots 3) l).mono hWt
-  have hp (l : CoordinateIdx (𝕜 := ℝ) E) :=
-    mapCInfConvergence_scalar_binopOn hW (fun z : ℝ × ℝ => z.1 * z.2)
-      (contDiff_fst.mul contDiff_snd) (hR l) (hgram (slots 3) l)
-      (fun n => hRc (g n) l) (hRc g₀ l) (fun n => hGc (g n) l) (hGc g₀ l)
-  have hsum := mapCInfConvergence_sumOn hW Finset.univ hp
-    (fun l n => (hRc (g n) l).mul (hGc (g n) l)) (fun l => (hRc g₀ l).mul (hGc g₀ l))
-  exact hsum.congr hW (fun n y hy => chartRmComponent_eq (g n) p slots (hWt hy))
-    (fun y hy => chartRmComponent_eq g₀ p slots (hWt hy))
+  have h := DifferentialGeometry.Geometry.Metric.mapCInfConvergence_chartRmComponent_of_gram
+    g g₀ p hW hWt hgram slots
+  simpa only [chartTensorComponent, DifferentialGeometry.Geometry.Metric.chartTensorComponent]
+    using h
 
 omit [SigmaCompactSpace M] in
 private theorem chartNablaRm_eq_iterCovComp {D : RealTimeInterval}
@@ -244,46 +221,17 @@ private theorem mapCInfConv_chartNablaRm_of_gram {D : RealTimeInterval}
     MapCInfConvergenceOnCompacts W
       (fun n => chartTensorComponent (nablaKRm04Field (I := I) S (τ n) a) p)
       (chartTensorComponent (nablaKRm04Field (I := I) S b a) p) := by
-  let chr (t : ℝ) (y : E) (i j k : CoordinateIdx (𝕜 := ℝ) E) :=
-    chartChristoffel (I := I) (S.base.metric t) p i j k y
-  let base (t : ℝ) := chartTensorComponent (metricRm04 (I := I) (S.base.metric t)) p
-  have hcc (t : ℝ) : ContDiffOn ℝ ∞ (chr t) W :=
-    contDiffOn_pi.mpr fun i => contDiffOn_pi.mpr fun j => contDiffOn_pi.mpr fun k =>
-      (chartChristoffel_contDiffOn_interior (I := I) (S.base.metric t) p i j k).mono
-        (interior_maximal hWt hW)
-  have hbc (t : ℝ) : ContDiffOn ℝ ∞ (base t) W :=
-    contDiffOn_pi.mpr fun slots => chartRmComponent_smooth (S.base.metric t) p hW hWt slots
-  have hc : MapCInfConvergenceOnCompacts W (fun n => chr (τ n)) (chr b) := by
-    apply mapCInfConvergence_pi hW
-    · intro i
-      apply mapCInfConvergence_pi hW
-      · intro j
-        exact mapCInfConvergence_pi hW
-          (fun k => mapCInfConvergence_chartChristoffel_of_gram
-            (fun n => S.base.metric (τ n))
-            (S.base.metric b) p hW hWt hgram i j k)
-          (fun k n => contDiffOn_pi.mp (contDiffOn_pi.mp (contDiffOn_pi.mp (hcc (τ n)) i) j) k)
-          (fun k => contDiffOn_pi.mp (contDiffOn_pi.mp (contDiffOn_pi.mp (hcc b) i) j) k)
-      · intro j n
-        exact contDiffOn_pi.mp (contDiffOn_pi.mp (hcc (τ n)) i) j
-      · intro j
-        exact contDiffOn_pi.mp (contDiffOn_pi.mp (hcc b) i) j
-    · intro i n
-      exact contDiffOn_pi.mp (hcc (τ n)) i
-    · intro i
-      exact contDiffOn_pi.mp (hcc b) i
-  have hb : MapCInfConvergenceOnCompacts W (fun n => base (τ n)) (base b) :=
-    mapCInfConvergence_pi hW
-      (fun slots => mapCInfConv_chartRmComponent_of_gram (fun n => S.base.metric (τ n))
-        (S.base.metric b) p hW hWt hgram slots)
-      (fun slots n => contDiffOn_pi.mp (hbc (τ n)) slots)
-      (fun slots => contDiffOn_pi.mp (hbc b) slots)
-  have h := iter_comp_convergence hW (fun i => chartModelBasis E i)
-    (fun n => chr (τ n)) (chr b) (fun n => base (τ n)) (base b) hc hb
-    (fun n => hcc (τ n)) (hcc b) (fun n => hbc (τ n)) (hbc b) a
-  exact h.congr hW
-    (fun n y hy => funext fun slots => chartNablaRm_eq_iterCovComp S (τ n) p hW hWt a y hy slots)
-    (fun y hy => funext fun slots => chartNablaRm_eq_iterCovComp S b p hW hWt a y hy slots)
+  have h := DifferentialGeometry.Geometry.Metric.mapCInfConvergence_iterCovRmComponent_of_gram
+    (fun n => S.base.metric (τ n)) (S.base.metric b) p hW hWt hgram a
+  refine h.congr hW (fun n y hy => ?_) (fun y hy => ?_)
+  · funext slots
+    dsimp only [chartTensorComponent, DifferentialGeometry.Geometry.Metric.chartTensorComponent,
+      chartConstantFrame, DifferentialGeometry.Geometry.Metric.chartConstantFrame]
+    exact chartNablaRm_eq_iterCovComp S (τ n) p hW hWt a y hy slots
+  · funext slots
+    dsimp only [chartTensorComponent, DifferentialGeometry.Geometry.Metric.chartTensorComponent,
+      chartConstantFrame, DifferentialGeometry.Geometry.Metric.chartConstantFrame]
+    exact chartNablaRm_eq_iterCovComp S b p hW hWt a y hy slots
 
 end Geometry
 

@@ -14,7 +14,7 @@ open scoped Manifold ENNReal ContDiff Topology
 
 namespace DifferentialGeometry.Geometry.Comparison
 
-private theorem ofReal_abs_sub_le_mul_pathELength
+theorem ofReal_abs_sub_le_mul_pathELength
     {E H M : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [TopologicalSpace H]
     {I : ModelWithCorners ℝ E H} [TopologicalSpace M] [ChartedSpace H M] [IsManifold I ∞ M]
     (h : SmoothRiemannianMetric I M) {f : M → ℝ}

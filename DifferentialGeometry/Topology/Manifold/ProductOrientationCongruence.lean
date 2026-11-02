@@ -283,4 +283,101 @@ theorem Diffeomorph.prodCongr_preservesOrientation
     = (productOrientation I' J' hm hn oM' oN').orientation (f x, g y)
   exact hstep
 
+theorem productTangentBasis_orientation_neg_right {E F H H' M N : Type*}
+    [NormedAddCommGroup E] [NormedSpace ℝ E] [NormedAddCommGroup F] [NormedSpace ℝ F]
+    [TopologicalSpace H] [TopologicalSpace H'] {I : ModelWithCorners ℝ E H}
+    {J : ModelWithCorners ℝ F H'} [TopologicalSpace M] [ChartedSpace H M]
+    [TopologicalSpace N] [ChartedSpace H' N] {m n : ℕ} {x : M} {y : N}
+    (b : Basis (Fin m) ℝ (TangentSpace I x)) (c : Basis (Fin n) ℝ (TangentSpace J y))
+    (j : Fin n) :
+    (productTangentBasis I J b (c.unitsSMul (Function.update 1 j (-1)))).orientation
+      = -(productTangentBasis I J b c).orientation := by
+  have hcp : b.prod (c.unitsSMul (Function.update 1 j (-1)))
+      = (b.prod c).unitsSMul (Function.update 1 (Sum.inr j) (-1)) := by
+    ext k <;> cases k <;>
+      simp only [Basis.unitsSMul_apply, Basis.prod_apply, Function.update_apply,
+        Sum.elim_inl, Sum.elim_inr] <;>
+      (split_ifs <;> simp_all [Basis.unitsSMul_apply, Units.smul_def])
+  rw [productTangentBasis_orientation_eq, productTangentBasis_orientation_eq, hcp,
+    Basis.orientation_reindex, Basis.orientation_reindex, Basis.orientation_neg_single,
+    Orientation.reindex_neg]
+  rfl
+
+theorem productOrientation_right_opposite {E F H H' M N : Type*}
+    [NormedAddCommGroup E] [NormedSpace ℝ E] [NormedAddCommGroup F] [NormedSpace ℝ F]
+    [TopologicalSpace H] [TopologicalSpace H'] {I : ModelWithCorners ℝ E H}
+    {J : ModelWithCorners ℝ F H'} [TopologicalSpace M] [ChartedSpace H M]
+    [TopologicalSpace N] [ChartedSpace H' N]
+    [FiniteDimensional ℝ E] [FiniteDimensional ℝ F]
+    [IsManifold I ∞ M] [IsManifold J ∞ N] {m n : ℕ} (hm : 1 ≤ m) (hn : 1 ≤ n)
+    (oM : ManifoldOrientation I M m) (oN : ManifoldOrientation J N n) :
+    (productOrientation I J hm hn oM oN).opposite
+      = productOrientation I J hm hn oM oN.opposite := by
+  refine productOrientation_unique I J hm hn oM oN.opposite
+    (productOrientation I J hm hn oM oN).opposite ?_
+  intro x y b c hb hc
+  have hc1 : (c.unitsSMul (Function.update 1 (⟨0, hn⟩ : Fin n) (-1))).orientation
+      = oN.orientation y := by
+    rw [Basis.orientation_neg_single, hc, ManifoldOrientation.opposite_orientation]
+    exact neg_neg (oN.orientation y)
+  have hchar := productOrientation_characterization I J hm hn oM oN x y b
+    (c.unitsSMul (Function.update 1 (⟨0, hn⟩ : Fin n) (-1))) hb hc1
+  have hneg := productTangentBasis_orientation_neg_right (I := I) (J := J) b c
+    (⟨0, hn⟩ : Fin n)
+  rw [ManifoldOrientation.opposite_orientation, ← hchar, hneg]
+  exact (neg_neg ((productTangentBasis I J b c).orientation)).symm
+
+theorem Diffeomorph.prodCongr_preservesOrientation_opposite
+    {E E' F : Type*}
+    [NormedAddCommGroup E] [NormedSpace ℝ E] [NormedAddCommGroup E'] [NormedSpace ℝ E']
+    [NormedAddCommGroup F] [NormedSpace ℝ F]
+    {H H' H2 H3 : Type*} [TopologicalSpace H] [TopologicalSpace H2]
+    [TopologicalSpace H'] [TopologicalSpace H3] {I : ModelWithCorners ℝ E H}
+    {J : ModelWithCorners ℝ F H'} {I' : ModelWithCorners ℝ E' H2}
+    {J' : ModelWithCorners ℝ F H3} {M M' N N' : Type*} [TopologicalSpace M]
+    [ChartedSpace H M] [TopologicalSpace M'] [ChartedSpace H2 M'] [TopologicalSpace N]
+    [ChartedSpace H' N] [TopologicalSpace N'] [ChartedSpace H3 N']
+    [FiniteDimensional ℝ E] [FiniteDimensional ℝ F] [FiniteDimensional ℝ E']
+    [IsManifold I ∞ M] [IsManifold J ∞ N] [IsManifold I' ∞ M'] [IsManifold J' ∞ N']
+    {m n : ℕ} (hm : 1 ≤ m) (hn : 1 ≤ n)
+    {oM : ManifoldOrientation I M m} {oN : ManifoldOrientation J N n}
+    {oM' : ManifoldOrientation I' M' m} {oN' : ManifoldOrientation J' N' n}
+    (f : M ≃ₘ⟮I, I'⟯ M') (g : N ≃ₘ⟮J, J'⟯ N')
+    (hf : f.preservesOrientation oM oM')
+    (hg : g.preservesOrientation oN oN'.opposite) :
+    (f.prodCongr g : (M × N) ≃ₘ⟮I.prod J, I'.prod J'⟯ (M' × N')).preservesOrientation
+      (productOrientation I J hm hn oM oN) (productOrientation I' J' hm hn oM' oN').opposite := by
+  have hg' : g.preservesOrientation oN.opposite oN' := by
+    simpa only [ManifoldOrientation.opposite_opposite] using
+      Diffeomorph.preservesOrientation_opposite hg
+  have h := Diffeomorph.prodCongr_preservesOrientation
+    (I := I) (J := J) (I' := I') (J' := J') hm hn f g hf hg'
+  rw [← productOrientation_right_opposite] at h
+  simpa only [ManifoldOrientation.opposite_opposite] using
+    Diffeomorph.preservesOrientation_opposite h
+
+theorem manifoldOrientation_eq_or_opposite_productOrientation
+    {E F H H' M N : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
+    [NormedAddCommGroup F] [NormedSpace ℝ F] [TopologicalSpace H] [TopologicalSpace H']
+    {I : ModelWithCorners ℝ E H} {J : ModelWithCorners ℝ F H'}
+    [TopologicalSpace M] [ChartedSpace H M] [TopologicalSpace N] [ChartedSpace H' N]
+    [FiniteDimensional ℝ E] [FiniteDimensional ℝ F]
+    [IsManifold I ∞ M] [IsManifold J ∞ N]
+    [PreconnectedSpace M] [PreconnectedSpace N] [Nonempty M] [Nonempty N]
+    {m n : ℕ} (hm : 1 ≤ m) (hn : 1 ≤ n)
+    (oM : ManifoldOrientation I M m) (oN : ManifoldOrientation J N n)
+    (O : ManifoldOrientation (I.prod J) (M × N) (m + n)) :
+    O = productOrientation I J hm hn oM oN ∨
+      O = (productOrientation I J hm hn oM oN).opposite := by
+  let x0 : M := Classical.choice inferInstance
+  let y0 : N := Classical.choice inferInstance
+  have hc : Fintype.card (Fin (m + n)) =
+      Module.finrank ℝ (TangentSpace (I.prod J) (x0, y0)) := by
+    rw [Fintype.card_fin]
+    exact O.dimension_eq.symm
+  rcases Orientation.eq_or_eq_neg (O.orientation (x0, y0))
+    ((productOrientation I J hm hn oM oN).orientation (x0, y0)) hc with h | h
+  · exact Or.inl (ManifoldOrientation.eq_of_eq_at O _ (x0, y0) h)
+  · exact Or.inr (ManifoldOrientation.eq_of_eq_at O _ (x0, y0) h)
+
 end DifferentialGeometry

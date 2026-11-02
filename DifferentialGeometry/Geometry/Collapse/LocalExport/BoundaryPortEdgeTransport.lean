@@ -3,6 +3,7 @@ import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryPortEdgeGraph
 import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryPortEdgeRowsSupply
 import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryPortGlobalBlockMapBridge
 import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryPortSlimTransport
+import DifferentialGeometry.Analysis.Normed.Homogeneous
 
 set_option autoImplicit false
 
@@ -34,23 +35,13 @@ theorem norm_le_mul_sqrt_of_unit {V F : Type*} [AddCommGroup V] [Module ℝ V]
     (hq : ∀ (c : ℝ) (w : V), q (c • w) = c ^ 2 * q w) (hq0 : ∀ w, 0 ≤ q w)
     (hqz : ∀ w, q w = 0 → w = 0) {e : ℝ} (he : ∀ w, q w = 1 → ‖D w‖ < e) (w : V) :
     ‖D w‖ ≤ e * Real.sqrt (q w) := by
-  by_cases hw : q w = 0
-  · have hw0 := hqz w hw
-    have h0 : D 0 = 0 := by
-      have := hD 0 0
-      rwa [zero_smul, zero_smul] at this
-    have hq00 : q 0 = 0 := by simpa using hq 0 0
-    rw [hw0, h0, norm_zero, hq00, Real.sqrt_zero, mul_zero]
-  · have hpos : 0 < q w := lt_of_le_of_ne (hq0 w) (Ne.symm hw)
-    have hr : 0 < Real.sqrt (q w) := Real.sqrt_pos.mpr hpos
-    have hr2 : Real.sqrt (q w) ^ 2 = q w := Real.sq_sqrt hpos.le
-    have hw1 : q ((Real.sqrt (q w))⁻¹ • w) = 1 := by
-      rw [hq, inv_pow, hr2, inv_mul_cancel₀ hpos.ne']
-    have h1 := he _ hw1
-    have h2 : D w = Real.sqrt (q w) • D ((Real.sqrt (q w))⁻¹ • w) := by
-      rw [← hD, smul_smul, mul_inv_cancel₀ hr.ne', one_smul]
-    rw [h2, norm_smul, Real.norm_eq_abs, abs_of_pos hr, mul_comm]
-    exact mul_le_mul_of_nonneg_right h1.le hr.le
+  refine DifferentialGeometry.Analysis.norm_le_mul_sqrt_of_unit D q hD hq hq0 ?_ he w
+  intro w' hw'
+  rw [hqz w' hw']
+  have h0 : D 0 = 0 := by
+    have := hD 0 0
+    rwa [zero_smul, zero_smul] at this
+  exact h0
 
 variable {K : ℕ} {A : ℝ → ℝ} {β : ℕ → ℝ}
   {βd εN Λ w Δ σs σc μ b s b' s' ε γc βc Lmax τ γ δ εr e T V vs ζ Λz θ : ℝ}
@@ -203,7 +194,8 @@ theorem edgeDeriv_homog (i : S.EdgeIdx) (sgn c : S.IntTag → ℝ)
   have hri := S.rho_pos i.1
   have hr2 : (S.rho i.1)⁻¹ ^ 2 ≠ 0 := pow_ne_zero 2 (inv_ne_zero hri.ne')
   intro w
-  refine norm_le_mul_sqrt_of_unit (fun w => (S.rho i.1)⁻¹ • mvfderiv 𝓘(ℝ, E3)
+  refine DifferentialGeometry.Analysis.norm_le_mul_sqrt_of_unit
+    (fun w => (S.rho i.1)⁻¹ • mvfderiv 𝓘(ℝ, E3)
       (fun y => blockRestrict (S.stageTags 1) (S.interiorMapOn y)) x w -
         fderiv ℝ (S.edgeModelOf i sgn c) (S.edgeEta i.1 x)
           (mvfderiv 𝓘(ℝ, E3) (S.edgeEta i.1) x w))
@@ -217,13 +209,16 @@ theorem edgeDeriv_homog (i : S.EdgeIdx) (sgn c : S.IntTag → ℝ)
     exact mul_nonneg (pow_nonneg (inv_nonneg.mpr hri.le) 2)
       (metric_inner_self_nonneg S.completion.metric x w')
   · intro w' hw'
-    by_contra hne
-    have hpos := S.completion.metric.pos x w' hne
-    have hz : S.completion.metric.inner x w' w' = 0 := by
-      rcases mul_eq_zero.mp hw' with h0 | h0
-      · exact absurd h0 hr2
-      · exact h0
-    exact absurd hz hpos.ne'
+    have hzero : w' = 0 := by
+      by_contra hne
+      have hpos := S.completion.metric.pos x w' hne
+      have hz : S.completion.metric.inner x w' w' = 0 := by
+        rcases mul_eq_zero.mp hw' with h0 | h0
+        · exact absurd h0 hr2
+        · exact h0
+      exact hpos.ne' hz
+    rw [hzero]
+    simp
 
 theorem edgeModel_props_of_cgp (i : S.EdgeIdx) (sgn c : S.IntTag → ℝ)
     (h : letI := inducedMetricSpace S.completion.metric

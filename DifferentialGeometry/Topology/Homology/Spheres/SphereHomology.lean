@@ -132,10 +132,10 @@ abbrev liftedNorthPoleComplement (n : ℕ) : Set (ULift.{u} (unitSphere n)) := U
 abbrev liftedSouthPoleComplement (n : ℕ) : Set (ULift.{u} (unitSphere n)) := ULift.down ⁻¹' {southPole n}ᶜ
 
 lemma isOpen_liftedNorthPoleComplement (n : ℕ) : IsOpen (liftedNorthPoleComplement.{u} n) :=
-  (isOpen_compl_singleton (northPole n)).preimage continuous_uliftDown
+  (Sphere.isOpen_compl_singleton (northPole n)).preimage continuous_uliftDown
 
 lemma isOpen_liftedSouthPoleComplement (n : ℕ) : IsOpen (liftedSouthPoleComplement.{u} n) :=
-  (isOpen_compl_singleton (southPole n)).preimage continuous_uliftDown
+  (Sphere.isOpen_compl_singleton (southPole n)).preimage continuous_uliftDown
 
 lemma liftedNorthPoleComplement_union_liftedSouthPoleComplement_eq_univ (n : ℕ) : liftedNorthPoleComplement.{u} n ∪ liftedSouthPoleComplement.{u} n = Set.univ := by
   rw [← Set.preimage_union, cover, Set.preimage_univ]

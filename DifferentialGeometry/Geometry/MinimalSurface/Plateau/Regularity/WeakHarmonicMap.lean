@@ -91,7 +91,7 @@ theorem exists_weak_chart_variational_equation_of_disk_energy_minimizing_sequenc
   let A := pullbackMetricCoefficients g r
   let B := pullbackMetricCoefficients g Ψ
   have hUc : IsOpen Uc := chartTargetEuclid_isOpen p
-  have hΨ : ContMDiffOn 𝓘(ℝ, H) 𝓘(ℝ, E) ∞ Ψ Uc := contMDiffOn_chart_symm p
+  have hΨ : ContMDiffOn 𝓘(ℝ, H) 𝓘(ℝ, E) ∞ Ψ Uc := Analysis.Laplacian.MetricExtension.contMDiffOn_chart_symm p
   have hβ : ContDiffOn ℝ ∞ β Uc := (hΦ.comp_contMDiffOn hΨ).contDiffOn
   have hB : ContDiffOn ℝ 1 B Uc :=
     (contDiffOn_pullback_metric_coefficients g hUc hΨ).of_le (by simp)

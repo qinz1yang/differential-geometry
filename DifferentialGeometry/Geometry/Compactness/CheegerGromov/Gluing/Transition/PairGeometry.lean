@@ -78,27 +78,14 @@ theorem NetLimitData.sigmaBall_nesting
       mul_le_mul_of_nonneg_right hE2ge1 hlamBetaPos.le
   have hscalePos : 0 < E2 * L.lamInf β :=
     mul_pos (zero_lt_one.trans_le hE2ge1) hlamBetaPos
-  intro z hz
-  rw [Metric.mem_ball] at hz ⊢
-  have htri := dist_triangle z x y
-  have hdistZero :
-      dist z y < 21 * L.lamInf α + 5 * L.lamInf β := by
+  refine Metric.ball_subset_ball' ?_
+  have hdist : 16 * L.lamInf α + dist x y < 26 * (E2 * L.lamInf β) := by
     nlinarith
-  have hdist : dist z y < 26 * (E2 * L.lamInf β) := by
-    have hbound :
-        21 * L.lamInf α + 5 * L.lamInf β ≤
-          26 * (E2 * L.lamInf β) := by
-      nlinarith
-    exact hdistZero.trans_le hbound
-  calc
-    dist z y < 26 * (E2 * L.lamInf β) := hdist
-    _ < (205 / 2 : Real) * (E2 * L.lamInf β) := by
-      apply mul_lt_mul_of_pos_right
-      · norm_num
-      · exact hscalePos
-    _ = (exponentialBallRadiusFactor hd D / 2) * L.lamInf β := by
-      rw [exponentialBallRadiusFactor, ← hE2]
-      ring
+  have hfac : 26 * (E2 * L.lamInf β) ≤
+      (exponentialBallRadiusFactor hd D / 2) * L.lamInf β := by
+    rw [exponentialBallRadiusFactor, ← hE2]
+    nlinarith [hscalePos]
+  linarith
 
 theorem NetLimitData.pair_exp_maps
     (hd : InjectivityRadiusDecay (I := I) X) {D : Real} (hD : 0 < D)

@@ -16,7 +16,7 @@ variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
     {D : RealTimeInterval} {a b : ℝ}
 
 omit [FiniteDimensional ℝ E] [CompleteSpace E] [SigmaCompactSpace M] [T2Space M] in
-theorem ProductCurve.inner_self_nonneg (c : ProductCurve M)
+protected theorem ProductCurve.inner_self_nonneg (c : ProductCurve M)
     (g : ℝ → SmoothRiemannianMetric I M) (lambda x t : ℝ) (V : c.Field (I := I)) :
     0 ≤ c.inner g lambda x t (V x t) (V x t) := by
   rw [ProductCurve.inner]

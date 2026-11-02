@@ -1,5 +1,6 @@
 import DifferentialGeometry.Analysis.Spectral.Intrinsic.Garding.Pairing.Parametric
 import DifferentialGeometry.Analysis.Spectral.Tensor.SobolevScale.Pairing.FiniteSpectral
+import DifferentialGeometry.Analysis.Sobolev.Absorption
 
 open DifferentialGeometry.Analysis.Sobolev
 open DifferentialGeometry.Geometry.Curvature
@@ -61,74 +62,28 @@ theorem cc_a1_uniform
                     tensorSobolevWeight (I := I) (M := M) i (n : ℝ) *
                       (T.coeff i) ^ 2) := by
   classical
-  obtain ⟨P, hP_nn, hpair⟩ :=
-    iterL_smul_uniform (I := I) (M := M) q n ζ hK hKR hζ
-  obtain ⟨Clo, hClo_nn, hlo⟩ := hsJet_le (I := I) (M := M) q 0 n
-  obtain ⟨Chi, hChi_nn, hhi⟩ := hsJet_le (I := I) (M := M) q 0 (n + 1)
-  let Q : ℝ := P * Chi * Clo
-  have hQ_nn : 0 ≤ Q := by
-    dsimp only [Q]
-    positivity
-  refine ⟨4 * Q ^ 2, by positivity, ?_⟩
+  obtain ⟨Cmid, hCmid_nn, hbound⟩ :=
+    DifferentialGeometry.Analysis.Sobolev.exists_absorption_bound_scalarMul
+      (I := I) (M := M) q ζ hK hKR hζ n
+  refine ⟨Cmid, hCmid_nn, ?_⟩
   intro t ht S T hT hsub
   let U : SmoothCcTensor q 0 0 :=
     tensorHsSmoothRepr (I := I) (M := M) T hT
   let A : SmoothCcTensor q 0 0 :=
     scalarSmul (I := I) (M := M) q 0 0 (ζ t) U
-  let Jhi : ℝ :=
-    ∑ j ∈ Finset.range (n + 2),
-      ‖iteratedCovGrad (I := I) q 0 0 j U‖
-  let Jlo : ℝ :=
-    ∑ j ∈ Finset.range (n + 1),
-      ‖iteratedCovGrad (I := I) q 0 0 j U‖
-  let Hhi : ℝ :=
-    ‖ccTensorToHs (I := I) (M := M) q 0 ((n + 1 : ℕ) : ℝ) U‖
-  let Hlo : ℝ := ‖ccTensorToHs (I := I) (M := M) q 0 (n : ℝ) U‖
-  have hpairU :
-      |tensorL2Inner (I := I) (M := M) q 0 0
-          (oneMinusConnLapSmoothIter (I := I) q 0 0 n U).toFun A.toFun| ≤
-        P * (Jhi * Jlo) := by
-    simpa only [A, Jhi, Jlo] using hpair t ht U
-  have hhiU : Jhi ≤ Chi * Hhi := by
-    have h := hhi U
-    simpa only [Jhi, Hhi, show n + 1 + 1 = n + 2 by omega] using h
-  have hloU : Jlo ≤ Clo * Hlo := by
-    simpa only [Jlo, Hlo] using hlo U
-  have hJhi_nn : 0 ≤ Jhi := Finset.sum_nonneg (fun _ _ => norm_nonneg _)
-  have hJlo_nn : 0 ≤ Jlo := Finset.sum_nonneg (fun _ _ => norm_nonneg _)
-  have hHhi_nn : 0 ≤ Hhi := norm_nonneg _
-  have hHlo_nn : 0 ≤ Hlo := norm_nonneg _
-  have hprod : Jhi * Jlo ≤ (Chi * Hhi) * (Clo * Hlo) :=
-    mul_le_mul hhiU hloU hJlo_nn (mul_nonneg hChi_nn hHhi_nn)
-  have hrem :
-      |tensorL2Inner (I := I) (M := M) q 0 0
-          (oneMinusConnLapSmoothIter (I := I) q 0 0 n U).toFun A.toFun| ≤
-        Q * Hhi * Hlo := by
-    calc
-      |tensorL2Inner (I := I) (M := M) q 0 0
-          (oneMinusConnLapSmoothIter (I := I) q 0 0 n U).toFun A.toFun| ≤
-          P * (Jhi * Jlo) := hpairU
-      _ ≤ P * ((Chi * Hhi) * (Clo * Hlo)) :=
-        mul_le_mul_of_nonneg_left hprod hP_nn
-      _ = Q * Hhi * Hlo := by simp only [Q]; ring
-  have hsquare : 0 ≤ (Hhi - 4 * Q * Hlo) ^ 2 := sq_nonneg _
-  have hsmooth :
-      2 * tensorL2Inner (I := I) (M := M) q 0 0
-          (oneMinusConnLapSmoothIter (I := I) q 0 0 n U).toFun A.toFun ≤
-        ((1 : ℝ) / 4) * Hhi ^ 2 + (4 * Q ^ 2) * Hlo ^ 2 := by
-    nlinarith [le_abs_self (tensorL2Inner (I := I) (M := M) q 0 0
-      (oneMinusConnLapSmoothIter (I := I) q 0 0 n U).toFun A.toFun)]
-  have hhiEnergy : Hhi ^ 2 =
+  have hboundU := hbound t ht U
+  have hpair := finite_cc_pair (I := I) (M := M) q 0 n T hT A
+  have hhiEnergy : ‖ccTensorToHs (I := I) (M := M) q 0 ((n + 1 : ℕ) : ℝ) U‖ ^ 2 =
       ∑ i ∈ hT.toFinset,
         tensorSobolevWeight (I := I) (M := M) i ((n + 1 : ℕ) : ℝ) *
           (T.coeff i) ^ 2 := by
-    simpa only [Hhi, U] using
+    simpa only [U] using
       finite_repr_norm (I := I) (M := M) q 0 (n + 1) T hT
-  have hloEnergy : Hlo ^ 2 =
+  have hloEnergy : ‖ccTensorToHs (I := I) (M := M) q 0 (n : ℝ) U‖ ^ 2 =
       ∑ i ∈ hT.toFinset,
         tensorSobolevWeight (I := I) (M := M) i (n : ℝ) *
           (T.coeff i) ^ 2 := by
-    simpa only [Hlo, U] using
+    simpa only [U] using
       finite_repr_norm (I := I) (M := M) q 0 n T hT
   have hcore :
       2 * ∑ i ∈ hT.toFinset,
@@ -140,13 +95,46 @@ theorem cc_a1_uniform
             (∑ i ∈ hT.toFinset,
               tensorSobolevWeight (I := I) (M := M) i
                   ((n + 1 : ℕ) : ℝ) * (T.coeff i) ^ 2) +
-          (4 * Q ^ 2) *
+          Cmid *
             (∑ i ∈ hT.toFinset,
               tensorSobolevWeight (I := I) (M := M) i (n : ℝ) *
                 (T.coeff i) ^ 2) := by
-    rw [finite_cc_pair (I := I) (M := M) q 0 n T hT A]
-    rw [← hhiEnergy, ← hloEnergy]
-    exact hsmooth
+    have hhiEnergy' : ‖ccTensorToHs (I := I) (M := M) q 0 ((n + 1 : ℕ) : ℝ)
+        (tensorHsSmoothRepr (I := I) (M := M) T hT)‖ ^ 2 =
+        ∑ i ∈ hT.toFinset,
+          tensorSobolevWeight (I := I) (M := M) i ((n + 1 : ℕ) : ℝ) *
+            (T.coeff i) ^ 2 := by
+      simpa only [U] using hhiEnergy
+    have hloEnergy' : ‖ccTensorToHs (I := I) (M := M) q 0 (n : ℝ)
+        (tensorHsSmoothRepr (I := I) (M := M) T hT)‖ ^ 2 =
+        ∑ i ∈ hT.toFinset,
+          tensorSobolevWeight (I := I) (M := M) i (n : ℝ) *
+            (T.coeff i) ^ 2 := by
+      simpa only [U] using hloEnergy
+    have hboundU' := hboundU
+    dsimp only [U, A] at hboundU'
+    rw [hhiEnergy', hloEnergy'] at hboundU'
+    calc
+      2 * ∑ i ∈ hT.toFinset,
+          tensorSobolevWeight (I := I) (M := M) i (n : ℝ) *
+            (T.coeff i * tensorL2Coeff (I := I) (M := M)
+              (tensorResolventL2_isCompactOperator (I := I) (M := M) q 0 0)
+              (SmoothCcTensor.toL2 (scalarSmul (I := I) (M := M) q 0 0 (ζ t)
+                (tensorHsSmoothRepr (I := I) (M := M) T hT))) i)
+          = 2 * tensorL2Inner (I := I) (M := M) q 0 0
+              (oneMinusConnLapSmoothIter (I := I) q 0 0 n
+                (tensorHsSmoothRepr (I := I) (M := M) T hT)).toFun
+              (scalarSmul (I := I) (M := M) q 0 0 (ζ t)
+                (tensorHsSmoothRepr (I := I) (M := M) T hT)).toFun := by
+            rw [hpair]
+      _ ≤ ((1 : ℝ) / 4) *
+            (∑ i ∈ hT.toFinset,
+              tensorSobolevWeight (I := I) (M := M) i
+                  ((n + 1 : ℕ) : ℝ) * (T.coeff i) ^ 2) +
+          Cmid *
+            (∑ i ∈ hT.toFinset,
+              tensorSobolevWeight (I := I) (M := M) i (n : ℝ) *
+                (T.coeff i) ^ 2) := hboundU'
   have hcoeff {i} (hi : i ∉ hT.toFinset) : T.coeff i = 0 := by
     by_contra hne
     exact hi (hT.mem_toFinset.mpr (Function.mem_support.mpr hne))
@@ -185,7 +173,11 @@ theorem cc_a1_uniform
     intro i _ hi
     norm_num [hcoeff hi]
   rw [← hlhs, ← hhigh, ← hlow]
-  simpa only [A, U] using hcore
+  exact hcore
+
+theorem cc_a1_uniform._proof_1_1 : ∀ n : ℕ, ¬n + 1 + 1 = n + 2 → False := by
+  intro n h
+  omega
 
 end DifferentialGeometry.Analysis.Spectral
 

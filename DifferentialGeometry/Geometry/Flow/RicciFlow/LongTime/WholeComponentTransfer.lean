@@ -2,6 +2,8 @@ import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.SectionalLowerCompa
 import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.WholeComponentSurvivor
 import DifferentialGeometry.Geometry.Neck.FiniteHornGeometry
 import DifferentialGeometry.Topology.ThreeManifold.EventData
+import DifferentialGeometry.Geometry.Metric.Distance.Component
+import DifferentialGeometry.Topology.Manifold.PartialDiffeomorph.Connected
 
 set_option autoImplicit false
 
@@ -26,18 +28,7 @@ variable {P : Type u} [TopologicalSpace P] [ChartedSpace ThreeSpace P] [IsManifo
 omit [T2Space P] [SigmaCompactSpace P] in
 theorem riemannianBallOf_subset_connectedComponent (g : SmoothRiemannianMetric I3 P)
     (x : P) (ρ : ℝ) : riemannianBallOf (I := I3) g x ρ ⊆ connectedComponent x := by
-  intro y hy
-  have hρ : 0 < ρ := by
-    by_contra h
-    change riemannianEDistOf (I := I3) g x y < ENNReal.ofReal ρ at hy
-    rw [ENNReal.ofReal_eq_zero.mpr (not_lt.mp h)] at hy
-    exact ENNReal.not_lt_zero hy
-  have hx : x ∈ riemannianBallOf (I := I3) g x ρ := by
-    change riemannianEDistOf (I := I3) g x x < ENNReal.ofReal ρ
-    rw [riemannianEDistOf_self]
-    exact ENNReal.ofReal_pos.mpr hρ
-  exact IsPreconnected.subset_connectedComponent
-    (DifferentialGeometry.isPathConnected_riemannianBallOf g x hρ).isConnected.isPreconnected hx hy
+  exact DifferentialGeometry.riemannianBallOf_subset_connectedComponent g x ρ
 
 omit [T2Space P] [SigmaCompactSpace P] in
 theorem riemannianClosedBallOf_subset_connectedComponent
@@ -55,14 +46,7 @@ theorem image_connectedComponent (F : PartialDiffeomorph I3 I3 P N ∞) {x : P}
     (hK : IsCompact (connectedComponent x)) (hsrc : connectedComponent x ⊆ F.source) :
     (F : P → N) '' connectedComponent x = connectedComponent (F x) := by
   have : LocallyConnectedSpace P := ChartedSpace.locallyConnectedSpace ThreeSpace P
-  have hopen : IsOpen ((F : P → N) '' connectedComponent x) :=
-    F.toOpenPartialHomeomorph.isOpen_image_of_subset_source isOpen_connectedComponent hsrc
-  have hclosed : IsClosed ((F : P → N) '' connectedComponent x) :=
-    (hK.image_of_continuousOn (F.contMDiffOn_toFun.continuousOn.mono hsrc)).isClosed
-  have hconn : IsPreconnected ((F : P → N) '' connectedComponent x) :=
-    isPreconnected_connectedComponent.image _ (F.contMDiffOn_toFun.continuousOn.mono hsrc)
-  exact subset_antisymm (hconn.subset_connectedComponent ⟨x, mem_connectedComponent, rfl⟩)
-    (IsClopen.connectedComponent_subset ⟨hclosed, hopen⟩ ⟨x, mem_connectedComponent, rfl⟩)
+  exact OpenPartialHomeomorph.image_connectedComponent F.toOpenPartialHomeomorph hK hsrc
 
 theorem scalar_bounds_real {a a' q q' θ C2 C2' : ℝ} (hq : 0 < q) (hC2 : 1 ≤ C2)
     (hC2' : 1000 * C2 ≤ C2') (hθ : θ ≤ 1 / (2 * C2)) (hlo : C2⁻¹ * q ≤ a)

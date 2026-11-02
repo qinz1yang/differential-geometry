@@ -1,6 +1,7 @@
 import Mathlib.Analysis.Complex.Isometry
 import DifferentialGeometry.Geometry.Hyperbolic.Hyperboloid.BoundaryTranslation
 import DifferentialGeometry.Geometry.Hyperbolic.Hyperboloid.Equivariance
+import DifferentialGeometry.Geometry.Hyperbolic.Boundary.Mobius
 
 noncomputable section
 
@@ -312,19 +313,8 @@ theorem exists_isometryEquiv_boundary_similarity
       boundaryHomeomorph e sphereNorthPole = sphereNorthPole ∧
       ∀ z : ℂ, boundaryHomeomorph e (stereographicComplex.symm z).val =
         (stereographicComplex.symm (r • R z + b)).val := by
-  have hrC : (r : ℂ) ≠ 0 := by exact_mod_cast hr.ne'
-  let e := (spatialIsometry R).trans
-    ((boundarySimilarity (r : ℂ) hrC).trans (boundaryTranslation b))
-  refine ⟨e, ?_, ?_⟩
-  · simp only [e, boundaryHomeomorph_trans, Homeomorph.trans_apply]
-    rw [spatialIsometry_boundary_northPole, boundaryHomeomorph_boundarySimilarity_northPole,
-      boundaryHomeomorph_boundaryTranslation_northPole]
-  · intro z
-    simp only [e, boundaryHomeomorph_trans, Homeomorph.trans_apply]
-    rw [spatialIsometry_boundary_stereographicComplex_symm,
-      boundaryHomeomorph_boundarySimilarity_stereographicComplex_symm,
-      boundaryHomeomorph_boundaryTranslation_stereographicComplex_symm]
-    rfl
+  obtain ⟨e, he, -⟩ := exists_unique_isometryEquiv_of_boundary_similarity r hr R b
+  exact ⟨e, he.1, he.2⟩
 
 theorem exists_unique_isometryEquiv_boundaryHomeomorph_eq_of_similarity
     (H : Metric.sphere (0 : E3) 1 ≃ₜ Metric.sphere (0 : E3) 1)
@@ -344,20 +334,22 @@ theorem exists_unique_isometryEquiv_boundaryHomeomorph_eq_of_similarity
     have hh := hH y
     rw [hy, hz] at hh
     exact (stereographicComplex.symm y).property (H.injective hh)
-  obtain ⟨e, hen, hez⟩ := exists_isometryEquiv_boundary_similarity r hr R b
-  have he : boundaryHomeomorph e = H := by
+  obtain ⟨e, he, -⟩ := exists_unique_isometryEquiv_of_boundary_similarity r hr R b
+  have hb : boundaryHomeomorph e = H := by
     apply Homeomorph.ext
     intro ξ
     by_cases hξ : ξ = sphereNorthPole
-    · rw [hξ, hen, hHn]
+    · rw [hξ, he.1, hHn]
     · let z := stereographicComplex ⟨ξ, hξ⟩
       have hz : (stereographicComplex.symm z).val = ξ :=
         congrArg Subtype.val (stereographicComplex.symm_apply_apply ⟨ξ, hξ⟩)
-      rw [← hz, hez, hH]
-  refine ⟨e, he, ?_⟩
+      rw [← hz, he.2, hH]
+  refine ⟨e, hb, ?_⟩
   intro e' he'
-  apply eq_of_boundaryHomeomorph_eq (E := E3) ?_ (he'.trans he.symm)
-  rw [← Module.finrank_eq_rank, finrank_euclideanSpace]
-  norm_num
+  have hdim : 2 ≤ Module.rank ℝ E3 := by
+    rw [← Module.finrank_eq_rank, finrank_euclideanSpace]
+    norm_num
+  exact DifferentialGeometry.Geometry.Hyperbolic.eq_of_boundaryHomeomorph_eq
+    (E := E3) (F := E3) hdim (he'.trans hb.symm)
 
 end DifferentialGeometry.Hyperboloid

@@ -1,4 +1,5 @@
 import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition.Models.LoopRegion
+import DifferentialGeometry.Geometry.Collapse.FiniteZeroCore.CoreBoundary
 
 set_option autoImplicit false
 noncomputable section
@@ -9,27 +10,18 @@ namespace DifferentialGeometry.Topology.ThreeManifold.GraphManifold
 
 theorem loopSolidTorus_interior_height {p : SphereCarrier.{0}}
     (hp : p ∈ interior solidTorusSet.{0}) : cliffordHeight p < 0 := by
-  have hm : p ∈ solidTorusSet.{0} := interior_subset hp
-  have hle : cliffordHeight p ≤ 0 := hm
-  by_contra hn
-  have he : cliffordHeight p = 0 := le_antisymm hle (not_lt.mp hn)
-  have hs : p ∈ cliffordSeamTarget := by
-    refine ⟨?_, sphereSecond_ne_zero_of_mem hm⟩
-    intro hz
-    have hf := norm_sphereFirst_sq_eq p
-    rw [he] at hf
-    rw [hz, norm_zero] at hf
-    norm_num at hf
-  have hi : cliffordSeam.{0}.symm.toOpenPartialHomeomorph.IsImage solidTorusSet.{0}
-      (Set.univ ×ˢ Set.Iic (0 : ℝ)) := by
-    intro q hq
-    change ((cliffordSeamInv q).1 ∈ Set.univ ∧ (cliffordSeamInv q).2 ≤ 0 ↔
-      cliffordHeight q ≤ 0)
-    simp [cliffordSeamInv]
-  have hh := (hi.interior hs).mpr hp
-  rw [interior_prod_eq, interior_univ, interior_Iic] at hh
-  have hl : cliffordHeight p < 0 := hh.2
-  exact hn hl
+  have hfr := DifferentialGeometry.Geometry.Collapse.frontier_sublevel_eq_level_of_regular
+    (I := 𝓡 3)
+    contMDiff_cliffordHeight.continuous (c := 0) fun q hq =>
+      ⟨contMDiff_cliffordHeight.contMDiffAt.of_le (by norm_num),
+        cliffordHeight_regular q hq⟩
+  have hmem : p ∈ solidTorusSet.{0} := interior_subset hp
+  have hle : cliffordHeight p ≤ 0 := hmem
+  have hnot : p ∉ frontier solidTorusSet.{0} :=
+    Set.disjoint_left.mp disjoint_interior_frontier hp
+  change p ∉ frontier {x | cliffordHeight x ≤ 0} at hnot
+  rw [hfr] at hnot
+  exact lt_of_le_of_ne hle hnot
 
 theorem loopCircleRegion_rim_interior (b : Bool) (θ : Circle) {v : ℝ × ℝ}
     (hv : v ∈ rimBox 2) :

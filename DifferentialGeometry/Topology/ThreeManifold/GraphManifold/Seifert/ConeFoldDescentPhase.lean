@@ -57,7 +57,7 @@ def foldFar : Set ℂ := {z | 0 < z.im ∧ 2 * σ.width / 3 < foldSplit z}
 def foldNear : Set ℂ := {z | 0 < z.im ∧ foldSplit z < σ.width / 3}
 
 theorem foldSplit_refl_zero (z : ℂ) : foldSplit (σ.refl 0 z) = -foldSplit z := by
-  simp [foldSplit, refl, Complex.normSq_neg, Complex.normSq_conj]
+  simp [foldSplit, ConeShape.refl, Complex.normSq_neg, Complex.normSq_conj]
 
 theorem width_le_half : σ.width ≤ 1 / 2 := by
   have h1 := Real.cos_le_one σ.θ₁

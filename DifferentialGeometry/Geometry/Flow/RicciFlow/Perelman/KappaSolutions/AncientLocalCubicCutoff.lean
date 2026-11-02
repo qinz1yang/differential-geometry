@@ -1,5 +1,6 @@
 import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.KappaSolutions.AncientLocalEllipticity
 import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.KappaSolutions.AncientLocalScalarOperatorBounds
+import DifferentialGeometry.Geometry.Operator.Gradient.Radial
 
 set_option autoImplicit false
 noncomputable section
@@ -30,24 +31,6 @@ private theorem chartRadiusSq_smoothOn (c : M) :
     ((toEuclidean (E := E)).contDiff.comp (contDiff_id.sub contDiff_const)).norm_sq ℝ
   exact hq.contMDiff.comp_contMDiffOn (contMDiffOn_extChartAt (I := I) (x := c))
 
-omit [CompleteSpace E] [NeZero (Module.finrank ℝ E)] in
-private theorem radial_partial (z z₀ : E) (ρ : ℝ) (i : Fin (Module.finrank ℝ E)) :
-    partialDeriv (E := E) i (fun w => ρ ^ 2 - ‖toEuclidean (E := E) (w - z₀)‖ ^ 2) z =
-      -2 * (toEuclidean (E := E) (z - z₀)) i := by
-  have h := (((toEuclidean (E := E)).hasFDerivAt.comp z
-    ((hasFDerivAt_id z).sub_const z₀))).norm_sq
-  have h' := h.const_sub (ρ ^ 2)
-  simp only [Function.comp_def, id_eq] at h'
-  unfold partialDeriv
-  rw [h'.fderiv]
-  simp only [neg_apply,
-    ContinuousLinearMap.comp_apply, smul_apply,
-    ContinuousLinearMap.id_apply, ContinuousLinearEquiv.coe_coe,
-    coe_innerSL_apply, chartModelBasis_apply,
-    ContinuousLinearEquiv.apply_symm_apply, EuclideanSpace.inner_single_right,
-    starRingEnd_apply, star_trivial, one_mul]
-  ring
-
 omit [CompleteSpace E] [NeZero (Module.finrank ℝ E)]
   [T2Space M] [SigmaCompactSpace M] [BoundarylessManifold I M] in
 private theorem radial_gradient_formula
@@ -60,34 +43,8 @@ private theorem radial_gradient_formula
         chartInvGramOnE (I := I) g c i j (extChartAt I c x) *
           (toEuclidean (E := E) (extChartAt I c x - extChartAt I c c)) i *
           (toEuclidean (E := E) (extChartAt I c x - extChartAt I c c)) j := by
-  have hxext : x ∈ (extChartAt I c).source := by simpa only [extChartAt_source] using hx
-  have hz := (extChartAt I c).map_source hxext
-  have hW := isOpen_extChartAt_target (I := I) c
-  have hsymm : Tendsto (extChartAt I c).symm (𝓝 (extChartAt I c x)) (𝓝 x) := by
-    simpa only [(extChartAt I c).left_inv hxext] using
-      ((continuousOn_extChartAt_symm (I := I) c).continuousAt (hW.mem_nhds hz)).tendsto
-  have hchart : scalarOnE (I := I) c f =ᶠ[𝓝 (extChartAt I c x)]
-      (fun y => ρ ^ 2 - ‖toEuclidean (E := E) (y - extChartAt I c c)‖ ^ 2) := by
-    filter_upwards [hfeq.comp_tendsto hsymm, hW.mem_nhds hz] with y hy hyW
-    change f ((extChartAt I c).symm y) = _
-    simp only [Function.comp_apply] at hy
-    rw [hy]
-    simp only [chartRadiusSq, (extChartAt I c).right_inv hyW]
-  have hpartial (i : Fin (Module.finrank ℝ E)) :
-      partialDeriv (E := E) i (scalarOnE (I := I) c f) (extChartAt I c x) =
-        -2 * (toEuclidean (E := E) (extChartAt I c x - extChartAt I c c)) i := by
-    change fderiv ℝ (scalarOnE (I := I) c f) (extChartAt I c x) (chartModelBasis E i) = _
-    rw [hchart.fderiv_eq]
-    exact radial_partial _ _ ρ i
-  change g.inner x (gradFun (I := I) g f x) (gradFun (I := I) g f x) = _
-  rw [grad_norm_sq_chart g c (hf.mdifferentiable (by simp) x) hx]
-  simp_rw [hpartial]
-  simp only [chartInvGramOnE_def, (extChartAt I c).left_inv hxext]
-  rw [Finset.mul_sum]
-  refine Finset.sum_congr rfl fun i _ => ?_
-  rw [Finset.mul_sum]
-  refine Finset.sum_congr rfl fun j _ => ?_
-  ring
+  exact gradient_norm_sq_eq_four_mul_chartInvGram_radial (I := I) g hf c x hx ρ
+    (by simpa only [chartRadiusSq] using hfeq)
 
 theorem exists_ancient_local_cubic_cutoff
     {D : RealTimeInterval} (S : SolutionOn (I := I) (M := M) D) (hS : IsSolutionOn S)

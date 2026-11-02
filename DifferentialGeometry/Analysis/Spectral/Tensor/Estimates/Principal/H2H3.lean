@@ -2,6 +2,7 @@ import DifferentialGeometry.Analysis.Sobolev.TensorHilbert.OperatorField.Applica
 import DifferentialGeometry.Analysis.Spectral.Tensor.Estimates.Embedding.H2Pointwise
 import DifferentialGeometry.Analysis.Sobolev.TensorHilbert.OperatorField.Parametric.ApplicationJetBound
 import DifferentialGeometry.Analysis.Spectral.Tensor.Estimates.OperatorField.LpProduct
+import DifferentialGeometry.Analysis.Sobolev.OperatorField.ApplicationTame
 
 open DifferentialGeometry.TensorMetric (riemannianFiberNormSq
   riemannianFiberNormSq_nonneg)
@@ -11,7 +12,7 @@ open DifferentialGeometry.Analysis.Elliptic
 
 namespace DifferentialGeometry.Analysis.Spectral
 
-open scoped ContDiff Manifold _root_.Topology BigOperators
+open scoped ContDiff _root_.Manifold _root_.Topology BigOperators
 open DifferentialGeometry.Integral.L2
 
 open DifferentialGeometry.Analysis.Parabolic.TensorSpectral
@@ -292,144 +293,7 @@ theorem operatorFieldApplication_h2_h3_h1
             (operatorFieldApply (I := I) (M := M) g (s + 2) c Φ
               (iteratedCovGrad (I := I) g 0 s 2 U))‖ ≤
           C * A * ‖ccTensorToHs (I := I) (M := M) g s (3 : ℝ) U‖ := by
-  classical
-  obtain ⟨Csp, hCsp, hsp⟩ := hs_le_jet (I := I) (M := M) g c 1
-  obtain ⟨Cin, hCin, hin⟩ := hsJet_le (I := I) (M := M) g s 3
-  obtain ⟨Cgr, hCgr, hgr⟩ := hs3_grad_low2 (I := I) (M := M) hDim g s
-  obtain ⟨Ccr, hCcr, hcr⟩ := operatorFieldApplication_grad_l2 (I := I) (M := M) g s c
-  let d : ℝ := Module.finrank ℝ E
-  let sd : ℝ := Real.sqrt d
-  let K : ℝ := Cin + Ccr * Cgr + sd * Cin
-  refine ⟨Csp * K, by
-    dsimp [K, sd, d]
-    positivity, ?_⟩
-  intro Φ U A hA hΦsup hΦjet
-  let N : ℝ := ‖ccTensorToHs (I := I) (M := M) g s (3 : ℝ) U‖
-  let V : SmoothCcTensor g 0 (s + 1) :=
-    covGrad (I := I) (M := M) g 0 s U
-  let W : SmoothCcTensor g 0 (s + 2) :=
-    iteratedCovGrad (I := I) g 0 s 2 U
-  let Y : SmoothCcTensor g 0 c :=
-    operatorFieldApply (I := I) (M := M) g (s + 2) c Φ W
-  have hN : 0 ≤ N := norm_nonneg _
-  have hJ :
-      ∑ j ∈ Finset.range 4,
-          ‖iteratedCovGrad (I := I) g 0 s j U‖ ≤ Cin * N := by
-    simpa [N] using hin U
-  have hW0 : ‖W‖ ≤ Cin * N := by
-    dsimp [W]
-    exact (Finset.single_le_sum
-      (f := fun j => ‖iteratedCovGrad (I := I) g 0 s j U‖)
-      (fun j _ => norm_nonneg _) (by norm_num)).trans hJ
-  have hW1 :
-      ‖covGrad (I := I) (M := M) g 0 (s + 2) W‖ ≤ Cin * N := by
-    have hpick : ‖iteratedCovGrad (I := I) g 0 s 3 U‖ ≤ Cin * N :=
-      (Finset.single_le_sum
-        (f := fun j => ‖iteratedCovGrad (I := I) g 0 s j U‖)
-        (fun j _ => norm_nonneg _) (by norm_num)).trans hJ
-    rw [show ‖covGrad (I := I) (M := M) g 0 (s + 2) W‖ =
-        ‖iteratedCovGrad (I := I) g 0 s 3 U‖ by
-      exact grad_iteratedCovGrad2_norm (I := I) (M := M) g s U]
-    exact hpick
-  have hVsup : ∀ x : M,
-      riemannianFiberNormSq (I := I) (M := M) g 0 (s + 1) x
-          (V.toSection x) ≤ (Cgr * N) ^ 2 := by
-    simpa [V, N] using (hgr U).1
-  have hVjet :
-      (∑ j ∈ Finset.range 3,
-        ‖iteratedCovGrad (I := I) g 0 (s + 1) j V‖ ^ 2) ≤
-          (Cgr * N) ^ 2 := by
-    simpa [V, N] using (hgr U).2
-  have hcross :
-      ‖operatorFieldApply (I := I) (M := M) g (s + 2) (c + 1)
-          (covGrad (I := I) (M := M) g (s + 2) c Φ) W‖ ≤
-        Ccr * A * (Cgr * N) := by
-    have hc := hcr Φ V A (Cgr * N) hA (mul_nonneg hCgr hN)
-      hΦsup hVsup hΦjet hVjet
-    simpa [V, W, iteratedCovGrad_succ] using hc
-  have hslotSup : ∀ x : M,
-      riemannianFiberNormSq (I := I) (M := M) g
-          ((s + 2) + 1) (c + 1) x
-          ((slotExtend (I := I) (M := M) g (s + 2) c Φ).toSection x) ≤
-        (sd * A) ^ 2 := by
-    intro x
-    rw [riemannianFiberNormSq_slotExtend_eq (I := I) (M := M) g (s + 2) c Φ x]
-    calc
-      (Module.finrank ℝ E : ℝ) *
-          riemannianFiberNormSq (I := I) (M := M) g (s + 2) c x
-            (Φ.toSection x)
-          ≤ (Module.finrank ℝ E : ℝ) * A ^ 2 :=
-        mul_le_mul_of_nonneg_left (hΦsup x) (Nat.cast_nonneg _)
-      _ = (sd * A) ^ 2 := by
-        rw [mul_pow, Real.sq_sqrt (by dsimp [d]; positivity : 0 ≤ d)]
-  have hY0 : ‖Y‖ ≤ Cin * A * N := by
-    have h0 := operatorFieldApply_l2_le_of_pointwise_fiberNormSq_bound_left
-      (I := I) (M := M) g (s + 2) c Φ W A hA hΦsup
-    dsimp [Y]
-    calc
-      ‖operatorFieldApply (I := I) (M := M) g (s + 2) c Φ W‖ ≤ A * ‖W‖ := h0
-      _ ≤ A * (Cin * N) := mul_le_mul_of_nonneg_left hW0 hA
-      _ = Cin * A * N := by ring
-  have hslot :
-      ‖operatorFieldApply (I := I) (M := M) g ((s + 2) + 1) (c + 1)
-          (slotExtend (I := I) (M := M) g (s + 2) c Φ)
-          (covGrad (I := I) (M := M) g 0 (s + 2) W)‖ ≤
-        sd * Cin * A * N := by
-    have hs := operatorFieldApply_l2_le_of_pointwise_fiberNormSq_bound_left
-      (I := I) (M := M) g ((s + 2) + 1) (c + 1)
-      (slotExtend (I := I) (M := M) g (s + 2) c Φ)
-      (covGrad (I := I) (M := M) g 0 (s + 2) W)
-      (sd * A) (mul_nonneg (Real.sqrt_nonneg _) hA) hslotSup
-    calc
-      _ ≤ (sd * A) *
-          ‖covGrad (I := I) (M := M) g 0 (s + 2) W‖ := hs
-      _ ≤ (sd * A) * (Cin * N) :=
-        mul_le_mul_of_nonneg_left hW1
-          (mul_nonneg (Real.sqrt_nonneg _) hA)
-      _ = sd * Cin * A * N := by ring
-  have hY1 :
-      ‖covGrad (I := I) (M := M) g 0 c Y‖ ≤
-        (Ccr * Cgr + sd * Cin) * A * N := by
-    rw [show covGrad (I := I) (M := M) g 0 c Y =
-        operatorFieldApply (I := I) (M := M) g (s + 2) (c + 1)
-            (covGrad (I := I) (M := M) g (s + 2) c Φ) W +
-          operatorFieldApply (I := I) (M := M) g ((s + 2) + 1) (c + 1)
-            (slotExtend (I := I) (M := M) g (s + 2) c Φ)
-            (covGrad (I := I) (M := M) g 0 (s + 2) W) by
-      dsimp [Y]
-      exact covGrad_operatorFieldApply_eq (I := I) (M := M) g (s + 2) c Φ W]
-    calc
-      ‖operatorFieldApply (I := I) (M := M) g (s + 2) (c + 1)
-            (covGrad (I := I) (M := M) g (s + 2) c Φ) W +
-          operatorFieldApply (I := I) (M := M) g ((s + 2) + 1) (c + 1)
-            (slotExtend (I := I) (M := M) g (s + 2) c Φ)
-            (covGrad (I := I) (M := M) g 0 (s + 2) W)‖
-          ≤ ‖operatorFieldApply (I := I) (M := M) g (s + 2) (c + 1)
-              (covGrad (I := I) (M := M) g (s + 2) c Φ) W‖ +
-            ‖operatorFieldApply (I := I) (M := M) g ((s + 2) + 1) (c + 1)
-              (slotExtend (I := I) (M := M) g (s + 2) c Φ)
-              (covGrad (I := I) (M := M) g 0 (s + 2) W)‖ := norm_add_le _ _
-      _ ≤ Ccr * A * (Cgr * N) + sd * Cin * A * N :=
-        add_le_add hcross hslot
-      _ = (Ccr * Cgr + sd * Cin) * A * N := by ring
-  have hspec :
-      ‖ccTensorToHs (I := I) (M := M) g c (1 : ℝ) Y‖ ≤
-        Csp * (‖Y‖ + ‖covGrad (I := I) (M := M) g 0 c Y‖) := by
-    rw [← show ((1 : ℕ) : ℝ) = (1 : ℝ) by norm_num]
-    simpa only [Finset.sum_range_succ, Finset.sum_range_zero,
-      zero_add, iteratedCovGrad_zero, iteratedCovGrad_succ, Nat.add_zero] using hsp Y
-  change ‖ccTensorToHs (I := I) (M := M) g c (1 : ℝ) Y‖ ≤ _
-  calc
-    ‖ccTensorToHs (I := I) (M := M) g c (1 : ℝ) Y‖
-        ≤ Csp * (‖Y‖ + ‖covGrad (I := I) (M := M) g 0 c Y‖) := hspec
-    _ ≤ Csp * ((Cin + (Ccr * Cgr + sd * Cin)) * A * N) :=
-      mul_le_mul_of_nonneg_left (by
-        calc
-          ‖Y‖ + ‖covGrad (I := I) (M := M) g 0 c Y‖
-              ≤ Cin * A * N + (Ccr * Cgr + sd * Cin) * A * N :=
-            add_le_add hY0 hY1
-          _ = (Cin + (Ccr * Cgr + sd * Cin)) * A * N := by ring) hCsp
-    _ = (Csp * K) * A * N := by dsimp [K]; ring
+  exact exists_sobolev_norm_apply_second_deriv_le_of_h2_h3 (I := I) (M := M) hDim g s c
 
 theorem operatorFieldApplication_c1_h2_h1
     (hDim : Module.finrank ℝ E = 3)
@@ -794,157 +658,16 @@ theorem operatorFieldApplication_h3_h1
               (iteratedCovGrad (I := I) g 0 s 2 U))‖ ≤
           C * (B0 + B1) *
             ‖ccTensorToHs (I := I) (M := M) g s (3 : ℝ) U‖ := by
-  classical
-  obtain ⟨Csp, hCsp, hsp⟩ := hs_le_jet (I := I) (M := M) g c 1
-  obtain ⟨Cin, hCin, hin⟩ := hsJet_le (I := I) (M := M) g s 3
-  let G0 : ℝ := diagonalGridGrowthFactor (E := E) 0
-  let G1 : ℝ := diagonalGridGrowthFactor (E := E) 1
-  let C0 : ℝ := Real.sqrt G0
-  let C1 : ℝ := Real.sqrt (3 * G1)
-  refine ⟨Csp * (C0 + C1) * Cin, by positivity, ?_⟩
-  intro Φ U B0 B1 hB0 hB1 hΦ0 hΦ1
-  let B : ℝ := B0 + B1
-  let J : ℝ := ∑ j ∈ Finset.range 4,
-    ‖iteratedCovGrad (I := I) g 0 s j U‖
-  let W : SmoothCcTensor g 0 (s + 2) :=
-    iteratedCovGrad (I := I) g 0 s 2 U
-  let A : SmoothCcTensor g 0 c :=
-    operatorFieldApply (I := I) (M := M) g (s + 2) c Φ W
-  have hB : 0 ≤ B := by dsimp [B]; linarith
-  have hB0sq : B0 ^ 2 ≤ B ^ 2 := by
-    apply pow_le_pow_left₀ hB0 _ 2
-    dsimp [B]
-    linarith
-  have hB1sq : B1 ^ 2 ≤ B ^ 2 := by
-    apply pow_le_pow_left₀ hB1 _ 2
-    dsimp [B]
-    linarith
-  have hJ : 0 ≤ J := Finset.sum_nonneg (fun _ _ => norm_nonneg _)
-  have hW0 : ‖W‖ ≤ J := by
-    dsimp [W, J]
-    refine Finset.single_le_sum
-      (f := fun j => ‖iteratedCovGrad (I := I) g 0 s j U‖)
-      (fun _ _ => norm_nonneg _) ?_
-    simp only [Finset.mem_range]
-    omega
-  have hW1 :
-      ‖iteratedCovGrad (I := I) g 0 (s + 2) 1 W‖ ≤ J := by
-    rw [show ‖iteratedCovGrad (I := I) g 0 (s + 2) 1 W‖ =
-        ‖iteratedCovGrad (I := I) g 0 s 3 U‖ by
-      exact grad_iteratedCovGrad2_norm (I := I) (M := M) g s U]
-    dsimp [J]
-    refine Finset.single_le_sum
-      (f := fun j => ‖iteratedCovGrad (I := I) g 0 s j U‖)
-      (fun _ _ => norm_nonneg _) ?_
-    simp only [Finset.mem_range]
-    omega
-  have hW1' : ‖covGrad (I := I) (M := M) g 0 (s + 2) W‖ ≤ J := by
-    simpa only [iteratedCovGrad_succ, iteratedCovGrad_zero, Nat.add_zero] using hW1
-  let K : ℕ → ℝ := fun _ => B ^ 2
-  have hK : ∀ i, i ≤ 1 → 0 ≤ K i := fun _ _ => sq_nonneg B
-  have hΦK : ∀ i, i ≤ 1 → ∀ x : M,
-      riemannianFiberNormSq (I := I) (M := M) g (s + 2) (c + i) x
-          ((iteratedCovGrad (I := I) g (s + 2) c i Φ).toSection x) ≤ K i := by
-    intro i hi x
-    interval_cases i
-    · simpa [K] using (hΦ0 x).trans hB0sq
-    · simpa [K, iteratedCovGrad_succ] using (hΦ1 x).trans hB1sq
-  have hsq0raw := app_jet_sq_le (I := I) (M := M) g (s + 2) c 0
-    Φ W K (fun i hi => hK i (by omega))
-    (fun i hi => hΦK i (by omega))
-  have hsq1raw := app_jet_sq_le (I := I) (M := M) g (s + 2) c 1
-    Φ W K hK hΦK
-  simp only [Finset.sum_range_succ, Finset.sum_range_zero, Nat.reduceAdd,
-    Nat.add_zero, Nat.zero_add, Nat.reduceSub, iteratedCovGrad_zero,
-    iteratedCovGrad_succ] at hsq0raw hsq1raw
-  dsimp [K] at hsq0raw hsq1raw
-  have hsq0raw' :
-      ‖operatorFieldApply (I := I) (M := M) g (s + 2) c Φ W‖ ^ 2 ≤
-        diagonalGridGrowthFactor (E := E) 0 * (B ^ 2 * ‖W‖ ^ 2) := by
-    simpa only [zero_add] using hsq0raw
-  have hsq1raw' :
-      ‖covGrad (I := I) (M := M) g 0 c
-          (operatorFieldApply (I := I) (M := M) g (s + 2) c Φ W)‖ ^ 2 ≤
-        diagonalGridGrowthFactor (E := E) 1 *
-          (B ^ 2 * (‖W‖ ^ 2 +
-            ‖covGrad (I := I) (M := M) g 0 (s + 2) W‖ ^ 2) +
-            B ^ 2 * ‖W‖ ^ 2) := by
-    simpa only [zero_add] using hsq1raw
-  have hsq0 : ‖A‖ ^ 2 ≤ G0 * B ^ 2 * J ^ 2 := by
-    dsimp [A]
-    calc
-      ‖operatorFieldApply (I := I) (M := M) g (s + 2) c Φ W‖ ^ 2
-          ≤ diagonalGridGrowthFactor (E := E) 0 * (B ^ 2 * ‖W‖ ^ 2) := hsq0raw'
-      _ ≤ diagonalGridGrowthFactor (E := E) 0 * (B ^ 2 * J ^ 2) :=
-        mul_le_mul_of_nonneg_left
-          (mul_le_mul_of_nonneg_left
-            (pow_le_pow_left₀ (norm_nonneg W) hW0 2) (sq_nonneg B))
-          (operatorFieldApplicationGdiag_nonneg (E := E) 0)
-      _ = G0 * B ^ 2 * J ^ 2 := by dsimp [G0]; ring
-  have hsq1 :
-      ‖iteratedCovGrad (I := I) g 0 c 1 A‖ ^ 2 ≤
-        (3 * G1) * B ^ 2 * J ^ 2 := by
-    have hW0sq := pow_le_pow_left₀ (norm_nonneg W) hW0 2
-    have hW1sq := pow_le_pow_left₀
-      (norm_nonneg (covGrad (I := I) (M := M) g 0 (s + 2) W)) hW1' 2
-    dsimp [A]
-    change ‖covGrad (I := I) (M := M) g 0 c
-        (operatorFieldApply (I := I) (M := M) g (s + 2) c Φ W)‖ ^ 2 ≤ _
-    calc
-      ‖covGrad (I := I) (M := M) g 0 c
-          (operatorFieldApply (I := I) (M := M) g (s + 2) c Φ W)‖ ^ 2
-          ≤ diagonalGridGrowthFactor (E := E) 1 *
-              (B ^ 2 * (‖W‖ ^ 2 +
-                ‖covGrad (I := I) (M := M) g 0 (s + 2) W‖ ^ 2) +
-                B ^ 2 * ‖W‖ ^ 2) := hsq1raw'
-      _ ≤ diagonalGridGrowthFactor (E := E) 1 * (3 * B ^ 2 * J ^ 2) :=
-        mul_le_mul_of_nonneg_left
-          (show B ^ 2 * (‖W‖ ^ 2 +
-                ‖covGrad (I := I) (M := M) g 0 (s + 2) W‖ ^ 2) +
-                B ^ 2 * ‖W‖ ^ 2 ≤ 3 * B ^ 2 * J ^ 2 by
-              nlinarith [sq_nonneg B, sq_nonneg J])
-          (operatorFieldApplicationGdiag_nonneg (E := E) 1)
-      _ = (3 * G1) * B ^ 2 * J ^ 2 := by dsimp [G1]; ring
-  have hA0 : ‖A‖ ≤ C0 * B * J := by
-    refine le_of_sq_le_sq ?_ (by positivity)
-    rw [mul_pow, mul_pow, Real.sq_sqrt (operatorFieldApplicationGdiag_nonneg (E := E) 0)]
-    simpa [C0, G0, mul_assoc] using hsq0
-  have hA1 : ‖iteratedCovGrad (I := I) g 0 c 1 A‖ ≤ C1 * B * J := by
-    refine le_of_sq_le_sq ?_ (by positivity)
-    rw [mul_pow, mul_pow,
-      Real.sq_sqrt (mul_nonneg (by norm_num : (0 : ℝ) ≤ 3)
-        (operatorFieldApplicationGdiag_nonneg (E := E) 1))]
-    simpa [C1, G1, mul_assoc] using hsq1
-  have hspA :
-      ‖ccTensorToHs (I := I) (M := M) g c (1 : ℝ) A‖ ≤
-        Csp * (‖A‖ + ‖iteratedCovGrad (I := I) g 0 c 1 A‖) := by
-    rw [← show ((1 : ℕ) : ℝ) = (1 : ℝ) by norm_num]
-    simpa only [Finset.sum_range_succ, Finset.sum_range_zero,
-      zero_add, iteratedCovGrad_zero, iteratedCovGrad_succ] using hsp A
-  have hAJ :
-      ‖ccTensorToHs (I := I) (M := M) g c (1 : ℝ) A‖ ≤
-        Csp * ((C0 + C1) * B * J) := by
-    refine le_trans hspA (mul_le_mul_of_nonneg_left ?_ hCsp)
-    calc
-      ‖A‖ + ‖iteratedCovGrad (I := I) g 0 c 1 A‖
-          ≤ C0 * B * J + C1 * B * J := add_le_add hA0 hA1
-      _ = (C0 + C1) * B * J := by ring
-  have hJU : J ≤ Cin *
-      ‖ccTensorToHs (I := I) (M := M) g s (3 : ℝ) U‖ := by
-    simpa [J] using hin U
-  change ‖ccTensorToHs (I := I) (M := M) g c (1 : ℝ) A‖ ≤ _
-  calc
-    ‖ccTensorToHs (I := I) (M := M) g c (1 : ℝ) A‖
-        ≤ Csp * ((C0 + C1) * B * J) := hAJ
-    _ ≤ Csp * ((C0 + C1) * B *
-          (Cin * ‖ccTensorToHs (I := I) (M := M) g s (3 : ℝ) U‖)) :=
-      mul_le_mul_of_nonneg_left
-        (mul_le_mul_of_nonneg_left hJU
-          (mul_nonneg (add_nonneg (Real.sqrt_nonneg _) (Real.sqrt_nonneg _)) hB))
-        hCsp
-    _ = (Csp * (C0 + C1) * Cin) * (B0 + B1) *
-          ‖ccTensorToHs (I := I) (M := M) g s (3 : ℝ) U‖ := by
-      dsimp [B]
-      ring
+  exact exists_sobolev_norm_apply_second_deriv_le_of_h3_h1 (I := I) (M := M) g s c
+
+theorem operatorFieldApplication_h3_h1._proof_1_2 : ¬2 < 4 → False := by
+  omega
+
+theorem operatorFieldApplication_h3_h1._proof_1_3 : ¬3 < 4 → False := by
+  omega
+
+theorem operatorFieldApplication_h3_h1._proof_1_4 : ∀ i ≤ 0, ¬i ≤ 1 → False := by
+  intro i hi h
+  omega
 
 end DifferentialGeometry.Analysis.Spectral

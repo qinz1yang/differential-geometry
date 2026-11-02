@@ -166,8 +166,7 @@ namespace RetainedCoreHistory
 theorem noncollapsedBefore_iff_of_samePresentation_C11RO
     {H K : RetainedCoreHistory.{u}} (R : H.toHistory.SamePresentation K.toHistory)
     {κ ρ t₀ : ℝ} : H.NoncollapsedBefore κ ρ t₀ ↔ K.NoncollapsedBefore κ ρ t₀ :=
-  ⟨noncollapsedBefore_of_samePresentation R,
-    noncollapsedBefore_of_samePresentation R.symm⟩
+  noncollapsedBefore_iff_of_samePresentation R κ ρ t₀
 
 end RetainedCoreHistory
 

@@ -15,7 +15,7 @@ variable {E : Type uE} [NormedAddCommGroup E] [NormedSpace Real E]
 variable {H : Type uH} [TopologicalSpace H]
 variable {I : ModelWithCorners Real E H}
 
-noncomputable def PartialDiffeomorph.refl (M : Type u) [TopologicalSpace M]
+protected noncomputable def PartialDiffeomorph.refl (M : Type u) [TopologicalSpace M]
     [ChartedSpace H M] :
     PartialDiffeomorph I I M M (∞ : WithTop ℕ∞) where
   toPartialEquiv := PartialEquiv.refl M

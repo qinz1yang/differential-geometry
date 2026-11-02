@@ -23,12 +23,19 @@ theorem clm_fderiv_of_left_inverse {E H : Type*} [NormedAddCommGroup E] [NormedS
     [NormedAddCommGroup H] [NormedSpace ℝ H] (pr : H →L[ℝ] E) {Φ : E → H} {a : E}
     (hΦ : DifferentiableAt ℝ Φ a) (hid : ∀ b, pr (Φ b) = b) (y : E) :
     pr (fderiv ℝ Φ a y) = y := by
-  have h1 : HasFDerivAt (fun b => pr (Φ b)) (pr.comp (fderiv ℝ Φ a)) a :=
+  let g : E → E := fun b => pr (Φ b)
+  have hg : ContinuousAt g a := pr.continuous.continuousAt.comp (hΦ.continuousAt)
+  have hleft : HasFDerivAt g (ContinuousLinearMap.id ℝ E) a := by
+    simpa using (HasFDerivAt.of_comp_of_leftInverse
+      (f := fun x : E => x) (f' := ContinuousLinearMap.id ℝ E)
+      (g := g) (h := fun x : E => x) (h' := ContinuousLinearMap.id ℝ E)
+      hg (hasFDerivAt_id (g a)) (hasFDerivAt_id a)
+      (by filter_upwards with b; exact hid b) (fun x => rfl))
+  have hchain : HasFDerivAt g (pr.comp (fderiv ℝ Φ a)) a :=
     pr.hasFDerivAt.comp a hΦ.hasFDerivAt
-  have hfun : (fun b => pr (Φ b)) = fun b => b := funext hid
-  rw [hfun] at h1
-  have h2 := h1.unique (hasFDerivAt_id a)
-  exact congrArg (fun L : E →L[ℝ] E => L y) h2
+  have hEq : pr.comp (fderiv ℝ Φ a) = ContinuousLinearMap.id ℝ E :=
+    hchain.unique hleft
+  exact congrArg (fun L : E →L[ℝ] E => L y) hEq
 
 theorem retained_coordinate_of_pp_rescaled {V H E : Type*} [AddCommGroup V] [Module ℝ V]
     [TopologicalSpace V] [FiniteDimensional ℝ V] [NormedAddCommGroup H] [InnerProductSpace ℝ H]
@@ -44,44 +51,9 @@ theorem retained_coordinate_of_pp_rescaled {V H E : Type*} [AddCommGroup V] [Mod
     (hT : ∀ y, ‖Tm y‖ ≤ Ω * ‖y‖) (Aη : V →L[ℝ] E)
     (hrough : ∀ w, ‖cj⁻¹ • A w - Tm (Aη w)‖ ≤ e * Real.sqrt (cj⁻¹ ^ 2 * Bf w w))
     (hΩ : 1 ≤ Ω) (hsmall : 8 * e * (1 + Ω) ≤ 1) :
-    ∀ v ∈ L, ‖v‖ ≤ 2 * Ω * ‖pr v‖ := by
-  have hbp := exists_bounded_preimage Bf hBpos
-    ((L.orthogonalProjectionOnto.comp (ci⁻¹ • A) : V →L[ℝ] L) : V →ₗ[ℝ] L) hsurj
-    (fun w => Real.sqrt (ci⁻¹ ^ 2 * Bf w w)) (fun w hw => by
-      have h := hlow w hw
-      rw [ContinuousLinearMap.coe_coe]
-      linarith)
-  have hpre : ∀ v ∈ (L : Set H), ∃ w, ‖(cj⁻¹ • (A : V →ₗ[ℝ] H)) w - v‖ ≤ 2 * e * ‖v‖ ∧
-      Real.sqrt (cj⁻¹ ^ 2 * Bf w w) ≤ 2 * ‖v‖ := by
-    intro v hv
-    obtain ⟨w', hw', hN'⟩ := hbp ⟨v, hv⟩
-    have hPw : ((L.orthogonalProjectionOnto.comp (ci⁻¹ • A)) w' : H) = v := by
-      have h := congrArg Subtype.val hw'
-      exact h
-    have hv' : ‖(⟨v, hv⟩ : L)‖ = ‖v‖ := rfl
-    rw [hv'] at hN'
-    refine ⟨(cj / ci) • w', ?_, ?_⟩
-    · have hD : (cj⁻¹ • (A : V →ₗ[ℝ] H)) ((cj / ci) • w') = ci⁻¹ • A w' := by
-        rw [LinearMap.smul_apply, map_smul, ContinuousLinearMap.coe_coe, smul_smul]
-        congr 1
-        field_simp
-      rw [hD]
-      have h1 := hnorm w'
-      rw [hPw] at h1
-      nlinarith
-    · have hg : Bf ((cj / ci) • w') ((cj / ci) • w') = (cj / ci) ^ 2 * Bf w' w' := by
-        rw [LinearMap.map_smul₂, map_smul, smul_eq_mul, smul_eq_mul]
-        ring
-      have hsc : cj⁻¹ ^ 2 * ((cj / ci) ^ 2 * Bf w' w') = ci⁻¹ ^ 2 * Bf w' w' := by
-        field_simp
-      rw [hg, hsc]
-      exact hN'
-  intro v hv
-  refine retained_coordinate_lower_bound_of_pp (fun w => Real.sqrt (cj⁻¹ ^ 2 * Bf w w)) pr hpr
-    Tm hprT hT (cj⁻¹ • (A : V →ₗ[ℝ] H)) (Aη : V →ₗ[ℝ] E) (fun w => ?_) (L : Set H) hpre hΩ he
-    hsmall v hv
-  rw [LinearMap.smul_apply, ContinuousLinearMap.coe_coe, ContinuousLinearMap.coe_coe]
-  exact hrough w
+    ∀ v ∈ L, ‖v‖ ≤ 2 * Ω * ‖pr v‖ :=
+  DifferentialGeometry.Analysis.retained_coordinate_of_pp_rescaled
+    (A := A) (Bf := Bf) hBpos L hci hcj he hsurj hnorm hlow pr hpr Tm hprT hT Aη hrough hΩ hsmall
 
 theorem exists_ball_extension {E Y : Type*} [NormedAddCommGroup E] [TopologicalSpace Y]
     {r : ℝ} (y₀ : Y) (sec : ball (0 : E) r → Y) (hsec : Continuous sec) :

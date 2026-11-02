@@ -1,6 +1,7 @@
 import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.CanonicalNeighborhood.CapChainTransition
 import DifferentialGeometry.Geometry.Metric.CylinderAxial
 import DifferentialGeometry.Geometry.Neck.FiniteHornGeometry
+import DifferentialGeometry.Geometry.Metric.Comparison.Naturality
 
 set_option autoImplicit false
 noncomputable section
@@ -14,6 +15,38 @@ open DifferentialGeometry.RicciFlow.Surgery.Topology
 open DifferentialGeometry.Tensor0SBundle
 open DifferentialGeometry.RicciFlow.Perelman.KappaSolutions
 open DifferentialGeometry.CheegerGromovCompactness
+
+private noncomputable def toGeneralMetricComparison
+    {M : Type*} [TopologicalSpace M] [ChartedSpace ThreeSpace M]
+    [IsManifold I3 ∞ M]
+    {h : ℝ → SmoothRiemannianMetric IC Cylinder}
+    {g : ℝ → SmoothRiemannianMetric I3 M} {F : Cylinder → M}
+    {U : Set Cylinder} {times : Set ℝ} {order : ℕ} {eps : ℝ}
+    (C : MetricComparisonOn h g F U times order eps) :
+    DifferentialGeometry.MetricComparison h g F U times order eps where
+  pullback := C.pullback
+  pullback_eq := C.pullback_eq
+  jet := C.jet
+  jet_zero := C.jet_zero
+  jet_succ := C.jet_succ
+  equivalence := C.equivalence
+  close := C.close
+
+private noncomputable def ofGeneralMetricComparison
+    {M : Type*} [TopologicalSpace M] [ChartedSpace ThreeSpace M]
+    [IsManifold I3 ∞ M]
+    {h : ℝ → SmoothRiemannianMetric IC Cylinder}
+    {g : ℝ → SmoothRiemannianMetric I3 M} {F : Cylinder → M}
+    {U : Set Cylinder} {times : Set ℝ} {order : ℕ} {eps : ℝ}
+    (C : DifferentialGeometry.MetricComparison h g F U times order eps) :
+    MetricComparisonOn h g F U times order eps where
+  pullback := C.pullback
+  pullback_eq := C.pullback_eq
+  jet := C.jet
+  jet_zero := C.jet_zero
+  jet_succ := C.jet_succ
+  equivalence := C.equivalence
+  close := C.close
 
 local instance : IsManifold IC ((∞ : WithTop ℕ∞) + 1) Cylinder :=
   by simpa using (inferInstance : IsManifold IC (∞ : WithTop ℕ∞) Cylinder)
@@ -98,49 +131,6 @@ theorem CylinderReference.covDerivNormWith_axialReflection (h : CylinderReferenc
       rw [cylinderAxialReflection_mfderiv, cylinderAxialReflection_mfderiv]
       exact CylinderReference.inner_axialReflection h hs y v w) y
 
-private noncomputable def axialReflectionCorrection
-    (h : ℝ → SmoothRiemannianMetric IC Cylinder) (s : ℝ) :
-    Tensor0SField (I := IC) (M := Cylinder) (n := ∞) 2 :=
-  pullbackTensor02FieldCross cylinderAxialReflectionIsometry (metricTensorField (I := IC) (h s)) -
-    metricTensorField (I := IC) (h s)
-
-private theorem axialReflectionCorrection_apply
-    (h : ℝ → SmoothRiemannianMetric IC Cylinder) (s : ℝ) (y : Cylinder)
-    (v : Fin 2 → TangentSpace IC y) :
-    axialReflectionCorrection h s y v =
-      pullbackTensor02FieldCross cylinderAxialReflectionIsometry
-          (metricTensorField (I := IC) (h s)) y v -
-        metricTensorField (I := IC) (h s) y v := by
-  rfl
-
-private theorem axialReflectionCorrection_apply_eq_zero
-    (h : ℝ → SmoothRiemannianMetric IC Cylinder) {s : ℝ}
-    (hiso : ∀ y : Cylinder, ∀ v w : TangentSpace IC y,
-      (h s).inner (cylinderAxialReflection y)
-          (mfderiv IC IC (cylinderAxialReflection : Cylinder → Cylinder) y v)
-          (mfderiv IC IC (cylinderAxialReflection : Cylinder → Cylinder) y w) =
-        (h s).inner y v w)
-    (y : Cylinder) (v : Fin 2 → TangentSpace IC y) :
-    axialReflectionCorrection h s y v = 0 := by
-  rw [axialReflectionCorrection_apply, pullbackTensor02FieldCross_apply,
-    metricTensorField_apply, metricTensorField_apply, cylinderAxialReflectionIsometry_coe,
-    hiso y (v 0) (v 1), sub_self]
-
-private theorem axialReflectionCorrection_eq_zero
-    (h : ℝ → SmoothRiemannianMetric IC Cylinder) {s : ℝ}
-    (hiso : ∀ y : Cylinder, ∀ v w : TangentSpace IC y,
-      (h s).inner (cylinderAxialReflection y)
-          (mfderiv IC IC (cylinderAxialReflection : Cylinder → Cylinder) y v)
-          (mfderiv IC IC (cylinderAxialReflection : Cylinder → Cylinder) y w) =
-        (h s).inner y v w) :
-    axialReflectionCorrection h s = 0 := by
-  refine DFunLike.ext (axialReflectionCorrection h s)
-    (0 : Tensor0SField (I := IC) (M := Cylinder) (n := ∞) 2) ?_
-  intro y
-  refine DFunLike.ext _ _ ?_
-  intro v
-  exact axialReflectionCorrection_apply_eq_zero h hiso y v
-
 section Reflection
 
 universe u
@@ -161,76 +151,31 @@ noncomputable def axialReflectionMetricComparison
     (hF : ∀ y ∈ U, MDifferentiableAt IC I3 F (cylinderAxialReflection y))
     (C : MetricComparisonOn h g F U times order eps) :
     MetricComparisonOn h g (fun y => F (cylinderAxialReflection y)) U times order eps := by
-  let PB : ℝ → Tensor0SField (I := IC) (M := Cylinder) (n := ∞) 2 :=
-    fun s => pullbackTensor02FieldCross cylinderAxialReflectionIsometry (C.pullback s)
-  let JT : ℕ → ℝ → Tensor0SField (I := IC) (M := Cylinder) (n := ∞) 2 :=
-    fun b s => pullbackTensor02FieldCross cylinderAxialReflectionIsometry (C.jet b s) +
-      axialReflectionCorrection h s
-  have hPB : ∀ (s : ℝ) (y : Cylinder) (v : Fin 2 → TangentSpace IC y),
-      PB s y v = C.pullback s (cylinderAxialReflection y)
-        (fun q => mfderiv IC IC (cylinderAxialReflection : Cylinder → Cylinder) y (v q)) := by
-    intro s y v
-    change pullbackTensor02FieldCross cylinderAxialReflectionIsometry (C.pullback s) y v = _
-    rw [pullbackTensor02FieldCross_apply, cylinderAxialReflectionIsometry_coe]
-  have hJT : ∀ (b : ℕ) (s : ℝ) (y : Cylinder) (v : Fin 2 → TangentSpace IC y),
-      JT b s y v = C.jet b s (cylinderAxialReflection y)
-          (fun q => mfderiv IC IC (cylinderAxialReflection : Cylinder → Cylinder) y (v q)) +
-        axialReflectionCorrection h s y v := by
-    intro b s y v
-    change (pullbackTensor02FieldCross cylinderAxialReflectionIsometry (C.jet b s) +
-      axialReflectionCorrection h s) y v = _
-    rw [ContMDiffSection.coe_add, Pi.add_apply, Tensor0SSpace.add_apply,
-      pullbackTensor02FieldCross_apply, cylinderAxialReflectionIsometry_coe]
-  refine
-    { pullback := PB
-      pullback_eq := ?_
-      jet := JT
-      jet_zero := ?_
-      jet_succ := ?_
-      equivalence := ?_
-      close := ?_ }
-  · intro s y hy v
-    rw [hPB s y v, C.pullback_eq s (cylinderAxialReflection y) (hU y hy)
-      (fun q => mfderiv IC IC (cylinderAxialReflection : Cylinder → Cylinder) y (v q))]
-    have hchain : ∀ j : Fin 2,
-        mfderiv IC I3 (fun z : Cylinder => F (cylinderAxialReflection z)) y (v j) =
-          mfderiv IC I3 F (cylinderAxialReflection y)
-            (mfderiv IC IC (cylinderAxialReflection : Cylinder → Cylinder) y (v j)) := by
-      have hcomp : (fun z : Cylinder => F (cylinderAxialReflection z)) =
-          (F ∘ (cylinderAxialReflection : Cylinder → Cylinder)) := rfl
-      intro j
-      rw [hcomp, mfderiv_comp_apply y (hF y hy)
-          (cylinderAxialReflection.mdifferentiableAt (by decide) (mem_univ y)) (v j)]
-    rw [hchain 0, hchain 1]
-  · intro s y v
-    rw [hJT 0 s y v, C.jet_zero s (cylinderAxialReflection y)
-        (fun q => mfderiv IC IC (cylinderAxialReflection : Cylinder → Cylinder) y (v q)),
-      hPB s y v, axialReflectionCorrection_apply, pullbackTensor02FieldCross_apply,
-      metricTensorField_apply, metricTensorField_apply, cylinderAxialReflectionIsometry_coe]
-    ring
-  · intro b s hs y hy v
-    rw [hJT (b + 1) s y v, C.jet_succ b s hs (cylinderAxialReflection y) (hU y hy)
-        (fun q => mfderiv IC IC (cylinderAxialReflection : Cylinder → Cylinder) y (v q)),
-      axialReflectionCorrection_apply_eq_zero h (hiso s hs) y v, add_zero]
-    refine (derivWithin_congr ?_ ?_).symm
-    · intro a ha
-      dsimp only
-      rw [hJT b a y v, axialReflectionCorrection_apply_eq_zero h (hiso a ha) y v, add_zero]
-    · rw [hJT b s y v, axialReflectionCorrection_apply_eq_zero h (hiso s hs) y v, add_zero]
-  · intro s hs y hy v
-    obtain ⟨h1, h2⟩ := C.equivalence s hs (cylinderAxialReflection y) (hU y hy)
-      (mfderiv IC IC (cylinderAxialReflection : Cylinder → Cylinder) y v)
-    rw [hiso s hs y v v] at h1 h2
-    rw [hPB s y (fun _ => v)]
-    exact ⟨h1, h2⟩
-  · intro a b hab s hs y hy
-    have hzero : JT b s =
-        pullbackTensor02FieldCross cylinderAxialReflectionIsometry (C.jet b s) := by
-      change pullbackTensor02FieldCross cylinderAxialReflectionIsometry (C.jet b s) +
-        axialReflectionCorrection h s = _
-      rw [axialReflectionCorrection_eq_zero h (hiso s hs), add_zero]
-    rw [hzero, tensor02CovDerivNormWith_axialReflection a (C.jet b s) (h s) (hiso s hs) y]
-    exact C.close a b hab s hs (cylinderAxialReflection y) (hU y hy)
+  have hT : ∀ s ∈ times, ∀ y : Cylinder, ∀ v w : TangentSpace IC y,
+      (h s).inner (cylinderAxialReflectionIsometry y)
+          (mfderiv IC IC (cylinderAxialReflectionIsometry : Cylinder → Cylinder) y v)
+          (mfderiv IC IC (cylinderAxialReflectionIsometry : Cylinder → Cylinder) y w) =
+        (h s).inner y v w := by
+    intro s hs y v w
+    change (h s).inner (cylinderAxialReflection y)
+        (mfderiv IC IC (cylinderAxialReflection : Cylinder → Cylinder) y v)
+        (mfderiv IC IC (cylinderAxialReflection : Cylinder → Cylinder) y w) =
+      (h s).inner y v w
+    exact hiso s hs y v w
+  have hF' : ∀ y ∈ cylinderAxialReflectionIsometry ⁻¹' U,
+      MDifferentiableAt IC I3 F (cylinderAxialReflectionIsometry y) := by
+    intro y hy
+    have hyU : y ∈ U := by
+      have h := hU (cylinderAxialReflection y) hy
+      simpa only [cylinderAxialReflection_apply, neg_neg] using h
+    change MDifferentiableAt IC I3 F (cylinderAxialReflection y)
+    exact hF y hyU
+  let CG := toGeneralMetricComparison C
+  let CG' : DifferentialGeometry.MetricComparison h g
+      (fun y => F (cylinderAxialReflectionIsometry y))
+      (cylinderAxialReflectionIsometry ⁻¹' U) times order eps :=
+    CG.comp_model_isometry cylinderAxialReflectionIsometry hT hF'
+  exact (ofGeneralMetricComparison CG').mono (fun y hy => hU y hy) le_rfl le_rfl
 
 end Reflection
 

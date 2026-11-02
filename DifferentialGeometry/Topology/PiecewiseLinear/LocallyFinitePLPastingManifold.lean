@@ -22,7 +22,7 @@ theorem IsPLWithinAt.union {f : M → N} {s t : Set M} {x : M}
   rw [preimage_union]
   exact IsPiecewiseAffineWithinAt.union hs.2 ht.2
 
-theorem IsPLOn.congr {f g : M → N} {s : Set M} (hf : IsPLOn n m f s) (hg : EqOn g f s) :
+protected theorem IsPLOn.congr {f g : M → N} {s : Set M} (hf : IsPLOn n m f s) (hg : EqOn g f s) :
     IsPLOn n m g s := fun x hx =>
   piecewiseAffineProperty_localInvariantProp.liftPropWithinAt_congr_of_mem (hf x hx) hg hx
 

@@ -23,7 +23,7 @@ theorem isOpen_timelikeCone : IsOpen (timelikeCone (n := n)) :=
   (isOpen_lt continuous_const (continuous_apply (Sum.inr 0))).inter
     (isOpen_lt HyperbolicGeometry.continuous_lorB_self continuous_const)
 
-def normalize (v : LorVec n) (hv : v ∈ timelikeCone) : HUpper n where
+protected def normalize (v : LorVec n) (hv : v ∈ timelikeCone) : HUpper n where
   val := (Real.sqrt (-lorB v v))⁻¹ • v
   is_unit := by
     have hp : 0 < -lorB v v := neg_pos.mpr hv.2
@@ -37,7 +37,7 @@ def normalize (v : LorVec n) (hv : v ∈ timelikeCone) : HUpper n where
     exact mul_pos (inv_pos.mpr (Real.sqrt_pos.mpr (neg_pos.mpr hv.2))) hv.1
 
 theorem normalize_rescale (v : LorVec n) (hv : v ∈ timelikeCone) :
-    Real.sqrt (-lorB v v) • (normalize v hv).val = v := by
+    Real.sqrt (-lorB v v) • (LorentzAveraging.normalize v hv).val = v := by
   change Real.sqrt (-lorB v v) • ((Real.sqrt (-lorB v v))⁻¹ • v) = v
   rw [smul_smul, mul_inv_cancel₀ (Real.sqrt_pos.mpr (neg_pos.mpr hv.2)).ne', one_smul]
 
@@ -51,7 +51,7 @@ theorem smul_val_mem_timelikeCone (p : HUpper n) {a : ℝ} (ha : 0 < a) :
 
 theorem normalize_smul_val (p : HUpper n) {a : ℝ} (ha : 0 < a)
     (hv : a • p.val ∈ timelikeCone) :
-    normalize (a • p.val) hv = p := by
+    LorentzAveraging.normalize (a • p.val) hv = p := by
   apply HUpper.ext
   change (Real.sqrt (-lorB (a • p.val) (a • p.val)))⁻¹ • (a • p.val) = p.val
   have he : -lorB (a • p.val) (a • p.val) = a ^ 2 := by
@@ -60,7 +60,7 @@ theorem normalize_smul_val (p : HUpper n) {a : ℝ} (ha : 0 < a)
   rw [he, Real.sqrt_sq ha.le, smul_smul, inv_mul_cancel₀ ha.ne', one_smul]
 
 theorem continuous_normalize :
-    Continuous (fun v : timelikeCone (n := n) => normalize v.val v.property) := by
+    Continuous (fun v : timelikeCone (n := n) => LorentzAveraging.normalize v.val v.property) := by
   apply StratumDeformation.continuous_of_val
   have hc : Continuous (fun v : timelikeCone (n := n) => -lorB v.val v.val) :=
     (HyperbolicGeometry.continuous_lorB_self.comp continuous_subtype_val).neg
@@ -69,10 +69,10 @@ theorem continuous_normalize :
 
 def normalizeOrBase (v : LorVec n) : HUpper n := by
   classical
-  exact if hv : v ∈ timelikeCone then normalize v hv else basepointH
+  exact if hv : v ∈ timelikeCone then LorentzAveraging.normalize v hv else basepointH
 
 theorem normalizeOrBase_eq (v : LorVec n) (hv : v ∈ timelikeCone) :
-    normalizeOrBase v = normalize v hv := dite_eq_left hv
+    normalizeOrBase v = LorentzAveraging.normalize v hv := dite_eq_left hv
 
 theorem continuousAt_normalizeOrBase {v : LorVec n} (hv : v ∈ timelikeCone) :
     ContinuousAt normalizeOrBase v := by

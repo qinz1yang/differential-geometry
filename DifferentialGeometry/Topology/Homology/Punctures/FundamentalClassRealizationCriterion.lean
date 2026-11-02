@@ -2,6 +2,8 @@ import DifferentialGeometry.Topology.ThreeManifold.FundamentalClassFrontier
 import DifferentialGeometry.Topology.Homology.ChainSupportCompact
 import DifferentialGeometry.Topology.Homology.EuclideanLocalTop
 import DifferentialGeometry.Topology.Homology.SpherePuncture
+import DifferentialGeometry.Topology.Homology.Punctures.Euclidean
+import DifferentialGeometry.Topology.Homology.Relative.Basic
 
 noncomputable section
 
@@ -87,15 +89,15 @@ theorem absoluteToRelative_surjective_iff_integralRelativeConnecting_eq_zero (x 
       integralRelativeConnecting 2 ({x}ᶜ : Set M) = 0 := by
   change Function.Surjective (integralAbsoluteToRelative 3 ({x}ᶜ : Set M)) ↔
     integralRelativeConnecting 2 ({x}ᶜ : Set M) = 0
-  have hex := LinearMap.exact_iff.mp (integralRelative_exact_relative 2 ({x}ᶜ : Set M))
-  exact ⟨fun h => LinearMap.ker_eq_top.mp (by rw [hex]; exact LinearMap.range_eq_top.mpr h),
-    fun h => LinearMap.range_eq_top.mp (by rw [← hex, h, LinearMap.ker_zero])⟩
+  exact integralAbsoluteToRelative_surjective_iff_integralRelativeConnecting_eq_zero
+    ({x}ᶜ : Set M) 2
 
 omit [ChartedSpace ThreeSpace M] [IsManifold ThreeModel ∞ M] in
 theorem integralRelativeConnecting_eq_zero_of_subsingleton (x : M)
     (h : Subsingleton (integralSingularHomology 2 ({x}ᶜ : Set M))) :
     integralRelativeConnecting 2 ({x}ᶜ : Set M) = 0 :=
-  LinearMap.ext fun _ => Subsingleton.elim _ _
+  (integralRelativeConnecting_eq_zero_iff_inclusion_injective ({x}ᶜ : Set M) 2).mpr
+    fun _ _ _ => h.allEq _ _
 
 omit [ChartedSpace ThreeSpace M] [IsManifold ThreeModel ∞ M] in
 theorem absoluteToRelative_surjective_of_subsingleton_punctured (x : M)
@@ -175,18 +177,8 @@ theorem exists_unique_fundamentalClass_of_noncompactTopHomologyVanishing
 
 theorem not_surjective_absoluteToRelative_threeSpace_compl_origin :
     ¬ Function.Surjective (absoluteToRelative ThreeSpace ({0}ᶜ) 3) := by
-  intro hsurj
-  have hzero := (absoluteToRelative_surjective_iff_integralRelativeConnecting_eq_zero
-    (M := ThreeSpace) (0 : ThreeSpace)).mp hsurj
-  have hex := LinearMap.exact_iff.mp
-    (integralRelative_exact_relative 2 ({0}ᶜ : Set ThreeSpace))
-  have htop : LinearMap.range (integralAbsoluteToRelative 3 ({0}ᶜ : Set ThreeSpace)) = ⊤ := by
-    rw [← hex, hzero, LinearMap.ker_zero]
-  have hsub : Subsingleton (integralSingularHomology 3 ThreeSpace) :=
-    integralSingularHomology_subsingleton_of_contractible 3 (by norm_num) ThreeSpace
-  obtain ⟨a, ha⟩ := LinearMap.range_eq_top.mp htop
-    (integralEuclideanLocalTopGenerator ThreeSpace 1 (by simp) (0 : ThreeSpace))
-  refine integralEuclideanLocalTopGenerator_ne_zero ThreeSpace 1 (by simp) (0 : ThreeSpace) ?_
-  rw [← ha, hsub.allEq a 0, map_zero]
+  change ¬ Function.Surjective
+    (integralAbsoluteToRelative 3 ({0}ᶜ : Set (EuclideanSpace ℝ (Fin 3))))
+  exact not_surjective_absoluteToRelative_euclideanSpace_compl_origin 3 (by norm_num)
 
 end DifferentialGeometry.RicciFlow.Surgery.Topology

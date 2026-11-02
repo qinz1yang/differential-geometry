@@ -331,16 +331,54 @@ private theorem iteratedFDerivWithin_spatial_Icc
   simpa only [Function.comp_def, ContinuousLinearMap.inr_apply, Prod.mk_add_mk,
     zero_add, add_zero] using hcomp
 
+private theorem continuousOn_iteratedFDeriv_spatial_Icc_aux
+    {f : ℝ × E → F} {a b : ℝ} {V : Set E} {n : ℕ∞ω}
+    (hV : IsOpen V) (hf : ContDiffOn ℝ n f (Icc a b ×ˢ V))
+    (m : ℕ) (hm : m ≤ n) :
+    ContinuousOn (fun q : ℝ × E => iteratedFDeriv ℝ m (fun y => f (q.1, y)) q.2)
+      (Icc a b ×ˢ V) := by
+  rcases lt_trichotomy a b with hab | hab | hab
+  · have hfull := hf.continuousOn_iteratedFDerivWithin hm
+      ((uniqueDiffOn_Icc hab).prod hV.uniqueDiffOn)
+    have hh := (ContinuousMultilinearMap.compContinuousLinearMapL
+      (fun _ : Fin m => ContinuousLinearMap.inr ℝ ℝ E)).continuous.comp_continuousOn hfull
+    exact hh.congr fun q hq => iteratedFDerivWithin_spatial_Icc hab hV hf hq.1 hq.2 m hm
+  · subst hab
+    have hslice : ContDiffOn ℝ n (fun y : E => f (a, y)) V :=
+      hf.comp (contDiff_prodMk_right (a : ℝ)).contDiffOn
+        (fun y hy => by simp only [mem_prod, mem_Icc]; exact ⟨⟨le_rfl, le_rfl⟩, hy⟩)
+    have hcts : ContinuousOn
+        (fun q : ℝ × E => iteratedFDerivWithin ℝ m (fun y => f (a, y)) V q.2)
+        (Icc a a ×ˢ V) :=
+      (hslice.continuousOn_iteratedFDerivWithin hm hV.uniqueDiffOn).comp continuousOn_snd
+        (fun q hq => hq.2)
+    refine hcts.congr ?_
+    rintro ⟨t, y⟩ hq
+    have ht : t = a := by simpa using hq.1
+    subst ht
+    exact (iteratedFDerivWithin_of_isOpen m hV hq.2).symm
+  · have hempty : Icc a b = ∅ := Icc_eq_empty (not_le.mpr hab)
+    rw [hempty, empty_prod]
+    exact continuousOn_empty _
+
+
+namespace IteratedDerivative
+
+theorem continuousOn_iteratedFDeriv_spatial_Icc
+    {f : ℝ × E → F} {a b : ℝ} {V : Set E}
+    (hV : IsOpen V) (hf : ContDiffOn ℝ ∞ f (Icc a b ×ˢ V)) (m : ℕ) :
+    ContinuousOn (fun q : ℝ × E => iteratedFDeriv ℝ m (fun y => f (q.1, y)) q.2)
+      (Icc a b ×ˢ V) :=
+  continuousOn_iteratedFDeriv_spatial_Icc_aux hV hf m (by exact_mod_cast le_top)
+
+end IteratedDerivative
+
 theorem continuousOn_iteratedFDeriv_spatial_Icc
     {f : ℝ × E → F} {a b : ℝ} {V : Set E} {n : ℕ∞ω}
     (hab : a < b) (hV : IsOpen V) (hf : ContDiffOn ℝ n f (Icc a b ×ˢ V))
     (m : ℕ) (hm : m ≤ n) :
     ContinuousOn (fun q : ℝ × E => iteratedFDeriv ℝ m (fun y => f (q.1, y)) q.2)
-      (Icc a b ×ˢ V) := by
-  have hfull := hf.continuousOn_iteratedFDerivWithin hm
-    ((uniqueDiffOn_Icc hab).prod hV.uniqueDiffOn)
-  have hh := (ContinuousMultilinearMap.compContinuousLinearMapL
-    (fun _ : Fin m => ContinuousLinearMap.inr ℝ ℝ E)).continuous.comp_continuousOn hfull
-  exact hh.congr fun q hq => iteratedFDerivWithin_spatial_Icc hab hV hf hq.1 hq.2 m hm
+      (Icc a b ×ˢ V) :=
+  (fun _ => continuousOn_iteratedFDeriv_spatial_Icc_aux hV hf m hm) hab
 
 end DifferentialGeometry.Analysis

@@ -87,7 +87,7 @@ private theorem trapezoid_deriv_left {L r : ℝ} (hr : 0 < r) (hL : 2 * r ≤ L)
     (Lp.coeFn_add (tent L r (1 : ℝ)).deriv
       (tent L (L - r) (1 : ℝ)).deriv).filter_mono (ae_mono hle),
     h₁, h₂.filter_mono (ae_mono hleLr)] with t hsmul hadd h₁t h₂t
-  simp only [trapezoid, deriv_smul, deriv_add]
+  simp only [trapezoid, timeH1.deriv_smul, timeH1.deriv_add]
   rw [hsmul, Pi.smul_apply, hadd, Pi.add_apply, h₁t, h₂t]
   simp only [smul_eq_mul, mul_one]
   field_simp [hLpos.ne', hr.ne', sub_ne_zero.mpr hrL.ne']
@@ -121,7 +121,7 @@ private theorem trapezoid_deriv_mid {L r : ℝ} (hr : 0 < r) (hL : 2 * r ≤ L) 
       (tent L (L - r) (1 : ℝ)).deriv).filter_mono (ae_mono hle),
     h₁.filter_mono (ae_mono hleRight), h₂.filter_mono (ae_mono hleLeft)]
       with t hsmul hadd h₁t h₂t
-  simp only [trapezoid, deriv_smul, deriv_add]
+  simp only [trapezoid, timeH1.deriv_smul, timeH1.deriv_add]
   rw [hsmul, Pi.smul_apply, hadd, Pi.add_apply, h₁t, h₂t]
   simp only [smul_eq_mul, mul_one]
   ring
@@ -151,7 +151,7 @@ private theorem trapezoid_deriv_right {L r : ℝ} (hr : 0 < r) (hL : 2 * r ≤ L
     (Lp.coeFn_add (tent L r (1 : ℝ)).deriv
       (tent L (L - r) (1 : ℝ)).deriv).filter_mono (ae_mono hle),
     h₁.filter_mono (ae_mono hleR), h₂] with t hsmul hadd h₁t h₂t
-  simp only [trapezoid, deriv_smul, deriv_add]
+  simp only [trapezoid, timeH1.deriv_smul, timeH1.deriv_add]
   rw [hsmul, Pi.smul_apply, hadd, Pi.add_apply, h₁t, h₂t]
   simp only [smul_eq_mul, mul_one, sub_sub_cancel]
   field_simp [hLpos.ne', hr.ne', hLrpos.ne']

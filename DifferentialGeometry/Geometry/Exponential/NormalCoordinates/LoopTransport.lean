@@ -5,6 +5,7 @@ import DifferentialGeometry.Geometry.Exponential.RadialGeodesic
 import DifferentialGeometry.Geometry.Exponential.RadialPath
 import DifferentialGeometry.Geometry.Metric.Path.Reparametrization
 import DifferentialGeometry.Geometry.Metric.Pullback.Local
+import DifferentialGeometry.Geometry.Metric.LocalIsometry.Holonomy
 
 noncomputable section
 
@@ -299,19 +300,30 @@ theorem riemannianEDistOf_loopTransport_le_of_path
   let gPull := localPullMetric g (fun z : U => framedExpMap g p z)
     (isLocalDiffeomorph_restrict_open U hloc)
   let : RiemannianBundle (TangentSpace 𝓘(ℝ, E) : U → Type _) := ⟨gPull.toRiemannianMetric⟩
+  let T : U → U := fun z =>
+    let : RiemannianBundle (TangentSpace I : M → Type _) := ⟨g.toRiemannianMetric⟩
+    if h : c.riemannianELength (I := I) + ENNReal.ofReal ‖(z : E)‖ < ENNReal.ofReal R then
+      loopTransport g p hdom hloc c hc z h
+    else z
   let η : ℝ → U := fun u => loopTransport g p hdom hloc c hc (j.extend u) (hbudget u)
   have hη : ContMDiffOn 𝓘(ℝ, ℝ) 𝓘(ℝ, E) 1 η (Icc (0 : ℝ) 1) :=
     contMDiffOn_loopTransport_comp g p hdom hloc c hc hj hbudget
+  have hη0 : η 0 = T x := by
+    dsimp only [η, T]
+    rw [dite_eq_left (by simpa only [Path.extend_zero] using hbudget 0)]
+    simp only [Path.extend_zero]
+  have hη1 : η 1 = T y := by
+    dsimp only [η, T]
+    rw [dite_eq_left (by simpa only [Path.extend_one] using hbudget 1)]
+    simp only [Path.extend_one]
   have hlen : Manifold.pathELength 𝓘(ℝ, E) η 0 1 =
       Manifold.pathELength 𝓘(ℝ, E) j.extend 0 1 :=
     pathELength_loopTransport_comp g p hdom hloc c hc hj hbudget
-  have hd : riemannianEDistOf gPull (η 0) (η 1) ≤ riemannianEDistOf gPull x y := by
-    calc
-      riemannianEDistOf gPull (η 0) (η 1) ≤ Manifold.pathELength 𝓘(ℝ, E) η 0 1 :=
-        Manifold.riemannianEDist_le_pathELength hη rfl rfl zero_le_one
-      _ = j.riemannianELength (I := 𝓘(ℝ, E)) := hlen
-      _ = riemannianEDistOf gPull x y := hjlen
-  simpa only [η, Path.extend_zero, Path.extend_one] using hd
+  have h := DifferentialGeometry.Geometry.Metric.localIsometry_loopTransport_dist_le
+    g U (fun z : U => framedExpMap g p z) (isLocalDiffeomorph_restrict_open U hloc)
+    T j hη hη0 hη1 hlen hjlen
+  rw [← hη0, ← hη1] at h
+  simpa only [η, Path.extend_zero, Path.extend_one] using h
 
 theorem loopTransport_ne_of_lift_end_ne
     (g : SmoothRiemannianMetric I M) (p : M) {R : ℝ}
@@ -364,11 +376,12 @@ theorem loopTransport_ne_of_lift_end_ne
         · rw [Path.extend_trans_of_half_le _ _ (not_le.mp ht).le]
           dsimp only [Q, r, F]
           rw [extend_radialPath_withSittingInstants, framedExpMap_apply, map_smul]
-  have hend : P 1 = Q 1 := by
-    have hp : P 1 = (z : E) := congrArg Subtype.val hfix
-    rw [hp]
+  have hp : P 1 = (z : E) := congrArg Subtype.val hfix
+  have hQ1 : Q 1 = (z : E) := by
     dsimp only [Q]
     rw [Real.smoothTransition.one_of_one_le (by norm_num), one_smul]
-  exact hA1 (isLiftOn.end_eq_of_append Metric.isOpen_ball hloc hA hB hP hQ hend)
+  exact hA1
+    (DifferentialGeometry.Geometry.Metric.lift_end_eq_zero_of_fixed
+      (F := F) (U := Metric.ball (0 : E) R) Metric.isOpen_ball hloc hA hB hP hQ hp hQ1)
 
 end DifferentialGeometry.Geometry.Riemannian.NormalCoordinates

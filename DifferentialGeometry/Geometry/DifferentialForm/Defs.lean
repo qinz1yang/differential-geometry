@@ -113,12 +113,12 @@ instance instSMul : SMul ℝ (DifferentialForm IM M k) :=
   ⟨fun c α => ⟨fun x => c • α x,
     contMDiff_smul_section (IM := IM) (M := M) (k := k) c α.contMDiff_toFun⟩⟩
 
-@[simp] theorem zero_apply (x : M) : (0 : DifferentialForm IM M k) x = 0 := rfl
-@[simp] theorem add_apply (α β : DifferentialForm IM M k) (x : M) : (α + β) x = α x + β x := rfl
-@[simp] theorem neg_apply (α : DifferentialForm IM M k) (x : M) : (-α) x = (-1 : ℝ) • α x := rfl
-@[simp] theorem sub_apply (α β : DifferentialForm IM M k) (x : M) : (α - β) x = α x +
+@[simp] protected theorem zero_apply (x : M) : (0 : DifferentialForm IM M k) x = 0 := rfl
+@[simp] protected theorem add_apply (α β : DifferentialForm IM M k) (x : M) : (α + β) x = α x + β x := rfl
+@[simp] protected theorem neg_apply (α : DifferentialForm IM M k) (x : M) : (-α) x = (-1 : ℝ) • α x := rfl
+@[simp] protected theorem sub_apply (α β : DifferentialForm IM M k) (x : M) : (α - β) x = α x +
     (-1 : ℝ) • β x := rfl
-@[simp] theorem smul_apply (c : ℝ) (α : DifferentialForm IM M k) (x : M) :
+@[simp] protected theorem smul_apply (c : ℝ) (α : DifferentialForm IM M k) (x : M) :
     (c • α) x = c • α x := rfl
 
 instance instAddCommGroup : AddCommGroup (DifferentialForm IM M k) :=
@@ -136,7 +136,7 @@ instance instAddCommGroup : AddCommGroup (DifferentialForm IM M k) :=
       intro a
       apply ContMDiffSection.ext
       intro x
-      simp only [add_apply, neg_apply, zero_apply]
+      simp only [DifferentialForm.add_apply, DifferentialForm.neg_apply, DifferentialForm.zero_apply]
       nth_rw 2 [show a x = (1 : ℝ) • a x from (one_smul ℝ (a x)).symm]
       rw [← add_smul]
       norm_num
@@ -395,7 +395,7 @@ theorem wedge_comm {k l : ℕ} (α : DifferentialForm IM M k) (β : Differential
       ((-1 : ℝ)^(k*l) • DifferentialForm.wedge β α) := by
   apply ContMDiffSection.ext
   intro x
-  simp only [DifferentialForm.wedge, reindex_apply, smul_apply]
+  simp only [DifferentialForm.wedge, reindex_apply, DifferentialForm.smul_apply]
   exact ContinuousAlternatingMap.wedge_antisymm (𝕜 := ℝ) (M := TangentSpace IM x)
     (m := k) (n := l) (α x) (β x)
 

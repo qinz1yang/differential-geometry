@@ -10,6 +10,7 @@ import Mathlib.LinearAlgebra.Multilinear.FiniteDimensional
 import Mathlib.LinearAlgebra.Trace
 import DifferentialGeometry.Geometry.Bundle.Section
 import DifferentialGeometry.Geometry.Bundle.TangentSpace
+import DifferentialGeometry.Geometry.VectorField.Derivation
 
 namespace DifferentialGeometry.Geometry.Connection.Realization
 
@@ -17,6 +18,7 @@ noncomputable section
 
 open scoped Manifold ContDiff Topology
 open _root_.Bundle
+open DifferentialGeometry.Geometry.VectorField
 
 section Embedding
 
@@ -33,23 +35,9 @@ noncomputable def vectorFieldAction
 
 noncomputable def vectorFieldActionSmooth
     (X : Cₛ^∞⟮I; E, (TangentSpace I : M → Type _)⟯) (f : C^∞⟮I, M; ℝ⟯) : C^∞⟮I, M; ℝ⟯ :=
-  ⟨vectorFieldAction I M X f, show ContMDiff I 𝓘(ℝ, ℝ) ∞
-      (vectorFieldAction I M X f) from by
-    intro x₀
-    have hf : ContMDiff I 𝓘(ℝ, ℝ) ∞ f := f.2
-    have htangent : ContMDiff (I.prod 𝓘(ℝ, E)) (𝓘(ℝ, ℝ).prod 𝓘(ℝ, ℝ)) ∞
-        (tangentMap I 𝓘(ℝ, ℝ) f) := by
-      apply ContMDiff.contMDiff_tangentMap hf
-      simp
-    have hcomp : ContMDiffAt I (𝓘(ℝ, ℝ).prod 𝓘(ℝ, ℝ)) ∞
-        (fun x => tangentMap I 𝓘(ℝ, ℝ) f ⟨x, X x⟩) x₀ :=
-      (htangent.contMDiffAt).comp x₀ (X.contMDiff.contMDiffAt)
-    rw [contMDiffAt_totalSpace] at hcomp
-    obtain ⟨_, hfiber⟩ := hcomp
-    convert hfiber using 1
+  ⟨vectorFieldAction I M X f, by
+    convert (smoothVectorFieldActionSmooth I M X f).2 using 1
     ext x
-    simp only [vectorFieldAction, mvfderiv, tangentMap,
-      trivializationAt_model_space_apply]
     rfl⟩
 
 omit [FiniteDimensional ℝ E] [CompleteSpace E] [IsManifold I ∞ M] [SigmaCompactSpace M]
@@ -131,21 +119,7 @@ theorem vectorFieldActionSmooth_map_one_eq_zero
 
 noncomputable def embedDeriv
     (X : Cₛ^∞⟮I; E, (TangentSpace I : M → Type _)⟯) :
-    Derivation ℝ C^∞⟮I, M; ℝ⟯ C^∞⟮I, M; ℝ⟯ where
-  toLinearMap :=
-    { toFun := vectorFieldActionSmooth I M X
-      map_add' := vectorFieldActionSmooth_add I M X
-      map_smul' := fun c f => by
-        simp only [RingHom.id_apply]
-        exact vectorFieldActionSmooth_smul I M X c f }
-  leibniz' f g := by
-    change vectorFieldActionSmooth I M X (f * g) =
-      f • vectorFieldActionSmooth I M X g + g • vectorFieldActionSmooth I M X f
-    rw [vectorFieldActionSmooth_leibniz I M X f g]
-    simp [smul_eq_mul]
-  map_one_eq_zero' := by
-    change vectorFieldActionSmooth I M X 1 = 0
-    exact vectorFieldActionSmooth_map_one_eq_zero I M X
+    Derivation ℝ C^∞⟮I, M; ℝ⟯ C^∞⟮I, M; ℝ⟯ := smoothVectorFieldToDerivation I M X
 
 omit [FiniteDimensional ℝ E] [CompleteSpace E] [SigmaCompactSpace M] [T2Space M] in
 theorem embedDeriv_add
@@ -176,10 +150,7 @@ theorem embedDeriv_smul
 
 noncomputable def embedLinearMap :
     Cₛ^∞⟮I; E, (TangentSpace I : M → Type _)⟯ →ₗ[C^∞⟮I, M; ℝ⟯]
-      Derivation ℝ C^∞⟮I, M; ℝ⟯ C^∞⟮I, M; ℝ⟯ where
-  toFun := embedDeriv I M
-  map_add' := embedDeriv_add I M
-  map_smul' := embedDeriv_smul I M
+      Derivation ℝ C^∞⟮I, M; ℝ⟯ C^∞⟮I, M; ℝ⟯ := smoothVectorFieldToDerivationLinearMap I M
 
 omit [FiniteDimensional ℝ E] [CompleteSpace E] [SigmaCompactSpace M] [T2Space M] in
 private theorem mfderiv_extChartAt_ne_zero
@@ -384,24 +355,7 @@ theorem embedLinearMap_injective :
 
 noncomputable def mlieBracketSection
     (X Y : Cₛ^∞⟮I; E, (TangentSpace I : M → Type _)⟯) :
-    Cₛ^∞⟮I; E, (TangentSpace I : M → Type _)⟯ :=
-  ⟨VectorField.mlieBracket I X Y, by
-    have hX := X.contMDiff
-    have hY := Y.contMDiff
-    have : IsManifold I (minSmoothness ℝ 2) M := by
-      rw [minSmoothness_of_isRCLikeNormedField]; infer_instance
-    have : IsManifold I (minSmoothness ℝ 3) M := by
-      rw [minSmoothness_of_isRCLikeNormedField]; infer_instance
-    have : IsManifold I ((⊤ : ℕ∞) + 1) M := by
-      have : ((⊤ : ℕ∞) + 1 : WithTop ℕ∞) = ∞ := by
-        show ((⊤ : ℕ∞) + 1 : WithTop ℕ∞) = ∞
-        simp
-      exact this ▸ ‹IsManifold I ∞ M›
-    exact ContDiff.mlieBracket_vectorField (I := I) (m := (⊤ : ℕ∞)) (n := (⊤ : ℕ∞))
-      hX hY (by
-        rw [minSmoothness_of_isRCLikeNormedField]
-        show ((⊤ : ℕ∞) + 1 : WithTop ℕ∞) ≤ ∞
-        simp)⟩
+    Cₛ^∞⟮I; E, (TangentSpace I : M → Type _)⟯ := smoothVectorFieldBracket I M X Y
 
 omit [FiniteDimensional ℝ E] [SigmaCompactSpace M] [T2Space M] in
 theorem embedDeriv_mlieBracket
@@ -414,7 +368,7 @@ theorem embedDeriv_mlieBracket
   change vectorFieldAction I M (mlieBracketSection I M X Y) f x₀ =
     vectorFieldAction I M X (vectorFieldActionSmooth I M Y f) x₀ -
     vectorFieldAction I M Y (vectorFieldActionSmooth I M X f) x₀
-  simp only [vectorFieldAction, mlieBracketSection, ContMDiffSection.coeFn_mk]
+  simp only [vectorFieldAction, mlieBracketSection]
   set φ := extChartAt I x₀ with hφ
   set y₀ := φ x₀ with hy₀
   set s := Set.range I with hs
@@ -573,16 +527,16 @@ theorem embedDeriv_mlieBracket
   have hYf_eq : (↑(vectorFieldActionSmooth I M Y f) ∘ ↑φ.symm) =ᶠ[𝓝[s] y₀]
       (fun y => fderivWithin ℝ g s y (W y)) := by
     filter_upwards [extChartAt_target_mem_nhdsWithin_of_mem hmem_target] with y hy
-    simp only [Function.comp_def, vectorFieldActionSmooth, ContMDiffMap.coeFn_mk,
-      vectorFieldAction]
+    change mvfderiv (I := I) f (φ.symm y) (Y (φ.symm y)) =
+      fderivWithin ℝ g s y (W y)
     have hy_source : φ.symm y ∈ φ.source := φ.map_target hy
     rw [mvfderiv_fderivWithin_chain (φ.symm y) hy_source,
       ContinuousLinearMap.comp_apply, φ.right_inv hy, ← W_eq y hy]
   have hXf_eq : (↑(vectorFieldActionSmooth I M X f) ∘ ↑φ.symm) =ᶠ[𝓝[s] y₀]
       (fun y => fderivWithin ℝ g s y (V y)) := by
     filter_upwards [extChartAt_target_mem_nhdsWithin_of_mem hmem_target] with y hy
-    simp only [Function.comp_def, vectorFieldActionSmooth, ContMDiffMap.coeFn_mk,
-      vectorFieldAction]
+    change mvfderiv (I := I) f (φ.symm y) (X (φ.symm y)) =
+      fderivWithin ℝ g s y (V y)
     have hy_source : φ.symm y ∈ φ.source := φ.map_target hy
     rw [mvfderiv_fderivWithin_chain (φ.symm y) hy_source,
       ContinuousLinearMap.comp_apply, φ.right_inv hy, ← V_eq y hy]

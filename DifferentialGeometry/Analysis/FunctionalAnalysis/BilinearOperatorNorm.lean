@@ -7,6 +7,7 @@ import Mathlib.Topology.Separation.Basic
 import Mathlib.Analysis.Normed.Operator.Bilinear
 import Mathlib.Analysis.Normed.Operator.NormedSpace
 import Mathlib.Analysis.InnerProductSpace.Basic
+import DifferentialGeometry.Analysis.ODE.TimeDependentFlow.InverseFamily
 
 noncomputable section
 
@@ -32,6 +33,16 @@ local instance tangentSpaceNormedSpace (y : M) :
     NormedSpace ℝ (TangentSpace I y) := by
   change NormedSpace ℝ E
   infer_instance
+
+omit [FiniteDimensional ℝ E] [IsManifold I ∞ M] [CompactSpace M] [T2Space M] [SigmaCompactSpace M] in
+private theorem tangentSpaceNormedAddCommGroup_eq (y : M) :
+    tangentSpaceNormedAddCommGroup (I := I) (M := M) y =
+      DifferentialGeometry.Analysis.ODE.tangentSpaceNormedAddCommGroup (I := I) (M := M) y := rfl
+
+omit [FiniteDimensional ℝ E] [IsManifold I ∞ M] [CompactSpace M] [T2Space M] [SigmaCompactSpace M] in
+private theorem tangentSpaceNormedSpace_eq (y : M) :
+    tangentSpaceNormedSpace (I := I) (M := M) y =
+      DifferentialGeometry.Analysis.ODE.tangentSpaceNormedSpace (I := I) (M := M) y := rfl
 
 local instance tangentCovectorNormedAddCommGroup (y : M) :
     NormedAddCommGroup (TangentSpace I y →L[ℝ] ℝ) :=

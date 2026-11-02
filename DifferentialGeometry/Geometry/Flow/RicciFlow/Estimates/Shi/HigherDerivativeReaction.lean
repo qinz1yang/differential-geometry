@@ -1,5 +1,9 @@
 import DifferentialGeometry.Geometry.Flow.RicciFlow.Estimates.Shi.FirstDerivativeReaction
 import DifferentialGeometry.Geometry.Metric.HigherDerivativeReaction
+import DifferentialGeometry.Analysis.Calculus.PowerSqrt
+import DifferentialGeometry.Analysis.Parabolic.Bernstein.Absorption
+import DifferentialGeometry.Analysis.Parabolic.Bernstein.Reaction
+import DifferentialGeometry.Analysis.Parabolic.Operator
 
 open DifferentialGeometry.Geometry.Curvature
 open DifferentialGeometry.Geometry.Connection
@@ -40,48 +44,7 @@ theorem shi_higher_bernstein_absorption {a b C F Y t T L : Real}
     (hL : L ≤ -(2 / 5) * Y ^ 2 / t + C * (Y / t) + C * t) :
     L ≤ -(1 / (5 * b ^ 2) / t) * F ^ 2 +
       (5 * b ^ 2 / 4 * (C / a) ^ 2 + C * T ^ 2) / t := by
-  have hb : 0 < b := lt_of_lt_of_le ha hab
-  have hane : a ≠ 0 := ne_of_gt ha
-  have hbne : b ≠ 0 := ne_of_gt hb
-  have htne : t ≠ 0 := ne_of_gt ht
-  have hbsq : (0 : Real) < b ^ 2 := by positivity
-  have hF0 : 0 ≤ F := le_trans (mul_nonneg ha.le hY) hlow
-  have hFsq : F ^ 2 ≤ b ^ 2 * Y ^ 2 := by
-    nlinarith [mul_self_le_mul_self hF0 hhigh]
-  have hmono : ∀ p q : Real, p ≤ q → p / t ≤ q / t := by
-    intro p q hpq
-    rw [div_eq_mul_inv, div_eq_mul_inv]
-    exact mul_le_mul_of_nonneg_right hpq (by positivity)
-  have hnum : -(2 / 5) * Y ^ 2 + C * Y + C * t ^ 2 ≤
-      -(1 / (5 * b ^ 2)) * F ^ 2 + (5 * b ^ 2 / 4 * (C / a) ^ 2 + C * T ^ 2) := by
-    rw [← sub_nonneg]
-    have hid : -(1 / (5 * b ^ 2)) * F ^ 2 + (5 * b ^ 2 / 4 * (C / a) ^ 2 + C * T ^ 2) -
-        (-(2 / 5) * Y ^ 2 + C * Y + C * t ^ 2) =
-        2 * (b ^ 2 * Y ^ 2 - F ^ 2) / (5 * b ^ 2) +
-          (2 * F - 5 * b ^ 2 * (C / a)) ^ 2 / (20 * b ^ 2) +
-          C / a * (F - a * Y) + C * (T ^ 2 - t ^ 2) := by
-      field_simp
-      ring
-    rw [hid]
-    have h1 : (0 : Real) ≤ 2 * (b ^ 2 * Y ^ 2 - F ^ 2) / (5 * b ^ 2) := by
-      have hd : (0 : Real) ≤ b ^ 2 * Y ^ 2 - F ^ 2 := by linarith [hFsq]
-      positivity
-    have h2 : (0 : Real) ≤ (2 * F - 5 * b ^ 2 * (C / a)) ^ 2 / (20 * b ^ 2) := by positivity
-    have h3 : (0 : Real) ≤ C / a * (F - a * Y) :=
-      mul_nonneg (by positivity) (by linarith [hlow])
-    have h4 : (0 : Real) ≤ C * (T ^ 2 - t ^ 2) :=
-      mul_nonneg hC (by nlinarith [mul_self_le_mul_self ht.le htT])
-    linarith
-  have hsrc : -(2 / 5) * Y ^ 2 / t + C * (Y / t) + C * t =
-      (-(2 / 5) * Y ^ 2 + C * Y + C * t ^ 2) / t := by
-    field_simp
-  have hgoal : -(1 / (5 * b ^ 2) / t) * F ^ 2 +
-      (5 * b ^ 2 / 4 * (C / a) ^ 2 + C * T ^ 2) / t =
-      (-(1 / (5 * b ^ 2)) * F ^ 2 + (5 * b ^ 2 / 4 * (C / a) ^ 2 + C * T ^ 2)) / t := by
-    field_simp
-  rw [hsrc] at hL
-  rw [hgoal]
-  exact hL.trans (hmono _ _ hnum)
+  exact bernstein_absorption ha hab hY hC ht htT hlow hhigh hL
 
 theorem shi_higher_product_le
     {a b Xm X Y Zt sig P um1 p q t T CY CX LY LX cr LF mm : Real}
@@ -248,26 +211,8 @@ theorem parabolicOperatorWithDrift_pow_mul
     parabolicOperatorWithDrift (I := I) G T X (fun s y => s ^ j * F s y) t x =
       (j : Real) * t ^ (j - 1) * F t x +
         t ^ j * parabolicOperatorWithDrift (I := I) G T X F t x := by
-  have hpow_diff : DifferentiableWithinAt Real (fun s : Real => s ^ j) (Set.Icc 0 T) t :=
-    (hasDerivAt_pow j t).differentiableAt.differentiableWithinAt
-  have hpow_deriv : derivWithin (fun s : Real => s ^ j) (Set.Icc 0 T) t =
-      (j : Real) * t ^ (j - 1) :=
-    (hasDerivAt_pow j t).hasDerivWithinAt.derivWithin huniq
-  have hderiv : derivWithin (fun s : Real => s ^ j * F s x) (Set.Icc 0 T) t =
-      (j : Real) * t ^ (j - 1) * F t x +
-        t ^ j * derivWithin (fun s : Real => F s x) (Set.Icc 0 T) t := by
-    rw [derivWithin_fun_mul hpow_diff hF_time, hpow_deriv]
-  have hsmul : (fun y : M => t ^ j * F t y) = (t ^ j) • F t := by
-    funext y
-    simp [smul_eq_mul]
-  have hheat : heatOperatorWithDrift (I := I) G t (X t) (fun y : M => t ^ j * F t y) x =
-      t ^ j * heatOperatorWithDrift (I := I) G t (X t) (F t) x := by
-    rw [hsmul]
-    exact heatOperatorWithDrift_const_smul (I := I) G t (X t) (t ^ j) hF_space hF_grad
-  rw [parabolicOperatorWithDrift_eq, parabolicOperatorWithDrift_eq, hderiv]
-  change _ - heatOperatorWithDrift (I := I) G t (X t) (fun y : M => t ^ j * F t y) x = _
-  rw [hheat]
-  ring
+  exact _root_.DifferentialGeometry.Analysis.Parabolic.parabolicOperatorWithDrift_pow_mul
+    (I := I) (M := M) G T X F j t x huniq hF_time hF_space hF_grad
 
 end ParabolicAlgebra
 
@@ -349,7 +294,7 @@ theorem parabolicOperatorWithDrift_shiWeightedNormSq_raw
   have huniq : UniqueDiffWithinAt Real (Set.Icc 0 T) t :=
     (uniqueDiffOn_Icc hT).uniqueDiffWithinAt ht
   have hsmooth := nablaKNorm_smooth (I := I) S t k
-  have heq := parabolicOperatorWithDrift_pow_mul (I := I) (flowG (I := I) S) T
+  have heq := _root_.DifferentialGeometry.Analysis.Parabolic.parabolicOperatorWithDrift_pow_mul (I := I) (flowG (I := I) S) T
     (fun _ y => (0 : TangentSpace I y)) (nablaKRm04NormSqIntrinsic (I := I) S k) k t x huniq
     ((differentiableAt_nablaKRm04NormSqIntrinsic (I := I) S hS k htreg x).differentiableWithinAt)
     (fun y => hsmooth.contMDiffAt.mdifferentiableAt (by simp))
@@ -375,53 +320,20 @@ theorem tpow_mul_towerReactionSum_le
       t ^ j * nablaKRm04NormSqIntrinsic (I := I) S j t x ≤ Astar ^ 2) :
     t ^ m * towerReactionSum (M := M) (nablaKRm04NormSqIntrinsic (I := I) S) c m t x ≤
       c * ((m : Real) + 1) * Astar ^ 3 := by
-  have hsqrt : ∀ j : Nat, j ≤ m →
-      Real.sqrt (t ^ j * nablaKRm04NormSqIntrinsic (I := I) S j t x) ≤ Astar := by
-    intro j hj
-    have h := Real.sqrt_le_sqrt (hIH j hj)
-    rwa [Real.sqrt_sq hAstar] at h
   unfold towerReactionSum
-  rw [Finset.mul_sum]
-  have hterm : ∀ j ∈ Finset.range (m + 1),
-      t ^ m * (c * Real.sqrt (nablaKRm04NormSqIntrinsic (I := I) S j t x) *
-          Real.sqrt (nablaKRm04NormSqIntrinsic (I := I) S (m - j) t x) *
-          Real.sqrt (nablaKRm04NormSqIntrinsic (I := I) S m t x)) ≤ c * Astar ^ 3 := by
-    intro j hj
-    have hjm : j ≤ m := Nat.lt_succ_iff.mp (Finset.mem_range.mp hj)
-    have hsum : j + (m - j) + m = 2 * m := by omega
-    have hkey := sqrt_mul_pow_triple ht hsum
-      (nablaKRm04NormSqIntrinsic (I := I) S j t x)
-      (nablaKRm04NormSqIntrinsic (I := I) S (m - j) t x)
-      (nablaKRm04NormSqIntrinsic (I := I) S m t x)
-    have hA := hsqrt j hjm
-    have hB := hsqrt (m - j) (by omega)
-    have hC := hsqrt m le_rfl
-    have hA0 : 0 ≤ Real.sqrt (t ^ j * nablaKRm04NormSqIntrinsic (I := I) S j t x) :=
-      Real.sqrt_nonneg _
-    have hB0 : 0 ≤ Real.sqrt (t ^ (m - j) *
-        nablaKRm04NormSqIntrinsic (I := I) S (m - j) t x) := Real.sqrt_nonneg _
-    have hC0 : 0 ≤ Real.sqrt (t ^ m * nablaKRm04NormSqIntrinsic (I := I) S m t x) :=
-      Real.sqrt_nonneg _
-    have hprod : Real.sqrt (t ^ j * nablaKRm04NormSqIntrinsic (I := I) S j t x) *
-        Real.sqrt (t ^ (m - j) * nablaKRm04NormSqIntrinsic (I := I) S (m - j) t x) *
-        Real.sqrt (t ^ m * nablaKRm04NormSqIntrinsic (I := I) S m t x) ≤ Astar ^ 3 := by
-      have h1 := mul_le_mul hA hB hB0 hAstar
-      have h2 := mul_le_mul h1 hC hC0 (mul_nonneg hAstar hAstar)
-      have hcube : Astar * Astar * Astar = Astar ^ 3 := by ring
-      exact h2.trans (le_of_eq hcube)
-    have heq : t ^ m * (c * Real.sqrt (nablaKRm04NormSqIntrinsic (I := I) S j t x) *
-        Real.sqrt (nablaKRm04NormSqIntrinsic (I := I) S (m - j) t x) *
-        Real.sqrt (nablaKRm04NormSqIntrinsic (I := I) S m t x)) =
-        c * (t ^ m * (Real.sqrt (nablaKRm04NormSqIntrinsic (I := I) S j t x) *
-          Real.sqrt (nablaKRm04NormSqIntrinsic (I := I) S (m - j) t x) *
-          Real.sqrt (nablaKRm04NormSqIntrinsic (I := I) S m t x))) := by ring
-    rw [heq, ← hkey]
-    exact mul_le_mul_of_nonneg_left hprod hc
-  refine le_trans (Finset.sum_le_sum hterm) ?_
-  rw [Finset.sum_const, Finset.card_range, nsmul_eq_mul]
-  push_cast
-  ring_nf
-  exact le_rfl
+  simpa only [Nat.cast_add, Nat.cast_one] using
+    (tpow_mul_reactionSum_le_of_weighted_bound
+      (fun j => nablaKRm04NormSqIntrinsic_nonneg (I := I) S j t x) ht hc hAstar m hIH)
+
+theorem tpow_mul_towerReactionSum_le._proof_1_1 (m j : Nat) (hjm : j ≤ m)
+    (h : ¬ j + (m - j) + m = 2 * m) : False := by
+  apply h
+  rw [Nat.add_sub_of_le hjm]
+  ring
+
+theorem tpow_mul_towerReactionSum_le._proof_1_2 (m j : Nat)
+    (_hsum : j + (m - j) + m = 2 * m) (h : ¬ m - j ≤ m) : False :=
+  h (Nat.sub_le m j)
 
 omit [NeZero (Module.finrank Real E)] [I.Boundaryless] [BoundarylessManifold I M]
   [VectorBundle Real E (TangentSpace I : M -> Type _)] in
@@ -437,113 +349,34 @@ theorem tpow_succ_mul_towerReactionSum_le
         (t ^ (m + 1) * nablaKRm04NormSqIntrinsic (I := I) S (m + 1) t x +
           Astar ^ 2 *
             Real.sqrt (t ^ (m + 1) * nablaKRm04NormSqIntrinsic (I := I) S (m + 1) t x)) := by
-  have hY0 : 0 ≤ t ^ (m + 1) * nablaKRm04NormSqIntrinsic (I := I) S (m + 1) t x :=
-    mul_nonneg (pow_nonneg ht (m + 1))
-      (nablaKRm04NormSqIntrinsic_nonneg (I := I) S (m + 1) t x)
-  have hR0 : 0 ≤ Real.sqrt (t ^ (m + 1) *
-      nablaKRm04NormSqIntrinsic (I := I) S (m + 1) t x) := Real.sqrt_nonneg _
-  have hRR : Real.sqrt (t ^ (m + 1) * nablaKRm04NormSqIntrinsic (I := I) S (m + 1) t x) *
-      Real.sqrt (t ^ (m + 1) * nablaKRm04NormSqIntrinsic (I := I) S (m + 1) t x) =
-      t ^ (m + 1) * nablaKRm04NormSqIntrinsic (I := I) S (m + 1) t x :=
-    Real.mul_self_sqrt hY0
-  have hP0 : Real.sqrt (t ^ 0 * nablaKRm04NormSqIntrinsic (I := I) S 0 t x) ≤ 1 := by
-    have h : t ^ 0 * nablaKRm04NormSqIntrinsic (I := I) S 0 t x ≤ 1 := by
-      rw [pow_zero, one_mul]
-      exact hu0
-    have hs := Real.sqrt_le_sqrt h
-    rwa [Real.sqrt_one] at hs
-  have hsqrt : ∀ j : Nat, 1 ≤ j → j ≤ m →
-      Real.sqrt (t ^ j * nablaKRm04NormSqIntrinsic (I := I) S j t x) ≤ Astar := by
-    intro j hj1 hj
-    have h := Real.sqrt_le_sqrt (hIH j hj1 hj)
-    rwa [Real.sqrt_sq hAstar] at h
   unfold towerReactionSum
-  rw [Finset.mul_sum]
-  have hterm : ∀ j ∈ Finset.range (m + 1 + 1),
-      t ^ (m + 1) * (c * Real.sqrt (nablaKRm04NormSqIntrinsic (I := I) S j t x) *
-          Real.sqrt (nablaKRm04NormSqIntrinsic (I := I) S (m + 1 - j) t x) *
-          Real.sqrt (nablaKRm04NormSqIntrinsic (I := I) S (m + 1) t x)) ≤
-        c * (t ^ (m + 1) * nablaKRm04NormSqIntrinsic (I := I) S (m + 1) t x +
-          Astar ^ 2 *
-            Real.sqrt (t ^ (m + 1) *
-              nablaKRm04NormSqIntrinsic (I := I) S (m + 1) t x)) := by
-    intro j hj
-    have hjm : j ≤ m + 1 := Nat.lt_succ_iff.mp (Finset.mem_range.mp hj)
-    have hsum : j + (m + 1 - j) + (m + 1) = 2 * (m + 1) := by omega
-    have hkey := sqrt_mul_pow_triple ht hsum
-      (nablaKRm04NormSqIntrinsic (I := I) S j t x)
-      (nablaKRm04NormSqIntrinsic (I := I) S (m + 1 - j) t x)
-      (nablaKRm04NormSqIntrinsic (I := I) S (m + 1) t x)
-    have hA0 : 0 ≤ Real.sqrt (t ^ j * nablaKRm04NormSqIntrinsic (I := I) S j t x) :=
-      Real.sqrt_nonneg _
-    have hB0 : 0 ≤ Real.sqrt (t ^ (m + 1 - j) *
-        nablaKRm04NormSqIntrinsic (I := I) S (m + 1 - j) t x) := Real.sqrt_nonneg _
-    have hprod : Real.sqrt (t ^ j * nablaKRm04NormSqIntrinsic (I := I) S j t x) *
-        Real.sqrt (t ^ (m + 1 - j) *
-          nablaKRm04NormSqIntrinsic (I := I) S (m + 1 - j) t x) *
-        Real.sqrt (t ^ (m + 1) * nablaKRm04NormSqIntrinsic (I := I) S (m + 1) t x) ≤
-        t ^ (m + 1) * nablaKRm04NormSqIntrinsic (I := I) S (m + 1) t x +
-          Astar ^ 2 * Real.sqrt (t ^ (m + 1) *
-            nablaKRm04NormSqIntrinsic (I := I) S (m + 1) t x) := by
-      have hA2R : (0 : Real) ≤ Astar ^ 2 *
-          Real.sqrt (t ^ (m + 1) *
-            nablaKRm04NormSqIntrinsic (I := I) S (m + 1) t x) :=
-        mul_nonneg (sq_nonneg Astar) hR0
-      rcases Nat.eq_zero_or_pos j with rfl | hjpos
-      · simp only [Nat.sub_zero]
-        have hstep : Real.sqrt (t ^ 0 * nablaKRm04NormSqIntrinsic (I := I) S 0 t x) *
-            Real.sqrt (t ^ (m + 1) *
-              nablaKRm04NormSqIntrinsic (I := I) S (m + 1) t x) *
-            Real.sqrt (t ^ (m + 1) *
-              nablaKRm04NormSqIntrinsic (I := I) S (m + 1) t x) =
-            Real.sqrt (t ^ 0 * nablaKRm04NormSqIntrinsic (I := I) S 0 t x) *
-              (Real.sqrt (t ^ (m + 1) *
-                  nablaKRm04NormSqIntrinsic (I := I) S (m + 1) t x) *
-                Real.sqrt (t ^ (m + 1) *
-                  nablaKRm04NormSqIntrinsic (I := I) S (m + 1) t x)) := by ring
-        rw [hstep, hRR]
-        have hle := mul_le_mul_of_nonneg_right hP0 hY0
-        linarith
-      · rcases eq_or_lt_of_le hjm with rfl | hjlt
-        · simp only [Nat.sub_self]
-          have hstep : Real.sqrt (t ^ (m + 1) *
-                nablaKRm04NormSqIntrinsic (I := I) S (m + 1) t x) *
-              Real.sqrt (t ^ 0 * nablaKRm04NormSqIntrinsic (I := I) S 0 t x) *
-              Real.sqrt (t ^ (m + 1) *
-                nablaKRm04NormSqIntrinsic (I := I) S (m + 1) t x) =
-              Real.sqrt (t ^ 0 * nablaKRm04NormSqIntrinsic (I := I) S 0 t x) *
-                (Real.sqrt (t ^ (m + 1) *
-                    nablaKRm04NormSqIntrinsic (I := I) S (m + 1) t x) *
-                  Real.sqrt (t ^ (m + 1) *
-                    nablaKRm04NormSqIntrinsic (I := I) S (m + 1) t x)) := by ring
-          rw [hstep, hRR]
-          have hle := mul_le_mul_of_nonneg_right hP0 hY0
-          linarith
-        · have hjle : j ≤ m := by omega
-          have hA := hsqrt j hjpos hjle
-          have hB := hsqrt (m + 1 - j) (by omega) (by omega)
-          have h1 := mul_le_mul hA hB hB0 hAstar
-          have h2 := mul_le_mul_of_nonneg_right h1 hR0
-          have h3 : Astar * Astar *
-              Real.sqrt (t ^ (m + 1) *
-                nablaKRm04NormSqIntrinsic (I := I) S (m + 1) t x) =
-              Astar ^ 2 *
-                Real.sqrt (t ^ (m + 1) *
-                  nablaKRm04NormSqIntrinsic (I := I) S (m + 1) t x) := by ring
-          linarith [h2, h3.le, h3.ge, hY0]
-    have heq : t ^ (m + 1) * (c * Real.sqrt (nablaKRm04NormSqIntrinsic (I := I) S j t x) *
-        Real.sqrt (nablaKRm04NormSqIntrinsic (I := I) S (m + 1 - j) t x) *
-        Real.sqrt (nablaKRm04NormSqIntrinsic (I := I) S (m + 1) t x)) =
-        c * (t ^ (m + 1) * (Real.sqrt (nablaKRm04NormSqIntrinsic (I := I) S j t x) *
-          Real.sqrt (nablaKRm04NormSqIntrinsic (I := I) S (m + 1 - j) t x) *
-          Real.sqrt (nablaKRm04NormSqIntrinsic (I := I) S (m + 1) t x))) := by ring
-    rw [heq, ← hkey]
-    exact mul_le_mul_of_nonneg_left hprod hc
-  refine le_trans (Finset.sum_le_sum hterm) ?_
-  rw [Finset.sum_const, Finset.card_range, nsmul_eq_mul]
-  push_cast
-  ring_nf
-  exact le_rfl
+  simpa only [Nat.cast_add, Nat.cast_one, Nat.cast_ofNat] using
+    (tpow_succ_mul_reactionSum_le_of_weighted_bound
+      (fun j => nablaKRm04NormSqIntrinsic_nonneg (I := I) S j t x) ht hc hAstar m hu0 hIH)
+
+theorem tpow_succ_mul_towerReactionSum_le._proof_1_1 (m j : Nat) (hjm : j ≤ m + 1)
+    (h : ¬ j + (m + 1 - j) + (m + 1) = 2 * (m + 1)) : False := by
+  apply h
+  rw [Nat.add_sub_of_le hjm]
+  ring
+
+theorem tpow_succ_mul_towerReactionSum_le._proof_1_2 (m j : Nat)
+    (_hsum : j + (m + 1 - j) + (m + 1) = 2 * (m + 1))
+    (hjlt : j < m + 1) (h : ¬ j ≤ m) : False :=
+  h (Nat.le_of_lt_succ hjlt)
+
+theorem tpow_succ_mul_towerReactionSum_le._proof_1_3 (m j : Nat)
+    (_hsum : j + (m + 1 - j) + (m + 1) = 2 * (m + 1))
+    (hjlt : j < m + 1) (h : ¬ 1 ≤ m + 1 - j) : False :=
+  h (Nat.succ_le_of_lt (Nat.sub_pos_of_lt hjlt))
+
+theorem tpow_succ_mul_towerReactionSum_le._proof_1_4 (m j : Nat)
+    (_hsum : j + (m + 1 - j) + (m + 1) = 2 * (m + 1))
+    (hjpos : j > 0) (h : ¬ m + 1 - j ≤ m) : False := by
+  have hj1 : 1 ≤ j := Nat.succ_le_of_lt hjpos
+  apply h
+  rw [Nat.sub_le_iff_le_add]
+  exact Nat.add_le_add_left hj1 m
 
 end ReactionSums
 
@@ -565,8 +398,14 @@ theorem parabolicOperatorWithDrift_shiWeightedNormSq_le
         shiHigherLXConst (Module.finrank Real E) m Astar := by
   have htne : t ≠ 0 := ne_of_gt htpos
   have hraw := parabolicOperatorWithDrift_shiWeightedNormSq_raw (I := I) S hS hT m ht htreg x
-  have hreact := tpow_mul_towerReactionSum_le (I := I) S ht.1
-    (rmTowerCost_nonneg (Module.finrank Real E) m) hAstar m x hIH
+  have hreact :
+      t ^ m * towerReactionSum (M := M) (nablaKRm04NormSqIntrinsic (I := I) S)
+          (rmTowerCost (Module.finrank Real E) m) m t x ≤
+        rmTowerCost (Module.finrank Real E) m * ((m : Real) + 1) * Astar ^ 3 := by
+    simpa only [towerReactionSum, Nat.cast_add, Nat.cast_one] using
+      (tpow_mul_reactionSum_le_of_weighted_bound
+        (fun j => nablaKRm04NormSqIntrinsic_nonneg (I := I) S j t x) ht.1
+        (rmTowerCost_nonneg (Module.finrank Real E) m) hAstar m hIH)
   have hYt : shiWeightedNormSq (I := I) S (m + 1) t x / t =
       t ^ m * nablaKRm04NormSqIntrinsic (I := I) S (m + 1) t x := by
     unfold shiWeightedNormSq
@@ -613,8 +452,19 @@ theorem parabolicOperatorWithDrift_shiWeightedNormSq_succ_le
   have hTnn : (0 : Real) ≤ T := le_trans ht.1 ht.2
   have hraw :=
     parabolicOperatorWithDrift_shiWeightedNormSq_raw (I := I) S hS hT (m + 1) ht htreg x
-  have hreact := tpow_succ_mul_towerReactionSum_le (I := I) S ht.1
-    (rmTowerCost_nonneg (Module.finrank Real E) (m + 1)) hAstar m x hu0 hIH
+  have hreact :
+      t ^ (m + 1) *
+          towerReactionSum (M := M) (nablaKRm04NormSqIntrinsic (I := I) S)
+            (rmTowerCost (Module.finrank Real E) (m + 1)) (m + 1) t x ≤
+        rmTowerCost (Module.finrank Real E) (m + 1) * ((m : Real) + 2) *
+          (t ^ (m + 1) * nablaKRm04NormSqIntrinsic (I := I) S (m + 1) t x +
+            Astar ^ 2 *
+              Real.sqrt (t ^ (m + 1) *
+                nablaKRm04NormSqIntrinsic (I := I) S (m + 1) t x)) := by
+    simpa only [towerReactionSum, Nat.cast_add, Nat.cast_one, Nat.cast_ofNat] using
+      (tpow_succ_mul_reactionSum_le_of_weighted_bound
+        (fun j => nablaKRm04NormSqIntrinsic_nonneg (I := I) S j t x) ht.1
+        (rmTowerCost_nonneg (Module.finrank Real E) (m + 1)) hAstar m hu0 hIH)
   have hunf : shiWeightedNormSq (I := I) S (m + 1) t x =
       t ^ (m + 1) * nablaKRm04NormSqIntrinsic (I := I) S (m + 1) t x := rfl
   rw [← hunf] at hreact
@@ -987,7 +837,7 @@ theorem parabolicOperatorWithDrift_shiHigherBernsteinQuantity_sq_le
     nlinarith [sq_nonneg Astar]
   have hmain := parabolicOperatorWithDrift_shiHigherBernsteinQuantity_le (I := I) S hS hT
     hAstar m ht htpos htreg x hu0 hIH
-  have habs := shi_higher_bernstein_absorption (shiHigherShift_pos Astar) hab hY0
+  have habs := _root_.DifferentialGeometry.Analysis.Parabolic.bernstein_absorption (shiHigherShift_pos Astar) hab hY0
     (shiHigherFConst_nonneg hTnn hAstar0 (Module.finrank Real E) m) htpos ht.2 hlow hhigh
     hmain
   unfold shiHigherBernsteinCoeff shiHigherBernsteinConst

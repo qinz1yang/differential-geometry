@@ -8,7 +8,7 @@ open DifferentialGeometry.Geometry.Curvature
 namespace DifferentialGeometry.Analysis.Sobolev
 
 open Bundle DifferentialGeometry.Tensor0SBundle
-open scoped Manifold ContDiff
+open scoped _root_.Manifold ContDiff
 open DifferentialGeometry.Integral.Measure
 open DifferentialGeometry.Integral.L2
 open DifferentialGeometry.Analysis.Sobolev.IntrinsicSobolev

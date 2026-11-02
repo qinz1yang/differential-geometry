@@ -90,7 +90,7 @@ theorem mem_boundaryComplex_complement_iff {n : ℕ}
       · exact (hsK (hAK (boundaryComplex_faces_subset (n + 1) A hs.1))).elim
 
 open Classical in
-theorem boundaryComplex_complement_space {n : ℕ}
+private theorem boundaryComplex_complement_space_of_faces_subset {n : ℕ}
     (K A : Geometry.SimplicialComplex ℝ E) [Finite K.faces] [Finite A.faces]
     (hK : IsCombinatorialManifoldWithBoundary (n + 1) K)
     (hA : IsCombinatorialManifoldWithBoundary (n + 1) A) (hAK : A.faces ⊆ K.faces)
@@ -169,10 +169,31 @@ theorem boundaryComplex_space_of_closure_sdiff {n : ℕ}
   have hL := hR.of_isPLHomeomorphOn hid
   have hbd : (boundaryComplex (n + 1) L).space = (boundaryComplex (n + 1) R).space := by
     simpa only [image_id] using boundaryComplex_space_of_isPLHomeomorphOn R L hR hid
-  have heq := boundaryComplex_complement_space T B (hK.of_isSubdivision hT)
+  have heq := boundaryComplex_complement_space_of_faces_subset T B (hK.of_isSubdivision hT)
     (hA.of_isSubdivision hTA) (restrict_faces_subset T A.space) hL
   rw [show (subcomplexGeneratedBy T B.facesᶜ) = L from rfl, hbd,
     boundaryComplex_space_of_isSubdivision K T hK hT,
     boundaryComplex_space_of_isSubdivision A B hA hTA, hTA.space_eq] at heq
   exact heq
+
+open Classical in
+theorem boundaryComplex_complement_space {n : ℕ}
+    (K A : Geometry.SimplicialComplex ℝ E) [Finite K.faces] [Finite A.faces]
+    (hK : IsCombinatorialManifoldWithBoundary (n + 1) K)
+    (hA : IsCombinatorialManifoldWithBoundary (n + 1) A) (hAK : A.faces ⊆ K.faces)
+    (hR : IsCombinatorialManifoldWithBoundary (n + 1) (subcomplexGeneratedBy K A.facesᶜ)) :
+    (boundaryComplex (n + 1) (subcomplexGeneratedBy K A.facesᶜ)).space =
+      closure ((boundaryComplex (n + 1) K).space \ A.space) ∪
+        closure ((boundaryComplex (n + 1) A).space \ (boundaryComplex (n + 1) K).space) := by
+  classical
+  let R := subcomplexGeneratedBy K A.facesᶜ
+  let _ : Finite R.faces := (subcomplexGeneratedBy_faces_finite K A.facesᶜ).to_subtype
+  have hAKspace : A.space ⊆ K.space := by
+    intro x hx
+    obtain ⟨s, hs, hxs⟩ := A.mem_space_iff.mp hx
+    exact K.convexHull_subset_space (hAK hs) hxs
+  have hRspace : R.space = closure (K.space \ A.space) :=
+    (closure_space_sdiff_space_eq_subcomplexGeneratedBy K K A Subset.rfl hAK).symm
+  exact boundaryComplex_space_of_closure_sdiff K A R hK hA hAKspace hR hRspace
+
 end DifferentialGeometry.Topology.PiecewiseLinear

@@ -17,7 +17,7 @@ namespace DifferentialGeometry
 attribute [local instance] Fintype.ofFinite
 namespace CheegerGromovCompactness
 
-open scoped Manifold ContDiff Topology
+open scoped Manifold ContDiff _root_.Topology
 
 variable {E : Type uE} [NormedAddCommGroup E] [NormedSpace Real E]
 variable [FiniteDimensional Real E] [CompleteSpace E]

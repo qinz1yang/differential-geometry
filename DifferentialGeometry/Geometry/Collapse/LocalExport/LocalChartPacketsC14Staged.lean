@@ -288,7 +288,7 @@ structure C14StagedRequests.Meets (Rq : C14StagedRequests) (P : C14Pre) : Prop w
   T_ge : Rq.T P.toC14PreZero ≤ P.T
   e_le : P.e ≤ Rq.e P.toC14PreZero
 
-def C14StagedRequests.trivial : C14StagedRequests where
+protected def C14StagedRequests.trivial : C14StagedRequests where
   γ _ := 1
   γc _ := 1
   βc _ := 1

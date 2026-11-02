@@ -26,6 +26,7 @@ theorem ballVolume_mono {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
     [T2Space M] [SigmaCompactSpace M]
     (g : SmoothRiemannianMetric I M) (p : M) {a ρ : ℝ} (h : a ≤ ρ) :
     ballVolume g p a ≤ ballVolume g p ρ := by
+  have hComplete_keep : CompleteSpace E := ‹CompleteSpace E›
   apply MeasureTheory.measure_mono
   intro q hq
   exact lt_of_lt_of_le hq (ENNReal.ofReal_le_ofReal h)

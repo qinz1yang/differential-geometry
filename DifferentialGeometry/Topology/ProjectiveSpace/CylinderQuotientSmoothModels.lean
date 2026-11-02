@@ -96,7 +96,8 @@ theorem isLocalHomeomorph_proj : IsLocalHomeomorph proj :=
   Geometry.cylinderDiagonalQuotientMap_isLocalDiffeomorph.isLocalHomeomorph
 
 theorem isLocalDiffeomorph_proj : IsLocalDiffeomorph CylinderI CylinderI ∞ proj :=
-  Geometry.cylinderDiagonalQuotientMap_isLocalDiffeomorph
+  involutionQuotient_projection_isLocalDiffeomorph cylinderDiagonalDiffeomorph
+    cylinderDiagonalDiffeomorph_ne_self proj proj_eq_iff isLocalHomeomorph_proj surjective_proj
 
 end CylinderDiagonalQuotient
 

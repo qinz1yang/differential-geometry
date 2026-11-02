@@ -21,7 +21,7 @@ def PairGP (R S : Set (EuclideanSpace ℝ (Fin 3))) : Prop :=
       (∀ i, IsPLSphere 1 (G i)) ∧ (Pairwise fun i i' => Disjoint (G i) (G i')) ∧
         frontier R ∩ frontier S = ⋃ i, G i
 
-theorem PairGP.symm {R S : Set (EuclideanSpace ℝ (Fin 3))} (h : PairGP R S) : PairGP S R := by
+protected theorem PairGP.symm {R S : Set (EuclideanSpace ℝ (Fin 3))} (h : PairGP R S) : PairGP S R := by
   obtain ⟨hcross, ι, hι, G, hG, hdisj, heq⟩ := h
   refine ⟨fun x hx => ?_, ι, hι, G, hG, hdisj, ?_⟩
   · rw [inter_comm] at hx

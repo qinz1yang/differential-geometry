@@ -2,6 +2,7 @@ import Mathlib.MeasureTheory.Integral.IntervalIntegral.FundThmCalculus
 import DifferentialGeometry.Analysis.ODE.TimeDependentFlow.ChartLocalExistence.BoundedChartPicard
 import DifferentialGeometry.Analysis.ODE.TimeDependentFlow.Regularity.ChartFieldLipschitz
 import DifferentialGeometry.Analysis.ODE.TimeDependentFlow.SmoothDependence.ChartFlowDerivative
+import DifferentialGeometry.Topology.Compactness.FiniteSubcover
 
 open DifferentialGeometry.Geometry.Curvature
 
@@ -111,7 +112,9 @@ theorem time_dependent_vf_compact_local_flow_with_chart_bounds
     exact Metric.ball_subset_closedBall hx.2
   have hCover : (Set.univ : Set M) ⊆ ⋃ α : M, U α := fun x _ =>
     Set.mem_iUnion.mpr ⟨x, hU_mem x⟩
-  obtain ⟨S, hS⟩ := isCompact_univ.elim_finite_subcover U hU_open hCover
+  obtain ⟨S, hS, σ, hσ_pos, hσ_le_mem⟩ :=
+    DifferentialGeometry.Topology.exists_finset_uniform_positive_le_of_compact
+      (K := (Set.univ : Set M)) isCompact_univ U hU_open hCover Tα hTα
   have hMem : ∀ x : M, ∃ α ∈ S, x ∈ U α := by
     intro x
     rcases Set.mem_iUnion₂.mp (hS (Set.mem_univ x)) with ⟨α, hαS, hxU⟩
@@ -119,15 +122,8 @@ theorem time_dependent_vf_compact_local_flow_with_chart_bounds
   let αRep : M → M := fun x => (hMem x).choose
   have hαRep_U : ∀ x : M, x ∈ U (αRep x) := fun x => (hMem x).choose_spec.2
   have hαRep_S : ∀ x : M, αRep x ∈ S := fun x => (hMem x).choose_spec.1
-  obtain ⟨σ, hσ_pos, hσ_le⟩ :
-      ∃ σ : ℝ, 0 < σ ∧ ∀ x : M, σ ≤ Tα (αRep x) := by
-    rcases S.eq_empty_or_nonempty with hSe | hSne
-    · refine ⟨1, one_pos, fun x => ?_⟩
-      exact absurd (hαRep_S x) (by rw [hSe]; exact Finset.notMem_empty _)
-    · refine ⟨(S.image Tα).min' (by rw [Finset.image_nonempty]; exact hSne), ?_, fun x => ?_⟩
-      · obtain ⟨α₀, _, hα₀⟩ := Finset.mem_image.mp (Finset.min'_mem (S.image Tα) _)
-        rw [← hα₀]; exact hTα α₀
-      · exact Finset.min'_le _ _ (Finset.mem_image.mpr ⟨αRep x, hαRep_S x, rfl⟩)
+  have hσ_le : ∀ x : M, σ ≤ Tα (αRep x) :=
+    fun x => hσ_le_mem (αRep x) (hαRep_S x)
   let Φ0 : ℝ → M → M := fun s x =>
     (extChartAt I (αRep x)).symm (flowα (αRep x) (extChartAt I (αRep x) x) s)
   have hxsrc : ∀ x : M, x ∈ (chartAt H (αRep x)).source := fun x => (hαRep_U x).1

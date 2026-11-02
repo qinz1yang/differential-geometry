@@ -843,7 +843,7 @@ theorem exists_smooth_core_curve {e : Plane → Plane} {α β W τa τb ρ : ℝ
       split_ifs with hin
       · rw [hγright t h1, heb t (by rw [abs_lt]; constructor <;> linarith only [hin.2, h1, hρ])]
       · rfl
-    refine injOn_of_near_injOn (p := pf) (η := η₀) (κ := κ) hκsep (fun t ht => ?_) ?_
+    refine DifferentialGeometry.Topology.PiecewiseLinear.injOn_of_near_injOn (p := pf) (η := η₀) (κ := κ) hκsep (fun t ht => ?_) ?_
     · simp only [Cf, hpfdef]
       split_ifs with hin
       · exact (hγp t).trans_lt (hεC.trans_le (div_le_div_of_nonneg_right (min_le_left κ rO) (by norm_num)))

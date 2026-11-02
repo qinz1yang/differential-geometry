@@ -219,6 +219,17 @@ theorem modelRadius_nonneg {K t : ℝ} (ht : 0 ≤ t)
       exact div_nonneg
         (Real.sinh_nonneg_iff.2 (mul_nonneg hqpos.le ht)) hqpos.le
 
+theorem le_modelRadius_of_nonpos {K t : ℝ} (hK : K ≤ 0) (ht : 0 ≤ t) :
+    t ≤ modelRadius K t := by
+  rw [modelRadius_eq_hypSn_of_nonpos K t hK]
+  by_cases hq : Real.sqrt (-K) = 0
+  · simp [hyperbolicSn, hq]
+  · have hqpos : 0 < Real.sqrt (-K) :=
+      lt_of_le_of_ne (Real.sqrt_nonneg (-K)) (Ne.symm hq)
+    rw [hyperbolicSn, ite_eq_right hq, le_div_iff₀ hqpos]
+    simpa only [mul_comm] using
+      (Real.self_le_sinh_iff.mpr (mul_nonneg hqpos.le ht))
+
 theorem eventually_modelRadiusAdmissible (K : ℝ) :
     ∀ᶠ t in 𝓝[>] (0 : ℝ), modelRadiusAdmissible K t := by
   by_cases hK : 0 < K
@@ -520,5 +531,40 @@ theorem modelVolume_one_two_pi : modelVolume 1 2 Real.pi = 4 * Real.pi := by
     norm_num
   rw [hrad]
   ring
+
+theorem modelVolume_mono_of_nonpos {K : ℝ} (hK : K ≤ 0) {r t : ℝ}
+    (hr : 0 ≤ r) (hrt : r ≤ t) (n : ℕ) :
+    modelVolume K n r ≤ modelVolume K n t := by
+  unfold modelVolume
+  apply intervalIntegral.integral_mono_interval le_rfl hr hrt
+  · filter_upwards [MeasureTheory.ae_restrict_mem measurableSet_Ioc] with x hx
+    unfold modelArea
+    exact mul_nonneg
+      (mul_nonneg (Nat.cast_nonneg _) (euclideanUnitBallVolume_pos n).le)
+      (pow_nonneg (le_trans hx.1.le
+        (le_modelRadius_of_nonpos (K := K) (t := x) hK hx.1.le)) _)
+  · exact (modelArea_continuous K n).intervalIntegrable _ _
+
+theorem euclideanUnitBallVolume_mul_pow_le_modelVolume_of_nonpos
+    {K r : ℝ} {n : ℕ} (hn : 1 ≤ n) (hK : K ≤ 0) (hr : 0 ≤ r) :
+    euclideanUnitBallVolume n * r ^ n ≤ modelVolume K n r := by
+  rw [← modelVolume_zero n r hn]
+  rw [modelVolume, modelVolume]
+  apply intervalIntegral.integral_mono_on hr
+  · exact (modelArea_continuous 0 n).intervalIntegrable 0 r
+  · exact (modelArea_continuous K n).intervalIntegrable 0 r
+  · intro t ht
+    unfold modelArea
+    rw [modelRadius_zero]
+    exact mul_le_mul_of_nonneg_left
+      (pow_le_pow_left₀ ht.1
+      (le_modelRadius_of_nonpos (K := K) (t := t) hK ht.1) (n - 1))
+      (mul_nonneg (Nat.cast_nonneg n) (euclideanUnitBallVolume_pos n).le)
+
+theorem euclideanUnitBallVolume_mul_pow_le_modelVolume_neg_sq
+    {n : ℕ} (hn : 0 < n) {q R : ℝ} (_hq : 0 ≤ q) (hR : 0 ≤ R) :
+    euclideanUnitBallVolume n * R ^ n ≤ modelVolume (-(q ^ 2)) n R :=
+  euclideanUnitBallVolume_mul_pow_le_modelVolume_of_nonpos
+    (Nat.succ_le_of_lt hn) (neg_nonpos.mpr (sq_nonneg q)) hR
 
 end DifferentialGeometry.Geometry.Riemannian.VolumeComparison

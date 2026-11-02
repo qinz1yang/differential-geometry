@@ -1,5 +1,6 @@
 import DifferentialGeometry.Analysis.Calculus.TimeSmoothingTheta
 import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.HistorySurvivorDomain
+import DifferentialGeometry.Analysis.Calculus.DyadicWindow
 
 set_option autoImplicit false
 
@@ -53,72 +54,53 @@ theorem exists_windows {T t₀ : ℝ} (hT : 0 < T) (ht₀ : T < t₀) {a₀ b₀
        (t₀ = dyadicTime T (j + 1) ∧
         (∀ k : ℕ, dyadicTime T k < b → a < dyadicTime T (k + 1) → k = j ∨ k = j + 1) ∧
         (∀ k : ℕ, a < dyadicTime T (k + 1) → dyadicTime T (k + 1) < b → k = j))) := by
-  classical
   have hmono := dyadicTime_strictMono hT
-  have hex : ∃ m : ℕ, t₀ ≤ dyadicTime T m := by
-    have htend : Tendsto (dyadicTime T) atTop atTop :=
-      (tendsto_pow_atTop_atTop_of_one_lt one_lt_two).atTop_mul_const hT
-    exact (htend.eventually (eventually_ge_atTop t₀)).exists
-  have hm0 : ¬ t₀ ≤ dyadicTime T 0 := by
-    rw [dyadicTime_zero]; exact not_le.2 ht₀
-  have hfind := Nat.find_spec hex
-  have hne : Nat.find hex ≠ 0 := fun h0 => hm0 (h0 ▸ hfind)
-  obtain ⟨j, hj⟩ := Nat.exists_eq_succ_of_ne_zero hne
-  have hup : t₀ ≤ dyadicTime T (j + 1) := by
-    have h := hfind
-    rw [hj] at h
-    exact h
-  have hlow : dyadicTime T j < t₀ := by
-    have := Nat.find_min hex (show j < Nat.find hex by omega)
-    exact not_le.1 this
-  have hTj : T ≤ dyadicTime T j := by
-    have := hmono.monotone (Nat.zero_le j)
-    simpa using this
-  have hj1 : dyadicTime T (j + 1) < dyadicTime T (j + 2) := hmono (by omega)
-  rcases hup.lt_or_eq with hlt | heq
-  · refine ⟨j, max a₀ ((dyadicTime T j + t₀) / 2), min b₀ ((t₀ + dyadicTime T (j + 1)) / 2),
-      ?_, le_max_left _ _, ?_, ?_, min_le_left _ _, hlow, hup, Or.inl ⟨hlt, ?_, ?_⟩⟩
-    · exact lt_of_lt_of_le (by linarith) (le_max_right _ _)
-    · exact max_lt ha₀ (by linarith)
-    · exact lt_min hb₀ (by linarith)
+  have htop : Tendsto (dyadicTime T) atTop atTop :=
+    (tendsto_pow_atTop_atTop_of_one_lt one_lt_two).atTop_mul_const hT
+  obtain ⟨j, a, b, hTa, ha₀a, hat₀, ht₀b, hbb₀, hlow, hup, hle⟩ :=
+    DifferentialGeometry.exists_interval_meeting_at_most_two_consecutive_intervals
+      (u := dyadicTime T) hmono htop ht₀ (by rwa [dyadicTime_zero]) ha₀ hb₀
+  have hab : a < b := hat₀.trans ht₀b
+  have hleft : ∀ k : ℕ, a < dyadicTime T (k + 1) → dyadicTime T k < b →
+      (Ioo a b ∩ Ioo (dyadicTime T k) (dyadicTime T (k + 1))).Nonempty := by
+    intro k hka hkb
+    have hmax : max a (dyadicTime T k) < min b (dyadicTime T (k + 1)) :=
+      lt_min (max_lt hab hkb) (max_lt hka (hmono (Nat.lt_succ_self k)))
+    obtain ⟨z, hz₁, hz₂⟩ := exists_between hmax
+    exact ⟨z,
+      ⟨lt_of_le_of_lt (le_max_left _ _) hz₁, hz₂.trans_le (min_le_left _ _)⟩,
+      ⟨lt_of_le_of_lt (le_max_right _ _) hz₁, hz₂.trans_le (min_le_right _ _)⟩⟩
+  have hright : ∀ k : ℕ, a < dyadicTime T (k + 1) → dyadicTime T (k + 1) < b →
+      (Ioo a b ∩ Ioo (dyadicTime T (k + 1)) (dyadicTime T (k + 2))).Nonempty := by
+    intro k hka hkb
+    have hmin : dyadicTime T (k + 1) < min b (dyadicTime T (k + 2)) :=
+      lt_min hkb (hmono (by omega))
+    obtain ⟨z, hz₁, hz₂⟩ := exists_between hmin
+    exact ⟨z,
+      ⟨(hka.trans hz₁), hz₂.trans_le (min_le_left _ _)⟩,
+      ⟨hz₁, hz₂.trans_le (min_le_right _ _)⟩⟩
+  rcases lt_or_eq_of_le hup with hlt | heq
+  · refine ⟨j, a, b, hTa, ha₀a, hat₀, ht₀b, hbb₀, hlow, hup, Or.inl ⟨hlt, ?_, ?_⟩⟩
     · intro k hkb hka
-      have h1 : dyadicTime T k < dyadicTime T (j + 1) :=
-        hkb.trans_le ((min_le_right _ _).trans (by linarith))
-      have h2 : dyadicTime T j < dyadicTime T (k + 1) :=
-        lt_of_lt_of_le (by linarith [le_max_right a₀ ((dyadicTime T j + t₀) / 2)]) hka.le
-      have := hmono.lt_iff_lt.1 h1
-      have := hmono.lt_iff_lt.1 h2
-      omega
+      rcases hle k (hleft k hka hkb) with hk | ⟨heq', -⟩
+      · exact hk
+      · exact False.elim ((ne_of_lt hlt) heq')
     · intro k hka hkb
-      have h1 : dyadicTime T (k + 1) < dyadicTime T (j + 1) :=
-        hkb.trans_le ((min_le_right _ _).trans (by linarith))
-      have h2 : dyadicTime T j < dyadicTime T (k + 1) :=
-        lt_of_lt_of_le (by linarith [le_max_right a₀ ((dyadicTime T j + t₀) / 2)]) hka.le
-      have := hmono.lt_iff_lt.1 h1
-      have := hmono.lt_iff_lt.1 h2
-      omega
-  · have hlt2 : t₀ < dyadicTime T (j + 2) := heq ▸ hj1
-    refine ⟨j, max a₀ ((dyadicTime T j + t₀) / 2), min b₀ ((t₀ + dyadicTime T (j + 2)) / 2),
-      ?_, le_max_left _ _, ?_, ?_, min_le_left _ _, hlow, hup, Or.inr ⟨heq, ?_, ?_⟩⟩
-    · exact lt_of_lt_of_le (by linarith) (le_max_right _ _)
-    · exact max_lt ha₀ (by linarith)
-    · exact lt_min hb₀ (by linarith)
+      have huk : dyadicTime T k < b := (hmono (Nat.lt_succ_self k)).trans hkb
+      rcases hle k (hleft k hka huk) with hk | ⟨heq', -⟩
+      · rcases hle (k + 1) (hright k hka hkb) with hk₁ | ⟨heq'', -⟩
+        · omega
+        · exact (ne_of_lt hlt) heq''
+      · exact (ne_of_lt hlt) heq'
+  · refine ⟨j, a, b, hTa, ha₀a, hat₀, ht₀b, hbb₀, hlow, hup, Or.inr ⟨heq, ?_, ?_⟩⟩
     · intro k hkb hka
-      have h1 : dyadicTime T k < dyadicTime T (j + 2) :=
-        hkb.trans_le ((min_le_right _ _).trans (by linarith))
-      have h2 : dyadicTime T j < dyadicTime T (k + 1) :=
-        lt_of_lt_of_le (by linarith [le_max_right a₀ ((dyadicTime T j + t₀) / 2)]) hka.le
-      have := hmono.lt_iff_lt.1 h1
-      have := hmono.lt_iff_lt.1 h2
-      omega
+      rcases hle k (hleft k hka hkb) with hk | ⟨-, hk⟩
+      · exact Or.inl hk
+      · exact Or.inr hk
     · intro k hka hkb
-      have h1 : dyadicTime T (k + 1) < dyadicTime T (j + 2) :=
-        hkb.trans_le ((min_le_right _ _).trans (by linarith))
-      have h2 : dyadicTime T j < dyadicTime T (k + 1) :=
-        lt_of_lt_of_le (by linarith [le_max_right a₀ ((dyadicTime T j + t₀) / 2)]) hka.le
-      have := hmono.lt_iff_lt.1 h1
-      have := hmono.lt_iff_lt.1 h2
-      omega
+      have huk : dyadicTime T k < b := (hmono (Nat.lt_succ_self k)).trans hkb
+      rcases hle k (hleft k hka huk) with hk | ⟨-, hk⟩ <;>
+        rcases hle (k + 1) (hright k hka hkb) with hk₁ | ⟨-, hk₁⟩ <;> omega
 
 end Windows
 

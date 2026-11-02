@@ -25,6 +25,7 @@ import DifferentialGeometry.Topology.Compactness.TimeInterval
 import DifferentialGeometry.Topology.Manifold.CountableAtlas
 import DifferentialGeometry.Topology.Manifold.Paths
 import DifferentialGeometry.Topology.Manifold.ProductOrientation
+import DifferentialGeometry.Geometry.Metric.ProductGraph
 
 noncomputable section
 
@@ -44,11 +45,13 @@ theorem X_graph (f : CurveMap F) (x t : ℝ)
     (graph f).X (I := 𝓘(ℝ, ℝ).prod 𝓘(ℝ, F)) x t =
       (AddCircle.parameterTangent (x : AddCircle (1 : ℝ)),
         deriv (fun y : ℝ => f (y : AddCircle (1 : ℝ)) t) x) := by
-  unfold X lift graph
-  rw [mfderiv_prodMk (AddCircle.contMDiff_coe.mdifferentiableAt (by simp))
-    hf.mdifferentiableAt]
-  rw [mfderiv_eq_fderiv]
-  exact Prod.ext (AddCircle.parameterTangent_coe x).symm rfl
+  unfold CurveMap.X CurveMap.lift graph
+  rw [ProductGraph.graph_mfderiv (I := 𝓘(ℝ, ℝ))
+    (β := fun x : ℝ => (x : AddCircle (1 : ℝ)))
+    (f := fun x t => f (x : AddCircle (1 : ℝ)) t) x t
+    (AddCircle.contMDiff_coe.mdifferentiableAt (by simp)) hf]
+  rw [AddCircle.parameterTangent_coe]
+  rfl
 
 theorem graph_immersedOn (f : CurveMap F) (J : Set ℝ)
     (hf : ∀ x t, t ∈ J →
@@ -63,9 +66,10 @@ theorem velocity_graph (f : CurveMap F) (J : Set ℝ) (x t : ℝ)
     (hf : DifferentiableWithinAt ℝ (f (x : AddCircle (1 : ℝ))) J t) :
     (graph f).velocity (I := 𝓘(ℝ, ℝ).prod 𝓘(ℝ, F)) J x t =
       (0, derivWithin (f (x : AddCircle (1 : ℝ))) J t) := by
-  unfold velocity lift graph
-  rw [mfderivWithin_prodMk mdifferentiableWithinAt_const hf.mdifferentiableWithinAt hJ.uniqueMDiffWithinAt]
-  rw [mfderivWithin_const, mfderivWithin_eq_fderivWithin]
+  unfold CurveMap.velocity CurveMap.lift graph
+  rw [ProductGraph.graph_mfderivWithin (I := 𝓘(ℝ, ℝ))
+    (β := fun x : ℝ => (x : AddCircle (1 : ℝ)))
+    (f := fun x t => f (x : AddCircle (1 : ℝ)) t) J x t hJ hf]
   rfl
 
 end
@@ -77,55 +81,64 @@ theorem speed_graph_sq (f : CurveMap F) (x t : ℝ)
     (hf : DifferentiableAt ℝ (fun y : ℝ => f (y : AddCircle (1 : ℝ)) t) x) :
     ((graph f).speed (fun _ => AddCircle.flatMetric.prod (euclideanMetric (E := F))) x t) ^ 2 =
       1 + ‖deriv (fun y : ℝ => f (y : AddCircle (1 : ℝ)) t) x‖ ^ 2 := by
-  unfold speed
-  rw [X_graph f x t hf]
-  change Real.sqrt ((AddCircle.flatMetric.prod (euclideanMetric (E := F))).inner
-    ((x : AddCircle (1 : ℝ)), f (x : AddCircle (1 : ℝ)) t)
-    (AddCircle.parameterTangent (x : AddCircle (1 : ℝ)),
-      deriv (fun y : ℝ => f (y : AddCircle (1 : ℝ)) t) x)
-    (AddCircle.parameterTangent (x : AddCircle (1 : ℝ)),
-      deriv (fun y : ℝ => f (y : AddCircle (1 : ℝ)) t) x)) ^ 2 = _
-  erw [SmoothRiemannianMetric.prod_inner,
-    AddCircle.flatMetric_parameterTangent_unit, euclideanMetric_inner]
-  change Real.sqrt (1 + inner ℝ
-    (deriv (fun y : ℝ => f (y : AddCircle (1 : ℝ)) t) x)
-    (deriv (fun y : ℝ => f (y : AddCircle (1 : ℝ)) t) x)) ^ 2 = _
-  rw [real_inner_self_eq_norm_sq, Real.sq_sqrt]
-  positivity
+  let β : ℝ → AddCircle (1 : ℝ) := fun y => (y : AddCircle (1 : ℝ))
+  let f' : ℝ → ℝ → F := fun y s => f (y : AddCircle (1 : ℝ)) s
+  have hX : (graph f).X (I := 𝓘(ℝ, ℝ).prod 𝓘(ℝ, F)) x t =
+      ProductGraph.graphTangent β f' x t := by
+    rw [X_graph f x t hf]
+    unfold ProductGraph.graphTangent ProductGraph.graphBaseTangent β
+    rw [AddCircle.parameterTangent_coe]
+    rfl
+  have hspeed : (graph f).speed
+      (fun _ => AddCircle.flatMetric.prod (euclideanMetric (E := F))) x t =
+        ProductGraph.graphSpeed AddCircle.flatMetric β f' x t := by
+    unfold CurveMap.speed ProductGraph.graphSpeed
+    rw [hX]
+    rfl
+  have hbase : ProductGraph.graphBaseTangent (I := 𝓘(ℝ, ℝ)) β x =
+      AddCircle.parameterTangent (x : AddCircle (1 : ℝ)) := by
+    unfold ProductGraph.graphBaseTangent β
+    exact (AddCircle.parameterTangent_coe x).symm
+  rw [hspeed, ProductGraph.graph_speed_sq, hbase,
+    AddCircle.flatMetric_parameterTangent_unit]
 
 theorem Dx_X_graph (f : CurveMap F) (t x : ℝ)
     (hf : ContDiffAt ℝ 2 (fun y : ℝ => f (y : AddCircle (1 : ℝ)) t) x) :
     (graph f).Dx (fun _ => AddCircle.flatMetric.prod (euclideanMetric (E := F)))
       (graph f).X x t =
         (0, deriv (deriv (fun y : ℝ => f (y : AddCircle (1 : ℝ)) t)) x) := by
+  let β : ℝ → AddCircle (1 : ℝ) := fun y => (y : AddCircle (1 : ℝ))
+  let f' : ℝ → ℝ → F := fun y s => f (y : AddCircle (1 : ℝ)) s
   have hX : ∀ᶠ y in 𝓝 x,
       (graph f).X (I := 𝓘(ℝ, ℝ).prod 𝓘(ℝ, F)) y t =
-        (AddCircle.parameterTangent (y : AddCircle (1 : ℝ)),
-          deriv (fun z : ℝ => f (z : AddCircle (1 : ℝ)) t) y) := by
+        ProductGraph.graphTangent β f' y t := by
     filter_upwards [hf.eventually (by decide)] with y hy
-    exact X_graph f y t (hy.differentiableAt (by decide))
-  unfold Dx
-  rw [DifferentialGeometry.Geometry.Riemannian.covDerivAlong_congr_curve
-    (AddCircle.flatMetric.prod (euclideanMetric (E := F))) _ _
-    (Filter.EventuallyEq.refl _ _) hX]
-  have hcircle : MDifferentiableAt 𝓘(ℝ, ℝ) 𝓘(ℝ, ℝ).tangent
-      (fun y : ℝ => (⟨(y : AddCircle (1 : ℝ)),
-        AddCircle.parameterTangent (y : AddCircle (1 : ℝ))⟩ :
+    rw [X_graph f y t (hy.differentiableAt (by decide))]
+    unfold ProductGraph.graphTangent ProductGraph.graphBaseTangent β f'
+    rw [AddCircle.parameterTangent_coe]
+    rfl
+  have hXb : MDifferentiableAt 𝓘(ℝ, ℝ) 𝓘(ℝ, ℝ).tangent
+      (fun y : ℝ => (⟨β y, ProductGraph.graphBaseTangent (I := 𝓘(ℝ, ℝ)) β y⟩ :
+        TangentBundle 𝓘(ℝ, ℝ) (AddCircle (1 : ℝ)))) x := by
+    have hcircle : MDifferentiableAt 𝓘(ℝ, ℝ) 𝓘(ℝ, ℝ).tangent
+        (fun y : ℝ => (⟨β y, AddCircle.parameterTangent (β y)⟩ :
           TangentBundle 𝓘(ℝ, ℝ) (AddCircle (1 : ℝ)))) x :=
-    (AddCircle.contMDiff_parameterTangent.comp AddCircle.contMDiff_coe).mdifferentiableAt
-      (by decide)
-  have heuclidean : MDifferentiableAt 𝓘(ℝ, ℝ) 𝓘(ℝ, F).tangent
-      (fun y : ℝ => (⟨f (y : AddCircle (1 : ℝ)) t,
-        deriv (fun z : ℝ => f (z : AddCircle (1 : ℝ)) t) y⟩ :
+      (AddCircle.contMDiff_parameterTangent.comp AddCircle.contMDiff_coe).mdifferentiableAt
+        (by decide)
+    convert hcircle using 1
+    funext y
+    unfold ProductGraph.graphBaseTangent β
+    exact congrArg (fun v => (⟨(y : AddCircle (1 : ℝ)), v⟩ :
+      TangentBundle 𝓘(ℝ, ℝ) (AddCircle (1 : ℝ)))) (AddCircle.parameterTangent_coe y).symm
+  have hXf : MDifferentiableAt 𝓘(ℝ, ℝ) 𝓘(ℝ, F).tangent
+      (fun y : ℝ => (⟨f' y t, deriv (fun z : ℝ => f' z t) y⟩ :
           TangentBundle 𝓘(ℝ, F) F)) x := by
     rw [mdifferentiableAt_totalSpace]
     refine ⟨(hf.differentiableAt (by decide)).mdifferentiableAt, ?_⟩
     have heq : (fun y : ℝ =>
-        ((trivializationAt F (TangentSpace 𝓘(ℝ, F))
-          (f (x : AddCircle (1 : ℝ)) t))
-            ⟨f (y : AddCircle (1 : ℝ)) t,
-              deriv (fun z : ℝ => f (z : AddCircle (1 : ℝ)) t) y⟩).2) =
-        deriv (fun z : ℝ => f (z : AddCircle (1 : ℝ)) t) := by
+        ((trivializationAt F (TangentSpace 𝓘(ℝ, F)) (f' x t))
+            ⟨f' y t, deriv (fun z : ℝ => f' z t) y⟩).2) =
+        deriv (fun z : ℝ => f' z t) := by
       funext y
       rw [← Bundle.Trivialization.continuousLinearMapAt_apply_of_mem (R := ℝ)
         _ (by simp [TangentBundle.trivializationAt_baseSet, chartAt_self_eq]),
@@ -133,19 +146,25 @@ theorem Dx_X_graph (f : CurveMap F) (t x : ℝ)
       rfl
     rw [heq]
     exact ((hf.derivWithin (m := 1) (by norm_num)).differentiableAt (by decide)).mdifferentiableAt
-  have hsplit := DifferentialGeometry.Geometry.Connection.covDerivAlong_prod
-    AddCircle.flatMetric (euclideanMetric (E := F))
-    (fun y : ℝ => (y : AddCircle (1 : ℝ)))
-    (fun y : ℝ => f (y : AddCircle (1 : ℝ)) t)
-    (fun y : ℝ => AddCircle.parameterTangent (y : AddCircle (1 : ℝ)))
-    (deriv (fun y : ℝ => f (y : AddCircle (1 : ℝ)) t)) x hcircle heuclidean
+  have hcov := ProductGraph.graph_covDerivAlong (I := 𝓘(ℝ, ℝ))
+    (g := AddCircle.flatMetric) β f' x t hXb hXf
+  have hzero : DifferentialGeometry.Geometry.Riemannian.CovariantDerivativeAlong.covDerivAlong AddCircle.flatMetric β
+      (fun y : ℝ => ProductGraph.graphBaseTangent (I := 𝓘(ℝ, ℝ)) β y) x = 0 := by
+    rw [show (fun y : ℝ => ProductGraph.graphBaseTangent (I := 𝓘(ℝ, ℝ)) β y) =
+        (fun y : ℝ => AddCircle.parameterTangent (y : AddCircle (1 : ℝ))) from by
+      funext y
+      unfold ProductGraph.graphBaseTangent β
+      exact (AddCircle.parameterTangent_coe y).symm]
+    exact AddCircle.covDerivAlong_coe_parameterTangent_eq_zero x
+  unfold CurveMap.Dx
+  rw [DifferentialGeometry.Geometry.Riemannian.covDerivAlong_congr_curve
+    (AddCircle.flatMetric.prod (euclideanMetric (E := F))) _ _
+    (Filter.EventuallyEq.refl _ _) hX]
   change DifferentialGeometry.Geometry.Riemannian.CovariantDerivativeAlong.covDerivAlong
     (AddCircle.flatMetric.prod (euclideanMetric (E := F)))
-    (fun y : ℝ => ((y : AddCircle (1 : ℝ)), f (y : AddCircle (1 : ℝ)) t))
-    (fun y : ℝ => (AddCircle.parameterTangent (y : AddCircle (1 : ℝ)),
-      deriv (fun z : ℝ => f (z : AddCircle (1 : ℝ)) t) y)) x = _
-  rw [hsplit, AddCircle.covDerivAlong_coe_parameterTangent_eq_zero,
-    DifferentialGeometry.Geometry.Riemannian.CovariantDerivativeAlong.covDerivAlong_euclideanMetric_eq_deriv]
+    (fun y : ℝ => (β y, f' y t))
+    (fun y : ℝ => ProductGraph.graphTangent β f' y t) x = _
+  rw [hcov, ProductGraph.graphDx, hzero]
   rfl
 
 theorem graph_parabolic_equation_iff (f : CurveMap F) (J : Set ℝ) (x t : ℝ)
@@ -160,13 +179,58 @@ theorem graph_parabolic_equation_iff (f : CurveMap F) (J : Set ℝ) (x t : ℝ)
       derivWithin (f (x : AddCircle (1 : ℝ))) J t =
         (1 + ‖deriv (fun y : ℝ => f (y : AddCircle (1 : ℝ)) t) x‖ ^ 2)⁻¹ •
           deriv (deriv (fun y : ℝ => f (y : AddCircle (1 : ℝ)) t)) x := by
-  rw [velocity_graph f J x t hJ ht, Dx_X_graph f t x hx, zpow_neg, zpow_ofNat,
-    speed_graph_sq f x t (hx.differentiableAt (by decide))]
-  change (0, derivWithin (f (x : AddCircle (1 : ℝ))) J t) =
-    ((1 + ‖deriv (fun y : ℝ => f (y : AddCircle (1 : ℝ)) t) x‖ ^ 2)⁻¹ • (0 : ℝ),
-      (1 + ‖deriv (fun y : ℝ => f (y : AddCircle (1 : ℝ)) t) x‖ ^ 2)⁻¹ •
-        deriv (deriv (fun y : ℝ => f (y : AddCircle (1 : ℝ)) t)) x) ↔ _
-  simp only [smul_zero, Prod.mk.injEq, true_and]
+  let β : ℝ → AddCircle (1 : ℝ) := fun y => (y : AddCircle (1 : ℝ))
+  let f' : ℝ → ℝ → F := fun y s => f (y : AddCircle (1 : ℝ)) s
+  have hvel : (graph f).velocity (I := 𝓘(ℝ, ℝ).prod 𝓘(ℝ, F)) J x t =
+      mfderivWithin 𝓘(ℝ, ℝ) (𝓘(ℝ, ℝ).prod 𝓘(ℝ, F))
+        (fun s : ℝ => (β x, f' x s)) J t (1 : ℝ) := by
+    rw [velocity_graph f J x t hJ ht]
+    unfold β f'
+    rw [ProductGraph.graph_mfderivWithin (I := 𝓘(ℝ, ℝ))
+      (β := fun y : ℝ => (y : AddCircle (1 : ℝ)))
+      (f := fun y s => f (y : AddCircle (1 : ℝ)) s) J x t hJ ht]
+    rfl
+  have hX : (graph f).X (I := 𝓘(ℝ, ℝ).prod 𝓘(ℝ, F)) x t =
+      ProductGraph.graphTangent β f' x t := by
+    rw [X_graph f x t (hx.differentiableAt (by decide))]
+    unfold ProductGraph.graphTangent ProductGraph.graphBaseTangent β f'
+    rw [AddCircle.parameterTangent_coe]
+    rfl
+  have hspeed : (graph f).speed
+      (fun _ => AddCircle.flatMetric.prod (euclideanMetric (E := F))) x t =
+        ProductGraph.graphSpeed AddCircle.flatMetric β f' x t := by
+    unfold CurveMap.speed ProductGraph.graphSpeed
+    rw [hX]
+    rfl
+  have hbase : ProductGraph.graphBaseTangent (I := 𝓘(ℝ, ℝ)) β x =
+      AddCircle.parameterTangent (x : AddCircle (1 : ℝ)) := by
+    unfold ProductGraph.graphBaseTangent β
+    exact (AddCircle.parameterTangent_coe x).symm
+  have hzero : DifferentialGeometry.Geometry.Riemannian.CovariantDerivativeAlong.covDerivAlong
+      AddCircle.flatMetric β
+      (fun y : ℝ => ProductGraph.graphBaseTangent (I := 𝓘(ℝ, ℝ)) β y) x = 0 := by
+    rw [show (fun y : ℝ => ProductGraph.graphBaseTangent (I := 𝓘(ℝ, ℝ)) β y) =
+        (fun y : ℝ => AddCircle.parameterTangent (y : AddCircle (1 : ℝ))) from by
+      funext y
+      unfold ProductGraph.graphBaseTangent β
+      exact (AddCircle.parameterTangent_coe y).symm]
+    exact AddCircle.covDerivAlong_coe_parameterTangent_eq_zero x
+  have hdx : (graph f).Dx (fun _ => AddCircle.flatMetric.prod (euclideanMetric (E := F)))
+      (graph f).X x t = ProductGraph.graphDx AddCircle.flatMetric β f' x t := by
+    rw [Dx_X_graph f t x hx]
+    unfold ProductGraph.graphDx
+    rw [hzero]
+    rfl
+  have hunit : AddCircle.flatMetric.inner (β x)
+      (ProductGraph.graphBaseTangent (I := 𝓘(ℝ, ℝ)) β x)
+      (ProductGraph.graphBaseTangent (I := 𝓘(ℝ, ℝ)) β x) = 1 := by
+    rw [hbase]
+    exact AddCircle.flatMetric_parameterTangent_unit _
+  have hmain := DifferentialGeometry.graph_curveShortening_equation_iff (I := 𝓘(ℝ, ℝ))
+    (g := AddCircle.flatMetric) (β := β) (f := f') x t hJ ht hzero hunit
+  rw [hvel, hspeed, hdx]
+  exact hmain
+
 
 open Set
 open DifferentialGeometry.Analysis.Parabolic

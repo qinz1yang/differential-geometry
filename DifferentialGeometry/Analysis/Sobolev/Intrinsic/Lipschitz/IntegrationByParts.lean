@@ -23,8 +23,8 @@ def divergenceDensity {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
         ρ x
 
 private lemma setIntegral_withDensity_ofReal_eq_setIntegral_mul
-    {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimensional ℝ E]
-    [MeasurableSpace E] [BorelSpace E] {μ : Measure E} [μ.IsAddHaarMeasure]
+    {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
+    [MeasurableSpace E] [BorelSpace E] {μ : Measure E}
     {U : Set E} (hU : IsOpen U)
     {ρ : E → ℝ} (hρ : ∀ x ∈ U, 0 < ρ x) (hρ' : ContDiffOn ℝ 1 ρ U)
     (g : E → ℝ) :

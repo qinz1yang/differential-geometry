@@ -385,7 +385,7 @@ theorem iter_cov_one_christoffel_change {r : ℕ}
 
 omit [FiniteDimensional ℝ E] [I.Boundaryless] [IsManifold I ∞ M] [IsManifold I 1 M]
     [IsManifold I 2 M] [CompleteSpace E] [SigmaCompactSpace M] [T2Space M] in
-theorem contMDiffOn_finset_sum {ι : Type*} {u : Set M} (t : Finset ι)
+protected theorem contMDiffOn_finset_sum {ι : Type*} {u : Set M} (t : Finset ι)
     (f : ι → M → Real) (hf : ∀ i ∈ t, ContMDiffOn I 𝓘(ℝ, ℝ) ∞ (fun y => f i y) u) :
     ContMDiffOn I 𝓘(ℝ, ℝ) ∞ (fun y => ∑ i ∈ t, f i y) u := by
   classical
@@ -407,7 +407,7 @@ theorem cont_mdiff_on_christoffel_correction_field {r : ℕ} {u : Set M}
     (hX : ∀ k : Fin r → Idx, ContMDiffOn I 𝓘(ℝ, ℝ) ∞ (fun y => X y k) u)
     (s : Fin r) (n : Fin (r + 1) → Idx) :
     ContMDiffOn I 𝓘(ℝ, ℝ) ∞ (fun y => christoffelCorrectionField D X s y n) u :=
-  contMDiffOn_finset_sum Finset.univ _ (fun p _ => (hD _ _ p).mul (hX _))
+  RicciFlow.contMDiffOn_finset_sum Finset.univ _ (fun p _ => (hD _ _ p).mul (hX _))
 
 omit [I.Boundaryless] [IsManifold I 2 M] [CompleteSpace E] [SigmaCompactSpace M]
     [DecidableEq Idx] in
@@ -455,7 +455,7 @@ theorem iter_cov_comp_finset_sum {ι : Type*} {r : ℕ} {u : Set M} (hu : IsOpen
     rw [hrw,
       iterCovComp_add hu frame chr (f b) (fun z k => ∑ i ∈ t, f i z k) hframe hchr
         (hf b (Finset.mem_insert_self b t))
-        (fun m => contMDiffOn_finset_sum t _
+        (fun m => RicciFlow.contMDiffOn_finset_sum t _
           (fun i hi => hf i (Finset.mem_insert_of_mem hi) m)) a y hy n,
       ih (fun i hi m => hf i (Finset.mem_insert_of_mem hi) m) y hy n,
       Finset.sum_insert hb]
@@ -579,7 +579,7 @@ theorem mixed_one_step_le {r : ℕ} {u : Set M} (hu : IsOpen u)
     fun s m => cont_mdiff_on_christoffel_correction_field D hDsm X hX s m
   have hcorrSum_sm : ∀ m : Fin (r + 1) → Idx,
       ContMDiffOn I 𝓘(ℝ, ℝ) ∞ (fun y => ∑ s : Fin r, christoffelCorrectionField D X s y m) u :=
-    fun m => contMDiffOn_finset_sum Finset.univ _ (fun s _ => hcorr_sm s m)
+    fun m => RicciFlow.contMDiffOn_finset_sum Finset.univ _ (fun s _ => hcorr_sm s m)
   have harr : iterCovComp (I := I) frame chrH
       (fun y => iterCovComp (I := I) frame chrG X 1 y) k x =
       fun n => iterCovComp (I := I) frame chrH

@@ -459,12 +459,12 @@ private lemma tsum_setLIntegral_paramDensity
       exact this
     simp only [Function.mem_support, ne_eq, hzero, ENNReal.ofReal_zero,
       not_true_eq_false] at ha
-  rw [tsum_subtype_eq_of_support_subset hsupp,
+  rw [Measure.tsum_subtype_eq_of_support_subset hsupp,
     ← lintegral_tsum (fun a : T => hsm a.val)]
   refine lintegral_congr (fun x => ?_)
   rw [ENNReal.tsum_mul_right]
   have hone : (∑' a : T, ENNReal.ofReal (chartAtlasPOU I M a.val (f x))) = 1 := by
-    rw [← tsum_subtype_eq_of_support_subset (hsupp_pou x)]
+    rw [← Measure.tsum_subtype_eq_of_support_subset (hsupp_pou x)]
     exact tsum_ofReal_pou_eq_one (I := I) (chartAtlasPOU I M) (f x)
   rw [hone, one_mul]
 

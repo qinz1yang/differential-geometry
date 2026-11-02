@@ -1,6 +1,7 @@
 import DifferentialGeometry.Analysis.Elliptic.ConnectionLaplacian.IntegrationByParts.CovariantTensor.Mixed
 import DifferentialGeometry.Analysis.Sobolev.GagliardoNirenberg.FiberNorm.HolderIntegrability
 import DifferentialGeometry.Analysis.Sobolev.GagliardoNirenberg.FiberNorm.KatoSecondDerivative
+import DifferentialGeometry.Analysis.Sobolev.GagliardoNirenberg.WeightedIntegrationByParts
 
 open DifferentialGeometry.TensorMetric
   (riemannianFiberNormSq riemannianFiberNormSq_eq_tensorInnerPointwise riemannianFiberNormSq_nonneg)
@@ -1014,29 +1015,13 @@ theorem weightedCovIBP_lpFiberJet_fin_rs
               ((covGrad (I := I) (M := M) g r (m + 1)
                 (covGrad (I := I) (M := M) g r m w)).toSection x)) ^ (1 / 2 : ℝ)
           ∂(DifferentialGeometry.Integral.Measure.riemannianVolumeMeasure I M g) := by
-  set D' : ℝ := 2 * ((k : ℝ) / (i + 1) - 1) + Real.sqrt (Module.finrank ℝ E : ℝ) with hD'
-  obtain ⟨hLlim, hRlim⟩ :=
-    weightedCovIBP_lpFiberJet_fin_regularityLimit_rs (I := I) (M := M) g k m i r _hk _hi _hik w
-  have hreg : ∀ n : ℕ, (∫ x, (riemannianFiberNormSq (I := I) (M := M) g r (m + 1) x
-              ((covGrad (I := I) (M := M) g r m w).toSection x)) *
-            ((riemannianFiberNormSq (I := I) (M := M) g r (m + 1) x
-              ((covGrad (I := I) (M := M) g r m w).toSection x)) + 1 / ((n : ℝ) + 1))
-              ^ ((k : ℝ) / (i + 1) - 1)
-          ∂(DifferentialGeometry.Integral.Measure.riemannianVolumeMeasure I M g)) ≤
-        D' * ∫ x, (riemannianFiberNormSq (I := I) (M := M) g r m x (w.toSection x)) ^ (1 / 2 : ℝ) *
-            ((riemannianFiberNormSq (I := I) (M := M) g r (m + 1) x
-              ((covGrad (I := I) (M := M) g r m w).toSection x)) + 1 / ((n : ℝ) + 1))
-              ^ ((k : ℝ) / (i + 1) - 1) *
-            (riemannianFiberNormSq (I := I) (M := M) g r (m + 1 + 1) x
-              ((covGrad (I := I) (M := M) g r (m + 1)
-                (covGrad (I := I) (M := M) g r m w)).toSection x)) ^ (1 / 2 : ℝ)
-          ∂(DifferentialGeometry.Integral.Measure.riemannianVolumeMeasure I M g) := by
-    intro n
-    have hεpos : (0 : ℝ) < 1 / ((n : ℝ) + 1) := by positivity
-    exact weightedCovIBP_lpFiberJet_fin_regularityIneq_rs (I := I) (M := M) g k m i r _hk _hi _hik w
-      (1 / ((n : ℝ) + 1)) hεpos
-  exact le_of_tendsto_of_tendsto' hLlim (hRlim.const_mul D') hreg
-
+  have hi1R : (0 : ℝ) < (i : ℝ) + 1 := by positivity
+  have hp : 1 < (k : ℝ) / (i + 1) := by
+    rw [lt_div_iff₀ hi1R, one_mul]
+    exact_mod_cast _hik
+  simpa only [Nat.cast_add, Nat.cast_one] using
+    DifferentialGeometry.Analysis.Sobolev.integral_covGrad_rpow_le (I := I) (M := M)
+      g r m ((k : ℝ) / (i + 1)) hp w
 end GeneralValenceRS
 
 end DifferentialGeometry.Analysis.Sobolev.Tensor

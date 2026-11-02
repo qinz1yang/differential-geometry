@@ -97,7 +97,7 @@ theorem prod_homotopy_apply (r₁ : StrongDeformationRetract A) (r₂ : StrongDe
       (r₁.homotopy (t, x), r₂.homotopy (t, y)) := by
   rfl
 
-def refl (X : Type u) [TopologicalSpace X] : StrongDeformationRetract (Set.univ : Set X) where
+protected def refl (X : Type u) [TopologicalSpace X] : StrongDeformationRetract (Set.univ : Set X) where
   retraction := ⟨fun x => ⟨x, trivial⟩,
     continuous_id.subtype_mk (p := fun x : X => x ∈ Set.univ) (fun x => trivial)⟩
   homotopy := {
@@ -117,7 +117,7 @@ theorem refl_homotopy_apply (t : I) (x : X) :
     (StrongDeformationRetract.refl X).homotopy (t, x) = x := by
   rfl
 
-def congr {A B : Set X} (h : A = B) (r : StrongDeformationRetract A) :
+protected def congr {A B : Set X} (h : A = B) (r : StrongDeformationRetract A) :
     StrongDeformationRetract B := by
   let retraction : C(X, B) := ⟨fun x =>
     ⟨(r.retraction x : X), by simpa [h] using (r.retraction x).2⟩,

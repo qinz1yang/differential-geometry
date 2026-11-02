@@ -1,6 +1,7 @@
 import DifferentialGeometry.Topology.Engulfing.CellEngulfing
 import DifferentialGeometry.Topology.Engulfing.ConnellCover
 import DifferentialGeometry.Topology.Sphere.TwoOpenCells
+import DifferentialGeometry.Topology.Engulfing.Stretch
 
 namespace DifferentialGeometry.Topology.Engulfing
 

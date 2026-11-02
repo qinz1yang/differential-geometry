@@ -160,14 +160,14 @@ theorem sphereBoundsBall_of_isCoveringMap {M : Type*} [TopologicalSpace M]
 
 theorem isIrreducible_of_isCoveringMap (P : ConnectedClosedOrientedManifold.{u} 3)
     {p : E3 → P.Carrier} (hp : IsCoveringMap p) (hsurj : Function.Surjective p)
-    (hlocal : IsLocalDiffeomorph (𝓡 3) (𝓡 3) ∞ p) : IsIrreducible P :=
+    (hlocal : IsLocalDiffeomorph (𝓡 3) (𝓡 3) ∞ p) : ThreeManifold.IsIrreducible P :=
   fun e he => sphereBoundsBall_of_isCoveringMap hp hsurj hlocal e he
 
 theorem isIrreducible_of_isCoveringMap_of_diffeomorph (P : ConnectedClosedOrientedManifold.{u} 3)
     {N : Type*} [TopologicalSpace N] [ChartedSpace E3 N] [IsManifold (𝓡 3) ∞ N]
     (ψ : N ≃ₘ⟮𝓡 3, 𝓡 3⟯ E3) {p : N → P.Carrier} (hp : IsCoveringMap p)
     (hsurj : Function.Surjective p) (hlocal : IsLocalDiffeomorph (𝓡 3) (𝓡 3) ∞ p) :
-    IsIrreducible P := by
+    ThreeManifold.IsIrreducible P := by
   refine isIrreducible_of_isCoveringMap P (p := p ∘ ψ.symm)
     (hp.comp_homeomorph ψ.symm.toHomeomorph) (hsurj.comp ψ.symm.surjective) ?_
   intro z
@@ -210,7 +210,7 @@ theorem exists_isCoveringMap_of_euclidean (P : ConnectedClosedOrientedManifold.{
 
 theorem isIrreducible_of_euclidean (P : ConnectedClosedOrientedManifold.{u} 3)
     (g : DifferentialGeometry.Geometry.GeometricStructure (𝓡 3) P.Carrier) (hg : g.model = .euclidean) :
-    IsIrreducible P := by
+    ThreeManifold.IsIrreducible P := by
   obtain ⟨p, hp, hsurj, hlocal⟩ := exists_isCoveringMap_of_euclidean P g hg
   exact isIrreducible_of_isCoveringMap P hp hsurj hlocal
 

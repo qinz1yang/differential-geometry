@@ -3,6 +3,7 @@ import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.BoundedCurv
 import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.BoundedCurvatureAtDistanceSlice
 import DifferentialGeometry.Geometry.Neck.PinchingDatum
 import DifferentialGeometry.Topology.ThreeManifold.EventData
+import DifferentialGeometry.Topology.EMetricSpace.LocalBallProperty
 
 set_option autoImplicit false
 
@@ -787,21 +788,24 @@ private theorem terminal_volume_lower_bound_of_local_bound_O3L
             (riemannianBallOf (S.endpointTerminalLimitMetric P).metric z b) := by
   letI := hP
   letI := hU
+  let _ : PseudoEMetricSpace P.Carrier :=
+    PseudoEMetricSpace.ofEDist (riemannianEDistOf (S.flow.base.metric t))
+      (riemannianEDistOf_self (S.flow.base.metric t))
+      (riemannianEDistOf_comm (S.flow.base.metric t))
+      (riemannianEDistOf_triangle (S.flow.base.metric t))
+  let Pvol : P.Carrier → ℝ → Prop := fun w b =>
+    ENNReal.ofReal κ * ENNReal.ofReal b ^ 3 ≤
+      riemannianVolumeMeasure ThreeModel P.Carrier (S.flow.base.metric t)
+        (riemannianBallOf (S.flow.base.metric t) w b)
+  have hnc' : ∀ w : P.Carrier, edist y w < ENNReal.ofReal ρ →
+      ∀ b : ℝ, 0 < b → b ≤ ρ → Pvol w b := by
+    intro w hw b hb hbρ
+    exact hnc w (by exact hw) b hb hbρ
+  have hmain := DifferentialGeometry.local_ball_property_of_edist_le (X := P.Carrier)
+    (P := Pvol) (x := y) (y := x.val) (D := r) (σ := ρ) hr (le_of_lt hxy) hnc'
   intro z hz b hb hbσ
-  have hσpos : 0 < ρ - r := hb.trans_le hbσ
-  have hσρ : ρ - r ≤ ρ := sub_le_self _ hr
   rw [S.riemannianEDistOf_endpointTerminalLimitMetric] at hz
-  have hyz : riemannianEDistOf (S.flow.base.metric t) y z.val < ENNReal.ofReal ρ := by
-    calc riemannianEDistOf (S.flow.base.metric t) y z.val
-        ≤ riemannianEDistOf (S.flow.base.metric t) y x.val +
-          riemannianEDistOf (S.flow.base.metric t) x.val z.val :=
-        riemannianEDistOf_triangle _ _ _ _
-      _ < ENNReal.ofReal r + ENNReal.ofReal (ρ - r) := ENNReal.add_lt_add hxy hz
-      _ = ENNReal.ofReal ρ := by
-        rw [← ENNReal.ofReal_add hr hσpos.le]
-        congr 1
-        rw [add_comm, sub_add_cancel]
-  have hv := hnc z.val hyz b hb (hbσ.trans hσρ)
+  have hv : Pvol z.val b := hmain z.val (by exact hz) b hb hbσ
   have hclosed : IsClosed
       (((S.restrictIncoming le_rfl S.lt le_rfl).terminalRegularOpen :
         TopologicalSpace.Opens P.Carrier) : Set P.Carrier) := by

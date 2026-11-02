@@ -5,6 +5,7 @@ import DifferentialGeometry.Geometry.Hyperbolic.FiniteVolumeModel
 import DifferentialGeometry.Geometry.Hyperbolic.HorosphericalCoordinates.AffineMetric
 import DifferentialGeometry.Geometry.Hyperbolic.Hyperboloid.RiemannianIsometry
 import DifferentialGeometry.Geometry.Hyperbolic.LorentzModel.Cusps.SmoothEmbedding
+import DifferentialGeometry.Geometry.Metric.WarpedProduct.ExponentialFlat
 
 noncomputable section
 
@@ -139,41 +140,9 @@ private theorem exists_flat_metric_of_exponential_euclidean_cover
         q.inner x v w = g.inner (x, (⟨0, by simp⟩ : EuclideanHalfSpace 1)) (v, 0) (w, 0)) ∧
       (∀ (x : M) (v w z u : TangentSpace I x),
         metricRm04StandardAt q x v w z u = 0) ∧
-      g = q.exponentialWarpedEnd (1 / 2) := by
-  let _ : T2Space (EuclideanHalfSpace 1) := by
-    unfold EuclideanHalfSpace
-    infer_instance
-  let q := g.sliceFst (⟨0, by simp⟩ : EuclideanHalfSpace 1)
-  have hq : ∀ (x v w : E),
-      q.inner (f x)
-        (mfderiv 𝓘(ℝ, E) I f x ((NormedSpace.fromTangentSpace (𝕜 := ℝ) x).symm v))
-        (mfderiv 𝓘(ℝ, E) I f x ((NormedSpace.fromTangentSpace (𝕜 := ℝ) x).symm w)) =
-      c * inner ℝ v w := by
-    intro x v w
-    rw [SmoothRiemannianMetric.sliceFst_inner, hmetric]
-    simp only [PiLp.zero_apply,
-      neg_zero, Real.exp_zero, mul_zero, zero_add, one_mul]
-  refine ⟨q, ?_, ?_, ?_⟩
-  · exact fun x v w => SmoothRiemannianMetric.sliceFst_inner g (⟨0, by simp⟩ : EuclideanHalfSpace 1) x v w
-  · exact Geometry.Curvature.metricRm04StandardAt_eq_zero_of_euclidean_cover
-      q f hf hsurj c hc hq
-  · apply SmoothRiemannianMetric.ext_inner
-    rintro ⟨y, r⟩ v w
-    obtain ⟨x, rfl⟩ := hsurj y
-    let D := hf.mfderivToContinuousLinearEquiv (by simp) x
-    have hD (V : TangentSpace I (f x)) : mfderiv 𝓘(ℝ, E) I f x (D.symm V) = V := by
-      rw [← hf.mfderivToContinuousLinearEquiv_coe (by simp)]
-      exact D.apply_symm_apply V
-    have hm := hmetric x r ((NormedSpace.fromTangentSpace (𝕜 := ℝ) x) (D.symm v.1))
-      ((NormedSpace.fromTangentSpace (𝕜 := ℝ) x) (D.symm w.1)) v.2 w.2
-    have hq' := hq x ((NormedSpace.fromTangentSpace (𝕜 := ℝ) x) (D.symm v.1))
-      ((NormedSpace.fromTangentSpace (𝕜 := ℝ) x) (D.symm w.1))
-    simp only [ContinuousLinearEquiv.symm_apply_apply] at hm hq'
-    erw [hD, hD] at hm hq'
-    erw [hm, SmoothRiemannianMetric.exponentialWarpedEnd_inner, hq']
-    congr 2
-    congr 1
-    ring
+      g = q.exponentialWarpedEnd (1 / 2) :=
+  Geometry.Metric.exists_flat_metric_of_exponential_euclidean_cover
+    g f hf hsurj c hc hmetric
 
 end DifferentialGeometry
 

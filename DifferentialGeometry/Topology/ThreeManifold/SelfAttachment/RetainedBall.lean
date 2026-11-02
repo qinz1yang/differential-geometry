@@ -53,8 +53,8 @@ variable {M : Type*} [TopologicalSpace M] [ChartedSpace E3 M]
   (c d : BallChart 3 (𝓡 3) M)
   (hcd : Disjoint (c.chart '' Metric.closedBall 0 2) (d.chart '' Metric.closedBall 0 2))
   (a : Sphere (n := 3) ≃ₜ Sphere (n := 3))
-  [ChartedSpace E3 (Quotient c d hcd a)]
-  (e : BallChart 3 (𝓡 3) M) (e' : BallChart 3 (𝓡 3) (Quotient c d hcd a))
+  [ChartedSpace E3 (SelfAttachment.Quotient c d hcd a)]
+  (e : BallChart 3 (𝓡 3) M) (e' : BallChart 3 (𝓡 3) (SelfAttachment.Quotient c d hcd a))
   (he : ∀ x ∈ Metric.closedBall (0 : E3) 2,
     ∃ hx : e.chart x ∈ (c.chart '' Metric.ball 0 1 ∪ d.chart '' Metric.ball 0 1)ᶜ,
       e'.chart x = coreInclusion c d hcd a ⟨e.chart x, hx⟩)

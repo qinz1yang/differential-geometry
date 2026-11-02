@@ -25,6 +25,8 @@ import DifferentialGeometry.Geometry.Operator.Laplacian.Basic
 import DifferentialGeometry.Analysis.Multilinear.Curry.Basic
 import DifferentialGeometry.Analysis.Multilinear.Smoothness.LinearIsometry
 import DifferentialGeometry.Geometry.TensorField.Product.Basis
+import DifferentialGeometry.Geometry.Coordinates.Chart.Extension
+import DifferentialGeometry.Topology.Manifold.PartialDiffeomorph.Chart
 
 noncomputable section
 
@@ -72,6 +74,98 @@ def smoothExtensionScalar (α : M) (f : M → ℝ) : EuclN → ℝ := by
       f ((extChartAt I α).symm ((toEuclidean (E := E)).symm y))
     else 0
 
+private noncomputable def smoothExtensionChart [I.Boundaryless] (α : M) :
+    OpenPartialHomeomorph M EuclN :=
+  (DifferentialGeometry.PartialDiffeomorph.extChartAt I ∞ α).toOpenPartialHomeomorph.trans
+    (toEuclidean (E := E)).toHomeomorph.toOpenPartialHomeomorph
+
+private lemma smoothExtensionChart_source [I.Boundaryless] (α : M) :
+    (smoothExtensionChart (I := I) α).source = (chartAt H α).source := by
+  simp [smoothExtensionChart]
+
+private lemma smoothExtensionChart_target [I.Boundaryless] (α : M) :
+    (smoothExtensionChart (I := I) α).target =
+      chartTargetEuclid (I := I) (M := M) α := by
+  rw [chartTargetEuclid_eq_preimage_symm]
+  simp [smoothExtensionChart]
+
+private lemma smoothExtensionChart_symm_apply [I.Boundaryless] (α : M) (y : EuclN) :
+    (smoothExtensionChart (I := I) α).symm y =
+      (extChartAt I α).symm ((toEuclidean (E := E)).symm y) := by
+  simp only [smoothExtensionChart]
+  rw [OpenPartialHomeomorph.coe_trans_symm]
+  rfl
+
+private lemma smoothExtensionChart_contMDiffOn_symm [I.Boundaryless] (α : M) :
+    ContMDiffOn (modelWithCornersSelf ℝ EuclN) I ∞
+      (smoothExtensionChart (I := I) α).symm
+      (smoothExtensionChart (I := I) α).target := by
+  classical
+  let L : OpenPartialHomeomorph E EuclN :=
+    (toEuclidean (E := E)).toHomeomorph.toOpenPartialHomeomorph
+  have hL : ContMDiffOn (modelWithCornersSelf ℝ EuclN)
+      (modelWithCornersSelf ℝ E) ∞ (L.symm) Set.univ :=
+    (ContinuousLinearEquiv.contDiff (toEuclidean (E := E)).symm).contMDiff.contMDiffOn
+  have hmaps : MapsTo L.symm (smoothExtensionChart (I := I) α).target
+      (extChartAt I α).target := by
+    intro y hy
+    rw [smoothExtensionChart_target] at hy
+    obtain ⟨z, hz, hzy⟩ := hy
+    have hyz : L.symm y = z := by
+      rw [← hzy]
+      simp [L]
+    simpa [hyz] using hz
+  have hcomp := (contMDiffOn_extChartAt_symm (I := I) α).comp
+    (hL.mono (Set.subset_univ _)) hmaps
+  have hsymm : (smoothExtensionChart (I := I) α).symm =
+      (extChartAt I α).symm ∘ (toEuclidean (E := E)).symm := by
+    funext y
+    exact smoothExtensionChart_symm_apply (I := I) α y
+  rw [hsymm]
+  simpa [L, extChartAt_coe_symm] using hcomp
+
+private theorem exists_contDiff_compactSupport_smoothExtensionScalar
+    [CompactSpace M] [I.Boundaryless]
+    (α : M) {f : M → ℝ} (hf : ContMDiff I (modelWithCornersSelf ℝ ℝ) ∞ f)
+    (hf_support : tsupport f ⊆ (chartAt H α).source) :
+    ∃ g : EuclN → ℝ, ContDiff ℝ ∞ g ∧ HasCompactSupport g ∧
+      (∀ k, ∃ C, 0 ≤ C ∧ ∀ j ≤ k, ∀ y : EuclN,
+        ‖iteratedFDeriv ℝ j g y‖ ≤ C) ∧ g = smoothExtensionScalar (I := I) (M := M) α f := by
+  classical
+  have hf_compact : HasCompactSupport f := (isClosed_tsupport f).isCompact
+  have hs_ext : tsupport f ⊆ (smoothExtensionChart (I := I) α).source := by
+    rw [smoothExtensionChart_source]
+    exact hf_support
+  obtain ⟨g, hg_smooth, hg_compact, hg_on, hg_off, hg_bound⟩ :=
+    Geometry.exists_contDiff_compactSupport_chartExtension
+      (I := I) (M := M) (G := EuclN)
+      (e := smoothExtensionChart (I := I) α)
+      (smoothExtensionChart_contMDiffOn_symm (I := I) (M := M) α)
+      hf hf_compact hs_ext
+  have hg_eq : g = smoothExtensionScalar (I := I) (M := M) α f := by
+    funext y
+    by_cases hy : y ∈ chartTargetEuclid (I := I) (M := M) α
+    · have hyt : y ∈ (smoothExtensionChart (I := I) α).target := by
+        rwa [smoothExtensionChart_target]
+      rw [hg_on y hyt]
+      rw [chartTargetEuclid_eq_preimage_symm] at hy
+      have hpre : (toEuclidean (E := E)).symm y ∈ (extChartAt I α).target := by
+        simpa only [Set.mem_preimage] using hy
+      change f ((smoothExtensionChart (I := I) α).symm y) =
+        (if (toEuclidean (E := E)).symm y ∈ (extChartAt I α).target then
+          f ((extChartAt I α).symm ((toEuclidean (E := E)).symm y)) else 0)
+      rw [smoothExtensionChart_symm_apply, ite_eq_left hpre]
+    · have hyt : y ∉ (smoothExtensionChart (I := I) α).target := by
+        rwa [smoothExtensionChart_target]
+      rw [hg_off y hyt]
+      rw [chartTargetEuclid_eq_preimage_symm] at hy
+      have hpre : (toEuclidean (E := E)).symm y ∉ (extChartAt I α).target := by
+        simpa only [Set.mem_preimage] using hy
+      change 0 = (if (toEuclidean (E := E)).symm y ∈ (extChartAt I α).target then
+        f ((extChartAt I α).symm ((toEuclidean (E := E)).symm y)) else 0)
+      rw [ite_eq_right hpre]
+  exact ⟨g, hg_smooth, hg_compact, hg_bound, hg_eq⟩
+
 omit [IsManifold I ∞ M] in
 private lemma smoothExtensionScalar_apply_of_mem_target
     (α : M) (f : M → ℝ) {y : EuclN}
@@ -114,148 +208,15 @@ private lemma smoothExtensionScalar_apply_of_notMem_chartTargetEuclid
   rw [chartTargetEuclid_eq_preimage_symm (I := I) (M := M)] at hy
   exact hy
 
-private lemma contDiffOn_smoothExtensionScalar_formula
-    (α : M) {f : M → ℝ} (hf : ContMDiff I 𝓘(ℝ, ℝ) ∞ f) :
-    ContDiffOn ℝ ∞
-        (fun y : EuclN =>
-          f ((extChartAt I α).symm ((toEuclidean (E := E)).symm y)))
-        (chartTargetEuclid (I := I) (M := M) α) := by
-  classical
-  have hscalar : ContDiffOn ℝ ∞
-      (fun y : E => f ((extChartAt I α).symm y))
-      (extChartAt I α).target :=
-    DifferentialGeometry.Integral.DivergenceTheorem.scalarOnE_contDiffOn
-      (I := I) α hf
-  have htoEuc_symm_smooth : ContDiff ℝ ∞ ((toEuclidean (E := E)).symm) :=
-    ContinuousLinearEquiv.contDiff _
-  have hmaps : Set.MapsTo ((toEuclidean (E := E)).symm)
-      (chartTargetEuclid (I := I) (M := M) α) (extChartAt I α).target := by
-    intro y hy
-    rw [chartTargetEuclid_eq_preimage_symm (I := I) (M := M)] at hy
-    exact hy
-  exact hscalar.comp htoEuc_symm_smooth.contDiffOn hmaps
-
-private lemma contDiffAt_smoothExtensionScalar_of_mem_target
-    (α : M) {f : M → ℝ} (hf : ContMDiff I 𝓘(ℝ, ℝ) ∞ f)
-    [I.Boundaryless] {y : EuclN}
-    (hy : y ∈ chartTargetEuclid (I := I) (M := M) α) :
-    ContDiffAt ℝ ∞ (smoothExtensionScalar (I := I) (M := M) α f) y := by
-  classical
-  have hOpen : IsOpen (chartTargetEuclid (I := I) (M := M) α) :=
-    chartTargetEuclid_isOpen (I := I) (M := M) α
-  have hContDiffOn := contDiffOn_smoothExtensionScalar_formula (I := I) (M := M) α hf
-  have hContDiffAt_formula : ContDiffAt ℝ ∞
-      (fun y : EuclN => f ((extChartAt I α).symm ((toEuclidean (E := E)).symm y))) y := by
-    have hwithin : ContDiffWithinAt ℝ ∞
-        (fun y : EuclN => f ((extChartAt I α).symm ((toEuclidean (E := E)).symm y)))
-        (chartTargetEuclid (I := I) (M := M) α) y := hContDiffOn y hy
-    exact hwithin.contDiffAt (hOpen.mem_nhds hy)
-  apply hContDiffAt_formula.congr_of_eventuallyEq
-  filter_upwards [hOpen.mem_nhds hy] with z hz
-  rw [smoothExtensionScalar_apply_of_mem_chartTargetEuclid (I := I) (M := M) α f hz]
-
-omit [IsManifold I ∞ M] in
-private lemma smoothExtensionScalar_eq_zero_off_image_tsupport
-    (α : M) {f : M → ℝ}
-    (_hf_support : tsupport f ⊆ (chartAt H α).source) {y : EuclN}
-    (hy_off : y ∉ (toEuclidean (E := E)) ''
-        ((extChartAt I α) '' (tsupport f))) :
-    smoothExtensionScalar (I := I) (M := M) α f y = 0 := by
-  classical
-  by_cases hy_target : y ∈ chartTargetEuclid (I := I) (M := M) α
-  · obtain ⟨z, hz_target, hzy⟩ := hy_target
-    have hy_target' : y ∈ chartTargetEuclid (I := I) (M := M) α := ⟨z, hz_target, hzy⟩
-    have hy_symm : (toEuclidean (E := E)).symm y = z := by
-      rw [← hzy]; exact (toEuclidean (E := E)).symm_apply_apply z
-    rw [smoothExtensionScalar_apply_of_mem_chartTargetEuclid (I := I) (M := M) α f hy_target',
-      hy_symm]
-    by_contra hne
-    apply hy_off
-    have hsymm_in_support : (extChartAt I α).symm z ∈ tsupport f :=
-      subset_tsupport _ (Function.mem_support.mpr hne)
-    have hz_eq : (extChartAt I α) ((extChartAt I α).symm z) = z :=
-      (extChartAt I α).right_inv hz_target
-    refine ⟨z, ⟨(extChartAt I α).symm z, hsymm_in_support, hz_eq⟩, hzy⟩
-  · exact smoothExtensionScalar_apply_of_notMem_chartTargetEuclid
-      (I := I) (M := M) α f hy_target
-
 lemma contDiff_smoothExtensionScalar
     [CompactSpace M] [I.Boundaryless]
     (α : M) {f : M → ℝ} (hf : ContMDiff I 𝓘(ℝ, ℝ) ∞ f)
     (hf_support : tsupport f ⊆ (chartAt H α).source) :
     ContDiff ℝ ∞ (smoothExtensionScalar (I := I) (M := M) α f) := by
-  classical
-  rw [contDiff_iff_contDiffAt]
-  intro y
-  by_cases hy_target : y ∈ chartTargetEuclid (I := I) (M := M) α
-  · exact contDiffAt_smoothExtensionScalar_of_mem_target (I := I) (M := M) α hf hy_target
-  · have hy_off : y ∉ (toEuclidean (E := E)) ''
-        ((extChartAt I α) '' (tsupport f)) := by
-      intro hy_in
-      apply hy_target
-      exact image_toEuclidean_extChartAt_tsupport_subset_chartTargetEuclid
-        (I := I) (M := M) (u := f) (α := α) hf_support hy_in
-    have hK_compact : IsCompact ((toEuclidean (E := E)) ''
-        ((extChartAt I α) '' (tsupport f))) :=
-      image_toEuclidean_extChartAt_tsupport_compact
-        (I := I) (M := M) (u := f) (α := α) hf_support
-    have hK_compl_open : IsOpen _ := hK_compact.isClosed.isOpen_compl
-    apply ContDiffAt.congr_of_eventuallyEq
-      (f := fun _ : EuclN => (0 : ℝ)) contDiffAt_const
-    filter_upwards [hK_compl_open.mem_nhds hy_off] with z hz
-    exact smoothExtensionScalar_eq_zero_off_image_tsupport
-      (I := I) (M := M) α (f := f) hf_support hz
-
-omit [IsManifold I ∞ M] in
-private lemma hasCompactSupport_smoothExtensionScalar
-    [CompactSpace M] (α : M) {f : M → ℝ}
-    (hf_support : tsupport f ⊆ (chartAt H α).source) :
-    HasCompactSupport (smoothExtensionScalar (I := I) (M := M) α f) := by
-  classical
-  set K : Set EuclN :=
-    (toEuclidean (E := E)) '' ((extChartAt I α) '' (tsupport f)) with hK_def
-  have hK_compact : IsCompact K :=
-    image_toEuclidean_extChartAt_tsupport_compact (I := I) (M := M) (u := f) (α := α) hf_support
-  apply HasCompactSupport.of_support_subset_isCompact hK_compact
-  intro y hy_support
-  by_contra hyK
-  apply hy_support
-  exact smoothExtensionScalar_eq_zero_off_image_tsupport
-    (I := I) (M := M) α (f := f) hf_support hyK
-
-omit [FiniteDimensional ℝ E] in
-private lemma iteratedFDeriv_uniformBound_of_compactSupport
-    {ψ : EuclN → ℝ} (hψ_smooth : ContDiff ℝ ∞ ψ) (hψ_compact : HasCompactSupport ψ)
-    (k : ℕ) :
-    ∃ C : ℝ, 0 ≤ C ∧ ∀ j ≤ k, ∀ y : EuclN, ‖iteratedFDeriv ℝ j ψ y‖ ≤ C := by
-  classical
-  induction k with
-  | zero =>
-      have h_iterCont : Continuous (fun y : EuclN => iteratedFDeriv ℝ 0 ψ y) :=
-        hψ_smooth.continuous_iteratedFDeriv (m := 0) (by exact_mod_cast le_top)
-      have h_iter_support : HasCompactSupport (fun y : EuclN => iteratedFDeriv ℝ 0 ψ y) :=
-        hψ_compact.iteratedFDeriv (𝕜 := ℝ) 0
-      obtain ⟨C, hC⟩ := h_iterCont.bounded_above_of_compact_support h_iter_support
-      refine ⟨max C 0, le_max_right _ _, ?_⟩
-      intro j hj y
-      interval_cases j
-      exact (hC y).trans (le_max_left _ _)
-  | succ k ih =>
-      obtain ⟨C, hC_nn, hC⟩ := ih
-      have h_iterCont : Continuous (fun y : EuclN => iteratedFDeriv ℝ (k+1) ψ y) :=
-        hψ_smooth.continuous_iteratedFDeriv (m := k+1) (by exact_mod_cast le_top)
-      have h_iter_support : HasCompactSupport (fun y : EuclN => iteratedFDeriv ℝ (k+1) ψ y) :=
-        hψ_compact.iteratedFDeriv (𝕜 := ℝ) (k+1)
-      obtain ⟨D, hD⟩ := h_iterCont.bounded_above_of_compact_support h_iter_support
-      refine ⟨max C (max D 0), ?_, ?_⟩
-      · exact le_trans hC_nn (le_max_left _ _)
-      intro j hj y
-      by_cases hjk : j ≤ k
-      · exact (hC j hjk y).trans (le_max_left _ _)
-      · have hj_eq : j = k + 1 := by omega
-        rw [hj_eq]
-        refine (hD y).trans ?_
-        exact le_trans (le_max_left _ _) (le_max_right _ _)
+  obtain ⟨F, hF_smooth, _hF_compact, _hF_bound, hF_eq⟩ :=
+    exists_contDiff_compactSupport_smoothExtensionScalar
+      (I := I) (M := M) α hf hf_support
+  simpa [hF_eq] using hF_smooth
 
 lemma smoothExtensionScalar_iteratedFDeriv_bound
     [CompactSpace M] [I.Boundaryless]
@@ -263,12 +224,10 @@ lemma smoothExtensionScalar_iteratedFDeriv_bound
     (hf_support : tsupport f ⊆ (chartAt H α).source) (k : ℕ) :
     ∃ C : ℝ, 0 ≤ C ∧ ∀ j ≤ k, ∀ y : EuclN,
       ‖iteratedFDeriv ℝ j (smoothExtensionScalar (I := I) (M := M) α f) y‖ ≤ C := by
-  classical
-  have hψ_smooth : ContDiff ℝ ∞ (smoothExtensionScalar (I := I) (M := M) α f) :=
-    contDiff_smoothExtensionScalar (I := I) (M := M) α hf hf_support
-  have hψ_compact : HasCompactSupport (smoothExtensionScalar (I := I) (M := M) α f) :=
-    hasCompactSupport_smoothExtensionScalar (I := I) (M := M) α hf_support
-  exact iteratedFDeriv_uniformBound_of_compactSupport hψ_smooth hψ_compact k
+  obtain ⟨F, _hF_smooth, _hF_compact, hF_bound, hF_eq⟩ :=
+    exists_contDiff_compactSupport_smoothExtensionScalar
+      (I := I) (M := M) α hf hf_support
+  simpa [hF_eq] using hF_bound k
 
 lemma chartPushed_mul_eq_smoothExtension_mul_chartPushed
     [T2Space M] [SigmaCompactSpace M]

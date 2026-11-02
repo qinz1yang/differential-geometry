@@ -9,6 +9,8 @@ import DifferentialGeometry.Analysis.Spectral.Intrinsic.DeTurck.Remainder.TameLi
 import DifferentialGeometry.Analysis.Spectral.Intrinsic.DeTurck.Remainder.TameLipschitz.RicciCoefficientBounds
 import DifferentialGeometry.Geometry.Curvature.Bochner.Tensor.Weitzenbock
 import DifferentialGeometry.Analysis.Spectral.Tensor.CovGrad.Curvature.GradientSlot
+import DifferentialGeometry.Analysis.Spectral.Intrinsic.DeTurck.MetricPrincipalDefect.Symmetry
+import DifferentialGeometry.Geometry.Curvature.HessianContraction
 
 open DifferentialGeometry.TensorMetric (
   riemannianFiberNormSq riemannianFiberNormSq_nonneg)
@@ -36,7 +38,8 @@ open DifferentialGeometry.Integral.Measure
 open DifferentialGeometry.Geometry.Curvature (chartRiemannTensor)
 open DifferentialGeometry.Integral.DivergenceTheorem
   (extChartAt_target_subset_interior_of_boundaryless)
-open DifferentialGeometry.Analysis.Parabolic.TensorSpectral (covGrad unitModel smoothCcTensor_ext_of_unitModel unitTensor pathIntegralCoeffField pathIntegralCoeffField_operatorFieldApplication_eq pathIntegralCoeffField_toSection linearizedRicciCovariantJetJointSmoothness linearizedRicciCovariantJetJointContinuity linearizedRicciCovariantJetJointSmoothness_zero linearizedRicciCovariantJetJointSmoothness_smul_add exists_linearizedRicciOrder1DivCoeff ricciTensor_realize_sub_eq_covariantJet_operatorFieldApply linearizedRicciOrderZeroField linearizedRicciFirstOrderField linearizedRicciSecondOrderFieldLichnerowicz linearizedRicciOrderZeroBaseCoeff linearizedRicciOrderZeroCorrectionField linearizedRicciFirstOrderBaseCoeff linearizedRicciFirstOrderCorrectionField ricciDeTurckPrincipalCoefficient traceHessianCoeff linearizedRicci_orderZeroField_jointSmooth linearizedRicci_firstOrderField_jointSmooth linearizedRicci_secondOrderFieldLichnerowicz_jointSmooth ricciFirstOrderKoszulCoeff exists_firstOrderKoszul_metricPerturbationPath_riemannianFiberNormSq_ballUniform continuousBilinearMap_basis_expand unitModel_basis_expand_two unitModel_eq_ccTensorBilin_local ccTensor02Symm ccTensor02Symm_sub smoothCcTensorBilinForm_ccTensor02Symm iteratedCovGrad_ccTensor02Symm_eq domDomCongrSection riemannianFiberNormSq_iteratedCovGrad_domDomCongrSection) open DifferentialGeometry.Analysis.Spectral (operatorFieldApplication_zero_left)
+open DifferentialGeometry.Analysis.Parabolic.TensorSpectral (covGrad unitModel smoothCcTensor_ext_of_unitModel unitTensor pathIntegralCoeffField pathIntegralCoeffField_operatorFieldApplication_eq pathIntegralCoeffField_toSection linearizedRicciCovariantJetJointSmoothness linearizedRicciCovariantJetJointContinuity linearizedRicciCovariantJetJointSmoothness_zero linearizedRicciCovariantJetJointSmoothness_smul_add exists_linearizedRicciOrder1DivCoeff ricciTensor_realize_sub_eq_covariantJet_operatorFieldApply linearizedRicciOrderZeroField linearizedRicciFirstOrderField linearizedRicciSecondOrderFieldLichnerowicz linearizedRicciOrderZeroBaseCoeff linearizedRicciOrderZeroCorrectionField linearizedRicciFirstOrderBaseCoeff linearizedRicciFirstOrderCorrectionField ricciDeTurckPrincipalCoefficient traceHessianCoeff linearizedRicci_orderZeroField_jointSmooth linearizedRicci_firstOrderField_jointSmooth linearizedRicci_secondOrderFieldLichnerowicz_jointSmooth ricciFirstOrderKoszulCoeff exists_firstOrderKoszul_metricPerturbationPath_riemannianFiberNormSq_ballUniform continuousBilinearMap_basis_expand unitModel_basis_expand_two unitModel_eq_ccTensorBilin_local ccTensor02Symm ccTensor02Symm_sub smoothCcTensorBilinForm_ccTensor02Symm iteratedCovGrad_ccTensor02Symm_eq domDomCongrSection riemannianFiberNormSq_iteratedCovGrad_domDomCongrSection)
+open DifferentialGeometry.Analysis.Spectral (operatorFieldApplication_zero_left)
 
 open DifferentialGeometry.RicciFlow.DeTurck (deTurckVF)
 open DifferentialGeometry.RicciFlow.DeTurck.RicciLinearization
@@ -72,112 +75,7 @@ theorem deTurckMetricPrincipalDefectTotal_background_operatorFieldApplication_eq
         (deTurckMetricPrincipalDefectTotal (I := I) (M := M) g₀ g₀
           - DifferentialGeometry.Analysis.Parabolic.TensorSpectral.cometricDoubleTraceCoefficient
               (I := I) (M := M) g₀ g₀) W = 0 := by
-  classical
-  apply smoothCcTensor_ext_of_unitModel
-  intro x
-  apply ContinuousMultilinearMap.ext
-  intro v
-  rw [DifferentialGeometry.Analysis.Parabolic.TensorSpectral.unitModel_zero, zero_apply]
-  rw [deTurckMetricPrincipalDefectTotal, operatorFieldApplication_sub_left, operatorFieldApplication_sub_left, operatorFieldApplication_add_left, operatorFieldApplication_add_left]
-  rw [DifferentialGeometry.Analysis.Parabolic.TensorSpectral.unitModel_sub, DifferentialGeometry.Analysis.Parabolic.TensorSpectral.unitModel_sub, DifferentialGeometry.Analysis.Parabolic.TensorSpectral.unitModel_add, DifferentialGeometry.Analysis.Parabolic.TensorSpectral.unitModel_add,
-    sub_apply, sub_apply, add_apply, add_apply]
-  have hLie :=
-    DifferentialGeometry.Analysis.Parabolic.TensorSpectral.deTurckLieSecondOrderPrincipalCoeff_operatorFieldApplication_eq
-      (I := I) g₀ g₀ W x v
-  have hTHraw :=
-    DifferentialGeometry.Analysis.Parabolic.TensorSpectral.traceHessianCoeff_apply_eq
-      (I := I) (M := M) g₀ g₀ W x v
-  have hRACraw :=
-    Analysis.Parabolic.TensorSpectral.ricciDeTurckPrincipalCoefficient_operatorFieldApplication_eq_combinedTrace
-      (I := I) (M := M) g₀ g₀ W x v
-  have hPure :=
-    Analysis.Parabolic.TensorSpectral.cometricDoubleTraceCoefficient_operatorFieldApplication_eq_roughLaplacian
-      (I := I) (M := M) g₀ g₀ W x v
-  have hTH : unitModel (I := I) (M := M) g₀ 2
-      (operatorFieldApply (I := I) (M := M) g₀ 4 2 (traceHessianCoeff (I := I) (M := M) g₀ g₀) W) x
-        v =
-      ∑ k : Fin (Module.finrank ℝ E),
-        unitModel (I := I) (M := M) g₀ 4 W x
-          ![v 0, v 1,
-            cometricLmodel (I := I) g₀ x
-              (Tensor0SBundle.modelCovectorOfCLM (𝕜 := ℝ) (E := E)
-                ((Module.finBasis ℝ E).cDualBasis k)),
-            (Module.finBasis ℝ E) k] := by
-    rw [hTHraw]
-    refine Finset.sum_congr rfl fun k _ => ?_
-    rw [ContinuousMultilinearMap.domDomCongr_apply]
-    exact congrArg (fun t : Fin 4 → E => unitModel (I := I) (M := M) g₀ 4 W x t)
-      (by funext i; fin_cases i <;> rfl)
-  have hRAC : unitModel (I := I) (M := M) g₀ 2
-      (operatorFieldApply (I := I) (M := M) g₀ 4 2 (ricciDeTurckPrincipalCoefficient (I := I) (M := M) g₀ g₀)
-        W) x v =
-      (1 / 2 : ℝ) *
-        ((∑ k : Fin (Module.finrank ℝ E),
-            unitModel (I := I) (M := M) g₀ 4 W x
-              ![cometricLmodel (I := I) g₀ x
-                  (Tensor0SBundle.modelCovectorOfCLM (𝕜 := ℝ) (E := E)
-                    ((Module.finBasis ℝ E).cDualBasis k)),
-                v 0, v 1, (Module.finBasis ℝ E) k]
-          + ∑ k : Fin (Module.finrank ℝ E),
-              unitModel (I := I) (M := M) g₀ 4 W x
-                ![cometricLmodel (I := I) g₀ x
-                    (Tensor0SBundle.modelCovectorOfCLM (𝕜 := ℝ) (E := E)
-                      ((Module.finBasis ℝ E).cDualBasis k)),
-                  v 1, v 0, (Module.finBasis ℝ E) k])
-        - ∑ k : Fin (Module.finrank ℝ E),
-            unitModel (I := I) (M := M) g₀ 4 W x
-              (Fin.cons (cometricLmodel (I := I) g₀ x
-                  (Tensor0SBundle.modelCovectorOfCLM (𝕜 := ℝ) (E := E)
-                    ((Module.finBasis ℝ E).cDualBasis k)))
-                (Fin.cons ((Module.finBasis ℝ E) k) v))) := by
-    rw [hRACraw, Finset.sum_sub_distrib, Finset.sum_add_distrib]
-    refine congrArg (fun t : ℝ => (1 / 2 : ℝ) * t) ?_
-    refine congrArg₂ (fun a b : ℝ => a - b) (congrArg₂ (fun a b : ℝ => a + b) ?_ ?_) rfl
-    · refine Finset.sum_congr rfl fun k _ => ?_
-      exact congrArg (fun t : Fin 4 → E => unitModel (I := I) (M := M) g₀ 4 W x t)
-        (by funext i; fin_cases i <;> rfl)
-    · refine Finset.sum_congr rfl fun k _ => ?_
-      exact congrArg (fun t : Fin 4 → E => unitModel (I := I) (M := M) g₀ 4 W x t)
-        (by funext i; fin_cases i <;> rfl)
-  rw [hLie, hTH, hRAC, hPure]
-  have hswapA : ∑ k : Fin (Module.finrank ℝ E),
-      unitModel (I := I) (M := M) g₀ 4 W x
-        ![v 0,
-          cometricLmodel (I := I) g₀ x
-            (Tensor0SBundle.modelCovectorOfCLM (𝕜 := ℝ) (E := E)
-              ((Module.finBasis ℝ E).cDualBasis k)),
-          v 1, (Module.finBasis ℝ E) k] =
-      ∑ k : Fin (Module.finrank ℝ E),
-        unitModel (I := I) (M := M) g₀ 4 W x
-          ![cometricLmodel (I := I) g₀ x
-              (Tensor0SBundle.modelCovectorOfCLM (𝕜 := ℝ) (E := E)
-                ((Module.finBasis ℝ E).cDualBasis k)),
-            v 0, v 1, (Module.finBasis ℝ E) k] :=
-    Finset.sum_congr rfl fun k _ => hWsymm x (v 0)
-      (cometricLmodel (I := I) g₀ x
-        (Tensor0SBundle.modelCovectorOfCLM (𝕜 := ℝ) (E := E)
-          ((Module.finBasis ℝ E).cDualBasis k)))
-      (v 1) ((Module.finBasis ℝ E) k)
-  have hswapB : ∑ k : Fin (Module.finrank ℝ E),
-      unitModel (I := I) (M := M) g₀ 4 W x
-        ![v 1,
-          cometricLmodel (I := I) g₀ x
-            (Tensor0SBundle.modelCovectorOfCLM (𝕜 := ℝ) (E := E)
-              ((Module.finBasis ℝ E).cDualBasis k)),
-          v 0, (Module.finBasis ℝ E) k] =
-      ∑ k : Fin (Module.finrank ℝ E),
-        unitModel (I := I) (M := M) g₀ 4 W x
-          ![cometricLmodel (I := I) g₀ x
-              (Tensor0SBundle.modelCovectorOfCLM (𝕜 := ℝ) (E := E)
-                ((Module.finBasis ℝ E).cDualBasis k)),
-            v 1, v 0, (Module.finBasis ℝ E) k] :=
-    Finset.sum_congr rfl fun k _ => hWsymm x (v 1)
-      (cometricLmodel (I := I) g₀ x
-        (Tensor0SBundle.modelCovectorOfCLM (𝕜 := ℝ) (E := E)
-          ((Module.finBasis ℝ E).cDualBasis k)))
-      (v 0) ((Module.finBasis ℝ E) k)
-  rw [hswapA, hswapB]
-  ring
+  exact metricPrincipalDefect_symm_zero (I := I) (M := M) g₀ g₀ W hWsymm
 
 omit [NeZero (Module.finrank ℝ E)] [SigmaCompactSpace M] in
 theorem deTurckMetricPrincipalDefectTotal_metricPerturbationPath_jointSmooth
@@ -747,74 +645,24 @@ theorem exists_deTurckMetricPrincipalDefectTotal_background_curvatureContraction
             (iteratedCovGrad (I := I) g₀ 0 2 2 S) =
           operatorFieldApply (I := I) (M := M) g₀ 2 2 K₀ (iteratedCovGrad (I := I) g₀ 0 2 0 S) := by
   classical
-  obtain ⟨C24, hC24⟩ :=
-    DifferentialGeometry.Analysis.Parabolic.TensorSpectral.gradSlot_sub_eq_curv (I := I) (M := M) g₀
-  refine ⟨(1/2 : ℝ) • ccOperatorFieldComp (I := I) (M := M) g₀ 2 4 2
-    (deTurckMetricPrincipalDefectTotal (I := I) (M := M) g₀ g₀
-      - DifferentialGeometry.Analysis.Parabolic.TensorSpectral.cometricDoubleTraceCoefficient
-          (I := I) (M := M) g₀ g₀) C24, ?_⟩
-  intro S hSsymm
-  set Φd : SmoothCcTensor g₀ 4 2 :=
+  let Φd : SmoothCcTensor g₀ 4 2 :=
     deTurckMetricPrincipalDefectTotal (I := I) (M := M) g₀ g₀
       - DifferentialGeometry.Analysis.Parabolic.TensorSpectral.cometricDoubleTraceCoefficient
-          (I := I) (M := M) g₀ g₀ with hΦd_def
-  set W : SmoothCcTensor g₀ 0 4 := iteratedCovGrad (I := I) g₀ 0 2 2 S with hW_def
-  set Wsw : SmoothCcTensor g₀ 0 4 :=
-    DifferentialGeometry.Analysis.Parabolic.TensorSpectral.domDomCongrSection (I := I) g₀
-      (Equiv.swap (0 : Fin 4) 1) W with hWsw_def
-  have hsplit : W = (1/2 : ℝ) • (W + Wsw) + (1/2 : ℝ) • (W - Wsw) := by
-    have h : (1/2 : ℝ) • (W + Wsw) + (1/2 : ℝ) • (W - Wsw) =
-        ((1/2 : ℝ) + (1/2 : ℝ)) • W + ((1/2 : ℝ) - (1/2 : ℝ)) • Wsw := by
-      rw [smul_add, smul_sub, add_smul, sub_smul]
-      abel
-    rw [h]
-    norm_num
-  have hsym : ∀ (x : M) (u₀ u₁ u₂ u₃ : E),
-      unitModel (I := I) (M := M) g₀ 4 (W + Wsw) x ![u₀, u₁, u₂, u₃] =
-        unitModel (I := I) (M := M) g₀ 4 (W + Wsw) x ![u₁, u₀, u₂, u₃] := by
-    intro x u₀ u₁ u₂ u₃
-    have hv : ∀ a b : E,
-        (fun i => (![a, b, u₂, u₃] : Fin 4 → E) ((Equiv.swap (0 : Fin 4) 1) i)) =
-          ![b, a, u₂, u₃] := by
-      intro a b
-      funext i
-      fin_cases i <;> rfl
-    rw [DifferentialGeometry.Analysis.Parabolic.TensorSpectral.unitModel_add (I := I) (M := M) g₀ 4 W Wsw x,
-      add_apply, add_apply,
-      hWsw_def,
-      DifferentialGeometry.Analysis.Parabolic.TensorSpectral.domDomCongrSection_unitModel
-        (I := I) g₀ (Equiv.swap (0 : Fin 4) 1) W x,
-      ContinuousMultilinearMap.domDomCongr_apply, ContinuousMultilinearMap.domDomCongr_apply,
-      hv u₀ u₁, hv u₁ u₀]
-    exact add_comm _ _
-  have hkill : operatorFieldApply (I := I) (M := M) g₀ 4 2 Φd ((1/2 : ℝ) • (W + Wsw)) = 0 := by
-    rw [operatorFieldApplication_smul_right, hΦd_def,
-      deTurckMetricPrincipalDefectTotal_background_operatorFieldApplication_eq_zero_of_slot01Symm (I := I) (M := M) g₀
-        (W + Wsw) hsym, smul_zero]
-  calc operatorFieldApply (I := I) (M := M) g₀ 4 2 Φd W
-      = operatorFieldApply (I := I) (M := M) g₀ 4 2 Φd
-          ((1/2 : ℝ) • (W + Wsw) + (1/2 : ℝ) • (W - Wsw)) := by rw [← hsplit]
-    _ = operatorFieldApply (I := I) (M := M) g₀ 4 2 Φd ((1/2 : ℝ) • (W + Wsw))
-        + operatorFieldApply (I := I) (M := M) g₀ 4 2 Φd ((1/2 : ℝ) • (W - Wsw)) :=
-      operatorFieldApplication_add_right (I := I) (M := M) g₀ 4 2 Φd _ _
-    _ = operatorFieldApply (I := I) (M := M) g₀ 4 2 Φd ((1/2 : ℝ) • (W - Wsw)) := by
-      rw [hkill, zero_add]
-    _ = (1/2 : ℝ) • operatorFieldApply (I := I) (M := M) g₀ 4 2 Φd (W - Wsw) :=
-      operatorFieldApplication_smul_right (I := I) (M := M) g₀ 4 2 (1/2 : ℝ) Φd _
-    _ = (1/2 : ℝ) • operatorFieldApply (I := I) (M := M) g₀ 4 2 Φd
-        (ccOperatorFieldComp (I := I) (M := M) g₀ 0 2 4 C24 S) := by
-      rw [hW_def, hWsw_def, hW_def, hC24 S]
-    _ = (1/2 : ℝ) • operatorFieldApply (I := I) (M := M) g₀ 2 2
-        (ccOperatorFieldComp (I := I) (M := M) g₀ 2 4 2 Φd C24) S := by
-      rw [operatorFieldComposition_zero_eq_operatorFieldApply,
-        operatorFieldApply_assoc]
-    _ = operatorFieldApply (I := I) (M := M) g₀ 2 2
-        ((1/2 : ℝ) • ccOperatorFieldComp (I := I) (M := M) g₀ 2 4 2 Φd C24) S := by
-      rw [operatorFieldApplication_smul_left (I := I) (M := M) g₀ 2 2 (1/2 : ℝ) _ S]
-    _ = operatorFieldApply (I := I) (M := M) g₀ 2 2
-        ((1/2 : ℝ) • ccOperatorFieldComp (I := I) (M := M) g₀ 2 4 2 Φd C24)
-        (iteratedCovGrad (I := I) g₀ 0 2 0 S) := by
-      rw [iteratedCovGrad_zero]
+          (I := I) (M := M) g₀ g₀
+  have hA : ∀ W : SmoothCcTensor g₀ 0 4,
+      (∀ (x : M) (u₀ u₁ u₂ u₃ : E),
+        unitModel (I := I) (M := M) g₀ 4 W x ![u₀, u₁, u₂, u₃] =
+          unitModel (I := I) (M := M) g₀ 4 W x ![u₁, u₀, u₂, u₃]) →
+      operatorFieldApply (I := I) (M := M) g₀ 4 2 Φd W = 0 := by
+    intro W hW
+    exact deTurckMetricPrincipalDefectTotal_background_operatorFieldApplication_eq_zero_of_slot01Symm
+      (I := I) (M := M) g₀ W hW
+  obtain ⟨K, hK⟩ :=
+    exists_curvatureContraction_of_annihilates_slot01Symm (I := I) (M := M) g₀ Φd hA
+  refine ⟨K, ?_⟩
+  intro S hSsymm
+  simpa [iteratedCovGrad_zero] using hK S
+
 
 end DifferentialGeometry.Analysis.Spectral
 

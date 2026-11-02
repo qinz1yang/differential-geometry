@@ -1,4 +1,5 @@
 import DifferentialGeometry.Analysis.Spectral.Intrinsic.DeTurck.RHS.Bounds.PointwiseLipschitz
+import DifferentialGeometry.Geometry.Metric.Coordinates.LieDerivativeBounds
 
 open DifferentialGeometry.Geometry.Operator
 
@@ -157,78 +158,13 @@ theorem chartLie_abs_le
       |DifferentialGeometry.Tensor.Coordinates.partialDeriv (E := E) m (chartDeTurckVFComp (I := I) g gBase α k) y| ≤ DV) :
     |chartLieDeTurckComp (I := I) g gBase α i j y| ≤
       (Module.finrank ℝ E : ℝ) * (V * Q₁ + 2 * Q₀ * DV) := by
-  classical
-  have hsum_prod : ∀ (A B : Fin (Module.finrank ℝ E) → ℝ)
-      (CA CB : ℝ), 0 ≤ CA → 0 ≤ CB →
-      (∀ k, |A k| ≤ CA) → (∀ k, |B k| ≤ CB) →
-      |∑ k, A k * B k| ≤ (Module.finrank ℝ E : ℝ) * (CA * CB) := by
-    intro A B CA CB hCA hCB hA hB
-    calc
-      |∑ k, A k * B k| ≤ ∑ k, |A k * B k| :=
-        Finset.abs_sum_le_sum_abs _ _
-      _ ≤ ∑ _k : Fin (Module.finrank ℝ E), CA * CB := by
-        refine Finset.sum_le_sum fun k _ => ?_
-        rw [abs_mul]
-        exact mul_le_mul (hA k) (hB k) (abs_nonneg _) hCA
-      _ = (Module.finrank ℝ E : ℝ) * (CA * CB) := by
-        simp only [Finset.sum_const, Finset.card_univ, Fintype.card_fin,
-          nsmul_eq_mul]
-  have hfirst := hsum_prod
-    (fun k => chartDeTurckVFComp (I := I) g gBase α k y)
-    (fun k => DifferentialGeometry.Tensor.Coordinates.partialDeriv (E := E) k (chartGramOnE (I := I) g α i j) y)
-    V Q₁ hV hQ₁ hvf (fun k => hdgram k i j)
-  have hsecond := hsum_prod
-    (fun k => chartGramOnE (I := I) g α k j y)
-    (fun k => DifferentialGeometry.Tensor.Coordinates.partialDeriv (E := E) i
-      (chartDeTurckVFComp (I := I) g gBase α k) y)
-    Q₀ DV hQ₀ hDV (fun k => hgram k j) (fun k => hdvf i k)
-  have hthird := hsum_prod
-    (fun k => chartGramOnE (I := I) g α i k y)
-    (fun k => DifferentialGeometry.Tensor.Coordinates.partialDeriv (E := E) j
-      (chartDeTurckVFComp (I := I) g gBase α k) y)
-    Q₀ DV hQ₀ hDV (fun k => hgram i k) (fun k => hdvf j k)
+  have _ := hQ₁
+  have _ := hDV
   rw [chartLieDeTurckComp_def]
-  calc
-    |(∑ k : Fin (Module.finrank ℝ E),
-        chartDeTurckVFComp (I := I) g gBase α k y *
-          DifferentialGeometry.Tensor.Coordinates.partialDeriv (E := E) k (chartGramOnE (I := I) g α i j) y) +
-      (∑ k : Fin (Module.finrank ℝ E),
-        chartGramOnE (I := I) g α k j y *
-          DifferentialGeometry.Tensor.Coordinates.partialDeriv (E := E) i
-            (chartDeTurckVFComp (I := I) g gBase α k) y) +
-      (∑ k : Fin (Module.finrank ℝ E),
-        chartGramOnE (I := I) g α i k y *
-          DifferentialGeometry.Tensor.Coordinates.partialDeriv (E := E) j
-            (chartDeTurckVFComp (I := I) g gBase α k) y)|
-        ≤ |(∑ k : Fin (Module.finrank ℝ E),
-              chartDeTurckVFComp (I := I) g gBase α k y *
-                DifferentialGeometry.Tensor.Coordinates.partialDeriv (E := E) k (chartGramOnE (I := I) g α i j) y) +
-            (∑ k : Fin (Module.finrank ℝ E),
-              chartGramOnE (I := I) g α k j y *
-                DifferentialGeometry.Tensor.Coordinates.partialDeriv (E := E) i
-                  (chartDeTurckVFComp (I := I) g gBase α k) y)| +
-          |∑ k : Fin (Module.finrank ℝ E),
-              chartGramOnE (I := I) g α i k y *
-                DifferentialGeometry.Tensor.Coordinates.partialDeriv (E := E) j
-                  (chartDeTurckVFComp (I := I) g gBase α k) y| := abs_add_le _ _
-    _ ≤ (|(∑ k : Fin (Module.finrank ℝ E),
-              chartDeTurckVFComp (I := I) g gBase α k y *
-                DifferentialGeometry.Tensor.Coordinates.partialDeriv (E := E) k (chartGramOnE (I := I) g α i j) y)| +
-            |∑ k : Fin (Module.finrank ℝ E),
-              chartGramOnE (I := I) g α k j y *
-                DifferentialGeometry.Tensor.Coordinates.partialDeriv (E := E) i
-                  (chartDeTurckVFComp (I := I) g gBase α k) y|) +
-          |∑ k : Fin (Module.finrank ℝ E),
-              chartGramOnE (I := I) g α i k y *
-                DifferentialGeometry.Tensor.Coordinates.partialDeriv (E := E) j
-                  (chartDeTurckVFComp (I := I) g gBase α k) y| := by
-            gcongr
-            exact abs_add_le _ _
-    _ ≤ ((Module.finrank ℝ E : ℝ) * (V * Q₁) +
-          (Module.finrank ℝ E : ℝ) * (Q₀ * DV)) +
-        (Module.finrank ℝ E : ℝ) * (Q₀ * DV) :=
-          add_le_add (add_le_add hfirst hsecond) hthird
-    _ = (Module.finrank ℝ E : ℝ) * (V * Q₁ + 2 * Q₀ * DV) := by ring
+  simpa only [DifferentialGeometry.Geometry.Metric.chartLieComponentMatrix] using
+    DifferentialGeometry.Geometry.Metric.chartLieComponentMatrix_abs_le_of_component_bounds
+      (I := I) (M := M) g (fun k => chartDeTurckVFComp (I := I) g gBase α k) α i j
+      hQ₀ hV hgram hdgram hvf hdvf
 
 omit [NeZero (Module.finrank ℝ E)] [CompactSpace M] [I.Boundaryless] [T2Space M]
     [SigmaCompactSpace M] in

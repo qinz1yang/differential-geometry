@@ -1,0 +1,329 @@
+import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.CanonicalNeighborhood.SpatialCanonicalWitnessMargins
+import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.StandardSolution.StandardSliceSpatialCanonical
+import DifferentialGeometry.Geometry.Neck.FiniteHornGeometry
+
+open private distance_lower_of_radial distance_upper_of_radial radial_neck_image_eq from
+DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.StandardSolution.StandardSliceSpatialCanonical
+
+set_option autoImplicit false
+
+noncomputable section
+
+open Set
+open scoped Manifold ContDiff InnerProductSpace
+
+namespace DifferentialGeometry.Geometry.Comparison
+
+open DifferentialGeometry.RicciFlow
+open DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHorn
+open DifferentialGeometry.Geometry.Curvature DifferentialGeometry.Tensor0SBundle
+open DifferentialGeometry.RicciFlow.Surgery.Topology
+
+theorem exists_cap_canonical_witness_of_curvature_and_radial_bounds
+    {eps : ℝ} (heps : 0 < eps) (hsmall : eps < 1 / 11) (B K G Λ D : ℝ) (hΛ : 1 ≤ Λ)
+    (hD : 0 < D) :
+    ∃ C1 C2 : ℝ, 1 ≤ C2 ∧ ∀ g : SmoothRiemannianMetric I3 ThreeSpace,
+      (∀ y, 1 ≤ metricScalarAt g y ∧ metricScalarAt g y ≤ B) →
+      (∀ y, Real.sqrt (normSq0S g y 4 (metricRm04 g y)) ≤ K) →
+      (∀ y (v : TangentSpace I3 y),
+        |(show ℝ from mfderiv I3 𝓘(ℝ, ℝ) (metricScalarAt g) y v)| ≤
+          G * Real.sqrt (g.inner y v v)) →
+      (∀ y v : ThreeSpace, StandardCap.metric.inner y v v ≤ Λ * g.inner y v v) →
+      (∀ y v : ThreeSpace, g.inner y v v ≤ Λ * StandardCap.metric.inner y v v) →
+      (∀ y : ThreeSpace, D ≤ ‖y‖ → ∀ v : ThreeSpace,
+        ⟪y, v⟫_ℝ ^ 2 * (1 - 1 / 100) ≤ ‖y‖ ^ 2 * g.inner y v v) →
+      (∀ y : ThreeSpace, D ≤ ‖y‖ → g.inner y y y ≤ (1 + 1 / 100) * ‖y‖ ^ 2) →
+      (∀ y : ThreeSpace, D ≤ ‖y‖ → ∃ c : ℝ, 0 < c ∧ c ≤ 1 ∧ ∃ nk : SpatialNeck g eps y,
+        ∀ z : neckBuffer eps,
+          nk.map z.val = (‖y‖ + c * z.val.2) • StandardCap.pointedInitialRotation y z.val.1) →
+      ∀ x : ThreeSpace, ‖x‖ ≤ D →
+        ∃ W : SpatialCanonicalWitness g eps C1 C2 x,
+          W.capTubeHasNeckChart eps ∧ W.HasMargins (1 / 20) ∧
+            ∃ c d, W.alternative = .cap c d := by
+  obtain ⟨κ, hκ, hvol⟩ := exists_pos_le_spatialNeck_unit_slab_volume.{0}
+  set V := κ * (2 * (K + B + 1))⁻¹ ^ 3 with hVdef
+  set D₁ := D + 1 + Λ with hD₁
+  obtain ⟨r, hrdef⟩ : ∃ r : ℝ, r = StandardCap.transitionEnd + eps⁻¹ + 2 +
+      4 * (Real.sqrt Λ * D) + 4 * D₁ + 11200 + D := ⟨_, rfl⟩
+  have hT := StandardCap.transitionEnd_pos
+  have hi : 0 < eps⁻¹ := inv_pos.mpr heps
+  have hi11 : (11 : ℝ) < eps⁻¹ :=
+    (lt_inv_comm₀ (by norm_num) heps).mpr (by linarith only [hsmall])
+  have hsΛ : 0 ≤ Real.sqrt Λ := Real.sqrt_nonneg Λ
+  have hSD : 0 ≤ Real.sqrt Λ * D := mul_nonneg hsΛ hD.le
+  have hD₁pos : D + 2 ≤ D₁ := by linarith only [hD₁, hΛ]
+  have hrD : D ≤ r := by linarith only [hrdef, hT, hi, hSD, hD₁pos, hD]
+  have hr1 : 1 < r := by linarith only [hrdef, hT, hi, hSD, hD₁pos, hD]
+  have hrend : StandardCap.transitionEnd + eps⁻¹ + 1 < r := by
+    linarith only [hrdef, hSD, hD₁pos, hD]
+  refine ⟨(r + 1) * Real.sqrt B, max 1 (max B (max K (max G V⁻¹))), le_max_left _ _, ?_⟩
+  intro g hR hRm hG hlow hup hfar1 hfar2 hneck x hx
+  set C := max 1 (max B (max K (max G V⁻¹))) with hCdef
+  have hC1 : 1 ≤ C := le_max_left _ _
+  have hCB : B ≤ C := (le_max_left _ _).trans (le_max_right _ _)
+  have hCK : K ≤ C := ((le_max_left _ _).trans (le_max_right _ _)).trans (le_max_right _ _)
+  have hCG : G ≤ C := (((le_max_left _ _).trans (le_max_right _ _)).trans
+    (le_max_right _ _)).trans (le_max_right _ _)
+  have hCV : V⁻¹ ≤ C := (((le_max_right _ _).trans (le_max_right _ _)).trans
+    (le_max_right _ _)).trans (le_max_right _ _)
+  have hK0 : 0 ≤ K := (Real.sqrt_nonneg _).trans (hRm x)
+  have hB1 : 1 ≤ B := (hR x).1.trans (hR x).2
+  have hV : 0 < V := by positivity
+  have hCp : 0 < C := zero_lt_one.trans_le hC1
+  set Q := metricScalarAt g x with hQdef
+  have hQ1 : 1 ≤ Q := (hR x).1
+  have hQ : 0 < Q := zero_lt_one.trans_le hQ1
+  have hroot : 0 < Real.sqrt Q := Real.sqrt_pos.mpr hQ
+  have hroot1 : 1 ≤ Real.sqrt Q := Real.one_le_sqrt.mpr hQ1
+  have hrootB : Real.sqrt Q ≤ Real.sqrt B := Real.sqrt_le_sqrt (hR x).2
+  have hQQ : 1 ≤ Q * Real.sqrt Q := one_le_mul_of_one_le_of_one_le hQ1 hroot1
+  obtain ⟨p, hpdef⟩ : ∃ p : ThreeSpace,
+      p = r • ((Geometry.Neck.spherePoint : Metric.sphere (0 : ThreeSpace) 1) : ThreeSpace) :=
+    ⟨_, rfl⟩
+  have hp : ‖p‖ = r := by
+    rw [hpdef, norm_smul, norm_eq_of_mem_sphere, mul_one, Real.norm_eq_abs,
+      abs_of_pos (by linarith only [hr1])]
+  obtain ⟨c, hc, hc1, nk, hnk⟩ := hneck p (by rw [hp]; exact hrD)
+  rw [hp] at hnk
+  obtain ⟨_, _, K1, hK1, _⟩ := StandardCap.exists_spatial_neck_closed_ball_frontier heps hsmall
+    hrend (s := c) ⟨by linarith only [hi11, hc], by linarith only [hi11, hc1]⟩
+  obtain ⟨_, _, K0, hK0, hcore0, _⟩ := StandardCap.exists_spatial_neck_closed_ball_frontier heps
+    hsmall hrend (s := 0) ⟨by linarith only [hi11], by linarith only [hi11]⟩
+  rw [add_zero] at hK0
+  have himg := fun {S : Set ℝ} (hS : S ⊆ Icc (-1) 1) =>
+    radial_neck_image_eq heps hr1 hc hc1 (StandardCap.pointedInitialRotation p) nk.map hnk hS
+  have hIcc : Icc (0 : ℝ) 1 ⊆ Icc (-1) 1 := Icc_subset_Icc (by norm_num) le_rfl
+  set T := nk.map '' (univ ×ˢ Icc (0 : ℝ) 1) with hTdef
+  have hTmem : ∀ y, y ∈ T ↔ r ≤ ‖y‖ ∧ ‖y‖ ≤ r + c := by
+    intro y
+    rw [hTdef, himg hIcc]
+    change (‖y‖ - r) / c ∈ Icc (0 : ℝ) 1 ↔ _
+    rw [mem_Icc, le_div_iff₀ hc, div_le_iff₀ hc]
+    constructor <;> intro h <;> constructor <;> linarith only [h.1, h.2]
+  have hdomain : univ ×ˢ Icc (0 : ℝ) 1 ⊆ nk.map.source := fun z hz =>
+    nk.domain ⟨hz.1, by linarith only [hi11, hz.2.1],
+      by linarith only [hi11, hz.2.2]⟩
+  have hr0 : r ≠ 0 := by linarith only [hr1]
+  have hrc0 : r + c ≠ 0 := by linarith only [hr1, hc]
+  have hfront0 : frontier K0.carrier = Metric.sphere 0 r := by
+    rw [hK0, frontier_closedBall _ hr0]
+  have hfront1 : frontier K1.carrier = Metric.sphere 0 (r + c) := by
+    rw [hK1, frontier_closedBall _ hrc0]
+  have hsph (a : ℝ) (ha : a ∈ Icc (-1 : ℝ) 1) :
+      nk.map '' (univ ×ˢ ({a} : Set ℝ)) = Metric.sphere 0 (r + c * a) := by
+    rw [himg (singleton_subset_iff.mpr ha)]
+    ext y
+    simp only [mem_ofPred_eq, mem_singleton_iff, mem_sphere_zero_iff_norm]
+    rw [div_eq_iff hc.ne']
+    constructor <;> intro h <;> linarith only [h]
+  have hsph0 := hsph 0 ⟨by norm_num, by norm_num⟩
+  have hsph1 := hsph 1 ⟨by norm_num, le_rfl⟩
+  rw [mul_zero, add_zero] at hsph0
+  rw [mul_one] at hsph1
+  have hclosedTube : IsClosed T := by
+    rw [hTdef, himg hIcc]
+    exact isClosed_Icc.preimage ((continuous_norm.sub continuous_const).div_const c)
+  let chain : SpatialOrderedNeckChain g eps T :=
+    { count := 1
+      count_pos := one_pos
+      centers := fun _ => p
+      necks := fun _ => nk
+      lo := fun _ => 0
+      hi := fun _ => 1
+      lo_lt_hi := fun _ => one_pos
+      inside := fun _ => hdomain
+      swept_eq := (iUnion_const _).symm
+      transition_increasing := by
+        intro i j hij
+        have := i.isLt
+        have := j.isLt
+        omega }
+  have hxr : ‖x‖ < r := by
+    linarith only [hx, hrdef, hT, hi, hSD, hD₁pos, hD]
+  let cap : SpatialLocalCap g eps x K1.carrier :=
+    { core := K0
+      core_inside := by
+        rw [hK0, hK1, interior_closedBall _ hrc0]
+        exact Metric.closedBall_subset_ball (lt_add_of_pos_right r hc)
+      center_inside := by
+        rw [hK0, interior_closedBall _ hr0, mem_ball_zero_iff]
+        exact hxr
+      coreModel := Classical.choice hcore0
+      tube := T
+      tubeMap := nk.map
+      tube_domain := hdomain
+      tube_eq := rfl
+      union_eq := by
+        rw [hK1, hK0]
+        ext y
+        rw [mem_union, hTmem, Metric.mem_closedBall, Metric.mem_closedBall, dist_zero_right]
+        constructor
+        · intro h
+          by_cases hy : ‖y‖ ≤ r
+          · exact Or.inl hy
+          · exact Or.inr ⟨(lt_of_not_ge hy).le, h⟩
+        · rintro (h | h)
+          · exact h.trans (le_add_of_nonneg_right hc.le)
+          · exact h.2
+      overlap_eq := by
+        rw [hfront0, hK0]
+        ext y
+        rw [mem_inter_iff, hTmem, Metric.mem_closedBall, dist_zero_right,
+          mem_sphere_zero_iff_norm]
+        constructor
+        · rintro ⟨h1, h2, _⟩
+          exact le_antisymm h1 h2
+        · intro h
+          exact ⟨h.le, h.ge, h.le.trans (le_add_of_nonneg_right hc.le)⟩
+      inner_boundary := hsph0.trans hfront0.symm
+      outer_boundary := hsph1.trans hfront1.symm
+      boundary_eq := by
+        rw [frontier_image_univ_prod_Icc zero_le_one nk.map hdomain hclosedTube, hfront0,
+          hfront1, ← hsph0, ← hsph1, ← image_union, ← prod_union]
+        rfl
+      boundaries_disjoint := by
+        rw [hfront0, hfront1, Set.disjoint_left]
+        intro y h1 h2
+        rw [mem_sphere_zero_iff_norm] at h1 h2
+        linarith only [h1, h2, hc]
+      chain := chain
+      coreBoundaryMap := fun z => nk.map (z, 0)
+      core_boundary_eq := fun _ => rfl }
+  set α := Real.sqrt (1 - 1 / 100) with hαdef
+  set β := Real.sqrt (1 + 1 / 100) with hβdef
+  have hα9 : 9 / 10 ≤ α := Real.le_sqrt_of_sq_le (by norm_num)
+  have hα1 : α ≤ 1 := Real.sqrt_le_one.mpr (by norm_num)
+  have hβ : β ≤ 11 / 10 := by
+    rw [hβdef, Real.sqrt_le_left (by norm_num)]
+    norm_num
+  have hβ0 : 0 ≤ β := Real.sqrt_nonneg _
+  have hL : ∀ b, riemannianEDistOf g x b ≠ ⊤ ∧
+      α * (‖b‖ - D₁) - 1 ≤ (riemannianEDistOf g x b).toReal := fun b =>
+    distance_lower_of_radial g (by norm_num) (by norm_num) hΛ hfar1 hlow hup hx
+  have hU : ∀ b, riemannianEDistOf g x b ≤
+      ENNReal.ofReal (2 * Real.sqrt Λ * D + β * max 0 (‖b‖ - D)) := fun b =>
+    distance_upper_of_radial g hD (by norm_num) hΛ hfar2 hup hx
+  have hrD₁ : 11200 ≤ r - D₁ := by
+    linarith only [hrdef, hT, hi, hSD, hD₁pos, hD]
+  obtain ⟨ρ, hρdef⟩ : ∃ ρ : ℝ, ρ = α * (r + c - D₁) - 1 := ⟨_, rfl⟩
+  have hρ : 10000 ≤ ρ := by
+    have h := mul_le_mul hα9
+      (show (11200 : ℝ) ≤ r + c - D₁ by linarith only [hrD₁, hc]) (by norm_num)
+      (by linarith only [hα9])
+    linarith only [h, hρdef]
+  have hdepth' : ∀ y ∈ cap.tube, (10000 + 1 / 20) / Real.sqrt Q ≤ metricDistance g x y := by
+    intro y hy
+    have hy' := (hTmem y).mp hy
+    have h1 := (hL y).2
+    have h3 : (10000 + 1 / 20) / Real.sqrt Q ≤ 10000 + 1 / 20 := div_le_self (by norm_num) hroot1
+    change (10000 + 1 / 20) / Real.sqrt Q ≤ (riemannianEDistOf g x y).toReal
+    have h4 := mul_le_mul hα9
+      (show (11200 : ℝ) ≤ ‖y‖ - D₁ by linarith only [hrD₁, hy'.1]) (by norm_num)
+      (by linarith only [hα9])
+    linarith only [h1, h3, h4]
+  have hdepth : ∀ y ∈ cap.tube, 10000 / Real.sqrt Q ≤ metricDistance g x y := fun y hy =>
+    (div_le_div_of_nonneg_right (by norm_num) hroot.le).trans (hdepth' y hy)
+  have hxin : x ∈ interior K1.carrier := by
+    rw [hK1, interior_closedBall _ hrc0, mem_ball_zero_iff]
+    linarith only [hxr, hc]
+  have hball : riemannianBallOf g x ρ ⊆ K1.carrier := by
+    intro y hy
+    change riemannianEDistOf g x y < ENNReal.ofReal ρ at hy
+    rw [ENNReal.lt_ofReal_iff_toReal_lt (hL y).1] at hy
+    rw [hK1, Metric.mem_closedBall, dist_zero_right]
+    by_contra hcon
+    push Not at hcon
+    have h1 := (hL y).2
+    have h4 := mul_lt_mul_of_pos_left
+      (show r + c - D₁ < ‖y‖ - D₁ by linarith only [hcon])
+      (show (0 : ℝ) < α by linarith only [hα9])
+    linarith only [hy, h1, h4, hρdef]
+  have hout' : K1.carrier ⊆ riemannianBallOf g x ((2 - 1 / 20) * (20 / 21 * ρ)) := by
+    intro y hy
+    rw [hK1, Metric.mem_closedBall, dist_zero_right] at hy
+    change riemannianEDistOf g x y < ENNReal.ofReal ((2 - 1 / 20) * (20 / 21 * ρ))
+    refine (hU y).trans_lt
+      ((ENNReal.ofReal_lt_ofReal_iff (by linarith only [hρ])).mpr ?_)
+    have hm : max 0 (‖y‖ - D) ≤ r + c :=
+      max_le (by linarith only [hr1, hc]) (by linarith only [hy, hD])
+    have h1 : β * max 0 (‖y‖ - D) ≤ 11 / 10 * (r + c) :=
+      (mul_le_mul_of_nonneg_left hm hβ0).trans
+        (mul_le_mul_of_nonneg_right hβ (by linarith only [hr1, hc]))
+    have h2 : 9 / 10 * (r + c - D₁) ≤ α * (r + c - D₁) :=
+      mul_le_mul_of_nonneg_right hα9 (by linarith only [hrD₁, hc])
+    linarith only [h1, h2, hρdef, hrdef, hT, hi, hSD, hD₁pos, hD, hc]
+  have hout : K1.carrier ⊆ riemannianBallOf g x (2 * (20 / 21 * ρ)) :=
+    hout'.trans (riemannianBallOf_mono _ _
+      (mul_le_mul_of_nonneg_right (by norm_num) (by linarith only [hρ])))
+  have hball' : riemannianBallOf g x ((1 + 1 / 20) * (20 / 21 * ρ)) ⊆ K1.carrier := by
+    have h : (1 + 1 / 20 : ℝ) * (20 / 21 * ρ) = ρ := by ring
+    rw [h]
+    exact hball
+  have hslab : nk.map '' (univ ×ˢ Icc (-1 : ℝ) 1) ⊆ K1.carrier := by
+    rw [himg le_rfl, hK1]
+    intro y hy
+    change (‖y‖ - r) / c ∈ Icc (-1 : ℝ) 1 at hy
+    rw [mem_Icc, div_le_iff₀ hc] at hy
+    rw [Metric.mem_closedBall, dist_zero_right]
+    linarith only [hy.2]
+  have hvolume := (hvol nk hB1 (hR p).2 (hRm p)).trans (MeasureTheory.measure_mono hslab)
+  have hQinv : (Real.sqrt Q)⁻¹ ≤ 1 := inv_le_one_of_one_le₀ hroot1
+  let W : SpatialCanonicalWitness g eps ((r + 1) * Real.sqrt B) C x :=
+    { Q_pos := hQ
+      eps_pos := heps
+      eps_lt_one := hsmall.trans (by norm_num)
+      domain := K1
+      center_inside := hxin
+      radius := 20 / 21 * ρ
+      radius_lower := by linarith only [hQinv, hρ]
+      radius_upper := by
+        rw [le_div_iff₀ hroot]
+        have hρr : 20 / 21 * ρ ≤ r + 1 := by
+          have h := mul_le_mul_of_nonneg_right hα1
+            (show 0 ≤ r + c - D₁ by linarith only [hrD₁, hc])
+          linarith only [h, hρdef, hc1, hD₁pos, hD, hr1]
+        calc 20 / 21 * ρ * Real.sqrt Q ≤ (r + 1) * Real.sqrt Q :=
+              mul_le_mul_of_nonneg_right hρr hroot.le
+          _ ≤ (r + 1) * Real.sqrt B :=
+              mul_le_mul_of_nonneg_left hrootB (by linarith only [hr1])
+      ball_inside :=
+        (riemannianBallOf_mono _ _ (by linarith only [hρ])).trans hball
+      inside_ball := hout
+      scalar_bounds := by
+        intro y _
+        have hQC : C⁻¹ * Q ≤ 1 := by
+          rw [← div_eq_inv_mul, div_le_one hCp]
+          exact (hR x).2.trans hCB
+        exact ⟨hQC.trans (hR y).1, ((hR y).2.trans hCB).trans (le_mul_of_one_le_right hCp.le hQ1)⟩
+      rm_bound := fun y _ => ((hRm y).trans hCK).trans (le_mul_of_one_le_right hCp.le hQ1)
+      alternative := SpatialCanonicalAlternative.cap cap hdepth
+      volume := by
+        intro _
+        refine le_trans (ENNReal.ofReal_le_ofReal ?_) hvolume
+        have h1 : C⁻¹ / (Q * Real.sqrt Q) ≤ C⁻¹ :=
+          div_le_self (inv_nonneg.mpr hCp.le) hQQ
+        have h2 : C⁻¹ ≤ V := by
+          rw [inv_le_comm₀ hCp hV]
+          exact hCV
+        exact h1.trans h2
+      gradient := by
+        intro v
+        apply (hG x v).trans
+        apply mul_le_mul_of_nonneg_right _ (Real.sqrt_nonneg _)
+        have h := mul_le_mul hCG hQQ zero_le_one hCp.le
+        rw [mul_one] at h
+        simpa only [mul_assoc] using h }
+  refine ⟨W, ?_, ⟨Or.inr ⟨cap, hdepth, rfl⟩, ?_, hball', hout', ?_⟩, cap, hdepth, rfl⟩
+  · intro cap2 depth2 heq
+    change SpatialCanonicalAlternative.cap cap hdepth = _ at heq
+    cases heq
+    exact ⟨_, nk, fun _ => rfl⟩
+  · change (1 + 1 / 20) / Real.sqrt Q ≤ 20 / 21 * ρ
+    have h : (1 + 1 / 20) / Real.sqrt Q ≤ 1 + 1 / 20 := div_le_self (by norm_num) hroot1
+    linarith only [h, hρ]
+  · intro c' d' heq
+    change SpatialCanonicalAlternative.cap cap hdepth = _ at heq
+    cases heq
+    exact hdepth'
+
+end DifferentialGeometry.Geometry.Comparison

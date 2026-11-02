@@ -2,6 +2,7 @@ import DifferentialGeometry.Analysis.Sobolev.Euclidean.IteratedSobolevSpace.Iter
 import DifferentialGeometry.Analysis.Spectral.Tensor.EllipticBridge.EigenvectorWeakSolution.RightHandSide.Chart.LpEnergyBound
 import DifferentialGeometry.Analysis.Spectral.Tensor.EllipticBridge.EigenvectorWeakSolution.VariationalIdentity.Basic
 import DifferentialGeometry.Analysis.Spectral.Tensor.EllipticBridge.TensorNonSmoothDiffQuotQuant
+import DifferentialGeometry.Analysis.Sobolev.Euclidean.IteratedSobolevSpace.IteratedWeakPartial
 
 open DifferentialGeometry.Analysis.Spectral
 open DifferentialGeometry.Geometry.Curvature
@@ -93,10 +94,9 @@ private theorem memWkp_two_two_of_weakPartials
     (hf : ∀ i, DeGiorgi.MemW1p 2 (f i) Ω)
     (hpartial : ∀ i, DeGiorgi.HasWeakPartialDeriv i (f i) u Ω) :
     MemWkp (d := d) 2 2 u Ω := by
-  refine ⟨hu, fun i => ?_⟩
-  have hae := chosenWeakPartial_ae_eq_of_memLp hΩ hu (hf i).1 (hpartial i)
-  rw [MemWkp.one_iff_memW1p]
-  exact (MemW1p_congr_ae hΩ hae.symm).mp (hf i)
+  have h := MemWkp.of_forall_hasWeakPartialDeriv (d := d) (k := 1) (p := 2)
+    (by norm_num) hΩ hu (fun i => (MemWkp.one_iff_memW1p).mpr (hf i)) hpartial
+  simpa using h
 
 private lemma ennreal_nested_nsmul_collapse
     (n : ℕ) {T : ℝ} (hT : 0 ≤ T) :

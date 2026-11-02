@@ -1,4 +1,7 @@
 import DifferentialGeometry.Geometry.Flow.RicciFlow.Evolution.Metric.Basic
+import DifferentialGeometry.Analysis.ODE.MatrixGram
+import DifferentialGeometry.Geometry.TensorField.Coordinates.Expansion
+import DifferentialGeometry.Geometry.Curvature.DimensionThree.Algebra.UhlenbeckReaction
 
 open DifferentialGeometry.RicciFlow
 open DifferentialGeometry.Geometry.Curvature
@@ -9,7 +12,7 @@ noncomputable section
 
 namespace DifferentialGeometry.RicciFlow
 
-open scoped BigOperators
+open scoped BigOperators Matrix
 
 variable {M : Type*}
 variable {Idx : Type*} [Fintype Idx] [DecidableEq Idx]
@@ -183,77 +186,60 @@ theorem evolvingFrameGram_constant_of_ricciFlow
     MovingFrameGramConstantOn (D := D) metricComp frameComp := by
   classical
   intro t x a b
-  let τ : Real := (t : Real)
-  let dA : Idx -> Real := fun i =>
-    ∑ l : Idx, ricciOneUp τ x l i * frameComp τ x a l
-  let dB : Idx -> Real := fun j =>
-    ∑ l : Idx, ricciOneUp τ x l j * frameComp τ x b l
-  let ricSum : Real :=
-    ∑ i : Idx, ∑ j : Idx,
-      frameComp τ x a i * frameComp τ x b j * Ric τ x i j
-  let termDeriv : Idx -> Idx -> Real := fun i j =>
-    (dA i * frameComp τ x b j + frameComp τ x a i * dB j) *
-      metricComp τ x i j +
-      (frameComp τ x a i * frameComp τ x b j) *
-        (-2 * Ric τ x i j)
-  have hsum :
-      HasDerivWithinAt
-        (fun s : Real => ∑ i : Idx, ∑ j : Idx,
-          frameComp s x a i * frameComp s x b j *
-            metricComp s x i j)
-        (∑ i : Idx, ∑ j : Idx, termDeriv i j)
-        D.carrier τ := by
-    refine HasDerivWithinAt.fun_sum ?_
-    intro i _hi
-    refine HasDerivWithinAt.fun_sum ?_
-    intro j _hj
-    have hA := hframe t x a i
-    have hB := hframe t x b j
-    have hG := hmetric t x i j
-    have hAB := hA.mul hB
-    have hABG := hAB.mul hG
-    rw [show (fun s : Real =>
-        frameComp s x a i * frameComp s x b j * metricComp s x i j) =
-        (fun s : Real => frameComp s x a i) *
-      ((fun s : Real => frameComp s x b j) *
-            fun s : Real => metricComp s x i j) by
-      funext s
-      simp only [Pi.mul_apply]
-      ring]
-    simpa [τ, dA, dB, termDeriv, mul_assoc] using hABG
-  have hleft :
-      (∑ i : Idx, ∑ j : Idx,
-        dA i * frameComp τ x b j * metricComp τ x i j) = ricSum := by
-    simpa [τ, dA, ricSum] using
-      gramLeft_eq_ric metricComp Ric ricciOneUp frameComp hcompat τ x a b
-  have hright :
-      (∑ i : Idx, ∑ j : Idx,
-        frameComp τ x a i * dB j * metricComp τ x i j) = ricSum := by
-    simpa [τ, dB, ricSum] using
-      gramRight_eq_ric metricComp Ric ricciOneUp frameComp hcompat τ x a b
-  have hmetricTerm :
-      (∑ i : Idx, ∑ j : Idx,
-        (frameComp τ x a i * frameComp τ x b j) *
-          (-2 * Ric τ x i j)) = -2 * ricSum := by
-    simpa [τ, ricSum] using
-      gramMetric_eq_neg_two_ric Ric frameComp τ x a b
-  have hzero : (∑ i : Idx, ∑ j : Idx, termDeriv i j) = 0 := by
-    calc
-      (∑ i : Idx, ∑ j : Idx, termDeriv i j)
-          =
-        (∑ i : Idx, ∑ j : Idx,
-          dA i * frameComp τ x b j * metricComp τ x i j) +
-        (∑ i : Idx, ∑ j : Idx,
-          frameComp τ x a i * dB j * metricComp τ x i j) +
-        (∑ i : Idx, ∑ j : Idx,
-          (frameComp τ x a i * frameComp τ x b j) *
-            (-2 * Ric τ x i j)) := by
-            simp [termDeriv, Finset.sum_add_distrib,
-              mul_add, mul_assoc, mul_left_comm, mul_comm]
-      _ = ricSum + ricSum + (-2 * ricSum) := by
-            rw [hleft, hright, hmetricTerm]
-      _ = 0 := by ring
-  simpa [movingFrameGramInFrame, τ, hzero] using hsum
+  let M : Real → Matrix Idx Idx Real := fun s => Matrix.of fun i j => metricComp s x i j
+  let R : Real → Matrix Idx Idx Real := fun s => Matrix.of fun i j => Ric s x i j
+  let U : Real → Matrix Idx Idx Real := fun s => Matrix.of fun i j => ricciOneUp s x i j
+  let F : Real → Matrix Idx Idx Real := fun s => Matrix.of fun a i => frameComp s x a i
+  have hM : HasDerivWithinAt M (-2 • R t) D.carrier (t : Real) := by
+    change HasDerivWithinAt (fun s : Real => fun i j : Idx => metricComp s x i j)
+      (fun i j : Idx => (-2 • R t) i j) D.carrier (t : Real)
+    rw [hasDerivWithinAt_pi]
+    intro i
+    rw [hasDerivWithinAt_pi]
+    intro j
+    have h := hmetric t x i j
+    convert h using 1
+    simp [R]
+  have hF : HasDerivWithinAt F (F t * U t) D.carrier (t : Real) := by
+    change HasDerivWithinAt (fun s : Real => fun a k : Idx => frameComp s x a k)
+      (fun a k : Idx => (F t * U t) a k) D.carrier (t : Real)
+    rw [hasDerivWithinAt_pi]
+    intro a
+    rw [hasDerivWithinAt_pi]
+    intro k
+    have h := hframe t x a k
+    convert h using 1
+    simp [F, U, Matrix.mul_apply, mul_comm]
+  have hcompatMat : U t * M t + M t * (U t)ᵀ = (2 : Real) • R t := by
+    ext i j
+    have h1 : (U t * M t) i j = R t i j := by
+      have h := (hcompat t x (fun p => if p = i then 1 else 0)
+        (fun p => if p = j then 1 else 0)).1
+      simpa [U, M, R, Matrix.mul_apply] using h
+    have h2 : (M t * (U t)ᵀ) i j = R t i j := by
+      have h := (hcompat t x (fun p => if p = i then 1 else 0)
+        (fun p => if p = j then 1 else 0)).2
+      simpa [U, M, R, Matrix.mul_apply, Matrix.transpose_apply, mul_comm] using h
+    simp [Matrix.add_apply, Matrix.smul_apply, h1, h2]
+    ring
+  have hderiv := DifferentialGeometry.Analysis.ODE.matrixGram_hasDerivWithinAt_zero
+    (M := M) (R := R) (U := U) (F := F) hM hF hcompatMat
+  have hfun : (fun s => movingFrameGramInFrame metricComp frameComp s x a b) =
+      (fun s => (F s * M s * (F s)ᵀ) a b) := by
+    funext s
+    simp only [movingFrameGramInFrame, F, M, Matrix.mul_apply,
+      Matrix.transpose_apply, Matrix.of_apply, Finset.sum_mul]
+    rw [Finset.sum_comm]
+    refine Finset.sum_congr rfl fun i _ => Finset.sum_congr rfl fun j _ => ?_
+    ring
+  have hentry : HasDerivWithinAt
+      (fun s => (F s * M s * (F s)ᵀ) a b) 0 D.carrier (t : Real) := by
+    have hpi : HasDerivWithinAt
+        (fun s : Real => fun i j : Idx => (F s * M s * (F s)ᵀ) i j)
+        0 D.carrier (t : Real) := hderiv
+    exact (hasDerivWithinAt_pi.mp ((hasDerivWithinAt_pi.mp hpi) a)) b
+  rw [hfun]
+  exact hentry
 
 def MovingFrameOrthonormalInFrame
     (metricComp frameComp : MatrixComp M Idx)
@@ -1102,3 +1088,557 @@ theorem uhlenbeckCurvatureEvolution_of_solution_components
 end SolutionFrame
 
 end DifferentialGeometry.RicciFlow
+
+namespace DifferentialGeometry.PDE.RicciFlow
+
+open scoped Matrix BigOperators
+open DifferentialGeometry.Geometry.Curvature DifferentialGeometry.Dim3Reaction
+
+def uhlenbeckB (gInv : Fin 3 → Fin 3 → ℝ) (R : Fin 3 → Fin 3 → Fin 3 → Fin 3 → ℝ)
+    (a b c d : Fin 3) : ℝ :=
+  ∑ e : Fin 3, ∑ g : Fin 3, ∑ f : Fin 3, ∑ r : Fin 3,
+    gInv e g * gInv f r * R a e b f * R c g d r
+
+private lemma sum_ginvP_eq_kd (P gInv : Fin 3 → Fin 3 → ℝ)
+    (hgInv : ∀ i j : Fin 3,
+      (∑ e : Fin 3, ∑ g : Fin 3, P i e * gInv e g * P j g) = kd i j)
+    (i j : Fin 3) :
+    (∑ e : Fin 3, ∑ g : Fin 3, gInv e g * P i e * P j g) = kd i j := by
+  rw [← hgInv i j]
+  refine Finset.sum_congr rfl fun e _ => Finset.sum_congr rfl fun g _ => ?_
+  ring
+
+private def fin4SlotsEquiv : (Fin 4 → Fin 3) ≃ (((Fin 3 × Fin 3) × Fin 3) × Fin 3) where
+  toFun f := (((f 0, f 1), f 2), f 3)
+  invFun p := slots4 p.1.1.1 p.1.1.2 p.1.2 p.2
+  left_inv f := by
+    funext a
+    fin_cases a <;> simp [slots4]
+  right_inv p := by
+    rcases p with ⟨⟨⟨i, j⟩, k⟩, l⟩
+    simp [slots4]
+
+private lemma sum_fin_four_fun {α : Type*} [AddCommMonoid α]
+    (F : (Fin 4 → Fin 3) → α) :
+    (∑ I0 : Fin 4 → Fin 3, F I0) =
+      ∑ i : Fin 3, ∑ j : Fin 3, ∑ k : Fin 3, ∑ l : Fin 3,
+        F (slots4 i j k l) := by
+  classical
+  rw [Fintype.sum_equiv fin4SlotsEquiv F
+    (fun p : (((Fin 3 × Fin 3) × Fin 3) × Fin 3) =>
+      F (slots4 p.1.1.1 p.1.1.2 p.1.2 p.2))]
+  · repeat rw [Fintype.sum_prod_type]
+  · intro I0
+    congr
+    funext a
+    fin_cases a <;> simp [fin4SlotsEquiv, slots4]
+
+private lemma sum3_kd_collapse (a : Fin 3) (X : Fin 3 → ℝ) :
+    (∑ j : Fin 3, X j * kd a j) = X a := by
+  rw [Finset.sum_eq_single a]
+  · simp [kd]
+  · intro j _hj hja
+    simp [kd, Ne.symm hja]
+  · intro ha
+    exact absurd (Finset.mem_univ a) ha
+
+private lemma sum4_fix_two
+    (J : Fin 4 → Fin 3) (F : (Fin 4 → Fin 3) → ℝ) :
+    (∑ K : Fin 4 → Fin 3, F K * kd (J 1) (K 1) * kd (J 3) (K 3)) =
+      ∑ E : Fin 3, ∑ F0 : Fin 3, F (slots4 E (J 1) F0 (J 3)) := by
+  classical
+  rw [sum_fin_four_fun (fun K : Fin 4 → Fin 3 =>
+    F K * kd (J 1) (K 1) * kd (J 3) (K 3))]
+  simp only [slots4, Fin.isValue, Fin.reduceEq, reduceIte]
+  have hre : (∑ i : Fin 3, ∑ j : Fin 3, ∑ k : Fin 3, ∑ l : Fin 3,
+        F (slots4 i j k l) * kd (J 1) j * kd (J 3) l) =
+      ∑ i : Fin 3, ∑ j : Fin 3, (∑ k : Fin 3, ∑ l : Fin 3,
+        F (slots4 i j k l) * kd (J 3) l) * kd (J 1) j := by
+    refine Finset.sum_congr rfl fun i _ => Finset.sum_congr rfl fun j _ => ?_
+    rw [Finset.sum_mul]
+    refine Finset.sum_congr rfl fun k _ => ?_
+    rw [Finset.sum_mul]
+    refine Finset.sum_congr rfl fun l _ => ?_
+    ring
+  rw [hre]
+  have hcol1 : (∑ i : Fin 3, ∑ j : Fin 3, (∑ k : Fin 3, ∑ l : Fin 3,
+        F (slots4 i j k l) * kd (J 3) l) * kd (J 1) j) =
+      ∑ i : Fin 3, ∑ k : Fin 3, ∑ l : Fin 3, F (slots4 i (J 1) k l) * kd (J 3) l := by
+    refine Finset.sum_congr rfl fun i _ => ?_
+    exact sum3_kd_collapse (J 1) (fun j : Fin 3 => ∑ k : Fin 3, ∑ l : Fin 3,
+      F (slots4 i j k l) * kd (J 3) l)
+  rw [hcol1]
+  refine Finset.sum_congr rfl fun i _ => ?_
+  refine Finset.sum_congr rfl fun k _ => ?_
+  exact sum3_kd_collapse (J 3) (fun l : Fin 3 => F (slots4 i (J 1) k l))
+
+
+private lemma sum6_reorder
+    (F : Fin 3 → Fin 3 → Fin 3 → Fin 3 → (Fin 4 → Fin 3) → (Fin 4 → Fin 3) → ℝ) :
+    (∑ e0 : Fin 3, ∑ g0 : Fin 3, ∑ f0 : Fin 3, ∑ r0 : Fin 3,
+        ∑ J : Fin 4 → Fin 3, ∑ K : Fin 4 → Fin 3, F e0 g0 f0 r0 J K) =
+      (∑ J : Fin 4 → Fin 3, ∑ K : Fin 4 → Fin 3,
+        ∑ e0 : Fin 3, ∑ g0 : Fin 3, ∑ f0 : Fin 3, ∑ r0 : Fin 3, F e0 g0 f0 r0 J K) := by
+  classical
+  conv_lhs =>
+    enter [2]; intro e0; enter [2]; intro g0; enter [2]; intro f0; enter [2]; intro r0
+    rw [Finset.sum_comm]
+  conv_lhs =>
+    enter [2]; intro e0; enter [2]; intro g0; enter [2]; intro f0
+    rw [Finset.sum_comm]
+  conv_lhs =>
+    enter [2]; intro e0; enter [2]; intro g0
+    rw [Finset.sum_comm]
+  conv_lhs =>
+    enter [2]; intro e0
+    rw [Finset.sum_comm]
+  conv_lhs =>
+    rw [Finset.sum_comm]
+  conv_lhs =>
+    enter [2]; intro K; enter [2]; intro e0; enter [2]; intro g0; enter [2]; intro f0
+    rw [Finset.sum_comm]
+  conv_lhs =>
+    enter [2]; intro K; enter [2]; intro e0; enter [2]; intro g0
+    rw [Finset.sum_comm]
+  conv_lhs =>
+    enter [2]; intro K; enter [2]; intro e0
+    rw [Finset.sum_comm]
+  conv_lhs =>
+    enter [2]; intro K
+    rw [Finset.sum_comm]
+  conv_lhs =>
+    rw [Finset.sum_comm]
+
+private lemma sum5_reorder
+    (F : Fin 3 → Fin 3 → (Fin 4 → Fin 3) → Fin 3 → Fin 3 → ℝ) :
+    (∑ p : Fin 3, ∑ q : Fin 3, ∑ J : Fin 4 → Fin 3, ∑ A : Fin 3, ∑ J' : Fin 3,
+        F p q J A J') =
+      (∑ A : Fin 3, ∑ J' : Fin 3, ∑ J : Fin 4 → Fin 3,
+        ∑ p : Fin 3, ∑ q : Fin 3, F p q J A J') := by
+  classical
+  conv_lhs =>
+    enter [2]; intro p
+    rw [Finset.sum_comm]
+  conv_lhs =>
+    rw [Finset.sum_comm]
+  conv_lhs =>
+    enter [2]; intro J; enter [2]; intro p
+    rw [Finset.sum_comm]
+  conv_lhs =>
+    enter [2]; intro J
+    rw [Finset.sum_comm]
+  conv_lhs =>
+    enter [2]; intro J; enter [2]; intro A; enter [2]; intro p
+    rw [Finset.sum_comm]
+  conv_lhs =>
+    enter [2]; intro J; enter [2]; intro A
+    rw [Finset.sum_comm]
+  conv_lhs =>
+    rw [Finset.sum_comm]
+  conv_lhs =>
+    enter [2]; intro A
+    rw [Finset.sum_comm]
+
+private lemma sum_relabel_slot
+    (F : (Fin 4 → Fin 3) → Fin 3 → ℝ) (s : Fin 4) :
+    (∑ I0 : Fin 4 → Fin 3, ∑ p0 : Fin 3, F (fun a => if a = s then p0 else I0 a) (I0 s)) =
+      ∑ J : Fin 4 → Fin 3, ∑ A : Fin 3, F J A := by
+  classical
+  calc
+    (∑ I0 : Fin 4 → Fin 3, ∑ p0 : Fin 3, F (fun a => if a = s then p0 else I0 a) (I0 s))
+        = ∑ p : (Fin 4 → Fin 3) × Fin 3, F (fun a => if a = s then p.2 else p.1 a) (p.1 s) := by
+          rw [Fintype.sum_prod_type]
+    _ = ∑ p : (Fin 4 → Fin 3) × Fin 3, F p.1 p.2 := by
+          let e : ((Fin 4 → Fin 3) × Fin 3) ≃ ((Fin 4 → Fin 3) × Fin 3) := {
+            toFun := fun p : (Fin 4 → Fin 3) × Fin 3 =>
+              (fun a : Fin 4 => if a = s then p.2 else p.1 a, p.1 s)
+            invFun := fun p : (Fin 4 → Fin 3) × Fin 3 =>
+              (fun a : Fin 4 => if a = s then p.2 else p.1 a, p.1 s)
+            left_inv := by
+              intro p
+              rcases p with ⟨J, A⟩
+              apply Prod.ext
+              · funext a
+                by_cases h : a = s <;> simp [h]
+              · simp
+            right_inv := by
+              intro p
+              rcases p with ⟨J, A⟩
+              apply Prod.ext
+              · funext a
+                by_cases h : a = s <;> simp [h]
+              · simp
+          }
+          exact Fintype.sum_equiv e
+            (fun p => F (fun a => if a = s then p.2 else p.1 a) (p.1 s))
+            (fun p => F p.1 p.2)
+            (by intro p; rfl)
+    _ = ∑ J : Fin 4 → Fin 3, ∑ A : Fin 3, F J A := by
+          rw [Fintype.sum_prod_type]
+
+private lemma sum_comp_perm
+    (σ : Equiv.Perm (Fin 4)) (F : (Fin 4 → Fin 3) → ℝ) :
+    (∑ J : Fin 4 → Fin 3, F (fun p : Fin 4 => J (σ p))) = ∑ J : Fin 4 → Fin 3, F J := by
+  classical
+  let e : (Fin 4 → Fin 3) ≃ (Fin 4 → Fin 3) := {
+    toFun := fun J : Fin 4 → Fin 3 => fun p : Fin 4 => J (σ p)
+    invFun := fun J : Fin 4 → Fin 3 => fun p : Fin 4 => J (σ.symm p)
+    left_inv := by
+      intro J
+      funext p
+      simp
+    right_inv := by
+      intro J
+      funext p
+      simp
+  }
+  exact Fintype.sum_equiv e (fun J => F (fun p : Fin 4 => J (σ p))) (fun J => F J)
+    (by intro J; rfl)
+
+private lemma sum6_relabel
+    (F : Fin 3 → Fin 3 → Fin 3 → Fin 3 → Fin 3 → Fin 3 → ℝ) :
+    (∑ j0 : Fin 3, ∑ j1 : Fin 3, ∑ j2 : Fin 3, ∑ j3 : Fin 3,
+        ∑ E : Fin 3, ∑ F0 : Fin 3, F j0 j1 j2 j3 E F0) =
+      (∑ A : Fin 3, ∑ B : Fin 3, ∑ C : Fin 3, ∑ D : Fin 3,
+        ∑ E : Fin 3, ∑ F0 : Fin 3, F A E B F0 C D) := by
+  classical
+  conv_lhs =>
+    enter [2]; intro j0
+    rw [Finset.sum_comm]
+  conv_lhs =>
+    enter [2]; intro j0; enter [2]; intro j2; enter [2]; intro j1
+    rw [Finset.sum_comm]
+  conv_lhs =>
+    enter [2]; intro j0; enter [2]; intro j2
+    rw [Finset.sum_comm]
+  conv_lhs =>
+    enter [2]; intro j0; enter [2]; intro j2; enter [2]; intro E; enter [2]; intro j1
+    rw [Finset.sum_comm]
+  conv_lhs =>
+    enter [2]; intro j0; enter [2]; intro j2; enter [2]; intro E
+    rw [Finset.sum_comm]
+
+private lemma sum22_const_mul (H : Fin 3 → Fin 3 → ℝ) (c : ℝ) :
+    (∑ f0 : Fin 3, ∑ r0 : Fin 3, H f0 r0 * c) =
+      (∑ f0 : Fin 3, ∑ r0 : Fin 3, H f0 r0) * c := by
+  classical
+  calc
+    (∑ f0 : Fin 3, ∑ r0 : Fin 3, H f0 r0 * c)
+        = ∑ f0 : Fin 3, ∑ r0 : Fin 3, c * H f0 r0 := by
+          refine Finset.sum_congr rfl fun f0 _ => Finset.sum_congr rfl fun r0 _ => ?_
+          ring
+    _ = ∑ f0 : Fin 3, c * (∑ r0 : Fin 3, H f0 r0) := by
+          refine Finset.sum_congr rfl fun f0 _ => ?_
+          rw [← Finset.mul_sum]
+    _ = c * (∑ f0 : Fin 3, ∑ r0 : Fin 3, H f0 r0) := by
+          rw [← Finset.mul_sum]
+    _ = (∑ f0 : Fin 3, ∑ r0 : Fin 3, H f0 r0) * c := by
+          rw [mul_comm]
+
+private lemma sum22_mul (G : Fin 3 → Fin 3 → ℝ) (H : Fin 3 → Fin 3 → ℝ) :
+    (∑ e0 : Fin 3, ∑ g0 : Fin 3, ∑ f0 : Fin 3, ∑ r0 : Fin 3, G e0 g0 * H f0 r0) =
+      (∑ e0 : Fin 3, ∑ g0 : Fin 3, G e0 g0) *
+        (∑ f0 : Fin 3, ∑ r0 : Fin 3, H f0 r0) := by
+  classical
+  calc
+    (∑ e0 : Fin 3, ∑ g0 : Fin 3, ∑ f0 : Fin 3, ∑ r0 : Fin 3, G e0 g0 * H f0 r0)
+        = ∑ e0 : Fin 3, ∑ g0 : Fin 3, G e0 g0 * (∑ f0 : Fin 3, ∑ r0 : Fin 3, H f0 r0) := by
+          refine Finset.sum_congr rfl fun e0 _ => Finset.sum_congr rfl fun g0 _ => ?_
+          rw [Finset.mul_sum]
+          refine Finset.sum_congr rfl fun f0 _ => ?_
+          rw [Finset.mul_sum]
+    _ = (∑ e0 : Fin 3, ∑ g0 : Fin 3, G e0 g0) *
+          (∑ f0 : Fin 3, ∑ r0 : Fin 3, H f0 r0) := by
+          rw [Finset.sum_mul]
+          refine Finset.sum_congr rfl fun e0 _ => ?_
+          rw [Finset.sum_mul]
+
+private lemma sum6_relabel2
+    (F : Fin 3 → Fin 3 → Fin 3 → Fin 3 → Fin 3 → Fin 3 → ℝ) :
+    (∑ j0 : Fin 3, ∑ j1 : Fin 3, ∑ j2 : Fin 3, ∑ j3 : Fin 3,
+        ∑ E : Fin 3, ∑ F0 : Fin 3, F j0 j1 j2 j3 E F0) =
+      (∑ A : Fin 3, ∑ B : Fin 3, ∑ C : Fin 3, ∑ D : Fin 3,
+        ∑ E : Fin 3, ∑ F1 : Fin 3, F A E B F1 C D) := by
+  classical
+  conv_lhs =>
+    enter [2]; intro j0
+    rw [Finset.sum_comm]
+  conv_lhs =>
+    enter [2]; intro j0; enter [2]; intro j2; enter [2]; intro j1
+    rw [Finset.sum_comm]
+  conv_lhs =>
+    enter [2]; intro j0; enter [2]; intro j2
+    rw [Finset.sum_comm]
+  conv_lhs =>
+    enter [2]; intro j0; enter [2]; intro j2; enter [2]; intro E; enter [2]; intro j1
+    rw [Finset.sum_comm]
+  conv_lhs =>
+    enter [2]; intro j0; enter [2]; intro j2; enter [2]; intro E
+    rw [Finset.sum_comm]
+
+
+theorem uhlenbeckBTensorInFrame_eq_sum_toMatrix
+    (P gInv : Fin 3 → Fin 3 → ℝ)
+    (R Re : Fin 3 → Fin 3 → Fin 3 → Fin 3 → ℝ)
+    (hgInv : ∀ i j : Fin 3,
+      (∑ e : Fin 3, ∑ g : Fin 3, P i e * gInv e g * P j g) = kd i j)
+    (hRe : ∀ a b c d : Fin 3, Re a b c d =
+      ∑ J : Fin 4 → Fin 3,
+        (∏ p : Fin 4, P (J p) (slots4 a b c d p)) *
+          R (J 0) (J 1) (J 2) (J 3))
+    (a b c d : Fin 3) :
+    uhlenbeckB gInv Re a b c d =
+      ∑ A : Fin 3, ∑ B : Fin 3, ∑ C : Fin 3, ∑ D : Fin 3,
+        ∑ E : Fin 3, ∑ F : Fin 3,
+          P A a * P B b * P C c * P D d *
+            R A E B F * R C E D F := by
+  classical
+  unfold uhlenbeckB
+  let Rf : (Fin 4 → Fin 3) → ℝ := fun J => R (J 0) (J 1) (J 2) (J 3)
+  let X : (Fin 4 → Fin 3) → Fin 3 → Fin 3 → ℝ := fun J e0 f0 =>
+    Rf J * (∏ p : Fin 4, P (J p) (slots4 a e0 b f0 p))
+  let Y : (Fin 4 → Fin 3) → Fin 3 → Fin 3 → ℝ := fun K g0 r0 =>
+    Rf K * (∏ p : Fin 4, P (K p) (slots4 c g0 d r0 p))
+  have hX : ∀ e0 f0 : Fin 3,
+      Re a e0 b f0 = ∑ J : Fin 4 → Fin 3, X J e0 f0 := by
+    intro e0 f0
+    simpa [X, Rf, mul_comm] using hRe a e0 b f0
+  have hY : ∀ g0 r0 : Fin 3,
+      Re c g0 d r0 = ∑ K : Fin 4 → Fin 3, Y K g0 r0 := by
+    intro g0 r0
+    simpa [Y, Rf, mul_comm] using hRe c g0 d r0
+  rw [show (∑ e0 : Fin 3, ∑ g0 : Fin 3, ∑ f0 : Fin 3, ∑ r0 : Fin 3,
+        gInv e0 g0 * gInv f0 r0 *
+          Re a e0 b f0 *
+          Re c g0 d r0) =
+      (∑ e0 : Fin 3, ∑ g0 : Fin 3, ∑ f0 : Fin 3, ∑ r0 : Fin 3,
+        gInv e0 g0 * gInv f0 r0 *
+          (∑ J : Fin 4 → Fin 3, X J e0 f0) * (∑ K : Fin 4 → Fin 3, Y K g0 r0)) from by
+    refine Finset.sum_congr rfl fun e0 _ => Finset.sum_congr rfl fun g0 _ =>
+      Finset.sum_congr rfl fun f0 _ => Finset.sum_congr rfl fun r0 _ => ?_
+    rw [hX e0 f0, hY g0 r0]]
+  have hdist : (∑ e0 : Fin 3, ∑ g0 : Fin 3, ∑ f0 : Fin 3, ∑ r0 : Fin 3,
+        gInv e0 g0 * gInv f0 r0 *
+          (∑ J : Fin 4 → Fin 3, X J e0 f0) * (∑ K : Fin 4 → Fin 3, Y K g0 r0)) =
+      (∑ e0 : Fin 3, ∑ g0 : Fin 3, ∑ f0 : Fin 3, ∑ r0 : Fin 3,
+        ∑ J : Fin 4 → Fin 3, ∑ K : Fin 4 → Fin 3,
+          gInv e0 g0 * gInv f0 r0 * X J e0 f0 * Y K g0 r0) := by
+    refine Finset.sum_congr rfl fun e0 _ => Finset.sum_congr rfl fun g0 _ =>
+      Finset.sum_congr rfl fun f0 _ => Finset.sum_congr rfl fun r0 _ => ?_
+    conv_lhs =>
+      enter [1]
+      rw [Finset.mul_sum]
+    rw [Finset.sum_mul]
+    conv_lhs =>
+      enter [2]
+      intro J
+      rw [Finset.mul_sum]
+  rw [hdist]
+  rw [sum6_reorder (fun e0 g0 f0 r0 J K =>
+    gInv e0 g0 * gInv f0 r0 * X J e0 f0 * Y K g0 r0)]
+  have hXprod : ∀ (J : Fin 4 → Fin 3) (e0 f0 : Fin 3),
+      (∏ p : Fin 4, P (J p) (slots4 a e0 b f0 p)) =
+        P (J 0) a * P (J 1) e0 * P (J 2) b * P (J 3) f0 := by
+    intro J e0 f0
+    simp [Fin.prod_univ_four, slots4]
+  have hYprod : ∀ (K : Fin 4 → Fin 3) (g0 r0 : Fin 3),
+      (∏ p : Fin 4, P (K p) (slots4 c g0 d r0 p)) =
+        P (K 0) c * P (K 1) g0 * P (K 2) d * P (K 3) r0 := by
+    intro K g0 r0
+    simp [Fin.prod_univ_four, slots4]
+  have hcontr : (∑ J : Fin 4 → Fin 3, ∑ K : Fin 4 → Fin 3,
+        ∑ e0 : Fin 3, ∑ g0 : Fin 3, ∑ f0 : Fin 3, ∑ r0 : Fin 3,
+          gInv e0 g0 * gInv f0 r0 * X J e0 f0 * Y K g0 r0) =
+      (∑ J : Fin 4 → Fin 3, ∑ K : Fin 4 → Fin 3,
+        kd (J 1) (K 1) * kd (J 3) (K 3) *
+          Rf J *
+          Rf K *
+          P (J 0) a * P (J 2) b * P (K 0) c * P (K 2) d) := by
+    refine Finset.sum_congr rfl fun J _ => Finset.sum_congr rfl fun K _ => ?_
+    let A : ℝ := Rf J * P (J 0) a * P (J 2) b
+    let B : ℝ := Rf K * P (K 0) c * P (K 2) d
+    calc
+      (∑ e0 : Fin 3, ∑ g0 : Fin 3, ∑ f0 : Fin 3, ∑ r0 : Fin 3,
+          gInv e0 g0 * gInv f0 r0 * X J e0 f0 * Y K g0 r0)
+          = ∑ e0 : Fin 3, ∑ g0 : Fin 3, ∑ f0 : Fin 3, ∑ r0 : Fin 3,
+              (gInv e0 g0 * P (J 1) e0 * P (K 1) g0) *
+                (gInv f0 r0 * P (J 3) f0 * P (K 3) r0) * A * B := by
+            simp only [X, Y, A, B]
+            refine Finset.sum_congr rfl fun e0 _ => Finset.sum_congr rfl fun g0 _ =>
+              Finset.sum_congr rfl fun f0 _ => Finset.sum_congr rfl fun r0 _ => ?_
+            rw [hXprod J e0 f0, hYprod K g0 r0]
+            ring
+      _ = (∑ e0 : Fin 3, ∑ g0 : Fin 3, gInv e0 g0 * P (J 1) e0 * P (K 1) g0) *
+            (∑ f0 : Fin 3, ∑ r0 : Fin 3, gInv f0 r0 * P (J 3) f0 * P (K 3) r0) * A * B := by
+            have hsum : (∑ e0 : Fin 3, ∑ g0 : Fin 3, ∑ f0 : Fin 3, ∑ r0 : Fin 3,
+                (gInv e0 g0 * P (J 1) e0 * P (K 1) g0) *
+                  (gInv f0 r0 * P (J 3) f0 * P (K 3) r0) * A * B) =
+                (∑ e0 : Fin 3, ∑ g0 : Fin 3, ∑ f0 : Fin 3, ∑ r0 : Fin 3,
+                  (gInv e0 g0 * P (J 1) e0 * P (K 1) g0) *
+                    (gInv f0 r0 * P (J 3) f0 * P (K 3) r0 * A * B)) := by
+              refine Finset.sum_congr rfl fun e0 _ => Finset.sum_congr rfl fun g0 _ =>
+                Finset.sum_congr rfl fun f0 _ => Finset.sum_congr rfl fun r0 _ => ?_
+              ring
+            rw [hsum]
+            rw [sum22_mul (fun e0 g0 => gInv e0 g0 * P (J 1) e0 * P (K 1) g0)
+              (fun f0 r0 => gInv f0 r0 * P (J 3) f0 * P (K 3) r0 * A * B)]
+            have hsum2 : (∑ f0 : Fin 3, ∑ r0 : Fin 3,
+                gInv f0 r0 * P (J 3) f0 * P (K 3) r0 * A * B) =
+                (∑ f0 : Fin 3, ∑ r0 : Fin 3,
+                  gInv f0 r0 * P (J 3) f0 * P (K 3) r0 * (A * B)) := by
+              refine Finset.sum_congr rfl fun f0 _ => Finset.sum_congr rfl fun r0 _ => ?_
+              ring
+            rw [hsum2]
+            rw [sum22_const_mul (fun f0 r0 => gInv f0 r0 * P (J 3) f0 * P (K 3) r0) (A * B)]
+            ring
+      _ = kd (J 1) (K 1) * kd (J 3) (K 3) * A * B := by
+            have h1 : (∑ e0 : Fin 3, ∑ g0 : Fin 3,
+                gInv e0 g0 * P (J 1) e0 * P (K 1) g0) = kd (J 1) (K 1) := by
+              simpa [mul_comm, mul_left_comm, mul_assoc] using
+                (sum_ginvP_eq_kd P gInv hgInv (J 1) (K 1))
+            have h2 : (∑ f0 : Fin 3, ∑ r0 : Fin 3,
+                gInv f0 r0 * P (J 3) f0 * P (K 3) r0) = kd (J 3) (K 3) := by
+              simpa [mul_comm, mul_left_comm, mul_assoc] using
+                (sum_ginvP_eq_kd P gInv hgInv (J 3) (K 3))
+            rw [h1, h2]
+    simp only [A, B]
+    ring
+  rw [hcontr]
+  have hvec2 : ∀ (w x y z : Fin 3),
+      Rf (slots4 w x y z) = R w x y z := fun _ _ _ _ => rfl
+  have hvecJ : ∀ J : Fin 4 → Fin 3, Rf J = R (J 0) (J 1) (J 2) (J 3) :=
+    fun _ => rfl
+  have hcollK : ∀ J : Fin 4 → Fin 3,
+      (∑ K : Fin 4 → Fin 3,
+        kd (J 1) (K 1) * kd (J 3) (K 3) *
+          Rf K * P (K 0) c * P (K 2) d) =
+        ∑ E : Fin 3, ∑ F0 : Fin 3,
+          R E (J 1) F0 (J 3) *
+            P E c * P F0 d := by
+    intro J
+    have h := sum4_fix_two (J := J) (F := fun K : Fin 4 → Fin 3 =>
+      Rf K * P (K 0) c * P (K 2) d)
+    calc
+      (∑ K : Fin 4 → Fin 3,
+        kd (J 1) (K 1) * kd (J 3) (K 3) *
+          Rf K * P (K 0) c * P (K 2) d)
+          = ∑ K : Fin 4 → Fin 3,
+              (Rf K * P (K 0) c * P (K 2) d) *
+                kd (J 1) (K 1) * kd (J 3) (K 3) := by
+            refine Finset.sum_congr rfl fun K _ => ?_
+            ring
+      _ = ∑ E : Fin 3, ∑ F0 : Fin 3,
+            (Rf (slots4 E (J 1) F0 (J 3)) *
+              P (slots4 E (J 1) F0 (J 3) 0) c * P (slots4 E (J 1) F0 (J 3) 2) d) := h
+      _ = ∑ E : Fin 3, ∑ F0 : Fin 3,
+            Rf (slots4 E (J 1) F0 (J 3)) *
+              P E c * P F0 d := by
+            refine Finset.sum_congr rfl fun E _ => Finset.sum_congr rfl fun F0 _ => ?_
+            simp only [slots4, Fin.isValue, Fin.reduceEq, reduceIte]
+      _ = ∑ E : Fin 3, ∑ F0 : Fin 3,
+            R E (J 1) F0 (J 3) *
+              P E c * P F0 d := by
+            refine Finset.sum_congr rfl fun E _ => Finset.sum_congr rfl fun F0 _ => ?_
+            rw [hvec2 E (J 1) F0 (J 3)]
+  have hcoll : (∑ J : Fin 4 → Fin 3, ∑ K : Fin 4 → Fin 3,
+        kd (J 1) (K 1) * kd (J 3) (K 3) *
+          Rf J *
+          Rf K *
+          P (J 0) a * P (J 2) b * P (K 0) c * P (K 2) d) =
+      (∑ J : Fin 4 → Fin 3,
+        Rf J *
+          P (J 0) a * P (J 2) b *
+          (∑ E : Fin 3, ∑ F0 : Fin 3,
+            R E (J 1) F0 (J 3) *
+            P E c * P F0 d)) := by
+    refine Finset.sum_congr rfl fun J _ => ?_
+    calc
+      (∑ K : Fin 4 → Fin 3,
+        kd (J 1) (K 1) * kd (J 3) (K 3) *
+          Rf J *
+          Rf K *
+          P (J 0) a * P (J 2) b * P (K 0) c * P (K 2) d)
+          = ∑ K : Fin 4 → Fin 3,
+              (Rf J * P (J 0) a * P (J 2) b) *
+                (kd (J 1) (K 1) * kd (J 3) (K 3) *
+                  Rf K * P (K 0) c * P (K 2) d) := by
+            refine Finset.sum_congr rfl fun K _ => ?_
+            ring
+      _ = (Rf J * P (J 0) a * P (J 2) b) *
+            (∑ K : Fin 4 → Fin 3,
+              kd (J 1) (K 1) * kd (J 3) (K 3) *
+                Rf K * P (K 0) c * P (K 2) d) := by
+            rw [Finset.mul_sum]
+      _ = Rf J * P (J 0) a * P (J 2) b *
+            (∑ E : Fin 3, ∑ F0 : Fin 3,
+              R E (J 1) F0 (J 3) *
+              P E c * P F0 d) := by
+            rw [hcollK J]
+      _ = Rf J *
+            P (J 0) a * P (J 2) b *
+            (∑ E : Fin 3, ∑ F0 : Fin 3,
+              R E (J 1) F0 (J 3) *
+              P E c * P F0 d) := by
+            rw [hvecJ J]
+  rw [hcoll]
+  have hc : (∑ J : Fin 4 → Fin 3,
+        Rf J *
+          P (J 0) a * P (J 2) b *
+          (∑ E : Fin 3, ∑ F0 : Fin 3,
+            R E (J 1) F0 (J 3) *
+            P E c * P F0 d)) =
+      (∑ A : Fin 3, ∑ B : Fin 3, ∑ C : Fin 3, ∑ D : Fin 3,
+        ∑ E : Fin 3, ∑ F : Fin 3,
+          P A a * P B b * P C c * P D d *
+            R A E B F *
+            R C E D F) := by
+    rw [sum_fin_four_fun (fun J : Fin 4 → Fin 3 =>
+      Rf J *
+        P (J 0) a * P (J 2) b *
+        (∑ E : Fin 3, ∑ F0 : Fin 3,
+          R E (J 1) F0 (J 3) * P E c * P F0 d))]
+    calc
+      (∑ j0 : Fin 3, ∑ j1 : Fin 3, ∑ j2 : Fin 3, ∑ j3 : Fin 3,
+          R j0 j1 j2 j3 *
+          P (slots4 j0 j1 j2 j3 0) a * P (slots4 j0 j1 j2 j3 2) b *
+          (∑ E : Fin 3, ∑ F0 : Fin 3,
+            R E (slots4 j0 j1 j2 j3 1) F0 (slots4 j0 j1 j2 j3 3) * P E c * P F0 d))
+          = ∑ j0 : Fin 3, ∑ j1 : Fin 3, ∑ j2 : Fin 3, ∑ j3 : Fin 3,
+              R j0 j1 j2 j3 *
+                P j0 a * P j2 b *
+                (∑ E : Fin 3, ∑ F0 : Fin 3,
+                  R E j1 F0 j3 * P E c * P F0 d) := by
+            simp only [slots4, Fin.isValue, Fin.reduceEq, reduceIte]
+      _ = ∑ j0 : Fin 3, ∑ j1 : Fin 3, ∑ j2 : Fin 3, ∑ j3 : Fin 3,
+            ∑ E : Fin 3, ∑ F0 : Fin 3,
+              R j0 j1 j2 j3 *
+                P j0 a * P j2 b *
+                R E j1 F0 j3 * P E c * P F0 d := by
+            refine Finset.sum_congr rfl fun j0 _ => Finset.sum_congr rfl fun j1 _ =>
+              Finset.sum_congr rfl fun j2 _ => Finset.sum_congr rfl fun j3 _ => ?_
+            simp only [Finset.mul_sum]
+            refine Finset.sum_congr rfl fun E _ => Finset.sum_congr rfl fun F0 _ => ?_
+            ring
+      _ = ∑ j0 : Fin 3, ∑ j2 : Fin 3, ∑ E : Fin 3, ∑ F0 : Fin 3,
+            ∑ j1 : Fin 3, ∑ j3 : Fin 3,
+              R j0 j1 j2 j3 *
+                P j0 a * P j2 b *
+                R E j1 F0 j3 * P E c * P F0 d := by
+            rw [sum6_relabel2 (fun j0 j1 j2 j3 E F0 =>
+              R j0 j1 j2 j3 *
+                P j0 a * P j2 b *
+                R E j1 F0 j3 * P E c * P F0 d)]
+      _ = ∑ A : Fin 3, ∑ B : Fin 3, ∑ C : Fin 3, ∑ D : Fin 3,
+            ∑ E : Fin 3, ∑ F : Fin 3,
+              P A a * P B b * P C c * P D d *
+                R A E B F *
+                R C E D F := by
+            refine Finset.sum_congr rfl fun A _ => Finset.sum_congr rfl fun B _ =>
+              Finset.sum_congr rfl fun C _ => Finset.sum_congr rfl fun D _ =>
+                Finset.sum_congr rfl fun E _ => Finset.sum_congr rfl fun F _ => ?_
+            ring
+  rw [hc]
+
+
+
+end DifferentialGeometry.PDE.RicciFlow

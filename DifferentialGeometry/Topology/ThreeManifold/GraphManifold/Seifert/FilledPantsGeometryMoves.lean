@@ -51,7 +51,7 @@ theorem pullbackMetric_trans_iso {γ δ : ModelCoordinates ≃ₘ⟮𝓡 3, 𝓡
     Diffeomorph.pullbackMetric g (γ.trans δ) = g := by
   rw [← Diffeomorph.pullbackMetric_trans, hδ, hγ]
 
-theorem FoldRel.symm {y y' : ModelCoordinates} (h : FoldRel g N F y y') : FoldRel g N F y' y := by
+protected theorem FoldRel.symm {y y' : ModelCoordinates} (h : FoldRel g N F y y') : FoldRel g N F y' y := by
   obtain ⟨γ, hγ, hyy, U, hyU, hUN, hmaps, hF⟩ := h
   refine ⟨γ.symm, pullbackMetric_symm_iso hγ, by rw [← hyy, γ.symm_apply_apply],
     ⟨γ '' U, γ.toHomeomorph.isOpenMap _ U.isOpen⟩, ⟨y, hyU, hyy⟩, ?_, ?_, ?_⟩
@@ -64,7 +64,7 @@ theorem FoldRel.symm {y y' : ModelCoordinates} (h : FoldRel g N F y y') : FoldRe
     rw [γ.symm_apply_apply]
     exact (hF z hz).symm
 
-theorem FoldRel.trans {y y' y'' : ModelCoordinates} (h : FoldRel g N F y y')
+protected theorem FoldRel.trans {y y' y'' : ModelCoordinates} (h : FoldRel g N F y y')
     (h' : FoldRel g N F y' y'') : FoldRel g N F y y'' := by
   obtain ⟨γ, hγ, hyy, U, hyU, hUN, hmaps, hF⟩ := h
   obtain ⟨δ, hδ, hyy', V, hyV, hVN, hmaps', hF'⟩ := h'

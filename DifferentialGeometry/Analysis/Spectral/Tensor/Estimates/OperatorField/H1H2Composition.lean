@@ -17,6 +17,24 @@ open DifferentialGeometry.Geometry.Curvature
 
 namespace DifferentialGeometry.Analysis.Spectral
 
+open private rsFiberFun fiber_rs_cont fiber_rs_nonneg fiber_rs_lp2
+  rsFiber_slotExtend rsFiber3_le_6 rs_l6_l3_l2
+  from DifferentialGeometry.Analysis.Sobolev.OperatorField.Composition
+
+local notation "general_rsFiberFun" => rsFiberFun
+
+local notation "general_fiber_rs_cont" => fiber_rs_cont
+
+local notation "general_fiber_rs_nonneg" => fiber_rs_nonneg
+
+local notation "general_fiber_rs_lp2" => fiber_rs_lp2
+
+local notation "general_rsFiber_slotExtend" => rsFiber_slotExtend
+
+local notation "general_rsFiber3_le_6" => rsFiber3_le_6
+
+local notation "general_rs_l6_l3_l2" => rs_l6_l3_l2
+
 open scoped ContDiff _root_.Manifold _root_.Topology BigOperators ENNReal
 open MeasureTheory
 open DifferentialGeometry.Tensor0SBundle
@@ -43,24 +61,26 @@ private noncomputable def rsFiberFun
   Real.sqrt
     (riemannianFiberNormSq (I := I) (M := M) g r s x (S.toSection x))
 
+omit [NeZero (Module.finrank ℝ E)] [CompactSpace M] [I.Boundaryless]
+  [BoundarylessManifold I M] [T2Space M] [SigmaCompactSpace M] in
+private theorem rsFiberFun_eq_general
+    (g : SmoothRiemannianMetric I M) (r s : ℕ)
+    (S : SmoothCcTensor g r s) :
+    rsFiberFun g r s S = general_rsFiberFun g r s S := rfl
+
 omit [NeZero (Module.finrank ℝ E)] [CompactSpace M] [I.Boundaryless] [BoundarylessManifold I M]
   [T2Space M] [SigmaCompactSpace M] in
 private theorem fiber_rs_cont
     (g : SmoothRiemannianMetric I M) (r s : ℕ)
-    (S : SmoothCcTensor g r s) : Continuous (rsFiberFun g r s S) := by
-  apply Real.continuous_sqrt.comp
-  have h := SmoothCcTensor.continuous_inner_self (I := I) (M := M) S
-  refine h.congr (fun x => ?_)
-  rw [riemannianFiberNormSq_eq_tensorInnerPointwise
-    (I := I) (M := M) g r s x (S.toSection x),
-    ← SmoothCcTensor.toFun_apply (I := I) (M := M) S x]
+    (S : SmoothCcTensor g r s) : Continuous (rsFiberFun g r s S) :=
+  general_fiber_rs_cont g r s S
 
 omit [NeZero (Module.finrank ℝ E)] [CompactSpace M] [I.Boundaryless] [BoundarylessManifold I M]
   [T2Space M] [SigmaCompactSpace M] in
 private theorem fiber_rs_nonneg
     (g : SmoothRiemannianMetric I M) (r s : ℕ)
     (S : SmoothCcTensor g r s) (x : M) : 0 ≤ rsFiberFun g r s S x :=
-  Real.sqrt_nonneg _
+  general_fiber_rs_nonneg g r s S x
 
 omit [NeZero (Module.finrank ℝ E)] [CompactSpace M] [I.Boundaryless]
   [BoundarylessManifold I M] in
@@ -68,29 +88,8 @@ private theorem fiber_rs_lp2
     (g : SmoothRiemannianMetric I M) (r s : ℕ)
     (S : SmoothCcTensor g r s) :
     lpNorm (rsFiberFun g r s S) 2
-        (riemannianVolumeMeasure (I := I) (M := M) g) = ‖S‖ := by
-  let μ := riemannianVolumeMeasure (I := I) (M := M) g
-  have hcont := fiber_rs_cont (I := I) (M := M) g r s S
-  have hmeas : AEStronglyMeasurable (rsFiberFun g r s S) μ :=
-    hcont.aestronglyMeasurable
-  rw [lpNorm_eq_integral_norm_rpow_toReal (by norm_num) (by norm_num) hmeas]
-  have hpoint : ∀ x : M,
-      ‖rsFiberFun g r s S x‖ ^ ((2 : ENNReal).toReal) =
-        riemannianFiberNormSq (I := I) (M := M) g r s x
-          (S.toSection x) := by
-    intro x
-    rw [show ((2 : ENNReal).toReal) = (2 : ℝ) by norm_num,
-      Real.norm_eq_abs, abs_of_nonneg (fiber_rs_nonneg g r s S x)]
-    change (Real.sqrt (riemannianFiberNormSq (I := I) (M := M) g r s x
-      (S.toSection x))) ^ (2 : ℝ) = _
-    rw [Real.rpow_two, Real.sq_sqrt
-      (riemannianFiberNormSq_nonneg (I := I) (M := M) g r s x _)]
-  simp_rw [hpoint]
-  rw [show ((2 : ENNReal).toReal)⁻¹ = (1 / 2 : ℝ) by norm_num,
-    ← Real.sqrt_eq_rpow]
-  rw [← tensorL2Norm_sq_toFun_eq_integral_riemannianFiberNormSq_rs (I := I) (M := M) g r s S,
-    Real.sqrt_sq (tensorL2Norm_nonneg (I := I) (M := M) g r s S.toFun),
-    ← SmoothCcTensor.norm_def (I := I) (M := M) S]
+        (riemannianVolumeMeasure (I := I) (M := M) g) = ‖S‖ :=
+  general_fiber_rs_lp2 g r s S
 
 omit [I.Boundaryless] [BoundarylessManifold I M] in
 private theorem rsFiber_slotExtend
@@ -101,23 +100,8 @@ private theorem rsFiber_slotExtend
         (riemannianVolumeMeasure (I := I) (M := M) g) =
       Real.sqrt (Module.finrank ℝ E) *
         lpNorm (rsFiberFun g r s S) q
-          (riemannianVolumeMeasure (I := I) (M := M) g) := by
-  let k : ℝ := Real.sqrt (Module.finrank ℝ E)
-  have hfun :
-      rsFiberFun g (r + 1) (s + 1)
-          (slotExtend (I := I) (M := M) g r s S) =
-        k • rsFiberFun g r s S := by
-    funext x
-    change Real.sqrt
-        (riemannianFiberNormSq (I := I) (M := M) g (r + 1) (s + 1) x
-          ((slotExtend (I := I) (M := M) g r s S).toSection x)) =
-      k * Real.sqrt
-        (riemannianFiberNormSq (I := I) (M := M) g r s x
-          (S.toSection x))
-    rw [riemannianFiberNormSq_slotExtend_eq (I := I) (M := M) g r s S x,
-      Real.sqrt_mul (Nat.cast_nonneg (Module.finrank ℝ E))]
-  rw [hfun, lpNorm_const_smul]
-  simp [k]
+          (riemannianVolumeMeasure (I := I) (M := M) g) :=
+  general_rsFiber_slotExtend g r s S q
 
 omit [NeZero (Module.finrank ℝ E)] [I.Boundaryless] [BoundarylessManifold I M] in
 private theorem rsFiber3_le_6
@@ -126,33 +110,8 @@ private theorem rsFiber3_le_6
       lpNorm (rsFiberFun g r s S) 3
           (riemannianVolumeMeasure (I := I) (M := M) g) ≤
         C * lpNorm (rsFiberFun g r s S) 6
-          (riemannianVolumeMeasure (I := I) (M := M) g) := by
-  let μ := riemannianVolumeMeasure (I := I) (M := M) g
-  let : IsFiniteMeasure μ := by
-    dsimp [μ]
-    exact riemannianVolumeMeasure_isFiniteMeasure_of_compactSpace
-      (I := I) (M := M) g
-  let V : ℝ := (μ Set.univ ^ (1 / 6 : ℝ)).toReal
-  refine ⟨V, ENNReal.toReal_nonneg, ?_⟩
-  intro S
-  have hcont := fiber_rs_cont (I := I) (M := M) g r s S
-  have hmem : MemLp (rsFiberFun g r s S) 6 μ :=
-    hcont.memLp_of_hasCompactSupport (HasCompactSupport.of_compactSpace _)
-  have hcmp := eLpNorm_le_eLpNorm_mul_rpow_measure_univ
-    (μ := μ) (f := rsFiberFun g r s S) (p := (3 : ℝ≥0∞)) (q := 6)
-    (by norm_num) hcont.aestronglyMeasurable
-  have hpow : μ Set.univ ^
-      (1 / (3 : ℝ≥0∞).toReal - 1 / (6 : ℝ≥0∞).toReal) ≠ ⊤ :=
-    ENNReal.rpow_ne_top_of_nonneg (by norm_num) (measure_ne_top μ Set.univ)
-  have htop : eLpNorm (rsFiberFun g r s S) 6 μ * μ Set.univ ^
-      (1 / (3 : ℝ≥0∞).toReal - 1 / (6 : ℝ≥0∞).toReal) ≠ ⊤ :=
-    ENNReal.mul_ne_top hmem.eLpNorm_ne_top hpow
-  have hreal := ENNReal.toReal_mono htop hcmp
-  rw [toReal_eLpNorm, ENNReal.toReal_mul,
-    toReal_eLpNorm,
-    show 1 / (3 : ℝ≥0∞).toReal - 1 / (6 : ℝ≥0∞).toReal =
-      (1 / 6 : ℝ) by norm_num] at hreal
-  simpa only [V, mul_comm] using hreal
+          (riemannianVolumeMeasure (I := I) (M := M) g) :=
+  general_rsFiber3_le_6 g r s
 
 omit [NeZero (Module.finrank ℝ E)] [I.Boundaryless] [BoundarylessManifold I M] in
 private theorem rs_l6_l3_l2
@@ -162,65 +121,8 @@ private theorem rs_l6_l3_l2
       lpNorm (rsFiberFun g r c Φ) 6
           (riemannianVolumeMeasure (I := I) (M := M) g) *
         lpNorm (rsFiberFun g p r W) 3
-          (riemannianVolumeMeasure (I := I) (M := M) g) := by
-  let μ := riemannianVolumeMeasure (I := I) (M := M) g
-  let : IsFiniteMeasure μ := by
-    dsimp [μ]
-    exact riemannianVolumeMeasure_isFiniteMeasure_of_compactSpace
-      (I := I) (M := M) g
-  let Y : SmoothCcTensor g p c := ccOperatorFieldComp (I := I) (M := M) g p r c Φ W
-  have hΦc := fiber_rs_cont (I := I) (M := M) g r c Φ
-  have hWc := fiber_rs_cont (I := I) (M := M) g p r W
-  have hYc := fiber_rs_cont (I := I) (M := M) g p c Y
-  have hΦmem : MemLp (rsFiberFun g r c Φ) 6 μ :=
-    hΦc.memLp_of_hasCompactSupport (HasCompactSupport.of_compactSpace _)
-  have hWmem : MemLp (rsFiberFun g p r W) 3 μ :=
-    hWc.memLp_of_hasCompactSupport (HasCompactSupport.of_compactSpace _)
-  have hYmem : MemLp (rsFiberFun g p c Y) 2 μ :=
-    hYc.memLp_of_hasCompactSupport (HasCompactSupport.of_compactSpace _)
-  have : ENNReal.HolderTriple (6 : ENNReal) 3 2 := by
-    exact ENNReal.HolderTriple.of_toReal (by
-      rw [Real.holderTriple_iff]
-      norm_num)
-  have hpt : ∀ x : M,
-      rsFiberFun g p c Y x ≤
-        rsFiberFun g r c Φ x * rsFiberFun g p r W x := by
-    intro x
-    dsimp [rsFiberFun, Y]
-    have h := riemannianFiberNormSq_compRS_le_mul
-      (I := I) (M := M) g p r c x (Φ.toSection x) (W.toSection x)
-    refine (Real.sqrt_le_sqrt h).trans_eq ?_
-    rw [Real.sqrt_mul
-      (riemannianFiberNormSq_nonneg (I := I) (M := M) g r c x _)]
-  have hmono :
-      eLpNorm (rsFiberFun g p c Y) 2 μ ≤
-        eLpNorm (fun x => rsFiberFun g r c Φ x * rsFiberFun g p r W x) 2 μ := by
-    apply eLpNorm_mono hYmem.aestronglyMeasurable
-    intro x
-    rw [Real.norm_eq_abs, abs_of_nonneg (fiber_rs_nonneg g p c Y x),
-      Real.norm_eq_abs, abs_of_nonneg
-        (mul_nonneg (fiber_rs_nonneg g r c Φ x)
-          (fiber_rs_nonneg g p r W x))]
-    exact hpt x
-  have hholder :
-      eLpNorm (fun x => rsFiberFun g r c Φ x * rsFiberFun g p r W x) 2 μ ≤
-        eLpNorm (rsFiberFun g r c Φ) 6 μ *
-          eLpNorm (rsFiberFun g p r W) 3 μ := by
-    simpa only [smul_eq_mul, Pi.mul_def] using
-      (eLpNorm_smul_le_mul_eLpNorm
-        (p := (6 : ENNReal)) (q := 3) (r := 2) (μ := μ)
-        hΦc.aestronglyMeasurable hWc.aestronglyMeasurable)
-  have hENN := hmono.trans hholder
-  have hfinite :
-      eLpNorm (rsFiberFun g r c Φ) 6 μ *
-          eLpNorm (rsFiberFun g p r W) 3 μ ≠ ⊤ :=
-    ENNReal.mul_ne_top hΦmem.eLpNorm_ne_top hWmem.eLpNorm_ne_top
-  have hreal := ENNReal.toReal_mono hfinite hENN
-  rw [toReal_eLpNorm,
-    ENNReal.toReal_mul, toReal_eLpNorm,
-    toReal_eLpNorm] at hreal
-  rw [← fiber_rs_lp2 (I := I) (M := M) g p c Y]
-  exact hreal
+          (riemannianVolumeMeasure (I := I) (M := M) g) :=
+  general_rs_l6_l3_l2 g p r c Φ W
 
 theorem operator_field_composition_h1_bound_of_embedding_bounds
     (g : SmoothRiemannianMetric I M) (p r c : ℕ)

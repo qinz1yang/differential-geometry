@@ -7,6 +7,7 @@ import Mathlib.MeasureTheory.Function.UniformIntegrable
 import Mathlib.MeasureTheory.Measure.Lebesgue.Complex
 import DifferentialGeometry.Geometry.Metric.NeckBandLengthNK
 import DifferentialGeometry.Geometry.MinimalSurface.Plateau.DiskDifferential
+import DifferentialGeometry.Geometry.Metric.ChainDistance
 
 set_option autoImplicit false
 noncomputable section
@@ -25,8 +26,7 @@ def diskSegLength (g : SmoothRiemannianMetric 𝓘(ℝ, E) M) (q : C(closedDisk,
 
 def diskEDist (g : SmoothRiemannianMetric 𝓘(ℝ, E) M) (q : C(closedDisk, M))
     (z w : ℂ) : ℝ≥0∞ :=
-  ⨅ (n : ℕ) (c : ℕ → ℂ) (_ : c 0 = z ∧ c n = w ∧ ∀ i ≤ n, c i ∈ Metric.ball (0 : ℂ) 1),
-    ∑ i ∈ Finset.range n, diskSegLength g q (c i) (c (i + 1))
+  DifferentialGeometry.Geometry.chainEDist (Metric.ball (0 : ℂ) 1) (diskSegLength g q) z w
 
 omit [FiniteDimensional ℝ E] [IsManifold 𝓘(ℝ, E) ∞ M] in
 theorem diskSegCurve_contMDiffOn {q : C(closedDisk, M)} (hq : DiskSmoothInterior (E := E) q)
@@ -138,7 +138,10 @@ theorem ofReal_le_diskEDist (g : SmoothRiemannianMetric 𝓘(ℝ, E) M) {q : C(c
     (h0 : diskExtension q z₀ ∈ Nset) (h0' : |Z (diskExtension q z₀)| < 20)
     (hw' : ¬ (diskExtension q w ∈ Nset ∧ |Z (diskExtension q w)| < 20)) :
     ENNReal.ofReal ((20 - |Z (diskExtension q z₀)|) / 2) ≤ diskEDist g q z₀ w := by
-  unfold diskEDist
+  change ENNReal.ofReal ((20 - |Z (diskExtension q z₀)|) / 2) ≤
+    DifferentialGeometry.Geometry.chainEDist (Metric.ball (0 : ℂ) 1)
+      (diskSegLength g q) z₀ w
+  rw [DifferentialGeometry.Geometry.chainEDist_eq_iInf]
   refine le_iInf fun n => le_iInf fun c => le_iInf fun hc => ?_
   have := chain_exit g hq hN hZ hcl hdz hc.2.2 (by rw [hc.1]; exact h0)
     (by rw [hc.1]; exact h0') (by rw [hc.2.1]; exact hw')

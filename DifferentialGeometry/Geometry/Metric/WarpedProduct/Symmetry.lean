@@ -47,7 +47,7 @@ variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimension
   {H : Type*} [TopologicalSpace H] {I : ModelWithCorners ℝ E H}
   {M : Type*} [TopologicalSpace M] [ChartedSpace H M] [IsManifold I ∞ M] [T2Space M]
 
-theorem SmoothRiemannianMetric.inner_eq_sliceFst_add_vertical_of_translation_reflection
+private theorem inner_eq_sliceFst_add_vertical_core
     (G : SmoothRiemannianMetric (I.prod 𝓘(ℝ, ℝ)) (M × ℝ))
     (htranslate : ∀ (x : M) (r c : ℝ) (v w : E × ℝ),
       G.inner (x, r + c) v w = G.inner (x, r) v w)
@@ -85,11 +85,32 @@ theorem SmoothRiemannianMetric.eq_warpedProduct_of_translation_reflection
   apply SmoothRiemannianMetric.ext_inner
   rintro ⟨x, r⟩ v w
   change E × ℝ at v w
-  erw [G.inner_eq_sliceFst_add_vertical_of_translation_reflection htranslate hreflect,
+  erw [inner_eq_sliceFst_add_vertical_core G htranslate hreflect,
     SmoothRiemannianMetric.warpedProduct_inner,
     Real.sq_sqrt (G.vertical_inner_pos x 0).le]
   change _ = _ + _ * (w.2 * v.2)
   ring
+
+theorem SmoothRiemannianMetric.inner_eq_sliceFst_add_vertical_of_translation_reflection
+    (G : SmoothRiemannianMetric (I.prod 𝓘(ℝ, ℝ)) (M × ℝ))
+    (htranslate : ∀ (x : M) (r c : ℝ) (v w : E × ℝ),
+      G.inner (x, r + c) v w = G.inner (x, r) v w)
+    (hreflect : ∀ (x : M) (r : ℝ) (v w : E × ℝ),
+      G.inner (x, -r) (v.1, -v.2) (w.1, -w.2) = G.inner (x, r) v w)
+    (x : M) (r : ℝ) (v w : E × ℝ) :
+    G.inner (x, r) v w = (G.sliceFst 0).inner x v.1 w.1 +
+      v.2 * w.2 * G.inner (x, 0) (0, 1) (0, 1) := by
+  have h := congrArg (fun g : SmoothRiemannianMetric (I.prod 𝓘(ℝ, ℝ)) (M × ℝ) =>
+    g.inner (x, r) v w)
+    (G.eq_warpedProduct_of_translation_reflection htranslate hreflect)
+  erw [SmoothRiemannianMetric.warpedProduct_inner,
+    Real.sq_sqrt (G.vertical_inner_pos x 0).le] at h
+  change G.inner (x, r) v w =
+    (G.sliceFst 0).inner x v.1 w.1 +
+      G.inner (x, 0) (0, 1) (0, 1) * (w.2 * v.2) at h
+  rw [show G.inner (x, 0) (0, 1) (0, 1) * (w.2 * v.2) =
+      v.2 * w.2 * G.inner (x, 0) (0, 1) (0, 1) by ring] at h
+  exact h
 
 end DifferentialGeometry
 

@@ -14,7 +14,7 @@ noncomputable section
 open MeasureTheory
 open DifferentialGeometry.Integral.Measure
 open DifferentialGeometry.Integral.DivergenceTheorem
-open scoped Manifold ContDiff
+open scoped _root_.Manifold ContDiff
 
 theorem sobolev_intrinsic
     {E : Type*} [NormedAddCommGroup E] [NormedSpace Real E]

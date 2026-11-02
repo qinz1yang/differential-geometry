@@ -15,10 +15,10 @@ universe u uE uH
 namespace DifferentialGeometry
 namespace CheegerGromovCompactness
 
-open scoped Manifold ContDiff Topology BigOperators
+open scoped Manifold ContDiff _root_.Topology BigOperators
 
 open DifferentialGeometry.Tensor0SBundle
-open Filter Topology Asymptotics
+open Filter _root_.Topology Asymptotics
 
 theorem hasDerivWithinAt_lim
     {s : Set Real} (hs : Convex Real s) {t : Real} (ht : t ∈ s)

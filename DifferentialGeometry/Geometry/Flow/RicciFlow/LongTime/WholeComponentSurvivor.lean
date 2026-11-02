@@ -1,6 +1,7 @@
 import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.SurvivorDiffeomorphism
 import DifferentialGeometry.Geometry.Neck.FiniteHornGeometry
 import DifferentialGeometry.Topology.ThreeManifold.EventData
+import DifferentialGeometry.Topology.Manifold.PartialDiffeomorph.Connected
 
 set_option autoImplicit false
 
@@ -21,16 +22,8 @@ theorem image_connectedComponent_of_subset_source {M N : Type u} [TopologicalSpa
     (h : connectedComponent x ⊆ e.source) :
     (e : M → N) '' connectedComponent x = connectedComponent (e x) := by
   have : LocallyConnectedSpace M := ChartedSpace.locallyConnectedSpace ThreeSpace M
-  have hcont : ContinuousOn (e : M → N) (connectedComponent x) :=
-    e.contMDiffOn_toFun.continuousOn.mono h
-  apply Subset.antisymm
-  · exact (isConnected_connectedComponent.image _ hcont).isPreconnected.subset_connectedComponent
-      ⟨x, mem_connectedComponent, rfl⟩
-  · have hclosed : IsClosed ((e : M → N) '' connectedComponent x) :=
-      (isClosed_connectedComponent.isCompact.image_of_continuousOn hcont).isClosed
-    have hopen : IsOpen ((e : M → N) '' connectedComponent x) :=
-      image_opens_isOpen e (U := ⟨connectedComponent x, isOpen_connectedComponent⟩) h
-    exact IsClopen.connectedComponent_subset ⟨hclosed, hopen⟩ ⟨x, mem_connectedComponent, rfl⟩
+  exact OpenPartialHomeomorph.image_connectedComponent e.toOpenPartialHomeomorph
+    isClosed_connectedComponent.isCompact h
 
 namespace MetricCutCapEvent
 

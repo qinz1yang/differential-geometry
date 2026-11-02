@@ -19,7 +19,7 @@ def IsTwoSidedFace {M : Type*} [TopologicalSpace M] (Nb : Set M) (R : M → M) (
 def sideSection {X : Type*} (τ : X → ℝ) (b : Bool) (p : X × ℝ) : X × ℝ :=
   (p.1, p.2 + (if b then 1 else -1) * τ p.1)
 
-private theorem isTwoSidedFace_of_sections {M : Type*} [TopologicalSpace M]
+theorem isTwoSidedFace_of_sections {M : Type*} [TopologicalSpace M]
     {Nb : Set M} {R : M → M} {O : Set M}
     (sec : Bool → M → M) (hO : IsPreconnected O) (hcont : ∀ b, ContinuousOn (sec b) O)
     (hfr : ∀ b, ∀ y ∈ O, sec b y ∈ frontier Nb) (hR : ∀ b, ∀ y ∈ O, R (sec b y) = y)

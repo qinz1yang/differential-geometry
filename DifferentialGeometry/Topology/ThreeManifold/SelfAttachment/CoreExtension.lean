@@ -17,7 +17,7 @@ variable {M : Type*} [TopologicalSpace M] [ChartedSpace E3 M] [T2Space M]
 private def coreDefault : c.DoublePunctured d :=
   c.firstBoundaryMap d hcd (Classical.choice (ConnectedSumQuotient.nonempty_sphere_of_neZero (n := 3)))
 
-def coreExtension (x : M) : Quotient c d hcd a := by
+def coreExtension (x : M) : SelfAttachment.Quotient c d hcd a := by
   classical
   exact if hx : x ∈ (c.chart '' Metric.ball 0 1 ∪ d.chart '' Metric.ball 0 1)ᶜ then
     coreInclusion c d hcd a ⟨x, hx⟩ else coreInclusion c d hcd a (coreDefault c d hcd)

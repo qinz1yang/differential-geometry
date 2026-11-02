@@ -2,6 +2,8 @@ import Mathlib.Order.Interval.Set.ProjIcc
 import DifferentialGeometry.Geometry.Neck.SpatialNeck
 import DifferentialGeometry.Geometry.Metric.Sphere.Round.SphereShortConnector
 import DifferentialGeometry.Geometry.Metric.Product.UnitCylinderLength
+import DifferentialGeometry.Geometry.Metric.Product.DiameterConnector
+import DifferentialGeometry.Topology.Sphere.SphereSimplyConnected
 
 set_option autoImplicit false
 
@@ -25,57 +27,54 @@ theorem unitCylinder_exists_short_connector (x y : SpatialNeckCylinder) :
       (∀ t : ℝ, (γ t).2 = x.2 + t * (y.2 - x.2)) ∧
       metricPathELength (I := SpatialNeckCylinderModel) unitCylinderMetric γ 0 1 ≤
         ENNReal.ofReal (Real.sqrt (Real.pi ^ 2 + (y.2 - x.2) ^ 2)) := by
-  obtain ⟨L, c, hL, hc, hc0, hc1, hspeed⟩ := sphere2_exists_short_constant_speed_curve x.1 y.1
-  let δ := y.2 - x.2
-  let z : ℝ → ℝ := fun t => x.2 + t * δ
-  let γ : ℝ → SpatialNeckCylinder := fun t => (c t, z t)
-  have hz : ContMDiff 𝓘(ℝ, ℝ) 𝓘(ℝ, ℝ) ∞ z :=
-    (contDiff_const.add (contDiff_id.mul contDiff_const)).contMDiff
-  have hγ : ContMDiff 𝓘(ℝ, ℝ) SpatialNeckCylinderModel ∞ γ := hc.prodMk hz
-  have hprodSpeed (t : ℝ) : unitCylinderMetric.inner (γ t)
-      (mfderiv 𝓘(ℝ, ℝ) SpatialNeckCylinderModel γ t 1)
-      (mfderiv 𝓘(ℝ, ℝ) SpatialNeckCylinderModel γ t 1) = L ^ 2 + δ ^ 2 := by
-    have hdlin : mfderiv 𝓘(ℝ, ℝ) 𝓘(ℝ, ℝ) z t 1 = δ := by
-      rw [mfderiv_eq_fderiv]
-      change (fderiv ℝ z t) (1 : ℝ) = δ
-      have hdz : HasDerivAt z δ t := by
-        exact ((hasDerivAt_const t x.2).add ((hasDerivAt_id t).mul_const δ)).congr_deriv
-          (by ring)
-      simpa only [ContinuousLinearMap.toSpanSingleton_apply, one_smul] using
-        congrArg (fun D : ℝ →L[ℝ] ℝ => D 1) hdz.hasFDerivAt.fderiv
-    have hdprod := mfderiv_prodMk
-      (hc.mdifferentiableAt (x := t) (by decide))
-      (hz.mdifferentiableAt (x := t) (by decide))
-    have hdvalue := congrArg
-      (fun D : ℝ →L[ℝ] (EuclideanSpace ℝ (Fin 2) × ℝ) => D 1) hdprod
-    change (mfderiv 𝓘(ℝ, ℝ) SpatialNeckCylinderModel γ t 1 :
-      EuclideanSpace ℝ (Fin 2) × ℝ) =
-      (mfderiv 𝓘(ℝ, ℝ) (𝓡 2) c t 1, mfderiv 𝓘(ℝ, ℝ) 𝓘(ℝ, ℝ) z t 1) at hdvalue
-    have hd := hdvalue.trans (congrArg
-      (fun a : ℝ => (mfderiv 𝓘(ℝ, ℝ) (𝓡 2) c t 1, a)) hdlin)
-    have hinner := congrArg₂
-      (fun V Z : EuclideanSpace ℝ (Fin 2) × ℝ => unitCylinderMetric.inner (γ t) V Z) hd hd
-    apply hinner.trans
-    have hu := unitCylinderMetric_inner (c t) (z t)
-      (mfderiv 𝓘(ℝ, ℝ) (𝓡 2) c t 1) (mfderiv 𝓘(ℝ, ℝ) (𝓡 2) c t 1) δ δ
-    exact hu.trans ((congrArg (fun a : ℝ => a + δ * δ) (hspeed t)).trans (by ring))
-  have hlength : metricPathELength (I := SpatialNeckCylinderModel) unitCylinderMetric γ 0 1 =
-      ENNReal.ofReal (Real.sqrt (L ^ 2 + δ ^ 2)) := by
-    rw [metricPathELength_eq]
-    simp only [hprodSpeed]
-    rw [setLIntegral_const, Real.volume_Ioo]
-    norm_num
-  refine ⟨γ, hγ, ?_, ?_, fun _ => rfl, ?_⟩
-  · simp only [γ, z, hc0, zero_mul, add_zero, Prod.mk.eta]
-  · apply Prod.ext
-    · exact hc1
-    · change x.2 + 1 * (y.2 - x.2) = y.2
+  let : SimplyConnectedSpace SpatialNeckSphere :=
+    DifferentialGeometry.Topology.simplyConnectedSpace_sphere_of_two_le (k := 2) (by norm_num)
+  let g : SmoothRiemannianMetric (𝓡 2) SpatialNeckSphere :=
+    roundMetric (E := EuclideanSpace ℝ (Fin 3)) (n := 2)
+  have hg : RiemannianMetricComplete (I := 𝓡 2) g :=
+    RiemannianMetricComplete.of_compact g
+  have hD : (riemannianEDistOf g x.1 y.1).toReal ≤ Real.pi := by
+    obtain ⟨L, c, hL, hc, hc0, hc1, hspeed⟩ :=
+      sphere2_exists_short_constant_speed_curve x.1 y.1
+    have hlen : metricPathELength (I := 𝓡 2) g c 0 1 = ENNReal.ofReal L := by
+      rw [metricPathELength_eq]
+      have hcongr : (∫⁻ t in Ioo (0 : ℝ) 1, ENNReal.ofReal (Real.sqrt
+          (g.inner (c t) (mfderiv 𝓘(ℝ, ℝ) (𝓡 2) c t 1)
+            (mfderiv 𝓘(ℝ, ℝ) (𝓡 2) c t 1)))) =
+          ∫⁻ _t in Ioo (0 : ℝ) 1, ENNReal.ofReal L := by
+        apply setLIntegral_congr_fun measurableSet_Ioo
+        intro t _
+        dsimp only [g]
+        rw [hspeed t, Real.sqrt_sq hL.1]
+      rw [hcongr, setLIntegral_const, Real.volume_Ioo]
+      norm_num
+    have hed := edistOf_le_metricPathELength (I := 𝓡 2) g zero_le_one
+      (hc.contMDiffOn.of_le (by decide))
+    rw [hlen, hc0, hc1] at hed
+    have hle : riemannianEDistOf g x.1 y.1 ≤ ENNReal.ofReal Real.pi :=
+      hed.trans (ENNReal.ofReal_le_ofReal hL.2)
+    have hle' := ENNReal.toReal_mono ENNReal.ofReal_ne_top hle
+    simpa only [ENNReal.toReal_ofReal Real.pi_pos.le] using hle'
+  obtain ⟨γ, hγ, hγ0, hγ1, haxial, hlen⟩ :=
+    DifferentialGeometry.Geometry.Metric.exists_path_length_le_sqrt_diameter_sq_add_sq
+      (I := 𝓡 2) (M := SpatialNeckSphere) g hg x.1 y.1 (D := Real.pi) hD x.2 y.2
+  have hmetric : unitCylinderMetric = g.prod (flatModelMetric ℝ) := by
+    apply SmoothRiemannianMetric.ext_inner
+    intro p V W
+    have hflat : (flatModelMetric ℝ).inner p.2 V.2 W.2 = V.2 * W.2 := by
+      change inner ℝ V.2 W.2 = V.2 * W.2
+      rw [RCLike.inner_apply]
+      simp
       ring
-  · apply hlength.trans_le
-    apply ENNReal.ofReal_le_ofReal
-    apply Real.sqrt_le_sqrt
-    dsimp only [δ]
-    nlinarith [hL.1, hL.2, Real.pi_pos]
+    rw [SmoothRiemannianMetric.prod_inner]
+    change g.inner p.1 V.1 W.1 + V.2 * W.2 =
+      g.inner p.1 V.1 W.1 + (flatModelMetric ℝ).inner p.2 V.2 W.2
+    rw [hflat]
+  refine ⟨γ, hγ, ?_, ?_, haxial, ?_⟩
+  · simpa only [Prod.mk.eta] using hγ0
+  · simpa only [Prod.mk.eta] using hγ1
+  · rw [hmetric]
+    exact hlen
 
 private theorem cylinder_affine_mem_Icc {r a b t : ℝ}
     (ha : a ∈ Icc (-r) r) (hb : b ∈ Icc (-r) r) (ht : t ∈ Icc 0 1) :

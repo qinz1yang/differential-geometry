@@ -71,48 +71,6 @@ theorem integral_inner_grad_eq_neg_integral_smul_laplacian_with_boundary
     integral_congr_ae (Filter.Eventually.of_forall hRHS_eq)
   rw [← hLHS_int, h_ibp, hRHS_int]
 
-private theorem integral_inner_grad_eq_neg_integral_smul_laplacian_with_boundary'
-    [T2Space M] [SigmaCompactSpace M]
-    (g : SmoothRiemannianMetric I M)
-    {f h : M → ℝ} (hf : ContMDiff I 𝓘(ℝ, ℝ) ∞ f) (hh : ContMDiff I 𝓘(ℝ, ℝ) ∞ h)
-    (hf_int : tsupport f ⊆ I.interior M) (hh_int : tsupport h ⊆ I.interior M)
-    (hf_support : HasCompactSupport f) :
-    ∫ x, g.inner x (gradFun (I := I) g f x) (gradFun (I := I) g h x)
-        ∂(riemannianVolumeMeasure (I := I) (M := M) g) =
-      -∫ x, h x * ΔGWithBoundary (I := I) g hf hf_int x
-        ∂(riemannianVolumeMeasure (I := I) (M := M) g) := by
-  classical
-  set X : Cₛ^∞⟮I; E, (TangentSpace I : M → Type _)⟯ :=
-    gradGWithBoundarySection (I := I) g hf hf_int with hX_def
-  have hX_cs : HasCompactSupport X :=
-    hasCompactSupport_grad_g_with_boundary_section (I := I) g hf hf_int hf_support
-  have hX_int : tsupport (X : ∀ x, TangentSpace I x) ⊆ I.interior M :=
-    tsupport_grad_g_with_boundary_section_subset_interior (I := I) g hf hf_int
-  have h_ibp :=
-    integral_tangentSectionAction_eq_neg_integral_smul_divergence_with_boundary
-      (I := I) g hh hh_int X hX_cs hX_int
-  have hLHS_eq : ∀ x : M,
-      tangentSectionAction (I := I) X h x =
-        g.inner x (gradFun (I := I) g f x) (gradFun (I := I) g h x) := by
-    intro x
-    rw [tangentSectionAction_grad_g_with_boundary_eq_inner (I := I) g X x]
-    rfl
-  have hRHS_eq : ∀ x : M,
-      h x * divergenceGWithBoundary (I := I) g X x =
-        h x * ΔGWithBoundary (I := I) g hf hf_int x := by
-    intro x; rfl
-  have hLHS_int : ∫ x, tangentSectionAction (I := I) X h x
-        ∂(riemannianVolumeMeasure (I := I) (M := M) g) =
-      ∫ x, g.inner x (gradFun (I := I) g f x) (gradFun (I := I) g h x)
-        ∂(riemannianVolumeMeasure (I := I) (M := M) g) :=
-    integral_congr_ae (Filter.Eventually.of_forall hLHS_eq)
-  have hRHS_int : ∫ x, h x * divergenceGWithBoundary (I := I) g X x
-        ∂(riemannianVolumeMeasure (I := I) (M := M) g) =
-      ∫ x, h x * ΔGWithBoundary (I := I) g hf hf_int x
-        ∂(riemannianVolumeMeasure (I := I) (M := M) g) :=
-    integral_congr_ae (Filter.Eventually.of_forall hRHS_eq)
-  rw [← hLHS_int, h_ibp, hRHS_int]
-
 theorem integral_smul_laplacian_sub_eq_zero_with_boundary
     [T2Space M] [SigmaCompactSpace M] [CompactSpace M]
     (g : SmoothRiemannianMetric I M)
@@ -126,8 +84,15 @@ theorem integral_smul_laplacian_sub_eq_zero_with_boundary
   have hh_cs : HasCompactSupport h := HasCompactSupport.of_compactSpace _
   have h1 := integral_inner_grad_eq_neg_integral_smul_laplacian_with_boundary
     (I := I) g hf hh hf_int hh_int hh_cs
-  have h2 := integral_inner_grad_eq_neg_integral_smul_laplacian_with_boundary'
-    (I := I) g hf hh hf_int hh_int hf_cs
+  have h1sym :
+      ∫ x, g.inner x (gradFun (I := I) g h x) (gradFun (I := I) g f x)
+          ∂(riemannianVolumeMeasure (I := I) (M := M) g) =
+        -∫ x, f x * ΔGWithBoundary (I := I) g hh hh_int x
+          ∂(riemannianVolumeMeasure (I := I) (M := M) g) := by
+    rw [← h1]
+    exact integral_congr_ae (Filter.Eventually.of_forall fun x => g.symm x _ _)
+  have h2 := integral_inner_grad_eq_neg_integral_smul_laplacian_with_boundary
+    (I := I) g hh hf hh_int hf_int hf_cs
   have h_eq : ∫ x, f x * ΔGWithBoundary (I := I) g hh hh_int x
           ∂(riemannianVolumeMeasure (I := I) (M := M) g) =
         ∫ x, h x * ΔGWithBoundary (I := I) g hf hf_int x
@@ -136,7 +101,7 @@ theorem integral_smul_laplacian_sub_eq_zero_with_boundary
             ∂(riemannianVolumeMeasure (I := I) (M := M) g) =
           -∫ x, h x * ΔGWithBoundary (I := I) g hf hf_int x
             ∂(riemannianVolumeMeasure (I := I) (M := M) g) := by
-      rw [← h1, h2]
+      rw [← h1sym, h2]
     linarith
   have : IsFiniteMeasure (riemannianVolumeMeasure (I := I) (M := M) g) :=
     riemannianVolumeMeasure_isFiniteMeasure_of_compactSpace (I := I) (M := M) g

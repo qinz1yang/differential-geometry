@@ -164,7 +164,7 @@ def TransportedErrorTower.ofPullbackCross {k : ℝ → SmoothRiemannianMetric I3
     exact mul_le_mul_of_nonneg_left
       (c.close a b (hab.trans horder) s hs (Phi y) (hV y hy)) hK
 
-def MetricComparisonOn.trans {h : ℝ → SmoothRiemannianMetric J N}
+protected def MetricComparisonOn.trans {h : ℝ → SmoothRiemannianMetric J N}
     {k : ℝ → SmoothRiemannianMetric I3 P} {g : ℝ → SmoothRiemannianMetric I3 M}
     {G : N → P} {F : P → M} {U : Set N} {V : Set P} {times times' : Set ℝ}
     {order order' : ℕ} {alpha eps K : ℝ}

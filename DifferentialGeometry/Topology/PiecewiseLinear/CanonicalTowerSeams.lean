@@ -14,6 +14,7 @@ import DifferentialGeometry.Topology.PiecewiseLinear.LoopTheorem.SurfaceNeighbor
 import DifferentialGeometry.Topology.PiecewiseLinear.NeighborhoodCycle
 import DifferentialGeometry.Topology.PiecewiseLinear.PieceInclusion
 import DifferentialGeometry.Topology.PiecewiseLinear.PseudoCell
+import DifferentialGeometry.Topology.PiecewiseLinear.TraceCircles
 
 open Set Topology
 
@@ -32,47 +33,12 @@ def boundsDiskIn (G T : Set E3) : Prop :=
 noncomputable def nullTraceCount (L T : Set E3) : ℕ :=
   {G ∈ traceCircles L T | boundsDiskIn G T}.ncard
 
-private theorem component_eq_of_finite_circle_union {ι : Type*} [Finite ι]
-    {G : ι → Set E3} (hG : ∀ i, IsPLSphere 1 (G i))
-    (hdis : Pairwise fun i j => Disjoint (G i) (G j)) {i : ι} {x : E3}
-    (hx : x ∈ G i) : connectedComponentIn (⋃ j, G j) x = G i := by
-  classical
-  let R : Set E3 := ⋃ j ∈ {j | j ≠ i}, G j
-  have hR : IsClosed R :=
-    (Set.toFinite _).isClosed_biUnion fun j _ => (hG j).isPolyhedron.isClosed
-  have hGR : Disjoint (G i) R := by
-    refine disjoint_iUnion_right.mpr fun j => disjoint_iUnion_right.mpr fun hj => ?_
-    exact hdis (Ne.symm hj)
-  have hcover : (⋃ j, G j) ⊆ G i ∪ R := by
-    intro y hy
-    obtain ⟨j, hj⟩ := mem_iUnion.mp hy
-    by_cases hji : j = i
-    · exact Or.inl (hji ▸ hj)
-    · exact Or.inr (mem_biUnion hji hj)
-  have hxU : x ∈ ⋃ j, G j := mem_iUnion.mpr ⟨i, hx⟩
-  refine Subset.antisymm ?_
-    ((hG i).isConnected.isPreconnected.subset_connectedComponentIn hx (subset_iUnion G i))
-  rcases isPreconnected_iff_subset_of_disjoint_closed.mp isPreconnected_connectedComponentIn
-    (G i) R (hG i).isPolyhedron.isClosed hR
-    ((connectedComponentIn_subset _ _).trans hcover)
-    (by rw [hGR.inter_eq, inter_empty]) with h | h
-  · exact h
-  · exact (disjoint_left.mp hGR hx (h (mem_connectedComponentIn hxU))).elim
-
 theorem traceCircles_eq_range_of_finite_circle_union {L T : Set E3} {ι : Type*} [Finite ι]
     {G : ι → Set E3} (hG : ∀ i, IsPLSphere 1 (G i))
     (hdis : Pairwise fun i j => Disjoint (G i) (G j)) (hcover : L ∩ T = ⋃ i, G i) :
     traceCircles L T = range G := by
-  ext C
-  constructor
-  · rintro ⟨x, hx, hC, -⟩
-    obtain ⟨i, hxi⟩ := mem_iUnion.mp (hcover ▸ hx)
-    refine ⟨i, ?_⟩
-    rw [hC, hcover, component_eq_of_finite_circle_union hG hdis hxi]
-  · rintro ⟨i, rfl⟩
-    obtain ⟨x, hx⟩ := (hG i).nonempty
-    refine ⟨x, hcover.symm ▸ mem_iUnion.mpr ⟨i, hx⟩, ?_, hG i⟩
-    rw [hcover, component_eq_of_finite_circle_union hG hdis hx]
+  change TraceCircles.traceCircles L T = range G
+  exact TraceCircles.traceCircles_eq_range_of_finite_circle_union hG hdis hcover
 
 theorem traceCircles_subset {L T G : Set E3} (hG : G ∈ traceCircles L T) : G ⊆ L ∩ T := by
   obtain ⟨x, -, rfl, -⟩ := hG
@@ -135,7 +101,8 @@ theorem IsCanonicalTower.finite_traceCircles
   obtain ⟨ι, hι, G, hG, hdis, hcover⟩ := (htw.config i).polygons 0
   have : Finite ι := hι
   have heq : T'' i ∩ T'' (i + 1) = ⋃ j, G j := by simpa using hcover
-  rw [traceCircles_eq_range_of_finite_circle_union hG hdis heq]
+  change (TraceCircles.traceCircles (T'' i) (T'' (i + 1))).Finite
+  rw [TraceCircles.traceCircles_eq_range_of_finite_circle_union hG hdis heq]
   exact Set.finite_range G
 
 theorem IsCanonicalTower.traceCircles_cover
@@ -144,7 +111,9 @@ theorem IsCanonicalTower.traceCircles_cover
   obtain ⟨ι, hι, G, hG, hdis, hcover⟩ := (htw.config i).polygons 0
   have : Finite ι := hι
   have heq : T'' i ∩ T'' (i + 1) = ⋃ j, G j := by simpa using hcover
-  rw [traceCircles_eq_range_of_finite_circle_union hG hdis heq]
+  change T'' i ∩ T'' (i + 1) =
+    ⋃ G ∈ TraceCircles.traceCircles (T'' i) (T'' (i + 1)), G
+  rw [TraceCircles.traceCircles_eq_range_of_finite_circle_union hG hdis heq]
   simpa using heq
 
 theorem IsCanonicalTower.finite_labelled_seams

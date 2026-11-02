@@ -83,8 +83,8 @@ theorem sum_gradientSourceCoefficient_mul_field
 
 end
 
-open Bundle Manifold Set
-open scoped ContDiff ENNReal Manifold _root_.Topology
+open Bundle _root_.Manifold Set
+open scoped ContDiff ENNReal _root_.Manifold _root_.Topology
 
 open DifferentialGeometry.Analysis.Laplacian.WithBoundary.Dirichlet
 open DifferentialGeometry.Analysis.Laplacian

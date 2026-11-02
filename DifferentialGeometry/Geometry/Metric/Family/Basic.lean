@@ -232,7 +232,7 @@ theorem of_union_closedOpen
         (continuous_snd.comp continuous_subtype_val)
     exact hcont.continuousAt (hopen.mem_nhds (lt_of_lt_of_le hac hge))
 
-theorem congr
+protected theorem congr
     {s : Nat} {K : Set Real}
     {A B : (t : Real) -> (x : M) ->
       Tensor0SSpace (𝕜 := Real) (E := E) (H := H) (I := I) (M := M) s x}

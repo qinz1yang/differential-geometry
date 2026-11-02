@@ -1019,7 +1019,7 @@ theorem middleChart_apply (Ψ : ((Circle × ℝ) × Circle) ≃ₘ⟮fibreModel,
     (Ψ (P.coord.symm (P.overlapOuter ⟨x, hx⟩).1, (P.overlapOuter ⟨x, hx⟩).2)).2) = _
   rw [overlapOuter, CircleFibration.restrictChart_apply, hΨ, Diffeomorph.apply_symm_apply]
 
-def rotation (s₂ : ℝ) (θ : Circle) : Circle := (P.transition ((θ, s₂), 1)).2
+protected def rotation (s₂ : ℝ) (θ : Circle) : Circle := (P.transition ((θ, s₂), 1)).2
 
 theorem contMDiff_rotation (s₂ : ℝ) : ContMDiff (𝓡 1) (𝓡 1) ∞ (P.rotation s₂) :=
   contMDiff_snd.comp (P.transition.contMDiff.comp

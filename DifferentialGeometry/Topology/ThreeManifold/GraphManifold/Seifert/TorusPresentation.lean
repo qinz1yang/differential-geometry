@@ -732,3 +732,48 @@ variable {W : CompactCarrier.{u}}
     (G.withFibration F).toTorusPresentation = G := rfl
 
 end DifferentialGeometry.Topology.ThreeManifold.Seifert.TorusPresentation
+
+namespace DifferentialGeometry.Topology.ThreeManifold.TorusPresentation
+
+open Set Function
+open DifferentialGeometry.Topology.ThreeManifold.Seifert
+
+theorem cutMap_injOn_piece {W : CompactCarrier.{u}} (T : Seifert.TorusPresentation W)
+    (hn : T.pairing.count = 1) {j : Fin T.pairing.count}
+    (hne : T.leftPiece j ≠ T.rightPiece j) (i : Fin T.components.count) :
+    InjOn T.cutMap (T.components.piece i) := by
+  intro x hx y hy hxy
+  have hq : T.pairing.quotientMap x = T.pairing.quotientMap y :=
+    T.reconstruction.injective hxy
+  rcases (Quotient.exact hq : T.pairing.gluing.rel x y) with rfl | ⟨k, hxk, hyk⟩
+  · rfl
+  · have hkj : k = j := by
+      apply Fin.ext
+      have hk := k.isLt
+      have hj := j.isLt
+      omega
+    subst hkj
+    change x ∈ T.pairing.gluing.left k ∪ T.pairing.gluing.right k at hxk
+    rcases hxk with hxL | hxR
+    · have hyR : y ∈ T.pairing.gluing.right k := by
+        rw [hyk, T.pairing.gluing.flip_of_mem_left hxL]
+        exact (T.pairing.gluing.attaching k ⟨x, hxL⟩).property
+      have hLi : T.leftPiece k = i := by
+        by_contra h
+        exact (T.components.disjoint h).le_bot ⟨T.left_owned k hxL, hx⟩
+      have hRi : T.rightPiece k = i := by
+        by_contra h
+        exact (T.components.disjoint h).le_bot ⟨T.right_owned k hyR, hy⟩
+      exact (hne (hLi.trans hRi.symm)).elim
+    · have hyL : y ∈ T.pairing.gluing.left k := by
+        rw [hyk, T.pairing.gluing.flip_of_mem_right hxR]
+        exact ((T.pairing.gluing.attaching k).symm ⟨x, hxR⟩).property
+      have hRi : T.rightPiece k = i := by
+        by_contra h
+        exact (T.components.disjoint h).le_bot ⟨T.right_owned k hxR, hx⟩
+      have hLi : T.leftPiece k = i := by
+        by_contra h
+        exact (T.components.disjoint h).le_bot ⟨T.left_owned k hyL, hy⟩
+      exact (hne (hLi.trans hRi.symm)).elim
+
+end DifferentialGeometry.Topology.ThreeManifold.TorusPresentation

@@ -1,12 +1,13 @@
 import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition.CertificateParts
 import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition.BasicModels
 import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition.Models.LoopComplement
+import DifferentialGeometry.Topology.Sublevel
 
 set_option autoImplicit false
 
 noncomputable section
 
-open Set Function Metric Manifold DifferentialGeometry DifferentialGeometry.Topology DifferentialGeometry.Topology.ThreeManifold
+open Set Function Metric Manifold Filter DifferentialGeometry DifferentialGeometry.Topology DifferentialGeometry.Topology.ThreeManifold
 open DifferentialGeometry.Topology.ThreeManifold.GraphManifold DifferentialGeometry.Geometry.Boundary
 open scoped Manifold ContDiff Topology
 
@@ -63,42 +64,84 @@ theorem loopComplementFace_frontier :
 
 theorem loopComplementFace_height :
     loopComplementFace = {p | cliffordHeight p = 3 / 4} := by
+  have hfreq : ∀ q, -cliffordHeight q = -3 / 4 → ∃ᶠ y in 𝓝 q, -3 / 4 < -cliffordHeight y := by
+    intro q hq
+    have hq34 : cliffordHeight q = 3 / 4 := by linarith
+    have hqtarget : q ∈ cliffordSeam.{0}.target := by
+      rw [cliffordSeam_target]
+      constructor
+      · intro h0
+        have h := norm_sphereFirst_sq_eq q
+        rw [hq34, h0, norm_zero] at h
+        norm_num at h
+      · intro h0
+        have h := norm_sphereSecond_sq_eq q
+        rw [hq34, h0, norm_zero] at h
+        norm_num at h
+    let t := cliffordSeamInv q
+    have ht : t ∈ cliffordSeam.{0}.source := cliffordSeam.{0}.map_target hqtarget
+    have ht2 : t.2 = 3 / 4 := by
+      simp only [t, cliffordSeamInv, hq34]
+    have hct : ContinuousAt cliffordSeam.{0} t :=
+      (cliffordSeam.{0}.contMDiffOn_toFun.contMDiffAt
+        (cliffordSeam.{0}.open_source.mem_nhds ht)).continuousAt
+    have hseq : Tendsto (fun n : ℕ => cliffordSeam.{0} (t.1, t.2 - ((n : ℝ) + 1)⁻¹))
+        atTop (𝓝 q) := by
+      have h2 : Tendsto (fun n : ℕ => t.2 - ((n : ℝ) + 1)⁻¹) atTop (𝓝 t.2) := by
+        simpa only [one_div, sub_zero] using
+          ((tendsto_const_nhds : Tendsto (fun _ : ℕ => t.2) atTop (𝓝 t.2)).sub
+            (tendsto_one_div_add_atTop_nhds_zero_nat (𝕜 := ℝ)))
+      have hp' : Tendsto (fun n : ℕ => (t.1, t.2 - ((n : ℝ) + 1)⁻¹)) atTop (𝓝 (t.1, t.2)) := by
+        simpa only [nhds_prod_eq] using
+          (tendsto_const_nhds : Tendsto (fun _ : ℕ => t.1) atTop (𝓝 t.1)).prodMk h2
+      have hp : Tendsto (fun n : ℕ => (t.1, t.2 - ((n : ℝ) + 1)⁻¹)) atTop (𝓝 t) := by
+        simpa only [Prod.mk.eta] using hp'
+      have hqeq : cliffordSeam.{0} t = q := cliffordSeam.{0}.right_inv hqtarget
+      have hcomp := hct.tendsto.comp hp
+      rw [hqeq] at hcomp
+      change Tendsto (fun n : ℕ => cliffordSeam.{0} (t.1, t.2 - ((n : ℝ) + 1)⁻¹)) atTop (𝓝 q) at hcomp
+      exact hcomp
+    rw [Filter.frequently_iff]
+    intro U hU
+    obtain ⟨n, hnU⟩ := (hseq.eventually hU).exists
+    refine ⟨cliffordSeam.{0} (t.1, t.2 - ((n : ℝ) + 1)⁻¹), hnU, ?_⟩
+    rw [cliffordSeam_apply, cliffordHeight_cliffordSeamMap]
+    have heps : 0 < ((n : ℝ) + 1)⁻¹ := by positivity
+    have hge : (1 : ℝ) ≤ (n : ℝ) + 1 := by exact_mod_cast Nat.succ_le_succ (Nat.zero_le n)
+    have heps_le : ((n : ℝ) + 1)⁻¹ ≤ 1 := inv_le_one_of_one_le₀ hge
+    have hlo : -1 ≤ t.2 - ((n : ℝ) + 1)⁻¹ := by linarith
+    have hhi : t.2 - ((n : ℝ) + 1)⁻¹ ≤ 1 := by linarith
+    rw [seamClamp_of_mem hlo hhi]
+    linarith
+  have hfr := DifferentialGeometry.Topology.frontier_sublevel_eq_level_of_frequently_gt
+    (fun q : SphereCarrier.{0} => -cliffordHeight q) contMDiff_cliffordHeight.continuous.neg
+    (-3 / 4) hfreq
+  have hsub : {q : SphereCarrier.{0} | -cliffordHeight q ≤ -3 / 4} =
+      {q | 3 / 4 ≤ cliffordHeight q} := by
+    ext q
+    constructor
+    · intro h
+      change -cliffordHeight q ≤ -3 / 4 at h
+      change 3 / 4 ≤ cliffordHeight q
+      linarith
+    · intro h
+      change 3 / 4 ≤ cliffordHeight q at h
+      change -cliffordHeight q ≤ -3 / 4
+      linarith
+  have hlev : {q : SphereCarrier.{0} | -cliffordHeight q = -3 / 4} =
+      {q | cliffordHeight q = 3 / 4} := by
+    ext q
+    constructor
+    · intro h
+      change -cliffordHeight q = -3 / 4 at h
+      change cliffordHeight q = 3 / 4
+      linarith
+    · intro h
+      change cliffordHeight q = 3 / 4 at h
+      change -cliffordHeight q = -3 / 4
+      linarith
+  rw [hsub, hlev] at hfr
   rw [loopComplementFace_frontier, loopComplementVertex_range]
-  ext p
-  constructor
-  · intro hp
-    have hclosed : IsClosed {q : SphereCarrier.{0} | 3 / 4 ≤ cliffordHeight q} :=
-      isClosed_le continuous_const contMDiff_cliffordHeight.continuous
-    have hle : 3 / 4 ≤ cliffordHeight p := hclosed.frontier_subset hp
-    have hnot : ¬ 3 / 4 < cliffordHeight p := by
-      intro hlt
-      have hi : p ∈ interior {q : SphereCarrier.{0} | 3 / 4 ≤ cliffordHeight q} :=
-        lt_subset_interior_le continuous_const contMDiff_cliffordHeight.continuous hlt
-      exact hp.2 hi
-    exact le_antisymm (not_lt.mp hnot) hle
-  · intro hp
-    have hmem : p ∈ cliffordSeamTarget := by
-      have hf := norm_sphereFirst_sq_eq p
-      have hs := norm_sphereSecond_sq_eq p
-      rw [hp] at hf hs
-      refine ⟨?_, ?_⟩
-      · intro he
-        rw [he, norm_zero] at hf
-        norm_num at hf
-      · intro he
-        rw [he, norm_zero] at hs
-        norm_num at hs
-    have himage : cliffordSeam.{0}.symm.toOpenPartialHomeomorph.IsImage
-        {q : SphereCarrier.{0} | 3 / 4 ≤ cliffordHeight q}
-        (Set.univ ×ˢ Set.Ici (3 / 4 : ℝ)) := by
-      intro q hq
-      change ((cliffordSeamInv q).1 ∈ univ ∧ 3 / 4 ≤ (cliffordSeamInv q).2 ↔
-        3 / 4 ≤ cliffordHeight q)
-      simp [cliffordSeamInv]
-    have hfront := himage.frontier hmem
-    rw [frontier_univ_prod_eq, frontier_Ici] at hfront
-    apply hfront.mp
-    change (cliffordSeamInv p).1 ∈ univ ∧ (cliffordSeamInv p).2 ∈ {3 / 4}
-    exact ⟨mem_univ _, hp⟩
+  exact hfr
 
 end DifferentialGeometry.Topology.ThreeManifold.GraphManifold

@@ -1,5 +1,6 @@
 import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHornRescaling
 import DifferentialGeometry.Geometry.Neck.FiniteHornGeometry
+import DifferentialGeometry.Geometry.Metric.Cone.AnnularRepresentatives
 
 section
 
@@ -16,6 +17,23 @@ variable {W : Type*} [MetricSpace W] [ChartedSpace ThreeSpace W] [IsManifold I3 
   {ray : EndRay H.endpoint} {d : ℕ → ℝ}
 
 attribute [local instance] EndAngles.metric
+
+private def AnnularConvergence.toCone
+    (C : AnnularConvergence H angles ray d) :
+    DifferentialGeometry.Geometry.Metric.Cone.AnnularConvergence
+      (UniformSpace.Completion angles.quotient) W where
+  relation := C.relation
+  error := C.error
+  error_pos := C.error_pos
+  error_zero := C.error_zero
+  relation_radius := by
+    intro a b ha hab
+    filter_upwards [C.annuli a b ha hab] with i hi
+    exact fun x w hx => (hi.2.1 x w hx).1
+  approximation := by
+    intro a b ha hab
+    filter_upwards [C.annuli a b ha hab] with i hi
+    exact fun x hx => hi.2.2.1 x hx
 
 def AnnularConvergence.compSubseq (C : AnnularConvergence H angles ray d)
     (s : ℕ → ℕ) (hs : StrictMono s) : AnnularConvergence H angles ray (d ∘ s) where
@@ -128,48 +146,9 @@ private theorem exists_convergent_annular_representatives
       Tendsto y atTop (𝓝 x) ∧
       (∀ᶠ i in atTop, (y i, w i) ∈ C.relation a b i ∧
         Metric.coneDistance x (y i) < C.error a b i) := by
-  classical
-  let B := Icc a b × UniformSpace.Completion angles.quotient
-  let P : B → ℝ × UniformSpace.Completion angles.quotient := fun z => (z.1.1, z.2)
-  let xB : B := (⟨x.1, hx⟩, x.2)
-  have hP : Continuous P :=
-    (continuous_subtype_val.comp continuous_fst).prodMk continuous_snd
-  let good (i : ℕ) : Prop := ∃ y : B, ∃ w : W,
-    (P y, w) ∈ C.relation a b i ∧ Metric.coneDistance x (P y) < C.error a b i
-  have hgood : ∀ᶠ i in atTop, good i := by
-    filter_upwards [C.annuli a b ha hab] with i hi
-    obtain ⟨y, w, hyw, hnear⟩ := hi.2.2.1 x hx
-    exact ⟨(⟨y.1, (hi.2.1 y w hyw).1⟩, y.2), w, hyw, hnear⟩
-  have hchoose : ∀ i, ∃ y : B, ∃ w : W, good i →
-        (P y, w) ∈ C.relation a b i ∧ Metric.coneDistance x (P y) < C.error a b i := by
-    intro i
-    by_cases hi : good i
-    · obtain ⟨y, w, hyw, hnear⟩ := hi
-      exact ⟨y, w, fun _ => ⟨hyw, hnear⟩⟩
-    · exact ⟨xB, ray.point (d i), fun h => (hi h).elim⟩
-  let y : ℕ → B := fun i => Classical.choose (hchoose i)
-  let w : ℕ → W := fun i => Classical.choose (Classical.choose_spec (hchoose i))
-  have hy : ∀ i, good i → (P (y i), w i) ∈ C.relation a b i ∧
-      Metric.coneDistance x (P (y i)) < C.error a b i :=
-    fun i => Classical.choose_spec (Classical.choose_spec (hchoose i))
-  have hrel : ∀ᶠ i in atTop,
-      (P (y i), w i) ∈ C.relation a b i ∧ Metric.coneDistance x (P (y i)) < C.error a b i := by
-    filter_upwards [hgood] with i hi
-    exact hy i hi
-  have hnear : Tendsto (fun i => Metric.coneDistance x (P (y i))) atTop (𝓝 0) := by
-    apply squeeze_zero' (Eventually.of_forall fun i => Real.sqrt_nonneg _) ?_
-      (C.error_zero a b ha hab)
-    exact hrel.mono fun _ hi => hi.2.le
-  have hyB : Tendsto y atTop (𝓝 xB) := by
-    apply tendsto_of_compact_zero (fun z : B => Metric.coneDistance x (P z))
-      (Metric.continuous_coneDistance.comp (continuous_const.prodMk hP)) xB ?_ y hnear
-    intro z heq
-    have hzpos : 0 < (P z).1 := ha.trans_le z.1.2.1
-    have hp := (Metric.coneDistance_eq_zero_iff (ha.trans_le hx.1) hzpos).mp heq
-    exact Prod.ext (Subtype.ext (congrArg Prod.fst hp).symm)
-      (congrArg Prod.snd hp).symm
-  have hyx : Tendsto (fun i => P (y i)) atTop (𝓝 x) := hP.continuousAt.tendsto.comp hyB
-  exact ⟨fun i => P (y i), w, hyx, hrel⟩
+  let : Nonempty W := ⟨ray.point 0⟩
+  have h := C.toCone.exists_convergent_annular_representatives ha hab x hx
+  simpa only [AnnularConvergence.toCone] using h
 
 private theorem tendsto_of_sub_tendsto_zero
     {f h : ℕ → ℝ} {c : ℝ} (hf : Tendsto f atTop (𝓝 c))
@@ -277,20 +256,29 @@ theorem AnnularConvergence.tendsto_curvature_scaled_distance_of_representatives
       (scaleMetric (metricScalarAt g (ray.point (d i))) (hQ i) g) (w i) (z i)) atTop
       (𝓝 (lambda * Metric.coneDistance x₀ y₀)) := by
   have hcone := Metric.continuous_coneDistance.continuousAt.tendsto.comp (hx.prodMk_nhds hy)
-  have herr : Tendsto (fun i => Real.sqrt
-      (metricScalarAt g (ray.point (d i)) * d i ^ 2) * C.error a b i) atTop (𝓝 0) := by
-    simpa only [mul_zero] using hscale.mul (C.error_zero a b ha hab)
+  have hclose : ∀ᶠ i in atTop, ∀ x w y z,
+      (x, w) ∈ C.relation a b i → (y, z) ∈ C.relation a b i →
+      |Metric.coneDistance x y - dist w z / d i| < C.error a b i := by
+    filter_upwards [C.annuli a b ha hab] with i hi
+    exact fun x w y z hxw hyz => hi.2.2.2.2.1 x w y z hxw hyz
+  have hraw := C.toCone.tendsto_coneDistance_sub_dist_div_of_distance_close
+    ha hab d hclose x y w z hw hz
   have hdiff : Tendsto (fun i => Real.sqrt
       (metricScalarAt g (ray.point (d i)) * d i ^ 2) * Metric.coneDistance (x i) (y i) -
         metricDistance (scaleMetric (metricScalarAt g (ray.point (d i))) (hQ i) g)
           (w i) (z i)) atTop (𝓝 0) := by
-    apply tendsto_zero_iff_norm_tendsto_zero.mpr
-    apply squeeze_zero' (Eventually.of_forall fun _ => norm_nonneg _) ?_ herr
-    filter_upwards [C.annuli a b ha hab, hw, hz] with i hi hwi hzi
-    rw [Real.norm_eq_abs, rescaled_distance_eq_radial_scale_mul H (hQ i) (hd i).1,
-      ← mul_sub, abs_mul, abs_of_nonneg (Real.sqrt_nonneg _)]
-    exact mul_le_mul_of_nonneg_left (hi.2.2.2.2.1 _ _ _ _ hwi hzi).le
-      (Real.sqrt_nonneg _)
+    have hmul := hscale.mul hraw
+    have hfun : (fun i => Real.sqrt
+        (metricScalarAt g (ray.point (d i)) * d i ^ 2) *
+          (Metric.coneDistance (x i) (y i) - dist (w i) (z i) / d i)) =
+        fun i => Real.sqrt
+          (metricScalarAt g (ray.point (d i)) * d i ^ 2) * Metric.coneDistance (x i) (y i) -
+            metricDistance (scaleMetric (metricScalarAt g (ray.point (d i))) (hQ i) g)
+              (w i) (z i) := by
+      funext i
+      rw [mul_sub, rescaled_distance_eq_radial_scale_mul H (hQ i) (hd i).1]
+    rw [hfun] at hmul
+    simpa only [mul_zero] using hmul
   simpa only [Function.comp_apply, sub_sub_cancel, sub_zero] using (hscale.mul hcone).sub hdiff
 
 end DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHorn

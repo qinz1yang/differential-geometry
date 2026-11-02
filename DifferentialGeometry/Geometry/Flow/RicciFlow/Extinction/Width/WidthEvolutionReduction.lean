@@ -1,6 +1,7 @@
 import DifferentialGeometry.Geometry.Flow.RicciFlow.Extinction.Families.WidthDeformation
 import DifferentialGeometry.Geometry.Flow.RicciFlow.Extinction.Families.ObservedWidthDini
 import DifferentialGeometry.Geometry.Flow.RicciFlow.Extinction.Width.HistoryWidthJumpComparison
+import DifferentialGeometry.Analysis.Calculus.DiniComparison
 
 noncomputable section
 
@@ -15,19 +16,8 @@ open DifferentialGeometry.RicciFlow.Extinction.Families
 universe u
 
 theorem upperRightDiniLE_const_iff {A x d : ℝ} :
-    UpperRightDiniLE (fun _ : ℝ => A) x d ↔ 0 ≤ d := by
-  constructor
-  · intro h
-    by_contra hlt
-    simp only [not_le] at hlt
-    have hε : 0 < -d / 2 := by linarith
-    obtain ⟨y, hy⟩ := (h (-d / 2) hε).exists
-    rw [slope_def_field, sub_self, zero_div] at hy
-    linarith
-  · intro hd ε hε
-    filter_upwards with y
-    rw [slope_def_field, sub_self, zero_div]
-    linarith
+    UpperRightDiniLE (fun _ : ℝ => A) x d ↔ 0 ≤ d :=
+  DifferentialGeometry.Analysis.upperRightDiniLE_const_iff
 
 theorem scalarComparisonHypotheses_const {c H A : ℝ} {E : Set ℝ}
     (hc : 0 < c) (hH : 0 < H) (hE : E.Finite) (hsub : E ⊆ Ioc 0 H)
@@ -69,42 +59,13 @@ theorem not_scalarComparisonHypotheses_const_zero {c H : ℝ} (hH : 0 < H) :
 theorem exists_upperRightDiniLE_not_incomingJump :
     ∃ W : ℝ → ℝ, UpperRightDiniLE W 1 0 ∧
       ¬ ((W 1 : ℝ) : EReal) ≤
-        liminf (fun s : ℝ => ((W s : ℝ) : EReal)) (𝓝[<] (1 : ℝ)) := by
-  refine ⟨fun t => if (1 : ℝ) ≤ t then 1 else 0, ?_, ?_⟩
-  · intro ε hε
-    filter_upwards [self_mem_nhdsWithin] with y hy
-    have h0 : (if (1 : ℝ) ≤ y then (1 : ℝ) else 0) = 1 := ite_eq_left (le_of_lt hy)
-    have h1 : (if (1 : ℝ) ≤ (1 : ℝ) then (1 : ℝ) else 0) = 1 := ite_eq_left le_rfl
-    rw [slope_def_field, h0, h1, sub_self, zero_div]
-    linarith
-  · intro hj
-    have hconst : (fun s : ℝ => (((fun t : ℝ => if (1 : ℝ) ≤ t then (1 : ℝ) else 0) s
-        : ℝ) : EReal)) =ᶠ[𝓝[<] (1 : ℝ)] fun _ => (((0 : ℝ)) : EReal) := by
-      filter_upwards [Ioo_mem_nhdsLT (by norm_num : (0 : ℝ) < 1)] with s hs
-      have hs1 : ¬ ((1 : ℝ) ≤ s) := not_le.mpr hs.2
-      simp [hs1]
-    rw [Filter.liminf_congr hconst, liminf_const] at hj
-    have h1 : (((fun t : ℝ => if (1 : ℝ) ≤ t then (1 : ℝ) else 0) 1 : ℝ) : EReal) =
-        (((1 : ℝ)) : EReal) := by simp
-    rw [h1, EReal.coe_le_coe_iff] at hj
-    norm_num at hj
+        liminf (fun s : ℝ => ((W s : ℝ) : EReal)) (𝓝[<] (1 : ℝ)) :=
+  DifferentialGeometry.Analysis.exists_upperRightDiniLE_not_le_liminf
 
 theorem exists_incomingJump_not_upperRightDiniLE :
     ∃ W : ℝ → ℝ, (((W 1 : ℝ)) : EReal) ≤
         liminf (fun s : ℝ => ((W s : ℝ) : EReal)) (𝓝[<] (1 : ℝ)) ∧
-      ¬ UpperRightDiniLE W 1 0 := by
-  refine ⟨fun t : ℝ => t, ?_, ?_⟩
-  · have h : Tendsto (fun s : ℝ => ((s : ℝ) : EReal)) (𝓝[<] (1 : ℝ))
-        (𝓝 (((1 : ℝ)) : EReal)) :=
-      EReal.tendsto_coe.mpr ((continuous_id.tendsto (1 : ℝ)).mono_left nhdsWithin_le_nhds)
-    rw [h.liminf_eq]
-  · intro hd
-    obtain ⟨y, hy, hygt⟩ := ((hd (1 / 2) (by norm_num)).and self_mem_nhdsWithin).exists
-    have hyne : y ≠ 1 := ne_of_gt hygt
-    have hslope : slope (fun t : ℝ => t) 1 y = 1 := by
-      rw [slope_def_field]
-      exact div_self (sub_ne_zero.mpr hyne)
-    rw [hslope] at hy
-    norm_num at hy
+      ¬ UpperRightDiniLE W 1 0 :=
+  DifferentialGeometry.Analysis.exists_le_liminf_not_upperRightDiniLE
 
 end DifferentialGeometry.RicciFlow.Extinction.Width

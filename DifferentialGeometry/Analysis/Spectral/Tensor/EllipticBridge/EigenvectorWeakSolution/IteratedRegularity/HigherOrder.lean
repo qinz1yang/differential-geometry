@@ -1,5 +1,6 @@
 import DifferentialGeometry.Analysis.Elliptic.Regularity.DiffChart.TwiceDifferentiated.DerivedData
 import DifferentialGeometry.Analysis.Spectral.Tensor.EllipticBridge.EigenvectorWeakSolution.IteratedRegularity.VariationalData
+import DifferentialGeometry.Analysis.Sobolev.Euclidean.IteratedSobolevSpace.IteratedWeakPartial
 
 open DifferentialGeometry.Geometry.Curvature
 
@@ -61,6 +62,32 @@ private lemma fin_initial_cons
     simp [Fin.init, Fin.cons_succ]
 
 omit [CompleteSpace E] in
+theorem eigenvectorChartIteratedPartial_eq_iterWeakPartial
+    (g : SmoothRiemannianMetric I M) (r s : ℕ)
+    (i : TensorEigenIdx (I := I) (M := M) g r s)
+    (α : M) (P₀ : TensorCompIdx (E := E) r s) :
+    ∀ (m : ℕ) (dirs : Fin m → Fin (Module.finrank ℝ E)),
+      eigenvectorChartIteratedPartial (I := I) (M := M)
+          g r s i α P₀ m dirs =
+        iterWeakPartial 2 m dirs
+          (eigenvectorChartComponentFun (I := I) (M := M) g r s i α P₀)
+          (chartTargetEuclid (I := I) (M := M) α) := by
+  intro m
+  induction m with
+  | zero =>
+      intro dirs
+      simp [iterWeakPartial_zero]
+  | succ m ih =>
+      intro dirs
+      rw [eigenvectorChartIteratedPartial_succ]
+      rw [ih (Fin.init dirs)]
+      rw [show dirs =
+          Fin.snoc (Fin.init dirs) (dirs (Fin.last m)) from
+        (Fin.snoc_init_self dirs).symm]
+      rw [iterWeakPartial_snoc_eq_chosenWeakPartial]
+      simp
+
+omit [CompleteSpace E] in
 theorem eigenvectorChartIteratedPartial_cons_eq_chosenWeakPartial_ae
     (g : SmoothRiemannianMetric I M) (r s : ℕ)
     (i : TensorEigenIdx (I := I) (M := M) g r s)
@@ -79,112 +106,34 @@ theorem eigenvectorChartIteratedPartial_cons_eq_chosenWeakPartial_ae
         (eigenvectorChartIteratedPartial (I := I) (M := M)
           g r s i α P₀ m dirs)
         (chartTargetEuclid (I := I) (M := M) α) := by
-  intro m
-  induction m with
-  | zero =>
-      intro dirs a _h_parent
-      have h_lhs_eq :
-          eigenvectorChartIteratedPartial (I := I) (M := M)
-              g r s i α P₀ 1 (Fin.cons a dirs) =
-            chosenWeakPartialOrZero (d := Module.finrank ℝ E) 2 a
-              (eigenvectorChartIteratedPartial (I := I) (M := M)
-                g r s i α P₀ 0 dirs)
-              (chartTargetEuclid (I := I) (M := M) α) := by
-        rw [eigenvectorChartIteratedPartial_succ]
-        have h_last : (Fin.cons a dirs : Fin 1 → _) (Fin.last 0) = a := rfl
-        have h_initial : Fin.init (Fin.cons a dirs : Fin 1 → _) = dirs := by
-          funext k; exact (k.elim0)
-        rw [h_last, h_initial]
-      exact Filter.EventuallyEq.of_eq h_lhs_eq
-  | succ m ih =>
-      intro dirs a h_parent
-      classical
-      set Ω : Set EuclN := chartTargetEuclid (I := I) (M := M) α with hΩ_def
-      have hΩ_open : IsOpen Ω := chartTargetEuclid_isOpen (I := I) (M := M) α
-      have h_last : (Fin.cons a dirs : Fin (m + 2) → Fin (Module.finrank ℝ E))
-          (Fin.last (m + 1)) = dirs (Fin.last m) := fin_cons_last_succ dirs
-      have h_initial : Fin.init (Fin.cons a dirs :
-          Fin (m + 2) → Fin (Module.finrank ℝ E)) = Fin.cons a (Fin.init dirs) :=
-        fin_initial_cons dirs
-      have h_lhs_unfold :
-          eigenvectorChartIteratedPartial (I := I) (M := M)
-              g r s i α P₀ (m + 2) (Fin.cons a dirs) =
-            chosenWeakPartialOrZero (d := Module.finrank ℝ E) 2 (dirs (Fin.last m))
-              (eigenvectorChartIteratedPartial (I := I) (M := M)
-                g r s i α P₀ (m + 1) (Fin.cons a (Fin.init dirs))) Ω := by
-        rw [eigenvectorChartIteratedPartial_succ, h_last, h_initial]
-      have h_dirs_unfold :
-          eigenvectorChartIteratedPartial (I := I) (M := M)
-              g r s i α P₀ (m + 1) dirs =
-            chosenWeakPartialOrZero (d := Module.finrank ℝ E) 2 (dirs (Fin.last m))
-              (eigenvectorChartIteratedPartial (I := I) (M := M)
-                g r s i α P₀ m (Fin.init dirs)) Ω := by
-        rw [eigenvectorChartIteratedPartial_succ]
-      have h_parent_for_ih :
-          DifferentialGeometry.Analysis.Sobolev.Euclidean.MemWkp
-            (d := Module.finrank ℝ E) (m + 1) 2
-            (eigenvectorChartComponentFun (I := I) (M := M)
-              g r s i α P₀)
-            Ω :=
-        DifferentialGeometry.Analysis.Sobolev.Euclidean.MemWkp.le_of_le
-          (by omega) h_parent
-      have h_ih := ih (Fin.init dirs) a h_parent_for_ih
-      have h_propagate :
-          chosenWeakPartialOrZero (d := Module.finrank ℝ E) 2 (dirs (Fin.last m))
-              (eigenvectorChartIteratedPartial (I := I) (M := M)
-                g r s i α P₀ (m + 1) (Fin.cons a (Fin.init dirs))) Ω
-            =ᵐ[(volume : Measure EuclN).restrict Ω]
-          chosenWeakPartialOrZero (d := Module.finrank ℝ E) 2 (dirs (Fin.last m))
-            (chosenWeakPartialOrZero (d := Module.finrank ℝ E) 2 a
-              (eigenvectorChartIteratedPartial (I := I) (M := M)
-                g r s i α P₀ m (Fin.init dirs)) Ω) Ω :=
-        chosenWeakPartialOrZero_ae_congr (d := Module.finrank ℝ E)
-          (p := 2) (by norm_num : (1 : ℝ≥0∞) ≤ 2) hΩ_open h_ih (dirs (Fin.last m))
-      have h_inner_memWkp_2_2 :
-          DifferentialGeometry.Analysis.Sobolev.Euclidean.MemWkp
-            (d := Module.finrank ℝ E) 2 2
-            (eigenvectorChartIteratedPartial (I := I) (M := M)
-              g r s i α P₀ m (Fin.init dirs)) Ω := by
-        have h_parent_2_m :
-            DifferentialGeometry.Analysis.Sobolev.Euclidean.MemWkp
-              (d := Module.finrank ℝ E) (2 + m) 2
-              (eigenvectorChartComponentFun (I := I) (M := M)
-                g r s i α P₀) Ω := by
-          have h_eq : (2 : ℕ) + m = m + 2 := by ring
-          rw [h_eq]; exact h_parent
-        exact eigenvectorChartIteratedPartial_memWkp_of_memWkp
-          (I := I) (M := M) g r s i α P₀ m 2 h_parent_2_m (Fin.init dirs)
-      have h_swap :=
-        chosenWeakPartialOrZero_swap_ae_of_memWkp_two
-          hΩ_open h_inner_memWkp_2_2 a (dirs (Fin.last m))
-      have h_final :
-          chosenWeakPartialOrZero (d := Module.finrank ℝ E) 2 a
-              (chosenWeakPartialOrZero (d := Module.finrank ℝ E) 2 (dirs (Fin.last m))
-                (eigenvectorChartIteratedPartial (I := I) (M := M)
-                  g r s i α P₀ m (Fin.init dirs)) Ω) Ω =
-            chosenWeakPartialOrZero (d := Module.finrank ℝ E) 2 a
-              (eigenvectorChartIteratedPartial (I := I) (M := M)
-                g r s i α P₀ (m + 1) dirs) Ω := by
-        rw [← h_dirs_unfold]
-      calc eigenvectorChartIteratedPartial (I := I) (M := M)
-              g r s i α P₀ (m + 2) (Fin.cons a dirs)
-          = chosenWeakPartialOrZero (d := Module.finrank ℝ E) 2 (dirs (Fin.last m))
-              (eigenvectorChartIteratedPartial (I := I) (M := M)
-                g r s i α P₀ (m + 1) (Fin.cons a (Fin.init dirs))) Ω :=
-            h_lhs_unfold
-        _ =ᵐ[(volume : Measure EuclN).restrict Ω]
-            chosenWeakPartialOrZero (d := Module.finrank ℝ E) 2 (dirs (Fin.last m))
-              (chosenWeakPartialOrZero (d := Module.finrank ℝ E) 2 a
-                (eigenvectorChartIteratedPartial (I := I) (M := M)
-                  g r s i α P₀ m (Fin.init dirs)) Ω) Ω := h_propagate
-        _ =ᵐ[(volume : Measure EuclN).restrict Ω]
-            chosenWeakPartialOrZero (d := Module.finrank ℝ E) 2 a
-              (chosenWeakPartialOrZero (d := Module.finrank ℝ E) 2 (dirs (Fin.last m))
-                (eigenvectorChartIteratedPartial (I := I) (M := M)
-                  g r s i α P₀ m (Fin.init dirs)) Ω) Ω := h_swap
-        _ = chosenWeakPartialOrZero (d := Module.finrank ℝ E) 2 a
-              (eigenvectorChartIteratedPartial (I := I) (M := M)
-                g r s i α P₀ (m + 1) dirs) Ω := h_final
+  intro m dirs a h_parent
+  classical
+  set Ω : Set EuclN := chartTargetEuclid (I := I) (M := M) α with hΩ_def
+  have hΩ_open : IsOpen Ω := chartTargetEuclid_isOpen (I := I) (M := M) α
+  have h_bridge := eigenvectorChartIteratedPartial_eq_iterWeakPartial
+    (I := I) (M := M) g r s i α P₀
+  have h1 : eigenvectorChartIteratedPartial (I := I) (M := M)
+        g r s i α P₀ (m + 1) (Fin.cons a dirs) =ᵐ[volume.restrict Ω]
+      iterWeakPartial 2 (m + 1) (Fin.cons a dirs)
+        (eigenvectorChartComponentFun (I := I) (M := M) g r s i α P₀) Ω :=
+    Filter.EventuallyEq.of_eq (h_bridge (m + 1) (Fin.cons a dirs))
+  have h2 : iterWeakPartial 2 (m + 1) (Fin.cons a dirs)
+        (eigenvectorChartComponentFun (I := I) (M := M) g r s i α P₀) Ω
+      =ᵐ[volume.restrict Ω]
+        chosenWeakPartialOrZero 2 a
+          (iterWeakPartial 2 m dirs
+            (eigenvectorChartComponentFun (I := I) (M := M) g r s i α P₀) Ω) Ω :=
+    iterWeakPartial_cons_eq_chosenWeakPartial_ae (d := Module.finrank ℝ E)
+      hΩ_open h_parent dirs a
+  have h3 : chosenWeakPartialOrZero 2 a
+        (iterWeakPartial 2 m dirs
+          (eigenvectorChartComponentFun (I := I) (M := M) g r s i α P₀) Ω) Ω
+      =ᵐ[volume.restrict Ω]
+        chosenWeakPartialOrZero 2 a
+          (eigenvectorChartIteratedPartial (I := I) (M := M)
+            g r s i α P₀ m dirs) Ω := by
+    rw [h_bridge m dirs]
+  exact h1.trans (h2.trans h3)
 
 omit [CompleteSpace E] in
 private theorem eigenvectorIteratedPartial_memWkp_of_chartH_at_all_indices
@@ -257,47 +206,27 @@ theorem eigenvectorChartComponent_memWkp_m_plus_two_of_iterated
       (eigenvectorChartComponentFun (I := I) (M := M) g r s i α P₀)
       (chartTargetEuclid (I := I) (M := M) α) := by
   classical
-  have h_general : ∀ (gap : ℕ) (j : ℕ), j + gap = m →
-      ∀ (dirs : Fin j → Fin (Module.finrank ℝ E)),
-        DifferentialGeometry.Analysis.Sobolev.Euclidean.MemWkp
-          (d := Module.finrank ℝ E) (gap + 2) 2
-          (eigenvectorChartIteratedPartial (I := I) (M := M)
-            g r s i α P₀ j dirs)
-          (chartTargetEuclid (I := I) (M := M) α) := by
-    intro gap
-    induction gap with
-    | zero =>
-        intro j hj dirs
-        subst hj
-        simpa using h_top_memWkp_two dirs
-    | succ gap ih =>
-        intro j hj dirs
-        have h_engine :=
-          eigenvectorIteratedPartial_memWkp_of_chartH_at_all_indices
-            (I := I) (M := M) g r s i α P₀ (gap + 1) j dirs
-        have hj_le : j ≤ m := by omega
-        have h_w1p : ∀ idx_all : Fin j → Fin (Module.finrank ℝ E),
-            DifferentialGeometry.Analysis.Sobolev.Euclidean.MemWkp
-              (d := Module.finrank ℝ E) 1 2
-              (eigenvectorChartIteratedPartial (I := I) (M := M)
-                g r s i α P₀ j idx_all)
-              (chartTargetEuclid (I := I) (M := M) α) :=
-          fun idx_all => h_intermediate_w1p j hj_le idx_all
-        have h_succ : ∀ idx_next : Fin (j + 1) → Fin (Module.finrank ℝ E),
-            DifferentialGeometry.Analysis.Sobolev.Euclidean.MemWkp
-              (d := Module.finrank ℝ E) ((gap + 1) + 1) 2
-              (eigenvectorChartIteratedPartial (I := I) (M := M)
-                g r s i α P₀ (j + 1) idx_next)
-              (chartTargetEuclid (I := I) (M := M) α) := by
-          intro idx_next
-          have h_ih := ih (j + 1) (by omega) idx_next
-          have h_eq : (gap + 1) + 1 = gap + 2 := by ring
-          rw [h_eq]
-          exact h_ih
-        exact h_engine h_w1p h_succ
-  have h_final := h_general m 0 (by omega) Fin.elim0
-  rw [eigenvectorChartIteratedPartial_zero] at h_final
-  exact h_final
+  set Ω : Set EuclN := chartTargetEuclid (I := I) (M := M) α with hΩ_def
+  have hΩ_open : IsOpen Ω := chartTargetEuclid_isOpen (I := I) (M := M) α
+  have h_bridge := eigenvectorChartIteratedPartial_eq_iterWeakPartial
+    (I := I) (M := M) g r s i α P₀
+  have h1' : ∀ (j : ℕ), j ≤ m →
+      ∀ (idx : Fin j → Fin (Module.finrank ℝ E)),
+        MemWkp (d := Module.finrank ℝ E) 1 2
+          (iterWeakPartial 2 j idx
+            (eigenvectorChartComponentFun (I := I) (M := M) g r s i α P₀) Ω) Ω := by
+    intro j hj idx
+    rw [← h_bridge j idx]
+    exact h_intermediate_w1p j hj idx
+  have h2' : ∀ (idx : Fin m → Fin (Module.finrank ℝ E)),
+      MemWkp (d := Module.finrank ℝ E) 2 2
+        (iterWeakPartial 2 m idx
+          (eigenvectorChartComponentFun (I := I) (M := M) g r s i α P₀) Ω) Ω := by
+    intro idx
+    rw [← h_bridge m idx]
+    exact h_top_memWkp_two idx
+  exact memWkp_add_two_of_iterated_partials (d := Module.finrank ℝ E)
+    hΩ_open h1' h2'
 
 end TensorSpectral
 end Parabolic

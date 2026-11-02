@@ -7,8 +7,8 @@ open scoped ENNReal NNReal
 
 namespace DifferentialGeometry.Analysis.Parabolic.Dirichlet
 
-open Bundle Manifold
-open scoped ContDiff Manifold
+open Bundle _root_.Manifold
+open scoped ContDiff _root_.Manifold
 
 open DifferentialGeometry.Analysis.Laplacian
 open DifferentialGeometry.Analysis.Laplacian.WithBoundary.Dirichlet

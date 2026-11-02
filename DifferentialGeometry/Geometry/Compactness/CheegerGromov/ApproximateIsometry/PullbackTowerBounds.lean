@@ -26,7 +26,7 @@ variable {N : Type u} [TopologicalSpace N] [ChartedSpace H N] [IsManifold I ∞ 
 
 section PartialTrans
 
-noncomputable def PartialDiffeomorph.trans {P : Type u} [TopologicalSpace P]
+protected noncomputable def PartialDiffeomorph.trans {P : Type u} [TopologicalSpace P]
     [ChartedSpace H P] [hManifoldP : IsManifold I ∞ P]
     (Φ : PartialDiffeomorph I I M N (∞ : WithTop ℕ∞))
     (Φ' : PartialDiffeomorph I I N P (∞ : WithTop ℕ∞)) :

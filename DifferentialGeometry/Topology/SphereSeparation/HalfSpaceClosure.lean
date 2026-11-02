@@ -555,7 +555,7 @@ theorem chart_transition_mem_contDiffGroupoid
       OpenPartialHomeomorph.lift_openEmbedding_trans]
     exact hba'
 
-theorem mem_chart_source (hB : IsOpen B) (p : closure B) (hp : p.1 ∈ B) :
+protected theorem mem_chart_source (hB : IsOpen B) (p : closure B) (hp : p.1 ∈ B) :
     p ∈ (chart hB p hp).source := by
   let U : TopologicalSpace.Opens N := ⟨B, hB⟩
   let pU : U := ⟨p.1, hp⟩
@@ -576,7 +576,7 @@ theorem mem_chart_source (hB : IsOpen B) (p : closure B) (hp : p.1 ∈ B) :
 theorem chart_apply_zero_pos (hB : IsOpen B) (p : closure B)
     (hp : p.1 ∈ B) :
     0 < ((chart hB p hp) p).1 0 := by
-  have hout := (chart hB p hp).map_source (mem_chart_source hB p hp)
+  have hout := (chart hB p hp).map_source (SideInteriorChart.mem_chart_source hB p hp)
   rw [chart, OpenPartialHomeomorph.trans_target] at hout
   exact hout.1
 

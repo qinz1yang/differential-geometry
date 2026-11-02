@@ -2,6 +2,7 @@ import DifferentialGeometry.Geometry.Compactness.CheegerGromov.CenterOfMass.Aver
 import DifferentialGeometry.Geometry.Compactness.CheegerGromov.Covering.ExponentialBallCovering
 import DifferentialGeometry.Geometry.Compactness.CheegerGromov.Gluing.Partition.NormalBump
 import DifferentialGeometry.Geometry.Compactness.CheegerGromov.Gluing.Source.Cage
+import DifferentialGeometry.Geometry.Exponential.NormalBall.Radial
 
 open DifferentialGeometry.Geometry.Curvature
 
@@ -146,57 +147,9 @@ theorem gluing_atom_eq_dist
   let : T2Space Y.M := Y.t2
   let : T2Space (TangentBundle I Y.M) := Y.t2TangentBundle
   let : MetricSpace Y.M := P.ms
-  have hlocal (hdist : dist p q < 4 * lam) :
-      gluingAtom Y p lam hlam q =
-        gluingBump lam hlam ((dist p q) ^ 2) := by
-    obtain ⟨v, hvtgt, _hvdom, hvlen, hqexp⟩ :=
-      properBallNormal (I := I) Y P hR (by
-        rw [Metric.mem_ball, dist_comm]
-        exact hdist)
-    let ψ := normalChartAt (I := I) Y.metric p
-    have hsymm : ψ.symm v =
-        expMap (I := I) Y.metric p (show TangentSpace I p from v) := by
-      simpa only [ψ] using
-        normalChartAt_symm_apply (I := I) Y.metric p hvtgt
-    have hqSymm : q = ψ.symm v := hqexp.trans hsymm.symm
-    have hqsrc : q ∈ ψ.source := by
-      rw [hqSymm]
-      exact ψ.symm.map_source hvtgt
-    have hchart : ψ q = v := by
-      rw [hqSymm]
-      exact ψ.toPartialEquiv.right_inv hvtgt
-    have hquad_nonneg : 0 ≤ Y.metric.inner p v v := by
-      exact (mul_nonneg
-        (metricCoerciveConst_pos (I := I) Y.metric p).le
-        (sq_nonneg ‖v‖)).trans
-          (metricCoerciveConst_le (I := I) Y.metric p v)
-    rw [gluingAtom, quadNormal_of_mem Y.metric p
-      (gluingBump lam hlam) (by simpa only [ψ] using hqsrc)]
-    rw [show normalChartAt (I := I) Y.metric p q = v by
-      simpa only [ψ] using hchart]
-    congr 1
-    calc
-      Y.metric.inner p v v =
-          (Real.sqrt (Y.metric.inner p v v)) ^ 2 :=
-        (Real.sq_sqrt hquad_nonneg).symm
-      _ = (dist p q) ^ 2 := by rw [hvlen]
-  by_cases hq : gluingAtom Y p lam hlam q = 0
-  · by_cases hb : gluingBump lam hlam ((dist p q) ^ 2) = 0
-    · exact hq.trans hb.symm
-    · have hsupp : (dist p q) ^ 2 ∈
-          Function.support (gluingBump lam hlam) := by
-        simpa only [Function.mem_support] using hb
-      rw [(gluingBump lam hlam).support_eq, Metric.mem_ball,
-        dist_zero_right, Real.norm_eq_abs,
-        abs_of_nonneg (sq_nonneg (dist p q)), gluing_bump_outer_radius] at hsupp
-      have hdist : dist p q < 4 * lam := by
-        have hdist0 : 0 ≤ dist p q := dist_nonneg
-        nlinarith
-      exact False.elim (hb ((hlocal hdist).symm.trans hq))
-  · have hmem := gluing_atom_mem_ball (I := I) Y P lam hlam hR hq
-    have hdist : dist p q < 4 * lam := by
-      simpa only [Metric.mem_ball, dist_comm] using hmem
-    exact hlocal hdist
+  simpa only [gluingAtom] using
+    quadNormal_eq_bump_dist_sq (I := I) Y P (gluingBump lam hlam)
+      ((gluing_bump_outer_radius_lt lam hlam).trans hR)
 
 variable {X : PointedRiemannianSeq.{u, uE, uH} (I := I)}
 

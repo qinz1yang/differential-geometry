@@ -3,6 +3,7 @@ import DifferentialGeometry.Geometry.Curvature.Metric.DerivativeNormCompatibilit
 import DifferentialGeometry.Geometry.Flow.RicciFlow.Compactness.Bounds.Curvature.TowerBridge
 import DifferentialGeometry.Geometry.Curvature.Bounds.PersistGeom
 import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.WBNLevelAux
+import DifferentialGeometry.Geometry.Metric.Completeness
 
 set_option autoImplicit false
 
@@ -92,6 +93,9 @@ theorem isCompact_closedBall_scaled {R ρ : ℝ} (hR : 0 < R) (hρ : 0 < ρ)
     (x : ballU H R)
     (hx : (x : H.Carrier) ∈ riemannianBallOf H.metric H.basepoint (2 * R - ρ)) :
     IsCompact {y : ballU H R | riemannianEDistOf g x y ≤ ENNReal.ofReal (ρ / 4)} := by
+  let rG : ℝ := ρ / (2 * Real.sqrt 2)
+  have hsqrt2 : 0 < Real.sqrt 2 := Real.sqrt_pos.2 (by norm_num)
+  have hrG : 0 < rG := by positivity
   have hKc : IsCompact {y : ballU H R | riemannianEDistOf H.metric H.basepoint (y : H.Carrier) ≤
       ENNReal.ofReal (2 * R - ρ / 2)} := by
     rw [Topology.IsEmbedding.subtypeVal.isCompact_iff]
@@ -102,34 +106,45 @@ theorem isCompact_closedBall_scaled {R ρ : ℝ} (hR : 0 < R) (hρ : 0 < ρ)
     · intro hy
       refine ⟨⟨y, ?_⟩, hy, rfl⟩
       exact lt_of_le_of_lt hy (ENNReal.ofReal_lt_ofReal_iff (by linarith) |>.2 (by linarith))
-  have hclosed : IsClosed {y : ballU H R | riemannianEDistOf g x y ≤ ENNReal.ofReal (ρ / 4)} :=
-    isClosed_le (by unfold riemannianEDistOf; exact continuous_riemannianEDist g x) continuous_const
-  refine hKc.of_isClosed_subset hclosed ?_
-  intro y hy
-  change riemannianEDistOf g x y ≤ ENNReal.ofReal (ρ / 4) at hy
-  change riemannianEDistOf H.metric H.basepoint (y : H.Carrier) ≤ ENNReal.ofReal (2 * R - ρ / 2)
-  have h1 := edistOf_le_of_quad g (H.metric.restrictOpen (ballU H R))
-    (c := 2) (by norm_num) hcomp x y
-  have h2 := riemannianEDistOf_le_restrictOpen H.metric (ballU H R) x y
-  have h3 : riemannianEDistOf H.metric (x : H.Carrier) (y : H.Carrier) ≤ ENNReal.ofReal (ρ / 2) := by
-    refine h2.trans (h1.trans ?_)
-    calc ENNReal.ofReal (Real.sqrt 2) * riemannianEDistOf g x y
-        ≤ ENNReal.ofReal (Real.sqrt 2) * ENNReal.ofReal (ρ / 4) := by gcongr
-      _ = ENNReal.ofReal (Real.sqrt 2 * (ρ / 4)) := (ENNReal.ofReal_mul (Real.sqrt_nonneg _)).symm
-      _ ≤ ENNReal.ofReal (ρ / 2) := by
-        apply ENNReal.ofReal_le_ofReal
-        have : Real.sqrt 2 ≤ 2 := by
-          rw [Real.sqrt_le_left (by norm_num)]; norm_num
-        nlinarith
-  change riemannianEDistOf H.metric H.basepoint (x : H.Carrier) < ENNReal.ofReal (2 * R - ρ) at hx
-  have hpos : 0 < 2 * R - ρ := ENNReal.ofReal_pos.1 ((show (0 : ℝ≥0∞) ≤ _ from bot_le).trans_lt hx)
-  calc riemannianEDistOf H.metric H.basepoint (y : H.Carrier)
-      ≤ riemannianEDistOf H.metric H.basepoint (x : H.Carrier) +
-          riemannianEDistOf H.metric (x : H.Carrier) (y : H.Carrier) :=
-        riemannianEDistOf_triangle H.metric _ _ _
-    _ ≤ ENNReal.ofReal (2 * R - ρ) + ENNReal.ofReal (ρ / 2) := add_le_add hx.le h3
-    _ = ENNReal.ofReal (2 * R - ρ / 2) := by
-        rw [← ENNReal.ofReal_add hpos.le (by linarith)]; congr 1; ring
+  have hclosedG : IsClosed (riemannianClosedBallOf (H.metric.restrictOpen (ballU H R)) x rG) :=
+    DifferentialGeometry.Geometry.Metric.isClosed_riemannianClosedBallOf _ x _
+  have hsubG : riemannianClosedBallOf (H.metric.restrictOpen (ballU H R)) x rG ⊆
+      {y : ballU H R | riemannianEDistOf H.metric H.basepoint (y : H.Carrier) ≤
+        ENNReal.ofReal (2 * R - ρ / 2)} := by
+    intro y hy
+    change riemannianEDistOf H.metric H.basepoint (y : H.Carrier) ≤
+      ENNReal.ofReal (2 * R - ρ / 2)
+    have hpos : 0 < 2 * R - ρ :=
+      ENNReal.ofReal_pos.1 ((show (0 : ℝ≥0∞) ≤ _ from bot_le).trans_lt hx)
+    have h1 : riemannianEDistOf H.metric (x : H.Carrier) (y : H.Carrier) ≤
+        riemannianEDistOf (H.metric.restrictOpen (ballU H R)) x y :=
+      riemannianEDistOf_le_restrictOpen H.metric (ballU H R) x y
+    have hle : rG ≤ ρ / 2 := by
+      rw [div_le_div_iff₀ (by positivity) (by norm_num : (0 : ℝ) < 2)]
+      have hρ : 0 ≤ ρ := hρ.le
+      nlinarith [Real.one_le_sqrt.mpr (by norm_num : (1 : ℝ) ≤ 2)]
+    calc
+      riemannianEDistOf H.metric H.basepoint (y : H.Carrier)
+          ≤ riemannianEDistOf H.metric H.basepoint (x : H.Carrier) +
+              riemannianEDistOf H.metric (x : H.Carrier) (y : H.Carrier) :=
+            riemannianEDistOf_triangle H.metric _ _ _
+      _ ≤ ENNReal.ofReal (2 * R - ρ) + ENNReal.ofReal rG :=
+        add_le_add hx.le (h1.trans hy)
+      _ = ENNReal.ofReal (2 * R - ρ + rG) :=
+        (ENNReal.ofReal_add hpos.le hrG.le).symm
+      _ ≤ ENNReal.ofReal (2 * R - ρ / 2) :=
+        ENNReal.ofReal_le_ofReal (by linarith)
+  have hK : IsCompact (riemannianClosedBallOf (H.metric.restrictOpen (ballU H R)) x rG) :=
+    hKc.of_isClosed_subset hclosedG hsubG
+  have hmain := isCompact_closedBall_of_inner_le (g := g)
+    (G := H.metric.restrictOpen (ballU H R)) (x := x) (r := rG)
+    (c := 2) (by norm_num) hcomp hK
+  have hrad : rG / Real.sqrt 2 = ρ / 4 := by
+    have hsqrt : Real.sqrt 2 ≠ 0 := ne_of_gt hsqrt2
+    dsimp only [rG]
+    field_simp [hsqrt]
+    nlinarith [Real.sq_sqrt (show (0 : ℝ) ≤ 2 by norm_num)]
+  simpa only [riemannianClosedBallOf, hrad] using hmain
 
 end Ball
 

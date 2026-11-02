@@ -47,7 +47,7 @@ theorem CuspMap.coarse_inverse_bounds {hn : 1 ≤ n} {P Q : Subgroup (PO n 1)}
       (∀ y, dist (M.toEquiv (M.toEquiv.symm y)) y ≤ 0) := by
   constructor <;> intro x <;> simp only [Equiv.symm_apply_apply, Equiv.apply_symm_apply, dist_self, le_refl]
 
-def CuspMap.symm {hn : 1 ≤ n} {P Q : Subgroup (PO n 1)}
+protected def CuspMap.symm {hn : 1 ≤ n} {P Q : Subgroup (PO n 1)}
     {f : P ≃* Q} {ξ η : BoundaryH n} (M : CuspMap hn f ξ η) : CuspMap hn f.symm η ξ where
   toEquiv := M.toEquiv.symm
   error := M.inverseError

@@ -32,8 +32,8 @@ theorem exists_uniform_fixed_density_nirenberg_coefficients_bound
     ∃ δ : ℝ, 0 < δ ∧ ∃ L : ℝ, 0 ≤ L ∧ Metric.cthickening δ K ⊆ Ω ∧
       ∀ t ∈ J, ∀ (k : Fin (Module.finrank ℝ E)) (s : ℝ), |s| ≤ δ → ∀ z ∈ K,
         ∀ i j,
-          (|translate k s (A t i j) z| ≤ L ∧ |diffQuot k s (A t i j) z| ≤ L) ∧
-          (|translate k s (R t i j) z| ≤ L ∧ |diffQuot k s (R t i j) z| ≤ L) := by
+          (|Sobolev.translate k s (A t i j) z| ≤ L ∧ |diffQuot k s (A t i j) z| ≤ L) ∧
+          (|Sobolev.translate k s (R t i j) z| ≤ L ∧ |diffQuot k s (R t i j) z| ≤ L) := by
   intro A P R
   have htarget : Ω ⊆ chartTargetEuclid (I := I) α :=
     hΩs.trans (image_mono interior_subset)
@@ -45,7 +45,7 @@ theorem exists_uniform_fixed_density_nirenberg_coefficients_bound
       (D.regular ×ˢ Ω) :=
     invGramOnEuclid_family_contDiffOn hG Subset.rfl α hΩs i j
   have hP : ContDiffOn ℝ ∞ (fun p : ℝ × EuclN => P p.2) (D.regular ×ˢ Ω) :=
-    ((φ.contMDiff.comp_contMDiffOn (contMDiffOn_chart_symm (I := I) α)).contDiffOn).comp
+    ((φ.contMDiff.comp_contMDiffOn (MetricExtension.contMDiffOn_chart_symm (I := I) α)).contDiffOn).comp
       contDiff_snd.contDiffOn (fun p hp => htarget hp.2)
   have hPd : ContDiffOn ℝ ∞
       (fun p : ℝ × EuclN => fderiv ℝ P p.2) (D.regular ×ˢ Ω) :=

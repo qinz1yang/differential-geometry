@@ -167,7 +167,7 @@ lemma UnrestrictedSmoothScalar.continuous_inner_grad
   continuous_g_inner_gradFun_gradFun_euclideanHalfSpace (n := n) (M := M) g f.smooth h.smooth
 
 omit [T2Space M] [CompactSpace M] in
-lemma UnrestrictedSmoothScalar.continuous_mul
+protected lemma UnrestrictedSmoothScalar.continuous_mul
     {g : SmoothRiemannianMetric (I_half n) M} (f h : UnrestrictedSmoothScalar g) :
     Continuous (fun x : M => f.toFun x * h.toFun x) :=
   f.smooth.continuous.mul h.smooth.continuous

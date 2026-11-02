@@ -172,8 +172,9 @@ theorem covariant_derivative_step_accumulation_two_le_comparison_constant
       CA1 * (Real.sqrt (normSq0S (I := I) g₂ x (r + 1) (diffStep (I := I) g₁ g₂ r T x))
         + Real.sqrt (normSq0S (I := I) g₂ x (r + 2)
             (covStep (I := I) g₂ (r + 1) (diffStep (I := I) g₁ g₂ r T) x))) :=
-    covStepDiff_of_jets (I := I) g₁ g₂ (r + 1) (diffStep (I := I) g₁ g₂ r T) x
-      (metricUniformEquivalentOn_symm (I := I) hEq) hJet1 hJet2 hjet hx
+    DifferentialGeometry.Geometry.Metric.sqrt_normSq_covStep_diffStep_le_of_metric_jets (I := I) g₁ g₂ (r + 1)
+      (diffStep (I := I) g₁ g₂ r T) x
+      (metricUniformEquivalentOn_symm (I := I) hEq) hJet1 hjet hJet2 hx
   have hb3' : Real.sqrt (normSq0S (I := I) g₂ x (r + 3)
         (covStep (I := I) g₂ (r + 2)
           (diffStep (I := I) g₁ g₂ (r + 1) (iterCov (I := I) g₂ r T 1)) x)) ≤
@@ -186,8 +187,8 @@ theorem covariant_derivative_step_accumulation_two_le_comparison_constant
   have hb2b' : Real.sqrt (normSq0S (I := I) g₂ x (r + 2)
         (covStep (I := I) g₂ (r + 1) (diffStep (I := I) g₁ g₂ r T) x)) ≤
       CA0 * (p0 + p1) :=
-    covStepDiff_of_jets (I := I) g₁ g₂ r T x
-      (metricUniformEquivalentOn_symm (I := I) hEq) hJet1 hJet2 hjet hx
+    DifferentialGeometry.Geometry.Metric.sqrt_normSq_covStep_diffStep_le_of_metric_jets (I := I) g₁ g₂ r T x
+      (metricUniformEquivalentOn_symm (I := I) hEq) hJet1 hjet hJet2 hx
   have hb2'' : Real.sqrt (normSq0S (I := I) g₂ x (r + 3)
         (covStep (I := I) g₂ (r + 2)
           (diffStep (I := I) g₁ g₂ (r + 1) (diffStep (I := I) g₁ g₂ r T)) x)) ≤

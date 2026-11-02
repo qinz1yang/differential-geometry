@@ -514,7 +514,7 @@ theorem realizedByPo_rotation {A : Matrix (Fin m) (Fin m) ℝ} (hA : Aᵀ * A = 
     RealizedByPo (fun z : Fin m → ℝ => A *ᵥ z) :=
   ⟨QuotientGroup.mk' _ (rotLor hA), fun x => rot_po_smul_horo hA x⟩
 
-theorem RealizedByPo.congr {F G : (Fin m → ℝ) → (Fin m → ℝ)} (h : ∀ x, F x = G x)
+protected theorem RealizedByPo.congr {F G : (Fin m → ℝ) → (Fin m → ℝ)} (h : ∀ x, F x = G x)
     (hF : RealizedByPo F) : RealizedByPo G := by
   obtain ⟨g, hg⟩ := hF
   exact ⟨g, fun x => by rw [← h x]; exact hg x⟩

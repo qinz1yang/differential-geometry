@@ -4,6 +4,7 @@ import DifferentialGeometry.Geometry.Curvature.DimensionThree.Reconstruction.Ric
 import DifferentialGeometry.Geometry.Flow.RicciFlow.Evolution.Ricci.Equation.Norm
 import DifferentialGeometry.Geometry.Curvature.DimensionThree.Norm
 import DifferentialGeometry.Geometry.Metric.SolutionBasic
+import DifferentialGeometry.Geometry.Metric.TensorInner.Tensor0S.Coordinates.Contraction
 
 open DifferentialGeometry.Geometry.Curvature
 open DifferentialGeometry.Geometry.Operator
@@ -18,6 +19,9 @@ attribute [local instance] Fintype.ofFinite Classical.propDecidable
 
 open scoped Manifold ContDiff BigOperators
 open DifferentialGeometry.Tensor0SBundle
+
+open private fin4ikjl from
+  DifferentialGeometry.Geometry.Metric.TensorInner.Tensor0S.Coordinates.Contraction
 
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace Real E]
 variable [FiniteDimensional Real E]
@@ -579,6 +583,8 @@ private theorem sum_delta4
   intro I0 _
   simp [prod_delta3_eq_ite]
 
+private abbrev generalFin4ikjl := fin4ikjl (Idx := Fin 3)
+
 private def fin4ikjl :
     (Fin 4 -> Fin 3) ≃ (((Fin 3 × Fin 3) × Fin 3) × Fin 3) where
   toFun f := (((f 0, f 2), f 1), f 3)
@@ -589,6 +595,9 @@ private def fin4ikjl :
   right_inv p := by
     rcases p with ⟨⟨⟨i, j⟩, k⟩, l⟩
     simp [DifferentialGeometry.Geometry.Curvature.slots4]
+
+private theorem fin4ikjl_eq_general :
+    fin4ikjl = generalFin4ikjl := rfl
 
 private theorem sum4ikjl {α : Type*} [AddCommMonoid α]
     (F : (Fin 4 -> Fin 3) -> α) :

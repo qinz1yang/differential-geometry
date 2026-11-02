@@ -9,6 +9,7 @@ import Mathlib.CategoryTheory.Groupoid.Subgroupoid
 import Mathlib.GroupTheory.PushoutI
 import DifferentialGeometry.Topology.PiecewiseLinear.HandlePieceChart
 import DifferentialGeometry.Topology.PiecewiseLinear.TubeFreeFaceStrips
+import DifferentialGeometry.Topology.PiecewiseLinear.FiniteGluing
 
 open Set Topology
 
@@ -249,59 +250,51 @@ theorem IsTube.exists_isPLHomeomorphOn_glue {D Dbd : Finset E3 → Set E3}
     ∃ f : E3 → E3, IsPLHomeomorphOn f N (⋃ v ∈ K.vertices, B v) ∧
       ∀ v ∈ K.vertices, EqOn f (fv v) (C v) := by
   classical
-  let f : E3 → E3 := fun x =>
-    if hx : ∃ v, v ∈ K.vertices ∧ x ∈ C v then fv hx.choose x else x
-  have hfC : ∀ v ∈ K.vertices, EqOn f (fv v) (C v) := by
-    intro v hv x hx
-    have hex : ∃ v, v ∈ K.vertices ∧ x ∈ C v := ⟨v, hv, hx⟩
-    have hch := hex.choose_spec
-    change (if hx : ∃ v, v ∈ K.vertices ∧ x ∈ C v then fv hx.choose x else x) = fv v x
-    rw [dite_eq_left hex]
-    by_cases heq : hex.choose = v
-    · rw [heq]
-    · have h1 : x ∈ frontier (C hex.choose) :=
-        ht.dualCell_inter_subset_frontier hch.1 hv heq ⟨hch.2, hx⟩
-      have h2 : x ∈ frontier (C v) :=
-        ht.dualCell_inter_subset_frontier hv hch.1 (Ne.symm heq) ⟨hx, hch.2⟩
-      rw [hfvψ _ hch.1 h1, hfvψ v hv h2]
-  have hind : ∀ W : Finset E3, (↑W : Set E3) ⊆ K.vertices →
-      IsPolyhedron (⋃ v ∈ W, C v) ∧ IsPLHomeomorphOn f (⋃ v ∈ W, C v) (⋃ v ∈ W, B v) := by
-    intro W
-    induction W using Finset.induction_on with
-    | empty =>
-      intro _
-      simp only [Finset.notMem_empty, iUnion_of_empty, iUnion_empty]
-      exact ⟨IsPolyhedron.empty, bijOn_empty f, fun x hx => absurd hx (notMem_empty x),
-        fun x hx => absurd hx (notMem_empty x)⟩
-    | insert a W haW ih =>
-      intro hW
-      have ha : a ∈ K.vertices := hW (Finset.mem_coe.mpr (Finset.mem_insert_self a W))
-      have hW' : (↑W : Set E3) ⊆ K.vertices := fun w hw =>
-        hW (Finset.mem_coe.mpr (Finset.mem_insert_of_mem (Finset.mem_coe.mp hw)))
-      obtain ⟨hPpoly, hIH⟩ := ih hW'
-      have hfa : IsPLHomeomorphOn f (C a) (B a) := (hfv a ha).congr (hfC a ha)
-      have hmeet' : f '' (C a ∩ ⋃ w ∈ W, C w) = B a ∩ ⋃ w ∈ W, B w := by
-        apply Subset.antisymm
-        · rintro _ ⟨x, ⟨hxa, hxW⟩, rfl⟩
-          obtain ⟨w, hw, hxw⟩ := mem_iUnion₂.mp hxW
-          have hw' := hW' (Finset.mem_coe.mpr hw)
-          refine ⟨hfa.bijOn.mapsTo hxa, mem_iUnion₂.mpr ⟨w, hw, ?_⟩⟩
-          rw [hfC w hw' hxw]
-          exact (hfv w hw').bijOn.mapsTo hxw
-        · rintro y ⟨hya, hyW⟩
-          obtain ⟨w, hw, hyw⟩ := mem_iUnion₂.mp hyW
-          have hw' := hW' (Finset.mem_coe.mpr hw)
-          have haw : a ≠ w := fun h' => haW (h' ▸ hw)
-          obtain ⟨x, ⟨hxa, hxw⟩, rfl⟩ := hmeet a ha w hw' haw ⟨hya, hyw⟩
-          refine ⟨x, ⟨hxa, mem_iUnion₂.mpr ⟨w, hw, hxw⟩⟩, ?_⟩
-          rw [hfC a ha hxa]
-          exact hfvψ a ha (ht.dualCell_inter_subset_frontier ha hw' haw ⟨hxa, hxw⟩)
-      have hU := hfa.union hIH (ht.dualBall a ha).isPolyhedron hPpoly hmeet'
-      rw [Finset.set_biUnion_insert, Finset.set_biUnion_insert]
-      exact ⟨(ht.dualBall a ha).isPolyhedron.union hPpoly, hU⟩
-  obtain ⟨-, hfin⟩ := hind ht.finite_vertices.toFinset (by simp)
-  simp only [Set.Finite.mem_toFinset] at hfin
+  let ι := {v : E3 // v ∈ K.vertices}
+  let result :=
+    letI : Finite ι := ht.finite_vertices.to_subtype
+    exists_isPLHomeomorphOn_iUnion
+      (P := fun v : ι => C v) (Q := fun v : ι => B v) (f := fun v : ι => fv v)
+      (fun v => (ht.dualBall v v.property).isPolyhedron)
+      (fun v => hfv v v.property)
+      (fun u v x hx => by
+        by_cases huv : u = v
+        · subst v
+          rfl
+        · have huv' : (u : E3) ≠ v := fun h => huv (Subtype.ext h)
+          have hxu : x ∈ frontier (C u) :=
+            ht.dualCell_inter_subset_frontier u.property v.property huv' hx
+          have hxv : x ∈ frontier (C v) :=
+            ht.dualCell_inter_subset_frontier v.property u.property (Ne.symm huv')
+              ⟨hx.2, hx.1⟩
+          rw [hfvψ u u.property hxu, hfvψ v v.property hxv])
+      (fun u v => by
+        by_cases huv : u = v
+        · subst v
+          simpa using (hfv u u.property).bijOn.image_eq
+        · have huv' : (u : E3) ≠ v := fun h => huv (Subtype.ext h)
+          apply Subset.antisymm
+          · rintro _ ⟨x, hx, rfl⟩
+            have hxu : x ∈ frontier (C u) :=
+              ht.dualCell_inter_subset_frontier u.property v.property huv' hx
+            have hxv : x ∈ frontier (C v) :=
+              ht.dualCell_inter_subset_frontier v.property u.property (Ne.symm huv')
+                ⟨hx.2, hx.1⟩
+            refine ⟨(hfv u u.property).bijOn.mapsTo hx.1, ?_⟩
+            rw [hfvψ u u.property hxu, ← hfvψ v v.property hxv]
+            exact (hfv v v.property).bijOn.mapsTo hx.2
+          · rintro y hy
+            obtain ⟨x, hx, hxy⟩ := hmeet u u.property v v.property huv' hy
+            refine ⟨x, hx, ?_⟩
+            have hxu : x ∈ frontier (C u) :=
+              ht.dualCell_inter_subset_frontier u.property v.property huv' hx
+            rw [hfvψ u u.property hxu]
+            exact hxy)
+  obtain ⟨f, hf, hfC⟩ := result
+  refine ⟨f, ?_, fun v hv => hfC ⟨v, hv⟩⟩
   rw [ht.unionEq]
-  exact ⟨f, hfin, hfC⟩
+  rw [← Set.iUnion_subtype (fun v => v ∈ K.vertices) (fun v => C v),
+    ← Set.iUnion_subtype (fun v => v ∈ K.vertices) (fun v => B v)]
+  exact hf
 
 end DifferentialGeometry.Topology.PiecewiseLinear

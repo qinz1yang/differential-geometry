@@ -62,7 +62,7 @@ def inverseCentersEquiv (T : MatchedTruncation hn Γ Λ f r) :
   left_inv η := (inverseLocalData T η).center_eq
   right_inv i := T.centersEquiv.injective (inverseLocalData T (T.centersEquiv i)).center_eq
 
-def MatchedTruncation.symm (T : MatchedTruncation hn Γ Λ f r) :
+protected def MatchedTruncation.symm (T : MatchedTruncation hn Γ Λ f r) :
     MatchedTruncation hn Λ Γ f.symm r where
   source := T.target
   target := T.source

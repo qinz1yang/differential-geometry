@@ -2,6 +2,7 @@ import DifferentialGeometry.Geometry.Flow.RicciFlow.Evolution.Scalar.IntrinsicDe
 import DifferentialGeometry.Geometry.Flow.RicciFlow.Evolution.Scalar.RicciTrace
 import DifferentialGeometry.Analysis.Multilinear.Alternating.Defs
 import DifferentialGeometry.Geometry.Metric.SolutionBasic
+import DifferentialGeometry.Geometry.Curvature.Bochner.ContractedBianchi
 
 set_option autoImplicit false
 
@@ -9,7 +10,7 @@ noncomputable section
 
 namespace DifferentialGeometry.RicciFlow
 
-open Bundle DifferentialGeometry.Tensor0SBundle
+open Bundle _root_.Manifold DifferentialGeometry.Tensor0SBundle
 open DifferentialGeometry.Geometry.Curvature
 open DifferentialGeometry.Geometry.Operator
 open DifferentialGeometry.Tensor.Coordinates
@@ -425,6 +426,52 @@ theorem hamiltonCurvatureRicciAt_eq_neg_rm04RicciContractionAt
       simp only [neg_mul, Finset.sum_neg_distrib]
 
 omit [SigmaCompactSpace M] in
+private theorem hamiltonScalarHessianAt_eq_hessianScalar
+    (g : SmoothRiemannianMetric I M) (x : M) :
+    hamiltonScalarHessianAt (I := I) g x =
+      hessianScalar (I := I) (M := M) g x := by
+  classical
+  obtain ⟨basis, horth⟩ :=
+    DifferentialGeometry.Tensor0SBundle.exists_orthonormal_basis (I := I) (M := M) g x
+  let delta : Fin (Module.finrank ℝ (TangentSpace I x)) →
+      Fin (Module.finrank ℝ (TangentSpace I x)) → ℝ :=
+    identityInvMetric
+  have hinv : MetricInverseInBasis (I := I) (M := M) g x basis delta :=
+    DifferentialGeometry.Tensor0SBundle.metricInverseInBasis_identity_of_orthonormal
+      (I := I) g basis horth
+  apply ext0S_basis (I := I) basis
+  intro slots
+  let a : Fin (Module.finrank ℝ (TangentSpace I x)) := slots 0
+  let b : Fin (Module.finrank ℝ (TangentSpace I x)) := slots 1
+  have hslots : (fun i : Fin 2 => basis (slots i)) = vec2 (basis a) (basis b) := by
+    funext i
+    fin_cases i <;> rfl
+  simp only [component0S_apply, hslots]
+  rw [hamiltonScalarHessianAt_apply (I := I) g basis delta hinv (basis a) (basis b)]
+  rw [hessianScalar_apply_def]
+  exact (DifferentialGeometry.Tensor.RSTensor.nabla2Trace02 (I := I) (M := M)
+    (metricCov g) (metricCov_smooth (I := I) g) g
+    (DifferentialGeometry.Geometry.Connection.leviCivitaConnectionOfMetric_isMetricCompatible (I := I) g)
+    (metricRicci (I := I) (M := M) g) basis delta hinv (basis a) (basis b)).symm
+
+omit [SigmaCompactSpace M] in
+private theorem hamiltonRicciSquareAt_eq_ricciSquare
+    (g : SmoothRiemannianMetric I M) (x : M) :
+    hamiltonRicciSquareAt (I := I) g x =
+      ricciSquare (I := I) (M := M) g x := by
+  unfold hamiltonRicciSquareAt ricciSquare
+  rfl
+
+omit [SigmaCompactSpace M] in
+private theorem hamiltonCurvatureRicciAt_eq_rmRicciContraction
+    (g : SmoothRiemannianMetric I M) (x : M) :
+    hamiltonCurvatureRicciAt (I := I) g x =
+      rmRicciContraction (I := I) (M := M) g x := by
+  unfold hamiltonCurvatureRicciAt rmRicciContraction
+  rfl
+
+
+omit [SigmaCompactSpace M] in
 theorem hamiltonDivPAt_eq_rough_laplacian
     {D : RealTimeInterval}
     (S : SolutionOn (I := I) (M := M) D)
@@ -437,150 +484,15 @@ theorem hamiltonDivPAt_eq_rough_laplacian
           hamiltonScalarHessianAt (I := I) (S.family.metric (t : Real)) x -
         hamiltonRicciSquareAt (I := I) (S.family.metric (t : Real)) x +
         hamiltonCurvatureRicciAt (I := I) (S.family.metric (t : Real)) x := by
-  classical
-  let basis := DifferentialGeometry.Tensor.Coordinates.coordinateFrameAtToBasis
-    (I := I) x
-  let gInv : DifferentialGeometry.Tensor.Coordinates.CoordinateIdx (𝕜 := Real) E ->
-      DifferentialGeometry.Tensor.Coordinates.CoordinateIdx (𝕜 := Real) E -> Real :=
-    fun i j => coordInv (I := I) S x (t : Real) x i j
-  have hinv : MetricInverseInBasis (I := I) (M := M)
-      (S.family.metric (t : Real)) x basis gInv := by
-    simpa [basis, gInv] using coordInvReal (I := I) S x (t : Real)
-  have hInv : ∀ i j, gInv i j = gInv j i :=
-    MetricInverseInBasis.symmetric (I := I) (M := M) (S.family.metric (t : Real)) x
-      basis gInv hinv
-  apply ext0S_basis (I := I) basis
-  intro slots
-  let a := slots 0
-  let b := slots 1
-  have hslots : (fun q : Fin 2 => basis (slots q)) = vec2 (basis a) (basis b) := by
-    funext q
-    fin_cases q <;> rfl
-  have hcomm := (coordCommAt (I := I) S hS x) t x (by simp) a b
-  have hrough :
-      roughLap0STensor (I := I) (S.family.metric (t : Real))
-          (metricNabla2Ric (I := I) (M := M) (S.family.metric (t : Real)) x)
-          (vec2 (basis a) (basis b)) =
-        roughLapRicInFrame (M := M) (coordInv (I := I) S x)
-          (coordNab2Ric (I := I) S x) (t : Real) x a b := by
-    rw [roughLap0STensor_apply,
-      metricTraceFirstTwo0SAt_eq_sum_basis (I := I)
-        (S.family.metric (t : Real)) basis gInv hinv]
-    unfold metricTrace0S2InBasis roughLapRicInFrame
-    simp only [gInv, basis,
-      DifferentialGeometry.Tensor.Coordinates.coordinateFrameAt_toBasis_apply]
-    refine Finset.sum_congr rfl fun i _ => ?_
-    refine Finset.sum_congr rfl fun j _ => ?_
-    have hinput :
-        metricTraceInput (I := I)
-            (DifferentialGeometry.Tensor.Coordinates.coordinateFrameAt (I := I) x i x)
-            (DifferentialGeometry.Tensor.Coordinates.coordinateFrameAt (I := I) x j x)
-            (vec2
-              (DifferentialGeometry.Tensor.Coordinates.coordinateFrameAt (I := I) x a x)
-              (DifferentialGeometry.Tensor.Coordinates.coordinateFrameAt (I := I) x b x)) =
-          vec4
-            (DifferentialGeometry.Tensor.Coordinates.coordinateFrameAt (I := I) x i x)
-            (DifferentialGeometry.Tensor.Coordinates.coordinateFrameAt (I := I) x j x)
-            (DifferentialGeometry.Tensor.Coordinates.coordinateFrameAt (I := I) x a x)
-            (DifferentialGeometry.Tensor.Coordinates.coordinateFrameAt (I := I) x b x) := by
-      funext q
-      fin_cases q <;> rfl
-    rw [hinput,
-      metricNabla2Ric_coordinateFrameAt (I := I) S (t : Real) x]
-  have hdiv :
-      hamiltonDivPAt (I := I) (S.family.metric (t : Real)) x
-          (vec2 (basis a) (basis b)) =
-        roughLapRicInFrame (M := M) (coordInv (I := I) S x)
-            (coordNab2Ric (I := I) S x) (t : Real) x a b -
-          contractedNabla2RicLeftInFrame (M := M) (coordInv (I := I) S x)
-            (coordNab2Ric (I := I) S x) (t : Real) x a b := by
-    rw [hamiltonDivPAt_apply (I := I) (S.family.metric (t : Real))
-      basis gInv hinv (basis a) (basis b)]
-    unfold roughLapRicInFrame contractedNabla2RicLeftInFrame
-    simp only [gInv, basis,
-      DifferentialGeometry.Tensor.Coordinates.coordinateFrameAt_toBasis_apply]
-    simp_rw [metricNabla2Ric_coordinateFrameAt (I := I) S (t : Real) x]
-  have hhess :
-      hamiltonScalarHessianAt (I := I) (S.family.metric (t : Real)) x
-          (vec2 (basis a) (basis b)) =
-        scalarHessianFromNabla2RicInFrame (M := M) (coordInv (I := I) S x)
-          (coordNab2Ric (I := I) S x) (t : Real) x a b := by
-    rw [hamiltonScalarHessianAt_apply (I := I) (S.family.metric (t : Real))
-      basis gInv hinv (basis a) (basis b)]
-    unfold scalarHessianFromNabla2RicInFrame
-    simp only [gInv, basis,
-      DifferentialGeometry.Tensor.Coordinates.coordinateFrameAt_toBasis_apply]
-    refine Finset.sum_congr rfl fun i _ => ?_
-    refine Finset.sum_congr rfl fun j _ => ?_
-    rw [metricNabla2Ric_coordinateFrameAt (I := I) S (t : Real) x]
-  have hsquare :
-      hamiltonRicciSquareAt (I := I) (S.family.metric (t : Real)) x
-          (vec2 (basis a) (basis b)) =
-        ricciQuadraticCompInFrame (I := I) S (coordInv (I := I) S x)
-          (DifferentialGeometry.Tensor.Coordinates.coordinateFrameAt (I := I) x)
-          (t : Real) x a b := by
-    rw [hamiltonRicciSquareAt_apply (I := I) (S.family.metric (t : Real))
-      basis gInv hinv (basis a) (basis b)]
-    simp only [ricciQuadraticCompInFrame, ricciOneUpCompInFrame,
-      ricciCompInFrame, gInv, basis, Finset.sum_mul,
-      DifferentialGeometry.Tensor.Coordinates.coordinateFrameAt_toBasis_apply,
-      SolutionOn.ricciAt, SolutionFamily.ricciAt]
-    calc
-      (∑ i, ∑ j,
-          coordInv (I := I) S x (t : Real) x i j *
-            (metricRicciAt (I := I) (M := M) (S.base.metric (t : Real)) x
-                (vec2
-                  (DifferentialGeometry.Tensor.Coordinates.coordinateFrameAt (I := I) x a x)
-                  (DifferentialGeometry.Tensor.Coordinates.coordinateFrameAt (I := I) x i x)) *
-              metricRicciAt (I := I) (M := M) (S.base.metric (t : Real)) x
-                (vec2
-                  (DifferentialGeometry.Tensor.Coordinates.coordinateFrameAt (I := I) x j x)
-                  (DifferentialGeometry.Tensor.Coordinates.coordinateFrameAt (I := I) x b x)))) =
-        ∑ j, ∑ i,
-          coordInv (I := I) S x (t : Real) x i j *
-            (metricRicciAt (I := I) (M := M) (S.base.metric (t : Real)) x
-                (vec2
-                  (DifferentialGeometry.Tensor.Coordinates.coordinateFrameAt (I := I) x a x)
-                  (DifferentialGeometry.Tensor.Coordinates.coordinateFrameAt (I := I) x i x)) *
-              metricRicciAt (I := I) (M := M) (S.base.metric (t : Real)) x
-                (vec2
-                  (DifferentialGeometry.Tensor.Coordinates.coordinateFrameAt (I := I) x j x)
-                  (DifferentialGeometry.Tensor.Coordinates.coordinateFrameAt (I := I) x b x))) := by
-          rw [Finset.sum_comm]
-      _ = ∑ i, ∑ j,
-          coordInv (I := I) S x (t : Real) x i j *
-              metricRicciAt (I := I) (M := M) (S.base.metric (t : Real)) x
-                (vec2
-                  (DifferentialGeometry.Tensor.Coordinates.coordinateFrameAt (I := I) x a x)
-                  (DifferentialGeometry.Tensor.Coordinates.coordinateFrameAt (I := I) x j x)) *
-            metricRicciAt (I := I) (M := M) (S.base.metric (t : Real)) x
-              (vec2
-                (DifferentialGeometry.Tensor.Coordinates.coordinateFrameAt (I := I) x i x)
-                (DifferentialGeometry.Tensor.Coordinates.coordinateFrameAt (I := I) x b x)) := by
-          refine Finset.sum_congr rfl fun i _ => ?_
-          refine Finset.sum_congr rfl fun j _ => ?_
-          rw [show coordInv (I := I) S x (t : Real) x j i =
-              coordInv (I := I) S x (t : Real) x i j by
-            simpa [gInv] using hInv j i]
-          ring
-  have hcurv :
-      hamiltonCurvatureRicciAt (I := I) (S.family.metric (t : Real)) x
-          (vec2 (basis a) (basis b)) =
-        -rmRicciContractionCompInFrame (I := I) S S.base.rm04
-          (coordInv (I := I) S x)
-          (DifferentialGeometry.Tensor.Coordinates.coordinateFrameAt (I := I) x)
-          (t : Real) x a b := by
-    rw [hamiltonCurvatureRicciAt_eq_neg_rm04RicciContractionAt
-      (I := I) (S.family.metric (t : Real)) basis gInv hinv a b]
-    simp [rm04RicciContractionAt, rmRicciContractionCompInFrame,
-      raised02CompAt, raisedRicciCompInFrame, gInv, basis,
-      DifferentialGeometry.Geometry.Curvature.rm04Comp,
-      DifferentialGeometry.Tensor.Coordinates.coordinateFrameAt_toBasis_apply,
-      SolutionOn.ricciAt, SolutionFamily.ricciAt, SolutionFamily.rm04]
-  simp only [component0S_apply, hslots, Tensor0SSpace.sub_apply,
-    Tensor0SSpace.add_apply, Tensor0SSpace.smul_apply, smul_eq_mul]
-  rw [hdiv, hrough, hhess, hsquare, hcurv, hcomm.1]
-  ring
+  let _ : IsSolutionOn (I := I) S := hS
+  rw [hamiltonDivPAt,
+    show hamiltonDivPPerm = divPPerm by rfl,
+    metricTraceFirstTwo_nabla2Ric_eq_half_hessian_add_ricciSquare_sub_curvatureRicci
+      (I := I) (M := M) (S.family.metric (t : ℝ)) x,
+    hamiltonScalarHessianAt_eq_hessianScalar,
+    hamiltonRicciSquareAt_eq_ricciSquare,
+    hamiltonCurvatureRicciAt_eq_rmRicciContraction]
+  module
 
 omit [SigmaCompactSpace M] in
 theorem hamiltonMbarAt_eq_hamiltonDivPAt_add

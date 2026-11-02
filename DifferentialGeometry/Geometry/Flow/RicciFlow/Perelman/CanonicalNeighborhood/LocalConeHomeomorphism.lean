@@ -2,6 +2,7 @@ import Mathlib.Topology.Algebra.GroupWithZero
 import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.CanonicalNeighborhood.OriginalSourceConeEmbedding
 import DifferentialGeometry.Topology.Homeomorph.EmbeddedNeighborhood
 import DifferentialGeometry.Geometry.Neck.FiniteHornGeometry
+import DifferentialGeometry.Geometry.Metric.ConeChart.LocalDistanceCone
 
 section
 
@@ -132,8 +133,10 @@ theorem RealizedFiniteHorn.exists_marked_original_source_local_distance_cone
     apply Filter.mem_of_superset hh
     rintro p ⟨x, hx⟩
     exact ⟨x, Subtype.ext hx⟩
-  obtain ⟨e, he, heo, hpos, hmetric, _⟩ := exists_local_distance_cone_of_scaled_embedding
-    (g.restrictOpen V) hD (fun x hx => ha.trans (hradial x hx).1) Psi hemb o hrange' hlambda hdist
+  obtain ⟨e, he, heo, hpos, hmetric⟩ :=
+    DifferentialGeometry.exists_openPartialHomeomorph_isometry_of_scaled_embedding
+      (g.restrictOpen V) hD (fun x hx => ha.trans (hradial x hx).1) Psi hemb o hrange'
+      hlambda hdist
   rw [hmark] at he heo
   refine ⟨e, he, ?_, hpos, hmetric⟩
   simpa only [o, mul_one] using heo

@@ -1,6 +1,7 @@
 import DifferentialGeometry.Geometry.Compactness.CheegerGromov.Gluing.CenterMap.Convergence.Support
 import DifferentialGeometry.Geometry.Compactness.CheegerGromov.NormalCoordinates.Phase.Endpoint
 import DifferentialGeometry.Topology.FirstExit
+import DifferentialGeometry.Geometry.Exponential.NormalBall.Comparison
 
 open DifferentialGeometry.Geometry.Curvature
 open DifferentialGeometry.Geometry.Connection
@@ -117,130 +118,16 @@ private theorem NormalCoordMetricEquivOn.chart_join_le
       (fun z : Y.M ↦ TangentSpace I z) := Y.riemBundle_cont (I := I)
   let : EMetricSpace Y.M := Y.emetricSpace (I := I)
   let : CompleteSpace Y.M := MetricComplete.complete (I := I) Y hcomplete
-  let w : TangentSpace I x := minimizingVec (I := I) Y.metric hEnorm x y
-  let gamma : Real → Y.M := minJoin (I := I) Y.metric hEnorm x y
-  let chi := normalChartAt (I := I) Y.metric c
-  let e := expMapDiffeo (I := I) Y.metric c
-  let eta : Real → E := chi ∘ gamma
-  let d : Real := (riemannianEDist I x y).toReal
-  have hd : 0 ≤ d := ENNReal.toReal_nonneg
-  have hgammaCont : Continuous gamma := by
-    simpa only [gamma] using minJoin_cont (I := I) Y.metric hEnorm x y
-  have hdiff : ∀ s ∈ Set.Icc (0 : Real) t,
-      DifferentiableAt Real eta s := by
-    intro s hs
-    have hgammaDiff : MDifferentiableAt 𝓘(Real, Real) I gamma s := by
-      have hsmooth := intrinsicGeodesic_contMDiffOn
-        (I := I) Y.metric hEnorm x w
-      have hm := hsmooth.mdifferentiableOn one_ne_zero s (Set.mem_univ s)
-      change MDifferentiableAt 𝓘(Real, Real) I
-        (intrinsicGeodesic (I := I) Y.metric hEnorm x w) s
-      exact hm.mdifferentiableAt (isOpen_univ.mem_nhds (Set.mem_univ s))
-    have hchiDiff : MDifferentiableAt I 𝓘(Real, E) chi (gamma s) :=
-      (chi.contMDiffOn_toFun.mdifferentiableOn one_ne_zero _
-        (hjoin hs).1).mdifferentiableAt
-          (chi.open_source.mem_nhds (hjoin hs).1)
-    exact mdifferentiableAt_iff_differentiableAt.mp
-      (by simpa only [eta] using hchiDiff.comp s hgammaDiff)
-  have hbound : ∀ s ∈ Set.Icc (0 : Real) t,
-      ‖deriv eta s‖ ≤ Real.sqrt 2 * d := by
-    intro s hs
-    have hgammaDiff : MDifferentiableAt 𝓘(Real, Real) I gamma s := by
-      have hsmooth := intrinsicGeodesic_contMDiffOn
-        (I := I) Y.metric hEnorm x w
-      have hm := hsmooth.mdifferentiableOn one_ne_zero s (Set.mem_univ s)
-      change MDifferentiableAt 𝓘(Real, Real) I
-        (intrinsicGeodesic (I := I) Y.metric hEnorm x w) s
-      exact hm.mdifferentiableAt (isOpen_univ.mem_nhds (Set.mem_univ s))
-    have hchiDiff : MDifferentiableAt I 𝓘(Real, E) chi (gamma s) :=
-      (chi.contMDiffOn_toFun.mdifferentiableOn one_ne_zero _
-        (hjoin hs).1).mdifferentiableAt
-          (chi.open_source.mem_nhds (hjoin hs).1)
-    have hetaDiff : MDifferentiableAt 𝓘(Real, Real) 𝓘(Real, E) eta s := by
-      simpa only [eta] using hchiDiff.comp s hgammaDiff
-    have hetaSource : eta s ∈ e.source := by
-      exact chi.map_source (hjoin hs).1
-    have heDiff : MDifferentiableAt 𝓘(Real, E) I e (eta s) :=
-      (e.contMDiffOn_toFun.mdifferentiableOn one_ne_zero _ hetaSource).mdifferentiableAt
-        (e.open_source.mem_nhds hetaSource)
-    have hnear : ∀ᶠ q in nhds s, gamma q ∈ chi.source :=
-      hgammaCont.continuousAt.eventually (chi.open_source.mem_nhds (hjoin hs).1)
-    have heq : e ∘ eta =ᶠ[nhds s] gamma := by
-      filter_upwards [hnear] with q hq
-      change chi.symm (chi (gamma q)) = gamma q
-      exact chi.left_inv hq
-    have hbase : e (eta s) = gamma s := heq.self_of_nhds
-    have hcomp :
-        (mfderiv 𝓘(Real, E) I e (eta s)).comp
-            (mfderiv 𝓘(Real, Real) 𝓘(Real, E) eta s) =
-          mfderiv 𝓘(Real, Real) I gamma s := by
-      have hderiv := Filter.EventuallyEq.mfderiv_eq
-        (I := 𝓘(Real, Real)) (I' := I) heq
-      rw [mfderiv_comp s heDiff hetaDiff] at hderiv
-      refine hderiv.trans ?_
-      ext
-      rfl
-    have hetaVelocity : mfderiv 𝓘(Real, Real) 𝓘(Real, E) eta s 1 =
-        deriv eta s := by
-      rw [mfderiv_eq_fderiv]
-      exact fderiv_apply_one_eq_deriv (𝕜 := Real) (f := eta) (x := s)
-    have hvel : mfderiv 𝓘(Real, E) I e (eta s) (deriv eta s) =
-        mfderiv 𝓘(Real, Real) I gamma s 1 := by
-      have hv := DFunLike.congr_fun hcomp (1 : Real)
-      change (mfderiv 𝓘(Real, E) I e (eta s))
-          (mfderiv 𝓘(Real, Real) 𝓘(Real, E) eta s 1) =
-        mfderiv 𝓘(Real, Real) I gamma s 1 at hv
-      rw [hetaVelocity] at hv
-      exact hv
-    have hlaunch : Y.metric.inner x w w = d ^ 2 := by
-      have hnonneg : 0 ≤ Y.metric.inner x w w :=
-        gInner_self_nonneg (I := I) Y.metric x w
-      calc
-        Y.metric.inner x w w = (Real.sqrt (Y.metric.inner x w w)) ^ 2 :=
-          (Real.sq_sqrt hnonneg).symm
-        _ = d ^ 2 := by
-          rw [minimizingVec_len (I := I) Y.metric hEnorm x y]
-    have hspeed : Y.metric.inner (gamma s)
-          (mfderiv 𝓘(Real, Real) I gamma s 1)
-          (mfderiv 𝓘(Real, Real) I gamma s 1) = d ^ 2 := by
-      calc
-        _ = Y.metric.inner x w w := by
-          change Y.metric.inner
-            (intrinsicGeodesic (I := I) Y.metric hEnorm x w s)
-            (mfderiv 𝓘(Real, Real) I
-              (intrinsicGeodesic (I := I) Y.metric hEnorm x w) s 1)
-            (mfderiv 𝓘(Real, Real) I
-              (intrinsicGeodesic (I := I) Y.metric hEnorm x w) s 1) =
-                Y.metric.inner x w w
-          exact intrinsicGeodesic_speedSq_eq (I := I) Y.metric hEnorm x w s
-        _ = d ^ 2 := hlaunch
-    have hmetric : normalCoordMetric (I := I) Y c (eta s)
-          (deriv eta s) (deriv eta s) = d ^ 2 := by
-      rw [normal_coord_metric_apply (I := I), hbase]
-      change Y.metric.inner (gamma s)
-          (mfderiv 𝓘(Real, E) I e (eta s) (deriv eta s))
-          (mfderiv 𝓘(Real, E) I e (eta s) (deriv eta s)) = d ^ 2
-      rw [hvel]
-      exact hspeed
-    have hlower := (h (eta s) (hjoin hs).2 (deriv eta s)).1
-    rw [hmetric] at hlower
-    have hsq : ‖deriv eta s‖ ^ 2 ≤ (Real.sqrt 2 * d) ^ 2 := by
-      rw [mul_pow, Real.sq_sqrt (by norm_num : (0 : Real) ≤ 2)]
-      nlinarith
-    exact le_of_sq_le_sq hsq (mul_nonneg (Real.sqrt_nonneg 2) hd)
-  have hmean := Convex.norm_image_sub_le_of_norm_deriv_le
-    (f := eta) hdiff hbound (convex_Icc (0 : Real) t)
-    (left_mem_Icc.mpr ht.1) (right_mem_Icc.mpr ht.1)
-  have hgammaZero : gamma 0 = x := by
-    change minJoin (I := I) Y.metric hEnorm x y 0 = x
-    exact minJoin_zero (I := I) Y.metric hEnorm x y
-  have hend : dist (chi x) (chi (gamma t)) = ‖eta t - eta 0‖ := by
-    change dist (chi x) (chi (gamma t)) =
-      ‖chi (gamma t) - chi (gamma 0)‖
-    rw [hgammaZero, dist_eq_norm, norm_sub_rev]
-  rw [hend]
-  have ht_abs : |t| = t := abs_of_nonneg ht.1
-  simpa only [Real.norm_eq_abs, sub_zero, ht_abs, d, mul_assoc] using hmean
+  let c' : NormalBallChart (I := I) c := c2RadiusNormalBallChart (I := I) Y c
+  have hc' : c'.MetricEquivOn Y.metric U :=
+    (c2_radius_normal_ball_chart_metric_equiv_iff (I := I) Y c U).mpr h
+  have hjoin' : Set.MapsTo (minJoin (I := I) Y.metric hEnorm x y)
+      (Set.Icc (0 : Real) t) (c'.hom.target ∩ c'.inv ⁻¹' U) := by
+    simpa only [c', c2_radius_normal_ball_chart_inv,
+      c2_radius_normal_ball_chart_target, normalChartAt_source_eq] using hjoin
+  simpa only [c', c2_radius_normal_ball_chart_inv] using
+    NormalBallChart.MetricEquivOn.dist_join_le
+      (I := I) (M := Y.M) Y.metric hEnorm c' hc' ht hjoin'
 
 theorem NormalCoordMetricEquivOn.ball_core_dist
     (Y : PointedRiemannianManifold.{u, uE, uH} (I := I))

@@ -1,6 +1,7 @@
 import Mathlib.Analysis.InnerProductSpace.l2Space
 import Mathlib.Analysis.SpecialFunctions.Pow.Real
 import DifferentialGeometry.Analysis.Spectral.Scalar.EigenIdx
+import DifferentialGeometry.Analysis.InnerProductSpace.WeightedL2
 
 noncomputable section
 
@@ -80,6 +81,12 @@ lemma sq_sqrt_scalarSobolevWeight {g : SmoothRiemannianMetric I M}
     Real.sqrt (scalarSobolevWeight (I := I) (M := M) i σ) ^ 2 =
       scalarSobolevWeight (I := I) (M := M) i σ :=
   Real.sq_sqrt (scalarSobolevWeight_nonneg (I := I) (M := M) i σ)
+
+
+instance factScalarSobolevWeight {g : SmoothRiemannianMetric I M} (σ : ℝ) :
+    Fact (∀ i : EigenIdx (I := I) (M := M) g,
+      0 < scalarSobolevWeight (I := I) (M := M) (g := g) i σ) :=
+  ⟨fun i => scalarSobolevWeight_pos (I := I) (M := M) (g := g) i σ⟩
 
 def scalarL2Coeff {g : SmoothRiemannianMetric I M}
     (u : Lp ℝ 2 (riemannianVolumeMeasure (I := I) (M := M) g))
@@ -297,6 +304,40 @@ lemma weightedProd_summable
               (T.coeff i) ^ 2) := by ring
   simpa using h_amgm
 
+def toWeightedL2 (T : ScalarHs (I := I) (M := M) g σ) :
+    _root_.DifferentialGeometry.Analysis.WeightedL2
+      (fun i : EigenIdx (I := I) (M := M) g =>
+        scalarSobolevWeight (I := I) (M := M) (g := g) i σ) :=
+  ⟨T.coeff, T.weighted_summable⟩
+
+@[simp] lemma toWeightedL2_coeff (T : ScalarHs (I := I) (M := M) g σ) :
+    (toWeightedL2 T).coeff = T.coeff := rfl
+
+def ofWeightedL2
+    (T : _root_.DifferentialGeometry.Analysis.WeightedL2
+      (fun i : EigenIdx (I := I) (M := M) g =>
+        scalarSobolevWeight (I := I) (M := M) (g := g) i σ)) :
+    ScalarHs (I := I) (M := M) g σ :=
+  ⟨T.coeff, T.weighted_summable⟩
+
+@[simp] lemma ofWeightedL2_coeff
+    (T : _root_.DifferentialGeometry.Analysis.WeightedL2
+      (fun i : EigenIdx (I := I) (M := M) g =>
+        scalarSobolevWeight (I := I) (M := M) (g := g) i σ)) :
+    (ofWeightedL2 (g := g) (σ := σ) T).coeff = T.coeff := rfl
+
+noncomputable def weightedL2LinearEquiv :
+    ScalarHs (I := I) (M := M) g σ ≃ₗ[ℝ]
+      _root_.DifferentialGeometry.Analysis.WeightedL2
+        (fun i : EigenIdx (I := I) (M := M) g =>
+          scalarSobolevWeight (I := I) (M := M) (g := g) i σ) where
+  toFun := toWeightedL2
+  invFun := ofWeightedL2
+  left_inv T := by ext i; rfl
+  right_inv T := by ext i; rfl
+  map_add' S T := by ext i; rfl
+  map_smul' c T := by ext i; rfl
+
 def innerFun (S T : ScalarHs (I := I) (M := M) g σ) : ℝ :=
   ∑' i, scalarSobolevWeight (I := I) (M := M) i σ *
     (S.coeff i * T.coeff i)
@@ -393,6 +434,21 @@ lemma inner_def (S T : ScalarHs (I := I) (M := M) g σ) :
     (inner ℝ S T : ℝ) =
       ∑' i, scalarSobolevWeight (I := I) (M := M) i σ *
         (S.coeff i * T.coeff i) := rfl
+
+noncomputable def weightedL2IsometryEquiv :
+    ScalarHs (I := I) (M := M) g σ ≃ₗᵢ[ℝ]
+      _root_.DifferentialGeometry.Analysis.WeightedL2
+        (fun i : EigenIdx (I := I) (M := M) g =>
+          scalarSobolevWeight (I := I) (M := M) (g := g) i σ) :=
+  (weightedL2LinearEquiv (g := g) (σ := σ)).isometryOfInner (by
+    intro S T
+    rw [_root_.DifferentialGeometry.Analysis.WeightedL2.inner_def, inner_def]
+    rfl)
+
+@[simp] lemma weightedL2IsometryEquiv_apply
+    (T : ScalarHs (I := I) (M := M) g σ) :
+    weightedL2IsometryEquiv (g := g) (σ := σ) T =
+      toWeightedL2 (I := I) (M := M) T := rfl
 
 omit [SigmaCompactSpace M] in
 omit [NeZero (Module.finrank ℝ E)] in
@@ -598,10 +654,30 @@ omit [NeZero (Module.finrank ℝ E)] in
       (fun i => Real.sqrt (scalarSobolevWeight (I := I) (M := M) i σ) *
         T.coeff i) := rfl
 
+theorem rescaleEquivL2_eq_equivLp :
+    rescaleEquivL2 (I := I) (M := M) (g := g) (σ := σ) =
+      (weightedL2IsometryEquiv (g := g) (σ := σ)).trans
+        (_root_.DifferentialGeometry.Analysis.WeightedL2.equivLp
+          (fun i : EigenIdx (I := I) (M := M) g =>
+            scalarSobolevWeight (I := I) (M := M) (g := g) i σ)
+          (fun i => scalarSobolevWeight_pos (I := I) (M := M) (g := g) i σ)) := by
+  apply LinearIsometryEquiv.ext
+  intro T
+  apply lp.ext
+  funext i
+  simp [rescaleEquivL2, weightedL2IsometryEquiv, weightedL2LinearEquiv,
+    _root_.DifferentialGeometry.Analysis.WeightedL2.equivLp,
+    _root_.DifferentialGeometry.Analysis.WeightedL2.rescaleEquivLp_apply,
+    toWeightedL2]
+
 instance instCompleteSpace :
     CompleteSpace (ScalarHs (I := I) (M := M) g σ) :=
   (rescaleEquivL2 (I := I) (M := M)
     (g := g) (σ := σ)).toIsometryEquiv.completeSpace
+
+theorem completeSpace :
+    CompleteSpace (ScalarHs (I := I) (M := M) g σ) :=
+  (weightedL2IsometryEquiv (g := g) (σ := σ)).toIsometryEquiv.completeSpace
 
 end ScalarHs
 

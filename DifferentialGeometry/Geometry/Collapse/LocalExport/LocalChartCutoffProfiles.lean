@@ -2,6 +2,7 @@ import DifferentialGeometry.Analysis.Calculus.Cutoff.IntervalProfiles
 import DifferentialGeometry.Analysis.Calculus.FlatTailDerivativeBounds
 import DifferentialGeometry.Geometry.Collapse.LocalExport.CircleChart
 import DifferentialGeometry.Geometry.Collapse.LocalExport.SlimChart
+import DifferentialGeometry.Analysis.Calculus.ContDiff.Support
 
 set_option autoImplicit false
 
@@ -27,23 +28,8 @@ def slimCutoffProfile : ℝ → ℝ := intervalPlateauProfile (-89 / 10) (-8) 8 
 theorem circleCutoffBump_budget : ∃ A B : ℝ, 0 ≤ A ∧ 0 ≤ B ∧ ∀ v : ℝ²,
     ‖fderiv ℝ (circleCutoffBump : ℝ² → ℝ) v‖ ≤ A ∧
       ‖fderiv ℝ (fderiv ℝ (circleCutoffBump : ℝ² → ℝ)) v‖ ≤ B := by
-  have hf : ContDiff ℝ 2 (circleCutoffBump : ℝ² → ℝ) := circleCutoffBump.contDiff
-  have hD : ContDiff ℝ 1 (fderiv ℝ (circleCutoffBump : ℝ² → ℝ)) :=
-    hf.fderiv_right (by norm_num)
-  have hDD : ContDiff ℝ 0 (fderiv ℝ (fderiv ℝ (circleCutoffBump : ℝ² → ℝ))) :=
-    hD.fderiv_right (by norm_num)
-  have hs : HasCompactSupport (fderiv ℝ (circleCutoffBump : ℝ² → ℝ)) :=
-    circleCutoffBump.hasCompactSupport.fderiv ℝ
-  have hs2 : HasCompactSupport (fderiv ℝ (fderiv ℝ (circleCutoffBump : ℝ² → ℝ))) :=
-    hs.fderiv ℝ
-  obtain ⟨A, hA⟩ := hD.continuous.norm.bddAbove_range_of_hasCompactSupport
-    (hs.comp_left norm_zero)
-  let iN : NormedAddCommGroup (ℝ² →L[ℝ] ℝ² →L[ℝ] ℝ) := ContinuousLinearMap.toNormedAddCommGroup
-  obtain ⟨B, hB⟩ := hDD.continuous.norm.bddAbove_range_of_hasCompactSupport
-    (hs2.comp_left norm_zero)
-  refine ⟨max A 0, max B 0, le_max_right _ _, le_max_right _ _, fun v => ⟨?_, ?_⟩⟩
-  · exact (hA ⟨v, rfl⟩).trans (le_max_left _ _)
-  · exact (hB ⟨v, rfl⟩).trans (le_max_left _ _)
+  exact exists_fderiv_fderiv_bound_of_contDiff_two_of_hasCompactSupport
+    circleCutoffBump.contDiff circleCutoffBump.hasCompactSupport
 
 theorem slimCutoffProfile_budget : ∃ A B : ℝ, 0 ≤ A ∧ 0 ≤ B ∧ ∀ t : ℝ,
     ‖fderiv ℝ slimCutoffProfile t‖ ≤ A ∧

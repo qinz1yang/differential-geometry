@@ -493,7 +493,7 @@ noncomputable def PartialDiffeomorphMetricApproximationBounds.transReverse
         = δ₀r y + δ₁r y := by
       simp only [hδ₀rdef, hδ₁rdef, ContMDiffSection.coe_sub, Pi.sub_apply]
       rw [← h3]
-      exact sub_eq_sub_add_sub _ _ _
+      exact CheegerGromovCompactness.sub_eq_sub_add_sub _ _ _
     unfold metricTensorErrorNorm
     rw [hval]
     obtain ⟨basis, hON⟩ :=

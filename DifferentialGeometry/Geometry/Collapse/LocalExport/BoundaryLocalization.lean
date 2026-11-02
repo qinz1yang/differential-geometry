@@ -1,5 +1,6 @@
 import DifferentialGeometry.Geometry.Collapse.BoundaryZeroScale
 import DifferentialGeometry.Geometry.Collapse.CutPieceBalls
+import DifferentialGeometry.Geometry.Boundary.Distance
 
 set_option autoImplicit false
 noncomputable section
@@ -15,20 +16,18 @@ theorem nine_lt_distanceToBoundary_of_mem_ball (W : CompactCarrier.{u})
     (hi : ENNReal.ofReal boundaryBufferDistance < distanceToBoundary W g i)
     (hx : x ∈ riemannianBallOf g i r) :
     ENNReal.ofReal 9 < distanceToBoundary W g x := by
-  have hxi : riemannianEDistOf g i x < 1 :=
-    lt_of_lt_of_le hx (ENNReal.ofReal_le_one.mpr hr)
-  have hle := distanceToBoundary_le_add W g i x
-  have h10 : ENNReal.ofReal boundaryBufferDistance = ENNReal.ofReal 9 + 1 := by
-    rw [boundaryBufferDistance, ← _root_.ENNReal.ofReal_one,
-      ← ENNReal.ofReal_add (by norm_num) zero_le_one]
-    norm_num
-  by_contra hnot
-  have hnot' : distanceToBoundary W g x ≤ ENNReal.ofReal 9 := not_lt.mp hnot
-  have hlt : distanceToBoundary W g x + riemannianEDistOf g i x < ENNReal.ofReal 9 + 1 :=
-    ENNReal.add_lt_add_of_le_of_lt (ne_top_of_le_ne_top ENNReal.ofReal_ne_top hnot') hnot' hxi
-  have := hi.trans (lt_of_le_of_lt hle hlt)
-  rw [h10] at this
-  exact lt_irrefl _ this
+  have hr0 : 0 ≤ r := by
+    by_contra h
+    push Not at h
+    change riemannianEDistOf g i x < ENNReal.ofReal r at hx
+    rw [ENNReal.ofReal_of_nonpos h.le] at hx
+    exact (not_lt_of_ge (zero_le : (0 : ℝ≥0∞) ≤ _)) hx
+  have hri : ENNReal.ofReal (r + 9) ≤ distanceToBoundary W g i := by
+    refine (ENNReal.ofReal_le_ofReal ?_).trans hi.le
+    rw [boundaryBufferDistance]
+    linarith
+  exact (DifferentialGeometry.Geometry.Boundary.upperSemicontinuous_distanceToBoundary W g).2.2.2.2
+    i x r 9 hr0 (by norm_num) hri hx
 
 theorem boundary_localization (W : CompactCarrier.{u})
     (g : SmoothRiemannianMetric W.model W.Carrier) {i x : W.Carrier} {r : ℝ} (hr : 0 < r)

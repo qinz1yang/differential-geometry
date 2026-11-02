@@ -2,6 +2,7 @@ import DifferentialGeometry.Analysis.Parabolic.RicciLinearization.PalatiniDecomp
 import DifferentialGeometry.Analysis.Sobolev.TensorHilbert.MetricPerturbation.CovariantOrderCoefficient.CovariantDerivative
 import DifferentialGeometry.Analysis.Spectral.Tensor.CovGrad.ConnectionDifference.LoweredCoefficient
 import DifferentialGeometry.Analysis.Sobolev.TensorHilbert.DeTurckLie.Coefficient.L2JetBound
+import DifferentialGeometry.Analysis.Sobolev.TensorHilbert.GridWindow.L2Envelope
 
 open DifferentialGeometry.TensorMetric (riemannianFiberNormSq riemannianFiberNormSq_nonneg
   riemannianFiberNormSq_zero)
@@ -782,81 +783,10 @@ theorem palatiniL2_tameEnvelope_of_gridWindow (g₀ : SmoothRiemannianMetric I M
         ‖iteratedCovGrad (I := I) g₀ 2 2 i V‖ ^ 2 ≤
           (C * ∑ k ∈ Finset.range (i + 2), Kg k) *
             (1 + ∑ j ∈ Finset.range (i + 2), ‖iteratedCovGrad (I := I) g₀ 0 2 j P‖ ^ 2) := by
-  classical
   obtain ⟨Kg, hKg_nn, hKg⟩ :=
-    antidiagonalTupleGrid_integral_ballUniform_tameWindow (I := I) (M := M) g₀ a ha_super hR
-  refine ⟨Kg, hKg_nn, ?_⟩
-  intro P hPball i C hC V hpt
-  have hwin_nn : (0 : ℝ) ≤ ∑ j ∈ Finset.range (i + 2),
-      ‖iteratedCovGrad (I := I) g₀ 0 2 j P‖ ^ 2 :=
-    Finset.sum_nonneg (fun _ _ => sq_nonneg _)
-  have hpt' : ∀ x : M,
-      riemannianFiberNormSq (I := I) (M := M) g₀ 2 (2 + i) x
-          ((iteratedCovGrad (I := I) g₀ 2 2 i V).toSection x) ≤
-        C * ∑ k ∈ Finset.range (i + 2),
-          ∑ n ∈ Finset.range (k + 1),
-            ∑ e ∈ Finset.Nat.antidiagonalTuple n k,
-              ∏ m : Fin n,
-                riemannianFiberNormSq (I := I) (M := M) g₀ 0 (2 + e m) x
-                  ((iteratedCovGrad (I := I) g₀ 0 2 (e m) P).toSection x) := by
-    intro x
-    refine le_trans (hpt x) (le_of_eq ?_)
-    congr 1
-  have hF_int : MeasureTheory.Integrable
-      (fun x => C * ∑ k ∈ Finset.range (i + 2),
-        ∑ n ∈ Finset.range (k + 1),
-          ∑ e ∈ Finset.Nat.antidiagonalTuple n k,
-            ∏ m : Fin n,
-              riemannianFiberNormSq (I := I) (M := M) g₀ 0 (2 + e m) x
-                ((iteratedCovGrad (I := I) g₀ 0 2 (e m) P).toSection x))
-      (riemannianVolumeMeasure (I := I) (M := M) g₀) :=
-    (MeasureTheory.integrable_finsetSum _
-      (fun k hk => (hKg P hPball k).1)).const_mul C
-  have key := normSq_le_integral_of_pointwise_fiberNormSq_le_rs (I := I) (M := M) g₀ 2 (2 + i)
-    (iteratedCovGrad (I := I) g₀ 2 2 i V)
-    (fun x => C * ∑ k ∈ Finset.range (i + 2),
-      ∑ n ∈ Finset.range (k + 1),
-        ∑ e ∈ Finset.Nat.antidiagonalTuple n k,
-          ∏ m : Fin n,
-            riemannianFiberNormSq (I := I) (M := M) g₀ 0 (2 + e m) x
-              ((iteratedCovGrad (I := I) g₀ 0 2 (e m) P).toSection x))
-    hF_int hpt'
-  refine le_trans key ?_
-  rw [MeasureTheory.integral_const_mul,
-    MeasureTheory.integral_finsetSum _ (fun k hk => (hKg P hPball k).1)]
-  have hsum_le : ∑ k ∈ Finset.range (i + 2),
-        (∫ x, ∑ n ∈ Finset.range (k + 1),
-            ∑ e ∈ Finset.Nat.antidiagonalTuple n k,
-              ∏ m : Fin n,
-                riemannianFiberNormSq (I := I) (M := M) g₀ 0 (2 + e m) x
-                  ((iteratedCovGrad (I := I) g₀ 0 2 (e m) P).toSection x)
-          ∂(riemannianVolumeMeasure (I := I) (M := M) g₀)) ≤
-      (∑ k ∈ Finset.range (i + 2), Kg k) *
-        (1 + ∑ j ∈ Finset.range (i + 2), ‖iteratedCovGrad (I := I) g₀ 0 2 j P‖ ^ 2) := by
-    rw [Finset.sum_mul]
-    refine Finset.sum_le_sum (fun k hk => ?_)
-    refine le_trans (hKg P hPball k).2 ?_
-    refine mul_le_mul_of_nonneg_left ?_ (hKg_nn k)
-    have hsub : ∑ j ∈ Finset.range (k + 1), ‖iteratedCovGrad (I := I) g₀ 0 2 j P‖ ^ 2 ≤
-        ∑ j ∈ Finset.range (i + 2), ‖iteratedCovGrad (I := I) g₀ 0 2 j P‖ ^ 2 := by
-      refine Finset.sum_le_sum_of_subset_of_nonneg
-        (Finset.range_mono ?_) (fun j _ _ => sq_nonneg _)
-      rw [Finset.mem_range] at hk
-      omega
-    linarith
-  calc C * ∑ k ∈ Finset.range (i + 2),
-          (∫ x, ∑ n ∈ Finset.range (k + 1),
-              ∑ e ∈ Finset.Nat.antidiagonalTuple n k,
-                ∏ m : Fin n,
-                  riemannianFiberNormSq (I := I) (M := M) g₀ 0 (2 + e m) x
-                    ((iteratedCovGrad (I := I) g₀ 0 2 (e m) P).toSection x)
-            ∂(riemannianVolumeMeasure (I := I) (M := M) g₀))
-      ≤ C * ((∑ k ∈ Finset.range (i + 2), Kg k) *
-          (1 + ∑ j ∈ Finset.range (i + 2), ‖iteratedCovGrad (I := I) g₀ 0 2 j P‖ ^ 2)) :=
-        mul_le_mul_of_nonneg_left hsum_le hC
-    _ = (C * ∑ k ∈ Finset.range (i + 2), Kg k) *
-          (1 + ∑ j ∈ Finset.range (i + 2), ‖iteratedCovGrad (I := I) g₀ 0 2 j P‖ ^ 2) := by
-        ring
+    exists_l2JetWindow_of_pointwise_gridWindow (I := I) (M := M) g₀ a ha_super hR
+  exact ⟨Kg, hKg_nn, fun P hPball i C hC V hpt =>
+    hKg P hPball 2 2 i V C hC hpt⟩
 
 end TensorSpectral
 end Parabolic

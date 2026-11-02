@@ -9,6 +9,7 @@ import DifferentialGeometry.Topology.PiecewiseLinear.LoopTheorem.AdaptedCapMap
 import DifferentialGeometry.Topology.PiecewiseLinear.LoopTheorem.AdaptedCapPrism
 import DifferentialGeometry.Topology.PiecewiseLinear.LoopTheorem.AdaptedCapSide
 import DifferentialGeometry.Topology.PiecewiseLinear.LoopTheorem.AdaptedCapSource
+import DifferentialGeometry.Topology.Compactness.UniformTube
 
 open Set Topology
 
@@ -125,11 +126,11 @@ theorem exists_adaptedCap_of_disjoint_innermost_cleanDisk [T2Space M]
     hρpl.isPiecewiseAffineOn.continuousOn
   have hDρcont : ContinuousOn (fun p => ⇑D (ρ p)) ((J ∪ T) ×ˢ Icc (-1 : ℝ) 1) :=
     D.continuousOn.comp hρcont fun p hp => hCdom (hρpl.bijOn.mapsTo hp)
-  obtain ⟨sa, hsa, hsa1, hsaC⟩ := exists_pos_forall_prod_Icc_mem_of_isCompact
+  obtain ⟨sa, hsa, hsa1, hsaC⟩ := DifferentialGeometry.Topology.exists_pos_forall_prod_Icc_mem_of_isCompact
     (hJcomp.union hTcomp) hρcont isOpen_interior fun x hx => by
       rw [hρ0 x hx]
       exact mem_interior_iff_mem_nhds.mpr (hCnhds x hx)
-  obtain ⟨sb, hsb, -, hsbV⟩ := exists_pos_forall_prod_Icc_mem_of_isCompact
+  obtain ⟨sb, hsb, -, hsbV⟩ := DifferentialGeometry.Topology.exists_pos_forall_prod_Icc_mem_of_isCompact
     hTcomp (hDρcont.mono (prod_mono subset_union_right Subset.rfl)) hV fun t ht => by
       rw [hρ0 t (Or.inr ht), hkcompat ht]
       exact hQV ⟨k t, hkQ t (hTE ht), rfl⟩
@@ -340,7 +341,7 @@ theorem exists_adaptedCap_of_disjoint_innermost_cleanDisk [T2Space M]
     · change ⇑D (ρ (w, 0)) ∈ interior N
       rw [hρ0 w (Or.inr hw), ← hβT w hw]
       exact mem_interior_iff_mem_nhds.mpr (hPnhds w (Or.inl (hTE hw)))
-  obtain ⟨ε₀, hε₀, -, hε₀N⟩ := exists_pos_forall_prod_Icc_mem_of_isCompact
+  obtain ⟨ε₀, hε₀, -, hε₀N⟩ := DifferentialGeometry.Topology.exists_pos_forall_prod_Icc_mem_of_isCompact
     (hJcomp.union hTcomp) hDρcont isOpen_interior hJTN
   set ε := min ε₀ s₀ with hεdef
   have hε : 0 < ε := lt_min hε₀ hs₀
@@ -519,7 +520,7 @@ theorem exists_adaptedCap_of_disjoint_innermost_cleanDisk [T2Space M]
   have hKstd : b '' (E ∪ A') ⊆ Convexity.StdSimplex.coordinateSet ℝ (Fin 3) := by
     rintro _ ⟨x, hx, rfl⟩
     exact hbmaps hx
-  obtain ⟨h₀, hh₀, hh₀1, hh₀F⟩ := exists_pos_forall_prod_Icc_mem_of_isCompact hKc
+  obtain ⟨h₀, hh₀, hh₀1, hh₀F⟩ := DifferentialGeometry.Topology.exists_pos_forall_prod_Icc_mem_of_isCompact hKc
     (hPcont.mono (prod_mono hKstd Subset.rfl)) hFclosed.isOpen_compl (by
       rintro _ ⟨x, hx, rfl⟩
       rw [hbβ x hx]

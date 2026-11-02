@@ -331,4 +331,262 @@ noncomputable def realProjectiveTautologicalTotalSpaceHomeomorph :
 
 end
 
+section
+
+noncomputable def antipodalDiagonal (A : Type*) [NormedAddCommGroup A] :
+    Equiv.Perm (Metric.sphere (0 : A) 1 × Real) where
+  toFun x := (-x.1, -x.2)
+  invFun x := (-x.1, -x.2)
+  left_inv x := by ext <;> simp
+  right_inv x := by ext <;> simp
+
+private theorem antipodalDiagonal_sq (A : Type*) [NormedAddCommGroup A] :
+    antipodalDiagonal A ^ 2 = 1 := by
+  ext x <;> simp [pow_two, antipodalDiagonal]
+
+private def realProjectiveSpaceSetoid (A : Type*) [NormedAddCommGroup A] :
+    Setoid (Metric.sphere (0 : A) 1) :=
+  MulAction.orbitRel (realProjectiveSpaceAntipodalGroup A) (Metric.sphere (0 : A) 1)
+
+private noncomputable def realProjectiveSpaceOut (A : Type*) [NormedAddCommGroup A]
+    (p : RealProjectiveSpace A) : Metric.sphere (0 : A) 1 :=
+  Quotient.out (α := Metric.sphere (0 : A) 1) (s := realProjectiveSpaceSetoid A) p
+
+private theorem realProjectiveSpaceOut_eq (A : Type*) [NormedAddCommGroup A]
+    (p : RealProjectiveSpace A) :
+    realProjectiveSpaceQuotientMap (realProjectiveSpaceOut A p) = p :=
+  Quotient.out_eq (α := Metric.sphere (0 : A) 1) (s := realProjectiveSpaceSetoid A) p
+
+private theorem antipodalDiagonalGroup_eq_one_or_generator
+    (A : Type*) [NormedAddCommGroup A] (gamma : Subgroup.zpowers (antipodalDiagonal A)) :
+    gamma.1 = 1 ∨ gamma.1 = antipodalDiagonal A := by
+  classical
+  have hsq : antipodalDiagonal A ^ 2 = 1 := antipodalDiagonal_sq A
+  have hfin : IsOfFinOrder (antipodalDiagonal A) :=
+    isOfFinOrder_iff_pow_eq_one.mpr ⟨2, by norm_num, hsq⟩
+  have hdvd : orderOf (antipodalDiagonal A) ∣ 2 :=
+    orderOf_dvd_of_pow_eq_one hsq
+  have hmem := hfin.mem_zpowers_iff_mem_range_orderOf.mp gamma.2
+  rcases Finset.mem_image.mp hmem with ⟨n, hn, hgn⟩
+  simp only [Finset.mem_range] at hn
+  have hle : n < 2 := lt_of_lt_of_le hn (Nat.le_of_dvd (by norm_num) hdvd)
+  rw [← hgn]
+  interval_cases n <;> simp
+
+theorem antipodalDiagonalGroup_orbitRel_iff
+    (A : Type*) [NormedAddCommGroup A]
+    (x y : Metric.sphere (0 : A) 1 × Real) :
+    MulAction.orbitRel (Subgroup.zpowers (antipodalDiagonal A))
+        (Metric.sphere (0 : A) 1 × Real) x y ↔
+      x = y ∨ x = antipodalDiagonal A y := by
+  constructor
+  · rintro ⟨gamma, hgamma⟩
+    have hgamma' : gamma.1 y = x := by
+      simpa only [Subgroup.smul_def, Equiv.Perm.smul_def] using hgamma
+    rcases antipodalDiagonalGroup_eq_one_or_generator A gamma with hone | hgen
+    · left
+      rw [hone] at hgamma'
+      exact hgamma'.symm
+    · right
+      rw [hgen] at hgamma'
+      exact hgamma'.symm
+  · rintro (rfl | h)
+    · exact MulAction.mem_orbit_self _
+    · rw [h]
+      exact ⟨⟨antipodalDiagonal A, Subgroup.mem_zpowers _⟩, rfl⟩
+
+private theorem antipodalDiagonal_mk
+    (A : Type*) [NormedAddCommGroup A]
+    (x : Metric.sphere (0 : A) 1 × Real) :
+    (Quotient.mk'' (antipodalDiagonal A x) :
+      Quotient (MulAction.orbitRel (Subgroup.zpowers (antipodalDiagonal A))
+        (Metric.sphere (0 : A) 1 × Real))) = Quotient.mk'' x :=
+  Quotient.sound ⟨⟨antipodalDiagonal A, Subgroup.mem_zpowers _⟩, rfl⟩
+
+end
+
+section
+
+variable {A : Type*} [NormedAddCommGroup A] [InnerProductSpace Real A]
+
+private def realProjectiveTautologicalQuotientToIncidence :
+    Quotient (MulAction.orbitRel (Subgroup.zpowers (antipodalDiagonal A))
+        (Metric.sphere (0 : A) 1 × Real)) →
+      RealProjectiveTautologicalSpace A :=
+  Quotient.lift realProjectiveTautologicalQuotientMap (by
+    intro x y hxy
+    rcases hxy with ⟨gamma, hgamma⟩
+    have hgamma' : gamma.1 y = x := by
+      simpa only [Subgroup.smul_def, Equiv.Perm.smul_def] using hgamma
+    rcases antipodalDiagonalGroup_eq_one_or_generator A gamma with hone | hgen
+    · rw [hone] at hgamma'
+      exact congrArg realProjectiveTautologicalQuotientMap hgamma'.symm
+    · rw [hgen] at hgamma'
+      rw [← hgamma']
+      exact realProjectiveTautologicalQuotientMap_eq_iff.mpr (Or.inr rfl))
+
+private theorem realProjectiveTautologicalQuotientToIncidence_continuous :
+    Continuous (realProjectiveTautologicalQuotientToIncidence (A := A)) :=
+  continuous_quot_lift _ realProjectiveTautologicalQuotientMap_continuous
+
+private def realProjectiveTautologicalIncidenceToQuotient :
+    RealProjectiveTautologicalSpace A →
+      Quotient (MulAction.orbitRel (Subgroup.zpowers (antipodalDiagonal A))
+        (Metric.sphere (0 : A) 1 × Real)) :=
+  fun z =>
+    Quotient.mk'' (realProjectiveSpaceOut A z.1.1,
+      inner Real (realProjectiveSpaceOut A z.1.1 : A) z.1.2)
+
+private theorem realProjectiveTautologicalIncidenceToQuotient_left_inv :
+    Function.LeftInverse
+      (realProjectiveTautologicalIncidenceToQuotient (A := A))
+      (realProjectiveTautologicalQuotientToIncidence (A := A)) := by
+  intro q
+  induction q using Quotient.inductionOn with
+  | _ x =>
+    change Quotient.mk'' (realProjectiveSpaceOut A (realProjectiveSpaceQuotientMap x.1),
+        inner Real (realProjectiveSpaceOut A (realProjectiveSpaceQuotientMap x.1) : A)
+          (x.2 • (x.1 : A))) = Quotient.mk'' x
+    have hyq : realProjectiveSpaceQuotientMap
+        (realProjectiveSpaceOut A (realProjectiveSpaceQuotientMap x.1)) =
+        realProjectiveSpaceQuotientMap x.1 := realProjectiveSpaceOut_eq A _
+    rcases realProjectiveSpaceQuotientMap_eq_iff.mp hyq with hy | hy
+    · rw [hy]
+      have hinner : inner Real (x.1 : A) (x.2 • (x.1 : A)) = x.2 := by
+        rw [inner_smul_right, real_inner_self_eq_norm_sq, norm_eq_of_mem_sphere]
+        norm_num
+      rw [hinner]
+    · have hyneg : (realProjectiveSpaceOut A (realProjectiveSpaceQuotientMap x.1) : A) =
+          -(x.1 : A) := hy
+      have hinner : inner Real
+          (realProjectiveSpaceOut A (realProjectiveSpaceQuotientMap x.1) : A)
+          (x.2 • (x.1 : A)) = -x.2 := by
+        rw [hyneg, inner_neg_left, inner_smul_right,
+          real_inner_self_eq_norm_sq, norm_eq_of_mem_sphere]
+        ring
+      rw [hinner]
+      have hy' : realProjectiveSpaceOut A (realProjectiveSpaceQuotientMap x.1) = -x.1 :=
+        Subtype.ext hyneg
+      rw [hy']
+      change (Quotient.mk'' (antipodalDiagonal A (x.1, x.2)) :
+        Quotient (MulAction.orbitRel (Subgroup.zpowers (antipodalDiagonal A))
+          (Metric.sphere (0 : A) 1 × Real))) = Quotient.mk'' (x.1, x.2)
+      exact antipodalDiagonal_mk A (x.1, x.2)
+
+private theorem realProjectiveTautologicalIncidenceToQuotient_right_inv :
+    Function.RightInverse
+      (realProjectiveTautologicalIncidenceToQuotient (A := A))
+      (realProjectiveTautologicalQuotientToIncidence (A := A)) := by
+  intro z
+  change realProjectiveTautologicalQuotientToIncidence (A := A)
+      (Quotient.mk'' (realProjectiveSpaceOut A z.1.1,
+        inner Real (realProjectiveSpaceOut A z.1.1 : A) z.1.2)) = z
+  apply Subtype.ext
+  apply Prod.ext
+  · exact realProjectiveSpaceOut_eq A _
+  · exact realProjectiveTautologicalLine_inner_smul
+      (realProjectiveSpaceOut A z.1.1)
+      z.1.2 (by
+        rw [realProjectiveSpaceOut_eq A z.1.1]
+        exact z.2)
+
+private theorem realProjectiveTautologicalIncidenceToQuotient_continuous :
+    Continuous (realProjectiveTautologicalIncidenceToQuotient (A := A)) := by
+  apply continuous_iff_continuousAt.mpr
+  intro z
+  let p := z.1.1
+  let y : Metric.sphere (0 : A) 1 := realProjectiveSpaceOut A p
+  have hy : realProjectiveSpaceQuotientMap y = p := realProjectiveSpaceOut_eq A _
+  let hlocal := projectiveQuotient_isLocalHomeomorph (A := A)
+  let s := hlocal.localInverseAt y
+  have hsource : p ∈ s.source := by
+    rw [← hy]
+    exact hlocal.apply_self_mem_localInverseAt_source
+  have hs : ContinuousAt s p :=
+    s.continuousOn.continuousAt (s.open_source.mem_nhds hsource)
+  let F : RealProjectiveTautologicalSpace A →
+      Quotient (MulAction.orbitRel (Subgroup.zpowers (antipodalDiagonal A))
+        (Metric.sphere (0 : A) 1 × Real)) :=
+    fun w => Quotient.mk'' (s w.1.1, inner Real (s w.1.1 : A) w.1.2)
+  have hbase : ContinuousAt (fun w : RealProjectiveTautologicalSpace A => w.1.1) z :=
+    continuous_fst.continuousAt.comp continuous_subtype_val.continuousAt
+  have hs_at : ContinuousAt (fun w : RealProjectiveTautologicalSpace A => s w.1.1) z :=
+    hs.comp hbase
+  have hcoe : ContinuousAt
+      (fun w : RealProjectiveTautologicalSpace A => (s w.1.1 : A)) z :=
+    continuous_subtype_val.continuousAt.comp hs_at
+  have hvec : ContinuousAt (fun w : RealProjectiveTautologicalSpace A => w.1.2) z :=
+    continuous_snd.continuousAt.comp continuous_subtype_val.continuousAt
+  have hinner : ContinuousAt
+      (fun w : RealProjectiveTautologicalSpace A =>
+        inner Real (s w.1.1 : A) w.1.2) z :=
+    hcoe.inner hvec
+  have hF : ContinuousAt F z :=
+    continuous_quot_mk.continuousAt.comp (hs_at.prodMk hinner)
+  have hopen : IsOpen
+      {w : RealProjectiveTautologicalSpace A | w.1.1 ∈ s.source} :=
+    s.open_source.preimage (continuous_fst.comp continuous_subtype_val)
+  have hzmem : z ∈ {w : RealProjectiveTautologicalSpace A | w.1.1 ∈ s.source} :=
+    hsource
+  have hEq : F =ᶠ[𝓝 z] realProjectiveTautologicalIncidenceToQuotient (A := A) := by
+    filter_upwards [hopen.mem_nhds hzmem] with w hw
+    change Quotient.mk'' (s w.1.1, inner Real (s w.1.1 : A) w.1.2) =
+      Quotient.mk'' (realProjectiveSpaceOut A w.1.1,
+        inner Real (realProjectiveSpaceOut A w.1.1 : A) w.1.2)
+    have hrq : realProjectiveSpaceQuotientMap
+        (realProjectiveSpaceOut A w.1.1) =
+          w.1.1 := realProjectiveSpaceOut_eq A _
+    have hsq : realProjectiveSpaceQuotientMap (s w.1.1) = w.1.1 :=
+      hlocal.apply_localInverseAt_of_mem hw
+    have hrep : realProjectiveSpaceOut A w.1.1 =
+          s w.1.1 ∨
+        (realProjectiveSpaceOut A w.1.1 : A) =
+          -(s w.1.1 : A) :=
+      realProjectiveSpaceQuotientMap_eq_iff.mp (hrq.trans hsq.symm)
+    rcases hrep with hrep | hrep
+    · rw [hrep]
+    · have hinner' : inner Real
+          (realProjectiveSpaceOut A w.1.1 : A)
+          w.1.2 = -inner Real (s w.1.1 : A) w.1.2 := by
+        rw [hrep, inner_neg_left]
+      have hpair :
+          (realProjectiveSpaceOut A w.1.1,
+            inner Real
+              (realProjectiveSpaceOut A w.1.1 : A)
+              w.1.2) =
+          antipodalDiagonal A
+            (s w.1.1, inner Real (s w.1.1 : A) w.1.2) := by
+        apply Prod.ext
+        · exact Subtype.ext hrep
+        · rw [hinner']
+          rfl
+      rw [hpair, antipodalDiagonal_mk]
+  exact hF.congr hEq
+
+private noncomputable def realProjectiveTautologicalQuotientIncidenceHomeomorph :
+    Quotient (MulAction.orbitRel (Subgroup.zpowers (antipodalDiagonal A))
+        (Metric.sphere (0 : A) 1 × Real)) ≃ₜ
+      RealProjectiveTautologicalSpace A where
+  toFun := realProjectiveTautologicalQuotientToIncidence (A := A)
+  invFun := realProjectiveTautologicalIncidenceToQuotient (A := A)
+  left_inv := realProjectiveTautologicalIncidenceToQuotient_left_inv (A := A)
+  right_inv := realProjectiveTautologicalIncidenceToQuotient_right_inv (A := A)
+  continuous_toFun := realProjectiveTautologicalQuotientToIncidence_continuous (A := A)
+  continuous_invFun := realProjectiveTautologicalIncidenceToQuotient_continuous (A := A)
+
+noncomputable def realProjectiveTautologicalQuotientHomeomorph :
+    Quotient (MulAction.orbitRel (Subgroup.zpowers (antipodalDiagonal A))
+        (Metric.sphere (0 : A) 1 × Real)) ≃ₜ
+      Bundle.TotalSpace Real (RealProjectiveTautologicalFiber (A := A)) :=
+  (realProjectiveTautologicalQuotientIncidenceHomeomorph (A := A)).trans
+    realProjectiveTautologicalTotalSpaceHomeomorph.symm
+
+@[simp] theorem realProjectiveTautologicalQuotientHomeomorph_mk
+    (x : Metric.sphere (0 : A) 1 × Real) :
+    realProjectiveTautologicalQuotientHomeomorph (Quotient.mk'' x) =
+      realProjectiveTautologicalTotalSpaceHomeomorph.symm
+        (realProjectiveTautologicalQuotientMap x) := rfl
+
+end
+
 end DifferentialGeometry

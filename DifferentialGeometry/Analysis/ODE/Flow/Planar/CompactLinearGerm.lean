@@ -25,7 +25,7 @@ theorem RealizesGerm.mono {f : E → E} {K K' : Set E} (h : RealizesGerm f K) (h
     fun p z hz => hD.2.2.2.2 p z fun hk => hz (hKK' hk)⟩⟩
 
 omit [FiniteDimensional ℝ E] in
-theorem RealizesGerm.refl (K : Set E) (hK : IsCompact K) :
+protected theorem RealizesGerm.refl (K : Set E) (hK : IsCompact K) :
     RealizesGerm (id : E → E) K :=
   ⟨rfl, hK, fun _ => Diffeomorph.refl 𝓘(ℝ, E) E ∞, contDiff_snd, contDiff_snd, rfl,
     Filter.EventuallyEq.refl _ _, fun _ _ _ => ⟨rfl, rfl⟩⟩
@@ -327,7 +327,7 @@ theorem realizesGerm_matEnd_planeFlip {i j : Fin n} (hij : i ≠ j) :
   module
 
 omit [FiniteDimensional ℝ E] in
-theorem RealizesGerm.congr {f g : E → E} {K : Set E} (hfg : f = g) (h : RealizesGerm f K) :
+protected theorem RealizesGerm.congr {f g : E → E} {K : Set E} (hfg : f = g) (h : RealizesGerm f K) :
     RealizesGerm g K := by
   rw [← hfg]
   exact h

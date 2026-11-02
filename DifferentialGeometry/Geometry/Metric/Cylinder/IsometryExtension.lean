@@ -2,6 +2,7 @@ import Mathlib.Analysis.Normed.Operator.Prod
 import DifferentialGeometry.Geometry.Metric.Euclidean
 import DifferentialGeometry.Geometry.Metric.Product
 import DifferentialGeometry.Geometry.Metric.Sphere.Isometry.Extension
+import DifferentialGeometry.Geometry.Metric.Product.Isometry
 
 set_option autoImplicit false
 noncomputable section
@@ -176,7 +177,7 @@ theorem exists_diffeomorph_of_round_cylinder_tangent_isometry_preserving_vertica
   let g := scaleMetric c hc (roundMetric (E := A) (n := n))
   let L' : (TangentSpace (𝓡 n) x.1 × Real) ≃L[Real]
       (TangentSpace (𝓡 n) y.1 × Real) := L
-  obtain ⟨B, ε, hε, hL, hB⟩ := prod_linear_isometry_splitting
+  obtain ⟨B, ε, hε, hL, hB⟩ := DifferentialGeometry.exists_linearEquiv_prod_isometry_splitting
     (g.inner x.1) (g.inner y.1) (fun w hw => g.pos y.1 w hw) L'
     (by
       intro u v

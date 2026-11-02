@@ -64,8 +64,8 @@ private theorem integrable_mul_and_abs_integral_le_of_bound
 
 end
 
-open Manifold Set Metric
-open scoped ContDiff Manifold
+open _root_.Manifold Set Metric
+open scoped ContDiff _root_.Manifold
 
 open DifferentialGeometry.Analysis.Sobolev (diffQuot)
 open DifferentialGeometry.Analysis.Sobolev.Chart

@@ -51,7 +51,7 @@ theorem coreHomeomorph_secondBoundary (z : Sphere (n := 3)) :
 
 variable (a : Sphere (n := 3) ≃ₜ Sphere (n := 3))
 
-def homeomorphOfChartTransport : Quotient c d hcd a ≃ₜ Quotient c' d' hcd' a :=
+def homeomorphOfChartTransport : SelfAttachment.Quotient c d hcd a ≃ₜ SelfAttachment.Quotient c' d' hcd' a :=
   adjunctionSpaceHomeomorphOfHomeomorph boundaryInclusion (attachingMap c d hcd a)
     boundaryInclusion (attachingMap c' d' hcd' a)
     (Homeomorph.refl _) (Homeomorph.refl _) (coreHomeomorph c d c' d' F hc hd)

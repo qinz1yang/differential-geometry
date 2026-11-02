@@ -34,24 +34,24 @@ theorem resolventL2_injective (g : SmoothRiemannianMetric I M) :
   rw [injective_iff_map_eq_zero]
   intro u hRu
   have h_var := resolvent_inner_eq_lpFunctional (I := I) (M := M) g u
-    (resolvent (I := I) (M := M) g u)
-  have h_self_norm : ⟪resolvent (I := I) (M := M) g u,
-        resolvent (I := I) (M := M) g u⟫_ℝ =
-      ‖resolvent (I := I) (M := M) g u‖ ^ 2 :=
+    (Laplacian.resolvent (I := I) (M := M) g u)
+  have h_self_norm : ⟪Laplacian.resolvent (I := I) (M := M) g u,
+        Laplacian.resolvent (I := I) (M := M) g u⟫_ℝ =
+      ‖Laplacian.resolvent (I := I) (M := M) g u‖ ^ 2 :=
     real_inner_self_eq_norm_sq _
   have h_replace : H1ComplToLp (I := I) (M := M) g
-        (resolvent (I := I) (M := M) g u) =
+        (Laplacian.resolvent (I := I) (M := M) g u) =
       resolventL2 (I := I) (M := M) g u := by
     rw [resolventL2_apply]
   rw [h_self_norm] at h_var
   rw [h_replace, hRu, inner_zero_left] at h_var
-  have h_resolvent_zero : resolvent (I := I) (M := M) g u = 0 := by
-    have h_norm_sq_zero : ‖resolvent (I := I) (M := M) g u‖ ^ 2 = 0 := h_var
-    have h_norm_zero : ‖resolvent (I := I) (M := M) g u‖ = 0 :=
+  have h_resolvent_zero : Laplacian.resolvent (I := I) (M := M) g u = 0 := by
+    have h_norm_sq_zero : ‖Laplacian.resolvent (I := I) (M := M) g u‖ ^ 2 = 0 := h_var
+    have h_norm_zero : ‖Laplacian.resolvent (I := I) (M := M) g u‖ = 0 :=
       pow_eq_zero_iff (two_ne_zero) |>.mp h_norm_sq_zero
     exact norm_eq_zero.mp h_norm_zero
   apply resolvent_injective (I := I) (M := M) g
-  rw [(resolvent (I := I) (M := M) g).map_zero]
+  rw [(Laplacian.resolvent (I := I) (M := M) g).map_zero]
   exact h_resolvent_zero
 
 omit [NeZero (Module.finrank ℝ E)] in
@@ -66,18 +66,18 @@ theorem H1ComplToLp_injective_on_laplacianDomain
   set wv : Lp ℝ 2 (riemannianVolumeMeasure (I := I) (M := M) g) :=
     laplacianDomain.preimage (I := I) (M := M) g v with hwv_def
   have h_u_res : (u : H1Compl g) =
-      resolvent (I := I) (M := M) g wu :=
+      Laplacian.resolvent (I := I) (M := M) g wu :=
     (resolvent_laplacianDomain_preimage_eq (I := I) (M := M) g u).symm
   have h_v_res : (v : H1Compl g) =
-      resolvent (I := I) (M := M) g wv :=
+      Laplacian.resolvent (I := I) (M := M) g wv :=
     (resolvent_laplacianDomain_preimage_eq (I := I) (M := M) g v).symm
   have hLHS : resolventL2 (I := I) (M := M) g wu =
       H1ComplToLp (I := I) (M := M) g
-        (resolvent (I := I) (M := M) g wu) :=
+        (Laplacian.resolvent (I := I) (M := M) g wu) :=
     resolventL2_apply (I := I) (M := M) g _
   have hRHS : resolventL2 (I := I) (M := M) g wv =
       H1ComplToLp (I := I) (M := M) g
-        (resolvent (I := I) (M := M) g wv) :=
+        (Laplacian.resolvent (I := I) (M := M) g wv) :=
     resolventL2_apply (I := I) (M := M) g _
   have h_eq_L2 :
       resolventL2 (I := I) (M := M) g wu =
@@ -425,12 +425,12 @@ private lemma laplacianEigenfunction_mem
     (i : Σ μ : NonzeroResolventEigenvalue (I := I) (M := M) g,
       Fin (Module.finrank ℝ
         (resolventEigenspace (I := I) (M := M) g μ.val))) :
-    (i.1.val)⁻¹ • resolvent (I := I) (M := M) g
+    (i.1.val)⁻¹ • Laplacian.resolvent (I := I) (M := M) g
         (resolventEigenbasisSigma (I := I) (M := M) g i) ∈
       laplacianDomain (I := I) (M := M) g := by
   rw [laplacianDomain_mem_iff]
   refine ⟨(i.1.val)⁻¹ • resolventEigenbasisSigma (I := I) (M := M) g i, ?_⟩
-  rw [(resolvent (I := I) (M := M) g).map_smul]
+  rw [(Laplacian.resolvent (I := I) (M := M) g).map_smul]
 
 noncomputable def laplacianEigenfunction
     (g : SmoothRiemannianMetric I M)
@@ -438,7 +438,7 @@ noncomputable def laplacianEigenfunction
       Fin (Module.finrank ℝ
         (resolventEigenspace (I := I) (M := M) g μ.val))) :
     laplacianDomain (I := I) (M := M) g :=
-  ⟨(i.1.val)⁻¹ • resolvent (I := I) (M := M) g
+  ⟨(i.1.val)⁻¹ • Laplacian.resolvent (I := I) (M := M) g
       (resolventEigenbasisSigma (I := I) (M := M) g i),
     laplacianEigenfunction_mem (I := I) (M := M) g i⟩
 
@@ -456,13 +456,13 @@ theorem H1ComplToLp_laplacianEigenfunction
       i.1.val • resolventEigenbasisSigma (I := I) (M := M) g i :=
     resolventL2_apply_resolventEigenbasisSigma (I := I) (M := M) g i
   have h_replace : H1ComplToLp (I := I) (M := M) g
-        (resolvent (I := I) (M := M) g
+        (Laplacian.resolvent (I := I) (M := M) g
           (resolventEigenbasisSigma (I := I) (M := M) g i)) =
       resolventL2 (I := I) (M := M) g
         (resolventEigenbasisSigma (I := I) (M := M) g i) := by
     rw [resolventL2_apply]
   change H1ComplToLp (I := I) (M := M) g
-      ((i.1.val)⁻¹ • resolvent (I := I) (M := M) g
+      ((i.1.val)⁻¹ • Laplacian.resolvent (I := I) (M := M) g
         (resolventEigenbasisSigma (I := I) (M := M) g i)) =
     resolventEigenbasisSigma (I := I) (M := M) g i
   rw [(H1ComplToLp (I := I) (M := M) g).map_smul]
@@ -486,11 +486,11 @@ theorem laplacianOp_laplacianEigenfunction
   have h_subtype_eq :
       (laplacianEigenfunction (I := I) (M := M) g i :
         laplacianDomain (I := I) (M := M) g) =
-      ⟨(i.1.val)⁻¹ • resolvent (I := I) (M := M) g
+      ⟨(i.1.val)⁻¹ • Laplacian.resolvent (I := I) (M := M) g
           (resolventEigenbasisSigma (I := I) (M := M) g i),
         (laplacianDomain_mem_iff (I := I) (M := M) g).mpr
           ⟨(i.1.val)⁻¹ • resolventEigenbasisSigma (I := I) (M := M) g i, by
-            rw [(resolvent (I := I) (M := M) g).map_smul]⟩⟩ := by
+            rw [(Laplacian.resolvent (I := I) (M := M) g).map_smul]⟩⟩ := by
     apply Subtype.ext
     rfl
   rw [h_subtype_eq]
@@ -532,7 +532,7 @@ theorem exists_laplacianDomain_lift_iff_inner_eigenbasis
   · intro hcoeff
     let z := u - w
     let u_h : laplacianDomain (I := I) (M := M) g :=
-      ⟨resolvent (I := I) (M := M) g z,
+      ⟨Laplacian.resolvent (I := I) (M := M) g z,
         (laplacianDomain_mem_iff (I := I) (M := M) g).mpr ⟨z, rfl⟩⟩
     have hu_h : H1ComplToLp (I := I) (M := M) g (u_h : H1Compl g) = u := by
       set b := resolventHilbertEigenbasisSigma (I := I) (M := M) g
@@ -540,7 +540,7 @@ theorem exists_laplacianDomain_lift_iff_inner_eigenbasis
       ext i
       rw [b.repr_apply_apply, b.repr_apply_apply]
       change ⟪b i, H1ComplToLp (I := I) (M := M) g
-        (resolvent (I := I) (M := M) g z)⟫_ℝ = ⟪b i, u⟫_ℝ
+        (Laplacian.resolvent (I := I) (M := M) g z)⟫_ℝ = ⟪b i, u⟫_ℝ
       rw [← resolventL2_apply]
       have hself := resolventL2_isSelfAdjoint (I := I) (M := M) g
       have hsym : (resolventL2 (I := I) (M := M) g).IsSymmetric :=
@@ -566,7 +566,7 @@ theorem exists_laplacianDomain_lift_iff_inner_eigenbasis
         _ = ⟪b i, u⟫_ℝ := by rw [hmul, one_mul]
     refine ⟨u_h, hu_h, ?_⟩
     change laplacianOp (I := I) (M := M) g
-      ⟨resolvent (I := I) (M := M) g z,
+      ⟨Laplacian.resolvent (I := I) (M := M) g z,
         (laplacianDomain_mem_iff (I := I) (M := M) g).mpr ⟨z, rfl⟩⟩ = w
     rw [laplacianOp_resolvent, hu_h]
     change u - (u - w) = w

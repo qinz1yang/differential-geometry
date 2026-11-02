@@ -4,6 +4,7 @@ Released under Apache 2.0 license as described in the file LICENSE.
 Authors: DifferentialGeometry contributors
 -/
 import DifferentialGeometry.Topology.PiecewiseLinear.LoopTheorem.CrossSeamResolution
+import DifferentialGeometry.Topology.PiecewiseLinear.DoublePointFibreAgreement
 
 open Set
 
@@ -468,33 +469,50 @@ theorem doublePointSet_cell_eq (R : CrossSeamRegluedData T G)
       doublePointSet D D.domain \ T.chart '' spliceCylinder) :
     doublePointSet R.cell R.cell.domain =
       doublePointSet D D.domain \ hD.singularSet.branchCarrier c := by
-  rw [T.doublePointSet_sdiff_image_spliceCylinder, ← hGD, R.domain_eq]
-  apply Subset.antisymm
-  · rintro y ⟨x, hx, z, hz, hxz, hyx, hyz⟩
-    rcases mem_tube_or_notMem_tube G (T.chart '' spliceCylinder) hx with hxV | hxW <;>
-      rcases mem_tube_or_notMem_tube G (T.chart '' spliceCylinder) hz with hzV | hzW
-    · exact absurd (R.injOn_cell_tube hxV hzV (hyx.trans hyz.symm)) hxz
-    · exfalso
-      have h1 : y ∈ T.chart '' spliceCylinder := by
-        rw [← hyx]; exact R.mapsTo_cell_tube hxV
-      have h2 : y ∉ T.chart '' spliceCylinder := by
-        rw [← hyz]; exact R.cell_notMem_tube hzW
-      exact h2 h1
-    · exfalso
-      have h1 : y ∈ T.chart '' spliceCylinder := by
-        rw [← hyz]; exact R.mapsTo_cell_tube hzV
-      have h2 : y ∉ T.chart '' spliceCylinder := by
-        rw [← hyx]; exact R.cell_notMem_tube hxW
-      exact h2 h1
-    · refine ⟨⟨x, hx, z, hz, hxz, ?_, ?_⟩, ?_⟩
-      · rw [← R.eqOn_compl hxW]; exact hyx
-      · rw [← R.eqOn_compl hzW]; exact hyz
-      · rw [← hyx]; exact R.cell_notMem_tube hxW
-  · rintro y ⟨⟨x, hx, z, hz, hxz, hyx, hyz⟩, hyU⟩
-    have hxU : G x ∉ T.chart '' spliceCylinder := by rw [hyx]; exact hyU
-    have hzU : G z ∉ T.chart '' spliceCylinder := by rw [hyz]; exact hyU
-    exact ⟨x, hx, z, hz, hxz, (R.eqOn_compl ⟨hx, hxU⟩).trans hyx,
-      (R.eqOn_compl ⟨hz, hzU⟩).trans hyz⟩
+  let V := T.chart '' spliceCylinder
+  have hpre : ∀ y ∉ V, G.domain ∩ ⇑R.cell ⁻¹' {y} = G.domain ∩ ⇑G ⁻¹' {y} := by
+    intro y hy
+    ext x
+    constructor
+    · rintro ⟨hx, hxy⟩
+      by_cases hxV : G x ∈ V
+      · have hxcellV : R.cell x ∈ V := R.mapsTo_cell_tube ⟨hx, hxV⟩
+        exact (hy (hxy ▸ hxcellV)).elim
+      · exact ⟨hx, (R.eqOn_compl ⟨hx, hxV⟩).symm.trans hxy⟩
+    · rintro ⟨hx, hgx⟩
+      have hgxy : G x = y := by simpa using hgx
+      have hxV : G x ∉ V := by simpa [hgxy] using hy
+      exact ⟨hx, (R.eqOn_compl ⟨hx, hxV⟩).trans hgxy⟩
+  have hdiff : doublePointSet R.cell G.domain \ V = doublePointSet G G.domain \ V :=
+    doublePointSet_sdiff_eq_of_inter_preimage_singleton_eq_off hpre
+  apply Set.Subset.antisymm
+  · intro y hy
+    have hyV : y ∉ V := by
+      intro hyV
+      have hmem : y ∈ doublePointSet R.cell (G.domain ∩ ⇑G ⁻¹' V) := by
+        rcases hy with ⟨x, hx, z, hz, hxz, hxy, hzy⟩
+        have hxG : x ∈ G.domain := by rwa [R.domain_eq] at hx
+        have hzG : z ∈ G.domain := by rwa [R.domain_eq] at hz
+        have hxV : G x ∈ V := by
+          by_contra hxnot
+          exact hxnot ((R.eqOn_compl ⟨hxG, hxnot⟩).symm.trans hxy ▸ hyV)
+        have hzV : G z ∈ V := by
+          by_contra hznot
+          exact hznot ((R.eqOn_compl ⟨hzG, hznot⟩).symm.trans hzy ▸ hyV)
+        exact ⟨x, ⟨hxG, hxV⟩, z, ⟨hzG, hzV⟩, hxz, hxy, hzy⟩
+      rw [R.doublePointSet_cell_tube] at hmem
+      exact hmem
+    have hyG : y ∈ doublePointSet G G.domain \ V := by
+      rw [← hdiff]
+      exact ⟨by rwa [R.domain_eq] at hy, hyV⟩
+    rw [hGD] at hyG
+    rwa [← T.doublePointSet_sdiff_image_spliceCylinder] at hyG
+  · rintro y hy
+    rw [T.doublePointSet_sdiff_image_spliceCylinder] at hy
+    rw [← hGD] at hy
+    rw [← hdiff] at hy
+    have hycell : y ∈ doublePointSet R.cell G.domain := hy.1
+    rwa [← R.domain_eq] at hycell
 
 theorem image_cell_subset (R : CrossSeamRegluedData T G)
     (hGim : G '' G.domain ⊆ D '' D.domain) :

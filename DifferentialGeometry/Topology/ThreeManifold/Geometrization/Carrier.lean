@@ -46,7 +46,7 @@ namespace CompactCarrier
 
 abbrev model (C : CompactCarrier) := C.kind.model
 
-def interior (C : CompactCarrier) : TopologicalSpace.Opens C.Carrier :=
+protected def interior (C : CompactCarrier) : TopologicalSpace.Opens C.Carrier :=
   Manifold.intrinsicInterior C.model ∞ (by simp)
 
 def pieceInterior (C : CompactCarrier) (U : TopologicalSpace.Opens C.Carrier) :

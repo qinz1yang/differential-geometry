@@ -3,6 +3,7 @@ import DifferentialGeometry.Analysis.Order.L862Selection
 import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.L862TowerFamily
 import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.L862TraceFamily
 import DifferentialGeometry.Topology.ThreeManifold.EventData
+import DifferentialGeometry.Analysis.Order.MinimalBad
 
 set_option autoImplicit false
 
@@ -28,9 +29,10 @@ theorem minimal_bad_induction {ι : Type*} (time radius : ι → ℝ) (D G : ι 
   by_contra hcon
   push Not at hcon
   obtain ⟨i0, hDi0, hGi0⟩ := hcon
-  obtain ⟨i, ⟨hDi, hGi⟩, hmin⟩ := exists_bad_without_smaller_predecessor time radius
-    {i | D i ∧ ¬ G i} ⟨i0, hDi0, hGi0⟩ hρ hθ hθ1 (fun i hi => htime i hi.1)
-    (fun i hi => hfloor i hi.1)
+  obtain ⟨i, ⟨hDi, hGi⟩, hmin⟩ :=
+    DifferentialGeometry.Analysis.Order.exists_bad_without_smaller_predecessor
+      time radius {i | D i ∧ ¬ G i} ⟨i0, hDi0, hGi0⟩ hρ hθ hθ1
+      (fun i hi => htime i hi.1) (fun i hi => hfloor i hi.1)
   exact hGi (hstep i hDi fun j hj hr hrj hDj => by_contra fun hGj => hmin j hj hr hrj ⟨hDj, hGj⟩)
 
 theorem minimal_bad_history (H : ObservedHistory.{u})

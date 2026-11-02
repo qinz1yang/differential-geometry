@@ -2,6 +2,11 @@ import Mathlib.Topology.Closure
 import Mathlib.Topology.Connected.Clopen
 import Mathlib.Topology.Maps.Proper.Basic
 import DifferentialGeometry.Topology.Combinatorics.BranchUpdates
+import Mathlib.Basic.Real.Basic
+import Mathlib.Order.Filter.AtTopBot.Basic
+import Mathlib.Tactic.Linarith
+import Mathlib.Topology.MetricSpace.Basic
+import Mathlib.Topology.Order.Monotone
 
 namespace DifferentialGeometry.Topology
 
@@ -149,5 +154,104 @@ theorem eq_univ_of_recurrent_frontier_attachments_of_proper
     (⋃ n, R n) = univ ∧ R 0 ∪ ⋃ i, range (ends i) = univ  := by
   exact eq_univ_of_recurrent_frontier_attachments R B hclosed hne hstep face label
     hfrontier hunchanged hfilled hrecurrent ends (fun i => (hproper i).isClosed_range) hrange
+
+end DifferentialGeometry.Topology
+
+namespace DifferentialGeometry.Topology
+
+open Set Filter
+
+theorem image_interior_of_bijOn_frontier
+    {X : Type*} [TopologicalSpace X] {K₁ K₂ : Set X} (hK₂ : IsClosed K₂)
+    {B : X → X} (hBK : BijOn B K₂ K₁)
+    (hBfr : BijOn B (frontier K₂) (frontier K₁)) :
+    B '' interior K₂ = interior K₁ := by
+  rw [← self_sdiff_frontier K₂, ← self_sdiff_frontier K₁]
+  ext y
+  constructor
+  · rintro ⟨x, ⟨hx, hxf⟩, rfl⟩
+    refine ⟨hBK.mapsTo hx, fun hyf => hxf ?_⟩
+    obtain ⟨x', hx', hxx'⟩ := hBfr.surjOn hyf
+    have hx'K : x' ∈ K₂ := hK₂.frontier_subset hx'
+    rwa [hBK.injOn hx'K hx hxx'] at hx'
+  · rintro ⟨hy, hyf⟩
+    obtain ⟨x, hx, rfl⟩ := hBK.surjOn hy
+    exact ⟨x, ⟨hx, fun hxf => hyf (hBfr.mapsTo hxf)⟩, rfl⟩
+
+theorem exists_mem_frontier_of_eventually_notMem
+    {X : Type*} [TopologicalSpace X] {Z : Set X} (hZ : IsClosed Z)
+    {q : ℝ → X} (hq : Continuous q) {s : ℝ} (hs : q s ∈ Z)
+    (hexit : ∀ᶠ t : ℝ in atTop, q t ∉ Z) :
+    ∃ t : ℝ, s ≤ t ∧ q t ∈ frontier Z := by
+  let A : Set ℝ := q ⁻¹' Z ∩ Ici s
+  have hA : IsClosed A := (hZ.preimage hq).inter isClosed_Ici
+  have hAne : A.Nonempty := ⟨s, hs, by simp⟩
+  obtain ⟨T, hT⟩ := eventually_atTop.mp hexit
+  have hAb : BddAbove A := ⟨T, fun t ht => le_of_not_ge fun h => hT t h ht.1⟩
+  let t := sSup A
+  have htA : t ∈ A := hA.csSup_mem hAne hAb
+  refine ⟨t, htA.2, subset_closure htA.1, ?_⟩
+  intro hint
+  obtain ⟨d, hd, hball⟩ := Metric.mem_nhds_iff.mp
+    (hq.continuousAt.preimage_mem_nhds (isOpen_interior.mem_nhds hint))
+  have htd : t + d / 2 ∈ Metric.ball t d := by
+    rw [Metric.mem_ball, Real.dist_eq, add_sub_cancel_left, abs_of_pos (half_pos hd)]
+    linarith
+  have hqt : q (t + d / 2) ∈ Z := interior_subset (hball htd)
+  have hst : s ≤ t := htA.2
+  have hm : t + d / 2 ∈ A := ⟨hqt, by change s ≤ t + d / 2; linarith⟩
+  have hle : t + d / 2 ≤ t := le_csSup hAb hm
+  linarith
+
+theorem inter_frontier_eq_of_frontier_union_eq
+    {X : Type*} [TopologicalSpace X] {D S T₁ T₂ A : Set X} {a b : X}
+    (hS : IsClosed S) (hSD : S ⊆ D) (hfr : frontier S = T₁ ∪ A ∪ T₂)
+    (hT₁ : T₁ ∩ frontier D = {a}) (hT₂ : T₂ ∩ frontier D = {b})
+    (ha : a ∈ A) (hb : b ∈ A) (hAD : A ⊆ frontier D) :
+    S ∩ frontier D = A := by
+  refine Subset.antisymm (fun x hx => ?_) (fun x hx => ?_)
+  · have hxfr : x ∈ frontier S :=
+      ⟨subset_closure hx.1, fun h => hx.2.2 (interior_mono hSD h)⟩
+    rw [hfr] at hxfr
+    rcases hxfr with h | h
+    · rcases h with h | h
+      · have hxa : x = a := hT₁.subset ⟨h, hx.2⟩
+        rw [hxa]
+        exact ha
+      · exact h
+    · have hxb : x = b := hT₂.subset ⟨h, hx.2⟩
+      rw [hxb]
+      exact hb
+  · exact ⟨hS.frontier_subset (by rw [hfr]; exact Or.inl (Or.inr hx)), hAD hx⟩
+
+theorem inter_subset_frontier_of_subset_of_disjoint_interior
+    {X : Type*} [TopologicalSpace X] {A B N : Set X} (hA : A ⊆ N)
+    (hB : Disjoint B (interior N)) : A ∩ B ⊆ frontier A := by
+  intro x hx
+  exact ⟨subset_closure hx.1, fun hxi =>
+    Set.disjoint_left.mp hB hx.2 (interior_mono hA hxi)⟩
+
+theorem frontier_sdiff_interior_of_subset_interior
+    {X : Type*} [TopologicalSpace X] {W X' : Set X} (hW : IsClosed W)
+    (hX : IsClosed X') (hXreg : closure (interior X') = X')
+    (hXW : X' ⊆ interior W) :
+    frontier (W \ interior X') = frontier W ∪ frontier X' := by
+  have hc : IsClosed (W \ interior X') := hW.sdiff isOpen_interior
+  have hint : interior (W \ interior X') = interior W \ X' := by
+    rw [sdiff_eq, interior_inter, interior_compl, hXreg, ← sdiff_eq]
+  rw [hc.frontier_eq, hint, hW.frontier_eq, hX.frontier_eq]
+  ext x
+  constructor
+  · rintro ⟨⟨hxW, hxi⟩, hx⟩
+    by_cases hxW' : x ∈ interior W
+    · right
+      have hxX : x ∈ X' := by
+        by_contra hxX
+        exact hx ⟨hxW', hxX⟩
+      exact ⟨hxX, hxi⟩
+    · exact Or.inl ⟨hxW, hxW'⟩
+  · rintro (⟨hxW, hxW'⟩ | ⟨hxX, hxi⟩)
+    · refine ⟨⟨hxW, fun h => hxW' (hXW (interior_subset h))⟩, fun h => hxW' h.1⟩
+    · exact ⟨⟨interior_subset (hXW hxX), hxi⟩, fun h => h.2 hxX⟩
 
 end DifferentialGeometry.Topology

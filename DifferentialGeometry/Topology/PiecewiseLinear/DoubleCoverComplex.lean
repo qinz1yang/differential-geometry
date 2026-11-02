@@ -114,7 +114,7 @@ theorem card_fiber [Finite K.faces] (ε : SimplicialBoolCocycle K) (x : K.space)
       (ε.toBoolCocycle.toFiberBundleCore.mem_localTrivAt_baseSet x)).toEquiv]
   simp
 
-def deck [Finite K.faces] (ε : SimplicialBoolCocycle K)
+protected def deck [Finite K.faces] (ε : SimplicialBoolCocycle K)
     (z : ε.toBoolCocycle.toFiberBundleCore.TotalSpace) :
     ε.toBoolCocycle.toFiberBundleCore.TotalSpace :=
   ⟨z.1, !z.2⟩
@@ -131,7 +131,7 @@ theorem deck_ne_self [Finite K.faces] (ε : SimplicialBoolCocycle K)
   have hs := congrArg
     (fun w : ε.toBoolCocycle.toFiberBundleCore.TotalSpace => w.2) h
   rcases z with ⟨z, side⟩
-  cases side <;> simp [deck] at hs
+  cases side <;> simp [SimplicialBoolCocycle.deck] at hs
 
 theorem fiber_cases [Finite K.faces] (ε : SimplicialBoolCocycle K)
     (x y : ε.toBoolCocycle.toFiberBundleCore.TotalSpace)
@@ -142,7 +142,7 @@ theorem fiber_cases [Finite K.faces] (ε : SimplicialBoolCocycle K)
   rcases y with ⟨y, t⟩
   change y = x at h
   subst y
-  cases s <;> cases t <;> simp [deck]
+  cases s <;> cases t <;> simp [SimplicialBoolCocycle.deck]
 
 theorem deck_chart [Finite K.faces] (ε : SimplicialBoolCocycle K)
     (i : {v // {v} ∈ K.faces})
@@ -280,7 +280,7 @@ theorem isCoboundary_of_not_connectedSpace [Finite K.faces] [ConnectedSpace K.sp
   exact ε.isCoboundary_of_section s hs
 
 open Classical in
-theorem connectedSpace_iff [Finite K.faces] [ConnectedSpace K.space]
+protected theorem connectedSpace_iff [Finite K.faces] [ConnectedSpace K.space]
     (ε : SimplicialBoolCocycle K) :
     ConnectedSpace ε.toBoolCocycle.toFiberBundleCore.TotalSpace ↔ ¬ ε.IsCoboundary := by
   constructor

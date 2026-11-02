@@ -87,21 +87,21 @@ private lemma mul_norm_sq_eq_h1Norm_resolvent_sq
     {u : Lp ℝ 2 (riemannianVolumeMeasure (I := I) (M := M) g)}
     (hu : u ∈ resolventEigenspace (I := I) (M := M) g μ) :
     μ * (‖u‖ ^ 2) =
-      ‖resolvent (I := I) (M := M) g u‖ ^ 2 := by
+      ‖Laplacian.resolvent (I := I) (M := M) g u‖ ^ 2 := by
   have hRu : resolventL2 (I := I) (M := M) g u = μ • u :=
     (mem_resolventEigenspace_iff (I := I) (M := M) g μ u).mp hu
-  have h_h1 : ⟪resolvent (I := I) (M := M) g u,
-        resolvent (I := I) (M := M) g u⟫_ℝ =
-      ⟪H1ComplToLp (I := I) (M := M) g (resolvent (I := I) (M := M) g u),
+  have h_h1 : ⟪Laplacian.resolvent (I := I) (M := M) g u,
+        Laplacian.resolvent (I := I) (M := M) g u⟫_ℝ =
+      ⟪H1ComplToLp (I := I) (M := M) g (Laplacian.resolvent (I := I) (M := M) g u),
         u⟫_ℝ :=
     resolvent_inner_eq_lpFunctional (I := I) (M := M) g u
-      (resolvent (I := I) (M := M) g u)
-  have h_lhs_to_norm : ⟪resolvent (I := I) (M := M) g u,
-        resolvent (I := I) (M := M) g u⟫_ℝ =
-      ‖resolvent (I := I) (M := M) g u‖ ^ 2 :=
+      (Laplacian.resolvent (I := I) (M := M) g u)
+  have h_lhs_to_norm : ⟪Laplacian.resolvent (I := I) (M := M) g u,
+        Laplacian.resolvent (I := I) (M := M) g u⟫_ℝ =
+      ‖Laplacian.resolvent (I := I) (M := M) g u‖ ^ 2 :=
     real_inner_self_eq_norm_sq _
   have h_replace : H1ComplToLp (I := I) (M := M) g
-        (resolvent (I := I) (M := M) g u) =
+        (Laplacian.resolvent (I := I) (M := M) g u) =
       resolventL2 (I := I) (M := M) g u := by
     rw [resolventL2_apply]
   rw [h_lhs_to_norm] at h_h1
@@ -119,7 +119,7 @@ theorem resolvent_eigenvalue_nonneg
   have hu_pos : 0 < ‖u‖ ^ 2 := by
     have : 0 < ‖u‖ := norm_pos_iff.mpr hu_ne
     positivity
-  have h_rhs_nn : 0 ≤ ‖resolvent (I := I) (M := M) g u‖ ^ 2 := sq_nonneg _
+  have h_rhs_nn : 0 ≤ ‖Laplacian.resolvent (I := I) (M := M) g u‖ ^ 2 := sq_nonneg _
   have h_prod_nn : 0 ≤ μ * (‖u‖ ^ 2) := h.symm ▸ h_rhs_nn
   exact (mul_nonneg_iff_of_pos_right hu_pos).mp h_prod_nn
 
@@ -130,23 +130,23 @@ theorem resolvent_eigenvalue_le_one
     μ ≤ 1 := by
   have h_var := mul_norm_sq_eq_h1Norm_resolvent_sq (I := I) (M := M) g hu
   have h_norm_bound :
-      ‖H1ComplToLp (I := I) (M := M) g (resolvent (I := I) (M := M) g u)‖ ≤
-        ‖resolvent (I := I) (M := M) g u‖ :=
+      ‖H1ComplToLp (I := I) (M := M) g (Laplacian.resolvent (I := I) (M := M) g u)‖ ≤
+        ‖Laplacian.resolvent (I := I) (M := M) g u‖ :=
     norm_H1ComplToLp_apply_le (I := I) (M := M) g
-      (resolvent (I := I) (M := M) g u)
+      (Laplacian.resolvent (I := I) (M := M) g u)
   have hRu_eq_smul : H1ComplToLp (I := I) (M := M) g
-        (resolvent (I := I) (M := M) g u) = μ • u := by
-    rw [show H1ComplToLp (I := I) (M := M) g (resolvent (I := I) (M := M) g u) =
+        (Laplacian.resolvent (I := I) (M := M) g u) = μ • u := by
+    rw [show H1ComplToLp (I := I) (M := M) g (Laplacian.resolvent (I := I) (M := M) g u) =
         resolventL2 (I := I) (M := M) g u from by rw [resolventL2_apply]]
     exact (mem_resolventEigenspace_iff (I := I) (M := M) g μ u).mp hu
   have h_norm_smul : ‖H1ComplToLp (I := I) (M := M) g
-        (resolvent (I := I) (M := M) g u)‖ = |μ| * ‖u‖ := by
+        (Laplacian.resolvent (I := I) (M := M) g u)‖ = |μ| * ‖u‖ := by
     rw [hRu_eq_smul, norm_smul]
     rfl
-  have h_abs_le_norm : |μ| * ‖u‖ ≤ ‖resolvent (I := I) (M := M) g u‖ :=
+  have h_abs_le_norm : |μ| * ‖u‖ ≤ ‖Laplacian.resolvent (I := I) (M := M) g u‖ :=
     h_norm_smul ▸ h_norm_bound
   have h_sq_bound : (|μ| * ‖u‖) ^ 2 ≤
-      ‖resolvent (I := I) (M := M) g u‖ ^ 2 := by
+      ‖Laplacian.resolvent (I := I) (M := M) g u‖ ^ 2 := by
     have h_lhs_nn : 0 ≤ |μ| * ‖u‖ := by positivity
     nlinarith [h_abs_le_norm, h_lhs_nn]
   have h_chain : (|μ| * ‖u‖) ^ 2 ≤ μ * ‖u‖ ^ 2 := h_var ▸ h_sq_bound
@@ -197,14 +197,14 @@ theorem resolventEigenvector_lifts_to_laplacianDomain
     ∃ v : H1Compl g,
       v ∈ laplacianDomain (I := I) (M := M) g ∧
       H1ComplToLp (I := I) (M := M) g v = u := by
-  refine ⟨μ⁻¹ • resolvent (I := I) (M := M) g u, ?_, ?_⟩
+  refine ⟨μ⁻¹ • Laplacian.resolvent (I := I) (M := M) g u, ?_, ?_⟩
   · rw [laplacianDomain_mem_iff]
     refine ⟨μ⁻¹ • u, ?_⟩
-    rw [(resolvent (I := I) (M := M) g).map_smul]
+    rw [(Laplacian.resolvent (I := I) (M := M) g).map_smul]
   · have hRu : resolventL2 (I := I) (M := M) g u = μ • u :=
       (mem_resolventEigenspace_iff (I := I) (M := M) g μ u).mp hu
     have h_replace : H1ComplToLp (I := I) (M := M) g
-          (resolvent (I := I) (M := M) g u) =
+          (Laplacian.resolvent (I := I) (M := M) g u) =
         resolventL2 (I := I) (M := M) g u := by
       rw [resolventL2_apply]
     rw [(H1ComplToLp (I := I) (M := M) g).map_smul]
@@ -215,35 +215,35 @@ theorem laplacianOp_of_resolventEigenvector_lift
     {u : Lp ℝ 2 (riemannianVolumeMeasure (I := I) (M := M) g)}
     (hu : u ∈ resolventEigenspace (I := I) (M := M) g μ) :
     laplacianOp (I := I) (M := M) g
-        ⟨μ⁻¹ • resolvent (I := I) (M := M) g u,
+        ⟨μ⁻¹ • Laplacian.resolvent (I := I) (M := M) g u,
           (laplacianDomain_mem_iff (I := I) (M := M) g).mpr
             ⟨μ⁻¹ • u, by
-              rw [(resolvent (I := I) (M := M) g).map_smul]⟩⟩ =
+              rw [(Laplacian.resolvent (I := I) (M := M) g).map_smul]⟩⟩ =
       -(laplacianEigenvalueOf μ) • u := by
   have hRu : resolventL2 (I := I) (M := M) g u = μ • u :=
     (mem_resolventEigenspace_iff (I := I) (M := M) g μ u).mp hu
-  have h_eq : (μ⁻¹ • resolvent (I := I) (M := M) g u :
+  have h_eq : (μ⁻¹ • Laplacian.resolvent (I := I) (M := M) g u :
         H1Compl (I := I) (M := M) g) =
-      resolvent (I := I) (M := M) g (μ⁻¹ • u) := by
-    rw [(resolvent (I := I) (M := M) g).map_smul]
-  rw [show (⟨μ⁻¹ • resolvent (I := I) (M := M) g u,
+      Laplacian.resolvent (I := I) (M := M) g (μ⁻¹ • u) := by
+    rw [(Laplacian.resolvent (I := I) (M := M) g).map_smul]
+  rw [show (⟨μ⁻¹ • Laplacian.resolvent (I := I) (M := M) g u,
         (laplacianDomain_mem_iff (I := I) (M := M) g).mpr
           ⟨μ⁻¹ • u, by
-            rw [(resolvent (I := I) (M := M) g).map_smul]⟩⟩ :
+            rw [(Laplacian.resolvent (I := I) (M := M) g).map_smul]⟩⟩ :
         laplacianDomain (I := I) (M := M) g) =
-      ⟨resolvent (I := I) (M := M) g (μ⁻¹ • u),
+      ⟨Laplacian.resolvent (I := I) (M := M) g (μ⁻¹ • u),
         (laplacianDomain_mem_iff (I := I) (M := M) g).mpr
           ⟨μ⁻¹ • u, rfl⟩⟩ from by
     apply Subtype.ext
     exact h_eq]
   rw [laplacianOp_resolvent]
   have h_HRl : H1ComplToLp (I := I) (M := M) g
-        (resolvent (I := I) (M := M) g (μ⁻¹ • u)) =
+        (Laplacian.resolvent (I := I) (M := M) g (μ⁻¹ • u)) =
       u := by
-    rw [(resolvent (I := I) (M := M) g).map_smul]
+    rw [(Laplacian.resolvent (I := I) (M := M) g).map_smul]
     rw [(H1ComplToLp (I := I) (M := M) g).map_smul]
     have h_replace : H1ComplToLp (I := I) (M := M) g
-          (resolvent (I := I) (M := M) g u) =
+          (Laplacian.resolvent (I := I) (M := M) g u) =
         resolventL2 (I := I) (M := M) g u := by
       rw [resolventL2_apply]
     rw [h_replace, hRu, smul_smul, inv_mul_cancel₀ hμ, one_smul]

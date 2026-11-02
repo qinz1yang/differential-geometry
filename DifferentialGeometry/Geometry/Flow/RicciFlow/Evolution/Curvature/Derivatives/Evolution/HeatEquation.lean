@@ -571,3 +571,21 @@ theorem nablaKRm04NormSqIntrinsic_nonneg
 end Nonneg
 
 end DifferentialGeometry.RicciFlow
+
+namespace DifferentialGeometry.RicciFlow
+
+theorem nablaKNormLap_eq_laplacianAt
+    {E : Type*} [NormedAddCommGroup E] [NormedSpace Real E]
+    {H : Type*} [TopologicalSpace H]
+    {I : ModelWithCorners Real E H}
+    {M : Type*} [TopologicalSpace M] [ChartedSpace H M]
+    [FiniteDimensional Real E] [CompleteSpace E]
+    [IsManifold I 1 M] [IsManifold I 2 M] [IsManifold I (↑(⊤ : ℕ∞) : WithTop ℕ∞) M]
+    [T2Space M]
+    {D : RealTimeInterval} (S : SolutionOn (I := I) (M := M) D) (k : Nat)
+    (t : Real) (x : M) :
+    nablaKNormLap (I := I) S k t x =
+      laplacianAt (I := I) (flowG (I := I) S) t
+        (nablaKRm04NormSqIntrinsic (I := I) S k t) x := rfl
+
+end DifferentialGeometry.RicciFlow

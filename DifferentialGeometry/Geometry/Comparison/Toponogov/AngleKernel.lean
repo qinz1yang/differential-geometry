@@ -69,28 +69,28 @@ def dist : Quotient K.setoid → Quotient K.setoid → ℝ :=
 theorem dist_mk (a b : α) : K.dist (K.classOf a) (K.classOf b) = K.angle a b :=
   rfl
 
-theorem dist_self (x : Quotient K.setoid) : K.dist x x = 0 := by
+protected theorem dist_self (x : Quotient K.setoid) : K.dist x x = 0 := by
   obtain ⟨a, rfl⟩ := Quotient.exists_rep x
   exact K.self a
 
-theorem dist_comm (x y : Quotient K.setoid) : K.dist x y = K.dist y x := by
+protected theorem dist_comm (x y : Quotient K.setoid) : K.dist x y = K.dist y x := by
   obtain ⟨a, rfl⟩ := Quotient.exists_rep x
   obtain ⟨b, rfl⟩ := Quotient.exists_rep y
   exact K.symm a b
 
-theorem dist_triangle (x y z : Quotient K.setoid) :
+protected theorem dist_triangle (x y z : Quotient K.setoid) :
     K.dist x z ≤ K.dist x y + K.dist y z := by
   obtain ⟨a, rfl⟩ := Quotient.exists_rep x
   obtain ⟨b, rfl⟩ := Quotient.exists_rep y
   obtain ⟨c, rfl⟩ := Quotient.exists_rep z
   exact K.triangle a b c
 
-theorem eq_of_dist_eq_zero {x y : Quotient K.setoid} (h : K.dist x y = 0) : x = y := by
+protected theorem eq_of_dist_eq_zero {x y : Quotient K.setoid} (h : K.dist x y = 0) : x = y := by
   obtain ⟨a, rfl⟩ := Quotient.exists_rep x
   obtain ⟨b, rfl⟩ := Quotient.exists_rep y
   exact Quotient.sound (show K.angle a b = 0 from h)
 
-theorem dist_nonneg (x y : Quotient K.setoid) : 0 ≤ K.dist x y := by
+protected theorem dist_nonneg (x y : Quotient K.setoid) : 0 ≤ K.dist x y := by
   obtain ⟨a, rfl⟩ := Quotient.exists_rep x
   obtain ⟨b, rfl⟩ := Quotient.exists_rep y
   exact K.nonneg a b

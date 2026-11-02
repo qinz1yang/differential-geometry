@@ -58,7 +58,7 @@ theorem exists_weak_chart_equation_of_centered_metric_variation
   let B := pullbackMetricCoefficients g Ψ
   let Bc := pullbackMetricCoefficients g Ψc
   have hU : IsOpen U := chartTargetEuclid_isOpen p
-  have hΨ : ContMDiffOn 𝓘(ℝ, F) 𝓘(ℝ, E) ∞ Ψ U := contMDiffOn_chart_symm p
+  have hΨ : ContMDiffOn 𝓘(ℝ, F) 𝓘(ℝ, E) ∞ Ψ U := Analysis.Laplacian.MetricExtension.contMDiffOn_chart_symm p
   have hcoeff (y : F) (hy : y + y₀ ∈ U) : Bc y = B (y + y₀) := by
     ext ξ η
     have h := pullbackMetricCoefficients_fderiv_of_eventuallyEq

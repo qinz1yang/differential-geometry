@@ -169,7 +169,7 @@ private theorem warpedPoint_time_sq (x : V₃) :
 def model : V₃ → Hyperboloid E₃ :=
   fun x => Hyperboloid.ofSpace (spaceProjection (warpedPoint x))
 
-theorem contMDiff_model : ContMDiff 𝓘(ℝ, V₃) 𝓘(ℝ, E₃) ∞ model :=
+protected theorem contMDiff_model : ContMDiff 𝓘(ℝ, V₃) 𝓘(ℝ, E₃) ∞ model :=
   Hyperboloid.contMDiff_ofSpace.comp
     (spaceProjection.contDiff.comp contDiff_warpedPoint).contMDiff
 
@@ -187,7 +187,7 @@ theorem model_metric (x u v : V₃) :
       (mfderiv 𝓘(ℝ, V₃) 𝓘(ℝ, E₃) model x v) =
       (1 / 4) * (u 0 * v 0 + Real.exp (-x 0) *
         (u 1 * v 1 + u 2 * v 2)) :=
-  metric_inner_of_warped_coordinates model contMDiff_model
+  metric_inner_of_warped_coordinates model Horospherical.contMDiff_model
     (funext model_time) rfl x u v
 
 theorem model_slice_injective (r : ℝ) :

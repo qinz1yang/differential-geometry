@@ -10,6 +10,8 @@ import DifferentialGeometry.Analysis.Elliptic.Planar.FirstOrderReduction
 import DifferentialGeometry.Analysis.Elliptic.Planar.IsothermalPrincipal
 import DifferentialGeometry.Geometry.HarmonicMap.ComplexGradientZero
 import DifferentialGeometry.Geometry.HarmonicMap.TwoMapMinimalGraphDifference
+import DifferentialGeometry.Analysis.Calculus.Inverse.ImageGermRange
+import DifferentialGeometry.Analysis.Complex.FirstOrderSystems.UniqueContinuation
 
 set_option autoImplicit false
 noncomputable section
@@ -21,91 +23,7 @@ open scoped Topology ContDiff Manifold
 
 namespace DifferentialGeometry.Geometry
 
-private theorem integrable_and_integral_realTestDbar_eq_zero
-    {φ : ℂ → ℝ} (hφ : ContDiff ℝ 1 φ) (hc : HasCompactSupport φ) :
-    Integrable (fun z : ℂ =>
-      ((fderiv ℝ φ z (1 : ℂ) : ℂ) + Complex.I * (fderiv ℝ φ z Complex.I : ℂ)) / 2) ∧
-    (∫ z : ℂ,
-      ((fderiv ℝ φ z (1 : ℂ) : ℂ) + Complex.I * (fderiv ℝ φ z Complex.I : ℂ)) / 2) = 0 := by
-  have hi (v : ℂ) : Integrable (fun z : ℂ => fderiv ℝ φ z v) :=
-    ((hφ.continuous_fderiv (by norm_num)).clm_apply continuous_const).integrable_of_hasCompactSupport
-      (hc.fderiv_apply ℝ v)
-  have hz (v : ℂ) : (∫ z : ℂ, fderiv ℝ φ z v) = 0 := by
-    have hh := integral_mul_fderiv_eq_neg_fderiv_mul_of_integrable
-      (μ := volume) (f := fun _ : ℂ => (1 : ℝ)) (g := φ) (v := v)
-      (by simp)
-      (by simpa using hi v)
-      (by simpa using hφ.continuous.integrable_of_hasCompactSupport hc)
-      (fun _ _ => differentiableAt_const _)
-      (fun z _ => (hφ.differentiable one_ne_zero) z)
-    simpa using hh
-  have hi1 : Integrable (fun z : ℂ => (fderiv ℝ φ z (1 : ℂ) : ℂ)) := (hi 1).ofReal
-  have hiI : Integrable (fun z : ℂ => (fderiv ℝ φ z Complex.I : ℂ)) := (hi Complex.I).ofReal
-  refine ⟨(hi1.add (hiI.const_mul Complex.I)).div_const 2, ?_⟩
-  rw [integral_div, integral_add hi1 (hiI.const_mul Complex.I), integral_const_mul]
-  simp only [integral_complex_ofReal, hz, Complex.ofReal_zero, mul_zero, add_zero, zero_div]
-
 variable {V : Type*} [NormedAddCommGroup V] [NormedSpace ℂ V] [CompleteSpace V]
-
-private theorem bounded_measurable_unit_gauge_with_weak_equation
-    (a : ℂ) (R : ℝ) (hR : 0 < R)
-    (A : closedBall a R → V →L[ℂ] V)
-    (hA : AEStronglyMeasurable A (volume.comap ((↑) : closedBall a R → ℂ)))
-    (B : ℝ) (hB : 0 ≤ B)
-    (hbound : ∀ᵐ w : closedBall a R ∂(volume.comap ((↑) : closedBall a R → ℂ)),
-      ‖A w‖ ≤ B)
-    (hk : 4 * R * B < 1 / 2) :
-    ∃ P : C(closedBall a R, V →L[ℂ] V),
-      P = 1 + CauchyTransform.boundedCoefficientCauchyTransform hR A hA hB hbound P ∧
-      ‖P - 1‖ ≤ (4 * R * B) / (1 - 4 * R * B) ∧
-      (∀ z : closedBall a R, IsUnit (P z)) ∧
-      (let P₀ : ℂ → V →L[ℂ] V := fun z =>
-        1 + diskCauchyIntegral (fun w => A w * P w) z
-       (∀ z : closedBall a R, P₀ z = P z) ∧
-       (∀ z ∈ closedBall a R, IsUnit (P₀ z)) ∧
-       ∀ (φ : ℂ → ℝ), ContDiff ℝ 1 φ → HasCompactSupport φ →
-         tsupport φ ⊆ ball a R →
-         Integrable (fun z : ℂ =>
-           (((fderiv ℝ φ z (1 : ℂ) : ℂ) + Complex.I * (fderiv ℝ φ z Complex.I : ℂ)) / 2) •
-             P₀ z) ∧
-         (∫ z : ℂ,
-           (((fderiv ℝ φ z (1 : ℂ) : ℂ) + Complex.I * (fderiv ℝ φ z Complex.I : ℂ)) / 2) •
-             P₀ z) =
-           -(∫ w : closedBall a R, (φ (w : ℂ) : ℂ) • (A w * P w)
-             ∂(volume.comap ((↑) : closedBall a R → ℂ)))) := by
-  obtain ⟨P, hP, hnear, hunit, hintegral⟩ :=
-    CauchyTransform.exists_unit_bounded_integral_fixedPoint a R hR A hA B hB hbound hk
-  refine ⟨P, hP, hnear, hunit, ?_⟩
-  dsimp only
-  refine ⟨fun z => (hintegral z).symm, ?_, ?_⟩
-  · intro z hz
-    exact (congrArg (fun T : V →L[ℂ] V => IsUnit T)
-      (hintegral ⟨z, hz⟩)).mp (hunit ⟨z, hz⟩)
-  · intro φ hφ hc hs
-    have hPsm : StronglyMeasurable (fun w : closedBall a R => P w) :=
-      Continuous.stronglyMeasurable
-        (h := secondCountableTopologyEither_of_left _ _) P.continuous
-    have hprod : ∀ᵐ w : closedBall a R ∂(volume.comap ((↑) : closedBall a R → ℂ)),
-        ‖A w * P w‖ ≤ B * ‖P‖ := by
-      filter_upwards [hbound] with w hw
-      exact (norm_mul_le _ _).trans
-        (mul_le_mul hw (P.norm_coe_le_norm w) (norm_nonneg _) hB)
-    obtain ⟨hCi, hC⟩ := integrable_and_weak_equation_diskCauchyIntegral
-      (fun w => A w * P w)
-      (hA.mul hPsm.aestronglyMeasurable) hprod hφ hc hs
-    obtain ⟨hDi, hDzero⟩ := integrable_and_integral_realTestDbar_eq_zero hφ hc
-    let D (z : ℂ) : ℂ :=
-      ((fderiv ℝ φ z (1 : ℂ) : ℂ) + Complex.I * (fderiv ℝ φ z Complex.I : ℂ)) / 2
-    have hconst := hDi.smul_const (1 : V →L[ℂ] V)
-    constructor
-    · apply (hconst.add hCi).congr
-      exact Eventually.of_forall fun z =>
-        (smul_add (D z) 1 (diskCauchyIntegral (fun w => A w * P w) z)).symm
-    · change (∫ z : ℂ, D z • (1 + diskCauchyIntegral (fun w => A w * P w) z)) = _
-      simp_rw [smul_add]
-      rw [integral_add hconst hCi, integral_smul_const (f := D) (c := (1 : V →L[ℂ] V)),
-        hDzero, zero_smul, zero_add]
-      exact hC
 
 private theorem pair_eq_zero_on_half_ball_of_dbar_bound
     (a : ℂ) (R C : ℝ) (hR : 0 < R) (hC : 0 ≤ C) (hk : 4 * R * C < 1 / 2)
@@ -113,59 +31,30 @@ private theorem pair_eq_zero_on_half_ball_of_dbar_bound
     (hbound : ∀ z ∈ ball a R, ‖complexDbar Z z‖ ≤ C * ‖Z z‖)
     {b : ℂ} (hb : b ∈ ball a (R / 2)) (hzero : Z =ᶠ[𝓝 b] 0) :
     EqOn Z 0 (ball a (R / 2)) := by
-  obtain ⟨A, hA, hAeq, hAbound, _⟩ :=
-    exists_measurable_pair_dbar_coefficient isOpen_ball hZ hC hbound
-  have hAR : AEStronglyMeasurable (fun z : closedBall a R => A z)
-      (volume.comap ((↑) : closedBall a R → ℂ)) :=
-    (hA.comp measurable_subtype_coe).aestronglyMeasurable
-  have hAB : ∀ᵐ z : closedBall a R ∂(volume.comap ((↑) : closedBall a R → ℂ)),
-      ‖A z‖ ≤ C := Eventually.of_forall fun z => hAbound z
-  obtain ⟨P, _, hnear, _, hrep, hunit, hweak⟩ :=
-    bounded_measurable_unit_gauge_with_weak_equation
-      a R hR (fun z : closedBall a R => A z) hAR C hC hAB hk
-  let P₀ : ℂ → (ℂ × ℂ) →L[ℂ] (ℂ × ℂ) := fun z =>
-    1 + diskCauchyIntegral (fun w : closedBall a R => A w * P w) z
-  let δ := (4 * R * C) / (1 - 4 * R * C)
-  have hd : 0 < 1 - 4 * R * C := by linarith
-  have hδ0 : 0 ≤ δ := div_nonneg (by positivity) hd.le
-  have hδ : δ < 1 := (div_lt_one hd).mpr (by linarith)
-  have hnear₀ : ∀ z ∈ closedBall a R, ‖P₀ z - 1‖ ≤ δ := by
-    intro z hz
-    have hrepz : P₀ z = P ⟨z, hz⟩ := hrep ⟨z, hz⟩
-    rw [hrepz]
-    exact ((P - 1).norm_coe_le_norm ⟨z, hz⟩).trans hnear
-  obtain ⟨hcontinuous, hintegral⟩ := disk_gauge_inverse_section_weak_equation
-    a R hR P P₀ A hrep hA.aestronglyMeasurable hδ0 hδ hC hnear₀ hAbound
-    (fun φ hφ hc hs => (hweak φ hφ hc hs).2) Z hZ
-    (fun z hz => (hAeq z hz).symm)
-  let H : ℂ → ℂ × ℂ := fun z => Ring.inverse (P₀ z) (Z z)
-  have hanalytic : AnalyticOnNhd ℂ H (ball a (R / 2)) := by
-    apply analyticOnNhd_of_continuousOn_of_integral_realTestDbar_smul_eq_zero
-      isOpen_ball hcontinuous
-    intro φ hφ hc hs
-    have hφc : ContDiff ℝ 1 (fun z => (φ z : ℂ)) :=
-      (Complex.ofRealCLM.contDiff.comp hφ).of_le (by simp)
-    have hcs : HasCompactSupport (fun z => (φ z : ℂ)) := by
-      simpa only [Function.comp_def] using hc.comp_left Complex.ofReal_zero
-    have hts : tsupport (fun z => (φ z : ℂ)) ⊆ ball a (R / 2) := by
-      simpa only [Function.comp_def] using
-        (tsupport_comp_subset Complex.ofReal_zero φ).trans hs
-    have hh := hintegral (fun z => (φ z : ℂ)) hφc hcs hts
-    have heq (z : ℂ) := complexDbar_ofReal (hφ.differentiable (by simp) z)
-    simpa only [heq] using hh
-  have hHzero : H =ᶠ[𝓝 b] 0 := by
-    filter_upwards [hzero] with z hz
-    simp only [H, hz, Pi.zero_apply, map_zero]
-  have hH := hanalytic.eqOn_zero_of_preconnected_of_eventuallyEq_zero
-    (convex_ball a (R / 2)).isPreconnected hb hHzero
+  have hk' : 4 * R * C < 1 / 2 := hk
+  clear hk'
+  let S : Set ℂ := {x | x ∈ ball a (R / 2) ∧ Z =ᶠ[𝓝 x] 0}
+  have hSopen : IsOpen S := isOpen_ball.inter isOpen_setOfPred_eventually_nhds
+  have hSsub : S ⊆ interior (Z ⁻¹' ({0} : Set (ℂ × ℂ))) := by
+    intro x hx
+    apply mem_interior_iff_mem_nhds.mpr
+    filter_upwards [hx.2] with y hy
+    simpa only [Pi.zero_apply, mem_preimage, mem_singleton_iff] using hy
+  have hclosure : closure S ∩ ball a (R / 2) ⊆ S := by
+    intro x hx
+    have hxacc : x ∈ closure (interior (Z ⁻¹' ({0} : Set (ℂ × ℂ)))) :=
+      closure_mono hSsub hx.1
+    have hxR : x ∈ ball a R :=
+      ball_subset_ball (by linarith : R / 2 ≤ R) hx.2
+    have hxz : Z =ᶠ[𝓝 x] 0 :=
+      eventually_eq_zero_of_norm_complexDbar_le_mul_norm isOpen_ball hZ hC hbound hxR hxacc
+    exact ⟨hx.2, hxz⟩
+  have hbS : b ∈ S := ⟨hb, hzero⟩
+  have hS : ball a (R / 2) ⊆ S :=
+    (convex_ball a (R / 2)).isPreconnected.subset_of_closure_inter_subset hSopen
+      ⟨b, hb, hbS⟩ hclosure
   intro z hz
-  have hzR : z ∈ closedBall a R :=
-    ball_subset_closedBall ((ball_subset_ball (by linarith : R / 2 ≤ R)) hz)
-  have hfactor : P₀ z (H z) = Z z := by
-    change (P₀ z * Ring.inverse (P₀ z)) (Z z) = Z z
-    rw [Ring.mul_inverse_cancel _ (hunit z hzR)]
-    rfl
-  simpa only [hH hz, Pi.zero_apply, map_zero] using hfactor.symm
+  simpa only [Pi.zero_apply] using (hS hz).2.self_of_nhds
 
 private theorem scalar_zero_germ_of_closure_interior_zero
     {Ω : Set ℂ} (hΩ : IsOpen Ω) {v : ℂ → ℝ} {B : ℂ → ℂ} {q : ℂ → ℝ}
@@ -178,32 +67,25 @@ private theorem scalar_zero_germ_of_closure_interior_zero
     ∀ᶠ z in 𝓝 a, v z = 0 := by
   obtain ⟨U, C, hU, haU, hUΩ, hC, hbound⟩ :=
     exists_local_planarGradientSection_dbar_bound hΩ hv hB hq hpde ha
-  obtain ⟨r, hr, hrU⟩ := Metric.nhds_basis_closedBall.mem_iff.mp (hU.mem_nhds haU)
-  let R : ℝ := min r (1 / (16 * (C + 1)))
-  have hR : 0 < R := lt_min hr (by positivity)
-  have hRr : R ≤ r := min_le_left _ _
-  have hsmall : R * (16 * (C + 1)) ≤ 1 :=
-    (le_div_iff₀ (by positivity : 0 < 16 * (C + 1))).mp (min_le_right _ _)
-  have hk : 4 * R * C < 1 / 2 := by nlinarith
-  have hRU : ball a R ⊆ U :=
-    (ball_subset_closedBall.trans (closedBall_subset_closedBall hRr)).trans hrU
-  obtain ⟨b, hbzero, hba⟩ := Metric.mem_closure_iff.mp hcl (R / 2) (half_pos hR)
-  have hb : b ∈ ball a (R / 2) :=
-    Metric.mem_ball.mpr (by simpa only [dist_comm] using hba)
-  have hZb : planarGradientSection v =ᶠ[𝓝 b] 0 := by
-    filter_upwards [isOpen_interior.mem_nhds hbzero] with z hz
-    have hzero : v =ᶠ[𝓝 z] fun _ => (0 : ℝ) := mem_interior_iff_mem_nhds.mp hz
-    apply (planarGradientSection_eq_zero_iff v z).mpr
-    refine ⟨hzero.eq_of_nhds, ?_⟩
-    simpa only [fderiv_const_apply] using hzero.fderiv_eq (𝕜 := ℝ)
-  have hZ : ContDiffOn ℝ 1 (planarGradientSection v) (ball a R) :=
-    ((contDiffOn_planarGradientSection hΩ hv).mono (hRU.trans hUΩ)).of_le (by simp)
-  have hvanish : EqOn (planarGradientSection v) 0 (ball a (R / 2)) :=
-    pair_eq_zero_on_half_ball_of_dbar_bound a R C hR hC.le hk _ hZ
-      (fun z hz => hbound z (hRU hz)) hb hZb
-  filter_upwards [Metric.isOpen_ball.mem_nhds (Metric.mem_ball_self (half_pos hR))]
-    with z hz
-  exact ((planarGradientSection_eq_zero_iff v z).mp (hvanish hz)).1
+  have hZ : ContDiffOn ℝ 1 (planarGradientSection v) U :=
+    ((contDiffOn_planarGradientSection hΩ hv).mono hUΩ).of_le (by simp)
+  have hacc : a ∈ closure (interior ((planarGradientSection v) ⁻¹'
+      ({0} : Set (ℂ × ℂ)))) := by
+    apply closure_mono ?_ hcl
+    intro z hz
+    have hz0 : v =ᶠ[𝓝 z] 0 := mem_interior_iff_mem_nhds.mp hz
+    apply mem_interior_iff_mem_nhds.mpr
+    filter_upwards [hz0, hz0.fderiv (𝕜 := ℝ)] with w hw hdw
+    have hd0 : fderiv ℝ (0 : ℂ → ℝ) w = 0 := by
+      change fderiv ℝ (fun _ : ℂ => (0 : ℝ)) w = 0
+      exact fderiv_const_apply (𝕜 := ℝ) (x := w) (c := (0 : ℝ))
+    apply (planarGradientSection_eq_zero_iff v w).mpr
+    exact ⟨hw, hdw.trans hd0⟩
+  have hZgerm : planarGradientSection v =ᶠ[𝓝 a] 0 :=
+    eventually_eq_zero_of_norm_complexDbar_le_mul_norm hU hZ hC.le
+      (fun z hz => by simpa only [complexDbar] using hbound z hz) haU hacc
+  filter_upwards [hZgerm] with z hz
+  exact ((planarGradientSection_eq_zero_iff v z).mp hz).1
 
 private theorem range_fderiv_le_of_two_map_germ_limit
     {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimensional ℝ E]
@@ -215,45 +97,8 @@ private theorem range_fderiv_le_of_two_map_germ_limit
     {α β : ℕ → ℂ} (hα : Tendsto α atTop (𝓝 a)) (hβ : Tendsto β atTop (𝓝 b))
     (hgerm : ∀ᶠ n in atTop, Filter.map X₁ (𝓝 (α n)) = Filter.map X₂ (𝓝 (β n))) :
     LinearMap.range (fderiv ℝ X₁ a).toLinearMap ≤
-      LinearMap.range (fderiv ℝ X₂ b).toLinearMap := by
-  obtain ⟨r, U, V, hU, hUb, hV, hbV, _hVs, hr, hleft, hrb⟩ :=
-    Analysis.exists_smooth_local_leftInverse hs₂ hX₂ hb hDb
-  have hra : r (X₁ a) = b := by rw [hvalue]; exact hrb
-  have hXa : ContDiffAt ℝ ∞ X₁ a := hX₁.contDiffAt (hs₁.mem_nhds ha)
-  have hXb : ContDiffAt ℝ ∞ X₂ b := hX₂.contDiffAt (hs₂.mem_nhds hb)
-  have hraSmooth : ContDiffAt ℝ ∞ r (X₁ a) := by
-    rw [hvalue]
-    exact hr.contDiffAt (hU.mem_nhds hUb)
-  have hXr : ContDiffAt ℝ ∞ X₂ (r (X₁ a)) := by rwa [hra]
-  let G : ℂ → E := X₂ ∘ r ∘ X₁
-  have hG : ContDiffAt ℝ ∞ G a := hXr.comp a (hraSmooth.comp a hXa)
-  have hevent : ∀ᶠ n in atTop, fderiv ℝ G (α n) = fderiv ℝ X₁ (α n) := by
-    filter_upwards [hβ.eventually (hV.mem_nhds hbV), hgerm] with n hn hgn
-    have hfix : {y : E | X₂ (r y) = y} ∈ Filter.map X₂ (𝓝 (β n)) := by
-      apply Filter.mem_map.mpr
-      apply Filter.mem_of_superset (hV.mem_nhds hn)
-      intro z hz
-      change X₂ (r (X₂ z)) = X₂ z
-      rw [hleft z hz]
-    rw [← hgn] at hfix
-    have heq : G =ᶠ[𝓝 (α n)] X₁ := Filter.mem_map.mp hfix
-    exact heq.fderiv_eq
-  have hDGa : ContinuousAt (fderiv ℝ G) a :=
-    (hG.fderiv_right (m := 0) (by simp)).continuousAt
-  have hDXa : ContinuousAt (fderiv ℝ X₁) a :=
-    (hXa.fderiv_right (m := 0) (by simp)).continuousAt
-  have hD : fderiv ℝ G a = fderiv ℝ X₁ a :=
-    tendsto_nhds_unique (hDGa.tendsto.comp hα)
-      ((hDXa.tendsto.comp hα).congr' (Filter.EventuallyEq.symm hevent))
-  have hchain := (hXr.differentiableAt (by simp)).hasFDerivAt.comp a
-    ((hraSmooth.differentiableAt (by simp)).hasFDerivAt.comp a
-      (hXa.differentiableAt (by simp)).hasFDerivAt)
-  have hfactor : fderiv ℝ X₁ a = (fderiv ℝ X₂ b).comp
-      ((fderiv ℝ r (X₁ a)).comp (fderiv ℝ X₁ a)) := by
-    exact hD.symm.trans (by simpa only [G, hra] using hchain.fderiv)
-  rintro v ⟨z, rfl⟩
-  refine ⟨fderiv ℝ r (X₁ a) (fderiv ℝ X₁ a z), ?_⟩
-  exact (congrArg (fun L : ℂ →L[ℝ] E => L z) hfactor).symm
+      LinearMap.range (fderiv ℝ X₂ b).toLinearMap :=
+  range_fderiv_le_of_image_germ_eq hs₁ hs₂ hX₁ hX₂ ha hb hvalue hDb hα hβ hgerm
 
 private theorem fixed_two_graphs_eventuallyEq_of_image_germs
     {E : Type*} {X₁ X₂ : ℂ → E} (P : E → ℂ)

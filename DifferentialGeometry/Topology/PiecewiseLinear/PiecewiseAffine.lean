@@ -89,7 +89,7 @@ namespace IsPiecewiseAffineWithinAt
 
 variable {f : E → F} {s t : Set E} {x : E}
 
-theorem congr (hf : IsPiecewiseAffineWithinAt f s x) {g : E → F} (hfg : EqOn g f s) :
+protected theorem congr (hf : IsPiecewiseAffineWithinAt f s x) {g : E → F} (hfg : EqOn g f s) :
     IsPiecewiseAffineWithinAt g s x := by
   obtain ⟨ι, hι, C, A, hC, hCx⟩ := hf
   exact ⟨ι, hι, C, A, fun i => ⟨(hC i).1, (hC i).2.1,
@@ -215,7 +215,7 @@ theorem mono [FiniteDimensional ℝ E] (hf : IsPiecewiseAffineOn f u) {v : Set E
   have h := (hf x (hvu hx)).inter_of_mem_nhds (hv.mem_nhds hx)
   rwa [inter_eq_right.mpr hvu] at h
 
-theorem congr {g : E → F} (hf : IsPiecewiseAffineOn f u) (hfg : EqOn g f u) :
+protected theorem congr {g : E → F} (hf : IsPiecewiseAffineOn f u) (hfg : EqOn g f u) :
     IsPiecewiseAffineOn g u :=
   fun x hx => (hf x hx).congr hfg
 
@@ -231,7 +231,7 @@ theorem comp [FiniteDimensional ℝ E] {g : F → G} {v : Set F} (hg : IsPiecewi
     (hf : IsPiecewiseAffineOn f u) : IsPiecewiseAffineOn (g ∘ f) (u ∩ f ⁻¹' v) :=
   fun x hx => (hg (f x) hx.2).comp (hf x hx.1)
 
-theorem symm [FiniteDimensional ℝ E] {e : OpenPartialHomeomorph E E}
+protected theorem symm [FiniteDimensional ℝ E] {e : OpenPartialHomeomorph E E}
     (he : IsPiecewiseAffineOn e e.source) : IsPiecewiseAffineOn e.symm e.target := by
   intro y hy
   obtain ⟨ι, hι, C, A, hC, hCx⟩ := he (e.symm y) (e.map_target hy)

@@ -36,7 +36,7 @@ def DominatedBy (P P' : StaticRequest) : Prop :=
 
 theorem dominatedBy_refl (P : StaticRequest) : P.DominatedBy P := ⟨le_rfl, le_rfl, le_rfl⟩
 
-theorem DominatedBy.trans {P P' P'' : StaticRequest}
+protected theorem DominatedBy.trans {P P' P'' : StaticRequest}
     (h : P.DominatedBy P') (h' : P'.DominatedBy P'') : P.DominatedBy P'' :=
   ⟨h.1.trans h'.1, h.2.1.trans h'.2.1, h'.2.2.trans h.2.2⟩
 

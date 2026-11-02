@@ -260,3 +260,10 @@ theorem exists_unique_lift_of_affine_equation
 end
 
 end DifferentialGeometry.Analysis.Parabolic
+
+namespace DifferentialGeometry.Analysis.Parabolic.ParabolicScale
+
+export DifferentialGeometry.Analysis.Parabolic
+  (timeResponse timeResponse_ae timeResponse_sub timeResponse_norm_le exists_fixed_timeResponse)
+
+end DifferentialGeometry.Analysis.Parabolic.ParabolicScale

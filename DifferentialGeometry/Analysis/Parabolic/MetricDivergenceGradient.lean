@@ -1,4 +1,5 @@
 import DifferentialGeometry.Analysis.Parabolic.MetricDivergenceRegularity
+import DifferentialGeometry.Analysis.Sobolev.Euclidean.WeightedDivergenceGradient
 
 noncomputable section
 
@@ -82,6 +83,7 @@ theorem exists_local_weak_gradient_equation_of_metric_divergence_equation
   have hUm : MemLp U 2 ν₀ := (Lp.memLp U).mono_measure hmeasure
   have hKm (i) : MemLp (K i) 2 ν₀ := (Lp.memLp (K i)).mono_measure hmeasure
   have hDSm (i) : MemLp (DS i) 2 ν₀ := (Lp.memLp (DS i)).mono_measure hmeasure
+  have hSm : MemLp S 2 ν₀ := (Lp.memLp S).mono_measure hmeasure
   have hfirst (i) : ∀ᵐ t ∂μ₀, DeGiorgi.HasWeakPartialDeriv i
       (fun z => K i (t, z)) (fun z => U (t, z)) Ω₀ := by
     filter_upwards [ae_restrict_of_ae (s := Icc c d) (hK i)] with t ht
@@ -90,17 +92,6 @@ theorem exists_local_weak_gradient_equation_of_metric_divergence_equation
       (fun z => DS i (t, z)) (fun z => S (t, z)) Ω₀ := by
     filter_upwards [ae_restrict_of_ae (s := Icc c d) (hDS i)] with t ht
     exact ht.restrict hΩ₀ hsub
-  have hHsym (i j) : H i j = H j i := by
-    apply Lp.ext
-    apply (Measure.ae_prod_iff_ae_ae
-      (measurableSet_eq_fun (Lp.stronglyMeasurable (H i j)).measurable
-        (Lp.stronglyMeasurable (H j i)).measurable)).mpr
-    filter_upwards [hfirst i, hfirst j, hH i j, hH j i,
-      (Lp.memLp (H i j)).prodMk_left (by norm_num),
-      (Lp.memLp (H j i)).prodMk_left (by norm_num)] with t hi hj hij hji hmij hmji
-    exact Sobolev.ae_eq_of_weak_second_deriv_comm hΩ₀
-      (ae_restrict_mem hΩ₀.measurableSet) (EuclideanSpace.single i 1) (EuclideanSpace.single j 1)
-      hi hj hij hji (hmij.locallyIntegrable (by norm_num)) (hmji.locallyIntegrable (by norm_num))
   let G : MetricConnectionFamilyOn (I := I_hs) (M := M) D :=
     { metric := g
       connection := fun t => leviCivitaConnectionOfMetric (g t)
@@ -174,26 +165,47 @@ theorem exists_local_weak_gradient_equation_of_metric_divergence_equation
       rw [image_eq_zero_of_notMem_tsupport (fun hs => hp (hφsupport hs)), mul_zero]
     simp_rw [hres, hresφ] at hw
     simpa only [Fintype.sum_prod_type] using hw
-  have hex (k : Fin (Module.finrank ℝ EuN)) :=
-    Sobolev.exists_lp_weak_deriv_weighted_divergence
-      (μ := ν₀) (p := 2) (Finset.univ : Finset (Fin (Module.finrank ℝ EuN) × Fin (Module.finrank ℝ EuN)))
-      hV (by norm_num) (0, EuclideanSpace.single k 1) (1, 0)
-      (fun ij => (0, EuclideanSpace.single ij.2 1)) hUm ((hKm k).locallyIntegrable (by norm_num))
-      (Lp.memLp R) (hDSm k) (fun ij _ => hKm ij.1)
-      (fun ij _ => (Lp.memLp (H k ij.1)).locallyIntegrable (by norm_num))
-      (fun ij _ => Lp.memLp (H ij.1 ij.2)) (hρ.mono hVO)
-      (fun ij _ => (hA ij.1 ij.2).mono hVO)
-      (fun ij _ => hbounded (hdiff (hA ij.1 ij.2) _))
-      (fun ij _ => hbounded (hdiff (hdiff (hA ij.1 ij.2) _) _))
-      (hbounded (hdiff hρ _)) (hbounded (hdiff (hdiff hρ _) _))
-      (hspace k) hR
-      (fun ij _ φ hφ hφc hφs => by rw [hHsym k ij.1]; exact hflux ij.1 k φ hφ hφc hφs)
-      (fun ij _ => hflux ij.1 ij.2) (hsource k) hbase
-  choose C hC hCweak using hex
-  refine ⟨R, H, C, hR, hH, hHsym, ?_, ?_⟩
+  have hDAc (i j k : Fin (Module.finrank ℝ EuN)) : MemLp
+      (fun p => fderiv ℝ (A i j) p (0, EuclideanSpace.single k 1)) ∞ ν₀ :=
+    hbounded (hdiff (hA i j) _)
+  have hDDAc (i j k : Fin (Module.finrank ℝ EuN)) : MemLp
+      (fun p => fderiv ℝ (fun y => fderiv ℝ (A i j) y
+        (0, EuclideanSpace.single k 1)) p (0, EuclideanSpace.single j 1)) ∞ ν₀ :=
+    hbounded (hdiff (hdiff (hA i j) _) _)
+  have hDρc (k : Fin (Module.finrank ℝ EuN)) : MemLp
+      (fun p => fderiv ℝ ρ p (0, EuclideanSpace.single k 1)) ∞ ν₀ :=
+    hbounded (hdiff hρ _)
+  have hTDρc (k : Fin (Module.finrank ℝ EuN)) : MemLp
+      (fun p => fderiv ℝ (fun y => fderiv ℝ ρ y
+        (0, EuclideanSpace.single k 1)) p (1, 0)) ∞ ν₀ :=
+    hbounded (hdiff (hdiff hρ _) _)
+  have hRdata : ∃ R' : Lp ℝ 2 ν₀,
+      ∀ φ : ℝ × EuStd → ℝ, ContDiff ℝ (⊤ : ℕ∞) φ → HasCompactSupport φ →
+        tsupport φ ⊆ Ioo c d ×ˢ Ω₀ →
+        (∫ p, U p * fderiv ℝ φ p (1, 0) ∂ν₀) = -∫ p, R' p * φ p ∂ν₀ :=
+    ⟨R, hR⟩
+  have hweakNested : ∀ φ : ℝ × EuStd → ℝ, ContDiff ℝ (⊤ : ℕ∞) φ →
+      HasCompactSupport φ → tsupport φ ⊆ Ioo c d ×ˢ Ω₀ →
+      (∫ p, ρ p * U p * fderiv ℝ φ p (1, 0) ∂ν₀) =
+        (∑ i, ∑ j, ∫ p, A i j p * K i p *
+          fderiv ℝ φ p (0, EuclideanSpace.single j 1) ∂ν₀) -
+          ∫ p, S p * φ p ∂ν₀ := by
+    intro φ hφ hφc hφs
+    have h := hbase φ hφ hφc hφs
+    simpa only [Fintype.sum_prod_type] using h
+  obtain ⟨R', H', C, hHsym', hH', hR', hC, hCweak⟩ :=
+    exists_weak_gradient_equation_of_weighted_divergence
+      (μ := μ₀) (Ω := Ω₀) hΩ₀ (a := c) (b := d)
+      A ρ (hρ.mono hVO) (fun i j => (hA i j).mono hVO)
+      hDAc hDDAc hDρc hTDρc
+      (U := fun p => U p) (S := fun p => S p) (K := fun i p => K i p) (DS := fun i p => DS i p)
+      hUm hSm hKm hDSm H hH hRdata hfirst hforcing hweakNested
+  refine ⟨R', H', C, hR', hH', hHsym', ?_, ?_⟩
   · intro k
     simpa only [Fintype.sum_prod_type] using hC k
   · intro k φ hφ hφc hφs
-    simpa only [Fintype.sum_prod_type] using hCweak k φ hφ hφc hφs
+    have h := hCweak k φ hφ hφc hφs
+    rw [Fintype.sum_prod_type] at h
+    simpa only [hHsym'] using h
 
 end DifferentialGeometry.Analysis.Parabolic

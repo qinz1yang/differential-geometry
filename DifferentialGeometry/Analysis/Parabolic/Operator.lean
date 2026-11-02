@@ -426,4 +426,44 @@ theorem parabolic_time_mul_nhds
   rw [derivWithin_fun_mul hat hut, hlap, hdrift]
   ring
 
+
+section
+
+variable [VectorBundle Real E (TangentSpace I : M -> Type _)]
+
+theorem parabolicOperatorWithDrift_pow_mul
+    (G : MetricConnectionFamily (I := I) (M := M) Real)
+    (T : Real) (X : Real -> (x : M) -> TangentSpace I x)
+    (F : Real -> M -> Real) (j : Nat) (t : Real) (x : M)
+    (huniq : UniqueDiffWithinAt Real (Set.Icc 0 T) t)
+    (hF_time : DifferentiableWithinAt Real (fun s : Real => F s x) (Set.Icc 0 T) t)
+    (hF_space : forall y : M, MDifferentiableAt I 𝓘(Real, Real) (F t) y)
+    (hF_grad : MDifferentiableAt I (I.prod 𝓘(Real, E)) (T% fun y : M =>
+      gradientFun (I := I) (G.metric t) (F t) y) x) :
+    parabolicOperatorWithDrift (I := I) G T X (fun s y => s ^ j * F s y) t x =
+      (j : Real) * t ^ (j - 1) * F t x +
+        t ^ j * parabolicOperatorWithDrift (I := I) G T X F t x := by
+  have hpow_diff : DifferentiableWithinAt Real (fun s : Real => s ^ j) (Set.Icc 0 T) t :=
+    (hasDerivAt_pow j t).differentiableAt.differentiableWithinAt
+  have hpow_deriv : derivWithin (fun s : Real => s ^ j) (Set.Icc 0 T) t =
+      (j : Real) * t ^ (j - 1) :=
+    (hasDerivAt_pow j t).hasDerivWithinAt.derivWithin huniq
+  have hderiv : derivWithin (fun s : Real => s ^ j * F s x) (Set.Icc 0 T) t =
+      (j : Real) * t ^ (j - 1) * F t x +
+        t ^ j * derivWithin (fun s : Real => F s x) (Set.Icc 0 T) t := by
+    rw [derivWithin_fun_mul hpow_diff hF_time, hpow_deriv]
+  have hsmul : (fun y : M => t ^ j * F t y) = (t ^ j) • F t := by
+    funext y
+    simp [smul_eq_mul]
+  have hheat : heatOperatorWithDrift (I := I) G t (X t) (fun y : M => t ^ j * F t y) x =
+      t ^ j * heatOperatorWithDrift (I := I) G t (X t) (F t) x := by
+    rw [hsmul]
+    exact heatOperatorWithDrift_const_smul (I := I) G t (X t) (t ^ j) hF_space hF_grad
+  rw [parabolicOperatorWithDrift_eq, parabolicOperatorWithDrift_eq, hderiv]
+  change _ - heatOperatorWithDrift (I := I) G t (X t) (fun y : M => t ^ j * F t y) x = _
+  rw [hheat]
+  ring
+
+end
+
 end DifferentialGeometry.Analysis.Parabolic

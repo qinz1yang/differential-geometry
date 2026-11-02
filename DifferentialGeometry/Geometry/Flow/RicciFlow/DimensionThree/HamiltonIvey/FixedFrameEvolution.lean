@@ -1,6 +1,7 @@
 import DifferentialGeometry.Geometry.Flow.RicciFlow.Estimates.Uhlenbeck.CurvatureEvolution
 import DifferentialGeometry.Geometry.Flow.RicciFlow.Estimates.Uhlenbeck.InverseMetric
 import DifferentialGeometry.Geometry.Metric.SolutionBasic
+import DifferentialGeometry.Geometry.Curvature.DimensionThree.RicciReaction
 
 set_option autoImplicit false
 
@@ -11,7 +12,7 @@ namespace DifferentialGeometry.RicciFlow
 open Bundle DifferentialGeometry.Tensor0SBundle
 open DifferentialGeometry.Geometry.Curvature
 open DifferentialGeometry.Geometry.Operator
-open scoped Manifold ContDiff BigOperators _root_.Topology
+open scoped _root_.Manifold ContDiff BigOperators _root_.Topology
 
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace Real E]
 variable [FiniteDimensional Real E]
@@ -158,24 +159,25 @@ lemma rm04Comp_ortho_eq_rm
       rm (fun i j : Fin 3 => S.ricciAt t x (vec2 (I := I) (f i) (f j)))
         (I0 0) (I0 1) (I0 2) (I0 3) := by
   classical
+  let Rf : Fin 3 → Fin 3 → Real := fun i j =>
+    S.ricciAt t x (vec2 (I := I) (f i) (f j))
   have horth' : OrthonormalBasisAt (I := I) (S.base.metric t) x f := by
     intro i j
     simpa [OrthonormalBasisAt, delta3, kd] using horth i j
+  have hsc : metricScalarAt (I := I) (S.base.metric t) x = sc Rf := by
+    have h := scalar_eq_trace_ortho (I := I) S t x horth'
+    simpa [Rf, sc, SolutionFamily.scalar, SolutionOn.scalar] using h
   have hvec : (fun p : Fin 4 => f (I0 p)) =
       vec4 (I := I) (f (I0 0)) (f (I0 1)) (f (I0 2)) (f (I0 3)) := by
     funext p
     fin_cases p <;> rfl
   rw [hvec]
-  have hkn := solution_metricRm04_eq_kulkarni_of_finrank_three (I := I) S t x hdim (f (I0 0)) (f (I0 1))
-    (f (I0 2)) (f (I0 3))
-  have hsc : S.scalar t x =
-      sc (fun i j : Fin 3 => S.ricciAt t x (vec2 (I := I) (f i) (f j))) := by
-    have h := scalar_eq_trace_ortho (I := I) S t x horth'
-    unfold sc
-    rw [h]
-  rw [hkn]
-  unfold rm
-  simp only [horth, hsc, kd]
+  have h := metricRm04StdAt_eq_ricci3 (I := I) (S.base.metric t) x hdim
+    (f (I0 0)) (f (I0 1)) (f (I0 2)) (f (I0 3))
+  rw [metricRm04StandardAt_apply] at h
+  rw [SolutionFamily.rm04, metricRm04_apply]
+  rw [h]
+  simp only [SolutionFamily.ricciAt, SolutionOn.ricciAt, Rf, rm, sc, kd, horth, hsc]
 
 omit [NeZero (Module.finrank ℝ E)] [I.Boundaryless] [SigmaCompactSpace M] in
 private lemma rm04Comp_expand
@@ -190,22 +192,31 @@ private lemma rm04Comp_expand
       ∑ J : Fin 4 → Fin 3,
         S.base.rm04 t x (fun p : Fin 4 => f (J p)) *
           (∏ p : Fin 4, P (J p) (slots4 a e0 b f0 p)) := by
-  classical
-  have hsum := tensor0S_apply_eq_sum (𝕜 := ℝ) (I := I) f (S.base.rm04 t x)
-    (vec4 (I := I) (e a) (e e0) (e b) (e f0))
-  rw [hsum]
-  refine Finset.sum_congr rfl fun J _ => ?_
-  rw [show component0S (I := I) f (S.base.rm04 t x) J =
-      S.base.rm04 t x (fun p : Fin 4 => f (J p)) by rfl]
-  congr 1
   have hvec : (vec4 (I := I) (e a) (e e0) (e b) (e f0)) =
       fun p : Fin 4 => e (slots4 a e0 b f0 p) := by
     funext p
     fin_cases p <;> rfl
-  rw [hvec]
-  apply Finset.prod_congr rfl
-  intro p _
-  exact fixedFrame_coord_eq f e P hP (slots4 a e0 b f0 p) (J p)
+  calc
+    S.base.rm04 t x (vec4 (I := I) (e a) (e e0) (e b) (e f0))
+        = S.base.rm04 t x (fun p : Fin 4 => e (slots4 a e0 b f0 p)) := by
+          rw [hvec]
+    _ = ∑ J : Fin 4 → Fin 3,
+          (∏ p : Fin 4, f.toMatrix e (J p) (slots4 a e0 b f0 p)) *
+            S.base.rm04 t x (fun p : Fin 4 => f (J p)) :=
+          tensor0S_apply_eq_sum_toMatrix (𝕜 := ℝ) (I := I) f e
+            (S.base.rm04 t x) (slots4 a e0 b f0)
+    _ = ∑ J : Fin 4 → Fin 3,
+          S.base.rm04 t x (fun p : Fin 4 => f (J p)) *
+            (∏ p : Fin 4, P (J p) (slots4 a e0 b f0 p)) := by
+          refine Finset.sum_congr rfl fun J _ => ?_
+          have hprod :
+              (∏ p : Fin 4, f.toMatrix e (J p) (slots4 a e0 b f0 p)) =
+                ∏ p : Fin 4, P (J p) (slots4 a e0 b f0 p) := by
+            refine Finset.prod_congr rfl fun p _ => ?_
+            rw [Module.Basis.toMatrix_apply]
+            exact (hP (slots4 a e0 b f0 p) (J p)).symm
+          rw [hprod]
+          ring
 
 omit [NeZero (Module.finrank ℝ E)] [I.Boundaryless] [SigmaCompactSpace M] in
 private lemma rm04Comp_expand_gen
@@ -220,17 +231,25 @@ private lemma rm04Comp_expand_gen
       ∑ J : Fin 4 → Fin 3,
         S.base.rm04 t x (fun p : Fin 4 => f (J p)) *
           (∏ p : Fin 4, P (J p) (H p)) := by
-  classical
-  have hsum := tensor0S_apply_eq_sum (𝕜 := ℝ) (I := I) f (S.base.rm04 t x)
-    (fun p : Fin 4 => e (H p))
-  rw [hsum]
-  refine Finset.sum_congr rfl fun J _ => ?_
-  rw [show component0S (I := I) f (S.base.rm04 t x) J =
-      S.base.rm04 t x (fun p : Fin 4 => f (J p)) by rfl]
-  congr 1
-  apply Finset.prod_congr rfl
-  intro p _
-  exact fixedFrame_coord_eq f e P hP (H p) (J p)
+  calc
+    S.base.rm04 t x (fun p : Fin 4 => e (H p))
+        = ∑ J : Fin 4 → Fin 3,
+            (∏ p : Fin 4, f.toMatrix e (J p) (H p)) *
+              S.base.rm04 t x (fun p : Fin 4 => f (J p)) :=
+          tensor0S_apply_eq_sum_toMatrix (𝕜 := ℝ) (I := I) f e
+            (S.base.rm04 t x) H
+    _ = ∑ J : Fin 4 → Fin 3,
+          S.base.rm04 t x (fun p : Fin 4 => f (J p)) *
+            (∏ p : Fin 4, P (J p) (H p)) := by
+          refine Finset.sum_congr rfl fun J _ => ?_
+          have hprod :
+              (∏ p : Fin 4, f.toMatrix e (J p) (H p)) =
+                ∏ p : Fin 4, P (J p) (H p) := by
+            refine Finset.prod_congr rfl fun p _ => ?_
+            rw [Module.Basis.toMatrix_apply]
+            exact (hP (H p) (J p)).symm
+          rw [hprod]
+          ring
 
 omit [NeZero (Module.finrank ℝ E)] [I.Boundaryless] [CompleteSpace E] [SigmaCompactSpace M]
   [T2Space M] in
@@ -332,21 +351,31 @@ private lemma roughLapRm04_fixedFrame_pullback
     exact (metricTrace0S2InBasis_eq_metricTrace (I := I) (S.base.metric t) f
       (identityInvMetric (Idx := Fin 3)) hinv (nablaKRm04Field (I := I) S t 2 x)
       (vec4 (I := I) (e a) (e b) (e c) (e d))).symm
-  have hsum := tensor0S_apply_eq_sum (𝕜 := ℝ) (I := I) f Tt
-    (vec4 (I := I) (e a) (e b) (e c) (e d))
-  rw [hconv, hsum]
-  refine Finset.sum_congr rfl fun I0 _ => ?_
-  rw [show component0S (I := I) f Tt I0 = Tt (fun p : Fin 4 => f (I0 p)) by rfl]
-  rw [mul_comm (∏ p : Fin 4, P (I0 p) (slots4 a b c d p))]
-  congr 1
   have hvec : (vec4 (I := I) (e a) (e b) (e c) (e d)) =
       fun p : Fin 4 => e (slots4 a b c d p) := by
     funext p
     fin_cases p <;> rfl
-  rw [hvec]
-  apply Finset.prod_congr rfl
-  intro p _
-  exact fixedFrame_coord_eq f e P hP (slots4 a b c d p) (I0 p)
+  rw [hconv]
+  calc
+    Tt (vec4 (I := I) (e a) (e b) (e c) (e d))
+        = Tt (fun p : Fin 4 => e (slots4 a b c d p)) := by rw [hvec]
+    _ = ∑ J : Fin 4 → Fin 3,
+          (∏ p : Fin 4, f.toMatrix e (J p) (slots4 a b c d p)) *
+            Tt (fun p : Fin 4 => f (J p)) :=
+          tensor0S_apply_eq_sum_toMatrix (𝕜 := ℝ) (I := I) f e Tt
+            (slots4 a b c d)
+    _ = ∑ I0 : Fin 4 → Fin 3,
+          (∏ p : Fin 4, P (I0 p) (slots4 a b c d p)) *
+            tensor0SComponent (I := I) Tt (fun i => f i) I0 := by
+          refine Finset.sum_congr rfl fun J _ => ?_
+          have hprod :
+              (∏ p : Fin 4, f.toMatrix e (J p) (slots4 a b c d p)) =
+                ∏ p : Fin 4, P (J p) (slots4 a b c d p) := by
+            refine Finset.prod_congr rfl fun p _ => ?_
+            rw [Module.Basis.toMatrix_apply]
+            exact (hP (slots4 a b c d p) (J p)).symm
+          rw [hprod]
+          rfl
 
 private lemma sum6_reorder
     (F : Fin 3 → Fin 3 → Fin 3 → Fin 3 → (Fin 4 → Fin 3) → (Fin 4 → Fin 3) → ℝ) :
@@ -843,42 +872,57 @@ lemma uhlenbeckBTensorInFrame_fixedFrame_pullback
             fin_cases p <;> simp [slots4, vec4]
       _ = rm Rf u v w z := by
             simpa [Rf, slots4, Fin.isValue, Fin.reduceEq, reduceIte] using h
-  have hB : ∀ I0 : Fin 4 → Fin 3,
-      Bt Rf (I0 0) (I0 1) (I0 2) (I0 3) =
-        ∑ E : Fin 3, ∑ F : Fin 3,
-          S.base.rm04 t x (vec4 (I := I) (f (I0 0)) (f E) (f (I0 1)) (f F)) *
-          S.base.rm04 t x (vec4 (I := I) (f (I0 2)) (f E) (f (I0 3)) (f F)) := by
-    intro I0
-    unfold Bt
-    refine Finset.sum_congr rfl fun E _ => Finset.sum_congr rfl fun F _ => ?_
-    rw [hrm (I0 0) E (I0 1) F, hrm (I0 2) E (I0 3) F]
-  calc
-    uhlenbeckBTensorInFrame gInv
-        (solutionRm04CompInFrame (I := I) S.base.rm04 (fun a x => e a)) t x a b c d
-        = ∑ e0 : Fin 3, ∑ g0 : Fin 3, ∑ f0 : Fin 3, ∑ r0 : Fin 3,
-            gInv (t : Real) x e0 g0 * gInv (t : Real) x f0 r0 *
-              S.base.rm04 t x (vec4 (I := I) (e a) (e e0) (e b) (e f0)) *
-              S.base.rm04 t x (vec4 (I := I) (e c) (e g0) (e d) (e r0)) := by
-          simp only [uhlenbeckBTensorInFrame, solutionRm04CompInFrame, rm04Comp]
-    _ = ∑ A : Fin 3, ∑ B : Fin 3, ∑ C : Fin 3, ∑ D : Fin 3,
-          ∑ E : Fin 3, ∑ F : Fin 3,
-            P A a * P B b * P C c * P D d *
-              S.base.rm04 t x (vec4 (I := I) (f A) (f E) (f B) (f F)) *
-              S.base.rm04 t x (vec4 (I := I) (f C) (f E) (f D) (f F)) :=
-          uhlenbeckPair_ginv (I := I) S t e f P (fun i j => gInv (t : Real) x i j) hP horth hginv a b c d
-    _ = ∑ I0 : Fin 4 → Fin 3,
-          (∏ p : Fin 4, P (I0 p) (slots4 a b c d p)) *
-            Bt Rf (I0 0) (I0 1) (I0 2) (I0 3) := by
-          rw [sum_fin_four_fun (fun I0 : Fin 4 → Fin 3 =>
-            (∏ p : Fin 4, P (I0 p) (slots4 a b c d p)) * Bt Rf (I0 0) (I0 1) (I0 2) (I0 3))]
-          refine Finset.sum_congr rfl fun A _ => Finset.sum_congr rfl fun B _ =>
-            Finset.sum_congr rfl fun C _ => Finset.sum_congr rfl fun D _ => ?_
-          rw [hB (slots4 A B C D)]
-          simp only [slots4, Fin.isValue, Fin.reduceEq, reduceIte, Fin.prod_univ_four]
-          simp only [Finset.mul_sum]
-          refine Finset.sum_congr rfl fun E _ => Finset.sum_congr rfl fun F _ => ?_
-          ring
-
+  let R : Fin 3 → Fin 3 → Fin 3 → Fin 3 → ℝ := fun a b c d =>
+    S.base.rm04 t x (vec4 (I := I) (f a) (f b) (f c) (f d))
+  let Re : Fin 3 → Fin 3 → Fin 3 → Fin 3 → ℝ := fun a b c d =>
+    S.base.rm04 t x (vec4 (I := I) (e a) (e b) (e c) (e d))
+  have hRe : ∀ a b c d : Fin 3, Re a b c d =
+      ∑ J : Fin 4 → Fin 3,
+        (∏ p : Fin 4, P (J p) (slots4 a b c d p)) * R (J 0) (J 1) (J 2) (J 3) := by
+    intro a b c d
+    have h := rm04Comp_expand_gen (I := I) S t e f P hP (slots4 a b c d)
+    convert h using 1
+    · change S.base.rm04 t x (vec4 (I := I) (e a) (e b) (e c) (e d)) =
+        S.base.rm04 t x (fun p : Fin 4 => e (slots4 a b c d p))
+      congr 1
+      funext p
+      fin_cases p <;> rfl
+    · refine Finset.sum_congr rfl fun J _ => ?_
+      have hR : S.base.rm04 t x (fun p : Fin 4 => f (J p)) =
+          R (J 0) (J 1) (J 2) (J 3) := by
+        congr 1
+        funext p
+        fin_cases p <;> rfl
+      rw [hR]
+      ring
+  have hgInv : ∀ i j : Fin 3,
+      (∑ e0 : Fin 3, ∑ g0 : Fin 3,
+        P i e0 * gInv t x e0 g0 * P j g0) = kd i j := by
+    intro i j
+    simpa [mul_comm, mul_left_comm, mul_assoc] using
+      (fixedFrame_ginvP_eq_kd (I := I) (M := M) S t e f P (fun i j => gInv t x i j)
+        hP horth hginv i j)
+  have hmain := DifferentialGeometry.PDE.RicciFlow.uhlenbeckBTensorInFrame_eq_sum_toMatrix
+    (P := P) (gInv := fun i j => gInv t x i j) (R := R) (Re := Re) hgInv hRe a b c d
+  have hleft : uhlenbeckBTensorInFrame gInv
+      (solutionRm04CompInFrame (I := I) S.base.rm04 (fun a _ => e a)) t x a b c d =
+      DifferentialGeometry.PDE.RicciFlow.uhlenbeckB (fun i j => gInv t x i j) Re a b c d := by
+    rfl
+  rw [hleft, hmain]
+  symm
+  rw [sum_fin_four_fun (fun I0 : Fin 4 → Fin 3 =>
+    (∏ p : Fin 4, P (I0 p) (slots4 a b c d p)) *
+      Bt Rf (I0 0) (I0 1) (I0 2) (I0 3))]
+  refine Finset.sum_congr rfl fun A _ => Finset.sum_congr rfl fun B _ =>
+    Finset.sum_congr rfl fun C _ => Finset.sum_congr rfl fun D _ => ?_
+  rw [Bt]
+  simp only [← hrm]
+  rw [Finset.mul_sum]
+  refine Finset.sum_congr rfl fun E _ => ?_
+  rw [Finset.mul_sum]
+  refine Finset.sum_congr rfl fun F _ => ?_
+  simp only [slots4, Fin.prod_univ_four, Fin.isValue, Fin.reduceEq, reduceIte, R]
+  ring
 omit [NeZero (Module.finrank ℝ E)] [I.Boundaryless] [SigmaCompactSpace M] in
 private lemma riemann04RicciDriftInFrame_fixedFrame_pullback
     {D : RealTimeInterval}
@@ -1379,27 +1423,480 @@ private lemma sum_lin_comb (w A B1 B2 B3 B4 D : (Fin 4 → Fin 3) → ℝ) :
   ring
 
 omit [NeZero (Module.finrank ℝ E)] [SigmaCompactSpace M] in
-theorem solutionRm04CompInFrame_fixed_frame_evolution
-    (T : ℝ) (hT : 0 < T)
-    (S : SolutionOn (I := I) (M := M) (RealTimeInterval.closed 0 T hT.le))
-    (hS : IsSolutionOn (I := I) S)
-    (hdim : ∀ x : M, Module.finrank Real (TangentSpace I x) = 3)
-    (basisAt : ∀ x : M, Module.Basis (Fin 3) Real (TangentSpace I x)) :
-    Riemann04BTensorWithRicciDriftEvolutionInFrameOn
-      (D := RealTimeInterval.closed 0 T hT.le)
-      (solutionRm04CompInFrame (I := I) S.base.rm04 (fun a x => basisAt x a))
-      (fun t x a b c d =>
-        metricTraceFirstTwo0SAt (I := I) (S.base.metric t) (nablaKRm04Field (I := I) S t 2 x)
-          (vec4 (I := I) (basisAt x a) (basisAt x b) (basisAt x c) (basisAt x d)))
-      (uhlenbeckBTensorInFrame (solutionInverseMetricComponents S basisAt)
-        (solutionRm04CompInFrame (I := I) S.base.rm04 (fun a x => basisAt x a)))
-      (solutionRicciOneUpInFrame (I := I) S (solutionInverseMetricComponents S basisAt)
-        (fun a x => basisAt x a)) := by
+private theorem riemann_component_evolution_fixed_frame_matrixComp
+    {D : RealTimeInterval}
+    (S : SolutionOn (I := I) (M := M) D) (hS : IsSolutionOn (I := I) S)
+    {t : D.RegularTime} {x : M}
+    (hdim : ∀ y : M, Module.finrank Real (TangentSpace I y) = 3)
+    (e : Module.Basis (Fin 3) Real (TangentSpace I x))
+    (gInv : MatrixComp M (Fin 3))
+    (hginv : ∀ i j : Fin 3,
+      (∑ k : Fin 3, gInv (t : Real) x i k * (S.base.metric (t : Real)).inner x (e k) (e j)) =
+        if i = j then 1 else 0)
+    (a b c d : Fin 3) :
+    HasDerivWithinAt
+      (fun s : Real => S.base.rm04 s x (vec4 (I := I) (e a) (e b) (e c) (e d)))
+      (metricTraceFirstTwo0SAt (I := I) (S.base.metric (t : Real))
+          (nablaKRm04Field (I := I) S (t : Real) 2 x)
+          (vec4 (I := I) (e a) (e b) (e c) (e d)) -
+        2 * (uhlenbeckBTensorInFrame gInv
+              (solutionRm04CompInFrame (I := I) S.base.rm04 (fun a _ => e a))
+              (t : Real) x a b c d -
+            uhlenbeckBTensorInFrame gInv
+              (solutionRm04CompInFrame (I := I) S.base.rm04 (fun a _ => e a))
+              (t : Real) x a b d c +
+            uhlenbeckBTensorInFrame gInv
+              (solutionRm04CompInFrame (I := I) S.base.rm04 (fun a _ => e a))
+              (t : Real) x a c b d -
+            uhlenbeckBTensorInFrame gInv
+              (solutionRm04CompInFrame (I := I) S.base.rm04 (fun a _ => e a))
+              (t : Real) x a d b c) -
+        riemann04RicciDriftInFrame
+          (solutionRicciOneUpInFrame (I := I) S gInv
+            (fun a _ => e a))
+          (solutionRm04CompInFrame (I := I) S.base.rm04 (fun a _ => e a))
+          (t : Real) x a b c d)
+      D.carrier (t : Real) := by
   classical
-  intro t x a b c d
-  let D : RealTimeInterval := RealTimeInterval.closed 0 T hT.le
-  rcases exists_orthonormalBasisAt (I := I) (S.base.metric (t : ℝ)) x (hdim x) with ⟨f, hf⟩
-  let e : Fin 3 → TangentSpace I x := fun i => basisAt x i
+  rcases exists_orthonormalBasisAt (I := I) (S.base.metric (t : Real)) x (hdim x) with
+    ⟨f, hf⟩
+  let P : Fin 3 → Fin 3 → Real := fun j i => f.repr (e i) j
+  have hP : ∀ i j : Fin 3, P j i = f.repr (e i) j := by
+    intro i j
+    rfl
+  have horth : ∀ i j : Fin 3,
+      (S.base.metric (t : Real)).inner x (f i) (f j) = kd i j := by
+    intro i j
+    simpa [kd, delta3] using hf i j
+  have hginvKd : ∀ i j : Fin 3,
+      (∑ k : Fin 3, gInv (t : Real) x i k *
+        (S.base.metric (t : Real)).inner x (e k) (e j)) = kd i j := by
+    intro i j
+    simpa [kd] using hginv i j
+  have hbase : ∀ I0 : Fin 4 → Fin 3,
+      HasDerivWithinAt
+        (fun r : Real => S.base.rm04 r x (fun p : Fin 4 => f (I0 p)))
+        (tensor0SComponent (I := I)
+            (metricTrace0S2TensorInBasis (I := I) f (identityInvMetric (Idx := Fin 3))
+              (nablaKRm04Field (I := I) S (t : Real) 2 x))
+            (fun i => f i) I0 +
+          (-2 * (Bt (fun i j : Fin 3 =>
+                  S.ricciAt (t : Real) x (vec2 (I := I) (f i) (f j)))
+                  (I0 0) (I0 1) (I0 2) (I0 3) -
+                Bt (fun i j : Fin 3 =>
+                  S.ricciAt (t : Real) x (vec2 (I := I) (f i) (f j)))
+                  (I0 0) (I0 1) (I0 3) (I0 2) +
+                Bt (fun i j : Fin 3 =>
+                  S.ricciAt (t : Real) x (vec2 (I := I) (f i) (f j)))
+                  (I0 0) (I0 2) (I0 1) (I0 3) -
+                Bt (fun i j : Fin 3 =>
+                  S.ricciAt (t : Real) x (vec2 (I := I) (f i) (f j)))
+                  (I0 0) (I0 3) (I0 1) (I0 2)) -
+            drift (fun i j : Fin 3 =>
+              S.ricciAt (t : Real) x (vec2 (I := I) (f i) (f j)))
+              (I0 0) (I0 1) (I0 2) (I0 3)))
+        D.carrier (t : Real) := by
+    intro I0
+    have h := riemann_component_evolution_in_orthonormal_frame_of_solution
+      (I := I) (M := M) S hS t hdim
+    simpa [kd] using h x f horth I0
+  have hfun : (fun r : Real =>
+        S.base.rm04 r x (vec4 (I := I) (e a) (e b) (e c) (e d))) =
+      fun r : Real => ∑ J : Fin 4 → Fin 3,
+        (∏ p : Fin 4, P (J p) (slots4 a b c d p)) *
+          S.base.rm04 r x (fun p : Fin 4 => f (J p)) := by
+    funext r
+    have hgen := rm04Comp_expand_gen (I := I) S r e f P hP (slots4 a b c d)
+    calc
+      S.base.rm04 r x (vec4 (I := I) (e a) (e b) (e c) (e d))
+          = S.base.rm04 r x (fun p : Fin 4 => e (slots4 a b c d p)) := by
+            congr 1
+            funext p
+            fin_cases p <;> simp [slots4, vec4]
+      _ = ∑ J : Fin 4 → Fin 3,
+            (∏ p : Fin 4, P (J p) (slots4 a b c d p)) *
+              S.base.rm04 r x (fun p : Fin 4 => f (J p)) := by
+            simpa [mul_comm, mul_left_comm, mul_assoc] using hgen
+  have hmain : HasDerivWithinAt
+      (fun r : Real => ∑ J : Fin 4 → Fin 3,
+        (∏ p : Fin 4, P (J p) (slots4 a b c d p)) *
+          S.base.rm04 r x (fun p : Fin 4 => f (J p)))
+      (∑ J : Fin 4 → Fin 3,
+        (∏ p : Fin 4, P (J p) (slots4 a b c d p)) *
+        (tensor0SComponent (I := I)
+            (metricTrace0S2TensorInBasis (I := I) f (identityInvMetric (Idx := Fin 3))
+              (nablaKRm04Field (I := I) S (t : Real) 2 x))
+            (fun i => f i) J +
+          (-2 * (Bt (fun i j : Fin 3 =>
+                  S.ricciAt (t : Real) x (vec2 (I := I) (f i) (f j)))
+                  (J 0) (J 1) (J 2) (J 3) -
+                Bt (fun i j : Fin 3 =>
+                  S.ricciAt (t : Real) x (vec2 (I := I) (f i) (f j)))
+                  (J 0) (J 1) (J 3) (J 2) +
+                Bt (fun i j : Fin 3 =>
+                  S.ricciAt (t : Real) x (vec2 (I := I) (f i) (f j)))
+                  (J 0) (J 2) (J 1) (J 3) -
+                Bt (fun i j : Fin 3 =>
+                  S.ricciAt (t : Real) x (vec2 (I := I) (f i) (f j)))
+                  (J 0) (J 3) (J 1) (J 2)) -
+            drift (fun i j : Fin 3 =>
+              S.ricciAt (t : Real) x (vec2 (I := I) (f i) (f j)))
+              (J 0) (J 1) (J 2) (J 3))))
+      D.carrier (t : Real) := by
+    refine HasDerivWithinAt.fun_sum ?_
+    intro J _hJ
+    exact (hbase J).const_mul (∏ p : Fin 4, P (J p) (slots4 a b c d p))
+  have hT1 := roughLapRm04_fixedFrame_pullback (I := I) (M := M) S (t : Real) e f P hP horth a b c d
+  have hT2 := uhlenbeckBTensorInFrame_fixedFrame_pullback (I := I) (M := M) S (t : Real) (hdim x)
+    e f P gInv hP horth hginvKd a b c d
+  have hT3 := riemann04RicciDriftInFrame_fixedFrame_pullback (I := I) (M := M) S (t : Real) (hdim x)
+    e f P gInv hP horth hginvKd a b c d
+  let σ23 : Equiv.Perm (Fin 4) := {
+    toFun := fun p => if p = 2 then 3 else if p = 3 then 2 else p
+    invFun := fun p => if p = 2 then 3 else if p = 3 then 2 else p
+    left_inv := by intro p; fin_cases p <;> simp
+    right_inv := by intro p; fin_cases p <;> simp
+  }
+  have hσ23_0 : σ23 0 = 0 := by decide
+  have hσ23_1 : σ23 1 = 1 := by decide
+  have hσ23_2 : σ23 2 = 3 := by decide
+  have hσ23_3 : σ23 3 = 2 := by decide
+  have hB0 : uhlenbeckBTensorInFrame gInv
+        (solutionRm04CompInFrame (I := I) S.base.rm04 (fun a _ => e a))
+        (t : Real) x a b c d =
+      ∑ I0 : Fin 4 → Fin 3,
+        (∏ p : Fin 4, P (I0 p) (slots4 a b c d p)) *
+          Bt (fun i j : Fin 3 =>
+            S.ricciAt (t : Real) x (vec2 (I := I) (f i) (f j)))
+            (I0 0) (I0 1) (I0 2) (I0 3) := hT2
+  have hT2b := uhlenbeckBTensorInFrame_fixedFrame_pullback (I := I) (M := M) S (t : Real)
+    (hdim x) e f P gInv hP horth hginvKd a b d c
+  have hB1 : uhlenbeckBTensorInFrame gInv
+        (solutionRm04CompInFrame (I := I) S.base.rm04 (fun a _ => e a))
+        (t : Real) x a b d c =
+      ∑ J : Fin 4 → Fin 3,
+        (∏ p : Fin 4, P (J p) (slots4 a b c d p)) *
+          Bt (fun i j : Fin 3 =>
+            S.ricciAt (t : Real) x (vec2 (I := I) (f i) (f j)))
+            (J 0) (J 1) (J 3) (J 2) := by
+    calc
+      uhlenbeckBTensorInFrame gInv
+          (solutionRm04CompInFrame (I := I) S.base.rm04 (fun a _ => e a))
+          (t : Real) x a b d c
+          = ∑ I0 : Fin 4 → Fin 3,
+              (∏ p : Fin 4, P (I0 p) (slots4 a b d c p)) *
+                Bt (fun i j : Fin 3 =>
+                  S.ricciAt (t : Real) x (vec2 (I := I) (f i) (f j)))
+                  (I0 0) (I0 1) (I0 2) (I0 3) := hT2b
+      _ = ∑ J : Fin 4 → Fin 3,
+              (∏ p : Fin 4, P (J (σ23 p)) (slots4 a b d c p)) *
+                Bt (fun i j : Fin 3 =>
+                  S.ricciAt (t : Real) x (vec2 (I := I) (f i) (f j)))
+                  (J (σ23 0)) (J (σ23 1)) (J (σ23 2)) (J (σ23 3)) := by
+            rw [← sum_comp_perm σ23 (fun J =>
+              (∏ p : Fin 4, P (J p) (slots4 a b d c p)) *
+                Bt (fun i j : Fin 3 =>
+                  S.ricciAt (t : Real) x (vec2 (I := I) (f i) (f j)))
+                  (J 0) (J 1) (J 2) (J 3))]
+      _ = ∑ J : Fin 4 → Fin 3,
+              (∏ p : Fin 4, P (J p) (slots4 a b c d p)) *
+                Bt (fun i j : Fin 3 =>
+                  S.ricciAt (t : Real) x (vec2 (I := I) (f i) (f j)))
+                  (J 0) (J 1) (J 3) (J 2) := by
+            refine Finset.sum_congr rfl fun J _ => ?_
+            simp only [Fin.prod_univ_four, slots4, Fin.isValue, Fin.reduceEq, reduceIte]
+            rw [hσ23_0, hσ23_1, hσ23_2, hσ23_3]
+            ring
+  let σ12 : Equiv.Perm (Fin 4) := {
+    toFun := fun p => if p = 1 then 2 else if p = 2 then 1 else p
+    invFun := fun p => if p = 1 then 2 else if p = 2 then 1 else p
+    left_inv := by intro p; fin_cases p <;> simp
+    right_inv := by intro p; fin_cases p <;> simp
+  }
+  have hσ12_0 : σ12 0 = 0 := by decide
+  have hσ12_1 : σ12 1 = 2 := by decide
+  have hσ12_2 : σ12 2 = 1 := by decide
+  have hσ12_3 : σ12 3 = 3 := by decide
+  let σ13 : Equiv.Perm (Fin 4) := {
+    toFun := fun p => if p = 1 then 3 else if p = 2 then 1 else if p = 3 then 2 else p
+    invFun := fun p => if p = 2 then 3 else if p = 3 then 1 else if p = 1 then 2 else p
+    left_inv := by intro p; fin_cases p <;> simp
+    right_inv := by intro p; fin_cases p <;> simp
+  }
+  have hσ13_0 : σ13 0 = 0 := by decide
+  have hσ13_1 : σ13 1 = 3 := by decide
+  have hσ13_2 : σ13 2 = 1 := by decide
+  have hσ13_3 : σ13 3 = 2 := by decide
+  have hT2c := uhlenbeckBTensorInFrame_fixedFrame_pullback (I := I) (M := M) S (t : Real)
+    (hdim x) e f P gInv hP horth hginvKd a c b d
+  have hB2 : uhlenbeckBTensorInFrame gInv
+        (solutionRm04CompInFrame (I := I) S.base.rm04 (fun a _ => e a))
+        (t : Real) x a c b d =
+      ∑ J : Fin 4 → Fin 3,
+        (∏ p : Fin 4, P (J p) (slots4 a b c d p)) *
+          Bt (fun i j : Fin 3 =>
+            S.ricciAt (t : Real) x (vec2 (I := I) (f i) (f j)))
+            (J 0) (J 2) (J 1) (J 3) := by
+    calc
+      uhlenbeckBTensorInFrame gInv
+          (solutionRm04CompInFrame (I := I) S.base.rm04 (fun a _ => e a))
+          (t : Real) x a c b d
+          = ∑ I0 : Fin 4 → Fin 3,
+              (∏ p : Fin 4, P (I0 p) (slots4 a c b d p)) *
+                Bt (fun i j : Fin 3 =>
+                  S.ricciAt (t : Real) x (vec2 (I := I) (f i) (f j)))
+                  (I0 0) (I0 1) (I0 2) (I0 3) := hT2c
+      _ = ∑ J : Fin 4 → Fin 3,
+              (∏ p : Fin 4, P (J (σ12 p)) (slots4 a c b d p)) *
+                Bt (fun i j : Fin 3 =>
+                  S.ricciAt (t : Real) x (vec2 (I := I) (f i) (f j)))
+                  (J (σ12 0)) (J (σ12 1)) (J (σ12 2)) (J (σ12 3)) := by
+            rw [← sum_comp_perm σ12 (fun J =>
+              (∏ p : Fin 4, P (J p) (slots4 a c b d p)) *
+                Bt (fun i j : Fin 3 =>
+                  S.ricciAt (t : Real) x (vec2 (I := I) (f i) (f j)))
+                  (J 0) (J 1) (J 2) (J 3))]
+      _ = ∑ J : Fin 4 → Fin 3,
+              (∏ p : Fin 4, P (J p) (slots4 a b c d p)) *
+                Bt (fun i j : Fin 3 =>
+                  S.ricciAt (t : Real) x (vec2 (I := I) (f i) (f j)))
+                  (J 0) (J 2) (J 1) (J 3) := by
+            refine Finset.sum_congr rfl fun J _ => ?_
+            simp only [Fin.prod_univ_four, slots4, Fin.isValue, Fin.reduceEq, reduceIte]
+            rw [hσ12_0, hσ12_1, hσ12_2, hσ12_3]
+            ring
+  have hT2d := uhlenbeckBTensorInFrame_fixedFrame_pullback (I := I) (M := M) S (t : Real)
+    (hdim x) e f P gInv hP horth hginvKd a d b c
+  have hB3 : uhlenbeckBTensorInFrame gInv
+        (solutionRm04CompInFrame (I := I) S.base.rm04 (fun a _ => e a))
+        (t : Real) x a d b c =
+      ∑ J : Fin 4 → Fin 3,
+        (∏ p : Fin 4, P (J p) (slots4 a b c d p)) *
+          Bt (fun i j : Fin 3 =>
+            S.ricciAt (t : Real) x (vec2 (I := I) (f i) (f j)))
+            (J 0) (J 3) (J 1) (J 2) := by
+    calc
+      uhlenbeckBTensorInFrame gInv
+          (solutionRm04CompInFrame (I := I) S.base.rm04 (fun a _ => e a))
+          (t : Real) x a d b c
+          = ∑ I0 : Fin 4 → Fin 3,
+              (∏ p : Fin 4, P (I0 p) (slots4 a d b c p)) *
+                Bt (fun i j : Fin 3 =>
+                  S.ricciAt (t : Real) x (vec2 (I := I) (f i) (f j)))
+                  (I0 0) (I0 1) (I0 2) (I0 3) := hT2d
+      _ = ∑ J : Fin 4 → Fin 3,
+              (∏ p : Fin 4, P (J (σ13 p)) (slots4 a d b c p)) *
+                Bt (fun i j : Fin 3 =>
+                  S.ricciAt (t : Real) x (vec2 (I := I) (f i) (f j)))
+                  (J (σ13 0)) (J (σ13 1)) (J (σ13 2)) (J (σ13 3)) := by
+            rw [← sum_comp_perm σ13 (fun J =>
+              (∏ p : Fin 4, P (J p) (slots4 a d b c p)) *
+                Bt (fun i j : Fin 3 =>
+                  S.ricciAt (t : Real) x (vec2 (I := I) (f i) (f j)))
+                  (J 0) (J 1) (J 2) (J 3))]
+      _ = ∑ J : Fin 4 → Fin 3,
+              (∏ p : Fin 4, P (J p) (slots4 a b c d p)) *
+                Bt (fun i j : Fin 3 =>
+                  S.ricciAt (t : Real) x (vec2 (I := I) (f i) (f j)))
+                  (J 0) (J 3) (J 1) (J 2) := by
+            refine Finset.sum_congr rfl fun J _ => ?_
+            simp only [Fin.prod_univ_four, slots4, Fin.isValue, Fin.reduceEq, reduceIte]
+            rw [hσ13_0, hσ13_1, hσ13_2, hσ13_3]
+            ring
+  have hdrift : riemann04RicciDriftInFrame
+        (solutionRicciOneUpInFrame (I := I) S gInv (fun a _ => e a))
+        (solutionRm04CompInFrame (I := I) S.base.rm04 (fun a _ => e a))
+        (t : Real) x a b c d =
+      ∑ I0 : Fin 4 → Fin 3,
+        (∏ p : Fin 4, P (I0 p) (slots4 a b c d p)) *
+          drift (fun i j : Fin 3 =>
+            S.ricciAt (t : Real) x (vec2 (I := I) (f i) (f j)))
+            (I0 0) (I0 1) (I0 2) (I0 3) := hT3
+  have hlap : metricTraceFirstTwo0SAt (I := I) (S.base.metric (t : Real))
+        (nablaKRm04Field (I := I) S (t : Real) 2 x)
+        (vec4 (I := I) (e a) (e b) (e c) (e d)) =
+      ∑ I0 : Fin 4 → Fin 3,
+        (∏ p : Fin 4, P (I0 p) (slots4 a b c d p)) *
+          tensor0SComponent (metricTrace0S2TensorInBasis (I := I) f
+            (identityInvMetric (Idx := Fin 3))
+            (nablaKRm04Field (I := I) S (t : Real) 2 x)) (fun i => f i) I0 := by
+    exact hT1.trans rfl
+  have hRHS : metricTraceFirstTwo0SAt (I := I) (S.base.metric (t : Real))
+        (nablaKRm04Field (I := I) S (t : Real) 2 x)
+        (vec4 (I := I) (e a) (e b) (e c) (e d)) -
+      2 * (uhlenbeckBTensorInFrame gInv
+            (solutionRm04CompInFrame (I := I) S.base.rm04 (fun a _ => e a))
+            (t : Real) x a b c d -
+          uhlenbeckBTensorInFrame gInv
+            (solutionRm04CompInFrame (I := I) S.base.rm04 (fun a _ => e a))
+            (t : Real) x a b d c +
+          uhlenbeckBTensorInFrame gInv
+            (solutionRm04CompInFrame (I := I) S.base.rm04 (fun a _ => e a))
+            (t : Real) x a c b d -
+          uhlenbeckBTensorInFrame gInv
+            (solutionRm04CompInFrame (I := I) S.base.rm04 (fun a _ => e a))
+            (t : Real) x a d b c) -
+      riemann04RicciDriftInFrame
+        (solutionRicciOneUpInFrame (I := I) S gInv (fun a _ => e a))
+        (solutionRm04CompInFrame (I := I) S.base.rm04 (fun a _ => e a))
+        (t : Real) x a b c d =
+      (∑ I0 : Fin 4 → Fin 3,
+          (∏ p : Fin 4, P (I0 p) (slots4 a b c d p)) *
+            tensor0SComponent (metricTrace0S2TensorInBasis (I := I) f
+              (identityInvMetric (Idx := Fin 3))
+              (nablaKRm04Field (I := I) S (t : Real) 2 x)) (fun i => f i) I0) -
+        2 * ((∑ I0 : Fin 4 → Fin 3,
+              (∏ p : Fin 4, P (I0 p) (slots4 a b c d p)) *
+                Bt (fun i j : Fin 3 =>
+                  S.ricciAt (t : Real) x (vec2 (I := I) (f i) (f j)))
+                  (I0 0) (I0 1) (I0 2) (I0 3)) -
+            (∑ I0 : Fin 4 → Fin 3,
+              (∏ p : Fin 4, P (I0 p) (slots4 a b c d p)) *
+                Bt (fun i j : Fin 3 =>
+                  S.ricciAt (t : Real) x (vec2 (I := I) (f i) (f j)))
+                  (I0 0) (I0 1) (I0 3) (I0 2)) +
+            (∑ I0 : Fin 4 → Fin 3,
+              (∏ p : Fin 4, P (I0 p) (slots4 a b c d p)) *
+                Bt (fun i j : Fin 3 =>
+                  S.ricciAt (t : Real) x (vec2 (I := I) (f i) (f j)))
+                  (I0 0) (I0 2) (I0 1) (I0 3)) -
+            (∑ I0 : Fin 4 → Fin 3,
+              (∏ p : Fin 4, P (I0 p) (slots4 a b c d p)) *
+                Bt (fun i j : Fin 3 =>
+                  S.ricciAt (t : Real) x (vec2 (I := I) (f i) (f j)))
+                  (I0 0) (I0 3) (I0 1) (I0 2))) -
+        (∑ I0 : Fin 4 → Fin 3,
+          (∏ p : Fin 4, P (I0 p) (slots4 a b c d p)) *
+            drift (fun i j : Fin 3 =>
+              S.ricciAt (t : Real) x (vec2 (I := I) (f i) (f j)))
+              (I0 0) (I0 1) (I0 2) (I0 3)) := by
+    rw [hlap, hB0, hB1, hB2, hB3, hdrift]
+  have hEq : metricTraceFirstTwo0SAt (I := I) (S.base.metric (t : Real))
+        (nablaKRm04Field (I := I) S (t : Real) 2 x)
+        (vec4 (I := I) (e a) (e b) (e c) (e d)) -
+      2 * (uhlenbeckBTensorInFrame gInv
+            (solutionRm04CompInFrame (I := I) S.base.rm04 (fun a _ => e a))
+            (t : Real) x a b c d -
+          uhlenbeckBTensorInFrame gInv
+            (solutionRm04CompInFrame (I := I) S.base.rm04 (fun a _ => e a))
+            (t : Real) x a b d c +
+          uhlenbeckBTensorInFrame gInv
+            (solutionRm04CompInFrame (I := I) S.base.rm04 (fun a _ => e a))
+            (t : Real) x a c b d -
+          uhlenbeckBTensorInFrame gInv
+            (solutionRm04CompInFrame (I := I) S.base.rm04 (fun a _ => e a))
+            (t : Real) x a d b c) -
+      riemann04RicciDriftInFrame
+        (solutionRicciOneUpInFrame (I := I) S gInv (fun a _ => e a))
+        (solutionRm04CompInFrame (I := I) S.base.rm04 (fun a _ => e a))
+        (t : Real) x a b c d =
+      ∑ I0 : Fin 4 → Fin 3,
+        (∏ p : Fin 4, P (I0 p) (slots4 a b c d p)) *
+          (tensor0SComponent (I := I)
+              (metricTrace0S2TensorInBasis (I := I) f (identityInvMetric (Idx := Fin 3))
+                (nablaKRm04Field (I := I) S (t : Real) 2 x))
+              (fun i => f i) I0 +
+            (-2 * (Bt (fun i j : Fin 3 =>
+                    S.ricciAt (t : Real) x (vec2 (I := I) (f i) (f j)))
+                    (I0 0) (I0 1) (I0 2) (I0 3) -
+                  Bt (fun i j : Fin 3 =>
+                    S.ricciAt (t : Real) x (vec2 (I := I) (f i) (f j)))
+                    (I0 0) (I0 1) (I0 3) (I0 2) +
+                  Bt (fun i j : Fin 3 =>
+                    S.ricciAt (t : Real) x (vec2 (I := I) (f i) (f j)))
+                    (I0 0) (I0 2) (I0 1) (I0 3) -
+                  Bt (fun i j : Fin 3 =>
+                    S.ricciAt (t : Real) x (vec2 (I := I) (f i) (f j)))
+                    (I0 0) (I0 3) (I0 1) (I0 2)) -
+              drift (fun i j : Fin 3 =>
+                S.ricciAt (t : Real) x (vec2 (I := I) (f i) (f j)))
+                (I0 0) (I0 1) (I0 2) (I0 3))) := by
+    rw [hRHS]
+    rw [sum_lin_comb (fun I0 : Fin 4 → Fin 3 =>
+        ∏ p : Fin 4, P (I0 p) (slots4 a b c d p))
+        (fun I0 => tensor0SComponent (metricTrace0S2TensorInBasis (I := I) f
+          (identityInvMetric (Idx := Fin 3))
+          (nablaKRm04Field (I := I) S (t : Real) 2 x)) (fun i => f i) I0)
+        (fun I0 => Bt (fun i j : Fin 3 =>
+          S.ricciAt (t : Real) x (vec2 (I := I) (f i) (f j)))
+          (I0 0) (I0 1) (I0 2) (I0 3))
+        (fun I0 => Bt (fun i j : Fin 3 =>
+          S.ricciAt (t : Real) x (vec2 (I := I) (f i) (f j)))
+          (I0 0) (I0 1) (I0 3) (I0 2))
+        (fun I0 => Bt (fun i j : Fin 3 =>
+          S.ricciAt (t : Real) x (vec2 (I := I) (f i) (f j)))
+          (I0 0) (I0 2) (I0 1) (I0 3))
+        (fun I0 => Bt (fun i j : Fin 3 =>
+          S.ricciAt (t : Real) x (vec2 (I := I) (f i) (f j)))
+          (I0 0) (I0 3) (I0 1) (I0 2))
+        (fun I0 => drift (fun i j : Fin 3 =>
+          S.ricciAt (t : Real) x (vec2 (I := I) (f i) (f j)))
+          (I0 0) (I0 1) (I0 2) (I0 3))]
+  have hdev : HasDerivWithinAt
+      (fun r : Real => S.base.rm04 r x (vec4 (I := I) (e a) (e b) (e c) (e d)))
+      (∑ I0 : Fin 4 → Fin 3,
+        (∏ p : Fin 4, P (I0 p) (slots4 a b c d p)) *
+        (tensor0SComponent (I := I)
+            (metricTrace0S2TensorInBasis (I := I) f (identityInvMetric (Idx := Fin 3))
+              (nablaKRm04Field (I := I) S (t : Real) 2 x))
+            (fun i => f i) I0 +
+          (-2 * (Bt (fun i j : Fin 3 =>
+                  S.ricciAt (t : Real) x (vec2 (I := I) (f i) (f j)))
+                  (I0 0) (I0 1) (I0 2) (I0 3) -
+                Bt (fun i j : Fin 3 =>
+                  S.ricciAt (t : Real) x (vec2 (I := I) (f i) (f j)))
+                  (I0 0) (I0 1) (I0 3) (I0 2) +
+                Bt (fun i j : Fin 3 =>
+                  S.ricciAt (t : Real) x (vec2 (I := I) (f i) (f j)))
+                  (I0 0) (I0 2) (I0 1) (I0 3) -
+                Bt (fun i j : Fin 3 =>
+                  S.ricciAt (t : Real) x (vec2 (I := I) (f i) (f j)))
+                  (I0 0) (I0 3) (I0 1) (I0 2)) -
+            drift (fun i j : Fin 3 =>
+              S.ricciAt (t : Real) x (vec2 (I := I) (f i) (f j)))
+              (I0 0) (I0 1) (I0 2) (I0 3)))) D.carrier (t : Real) := by
+    rw [hfun]
+    exact hmain
+  simpa [hEq, solutionRm04CompInFrame, rm04Comp] using hdev
+
+omit [NeZero (Module.finrank ℝ E)] [SigmaCompactSpace M] in
+private theorem riemann_component_evolution_fixed_frame_matrixCompPointwise
+    {D : RealTimeInterval}
+    (S : SolutionOn (I := I) (M := M) D) (hS : IsSolutionOn (I := I) S)
+    (t : D.RegularTime) (x : M)
+    (hdim : Module.finrank Real (TangentSpace I x) = 3)
+    (e : Module.Basis (Fin 3) Real (TangentSpace I x))
+    (gInv : MatrixComp M (Fin 3))
+    (hginv : ∀ i j : Fin 3,
+      (∑ k : Fin 3, gInv (t : Real) x i k * (S.base.metric (t : Real)).inner x (e k) (e j)) =
+        if i = j then 1 else 0)
+    (a b c d : Fin 3) :
+    @HasDerivWithinAt ℝ _ ℝ _ _ _
+      (IsModuleTopology.toContinuousSMul ℝ ℝ)
+      (fun s : Real => S.base.rm04 s x (vec4 (I := I) (e a) (e b) (e c) (e d)))
+      (metricTraceFirstTwo0SAt (I := I) (S.base.metric (t : Real))
+          (nablaKRm04Field (I := I) S (t : Real) 2 x)
+          (vec4 (I := I) (e a) (e b) (e c) (e d)) -
+        2 * (uhlenbeckBTensorInFrame gInv
+              (solutionRm04CompInFrame (I := I) S.base.rm04 (fun a _ => e a))
+              (t : Real) x a b c d -
+            uhlenbeckBTensorInFrame gInv
+              (solutionRm04CompInFrame (I := I) S.base.rm04 (fun a _ => e a))
+              (t : Real) x a b d c +
+            uhlenbeckBTensorInFrame gInv
+              (solutionRm04CompInFrame (I := I) S.base.rm04 (fun a _ => e a))
+              (t : Real) x a c b d -
+            uhlenbeckBTensorInFrame gInv
+              (solutionRm04CompInFrame (I := I) S.base.rm04 (fun a _ => e a))
+              (t : Real) x a d b c) -
+        riemann04RicciDriftInFrame
+          (solutionRicciOneUpInFrame (I := I) S gInv
+            (fun a _ => e a))
+          (solutionRm04CompInFrame (I := I) S.base.rm04 (fun a _ => e a))
+          (t : Real) x a b c d)
+      D.carrier (t : Real) := by
+  classical
+  rcases exists_orthonormalBasisAt (I := I) (S.base.metric (t : ℝ)) x (hdim) with ⟨f, hf⟩
   let P : Fin 3 → Fin 3 → ℝ := fun j i => f.repr (e i) j
   have hP : ∀ i j : Fin 3, P j i = f.repr (e i) j := by
     intro i j
@@ -1407,13 +1904,11 @@ theorem solutionRm04CompInFrame_fixed_frame_evolution
   have horth : ∀ i j : Fin 3, (S.base.metric (t : ℝ)).inner x (f i) (f j) = kd i j := by
     intro i j
     simpa [kd, delta3] using hf i j
-  let gInvAt : Fin 3 → Fin 3 → ℝ := fun i j =>
-    solutionInverseMetricComponents S basisAt (t : ℝ) x i j
   have hginv : ∀ i j : Fin 3,
-      (∑ k : Fin 3, gInvAt i k * (S.base.metric (t : ℝ)).inner x (e k) (e j)) = kd i j := by
+      (∑ k : Fin 3, gInv (t : ℝ) x i k * (S.base.metric (t : ℝ)).inner x (e k) (e j)) =
+        if i = j then 1 else 0 := by
     intro i j
-    have h := solutionInverseMetricComponents_mul_metric (I := I) (M := M) S basisAt (t : ℝ) x i j
-    simpa [gInvAt, e, metricCompInFrame, kd] using h
+    simpa [kd] using hginv i j
   have hbase : ∀ I0 : Fin 4 → Fin 3,
       HasDerivWithinAt
         (fun r : ℝ => S.base.rm04 r x (fun p : Fin 4 => f (I0 p)))
@@ -1431,10 +1926,10 @@ theorem solutionRm04CompInFrame_fixed_frame_evolution
                   (I0 0) (I0 3) (I0 1) (I0 2)) -
             drift (fun i j : Fin 3 => S.ricciAt (t : ℝ) x (vec2 (I := I) (f i) (f j)))
               (I0 0) (I0 1) (I0 2) (I0 3)))
-        (RealTimeInterval.closed 0 T hT.le).carrier (t : ℝ) := by
+        (D).carrier (t : ℝ) := by
     intro I0
     have h := riemann_component_evolution_in_orthonormal_frame_of_solution
-      (I := I) (M := M) S hS t hdim x f horth I0
+      (I := I) (M := M) S hS t (fun _ => hdim) x f horth I0
     simpa [kd] using h
   have hfun : (fun r : ℝ => S.base.rm04 r x (vec4 (I := I) (e a) (e b) (e c) (e d))) =
       fun r : ℝ => ∑ J : Fin 4 → Fin 3,
@@ -1468,38 +1963,38 @@ theorem solutionRm04CompInFrame_fixed_frame_evolution
                   (J 0) (J 3) (J 1) (J 2)) -
             drift (fun i j : Fin 3 => S.ricciAt (t : ℝ) x (vec2 (I := I) (f i) (f j)))
               (J 0) (J 1) (J 2) (J 3))))
-      (RealTimeInterval.closed 0 T hT.le).carrier (t : ℝ) := by
+      (D).carrier (t : ℝ) := by
     refine HasDerivWithinAt.fun_sum ?_
     intro J _hJ
     exact (hbase J).const_mul (∏ p : Fin 4, P (J p) (slots4 a b c d p))
   have hfin : HasDerivWithinAt
-      (fun r : ℝ => solutionRm04CompInFrame (I := I) S.base.rm04 (fun a x => basisAt x a)
+      (fun r : ℝ => solutionRm04CompInFrame (I := I) S.base.rm04 (fun a x => e a)
         r x a b c d)
       (metricTraceFirstTwo0SAt (I := I) (S.base.metric (t : ℝ)) (nablaKRm04Field (I := I) S (t : ℝ) 2 x)
           (vec4 (I := I) (e a) (e b) (e c) (e d)) -
-        2 * (uhlenbeckBTensorInFrame (solutionInverseMetricComponents S basisAt)
-              (solutionRm04CompInFrame (I := I) S.base.rm04 (fun a x => basisAt x a))
+        2 * (uhlenbeckBTensorInFrame (gInv)
+              (solutionRm04CompInFrame (I := I) S.base.rm04 (fun a x => e a))
               (t : ℝ) x a b c d -
-            uhlenbeckBTensorInFrame (solutionInverseMetricComponents S basisAt)
-              (solutionRm04CompInFrame (I := I) S.base.rm04 (fun a x => basisAt x a))
+            uhlenbeckBTensorInFrame (gInv)
+              (solutionRm04CompInFrame (I := I) S.base.rm04 (fun a x => e a))
               (t : ℝ) x a b d c +
-            uhlenbeckBTensorInFrame (solutionInverseMetricComponents S basisAt)
-              (solutionRm04CompInFrame (I := I) S.base.rm04 (fun a x => basisAt x a))
+            uhlenbeckBTensorInFrame (gInv)
+              (solutionRm04CompInFrame (I := I) S.base.rm04 (fun a x => e a))
               (t : ℝ) x a c b d -
-            uhlenbeckBTensorInFrame (solutionInverseMetricComponents S basisAt)
-              (solutionRm04CompInFrame (I := I) S.base.rm04 (fun a x => basisAt x a))
+            uhlenbeckBTensorInFrame (gInv)
+              (solutionRm04CompInFrame (I := I) S.base.rm04 (fun a x => e a))
               (t : ℝ) x a d b c) -
         riemann04RicciDriftInFrame
-          (solutionRicciOneUpInFrame (I := I) S (solutionInverseMetricComponents S basisAt)
-            (fun a x => basisAt x a))
-          (solutionRm04CompInFrame (I := I) S.base.rm04 (fun a x => basisAt x a))
+          (solutionRicciOneUpInFrame (I := I) S (gInv)
+            (fun a x => e a))
+          (solutionRm04CompInFrame (I := I) S.base.rm04 (fun a x => e a))
           (t : ℝ) x a b c d)
-      (RealTimeInterval.closed 0 T hT.le).carrier (t : ℝ) := by
+      (D).carrier (t : ℝ) := by
     have hT1 := roughLapRm04_fixedFrame_pullback (I := I) (M := M) S (t : ℝ) e f P hP horth a b c d
-    have hT2 := uhlenbeckBTensorInFrame_fixedFrame_pullback (I := I) (M := M) S (t : ℝ) (hdim x) e f P
-      (solutionInverseMetricComponents S basisAt) hP horth hginv a b c d
-    have hT3 := riemann04RicciDriftInFrame_fixedFrame_pullback (I := I) (M := M) S (t : ℝ) (hdim x) e f P
-      (solutionInverseMetricComponents S basisAt) hP horth hginv a b c d
+    have hT2 := uhlenbeckBTensorInFrame_fixedFrame_pullback (I := I) (M := M) S (t : ℝ) (hdim) e f P
+      (gInv) hP horth hginv a b c d
+    have hT3 := riemann04RicciDriftInFrame_fixedFrame_pullback (I := I) (M := M) S (t : ℝ) (hdim) e f P
+      (gInv) hP horth hginv a b c d
     let σ23 : Equiv.Perm (Fin 4) := {
       toFun := fun p => if p = 2 then 3 else if p = 3 then 2 else p
       invFun := fun p => if p = 2 then 3 else if p = 3 then 2 else p
@@ -1510,34 +2005,34 @@ theorem solutionRm04CompInFrame_fixed_frame_evolution
     have hσ23_1 : σ23 1 = 1 := by decide
     have hσ23_2 : σ23 2 = 3 := by decide
     have hσ23_3 : σ23 3 = 2 := by decide
-    have hB0 : uhlenbeckBTensorInFrame (solutionInverseMetricComponents S basisAt)
-          (solutionRm04CompInFrame (I := I) S.base.rm04 (fun a x => basisAt x a)) (t : ℝ) x a b c d =
+    have hB0 : uhlenbeckBTensorInFrame (gInv)
+          (solutionRm04CompInFrame (I := I) S.base.rm04 (fun a x => e a)) (t : ℝ) x a b c d =
         ∑ I0 : Fin 4 → Fin 3,
           (∏ p : Fin 4, P (I0 p) (slots4 a b c d p)) *
             Bt (fun i j : Fin 3 => S.ricciAt (t : ℝ) x (vec2 (I := I) (f i) (f j)))
               (I0 0) (I0 1) (I0 2) (I0 3) := by
-      have hA : uhlenbeckBTensorInFrame (solutionInverseMetricComponents S basisAt)
-            (solutionRm04CompInFrame (I := I) S.base.rm04 (fun a x => basisAt x a)) (t : ℝ) x a b c d =
-          uhlenbeckBTensorInFrame (solutionInverseMetricComponents S basisAt)
+      have hA : uhlenbeckBTensorInFrame (gInv)
+            (solutionRm04CompInFrame (I := I) S.base.rm04 (fun a x => e a)) (t : ℝ) x a b c d =
+          uhlenbeckBTensorInFrame (gInv)
             (solutionRm04CompInFrame (I := I) S.base.rm04 (fun a _ => e a)) (t : ℝ) x a b c d := by
-        simp [uhlenbeckBTensorInFrame, solutionRm04CompInFrame, rm04Comp, e]
+        simp [uhlenbeckBTensorInFrame, solutionRm04CompInFrame, rm04Comp]
       exact hA.trans hT2
     have hdrift : riemann04RicciDriftInFrame
-          (solutionRicciOneUpInFrame (I := I) S (solutionInverseMetricComponents S basisAt)
-            (fun a x => basisAt x a))
-          (solutionRm04CompInFrame (I := I) S.base.rm04 (fun a x => basisAt x a))
+          (solutionRicciOneUpInFrame (I := I) S (gInv)
+            (fun a x => e a))
+          (solutionRm04CompInFrame (I := I) S.base.rm04 (fun a x => e a))
           (t : ℝ) x a b c d =
         ∑ I0 : Fin 4 → Fin 3,
           (∏ p : Fin 4, P (I0 p) (slots4 a b c d p)) *
             drift (fun i j : Fin 3 => S.ricciAt (t : ℝ) x (vec2 (I := I) (f i) (f j)))
               (I0 0) (I0 1) (I0 2) (I0 3) := by
       have hA : riemann04RicciDriftInFrame
-            (solutionRicciOneUpInFrame (I := I) S (solutionInverseMetricComponents S basisAt)
-              (fun a x => basisAt x a))
-            (solutionRm04CompInFrame (I := I) S.base.rm04 (fun a x => basisAt x a))
+            (solutionRicciOneUpInFrame (I := I) S (gInv)
+              (fun a x => e a))
+            (solutionRm04CompInFrame (I := I) S.base.rm04 (fun a x => e a))
             (t : ℝ) x a b c d =
           riemann04RicciDriftInFrame
-            (solutionRicciOneUpInFrame (I := I) S (solutionInverseMetricComponents S basisAt)
+            (solutionRicciOneUpInFrame (I := I) S (gInv)
               (fun a _ => e a))
             (solutionRm04CompInFrame (I := I) S.base.rm04 (fun a _ => e a))
             (t : ℝ) x a b c d := by
@@ -1551,23 +2046,23 @@ theorem solutionRm04CompInFrame_fixed_frame_evolution
             tensor0SComponent (metricTrace0S2TensorInBasis (I := I) f (identityInvMetric (Idx := Fin 3))
               (nablaKRm04Field (I := I) S (t : ℝ) 2 x)) (fun i => f i) I0 := by
       exact hT1.trans rfl
-    have hT2b := uhlenbeckBTensorInFrame_fixedFrame_pullback (I := I) (M := M) S (t : ℝ) (hdim x) e f P
-      (solutionInverseMetricComponents S basisAt) hP horth hginv a b d c
-    have hA1 : uhlenbeckBTensorInFrame (solutionInverseMetricComponents S basisAt)
-          (solutionRm04CompInFrame (I := I) S.base.rm04 (fun a x => basisAt x a)) (t : ℝ) x a b d c =
-        uhlenbeckBTensorInFrame (solutionInverseMetricComponents S basisAt)
+    have hT2b := uhlenbeckBTensorInFrame_fixedFrame_pullback (I := I) (M := M) S (t : ℝ) (hdim) e f P
+      (gInv) hP horth hginv a b d c
+    have hA1 : uhlenbeckBTensorInFrame (gInv)
+          (solutionRm04CompInFrame (I := I) S.base.rm04 (fun a x => e a)) (t : ℝ) x a b d c =
+        uhlenbeckBTensorInFrame (gInv)
           (solutionRm04CompInFrame (I := I) S.base.rm04 (fun a _ => e a)) (t : ℝ) x a b d c := by
-      simp [uhlenbeckBTensorInFrame, solutionRm04CompInFrame, rm04Comp, e]
-    have hB1 : uhlenbeckBTensorInFrame (solutionInverseMetricComponents S basisAt)
-          (solutionRm04CompInFrame (I := I) S.base.rm04 (fun a x => basisAt x a)) (t : ℝ) x a b d c =
+      simp [uhlenbeckBTensorInFrame, solutionRm04CompInFrame, rm04Comp]
+    have hB1 : uhlenbeckBTensorInFrame (gInv)
+          (solutionRm04CompInFrame (I := I) S.base.rm04 (fun a x => e a)) (t : ℝ) x a b d c =
         ∑ J : Fin 4 → Fin 3,
           (∏ p : Fin 4, P (J p) (slots4 a b c d p)) *
             Bt (fun i j : Fin 3 => S.ricciAt (t : ℝ) x (vec2 (I := I) (f i) (f j)))
               (J 0) (J 1) (J 3) (J 2) := by
       calc
-        uhlenbeckBTensorInFrame (solutionInverseMetricComponents S basisAt)
-            (solutionRm04CompInFrame (I := I) S.base.rm04 (fun a x => basisAt x a)) (t : ℝ) x a b d c
-            = uhlenbeckBTensorInFrame (solutionInverseMetricComponents S basisAt)
+        uhlenbeckBTensorInFrame (gInv)
+            (solutionRm04CompInFrame (I := I) S.base.rm04 (fun a x => e a)) (t : ℝ) x a b d c
+            = uhlenbeckBTensorInFrame (gInv)
               (solutionRm04CompInFrame (I := I) S.base.rm04 (fun a _ => e a)) (t : ℝ) x a b d c := hA1
         _ = ∑ I0 : Fin 4 → Fin 3,
                 (∏ p : Fin 4, P (I0 p) (slots4 a b d c p)) *
@@ -1609,23 +2104,23 @@ theorem solutionRm04CompInFrame_fixed_frame_evolution
     have hσ13_1 : σ13 1 = 3 := by decide
     have hσ13_2 : σ13 2 = 1 := by decide
     have hσ13_3 : σ13 3 = 2 := by decide
-    have hT2c := uhlenbeckBTensorInFrame_fixedFrame_pullback (I := I) (M := M) S (t : ℝ) (hdim x) e f P
-      (solutionInverseMetricComponents S basisAt) hP horth hginv a c b d
-    have hA2 : uhlenbeckBTensorInFrame (solutionInverseMetricComponents S basisAt)
-          (solutionRm04CompInFrame (I := I) S.base.rm04 (fun a x => basisAt x a)) (t : ℝ) x a c b d =
-        uhlenbeckBTensorInFrame (solutionInverseMetricComponents S basisAt)
+    have hT2c := uhlenbeckBTensorInFrame_fixedFrame_pullback (I := I) (M := M) S (t : ℝ) (hdim) e f P
+      (gInv) hP horth hginv a c b d
+    have hA2 : uhlenbeckBTensorInFrame (gInv)
+          (solutionRm04CompInFrame (I := I) S.base.rm04 (fun a x => e a)) (t : ℝ) x a c b d =
+        uhlenbeckBTensorInFrame (gInv)
           (solutionRm04CompInFrame (I := I) S.base.rm04 (fun a _ => e a)) (t : ℝ) x a c b d := by
-      simp [uhlenbeckBTensorInFrame, solutionRm04CompInFrame, rm04Comp, e]
-    have hB2 : uhlenbeckBTensorInFrame (solutionInverseMetricComponents S basisAt)
-          (solutionRm04CompInFrame (I := I) S.base.rm04 (fun a x => basisAt x a)) (t : ℝ) x a c b d =
+      simp [uhlenbeckBTensorInFrame, solutionRm04CompInFrame, rm04Comp]
+    have hB2 : uhlenbeckBTensorInFrame (gInv)
+          (solutionRm04CompInFrame (I := I) S.base.rm04 (fun a x => e a)) (t : ℝ) x a c b d =
         ∑ J : Fin 4 → Fin 3,
           (∏ p : Fin 4, P (J p) (slots4 a b c d p)) *
             Bt (fun i j : Fin 3 => S.ricciAt (t : ℝ) x (vec2 (I := I) (f i) (f j)))
               (J 0) (J 2) (J 1) (J 3) := by
       calc
-        uhlenbeckBTensorInFrame (solutionInverseMetricComponents S basisAt)
-            (solutionRm04CompInFrame (I := I) S.base.rm04 (fun a x => basisAt x a)) (t : ℝ) x a c b d
-            = uhlenbeckBTensorInFrame (solutionInverseMetricComponents S basisAt)
+        uhlenbeckBTensorInFrame (gInv)
+            (solutionRm04CompInFrame (I := I) S.base.rm04 (fun a x => e a)) (t : ℝ) x a c b d
+            = uhlenbeckBTensorInFrame (gInv)
               (solutionRm04CompInFrame (I := I) S.base.rm04 (fun a _ => e a)) (t : ℝ) x a c b d := hA2
         _ = ∑ I0 : Fin 4 → Fin 3,
                 (∏ p : Fin 4, P (I0 p) (slots4 a c b d p)) *
@@ -1647,23 +2142,23 @@ theorem solutionRm04CompInFrame_fixed_frame_evolution
               simp only [Fin.prod_univ_four, slots4, Fin.isValue, Fin.reduceEq, reduceIte]
               rw [hσ12_0, hσ12_1, hσ12_2, hσ12_3]
               ring
-    have hT2d := uhlenbeckBTensorInFrame_fixedFrame_pullback (I := I) (M := M) S (t : ℝ) (hdim x) e f P
-      (solutionInverseMetricComponents S basisAt) hP horth hginv a d b c
-    have hA3 : uhlenbeckBTensorInFrame (solutionInverseMetricComponents S basisAt)
-          (solutionRm04CompInFrame (I := I) S.base.rm04 (fun a x => basisAt x a)) (t : ℝ) x a d b c =
-        uhlenbeckBTensorInFrame (solutionInverseMetricComponents S basisAt)
+    have hT2d := uhlenbeckBTensorInFrame_fixedFrame_pullback (I := I) (M := M) S (t : ℝ) (hdim) e f P
+      (gInv) hP horth hginv a d b c
+    have hA3 : uhlenbeckBTensorInFrame (gInv)
+          (solutionRm04CompInFrame (I := I) S.base.rm04 (fun a x => e a)) (t : ℝ) x a d b c =
+        uhlenbeckBTensorInFrame (gInv)
           (solutionRm04CompInFrame (I := I) S.base.rm04 (fun a _ => e a)) (t : ℝ) x a d b c := by
-      simp [uhlenbeckBTensorInFrame, solutionRm04CompInFrame, rm04Comp, e]
-    have hB3 : uhlenbeckBTensorInFrame (solutionInverseMetricComponents S basisAt)
-          (solutionRm04CompInFrame (I := I) S.base.rm04 (fun a x => basisAt x a)) (t : ℝ) x a d b c =
+      simp [uhlenbeckBTensorInFrame, solutionRm04CompInFrame, rm04Comp]
+    have hB3 : uhlenbeckBTensorInFrame (gInv)
+          (solutionRm04CompInFrame (I := I) S.base.rm04 (fun a x => e a)) (t : ℝ) x a d b c =
         ∑ J : Fin 4 → Fin 3,
           (∏ p : Fin 4, P (J p) (slots4 a b c d p)) *
             Bt (fun i j : Fin 3 => S.ricciAt (t : ℝ) x (vec2 (I := I) (f i) (f j)))
               (J 0) (J 3) (J 1) (J 2) := by
       calc
-        uhlenbeckBTensorInFrame (solutionInverseMetricComponents S basisAt)
-            (solutionRm04CompInFrame (I := I) S.base.rm04 (fun a x => basisAt x a)) (t : ℝ) x a d b c
-            = uhlenbeckBTensorInFrame (solutionInverseMetricComponents S basisAt)
+        uhlenbeckBTensorInFrame (gInv)
+            (solutionRm04CompInFrame (I := I) S.base.rm04 (fun a x => e a)) (t : ℝ) x a d b c
+            = uhlenbeckBTensorInFrame (gInv)
               (solutionRm04CompInFrame (I := I) S.base.rm04 (fun a _ => e a)) (t : ℝ) x a d b c := hA3
         _ = ∑ I0 : Fin 4 → Fin 3,
                 (∏ p : Fin 4, P (I0 p) (slots4 a d b c p)) *
@@ -1687,22 +2182,22 @@ theorem solutionRm04CompInFrame_fixed_frame_evolution
               ring
     have hRHS : metricTraceFirstTwo0SAt (I := I) (S.base.metric (t : ℝ)) (nablaKRm04Field (I := I) S (t : ℝ) 2 x)
           (vec4 (I := I) (e a) (e b) (e c) (e d)) -
-        2 * (uhlenbeckBTensorInFrame (solutionInverseMetricComponents S basisAt)
-              (solutionRm04CompInFrame (I := I) S.base.rm04 (fun a x => basisAt x a))
+        2 * (uhlenbeckBTensorInFrame (gInv)
+              (solutionRm04CompInFrame (I := I) S.base.rm04 (fun a x => e a))
               (t : ℝ) x a b c d -
-            uhlenbeckBTensorInFrame (solutionInverseMetricComponents S basisAt)
-              (solutionRm04CompInFrame (I := I) S.base.rm04 (fun a x => basisAt x a))
+            uhlenbeckBTensorInFrame (gInv)
+              (solutionRm04CompInFrame (I := I) S.base.rm04 (fun a x => e a))
               (t : ℝ) x a b d c +
-            uhlenbeckBTensorInFrame (solutionInverseMetricComponents S basisAt)
-              (solutionRm04CompInFrame (I := I) S.base.rm04 (fun a x => basisAt x a))
+            uhlenbeckBTensorInFrame (gInv)
+              (solutionRm04CompInFrame (I := I) S.base.rm04 (fun a x => e a))
               (t : ℝ) x a c b d -
-            uhlenbeckBTensorInFrame (solutionInverseMetricComponents S basisAt)
-              (solutionRm04CompInFrame (I := I) S.base.rm04 (fun a x => basisAt x a))
+            uhlenbeckBTensorInFrame (gInv)
+              (solutionRm04CompInFrame (I := I) S.base.rm04 (fun a x => e a))
               (t : ℝ) x a d b c) -
         riemann04RicciDriftInFrame
-          (solutionRicciOneUpInFrame (I := I) S (solutionInverseMetricComponents S basisAt)
-            (fun a x => basisAt x a))
-          (solutionRm04CompInFrame (I := I) S.base.rm04 (fun a x => basisAt x a))
+          (solutionRicciOneUpInFrame (I := I) S (gInv)
+            (fun a x => e a))
+          (solutionRm04CompInFrame (I := I) S.base.rm04 (fun a x => e a))
           (t : ℝ) x a b c d
         = (∑ I0 : Fin 4 → Fin 3,
             (∏ p : Fin 4, P (I0 p) (slots4 a b c d p)) *
@@ -1731,22 +2226,22 @@ theorem solutionRm04CompInFrame_fixed_frame_evolution
       rw [hlap, hB0, hB1, hB2, hB3, hdrift]
     have hEq : metricTraceFirstTwo0SAt (I := I) (S.base.metric (t : ℝ)) (nablaKRm04Field (I := I) S (t : ℝ) 2 x)
           (vec4 (I := I) (e a) (e b) (e c) (e d)) -
-        2 * (uhlenbeckBTensorInFrame (solutionInverseMetricComponents S basisAt)
-              (solutionRm04CompInFrame (I := I) S.base.rm04 (fun a x => basisAt x a))
+        2 * (uhlenbeckBTensorInFrame (gInv)
+              (solutionRm04CompInFrame (I := I) S.base.rm04 (fun a x => e a))
               (t : ℝ) x a b c d -
-            uhlenbeckBTensorInFrame (solutionInverseMetricComponents S basisAt)
-              (solutionRm04CompInFrame (I := I) S.base.rm04 (fun a x => basisAt x a))
+            uhlenbeckBTensorInFrame (gInv)
+              (solutionRm04CompInFrame (I := I) S.base.rm04 (fun a x => e a))
               (t : ℝ) x a b d c +
-            uhlenbeckBTensorInFrame (solutionInverseMetricComponents S basisAt)
-              (solutionRm04CompInFrame (I := I) S.base.rm04 (fun a x => basisAt x a))
+            uhlenbeckBTensorInFrame (gInv)
+              (solutionRm04CompInFrame (I := I) S.base.rm04 (fun a x => e a))
               (t : ℝ) x a c b d -
-            uhlenbeckBTensorInFrame (solutionInverseMetricComponents S basisAt)
-              (solutionRm04CompInFrame (I := I) S.base.rm04 (fun a x => basisAt x a))
+            uhlenbeckBTensorInFrame (gInv)
+              (solutionRm04CompInFrame (I := I) S.base.rm04 (fun a x => e a))
               (t : ℝ) x a d b c) -
         riemann04RicciDriftInFrame
-          (solutionRicciOneUpInFrame (I := I) S (solutionInverseMetricComponents S basisAt)
-            (fun a x => basisAt x a))
-          (solutionRm04CompInFrame (I := I) S.base.rm04 (fun a x => basisAt x a))
+          (solutionRicciOneUpInFrame (I := I) S (gInv)
+            (fun a x => e a))
+          (solutionRm04CompInFrame (I := I) S.base.rm04 (fun a x => e a))
           (t : ℝ) x a b c d
         = ∑ I0 : Fin 4 → Fin 3, (∏ p : Fin 4, P (I0 p) (slots4 a b c d p)) *
             (tensor0SComponent (I := I)
@@ -1791,7 +2286,79 @@ theorem solutionRm04CompInFrame_fixed_frame_evolution
                 (I0 0) (I0 1) (I0 2) (I0 3)))) D.carrier (t : ℝ) := by
       rw [hfun]
       exact hmain
-    simpa [hEq, e, solutionRm04CompInFrame, rm04Comp] using hdev
+    simpa [hEq, solutionRm04CompInFrame, rm04Comp] using hdev
   exact hfin
+omit [NeZero (Module.finrank ℝ E)] [SigmaCompactSpace M] in
+theorem _root_.DifferentialGeometry.PDE.RicciFlow.riemann_component_evolution_fixed_frame
+    {D : RealTimeInterval}
+    (S : SolutionOn (I := I) (M := M) D) (hS : IsSolutionOn (I := I) S)
+    (t : D.RegularTime) (x : M)
+    (hdim : Module.finrank Real (TangentSpace I x) = 3)
+    (e : Module.Basis (Fin 3) Real (TangentSpace I x))
+    (gInv : Fin 3 → Fin 3 → ℝ)
+    (hginv : ∀ i j : Fin 3,
+      (∑ k : Fin 3, gInv i k * (S.base.metric (t : Real)).inner x (e k) (e j)) =
+        if i = j then 1 else 0)
+    (a b c d : Fin 3) :
+    @HasDerivWithinAt ℝ _ ℝ _ _ _
+      (IsModuleTopology.toContinuousSMul ℝ ℝ)
+      (fun s : Real => S.base.rm04 s x (vec4 (I := I) (e a) (e b) (e c) (e d)))
+      (metricTraceFirstTwo0SAt (I := I) (S.base.metric (t : Real))
+          (nablaKRm04Field (I := I) S (t : Real) 2 x)
+          (vec4 (I := I) (e a) (e b) (e c) (e d)) -
+        2 * (uhlenbeckBTensorInFrame (fun _ _ i j => gInv i j)
+              (solutionRm04CompInFrame (I := I) S.base.rm04 (fun a _ => e a))
+              (t : Real) x a b c d -
+            uhlenbeckBTensorInFrame (fun _ _ i j => gInv i j)
+              (solutionRm04CompInFrame (I := I) S.base.rm04 (fun a _ => e a))
+              (t : Real) x a b d c +
+            uhlenbeckBTensorInFrame (fun _ _ i j => gInv i j)
+              (solutionRm04CompInFrame (I := I) S.base.rm04 (fun a _ => e a))
+              (t : Real) x a c b d -
+            uhlenbeckBTensorInFrame (fun _ _ i j => gInv i j)
+              (solutionRm04CompInFrame (I := I) S.base.rm04 (fun a _ => e a))
+              (t : Real) x a d b c) -
+        riemann04RicciDriftInFrame
+          (solutionRicciOneUpInFrame (I := I) S (fun _ _ i j => gInv i j)
+            (fun a _ => e a))
+          (solutionRm04CompInFrame (I := I) S.base.rm04 (fun a _ => e a))
+          (t : Real) x a b c d)
+      D.carrier (t : Real) := by
+  exact riemann_component_evolution_fixed_frame_matrixCompPointwise (I := I) (M := M)
+    S hS t x hdim e (fun _ _ i j => gInv i j) hginv a b c d
+
+omit [NeZero (Module.finrank ℝ E)] [SigmaCompactSpace M] in
+theorem solutionRm04CompInFrame_fixed_frame_evolution
+    (T : ℝ) (hT : 0 < T)
+    (S : SolutionOn (I := I) (M := M) (RealTimeInterval.closed 0 T hT.le))
+    (hS : IsSolutionOn (I := I) S)
+    (hdim : ∀ x : M, Module.finrank Real (TangentSpace I x) = 3)
+    (basisAt : ∀ x : M, Module.Basis (Fin 3) Real (TangentSpace I x)) :
+    Riemann04BTensorWithRicciDriftEvolutionInFrameOn
+      (D := RealTimeInterval.closed 0 T hT.le)
+      (solutionRm04CompInFrame (I := I) S.base.rm04 (fun a x => basisAt x a))
+      (fun t x a b c d =>
+        metricTraceFirstTwo0SAt (I := I) (S.base.metric t) (nablaKRm04Field (I := I) S t 2 x)
+          (vec4 (I := I) (basisAt x a) (basisAt x b) (basisAt x c) (basisAt x d)))
+      (uhlenbeckBTensorInFrame (solutionInverseMetricComponents S basisAt)
+        (solutionRm04CompInFrame (I := I) S.base.rm04 (fun a x => basisAt x a)))
+      (solutionRicciOneUpInFrame (I := I) S (solutionInverseMetricComponents S basisAt)
+        (fun a x => basisAt x a)) := by
+  intro t x a b c d
+  let gInv : MatrixComp M (Fin 3) := solutionInverseMetricComponents S basisAt
+  have hginv : ∀ i j : Fin 3,
+      (∑ k : Fin 3, gInv (t : Real) x i k *
+        (S.base.metric (t : Real)).inner x (basisAt x k) (basisAt x j)) =
+        if i = j then 1 else 0 := by
+    intro i j
+    have h := solutionInverseMetricComponents_mul_metric
+      (I := I) (M := M) S basisAt (t : Real) x i j
+    simpa [gInv, metricCompInFrame, kd] using h
+  have h := riemann_component_evolution_fixed_frame_matrixCompPointwise
+    (I := I) (M := M) S hS t x (hdim x) (basisAt x) gInv hginv a b c d
+  simpa [gInv, solutionRm04CompInFrame, rm04Comp, uhlenbeckBTensorInFrame,
+    riemann04RicciDriftInFrame, solutionRicciOneUpInFrame, ricciOneUpCompInFrame,
+    ricciCompInFrame] using h
+
 
 end DifferentialGeometry.RicciFlow

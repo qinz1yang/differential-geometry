@@ -1,6 +1,7 @@
 import DifferentialGeometry.Geometry.Curvature.Naturality.Pullback.Cross
 import DifferentialGeometry.Geometry.Metric.Convergence.CovariantDerivative.Pullback
 import DifferentialGeometry.Analysis.Calculus.Smoothness.AnisotropicJoint
+import DifferentialGeometry.Geometry.Connection.TensorNabla.Naturality.Pullback
 
 open DifferentialGeometry.Geometry.Curvature
 open DifferentialGeometry.Geometry.Connection
@@ -58,166 +59,18 @@ theorem metricCovDeriv_pullbackCross
           (Diffeomorph.pullbackMetricCross (I := I) (J := J) gRef Phi) a x slots =
         metricCovDeriv (I := J) h gRef a (Phi x)
           (fun q : Fin (a + 2) => mfderiv I J (Phi : M → N) x (slots q)) := by
-  classical
-  intro a
-  induction a with
-  | zero =>
-      intro x slots
-      change
-        Tensor0SBundle.metricTensorField (I := I) (M := M)
-            (Diffeomorph.pullbackMetricCross (I := I) (J := J) h Phi) x slots =
-          Tensor0SBundle.metricTensorField (I := J) (M := N) h (Phi x)
-            (fun q : Fin (0 + 2) => mfderiv I J (Phi : M → N) x (slots q))
+  intro a x slots
+  rw [metricCovDeriv_eq_covDerivOfField (I := I) (M := M)
+        (Diffeomorph.pullbackMetricCross (I := I) (J := J) h Phi)
+        (Diffeomorph.pullbackMetricCross (I := I) (J := J) gRef Phi) a,
+      metricCovDeriv_eq_covDerivOfField (I := J) h gRef a]
+  exact DifferentialGeometry.Geometry.Connection.covDerivOfField_pullbackMetricCross
+    gRef Phi (Tensor0SBundle.metricTensorField
+      (Diffeomorph.pullbackMetricCross (I := I) (J := J) h Phi))
+    (Tensor0SBundle.metricTensorField h)
+    (fun x v => by
       rw [Tensor0SBundle.metricTensorField_apply, Tensor0SBundle.metricTensorField_apply,
-        Diffeomorph.pullbackMetricCross_inner]
-  | succ a ih =>
-      intro x slots
-      obtain ⟨X, hX⟩ :=
-        ContMDiffSection.exists_eq_at (I := I) (F := E) (V := TangentSpace I)
-          (n := (⊤ : ℕ∞)) x (slots 0)
-      let V : Fin (a + 2) →
-          ContMDiffSection I E (∞ : WithTop ℕ∞) (TangentSpace I : M → Type _) :=
-        fun q =>
-          (ContMDiffSection.exists_eq_at (I := I) (F := E) (V := TangentSpace I)
-            (n := (⊤ : ℕ∞)) x (slots q.succ)).choose
-      have hV : ∀ q : Fin (a + 2), V q x = slots q.succ := by
-        intro q
-        exact
-          (ContMDiffSection.exists_eq_at (I := I) (F := E) (V := TangentSpace I)
-            (n := (⊤ : ℕ∞)) x (slots q.succ)).choose_spec
-      have hsmooth :
-          metricCovDeriv (I := I)
-              (Diffeomorph.pullbackMetricCross (I := I) (J := J) h Phi)
-              (Diffeomorph.pullbackMetricCross (I := I) (J := J) gRef Phi) (a + 1) x
-              (Fin.cons (X x) (fun q : Fin (a + 2) => V q x)) =
-            metricCovDeriv (I := J) h gRef (a + 1) (Phi x)
-              (Fin.cons
-                ((pushFwdSectionCross (I := I) (J := J) Phi X) (Phi x))
-                (fun q : Fin (a + 2) =>
-                  (pushFwdSectionCross (I := I) (J := J) Phi (V q)) (Phi x))) := by
-        let hPb : SmoothRiemannianMetric I M :=
-          Diffeomorph.pullbackMetricCross (I := I) (J := J) h Phi
-        let refPb : SmoothRiemannianMetric I M :=
-          Diffeomorph.pullbackMetricCross (I := I) (J := J) gRef Phi
-        have hleft :=
-          metricCovDeriv_succ_eval_smooth_slots' (I := I) hPb refPb a X V x
-        have hright :=
-          metricCovDeriv_succ_eval_smooth_slots' (I := J) h gRef a
-            (pushFwdSectionCross (I := I) (J := J) Phi X)
-            (fun q : Fin (a + 2) =>
-              pushFwdSectionCross (I := I) (J := J) Phi (V q)) (Phi x)
-        rw [hleft, hright]
-        have hderiv :
-            mvfderiv (I := I)
-                (fun y : M => metricCovDeriv (I := I) hPb refPb a y
-                  (fun q : Fin (a + 2) => V q y)) x (X x) =
-              mvfderiv (I := J)
-                (fun z : N => metricCovDeriv (I := J) h gRef a z
-                  (fun q : Fin (a + 2) =>
-                    pushFwdSectionCross (I := I) (J := J) Phi (V q) z)) (Phi x)
-                ((pushFwdSectionCross (I := I) (J := J) Phi X) (Phi x)) := by
-          have hscalar :
-              (fun y : M => metricCovDeriv (I := I) hPb refPb a y
-                (fun q : Fin (a + 2) => V q y)) =
-                fun y : M => metricCovDeriv (I := J) h gRef a (Phi y)
-                  (fun q : Fin (a + 2) =>
-                    pushFwdSectionCross (I := I) (J := J) Phi (V q) (Phi y)) := by
-            funext y
-            simpa [hPb, refPb, pushFwdSectionCross_apply_at_image] using
-              ih y (fun q : Fin (a + 2) => V q y)
-          have hf : MDifferentiableAt J 𝓘(Real, Real)
-              (fun z : N => metricCovDeriv (I := J) h gRef a z
-                (fun q : Fin (a + 2) =>
-                  pushFwdSectionCross (I := I) (J := J) Phi (V q) z))
-              (Phi x) :=
-            (Tensor0SBundle.tensor0SField_eval_smooth_slots_contMDiffAt
-              (I := J) (metricCovDeriv (I := J) h gRef a)
-              (fun q : Fin (a + 2) =>
-                pushFwdSectionCross (I := I) (J := J) Phi (V q))
-              (Phi x)).mdifferentiableAt (by simp)
-          rw [hscalar]
-          simpa [pushFwdSectionCross_apply_at_image] using
-            mvfderiv_comp_diffeomorphCross (I := I) (J := J)
-              (f := fun z : N => metricCovDeriv (I := J) h gRef a z
-                (fun q : Fin (a + 2) =>
-                  pushFwdSectionCross (I := I) (J := J) Phi (V q) z))
-              Phi x (X x) hf
-        have hsum :
-            (∑ p : Fin (a + 2),
-              metricCovDeriv (I := I) hPb refPb a x
-                (Function.update (fun q : Fin (a + 2) => V q x) p
-                  (((leviCivitaConnectionOfMetric (I := I) refPb)
-                      (fun y : M => V p y) x) (X x)))) =
-              ∑ p : Fin (a + 2),
-                metricCovDeriv (I := J) h gRef a (Phi x)
-                  (Function.update
-                    (fun q : Fin (a + 2) =>
-                      pushFwdSectionCross (I := I) (J := J) Phi (V q) (Phi x)) p
-                    (((leviCivitaConnectionOfMetric (I := J) gRef)
-                        (fun z : N =>
-                          pushFwdSectionCross (I := I) (J := J) Phi (V p) z)
-                        (Phi x))
-                      (pushFwdSectionCross (I := I) (J := J) Phi X (Phi x)))) := by
-          apply Finset.sum_congr rfl
-          intro p _
-          let covL : TangentSpace I x :=
-            ((leviCivitaConnectionOfMetric (I := I) refPb)
-              (fun y : M => V p y) x) (X x)
-          let covR : TangentSpace J (Phi x) :=
-            ((leviCivitaConnectionOfMetric (I := J) gRef)
-              (fun z : N => pushFwdSectionCross (I := I) (J := J) Phi (V p) z) (Phi x))
-              (pushFwdSectionCross (I := I) (J := J) Phi X (Phi x))
-          have hcov : mfderiv I J (Phi : M → N) x covL = covR := by
-            have hcov' := metricCov_pullbackCross (I := I) (J := J) gRef Phi (V p) x (X x)
-            simpa [covL, covR, refPb, metricCov, pushFwdSectionCross_apply_at_image] using hcov'
-          have hslots : (fun q : Fin (a + 2) =>
-              mfderiv I J (Phi : M → N) x
-                (Function.update (fun q : Fin (a + 2) => V q x) p covL q)) =
-              Function.update
-                (fun q : Fin (a + 2) =>
-                  pushFwdSectionCross (I := I) (J := J) Phi (V q) (Phi x))
-                p covR := by
-            funext q
-            by_cases hqp : q = p
-            · subst q
-              simpa [Function.update] using hcov
-            · rw [Function.update_of_ne hqp, Function.update_of_ne hqp]
-              simp [pushFwdSectionCross_apply_at_image]
-          have hih := ih x (Function.update (fun q : Fin (a + 2) => V q x) p covL)
-          calc
-            metricCovDeriv (I := I) hPb refPb a x
-                (Function.update (fun q : Fin (a + 2) => V q x) p covL) =
-              metricCovDeriv (I := J) h gRef a (Phi x)
-                (fun q : Fin (a + 2) =>
-                  mfderiv I J (Phi : M → N) x
-                    (Function.update (fun q : Fin (a + 2) => V q x) p covL q)) := by
-                simpa [hPb, refPb, covL] using hih
-            _ =
-              metricCovDeriv (I := J) h gRef a (Phi x)
-                (Function.update
-                  (fun q : Fin (a + 2) =>
-                    pushFwdSectionCross (I := I) (J := J) Phi (V q) (Phi x))
-                  p covR) := by
-                congr 1
-        rw [hderiv, hsum]
-      have hslots :
-          slots = Fin.cons (slots 0) (fun q : Fin (a + 2) => slots q.succ) := by
-        funext q
-        refine Fin.cases ?_ (fun p => ?_) q
-        · rw [Fin.cons_zero]
-        · rw [Fin.cons_succ]
-      have hpushSlots :
-          (fun q : Fin ((a + 1) + 2) =>
-              mfderiv I J (Phi : M → N) x (slots q)) =
-            Fin.cons (mfderiv I J (Phi : M → N) x (slots 0))
-              (fun q : Fin (a + 2) =>
-                mfderiv I J (Phi : M → N) x (slots q.succ)) := by
-        funext q
-        refine Fin.cases ?_ (fun p => ?_) q
-        · rw [Fin.cons_zero]
-        · rw [Fin.cons_succ]
-      rw [hpushSlots, hslots]
-      simpa [hX, hV, pushFwdSectionCross_apply_at_image] using hsmooth
+        Diffeomorph.pullbackMetricCross_inner]) a x slots
 
 omit [NeZero (Module.finrank ℝ E)] [NeZero (Module.finrank ℝ F)] in
 theorem metricDiffCovDerivAt_pullbackCross

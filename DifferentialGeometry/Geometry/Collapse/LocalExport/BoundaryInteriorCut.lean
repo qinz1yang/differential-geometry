@@ -30,9 +30,8 @@ theorem exists_interior_completion_cut {a : ℝ} (ha : 0 < a) :
       (∀ x ∈ O, ĝ.inner x = (pieceInteriorMetric W g ⊤).inner x) ∧
       ∀ (x : W.pieceInterior ⊤) (v : TangentSpace (𝓡 3) x),
         (pieceInteriorMetric W g ⊤).inner x v v ≤ ĝ.inner x v v := by
-  obtain ⟨ĝ, O, hcomplete, hO, hKO, heq, hle⟩ :=
-    exists_riemannianMetricComplete_eqOn_of_isCompact (pieceInteriorMetric W g ⊤)
-      (isCompact_le_distanceToBoundary W g ha)
+  obtain ⟨ĝ, hcomplete, -, ⟨O, hO, hKO, heq⟩, hle, -⟩ :=
+    DifferentialGeometry.Geometry.Boundary.exists_complete_metric_eqOn_ge_distanceToBoundary W g ha
   exact ⟨ĝ, O, hcomplete, hO, hKO, heq, hle⟩
 
 def regionCut (a : ℝ) : TopologicalSpace.Opens W.Carrier :=
@@ -129,6 +128,7 @@ theorem scaledSplittingRank_cut_eq {a : ℝ} (ha : 0 ≤ a)
     rw [inducedMetricSpace_dist g, inducedMetricSpace_dist ĝ, h]
   · rw [hballN, hballW, hball]
 
+omit [ConnectedSpace W.Carrier] in
 private theorem completion_cut_metric_transfer_BDRY1
     [ConnectedSpace (W.pieceInterior ⊤)]
     (g₁ : SmoothRiemannianMetric W.model W.Carrier)
@@ -207,8 +207,9 @@ theorem exists_interior_completion_four_ranks (ρ : W.Carrier → ℝ) (hρ : �
             (fun x => ρ x) (fun x => hρ x) β q =
           @scaledSplittingRank.{u, v} W.Carrier (inducedMetricSpace g) ρ hρ β q.val := by
   have := Seifert.connectedSpace_pieceInterior_top W
-  obtain ⟨ĝ, O, hcomplete, -, hKO, heqO, -⟩ :=
-    exists_interior_completion_cut W g (by norm_num : (0 : ℝ) < 4)
+  obtain ⟨ĝ, hcomplete, -, ⟨O, -, hKO, heqO⟩, -, -⟩ :=
+    DifferentialGeometry.Geometry.Boundary.exists_complete_metric_eqOn_ge_distanceToBoundary W g
+      (a := 4) (by norm_num : (0 : ℝ) < 4)
   have heq : ∀ x : W.pieceInterior ⊤, ENNReal.ofReal 4 ≤ distanceToBoundary W g x →
       ĝ.inner x = (pieceInteriorMetric W g ⊤).inner x := fun x hx => heqO x (hKO hx)
   refine ⟨ĝ, heq, ?_, fun q hq => scaledSplittingRank_cut_eq W g ĝ (by norm_num) heq ρ hρ β

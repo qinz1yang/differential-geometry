@@ -33,7 +33,7 @@ theorem mono {r : ℝ} (hr : 0 < r) (hrR : r ≤ R) : IsolatingRadius f x r wher
   continuousOn := h.continuousOn.mono (closedBall_subset_closedBall hrR)
   zero_iff y hy := h.zero_iff y (closedBall_subset_closedBall hrR hy)
 
-theorem congr (hfg : EqOn f g (closedBall x R)) : IsolatingRadius g x R where
+protected theorem congr (hfg : EqOn f g (closedBall x R)) : IsolatingRadius g x R where
   pos := h.pos
   continuousOn := h.continuousOn.congr hfg.symm
   zero_iff y hy := by rw [← hfg hy]; exact h.zero_iff y hy

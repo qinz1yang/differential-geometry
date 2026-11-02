@@ -1,4 +1,5 @@
 import DifferentialGeometry.Geometry.Flow.RicciFlow.Preservation.ScalarLowerBound
+import DifferentialGeometry.Analysis.Calculus.BarrierBlowup
 
 open DifferentialGeometry.RicciFlow
 open DifferentialGeometry.Geometry.Curvature
@@ -106,19 +107,44 @@ theorem le_scalarBlowupTime_of_lower_barrier_bound
     (hbounded : ScalarBoundedAboveOnSlab (M := M) scalar
       (scalarBlowupTime n c0)) :
     omega <= scalarBlowupTime n c0 := by
-  by_contra hnot
-  have hlt_omega : scalarBlowupTime n c0 < omega := lt_of_not_ge hnot
-  rcases hbounded with ⟨B, hB⟩
-  obtain ⟨T, hT_pos, hT_blow, hbar_gt⟩ :=
-    exists_lt_scalarLowerBarrier_before_blowup (n := n) (c0 := c0) hn hc0 B
   let x : M := Classical.choice (inferInstance : Nonempty M)
-  have hbar_le_scalar :
-      scalarLowerBarrier n c0 T <= scalar T x :=
-    hlower T hT_pos (lt_trans hT_blow hlt_omega) hT_blow x
-  have hT_mem : T ∈ Set.Icc 0 (scalarBlowupTime n c0) :=
-    ⟨le_of_lt hT_pos, le_of_lt hT_blow⟩
-  have hscalar_le : scalar T x <= B := hB T hT_mem x
-  exact not_lt_of_ge (le_trans hbar_le_scalar hscalar_le) hbar_gt
+  rcases hbounded with ⟨B, hB⟩
+  have hT : 0 < scalarBlowupTime n c0 := scalarBlowupTime_pos hn hc0
+  have hpole :
+      Filter.Tendsto (scalarLowerBarrier n c0)
+        (nhdsWithin (scalarBlowupTime n c0) (Set.Iio (scalarBlowupTime n c0))) Filter.atTop := by
+    have hden :
+        Filter.Tendsto (fun t : Real => 1 - (2 / n) * c0 * t)
+          (nhdsWithin (scalarBlowupTime n c0) (Set.Iio (scalarBlowupTime n c0)))
+          (nhdsWithin (0 : Real) (Set.Ioi (0 : Real))) := by
+      rw [tendsto_nhdsWithin_iff]
+      constructor
+      · have hcont : Continuous (fun t : Real => 1 - (2 / n) * c0 * t) := by
+          continuity
+        have hlim := hcont.tendsto (scalarBlowupTime n c0)
+        have hzero : 1 - (2 / n) * c0 * scalarBlowupTime n c0 = 0 := by
+          unfold scalarBlowupTime
+          field_simp [ne_of_gt hn, ne_of_gt hc0]
+          ring
+        simpa [hzero] using hlim.mono_left nhdsWithin_le_nhds
+      · filter_upwards [self_mem_nhdsWithin] with t ht
+        exact scalarLowerBarrier_denominator_pos_of_lt_blowup hn hc0 ht
+    have hinv :
+        Filter.Tendsto (fun t : Real => (1 - (2 / n) * c0 * t)⁻¹)
+          (nhdsWithin (scalarBlowupTime n c0) (Set.Iio (scalarBlowupTime n c0))) Filter.atTop :=
+      hden.inv_tendsto_nhdsGT_zero
+    have hmul :
+        Filter.Tendsto (fun t : Real => c0 * (1 - (2 / n) * c0 * t)⁻¹)
+          (nhdsWithin (scalarBlowupTime n c0) (Set.Iio (scalarBlowupTime n c0))) Filter.atTop :=
+      Filter.Tendsto.const_mul_atTop hc0 hinv
+    unfold scalarLowerBarrier
+    simpa [div_eq_mul_inv] using hmul
+  exact DifferentialGeometry.Analysis.le_blowupTime_of_lower_barrier_bound
+    (s := fun t => scalar t x) (b := scalarLowerBarrier n c0)
+    hT
+    (fun t ht0 htω htT => hlower t ht0 htω htT x)
+    hpole
+    ⟨B, fun t ht => hB t ht x⟩
 
 namespace InitialScalarMinimum
 
@@ -147,15 +173,12 @@ theorem of_continuousOn
     (DifferentialGeometry.Analysis.Parabolic.spacetimeSlab (M := M) T) := by
     unfold DifferentialGeometry.Analysis.Parabolic.spacetimeSlab
     exact isCompact_Icc.prod isCompact_univ
-  have himage :
-      IsCompact
-        ((fun p : Real × M => scalar p.1 p.2) ''
-          DifferentialGeometry.Analysis.Parabolic.spacetimeSlab (M := M) T) :=
-    hcompact.image_of_continuousOn hcont
-  rcases himage.bddAbove with ⟨B, hB⟩
+  obtain ⟨B, hB⟩ := hcompact.exists_bound_of_continuousOn hcont
   refine ⟨B, ?_⟩
   intro t ht x
-  exact hB ⟨(t, x), ⟨ht, trivial⟩, rfl⟩
+  have h := hB (t, x) ⟨ht, trivial⟩
+  rw [Real.norm_eq_abs] at h
+  exact (le_abs_self _).trans h
 
 end ScalarBoundedAboveOnSlab
 

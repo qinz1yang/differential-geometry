@@ -137,52 +137,6 @@ private lemma tensorRepr_chart_pulled_contDiffAt_two
     WithTop.coe_le_coe.mpr (le_top : (2 : ℕ∞) ≤ ⊤)
   exact h.of_le h2_le
 
-omit [NeZero (Module.finrank ℝ E)] [CompactSpace M] [BoundarylessManifold I M] [T2Space M]
-    [SigmaCompactSpace M] in
-private lemma iteratedFDeriv_two_chartComponentRaw_symm_eq_compCMM
-    (g : SmoothRiemannianMetric I M) (r s : ℕ)
-    (S : SmoothCcTensor g r s) (α : M)
-    (Idx : Fin r → Fin (Module.finrank ℝ E))
-    (Jdx : Fin s → Fin (Module.finrank ℝ E))
-    {b : M} (hb_chart : b ∈ (chartAt H α).source) :
-    iteratedFDeriv ℝ 2
-      (tensorChartComponentRaw (I := I) (M := M) g r s S α Idx Jdx ∘
-        (extChartAt I α).symm)
-      (extChartAt I α b) =
-    (tensorChartComponentProjection (E := E) r s Idx Jdx).compContinuousMultilinearMap
-      (iteratedFDeriv ℝ 2
-        (tensorRSChartESectionRepr (I := I) r s α
-            (fun y : M => S.toSection y) ∘ (extChartAt I α).symm)
-        (extChartAt I α b)) := by
-  classical
-  rw [chartComponentRaw_symm_eq_proj_comp_repr_symm
-    (I := I) (M := M) g r s S α Idx Jdx]
-  have hcd := tensorRepr_chart_pulled_contDiffAt_two (I := I) (M := M) g r s S α hb_chart
-  exact (tensorChartComponentProjection (E := E) r s Idx Jdx).iteratedFDeriv_comp_left
-    (n := 2) hcd (le_refl _)
-
-omit [NeZero (Module.finrank ℝ E)] [CompactSpace M] [BoundarylessManifold I M] [T2Space M]
-    [SigmaCompactSpace M] in
-private lemma norm_iteratedFDeriv_two_chartComponentRaw_symm_le
-    (g : SmoothRiemannianMetric I M) (r s : ℕ)
-    (S : SmoothCcTensor g r s) (α : M)
-    (Idx : Fin r → Fin (Module.finrank ℝ E))
-    (Jdx : Fin s → Fin (Module.finrank ℝ E))
-    {b : M} (hb_chart : b ∈ (chartAt H α).source) :
-    ‖iteratedFDeriv ℝ 2
-      (tensorChartComponentRaw (I := I) (M := M) g r s S α Idx Jdx ∘
-        (extChartAt I α).symm)
-      (extChartAt I α b)‖ ≤
-    ‖tensorChartComponentProjection (E := E) r s Idx Jdx‖ *
-      ‖iteratedFDeriv ℝ 2
-        (tensorRSChartESectionRepr (I := I) r s α
-            (fun y : M => S.toSection y) ∘ (extChartAt I α).symm)
-        (extChartAt I α b)‖ := by
-  classical
-  rw [iteratedFDeriv_two_chartComponentRaw_symm_eq_compCMM
-    (I := I) (M := M) g r s S α Idx Jdx hb_chart]
-  exact ContinuousLinearMap.norm_compContinuousMultilinearMap_le _ _
-
 private noncomputable def projectionNormMax (r s : ℕ) : ℝ :=
   ∑ p : (Fin r → Fin (Module.finrank ℝ E)) ×
             (Fin s → Fin (Module.finrank ℝ E)),
@@ -228,13 +182,28 @@ private lemma norm_sq_iteratedFDeriv_two_chartComponentRaw_symm_le
             (fun y : M => S.toSection y) ∘ (extChartAt I α).symm)
         (extChartAt I α b)‖ ^ 2 := by
   classical
-  have h_norm_le := norm_iteratedFDeriv_two_chartComponentRaw_symm_le
-    (I := I) (M := M) g r s S α Idx Jdx hb_chart
-  have h_bound := h_norm_le.trans
+  have hcd := tensorRepr_chart_pulled_contDiffAt_two (I := I) (M := M) g r s S α hb_chart
+  have hcomp := (tensorChartComponentProjection (E := E) r s Idx Jdx).norm_iteratedFDeriv_comp_left
+    (f := tensorRSChartESectionRepr (I := I) r s α
+      (fun y : M => S.toSection y) ∘ (extChartAt I α).symm)
+    (x := extChartAt I α b) (n := 2) hcd (le_refl 2)
+  have hchart := chartComponentRaw_symm_eq_proj_comp_repr_symm
+    (I := I) (M := M) g r s S α Idx Jdx
+  have hcomp' : ‖iteratedFDeriv ℝ 2
+      (tensorChartComponentRaw (I := I) (M := M) g r s S α Idx Jdx ∘
+        (extChartAt I α).symm) (extChartAt I α b)‖ ≤
+      ‖tensorChartComponentProjection (E := E) r s Idx Jdx‖ *
+        ‖iteratedFDeriv ℝ 2
+          (tensorRSChartESectionRepr (I := I) r s α
+              (fun y : M => S.toSection y) ∘ (extChartAt I α).symm)
+          (extChartAt I α b)‖ := by
+    rw [hchart]
+    simpa only [Function.comp_assoc] using hcomp
+  have hbound := hcomp'.trans
     (mul_le_mul_of_nonneg_right
       (projection_norm_le_projectionNormMax (E := E) r s Idx Jdx)
       (norm_nonneg _))
-  exact (pow_le_pow_left₀ (norm_nonneg _) h_bound 2).trans_eq (mul_pow _ _ _)
+  exact (pow_le_pow_left₀ (norm_nonneg _) hbound 2).trans_eq (mul_pow _ _ _)
 
 omit [CompactSpace M] [SigmaCompactSpace M] in
 theorem iteratedFDeriv_two_rawTensorConnLap_chartComponentRaw_norm_sq_le_rawRepr

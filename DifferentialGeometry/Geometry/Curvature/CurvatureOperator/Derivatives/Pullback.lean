@@ -1,6 +1,7 @@
 import DifferentialGeometry.Geometry.Curvature.CurvatureOperator.Derivatives.Covariant
 import DifferentialGeometry.Geometry.Metric.Convergence.Naturality.PullbackCross
 import DifferentialGeometry.Geometry.Metric.Tensor.Pullback
+import DifferentialGeometry.Geometry.Curvature.Naturality.Pullback.CurvatureDerivative
 
 set_option autoImplicit false
 
@@ -35,21 +36,8 @@ private theorem curvCovDeriv_pullbackMetricCross_apply
       curvCovDeriv (I := I) (M := M) (Diffeomorph.pullbackMetricCross g Phi) m x v =
         curvCovDeriv (I := J) (M := N) g m (Phi x)
           (fun i => mfderiv I J (Phi : M → N) x (v i)) := by
-  intro m
-  induction m with
-  | zero =>
-      intro x v
-      exact metricRm04_cross (I := I) (J := J) g Phi x v
-  | succ m ih =>
-      intro x v
-      rw [curvCovDeriv_succ (I := I) (M := M) (Diffeomorph.pullbackMetricCross g Phi) m,
-        curvCovDeriv_succ (I := J) (M := N) g m,
-        curvStep_eq_covStep (I := I) (M := M)
-          (Diffeomorph.pullbackMetricCross g Phi) m,
-        curvStep_eq_covStep (I := J) (M := N) g m]
-      exact DifferentialGeometry.Geometry.Tensor.cov_step_pullback_metric g Phi
-        (curvCovDeriv (I := I) (M := M) (Diffeomorph.pullbackMetricCross g Phi) m)
-        (curvCovDeriv (I := J) (M := N) g m) ih x v
+  intro m x v
+  exact DifferentialGeometry.Geometry.Curvature.curvCovDeriv_pullbackMetric g Phi m x v
 
 omit [T2Space N] in
 private theorem normSq0S_pullbackMetricCross_eval

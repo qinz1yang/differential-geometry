@@ -1,5 +1,6 @@
 import DifferentialGeometry.Topology.Manifold.RegularLevel.BoundarySublevel
 import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition.Pieces
+import DifferentialGeometry.Topology.Manifold.RegularLevel.SublevelPieces
 
 set_option autoImplicit false
 
@@ -15,10 +16,8 @@ universe u
 namespace DifferentialGeometry.Topology.ThreeManifold.GraphManifold
 
 theorem locallyConnectedSpace_euclideanHalfSpace_three :
-    LocallyConnectedSpace (EuclideanHalfSpace 3) := by
-  have : LocallyPathConnectedSpace (range (𝓡∂ 3)) :=
-    (𝓡∂ 3).convex_range.locallyPathConnectedSpace
-  exact (𝓡∂ 3).isClosedEmbedding.isEmbedding.toHomeomorph.locallyConnectedSpace
+    LocallyConnectedSpace (EuclideanHalfSpace 3) :=
+  DifferentialGeometry.Topology.Manifold.locallyConnectedSpace_euclideanHalfSpace_three
 
 section Sublevel
 
@@ -28,17 +27,8 @@ theorem exists_boundary_sliceChart_carrier (x : W.Carrier) (hb : W.model.IsBound
     {U : Set W.Carrier} (hU : IsOpen U) (hxU : x ∈ U) :
     ∃ Φ : PartialDiffeomorph W.model ((𝓡∂ 3).prod 𝓘(ℝ, Fin 0 → ℝ)) W.Carrier
         (EuclideanHalfSpace 3 × (Fin 0 → ℝ)) ∞,
-      x ∈ Φ.source ∧ Φ.source ⊆ U ∧ ((Φ x).1.1 0 = 0 ↔ W.model.IsBoundaryPoint x) := by
-  cases W with
-  | mk k M =>
-  cases k with
-  | closed =>
-    exfalso
-    change (𝓡 3).IsBoundaryPoint x at hb
-    exact ((𝓡 3).isInteriorPoint_iff_not_isBoundaryPoint x).mp
-      BoundarylessManifold.isInteriorPoint hb
-  | withBoundary =>
-    exact exists_sliceChart_restrict (m := 2) x hU hxU
+      x ∈ Φ.source ∧ Φ.source ⊆ U ∧ ((Φ x).1.1 0 = 0 ↔ W.model.IsBoundaryPoint x) :=
+  DifferentialGeometry.Topology.Manifold.exists_boundary_sliceChart_regularSublevel W x hb hU hxU
 
 variable (f : W.Carrier → ℝ) (c : ℝ)
 
@@ -49,46 +39,8 @@ theorem carrierSublevel_sliceCharts (hf : ContMDiff W.model 𝓘(ℝ, ℝ) ∞ f
         (EuclideanHalfSpace 3 × (Fin 0 → ℝ)) ∞ × ℝ,
       0 ≤ p.2 ∧ x ∈ p.1.source ∧
       (∀ y ∈ p.1.source, f y ≤ c ↔ ((p.1 y).2 = 0 ∧ p.2 ≤ (p.1 y).1.1 0)) ∧
-      ((p.1 x).1.1 0 = p.2 ↔ (W.model.IsBoundaryPoint x ∨ f x = c)) := by
-  intro x hx
-  have hdim : Module.finrank ℝ (EuclideanSpace ℝ (Fin 3)) =
-      2 + 1 + Module.finrank ℝ (Fin 0 → ℝ) := by
-    simp
-  have hΨ : ContMDiff W.model 𝓘(ℝ, Fin 0 → ℝ) ∞ (fun _ : W.Carrier => (0 : Fin 0 → ℝ)) :=
-    contMDiff_const
-  have hB : ContMDiff W.model 𝓘(ℝ, ℝ) ∞ (fun y => c - f y) :=
-    (contDiff_const.sub contDiff_id).contMDiff.comp hf
-  have hiff : ∀ y, ((0 : Fin 0 → ℝ) = 0 ∧ 0 ≤ c - f y) ↔ f y ≤ c := fun y => by
-    simp [sub_nonneg]
-  by_cases hxr : f x = c
-  · have hne : mfderiv W.model 𝓘(ℝ, ℝ) (fun y => c - f y) x ≠ 0 := by
-      intro h0
-      apply hreg x hxr
-      have h := DifferentialGeometry.Manifold.mfderiv_const_sub_real
-        ((hf x).mdifferentiableAt (by simp)) c
-      have h' : -(show EuclideanSpace ℝ (Fin 3) →L[ℝ] ℝ from
-          mfderiv W.model 𝓘(ℝ, ℝ) f x) = 0 := h.symm.trans h0
-      exact neg_eq_zero.mp h'
-    have hxint : W.model.IsInteriorPoint x := hint x hxr
-    obtain ⟨Φ, hxΦ, hΦ1, hΦ⟩ := exists_sliceChart_of_zero (d := 2) hdim hΨ hB hxint
-      (by rw [hxr, sub_self])
-      (DifferentialGeometry.Topology.Manifold.surjective_mfderiv_zero_prod
-        ((hB x).mdifferentiableAt (by simp)) hne)
-    exact ⟨(Φ, 1), zero_le_one, hxΦ, fun y hy => (hiff y).symm.trans (hΦ y hy),
-      iff_of_true hΦ1 (Or.inr hxr)⟩
-  · have hlt : f x < c := lt_of_le_of_ne hx hxr
-    by_cases hb : W.model.IsBoundaryPoint x
-    · obtain ⟨Φ, hxΦ, hsub, hbd⟩ := exists_boundary_sliceChart_carrier W x hb
-        (isOpen_lt hf.continuous continuous_const) hlt
-      refine ⟨(Φ, 0), le_rfl, hxΦ, fun y hy => ?_, ?_⟩
-      · exact iff_of_true (le_of_lt (hsub hy)) ⟨Subsingleton.elim _ _, (Φ y).1.2⟩
-      · exact hbd.trans (or_iff_left hxr).symm
-    · have hint' : W.model.IsInteriorPoint x :=
-        (W.model.isInteriorPoint_iff_not_isBoundaryPoint x).mpr hb
-      obtain ⟨Φ, hxΦ, hΦpos, hΦ⟩ := exists_sliceChart_of_pos (d := 2) hdim hΨ hB hint'
-        (sub_pos.mpr hlt) (fun _ => ⟨0, Subsingleton.elim (α := Fin 0 → ℝ) _ _⟩)
-      exact ⟨(Φ, 0), le_rfl, hxΦ, fun y hy => (hiff y).symm.trans (hΦ y hy),
-        iff_of_false (hΦpos x hxΦ).ne' (fun h => h.elim hb hxr)⟩
+      ((p.1 x).1.1 0 = p.2 ↔ (W.model.IsBoundaryPoint x ∨ f x = c)) :=
+  DifferentialGeometry.Topology.Manifold.regularSublevel_sliceCharts W f c hf hreg hint
 
 variable (hf : ContMDiff W.model 𝓘(ℝ, ℝ) ∞ f)
   (hreg : ∀ x, f x = c → mfderiv W.model 𝓘(ℝ, ℝ) f x ≠ 0)
@@ -103,36 +55,34 @@ def carrierSublevelChartedSpace :
 theorem carrierSublevel_isManifold :
     letI := carrierSublevelChartedSpace W f c hf hreg hint
     IsManifold (𝓡∂ 3) ∞ {x : W.Carrier // f x ≤ c} :=
-  slice_isManifold (d := 2) _ _ (carrierSublevel_sliceCharts W f c hf hreg hint)
+  DifferentialGeometry.Topology.Manifold.regularSublevel_isManifold W f c hf hreg hint
 
 theorem carrierSublevel_contMDiff_val :
     letI := carrierSublevelChartedSpace W f c hf hreg hint
     ContMDiff (𝓡∂ 3) W.model ∞ (Subtype.val : {x : W.Carrier // f x ≤ c} → W.Carrier) :=
-  slice_contMDiff_val (d := 2) _ _ (carrierSublevel_sliceCharts W f c hf hreg hint)
+  DifferentialGeometry.Topology.Manifold.regularSublevel_contMDiff_val W f c hf hreg hint
 
 theorem carrierSublevel_mfderiv_val_bijective (x : {x : W.Carrier // f x ≤ c}) :
     letI := carrierSublevelChartedSpace W f c hf hreg hint
     Bijective (mfderiv (𝓡∂ 3) W.model
       (Subtype.val : {x : W.Carrier // f x ≤ c} → W.Carrier) x) :=
-  slice_mfderiv_val_bijective (d := 2) _ _ (carrierSublevel_sliceCharts W f c hf hreg hint)
-    (by simp) x
+  DifferentialGeometry.Topology.Manifold.regularSublevel_mfderiv_val_bijective W f c hf hreg hint x
 
 variable {W f c} in
 theorem carrierSublevel_isBoundaryPoint_iff {x : {x : W.Carrier // f x ≤ c}} :
     letI := carrierSublevelChartedSpace W f c hf hreg hint
     (𝓡∂ 3).IsBoundaryPoint x ↔ (W.model.IsBoundaryPoint x.1 ∨ f x.1 = c) :=
-  slice_isBoundaryPoint_iff (d := 2) (carrierSublevel_sliceCharts W f c hf hreg hint)
+  DifferentialGeometry.Topology.Manifold.regularSublevel_isBoundaryPoint_iff
+    (W := W) (f := f) (c := c) hf hreg hint
 
 theorem compactSpace_carrierSublevel (hfc : Continuous f) :
     CompactSpace {x : W.Carrier // f x ≤ c} :=
-  isCompact_iff_compactSpace.mp (isClosed_le hfc continuous_const).isCompact
+  DifferentialGeometry.Topology.Manifold.compactSpace_regularSublevel W f c hfc
 
 include hf hreg hint in
 theorem locallyConnectedSpace_carrierSublevel :
-    LocallyConnectedSpace {x : W.Carrier // f x ≤ c} := by
-  let _ := carrierSublevelChartedSpace W f c hf hreg hint
-  have := locallyConnectedSpace_euclideanHalfSpace_three
-  exact ChartedSpace.locallyConnectedSpace (EuclideanHalfSpace 3) _
+    LocallyConnectedSpace {x : W.Carrier // f x ≤ c} :=
+  DifferentialGeometry.Topology.Manifold.locallyConnectedSpace_regularSublevel W f c hf hreg hint
 
 include hf hreg hint in
 def carrierSublevelComponent (i : ConnectedComponents {x : W.Carrier // f x ≤ c}) :
@@ -144,7 +94,8 @@ def carrierSublevelComponent (i : ConnectedComponents {x : W.Carrier // f x ≤ 
 theorem coe_carrierSublevelComponent (i : ConnectedComponents {x : W.Carrier // f x ≤ c}) :
     (carrierSublevelComponent W f c hf hreg hint i : Set {x : W.Carrier // f x ≤ c}) =
       ConnectedComponents.mk ⁻¹' {i} :=
-  rfl
+  DifferentialGeometry.Topology.Manifold.coe_regularSublevelComponent
+    (W := W) (f := f) (c := c) (hf := hf) (hreg := hreg) (hint := hint) i
 
 include hf hreg hint in
 def carrierSublevelPiece (i : ConnectedComponents {x : W.Carrier // f x ≤ c}) :
@@ -187,13 +138,9 @@ def carrierSublevelPiece (i : ConnectedComponents {x : W.Carrier // f x ≤ c}) 
 
 theorem range_carrierSublevelPiece (i : ConnectedComponents {x : W.Carrier // f x ≤ c}) :
     range (carrierSublevelPiece W f c hf hreg hint i).map =
-      Subtype.val '' (ConnectedComponents.mk ⁻¹' {i}) := by
-  ext x
-  constructor
-  · rintro ⟨q, rfl⟩
-    exact ⟨q.1, q.2, rfl⟩
-  · rintro ⟨y, hy, rfl⟩
-    exact ⟨⟨y, hy⟩, rfl⟩
+      Subtype.val '' (ConnectedComponents.mk ⁻¹' {i}) :=
+  DifferentialGeometry.Topology.Manifold.range_regularSublevelPiece
+    (W := W) (f := f) (c := c) (hf := hf) (hreg := hreg) (hint := hint) i
 
 variable {W f c hf hreg hint} in
 theorem carrierSublevelPiece_isBoundaryPoint_iff
@@ -201,11 +148,9 @@ theorem carrierSublevelPiece_isBoundaryPoint_iff
     {q : (carrierSublevelPiece W f c hf hreg hint i).Piece} :
     (𝓡∂ 3).IsBoundaryPoint q ↔
       (W.model.IsBoundaryPoint ((carrierSublevelPiece W f c hf hreg hint i).map q) ∨
-        f ((carrierSublevelPiece W f c hf hreg hint i).map q) = c) := by
-  let _ := carrierSublevelChartedSpace W f c hf hreg hint
-  exact (ModelWithCorners.isBoundaryPoint_iff_isBoundaryPoint_val
-    (u := carrierSublevelComponent W f c hf hreg hint i) (x := q)).trans
-    (carrierSublevel_isBoundaryPoint_iff hf hreg hint (x := q.1))
+        f ((carrierSublevelPiece W f c hf hreg hint i).map q) = c) :=
+  DifferentialGeometry.Topology.Manifold.regularSublevelPiece_isBoundaryPoint_iff
+    (W := W) (f := f) (c := c) (hf := hf) (hreg := hreg) (hint := hint) (i := i) (q := q)
 
 end Sublevel
 
@@ -217,25 +162,7 @@ theorem exists_pieces_of_regular_sublevel (W : CompactCarrier.{u}) (f : W.Carrie
       (⋃ k, range (P k).map) = {x | f x ≤ c} ∧
       Pairwise (fun k k' => Disjoint (range (P k).map) (range (P k').map)) ∧
       ∀ k q, (𝓡∂ 3).IsBoundaryPoint q ↔
-        (W.model.IsBoundaryPoint ((P k).map q) ∨ f ((P k).map q) = c) := by
-  have := locallyConnectedSpace_carrierSublevel W f c hf hreg hint
-  have := compactSpace_carrierSublevel W f c hf.continuous
-  let e := Finite.equivFin (ConnectedComponents {x : W.Carrier // f x ≤ c})
-  refine ⟨Nat.card (ConnectedComponents {x : W.Carrier // f x ≤ c}),
-    fun k => carrierSublevelPiece W f c hf hreg hint (e.symm k), ?_, ?_, ?_⟩
-  · ext x
-    simp only [mem_iUnion, range_carrierSublevelPiece, mem_ofPred_eq]
-    constructor
-    · rintro ⟨k, y, -, rfl⟩
-      exact y.2
-    · intro hx
-      refine ⟨e (ConnectedComponents.mk ⟨x, hx⟩), ⟨x, hx⟩, ?_, rfl⟩
-      simp
-  · intro k k' hkk'
-    rw [range_carrierSublevelPiece, range_carrierSublevelPiece]
-    refine (Set.disjoint_image_iff Subtype.val_injective).mpr (Disjoint.preimage _ ?_)
-    exact disjoint_singleton.mpr (fun h => hkk' (e.symm.injective h))
-  · intro k q
-    exact carrierSublevelPiece_isBoundaryPoint_iff (i := e.symm k) (q := q)
+        (W.model.IsBoundaryPoint ((P k).map q) ∨ f ((P k).map q) = c) :=
+  DifferentialGeometry.Topology.Manifold.exists_pieces_of_regular_sublevel W f c hf hreg hint
 
 end DifferentialGeometry.Topology.ThreeManifold.GraphManifold

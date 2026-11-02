@@ -364,7 +364,7 @@ def IsIrreducibleCarrier (W : CompactCarrier.{u}) : Prop :=
       SphereBoundsBallIn W e
 
 theorem isIrreducibleCarrier_carrier_iff (P : ConnectedClosedOrientedManifold.{u} 3) :
-    IsIrreducibleCarrier (NoCuts.carrier P) ↔ IsIrreducible P :=
+    IsIrreducibleCarrier (NoCuts.carrier P) ↔ ThreeManifold.IsIrreducible P :=
   ⟨fun h e he => h e he fun _ _ => BoundarylessManifold.isInteriorPoint,
     fun h e he _ => h e he⟩
 

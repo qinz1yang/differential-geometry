@@ -51,6 +51,18 @@ def christoffelVariationCovDerivCoordAt
       DifferentialGeometry.Geometry.Curvature.christoffelCoordAt (I := I) cov x₀ dir j a *
         gammaDt t x₀ i a k)
 
+omit [CompleteSpace E] [SigmaCompactSpace M] [T2Space M] in
+private theorem christoffelVariationCovDerivCoordAt_eq_general
+    (cov : CovariantDerivative I E (TangentSpace I : M -> Type _))
+    (gammaDt :
+      Real -> M -> CoordinateIdx (𝕜 := Real) E -> CoordinateIdx (𝕜 := Real) E ->
+        CoordinateIdx (𝕜 := Real) E -> Real)
+    (t : Real) (x₀ : M)
+    (dir k i j : CoordinateIdx (𝕜 := Real) E) :
+    christoffelVariationCovDerivCoordAt cov gammaDt t x₀ dir k i j =
+      DifferentialGeometry.Geometry.Connection.christoffelVariationCovDerivCoordAt
+        cov (gammaDt t) x₀ dir k i j := rfl
+
 omit [SigmaCompactSpace M] [T2Space M] in
 private theorem christoffelCoordAt_symm_of_isSolutionOn
     {D : DifferentialGeometry.Geometry.Curvature.RealTimeInterval}

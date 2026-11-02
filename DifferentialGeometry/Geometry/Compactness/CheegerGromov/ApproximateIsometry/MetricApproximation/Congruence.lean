@@ -26,7 +26,7 @@ variable {M : Type u} [TopologicalSpace M] [ChartedSpace H M] [T2Space M] [IsMan
 variable {N : Type u} [TopologicalSpace N] [ChartedSpace H N] [T2Space N] [IsManifold I ∞ N]
   [SigmaCompactSpace N]
 
-noncomputable def MapMetricApproximationOn.congr {K : Set M} {ε : Real} {p : Nat} {F F' : M → N}
+protected noncomputable def MapMetricApproximationOn.congr {K : Set M} {ε : Real} {p : Nat} {F F' : M → N}
     {g : SmoothRiemannianMetric I M} {h : SmoothRiemannianMetric I N}
     (hdata : MapMetricApproximationOn (I := I) K ε p F g h)
     (hev : ∀ x ∈ K, F' =ᶠ[nhds x] F) :
@@ -48,7 +48,7 @@ noncomputable def MapMetricApproximationOn.congrEq {K : Set M} {ε : ℝ} {p : �
     MapMetricApproximationOn (I := I) K ε p F' g h :=
   D.congr (fun _ _ => Filter.EventuallyEq.of_eq hEq)
 
-noncomputable def MapMetricApproximationBoundsOn.congr {K : Set M} {c0 cov : ℝ} {p : ℕ} {F F' : M → N}
+protected noncomputable def MapMetricApproximationBoundsOn.congr {K : Set M} {c0 cov : ℝ} {p : ℕ} {F F' : M → N}
     {g : SmoothRiemannianMetric I M} {h : SmoothRiemannianMetric I N}
     (D : MapMetricApproximationBoundsOn (I := I) K c0 cov p F g h)
     (hev : ∀ x ∈ K, F' =ᶠ[nhds x] F) :

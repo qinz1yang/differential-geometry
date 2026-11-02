@@ -3,6 +3,7 @@ import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.CanonicalNeighborho
 import DifferentialGeometry.Topology.Covering.FiniteFundamentalGroup
 import DifferentialGeometry.Topology.FundamentalGroup.Sphere
 import DifferentialGeometry.Geometry.Neck.FiniteHornGeometry
+import DifferentialGeometry.Geometry.Curvature.SphericalCover
 
 set_option autoImplicit false
 noncomputable section
@@ -36,39 +37,17 @@ theorem round_cover_with_fundamental_degree (h : SmoothRiemannianMetric I3 Z) (z
       funext i
       fin_cases i <;> simp [vec4]
     rw [metricRm04StandardAt_apply,hv,hcc,sq]
-  obtain ⟨p,hp,hs,hcover,hmetric⟩ :=
-    exists_round_sphere_cover_of_constant_positive_sectional_curvature
-      (I := I3) (M := Z) (n := 3) (by norm_num) inferInstance inferInstance
-      inferInstance (by simp [ThreeSpace]) h (1/6) (by norm_num) hsec
-  have hsc : SimplyConnectedSpace RoundSphereThree :=
-    inferInstanceAs (SimplyConnectedSpace DifferentialGeometry.Topology.SphereThree)
-  let : SimplyConnectedSpace RoundSphereThree := hsc
-  let : Finite (FundamentalGroup Z z₀) :=
-    DifferentialGeometry.Topology.finite_fundamentalGroup_of_compact_simplyConnected_cover
-      p hcover hs z₀
-  let : LocallyPathConnectedSpace Z := ChartedSpace.locallyPathConnectedSpace ThreeSpace Z
-  let : PathConnectedSpace Z := PathConnectedSpace.of_locallyPathConnectedSpace
-  refine ⟨inferInstance,Nat.card_pos, p,hp,hs,hcover,?_,?_⟩
-  · apply SmoothRiemannianMetric.ext_inner
+  obtain ⟨p, hp, hsurj, hcover, hpull, hcard, hfinite, hpos, -⟩ :=
+    exists_round_sphere_cover_and_volume_eq_of_constant_positive_sectional_curvature
+      (n := 3) (M := Z) (by norm_num) h (by norm_num : (0 : ℝ) < 1/6) hsec z₀
+  have heq : roundSphereMetric 3 (1/6) (by norm_num) = roundSphereThreeMetric := by
+    apply SmoothRiemannianMetric.ext_inner
     intro z v w
-    rw [localPullMetric_inner]
-    have hm := hmetric z v w
-    simp only [scaleMetric_inner] at hm
-    change _ = 6 * (roundMetric (E := EuclideanSpace ℝ (Fin 4)) (n := 3)).inner z v w
-    linarith
-  · intro z
-    let : Finite (p ⁻¹' {z}) :=
-      Riemannian.Topology.UniversalCover.isCoveringMap_fibre_finite_of_compact hcover z
-    obtain ⟨x,hx⟩ := hs z
-    have hcard : (p ⁻¹' {z}).ncard = Nat.card (FundamentalGroup Z z) :=
-      Nat.card_congr (Riemannian.Topology.UniversalCover.fibreEquivFundamentalGroup
-        hcover z (⟨x,hx⟩ : p ⁻¹' {z}))
-    have he := Nat.card_congr
-      (FundamentalGroup.fundamentalGroupMulEquivOfPathConnected z z₀).toEquiv
-    have hfin : (p ⁻¹' {z}).Finite := Set.toFinite _
-    have hf := hfin.cast_ncard_eq.symm
-    rw [hcard, he] at hf
-    exact hf
+    rw [roundSphereMetric, roundSphereThreeMetric, scaleMetric_inner, scaleMetric_inner]
+    norm_num
+  have hpull' : localPullMetric h p hp = roundSphereThreeMetric := by
+    simpa only [heq] using hpull
+  exact ⟨hfinite, hpos, p, hp, hsurj, hcover, hpull', hcard⟩
 
 theorem round_volume_lower_div_fundamental_degree
     (h : SmoothRiemannianMetric I3 Z) (z₀ : Z)
@@ -79,26 +58,37 @@ theorem round_volume_lower_div_fundamental_degree
     ENNReal.ofReal ((8 * Real.sqrt 6 * Real.pi) /
       (Nat.card (FundamentalGroup Z z₀) : ℝ)) ≤
       riemannianVolumeMeasure I3 Z h univ := by
-  obtain ⟨hfinite,hpos,p,hp,_hs,_hcover,hpull,hcard⟩ :=
-    round_cover_with_fundamental_degree h z₀ hcc
-  refine ⟨hfinite,hpos,?_⟩
-  let k := Nat.card (FundamentalGroup Z z₀)
-  have hk : (0 : ℝ) < k := by exact_mod_cast hpos
-  let : MeasurableSpace RoundSphereThree := borel RoundSphereThree
-  let : BorelSpace RoundSphereThree := ⟨rfl⟩
-  let : MeasurableSpace Z := borel Z
-  let : BorelSpace Z := ⟨rfl⟩
-  have hm := riemannianVolumeMeasure_map_eq_natCast_smul_of_localPullMetric
-    roundSphereThreeMetric h hp hpull k hcard
-  have htotal := congrArg (fun μ : Measure Z => μ univ) hm
-  rw [Measure.map_apply hp.contMDiff.continuous.measurable MeasurableSet.univ,
-    preimage_univ, Measure.smul_apply, smul_eq_mul] at htotal
-  have hbound :=
-    ofReal_eight_sqrt_six_mul_pi_le_riemannianVolumeMeasure_roundSphereThree_univ
-  rw [htotal] at hbound
-  rw [ENNReal.ofReal_div_of_pos hk]
-  have hcast : ENNReal.ofReal (k : ℝ) = (k : ENNReal) := by simp
+  have hsec : ∀ z (v w : TangentSpace I3 z),
+      metricRm04StandardAt (I := I3) (M := Z) h z v w w v =
+        (1/6 : ℝ) * (h.inner z v v * h.inner z w w - h.inner z v w * h.inner z v w) := by
+    intro z v w
+    have hv : vec4 v w w v = (fun i : Fin 4 => ![v,w,w,v] i) := by
+      funext i
+      fin_cases i <;> simp [vec4]
+    rw [metricRm04StandardAt_apply,hv,hcc,sq]
+  obtain ⟨p, hp, hsurj, hcover, hpull, hcard, hfinite, hpos, hvol⟩ :=
+    exists_round_sphere_cover_and_volume_eq_of_constant_positive_sectional_curvature
+      (n := 3) (M := Z) (by norm_num) h (by norm_num : (0 : ℝ) < 1/6) hsec z₀
+  have heq : roundSphereMetric 3 (1/6) (by norm_num) = roundSphereThreeMetric := by
+    apply SmoothRiemannianMetric.ext_inner
+    intro z v w
+    rw [roundSphereMetric, roundSphereThreeMetric, scaleMetric_inner, scaleMetric_inner]
+    norm_num
+  refine ⟨hfinite, hpos, ?_⟩
+  have hk : (0 : ℝ) < Nat.card (FundamentalGroup Z z₀) := by exact_mod_cast hpos
+  have hk0 : (Nat.card (FundamentalGroup Z z₀) : ℝ≥0∞) ≠ 0 := by
+    exact_mod_cast (Nat.ne_of_gt hpos)
+  have hktop : (Nat.card (FundamentalGroup Z z₀) : ℝ≥0∞) ≠ ⊤ := ENNReal.natCast_ne_top _
+  have hvol' : riemannianVolumeMeasure I3 Z h Set.univ =
+      riemannianVolumeMeasure I3 RoundSphereThree roundSphereThreeMetric Set.univ /
+        Nat.card (FundamentalGroup Z z₀) := by
+    simpa only [heq] using hvol
+  have hbound := ofReal_eight_sqrt_six_mul_pi_le_riemannianVolumeMeasure_roundSphereThree_univ
+  rw [hvol', ENNReal.ofReal_div_of_pos hk]
+  have hcast : ENNReal.ofReal (Nat.card (FundamentalGroup Z z₀) : ℝ) =
+      (Nat.card (FundamentalGroup Z z₀) : ℝ≥0∞) := by simp
   rw [hcast]
-  exact (ENNReal.div_le_iff' (by exact_mod_cast Nat.ne_of_gt hpos) (by simp)).mpr hbound
+  rw [ENNReal.div_le_iff' hk0 hktop, ENNReal.mul_div_cancel hk0 hktop]
+  exact hbound
 
 end DifferentialGeometry.RicciFlow.Surgery

@@ -5,11 +5,15 @@ import DifferentialGeometry.Geometry.Flow.RicciFlow.Extinction.CurveShortening.L
 import DifferentialGeometry.Topology.Compactness.TimeInterval
 import DifferentialGeometry.Topology.Manifold.AddCircle
 import DifferentialGeometry.Topology.VectorBundle.ZeroSection
+import DifferentialGeometry.Geometry.LoopSpace.LoopFamilyExtension
 
 noncomputable section
 open Bundle Manifold Set Filter
 open scoped Manifold ContDiff Topology
 open DifferentialGeometry.Geometry.Curvature
+
+open private isOpen_setOf_tangentBundle_snd_ne_zero from
+  DifferentialGeometry.Geometry.LoopSpace.LoopFamilyExtension
 
 namespace DifferentialGeometry.RicciFlow.Extinction.CurveShortening
 
@@ -19,9 +23,14 @@ variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
     {M : Type*} [TopologicalSpace M] [ChartedSpace H M] [IsManifold I ∞ M]
 
 omit [FiniteDimensional ℝ E] [CompleteSpace E] in
+private theorem isOpen_tangentBundle_snd_ne_zero :
+    IsOpen {v : TangentBundle I M | v.2 ≠ 0} :=
+  isOpen_setOf_tangentBundle_snd_ne_zero (I := I) (M := M)
+
+omit [FiniteDimensional ℝ E] [CompleteSpace E] in
 theorem isOpen_setOf_tangentBundle_snd_ne_zero :
     IsOpen {v : TangentBundle I M | v.2 ≠ 0} := by
-  exact DifferentialGeometry.Topology.VectorBundle.isOpen_setOf_ne_zero
+  exact isOpen_tangentBundle_snd_ne_zero (I := I) (M := M)
 
 omit [FiniteDimensional ℝ E] [CompleteSpace E] in
 theorem curveShorteningImmersedPersistence :

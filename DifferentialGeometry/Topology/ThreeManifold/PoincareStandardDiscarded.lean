@@ -58,7 +58,7 @@ private theorem sphereDiffeo_one :
   ext x
   simp [DifferentialGeometry.Geometry.sphereDiffeo_coe]
 
-def trivial : SphericalSpaceFormGroup where
+protected def trivial : SphericalSpaceFormGroup where
   group := ⊥
   finite := inferInstance
   positive := fun γ => by
@@ -68,7 +68,7 @@ def trivial : SphericalSpaceFormGroup where
     exact Diffeomorph.preservesOrientation_refl _
   free := fun γ _ _ => Subsingleton.elim γ 1
 
-theorem subsingleton_trivial : Subsingleton ↥(trivial.group) := by
+theorem subsingleton_trivial : Subsingleton ↥(SphericalSpaceFormGroup.trivial.group) := by
   change Subsingleton ↥(⊥ : Subgroup (EuclideanSpace ℝ (Fin 4) ≃ₗᵢ[ℝ] EuclideanSpace ℝ (Fin 4)))
   infer_instance
 

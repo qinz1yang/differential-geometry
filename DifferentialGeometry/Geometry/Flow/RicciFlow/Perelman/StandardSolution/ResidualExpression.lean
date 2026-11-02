@@ -18,7 +18,7 @@ def CurvatureExpression.gamma (k : ℕ) : CurvatureExpression (4 + (k + 1)) :=
     (.smul (-1) (sumFin (4 + k) (fun q => binaryContraction (k + 1) 1 k (sigmaRic2 k q)))))
     (sumFin (4 + k) (fun q => binaryContraction (k + 1) 1 k (sigmaRic3 k q)))
 
-def CurvatureExpression.comm (k : ℕ) : CurvatureExpression (4 + (k + 1)) :=
+protected def CurvatureExpression.comm (k : ℕ) : CurvatureExpression (4 + (k + 1)) :=
   .smul (-1) (.add (.add
     (sumFin (4 + k) (fun q => binaryContraction (k + 1) 1 k (sigmaDiffA k q)))
     (sumFin (4 + k) (fun q => binaryContraction (k + 1) 0 (k + 1) (sigmaDiffB k q))))
@@ -26,9 +26,9 @@ def CurvatureExpression.comm (k : ℕ) : CurvatureExpression (4 + (k + 1)) :=
       if hq : q.val = 0 then binaryContraction (k + 1) (k + 1) 0 (sigmaCurv0 k)
       else binaryContraction (k + 1) (k + 1) 0 (sigmaCurvPos k q hq))))
 
-def CurvatureExpression.residual : (k : ℕ) → CurvatureExpression (4 + k)
+protected def CurvatureExpression.residual : (k : ℕ) → CurvatureExpression (4 + k)
   | 0 => baseResidual
-  | k + 1 => .add (.add (residual k).spatialDerivative (.smul (-1) (comm k)))
+  | k + 1 => .add (.add (CurvatureExpression.residual k).spatialDerivative (.smul (-1) (CurvatureExpression.comm k)))
       (.smul (-1) (gamma k))
 
 variable {E H M : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimensional ℝ E]
@@ -60,8 +60,8 @@ theorem CurvatureExpression.eval_gamma {D : RealTimeInterval}
 
 theorem CurvatureExpression.eval_comm {D : RealTimeInterval}
     (S : SolutionOn (I := I) (M := M) D) (t : RealTimeInterval.RegularTime D) (k : ℕ) :
-    (comm k).eval S (t : ℝ) = commStarField S t k := by
-  simp only [comm, eval, eval_sumFin, eval_binaryContraction, commStarField]
+    (CurvatureExpression.comm k).eval S (t : ℝ) = commStarField S t k := by
+  simp only [CurvatureExpression.comm, eval, eval_sumFin, eval_binaryContraction, commStarField]
   congr 2
   apply Finset.sum_congr rfl
   intro q _
@@ -71,11 +71,11 @@ theorem CurvatureExpression.eval_comm {D : RealTimeInterval}
 
 theorem CurvatureExpression.eval_residual {D : RealTimeInterval}
     (S : SolutionOn (I := I) (M := M) D) (t : RealTimeInterval.RegularTime D) (k : ℕ) :
-    (residual k).eval S (t : ℝ) = rmResidualField S t k := by
+    (CurvatureExpression.residual k).eval S (t : ℝ) = rmResidualField S t k := by
   induction k with
   | zero => exact eval_baseResidual S (t : ℝ)
   | succ k ih =>
-      simp only [residual, eval, eval_spatialDerivative, eval_comm, eval_gamma,
+      simp only [CurvatureExpression.residual, eval, eval_spatialDerivative, eval_comm, eval_gamma,
         rmResidualField, resStarNext, ih]
 
 variable [NeZero (Module.finrank ℝ E)] [I.Boundaryless] [BoundarylessManifold I M]

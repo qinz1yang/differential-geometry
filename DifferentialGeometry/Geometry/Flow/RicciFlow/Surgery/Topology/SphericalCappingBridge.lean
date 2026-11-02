@@ -1,5 +1,6 @@
 import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.CutCap
 import DifferentialGeometry.Topology.ThreeManifold.CutCapIncidence
+import DifferentialGeometry.Topology.Attachment.CappingComponents
 
 noncomputable section
 
@@ -35,6 +36,13 @@ theorem toTopological_boundarySphere (b : T.Boundary) :
 
 theorem toTopological_coreBoundarySphere (b : T.Boundary) :
     T.toTopological.coreBoundarySphere b = T.coreBoundarySphere b := rfl
+
+@[reducible] private def toTopologicalTube :
+    DifferentialGeometry.Topology.Attachment.TubeSystem M.Carrier where
+  Index := T.Index
+  finiteIndex := T.finiteIndex
+  core := T.core
+  coreBoundarySphere := fun b => T.coreBoundarySphere b
 
 end SphericalTubeSystem
 
@@ -92,6 +100,21 @@ noncomputable def toTopological :
     cap_disjoint := fun b b' hne =>
       (K.cap_disjoint hne).mono (range_capMap K b).subset
         (range_capMap K b').subset }
+
+private noncomputable def toTopologicalCapping :
+    DifferentialGeometry.Topology.Attachment.Capping T.toTopologicalTube N.Carrier := by
+  letI := K.coreCharts
+  letI := K.coreSmooth
+  exact
+  { coreInclusion := K.coreInclusion
+    coreEmbedding := K.core_embedding.isEmbedding
+    cap := K.cap
+    capEmbedding := fun b => (K.cap_embedding b).isEmbedding
+    attaching := fun b => (K.attaching b).toHomeomorph
+    boundary_eq := K.boundary_eq
+    exhaustive := K.exhaustive
+    core_cap_intersection := K.core_cap_intersection
+    cap_disjoint := K.cap_disjoint }
 
 theorem toTopological_coreInclusion (x : T.core) :
     K.toTopological.coreInclusion x = K.coreInclusion x := rfl
@@ -278,39 +301,16 @@ theorem image_coreComponent_union_caps_eq_connectedComponent
   let _ : CompactSpace T.core := isCompact_iff_compactSpace.mp C.core_compact
   let _ : LocallyConnectedSpace T.core :=
     C.coreCharts.locallyConnectedSpace (EuclideanHalfSpace 3) T.core
-  let q : Metric.sphere (0 : EuclideanSpace ℝ (Fin 3)) 1 := ⟨EuclideanSpace.single 0 1, by simp⟩
-  have hcore (y : T.core) :
-      C.coreInclusion y ∈ connectedComponent (C.coreInclusion x) ↔
-        y ∈ connectedComponent x := by
-    constructor
-    · intro hy
-      apply ConnectedComponents.coe_eq_coe'.mp
-      apply C.rfs_cap_component_bijection.injective
-      exact ConnectedComponents.coe_eq_coe'.mpr hy
-    · intro hy
-      exact C.coreInclusion.continuous.mapsTo_connectedComponent x hy
-  apply Subset.antisymm
-  · rintro y (⟨z, hz, rfl⟩ | hy)
-    · exact (hcore z).mpr hz
-    · obtain ⟨b, hb, z, rfl⟩ := mem_iUnion₂.mp hy
-      have hmem := C.cap_mem_connectedComponent_boundary b z q
-      have hh := (hcore _).mpr (hboundary b hb (C.attaching b q))
-      exact (connectedComponent_eq hh) ▸ hmem
-  · intro y hy
-    have hall : y ∈ range C.coreInclusion ∪ ⋃ b, range (C.cap b) := by
-      rw [C.exhaustive]
-      exact mem_univ y
-    rcases hall with ⟨z, rfl⟩ | hall
-    · exact Or.inl ⟨z, (hcore z).mp hy, rfl⟩
-    · obtain ⟨b, z, rfl⟩ := mem_iUnion.mp hall
-      have hm := C.cap_mem_connectedComponent_boundary b z q
-      have he := ConnectedComponents.coe_eq_coe'.mpr hm
-      have hz := ConnectedComponents.coe_eq_coe'.mpr hy
-      have hc : C.coreInclusion (T.coreBoundarySphere b (C.attaching b q)) ∈
-          connectedComponent (C.coreInclusion x) :=
-        ConnectedComponents.coe_eq_coe'.mp (he.symm.trans hz)
-      exact Or.inr (mem_iUnion₂.mpr
-        ⟨b, hexact b ⟨C.attaching b q, (hcore _).mp hc⟩, mem_range_self z⟩)
+  have h := DifferentialGeometry.Topology.Attachment.Capping.image_connectedComponent_union_eq_connectedComponent
+    (T := T.toTopologicalTube) (N := N.Carrier) C.toTopologicalCapping x B
+    (by
+      rintro b hb z ⟨q, rfl⟩
+      exact hboundary b hb q)
+    (by
+      rintro b ⟨z, hzrange, hzcomp⟩
+      obtain ⟨q, rfl⟩ := hzrange
+      exact hexact b ⟨q, hzcomp⟩)
+  simpa only [SphericalTubeSystem.toTopologicalTube, SphericalCapping.toTopologicalCapping] using h
 
 theorem image_coreComponent_union_cap_eq_connectedComponent
     (x : T.core) (b : T.Boundary)

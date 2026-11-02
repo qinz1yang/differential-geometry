@@ -125,11 +125,7 @@ theorem projL_single_one :
 theorem fderiv_apply_const {v : E2 → ℝ} {y : E2}
     (hddv : DifferentiableAt ℝ (fderiv ℝ v) y) (c h : E2) :
     fderiv ℝ (fun z => fderiv ℝ v z c) y h = fderiv ℝ (fderiv ℝ v) y h c := by
-  have h1 := hddv.hasFDerivAt.clm_apply (hasFDerivAt_const c y)
-  have h3 : fderiv ℝ (fun z => fderiv ℝ v z c) y = (fderiv ℝ (fderiv ℝ v) y).flip c := by
-    simpa using h1.fderiv
-  rw [h3]
-  rfl
+  simpa using congrArg (fun L : E2 →L[ℝ] ℝ => L h) (fderiv_clm_apply (𝕜 := ℝ) hddv (differentiableAt_const c))
 
 theorem laplacian_lift {Ω : Set E2} (hΩ : IsOpen Ω) {v : E2 → ℝ} (hv : ContDiffOn ℝ 2 v Ω)
     (k : ℝ) {x : E3} (hx : projL x ∈ Ω) :

@@ -145,9 +145,9 @@ theorem nf_of_mem_rightModelSphere {ε : ℝ} {y : Fin n → ℝ} (hy : y ∈ d.
     morseNormalForm d.hk (f p) y = f p + ε := by
   rw [morseNormalForm_split, hy.1, hy.2, norm_zero]; ring
 
-theorem continuous_negPart : Continuous (negPart d.hk) := (ModelField.negPartL d.hk).continuous
+protected theorem continuous_negPart : Continuous (negPart d.hk) := (ModelField.negPartL d.hk).continuous
 
-theorem continuous_posPart : Continuous (posPart d.hk) := (ModelField.posPartL d.hk).continuous
+protected theorem continuous_posPart : Continuous (posPart d.hk) := (ModelField.posPartL d.hk).continuous
 
 theorem isClosed_leftModelSphere (ε : ℝ) : IsClosed (d.leftModelSphere ε) :=
   (isClosed_eq d.continuous_posPart continuous_const).inter

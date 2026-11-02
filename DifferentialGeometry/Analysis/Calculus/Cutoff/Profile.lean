@@ -153,7 +153,7 @@ private theorem exists_stem_bound :
       simpa [Real.norm_eq_abs] using
         (Filter.eventually_principal.mp hsMax s (Set.mem_Icc.2 ⟨hs1, hs2⟩))
 
-theorem deriv_eq (s : ℝ) :
+protected theorem deriv_eq (s : ℝ) :
     deriv value s = 2 * stem s * deriv stem s := by
   have hstem : DifferentiableAt ℝ stem s := by
     have hsmooth : ContDiff ℝ ∞ stem := by
@@ -235,7 +235,7 @@ theorem exists_deriv_sq :
   have hsq : (deriv stem s) ^ 2 ≤ C ^ 2 := by
     nlinarith [sq_nonneg (C - |deriv stem s|), abs_nonneg (deriv stem s),
       hbound s, sq_abs (deriv stem s)]
-  rw [deriv_eq, value]
+  rw [CutoffProfile.deriv_eq, value]
   nlinarith [sq_nonneg (stem s)]
 
 theorem exists_deriv_bounds :

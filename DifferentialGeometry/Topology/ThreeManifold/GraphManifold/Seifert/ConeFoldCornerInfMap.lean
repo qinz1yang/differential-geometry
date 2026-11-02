@@ -133,7 +133,7 @@ theorem cornerInf_eq_bridgeOne (P : InfParams) {z : ℂ} (hz : z ∈ σ.domOne) 
 
 theorem angleZeroInf_refl_zero (z : ℂ) :
     σ.angleZeroInf (σ.refl 0 z) = -σ.angleZeroInf z := by
-  have e2 : (σ.refl 0 z).im = z.im := by simp [refl]
+  have e2 : (σ.refl 0 z).im = z.im := by simp [ConeShape.refl]
   rw [angleZeroInf, angleZeroInf, σ.bridgeZero_refl_zero, e2, conj_re, conj_im, halfArg_neg]
 
 theorem angleOneInf_refl_one (z : ℂ) :
@@ -150,8 +150,8 @@ theorem exp_two_pi_sub_mul_I (θ : ℝ) :
 
 theorem cornerInf_refl_zero (P : InfParams) {z : ℂ} (hx : |z.re| ≤ P.x₁) :
     σ.cornerInf P.x₁ P.x₂ P.Y₁ P.Y₂ (σ.refl 0 z) = conj (σ.cornerInf P.x₁ P.x₂ P.Y₁ P.Y₂ z) := by
-  have e2 : (σ.refl 0 z).im = z.im := by simp [refl]
-  have e3 : (σ.refl 0 z).re = -z.re := by simp [refl]
+  have e2 : (σ.refl 0 z).im = z.im := by simp [ConeShape.refl]
+  have e3 : (σ.refl 0 z).re = -z.re := by simp [ConeShape.refl]
   have h1 : z.re ≤ P.x₁ := le_trans (le_abs_self _) hx
   have h2 : -z.re ≤ P.x₁ := le_trans (neg_le_abs _) hx
   rw [cornerInf, cornerInf, angleInf, angleInf, e2, e3, coneStep_eq_zero P.x_lt h1,
@@ -164,7 +164,7 @@ theorem cornerInf_refl_zero (P : InfParams) {z : ℂ} (hx : |z.re| ≤ P.x₁) :
 theorem cornerInf_refl_one (P : InfParams) {z : ℂ} (hx1 : P.x₂ ≤ z.re)
     (hx2 : P.x₂ ≤ 2 * σ.width - z.re) :
     σ.cornerInf P.x₁ P.x₂ P.Y₁ P.Y₂ (σ.refl 1 z) = conj (σ.cornerInf P.x₁ P.x₂ P.Y₁ P.Y₂ z) := by
-  have e3 : (σ.refl 1 z).re = 2 * σ.width - z.re := by simp [refl]
+  have e3 : (σ.refl 1 z).re = 2 * σ.width - z.re := by simp [ConeShape.refl]
   rw [cornerInf, cornerInf, angleInf, angleInf, σ.refl_one_im, e3, coneStep_eq_one P.x_lt hx1,
     coneStep_eq_one P.x_lt hx2, angleOneInf_refl_one]
   simp only [sub_self, zero_mul, zero_add, one_mul, map_mul, Complex.conj_ofReal]

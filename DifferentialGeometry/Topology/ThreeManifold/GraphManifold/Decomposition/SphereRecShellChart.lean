@@ -3,6 +3,7 @@ import DifferentialGeometry.Topology.Manifold.CompactLocalDiffeomorph
 import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition.Models
 import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition.SphereRecCellChart
 import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition.SphereRecLift
+import DifferentialGeometry.Topology.Manifold.InjectiveLocalDiffeomorph
 
 set_option autoImplicit false
 
@@ -304,11 +305,54 @@ theorem exists_partialDiffeomorph_of_sphereIcc
     have h1 := congrArg Prod.fst h'
     have h2 := congrArg (fun r => (r.2 : ℝ)) h'
     exact Prod.ext h1 h2
-  obtain ⟨ψ, hψs, -, hψ⟩ := exists_partialDiffeomorph_of_injOn_compact hK hinjK hloc
-    isOpen_univ (subset_univ _)
-  refine ⟨ψ, hψs, fun z t => ?_⟩
-  rw [hψ]
-  simp only [g, dite_eq_left t.2]
+  let e : Metric.sphere (0 : EuclideanSpace ℝ (Fin 3)) 1 × Icc (0 : ℝ) 1 →
+      Metric.sphere (0 : EuclideanSpace ℝ (Fin 3)) 1 × ℝ := fun p => (p.1, p.2.val)
+  have he : IsSmoothEmbedding ((𝓡 2).prod (𝓡∂ 1)) ((𝓡 2).prod 𝓘(ℝ, ℝ)) ∞ e := by
+    change IsSmoothEmbedding ((𝓡 2).prod (𝓡∂ 1)) ((𝓡 2).prod 𝓘(ℝ, ℝ)) ∞
+      (Prod.map id (fun z : Icc (0 : ℝ) 1 => (z : ℝ)))
+    exact (IsSmoothEmbedding.id (I := 𝓡 2) (n := ∞) :
+        IsSmoothEmbedding (𝓡 2) (𝓡 2) ∞
+          (id : Metric.sphere (0 : EuclideanSpace ℝ (Fin 3)) 1 →
+            Metric.sphere (0 : EuclideanSpace ℝ (Fin 3)) 1)).prodMap
+      (isSmoothEmbedding_subtypeVal_Icc (x := (0 : ℝ)) (y := 1) (n := ∞))
+  have hP : IsCompact (univ : Set (Metric.sphere (0 : EuclideanSpace ℝ (Fin 3)) 1 ×
+      Icc (0 : ℝ) 1)) := isCompact_univ
+  have hKr : range e = (univ ×ˢ Icc (0 : ℝ) 1 :
+      Set (Metric.sphere (0 : EuclideanSpace ℝ (Fin 3)) 1 × ℝ)) := by
+    ext p
+    constructor
+    · rintro ⟨q, rfl⟩
+      exact ⟨mem_univ _, q.2.2⟩
+    · rintro ⟨-, hp⟩
+      exact ⟨(p.1, ⟨p.2, hp⟩), rfl⟩
+  let U : Set (Metric.sphere (0 : EuclideanSpace ℝ (Fin 3)) 1 × ℝ) :=
+    {p | IsLocalDiffeomorphAt ((𝓡 2).prod 𝓘(ℝ, ℝ)) (𝓡 3) ∞ g p}
+  have hU : IsOpen U := by
+    apply isOpen_iff_mem_nhds.mpr
+    intro p hp
+    obtain ⟨d, hpd, heq⟩ := hp
+    filter_upwards [d.open_source.mem_nhds hpd] with q hq
+    exact ⟨d, hq, heq⟩
+  have hUe : range e ⊆ U := by
+    intro p hp
+    exact hloc p (hKr ▸ hp)
+  have hF : ContMDiffOn ((𝓡 2).prod 𝓘(ℝ, ℝ)) (𝓡 3) ∞ g U :=
+    fun p hp => hp.contMDiffAt.contMDiffWithinAt
+  have hinjU : InjOn g (range e) := by
+    intro p hp q hq h
+    exact hinjK (hKr ▸ hp) (hKr ▸ hq) h
+  have himm : ∀ p, p ∈ range e → Function.Injective
+      (mfderiv ((𝓡 2).prod 𝓘(ℝ, ℝ)) (𝓡 3) g p) :=
+    fun p hp => (hloc p (hKr ▸ hp)).mfderivToContinuousLinearEquiv (by simp) |>.injective
+  have hdim : Module.finrank ℝ (EuclideanSpace ℝ (Fin 2) × ℝ) =
+      Module.finrank ℝ (EuclideanSpace ℝ (Fin 3)) := by simp
+  obtain ⟨ψ, hψs, hψ⟩ := exists_partialDiffeomorph_of_compact_injective_immersion
+    e he hP g hU hUe hF hinjU himm hdim
+  refine ⟨ψ, ?_, fun z t => ?_⟩
+  · rw [← hKr]
+    exact hψs
+  have ht : e (z, t) ∈ range e := ⟨(z, t), rfl⟩
+  exact (hψ ht).trans (by simp only [g, e, dite_eq_left t.2])
 
 def reverseLineTwo : Diffeomorph 𝓘(ℝ, ℝ) 𝓘(ℝ, ℝ) ℝ ℝ ∞ where
   toFun t := 2 - t

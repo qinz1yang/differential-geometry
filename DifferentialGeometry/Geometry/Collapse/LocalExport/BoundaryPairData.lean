@@ -1,6 +1,9 @@
 import DifferentialGeometry.Geometry.Collapse.BoundaryScale.BoundaryRowBindings
 import DifferentialGeometry.Geometry.Collapse.FiniteZeroCore.NormalizedSequence
 import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryInteriorBudget
+import DifferentialGeometry.Geometry.Collapse.ScaleInvariance
+import DifferentialGeometry.Geometry.Metric.Completeness
+import DifferentialGeometry.Geometry.Metric.MetricAgreement
 
 set_option autoImplicit false
 
@@ -33,8 +36,8 @@ theorem ballVolume_normalizedCenterMetric_one (hdim : Module.finrank ℝ E = 3)
   have hs : Real.sqrt ((ρ ^ 2)⁻¹) = ρ⁻¹ := by
     rw [Real.sqrt_inv, Real.sqrt_sq_eq_abs, abs_of_pos hρ]
   have he : Real.sqrt ((ρ ^ 2)⁻¹) * ρ = 1 := by rw [hs, inv_mul_cancel₀ hρ.ne']
-  have hv := ballVolume_scaleMetric hdim (ρ ^ 2)⁻¹ (inv_pos.mpr (sq_pos_of_pos hρ)) g p ρ
-  rw [he] at hv
+  have hv := ballVolume_scaleMetric_finrank (ρ ^ 2)⁻¹ (inv_pos.mpr (sq_pos_of_pos hρ)) g p ρ
+  rw [he, hdim] at hv
   unfold normalizedCenterMetric
   rw [hv, ENNReal.toReal_mul, ENNReal.toReal_pow, ENNReal.toReal_ofReal (Real.sqrt_nonneg _), hs]
   simp only [div_eq_mul_inv, inv_pow, mul_comm]
@@ -96,13 +99,8 @@ variable (W : CompactCarrier.{u}) [ConnectedSpace W.Carrier]
   (ĝ : SmoothRiemannianMetric (𝓡 3) (W.pieceInterior ⊤))
 
 theorem completeSpace_completion (hcomplete : RiemannianMetricComplete (I := 𝓡 3) ĝ) :
-    @CompleteSpace (W.pieceInterior ⊤) (inducedMetricSpace ĝ).toUniformSpace := by
-  let : RiemannianBundle (fun x : W.pieceInterior ⊤ => TangentSpace (𝓡 3) x) :=
-    ⟨ĝ.toRiemannianMetric⟩
-  let : IsContinuousRiemannianBundle (EuclideanSpace ℝ (Fin 3))
-      (fun x : W.pieceInterior ⊤ => TangentSpace (𝓡 3) x) :=
-    ⟨ĝ.inner, ĝ.contMDiff.continuous, fun _ _ _ => rfl⟩
-  exact hcomplete.complete
+    @CompleteSpace (W.pieceInterior ⊤) (inducedMetricSpace ĝ).toUniformSpace :=
+  DifferentialGeometry.RiemannianMetricComplete.complete hcomplete
 
 theorem completion_pair_data
     (heq : ∀ x : W.pieceInterior ⊤, ENNReal.ofReal 4 ≤ distanceToBoundary W g x →
@@ -124,38 +122,66 @@ theorem completion_pair_data
           curvatureDerivativeNorm (normalizedCenterMetric ĝ r hr) k y ≤ bound) ∧
       ballVolume (normalizedCenterMetric ĝ r hr) q R =
         ballVolume (normalizedCenterMetric g r hr) q.val R := by
-  have hpos : 0 < distanceToBoundary W g q := lt_of_le_of_lt zero_le hq
   have htop : distanceToBoundary W g q ≠ ⊤ := by
     intro htop
     rw [htop, ENNReal.toReal_top] at hbcp
     simp at hbcp
   have hd : 5 < (distanceToBoundary W g q).toReal :=
     (ENNReal.ofReal_lt_iff_lt_toReal (by norm_num) htop).mp hq
-  have hC : (0 : ℝ) ≤ R / 3 := by positivity
   have hbud' := buffer_lt_of_bcp04a hd hr (show 24 * (R / 3) ≤ n by linarith) hbcp
   have hbud : ENNReal.ofReal (R * r + 4) ≤ distanceToBoundary W g q := by
     rw [← ENNReal.ofReal_toReal htop]
     exact ENNReal.ofReal_le_ofReal (by nlinarith)
-  have himg := image_val_riemannianBallOf_cut W g ĝ (by norm_num) heq q
-    (mul_nonneg hR hr.le) hbud
+  let gp := pieceInteriorMetric W g ⊤
+  let gN := normalizedCenterMetric ĝ r hr
+  let gpN := normalizedCenterMetric gp r hr
+  have hU : IsOpen {x : W.pieceInterior ⊤ | ENNReal.ofReal 4 < distanceToBoundary W g x} :=
+    (isOpen_lt_distanceToBoundary W g 4).preimage continuous_subtype_val
+  have heqU : ∀ x ∈ {x : W.pieceInterior ⊤ |
+      ENNReal.ofReal 4 < distanceToBoundary W g x}, gpN.inner x = gN.inner x := by
+    intro x hx
+    simp only [gpN, gN, gp, normalizedCenterMetric]
+    change (scaleMetric (r ^ 2)⁻¹ (inv_pos.mpr (sq_pos_of_pos hr)) gp).inner x =
+      (scaleMetric (r ^ 2)⁻¹ (inv_pos.mpr (sq_pos_of_pos hr)) ĝ).inner x
+    ext v w
+    rw [scaleMetric_inner, scaleMetric_inner, (heq x hx.le).symm]
+  have himg_piece : Subtype.val '' riemannianBallOf gpN q R =
+      riemannianBallOf (normalizedCenterMetric g r hr) q.val R := by
+    change Subtype.val '' riemannianBallOf (normalizedCenterMetric gp r hr) q R =
+      riemannianBallOf (normalizedCenterMetric g r hr) q.val R
+    rw [normalizedCenterMetric_ball gp hr q R, normalizedCenterMetric_ball g hr q.val R]
+    exact image_val_riemannianBallOf_cut W g gp (by norm_num) (fun _ _ => rfl) q
+      (mul_nonneg hR hr.le) hbud
   have hsub := riemannianBallOf_subset_lt_distanceToBoundary W g
     (mul_nonneg hR hr.le) (by norm_num) hbud
-  rw [← normalizedCenterMetric_ball ĝ hr q R, ← normalizedCenterMetric_ball g hr q.val R] at himg
   rw [← normalizedCenterMetric_ball g hr q.val R] at hsub
-  have hdata := completion_cut_local_data W g ĝ (by norm_num) heq hr
-  have hmem : ∀ y ∈ riemannianBallOf (normalizedCenterMetric ĝ r hr) q R,
-      y.val ∈ riemannianBallOf (normalizedCenterMetric g r hr) q.val R ∧
-        ENNReal.ofReal 4 < distanceToBoundary W g y := fun y hy => by
+  have hball_u : riemannianBallOf gpN q R ⊆
+      {x : W.pieceInterior ⊤ | ENNReal.ofReal 4 < distanceToBoundary W g x} := by
+    intro y hy
     have hy' : y.val ∈ riemannianBallOf (normalizedCenterMetric g r hr) q.val R :=
-      himg ▸ ⟨y, hy, rfl⟩
-    exact ⟨hy', hsub hy'⟩
-  refine ⟨himg, fun κ hsec y hy => ?_, fun K bound hder k hk y hy => ?_, ?_⟩
-  · obtain ⟨hy', hd4⟩ := hmem y hy
-    exact ((hdata.1 y hd4 κ).2).mpr (hsec _ hy')
-  · obtain ⟨hy', hd4⟩ := hmem y hy
-    rw [(hdata.2.1 y hd4 k).2]
+      himg_piece ▸ ⟨y, hy, rfl⟩
+    exact hsub hy'
+  have hgen := DifferentialGeometry.Geometry.Metric.ball_eq_and_bounds_transfer_of_eqOn_ball
+    gpN gN hU heqU q hR hball_u
+  have hdata := completion_cut_local_data W g gp (a := 4) (by norm_num) (fun _ _ => rfl) (ρ := r) hr
+  have hdata_g := completion_cut_local_data W g ĝ (a := 4) (by norm_num) heq (ρ := r) hr
+  refine ⟨?_, ?_, ?_, ?_⟩
+  · rw [hgen.1, himg_piece]
+  · intro κ hsec y hy
+    refine hgen.2.2 κ ?_ y hy
+    intro z hz
+    have hz' : z.val ∈ riemannianBallOf (normalizedCenterMetric g r hr) q.val R :=
+      himg_piece ▸ ⟨z, hz, rfl⟩
+    exact ((hdata.1 z (hsub hz') κ).2).mpr (hsec z hz')
+  · intro K bound hder k hk y hy
+    have hy_p : y ∈ riemannianBallOf gpN q R := by
+      rwa [hgen.1] at hy
+    have hy' : y.val ∈ riemannianBallOf (normalizedCenterMetric g r hr) q.val R :=
+      himg_piece ▸ ⟨y, hy_p, rfl⟩
+    have hd4 := hsub hy'
+    rw [(hdata_g.2.1 y hd4 k).2]
     exact hder k hk _ hy'
-  · exact (hdata.2.2 q hR hbud).2
+  · simpa only [ballVolume] using hgen.2.1.trans (hdata.2.2 q hR hbud).2
 
 omit [ConnectedSpace W.Carrier] in
 theorem normalized_sequence_hypotheses_boundary :

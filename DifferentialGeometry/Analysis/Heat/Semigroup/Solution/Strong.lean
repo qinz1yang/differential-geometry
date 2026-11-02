@@ -22,6 +22,8 @@ variable {M : Type*} [TopologicalSpace M] [ChartedSpace H M] [IsManifold I ∞ M
 open DifferentialGeometry.Integral.Measure
 open DifferentialGeometry.Integral.DivergenceTheorem
 open DifferentialGeometry.Analysis.Laplacian
+open DifferentialGeometry.Analysis.Parabolic
+open DifferentialGeometry.Analysis.Parabolic.QuasiLinear
 
 private local instance : MeasurableSpace E := borel E
 private local instance : BorelSpace E := ⟨rfl⟩
@@ -193,6 +195,43 @@ private lemma exp_convolution_derivative_identity
     linarith
   simpa [phi] using hphi_identity
 
+private theorem mildSolution_eq_abstractSpectralDuhamel
+    (g : SmoothRiemannianMetric I M)
+    (u_0 : Lp ℝ 2 (riemannianVolumeMeasure (I := I) (M := M) g))
+    (f : ℝ → Lp ℝ 2 (riemannianVolumeMeasure (I := I) (M := M) g))
+    (t : ℝ) :
+    mildSolution (I := I) (M := M) g u_0 f t =
+      abstractSpectralDuhamel
+        (resolventHilbertEigenbasisSigma (I := I) (M := M) g)
+        (fun i => lambda_nonneg (I := I) (M := M) (g := g) i) u_0 f t := by
+  rfl
+
+private theorem heatPower_eq_neg_abstractSpectralSemigroupDeriv
+    (g : SmoothRiemannianMetric I M) {t : ℝ} (ht : 0 < t)
+    (u : Lp ℝ 2 (riemannianVolumeMeasure (I := I) (M := M) g)) :
+    heatPower (I := I) (M := M) g 1 t u =
+      -abstractSpectralSemigroupDeriv
+        (resolventHilbertEigenbasisSigma (I := I) (M := M) g)
+        (fun i => EigenIdx.lambda (I := I) (M := M) (g := g) i) t u := by
+  let b := resolventHilbertEigenbasisSigma (I := I) (M := M) g
+  let lam : EigenIdx (I := I) (M := M) g → ℝ :=
+    fun i => EigenIdx.lambda (I := I) (M := M) (g := g) i
+  let hlam : ∀ i, 0 ≤ lam i :=
+    fun i => lambda_nonneg (I := I) (M := M) (g := g) i
+  change heatPower (I := I) (M := M) g 1 t u =
+      -abstractSpectralSemigroupDeriv b lam t u
+  apply b.repr.injective
+  ext i
+  rw [map_neg]
+  change (b.repr (heatPower (I := I) (M := M) g 1 t u)) i =
+    -(b.repr (abstractSpectralSemigroupDeriv b lam t u)) i
+  rw [abstractSpectralSemigroupDeriv_repr_apply (b := b) (lam := lam) hlam ht u i,
+    b.repr_apply_apply,
+    heatPower_inner_eigenbasis (I := I) (M := M) g 1 ht i u]
+  rw [heatDerivCoeff_def]
+  simp only [pow_one, b, lam, b.repr_apply_apply]
+  ring
+
 private theorem mildSolution_strongDerivative_inner_basis
     (g : SmoothRiemannianMetric I M)
     (u_0 : Lp ℝ 2 (riemannianVolumeMeasure (I := I) (M := M) g))
@@ -245,28 +284,33 @@ theorem mildSolution_hasDerivAt_of_hasDerivAt_forcing
     HasDerivAt (mildSolution (I := I) (M := M) g u_0 f)
       (-(heatPower (I := I) (M := M) g 1 t u_0) +
         mildSolution (I := I) (M := M) g (f 0) f' t) t := by
-  let v : ℝ → Lp ℝ 2 (riemannianVolumeMeasure (I := I) (M := M) g) :=
-    fun s => -(heatPower (I := I) (M := M) g 1 s u_0) +
-      mildSolution (I := I) (M := M) g (f 0) f' s
-  have hpow : ContinuousOn
-      (fun s : ℝ => heatPower (I := I) (M := M) g 1 s u_0) (Set.Ioi 0) :=
-    (continuousOn_heatPower_Ioi (I := I) (M := M) g 1).clm_apply continuousOn_const
-  have hmild : ContinuousOn
-      (mildSolution (I := I) (M := M) g (f 0) f') (Set.Ioi 0) :=
-    (mildSolution_continuous (I := I) (M := M) g (f 0) hf').mono Ioi_subset_Ici_self
-  have hv : ContinuousOn v (Set.Ioi 0) := hpow.neg.add hmild
-  have hf_cont : Continuous f := continuous_iff_continuousAt.mpr fun s => (hf s).continuousAt
-  apply hasDerivAt_of_inner_hilbertBasis
-    (resolventHilbertEigenbasisSigma (I := I) (M := M) g)
-    isOpen_Ioi hv
-  · intro s hs i
-    have hmodal := hasDerivAt_mildSolution_inner_basis
-      (I := I) (M := M) g u_0 hf_cont hs i
-    have hcoeff := mildSolution_strongDerivative_inner_basis
-      (I := I) (M := M) g u_0 hf hf' hs i
-    rw [hcoeff]
-    exact hmodal
-  · exact ht
+  let b := resolventHilbertEigenbasisSigma (I := I) (M := M) g
+  let lam : EigenIdx (I := I) (M := M) g → ℝ :=
+    fun i => EigenIdx.lambda (I := I) (M := M) (g := g) i
+  let hlam : ∀ i, 0 ≤ lam i :=
+    fun i => lambda_nonneg (I := I) (M := M) (g := g) i
+  have hsol : mildSolution (I := I) (M := M) g u_0 f =
+      abstractSpectralDuhamel b hlam u_0 f := by
+    funext s
+    exact mildSolution_eq_abstractSpectralDuhamel (I := I) (M := M) g u_0 f s
+  have hmild : mildSolution (I := I) (M := M) g (f 0) f' t =
+      abstractSpectralSemigroup b hlam t (f 0) +
+        abstractSpectralDuhamel b hlam 0 f' t := by
+    rw [mildSolution_eq_abstractSpectralDuhamel (I := I) (M := M) g (f 0) f' t]
+    unfold abstractSpectralDuhamel duhamel
+    simp only [abstractSpectralBoundedC0Semigroup_apply, map_zero, zero_add]
+    rfl
+  have hderiv_eq : abstractSpectralDuhamelDeriv b hlam u_0 f f' t =
+      -(heatPower (I := I) (M := M) g 1 t u_0) +
+        mildSolution (I := I) (M := M) g (f 0) f' t := by
+    rw [hmild, heatPower_eq_neg_abstractSpectralSemigroupDeriv (I := I) (M := M) g ht u_0]
+    simp only [abstractSpectralDuhamelDeriv, neg_neg]
+    abel
+  have h := abstractSpectralDuhamel_hasDerivAt_of_hasDerivAt
+    (b := b) (lam := lam) hlam u_0 hf hf' ht
+  rw [← hsol] at h
+  rw [hderiv_eq] at h
+  exact h
 
 theorem mildSolution_isStrongSolutionAt_of_hasDerivAt_forcing
     (g : SmoothRiemannianMetric I M)

@@ -112,6 +112,7 @@ import Mathlib.Topology.Sheaves.EtaleSpace
 import Mathlib.Topology.UniformSpace.Ascoli
 import Mathlib.Topology.UniformSpace.Dini
 import Mathlib.Topology.UniformSpace.OfCompactT2
+import DifferentialGeometry.Analysis.Complex.Inversion
 
 set_option autoImplicit false
 
@@ -142,55 +143,23 @@ theorem normSq_sub_ofReal (w : ℂ) (C : ℝ) :
 
 theorem norm_add_inv_le_of (c k : ℝ) {w : ℂ} (hw : w ≠ 0) (hk : 0 ≤ k)
     (h : c ^ 2 * Complex.normSq w + 2 * c * w.re + 1 ≤ k ^ 2 * Complex.normSq w) :
-    ‖(c : ℂ) + w⁻¹‖ ≤ k := by
-  have hn := Complex.normSq_pos.mpr hw
-  have e := normSq_add_inv_mul c hw
-  have h2 : Complex.normSq ((c : ℂ) + w⁻¹) ≤ k ^ 2 := by
-    by_contra hc
-    push Not at hc
-    have := mul_lt_mul_of_pos_right hc hn
-    linarith
-  rw [← Complex.sq_norm] at h2
-  exact (pow_le_pow_iff_left₀ (norm_nonneg _) hk two_ne_zero).mp h2
+    ‖(c : ℂ) + w⁻¹‖ ≤ k :=
+  (DifferentialGeometry.Analysis.norm_add_inv_le_iff c k hk hw).mpr h
 
 theorem le_norm_add_inv_of (c k : ℝ) {w : ℂ} (hw : w ≠ 0) (hk : 0 ≤ k)
     (h : k ^ 2 * Complex.normSq w ≤ c ^ 2 * Complex.normSq w + 2 * c * w.re + 1) :
-    k ≤ ‖(c : ℂ) + w⁻¹‖ := by
-  have hn := Complex.normSq_pos.mpr hw
-  have e := normSq_add_inv_mul c hw
-  have h2 : k ^ 2 ≤ Complex.normSq ((c : ℂ) + w⁻¹) := by
-    by_contra hc
-    push Not at hc
-    have := mul_lt_mul_of_pos_right hc hn
-    linarith
-  rw [← Complex.sq_norm] at h2
-  exact (pow_le_pow_iff_left₀ hk (norm_nonneg _) two_ne_zero).mp h2
+    k ≤ ‖(c : ℂ) + w⁻¹‖ :=
+  (DifferentialGeometry.Analysis.le_norm_add_inv_iff c k hk hw).mpr h
 
 theorem lt_norm_add_inv_of (c k : ℝ) {w : ℂ} (hw : w ≠ 0) (hk : 0 ≤ k)
     (h : k ^ 2 * Complex.normSq w < c ^ 2 * Complex.normSq w + 2 * c * w.re + 1) :
-    k < ‖(c : ℂ) + w⁻¹‖ := by
-  have hn := Complex.normSq_pos.mpr hw
-  have e := normSq_add_inv_mul c hw
-  have h2 : k ^ 2 < Complex.normSq ((c : ℂ) + w⁻¹) := by
-    by_contra hc
-    push Not at hc
-    have := mul_le_mul_of_nonneg_right hc hn.le
-    linarith
-  rw [← Complex.sq_norm] at h2
-  exact (pow_lt_pow_iff_left₀ hk (norm_nonneg _) two_ne_zero).mp h2
+    k < ‖(c : ℂ) + w⁻¹‖ :=
+  (DifferentialGeometry.Analysis.lt_norm_add_inv_iff c k hk hw).mpr h
 
 theorem norm_add_inv_lt_of (c k : ℝ) {w : ℂ} (hw : w ≠ 0) (hk : 0 ≤ k)
     (h : c ^ 2 * Complex.normSq w + 2 * c * w.re + 1 < k ^ 2 * Complex.normSq w) :
-    ‖(c : ℂ) + w⁻¹‖ < k := by
-  have hn := Complex.normSq_pos.mpr hw
-  have e := normSq_add_inv_mul c hw
-  have h2 : Complex.normSq ((c : ℂ) + w⁻¹) < k ^ 2 := by
-    by_contra hc
-    push Not at hc
-    have := mul_le_mul_of_nonneg_right hc hn.le
-    linarith
-  rw [← Complex.sq_norm] at h2
-  exact (pow_lt_pow_iff_left₀ (norm_nonneg _) hk two_ne_zero).mp h2
+    ‖(c : ℂ) + w⁻¹‖ < k :=
+  (DifferentialGeometry.Analysis.norm_add_inv_lt_iff c k hk hw).mpr h
 
 theorem normSq_ge_of_norm_ge {x : ℂ} {r : ℝ} (hr : 0 ≤ r) (h : r ≤ ‖x‖) :
     r ^ 2 ≤ Complex.normSq x := by

@@ -80,7 +80,7 @@ variable [StarRing α] [ContinuousStar α]
 instance : ContinuousStar (MatrixSum p q α) where
   continuous_star := by rw [star]; fun_prop
 
-theorem MatrixSum.isClosed_unitary [T1Space α] :
+protected theorem MatrixSum.isClosed_unitary [T1Space α] :
     IsClosed (SetLike.coe <| unitary (MatrixSum p q α)) :=
   .inter (isClosed_singleton.preimage <| by fun_prop) (isClosed_singleton.preimage <| by fun_prop)
 

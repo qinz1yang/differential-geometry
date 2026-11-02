@@ -7,6 +7,7 @@ import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.ControlledE
 import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.EventBridge
 import DifferentialGeometry.Topology.Manifold.CollarFamily
 import DifferentialGeometry.Topology.ThreeManifold.EventData
+import DifferentialGeometry.Topology.Manifold.Orientation.LocalClassTransport
 
 set_option autoImplicit false
 
@@ -14,6 +15,9 @@ noncomputable section
 
 open Bundle Manifold Set Topology
 open scoped Manifold ContDiff Topology
+
+open private mfderivToContinuousLinearEquiv_toLinearEquiv_eq_ofBijective from
+  DifferentialGeometry.Topology.Manifold.Orientation.LocalClassTransport
 
 namespace DifferentialGeometry.RicciFlow.Surgery.Topology
 
@@ -36,6 +40,7 @@ def TangentOrientationSection.toManifoldOrientation {M : Type u} [TopologicalSpa
   orientation := o.orientation
   locally_constant := o.locally_constant
 
+nonrec
 theorem mfderivToContinuousLinearEquiv_toLinearEquiv_eq_ofBijective
     {M N : Type u} [TopologicalSpace M] [ChartedSpace ThreeSpace M]
     [TopologicalSpace N] [ChartedSpace ThreeSpace N]
@@ -43,12 +48,7 @@ theorem mfderivToContinuousLinearEquiv_toLinearEquiv_eq_ofBijective
     (hf : Function.Bijective (mfderiv ThreeModel ThreeModel f x)) :
     (f.mfderivToContinuousLinearEquiv (by simp) x).toLinearEquiv =
       LinearEquiv.ofBijective (mfderiv ThreeModel ThreeModel f x).toLinearMap hf := by
-  ext v
-  rw [LinearEquiv.ofBijective_apply]
-  change (f.mfderivToContinuousLinearEquiv (by simp) x :
-    TangentSpace ThreeModel x → TangentSpace ThreeModel (f x)) v =
-    mfderiv ThreeModel ThreeModel f x v
-  rfl
+  exact mfderivToContinuousLinearEquiv_toLinearEquiv_eq_ofBijective f x hf
 
 theorem preservesOrientation_of_preservesTangentOrientation
     {M : Type u} [TopologicalSpace M] [ChartedSpace ThreeSpace M]

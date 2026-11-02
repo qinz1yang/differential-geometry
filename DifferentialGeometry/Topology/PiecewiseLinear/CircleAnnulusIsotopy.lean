@@ -385,7 +385,7 @@ theorem isPLPseudoIsotopicToId_of_arc_decomposition_of_ne [FiniteDimensional ℝ
       hu0 hu1
   · exact absurd h hswap
 
-theorem IsPLPseudoIsotopicToId.congr {P : Set E} {u v : E → E}
+protected theorem IsPLPseudoIsotopicToId.congr {P : Set E} {u v : E → E}
     (hu : IsPLPseudoIsotopicToId u P) (huv : EqOn v u P) : IsPLPseudoIsotopicToId v P := by
   obtain ⟨Φ, hΦ, hΦ0, hΦ1⟩ := hu
   exact ⟨Φ, hΦ, hΦ0, fun x hx => by rw [hΦ1 x hx, huv hx]⟩

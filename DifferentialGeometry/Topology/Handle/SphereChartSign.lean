@@ -6,6 +6,7 @@ import DifferentialGeometry.Analysis.LinearAlgebra.BoundaryBlockDeterminant
 import DifferentialGeometry.Topology.Handle.SphereCapComplementIsotopy
 import DifferentialGeometry.Topology.Manifold.SphereLocalDiffeomorph
 import DifferentialGeometry.Topology.Manifold.SphereRadialChart
+import DifferentialGeometry.Analysis.Calculus.Derivative.OneSided
 
 set_option autoImplicit false
 
@@ -83,20 +84,7 @@ theorem exists_partialDiffeomorph_sphereChartComp
 
 theorem deriv_nonneg_of_le_on_left {f : ℝ → ℝ} {f' : ℝ} (hf : HasDerivAt f f' 1)
     (hmax : ∀ᶠ r in 𝓝 (1 : ℝ), r ≤ 1 → f r ≤ f 1) : 0 ≤ f' := by
-  have hloc : IsLocalMaxOn f (Iic 1) 1 := by
-    filter_upwards [nhdsWithin_le_nhds hmax, self_mem_nhdsWithin] with r hr hrI
-    exact hr hrI
-  have hcone : (-1 : ℝ) ∈ posTangentConeAt (Iic (1 : ℝ)) 1 := by
-    apply mem_posTangentConeAt_of_segment_subset
-    intro r hr
-    have h := segment_subset_uIcc (1 : ℝ) (1 + -1) hr
-    rw [Set.mem_uIcc] at h
-    rw [mem_Iic]
-    rcases h with h | h <;> linarith [h.1, h.2]
-  have h := hloc.hasFDerivWithinAt_nonpos hf.hasFDerivAt.hasFDerivWithinAt hcone
-  have h' : -f' ≤ 0 := by simpa using h
-  linarith
-
+  exact HasDerivAt.nonneg_of_eventually_le_left hf hmax
 theorem det_stereoChart_comp_mul_pos (p : sphere (0 : EuclideanSpace ℝ (Fin 3)) 1)
     (F : PartialDiffeomorph (𝓡 3) (𝓡 3) (EuclideanSpace ℝ (Fin 3))
       (EuclideanSpace ℝ (Fin 3)) ∞)

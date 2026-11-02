@@ -39,12 +39,8 @@ theorem ncard_zeroMeetingList_le_one_BAUGP
     (hρL : LipschitzWith Λ ρ) (he : e < 1 / 40) (hT : 0 < T) (p : X) {ℓ : ℝ} (hℓ : 0 < ℓ)
     (hsmall : 2 * (ℓ / T) + 2 * (ℓ * Λ) ≤ 1 / 40) :
     (zeroMeetingList_BAUGP Z p ℓ).ncard ≤ 1 := by
-  have huniq := (subsingleton_annular_supports_meeting_ball Z hρL he hT p hℓ hsmall).1
-  have hfin : (zeroMeetingList_BAUGP Z p ℓ).Finite :=
-    Z.finite_centres.subset fun k hk => hk.choose
-  refine (Set.ncard_le_one hfin).mpr ?_
-  rintro k₁ ⟨hk₁, h₁⟩ k₂ ⟨hk₂, h₂⟩
-  exact huniq k₁ hk₁ k₂ hk₂ h₁ h₂
+  simpa only [zeroMeetingList_BAUGP, zeroMeetingListOn] using
+    ncard_zeroMeetingListOn_le_one Z hρL he hT p hℓ hsmall
 
 end ZeroList
 

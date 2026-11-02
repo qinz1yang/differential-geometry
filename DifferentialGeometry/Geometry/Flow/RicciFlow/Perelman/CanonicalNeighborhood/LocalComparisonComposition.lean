@@ -1,5 +1,6 @@
 import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.CanonicalNeighborhood.PartialErrorTower
 import DifferentialGeometry.Geometry.Neck.FiniteHornGeometry
+import DifferentialGeometry.Geometry.Metric.Convergence.ComparisonComposition
 
 set_option autoImplicit false
 noncomputable section
@@ -25,6 +26,22 @@ variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
 
 private local instance localComparisonComplete : CompleteSpace E := FiniteDimensional.complete ℝ E
 
+
+private theorem backgroundJetSmallness_eq (E : Type*) [NormedAddCommGroup E] [NormedSpace ℝ E]
+    (order : ℕ) :
+    DifferentialGeometry.Geometry.Metric.backgroundJetSmallness E order =
+      backgroundJetSmallness E order := by
+  simp only [DifferentialGeometry.Geometry.Metric.backgroundJetSmallness,
+    DifferentialGeometry.Geometry.Metric.backgroundJetBudget,
+    backgroundJetSmallness, backgroundJetBudget]
+
+private theorem backgroundJetConstant_eq (E : Type*) [NormedAddCommGroup E] [NormedSpace ℝ E]
+    (order : ℕ) :
+    DifferentialGeometry.Geometry.Metric.backgroundJetConstant E order =
+      backgroundJetConstant E order := by
+  simp only [DifferentialGeometry.Geometry.Metric.backgroundJetConstant,
+    backgroundJetConstant]
+
 theorem MetricComparisonOn.exists_trans_on_compact
     {h : ℝ → SmoothRiemannianMetric I N} {k : ℝ → SmoothRiemannianMetric I3 P}
     {g : ℝ → SmoothRiemannianMetric I3 M}
@@ -45,21 +62,12 @@ theorem MetricComparisonOn.exists_trans_on_compact
     {K : Set N} (hK : IsCompact K) (hKU : K ⊆ U) :
     Nonempty (MetricComparisonOn h g (fun y => F (Phi y)) K times order
       (alpha + backgroundJetConstant E order * ((order : ℝ) + 1) * eps)) := by
-  obtain ⟨chi, hchi, _hcompact, hone, hsupp, _hrange⟩ :=
-    DifferentialGeometry.Analysis.exists_mfd_bump (I := I) hK U.isOpen hKU
-  obtain ⟨W, hWopen, hKW, hWone⟩ := mem_nhdsSet_iff_exists.mp hone
-  let W' : TopologicalSpace.Opens N := ⟨W ∩ U, hWopen.inter U.isOpen⟩
-  have hW'U : (W' : Set N) ⊆ U := inter_subset_right
-  have hKW' : K ⊆ W' := subset_inter hKW hKU
-  have hone' : EqOn chi (fun _ => 1) W' := fun y hy => hWone hy.1
-  obtain ⟨T⟩ := TransportedErrorTower.nonempty_of_partial_pullback C' h Phi U W'
-    hU hW'U hUV chi hchi hsupp hone' (C.mono hW'U le_rfl le_rfl)
-    horder heps halpha hsmall hC'
-  exact ⟨((C.mono hW'U le_rfl le_rfl).trans C' T
-    (fun _ hy => hUV (hW'U hy))
-    (fun _ hy => Phi.mdifferentiableAt (by simp) (hU (hW'U hy)))
-    (fun _ hy => F.mdifferentiableAt (by simp) (hV (hUV (hW'U hy))))
-    (fun b s hs hu y hy v => hC b s hs hu y (hW'U hy) v)).mono hKW' le_rfl le_rfl⟩
+  have hsmall' : alpha ≤ DifferentialGeometry.Geometry.Metric.backgroundJetSmallness E order := by
+    rw [backgroundJetSmallness_eq]
+    exact hsmall
+  obtain ⟨T⟩ := DifferentialGeometry.MetricComparisonOn.exists_trans_on_compact
+    Phi F U hU hV hUV C C' horder heps halpha hsmall' hC hC' hK hKU
+  exact ⟨by simpa only [backgroundJetConstant_eq] using T⟩
 
 end DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHorn
 

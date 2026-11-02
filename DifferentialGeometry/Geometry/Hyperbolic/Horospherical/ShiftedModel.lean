@@ -66,7 +66,7 @@ def shiftedModel (r₀ : ℝ) : V₃ → Hyperboloid E₃ := model ∘ shift r�
 
 theorem contMDiff_shiftedModel (r₀ : ℝ) :
     ContMDiff 𝓘(ℝ, V₃) 𝓘(ℝ, E₃) ∞ (shiftedModel r₀) :=
-  contMDiff_model.comp (contDiff_shift r₀).contMDiff
+  Horospherical.contMDiff_model.comp (contDiff_shift r₀).contMDiff
 
 theorem shiftedModel_base (r₀ : ℝ) :
     shiftedModel r₀ ![r₀, 0, 0] = Hyperboloid.origin := by
@@ -83,7 +83,7 @@ theorem shiftedModel_metric (r₀ : ℝ) (x u v : V₃) :
       (1 / 4) * (u 0 * v 0 + Real.exp (-x 0) *
         (u 1 * v 1 + u 2 * v 2)) := by
   have hshift := (hasFDerivAt_shift r₀ x).hasMFDerivAt
-  have hmodel := contMDiff_model.mdifferentiableAt
+  have hmodel := Horospherical.contMDiff_model.mdifferentiableAt
     (x := shift r₀ x) (by simp)
   rw [shiftedModel, mfderiv_comp x hmodel hshift.mdifferentiableAt,
     hshift.mfderiv]

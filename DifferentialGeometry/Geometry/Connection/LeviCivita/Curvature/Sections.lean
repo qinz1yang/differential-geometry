@@ -3,6 +3,8 @@ import DifferentialGeometry.Geometry.Connection.LeviCivita.Hessian.Basic
 import DifferentialGeometry.Geometry.Connection.MetricTrace.CovariantDerivative
 import DifferentialGeometry.Geometry.Connection.MetricTrace.Higher
 import DifferentialGeometry.Geometry.Curvature.Components.RicciTrace
+import DifferentialGeometry.Geometry.Connection.TensorNabla.Naturality.SlotPermutation
+import DifferentialGeometry.Geometry.Curvature.CurvatureOperator.Identities.SecondBianchi
 
 open DifferentialGeometry.Tensor.RSTensor
 open DifferentialGeometry.Geometry.Curvature
@@ -150,21 +152,6 @@ theorem scalar_curvature_hessian_trace_symmetric
         simpa [cov, hcov, Ric, scalar, hscalar, Hess, nablaRic, nabla2Ric]
           using hright
 
-private theorem update_comp_perm {s : ℕ} {β : Type*}
-    (σ : Equiv.Perm (Fin s)) (base : Fin s -> β) (a : Fin s) (u : β) :
-    (fun q : Fin s => Function.update base a u (σ q)) =
-      Function.update (fun q : Fin s => base (σ q)) (σ.symm a) u := by
-  funext q
-  by_cases hq : q = σ.symm a
-  · subst q
-    rw [Equiv.apply_symm_apply]
-    simp
-  · have hne : σ q ≠ a := by
-      intro h
-      apply hq
-      exact σ.injective (by simpa using h)
-    simp [Function.update, hq, hne]
-
 omit [FiniteDimensional ℝ E] [CompleteSpace E] [I.Boundaryless] [IsManifold I ∞ M]
     [SigmaCompactSpace M] [T2Space M] in
 private theorem tensor0S_update_zero {s : ℕ} {x : M}
@@ -181,7 +168,7 @@ private theorem nabla0SFun_perm
       (TangentSpace I : M -> Type _))
     (A : Tensor0SField (𝕜 := Real) (E := E) (H := H) (I := I) (M := M)
       (n := (∞ : WithTop ℕ∞)) s)
-    (x : M) (σ : Equiv.Perm (Fin s)) (c : Real)
+    (x : M) (σ : Equiv.Perm (Fin s)) (c : Real) (hc : c ≠ 0)
     (hperm : ∀ y : M, ∀ slots : Fin s -> TangentSpace I y,
       A y slots = c * A y (fun q : Fin s => slots (σ q)))
     (slots : Fin s -> TangentSpace I x) :
@@ -190,110 +177,20 @@ private theorem nabla0SFun_perm
       c * (nabla0SFun (𝕜 := Real) (E := E) (H := H) (I := I) (M := M)
         s cov X A x) (fun q : Fin s => slots (σ q)) := by
   classical
-  let V : Fin s -> ContMDiffSection I E (∞ : WithTop ℕ∞)
-      (TangentSpace I : M -> Type _) := fun a =>
-    (ContMDiffSection.exists_eq_at
-      (I := I) (F := E) (V := TangentSpace I) (n := (⊤ : ℕ∞))
-      x (slots a)).choose
-  have hV : ∀ a : Fin s, V a x = slots a := by
-    intro a
-    exact
-      (ContMDiffSection.exists_eq_at
-        (I := I) (F := E) (V := TangentSpace I) (n := (⊤ : ℕ∞))
-        x (slots a)).choose_spec
-  let Vσ : Fin s -> ContMDiffSection I E (∞ : WithTop ℕ∞)
-      (TangentSpace I : M -> Type _) := fun a => V (σ a)
-  have hslots : (fun a : Fin s => V a x) = slots := by
-    funext a
-    exact hV a
-  have hslotsσ : (fun a : Fin s => Vσ a x) =
-      fun a : Fin s => slots (σ a) := by
-    funext a
-    exact hV (σ a)
-  have hleft := nabla0SFun_eval_smooth_slots
-    (𝕜 := Real) (E := E) (H := H) (I := I) (M := M)
-    cov X V A x
-  have hright := nabla0SFun_eval_smooth_slots
-    (𝕜 := Real) (E := E) (H := H) (I := I) (M := M)
-    cov X Vσ A x
-  have hfσ : MDifferentiableAt I 𝓘(Real, Real)
-      (fun p : M => A p (fun a : Fin s => Vσ a p)) x :=
-    (tensor0SField_eval_smooth_slots_contMDiffAt
-      (𝕜 := Real) (E := E) (H := H) (I := I) (M := M)
-      A Vσ x).mdifferentiableAt (by simp)
-  have hfun :
-      (fun p : M => A p (fun a : Fin s => V a p)) =
-        fun p : M => c * A p (fun a : Fin s => Vσ a p) := by
-    funext p
-    simpa [Vσ] using hperm p (fun a : Fin s => V a p)
-  have hderiv :
-      mvfderiv (I := I)
-          (fun p : M => A p (fun a : Fin s => V a p)) x (X x) =
-        c * mvfderiv (I := I)
-          (fun p : M => A p (fun a : Fin s => Vσ a p)) x (X x) := by
-    rw [hfun]
-    have hmul := mvfderiv_const_mul
-      (I := I) c (f := fun p : M => A p (fun a : Fin s => Vσ a p))
-      (x := x) hfσ
-    exact congrArg (fun L : TangentSpace I x →L[Real] Real => L (X x)) hmul
-  let termR : Fin s -> Real := fun a =>
-    A x
-      (Function.update (fun b : Fin s => Vσ b x) a
-        ((cov (fun p : M => Vσ a p) x) (X x)))
-  have hsum :
-      (∑ a : Fin s,
-        A x
-          (Function.update (fun b : Fin s => V b x) a
-            ((cov (fun p : M => V a p) x) (X x)))) =
-        c * ∑ a : Fin s, termR a := by
-    calc
-      (∑ a : Fin s,
-        A x
-          (Function.update (fun b : Fin s => V b x) a
-            ((cov (fun p : M => V a p) x) (X x)))) =
-          ∑ a : Fin s,
-            c * A x
-              (fun q : Fin s =>
-                Function.update (fun b : Fin s => V b x) a
-                  ((cov (fun p : M => V a p) x) (X x)) (σ q)) := by
-            refine Finset.sum_congr rfl fun a _ => ?_
-            rw [hperm x
-              (Function.update (fun b : Fin s => V b x) a
-                ((cov (fun p : M => V a p) x) (X x)))]
-      _ = c *
-          ∑ a : Fin s,
-            A x
-              (fun q : Fin s =>
-                Function.update (fun b : Fin s => V b x) a
-                  ((cov (fun p : M => V a p) x) (X x)) (σ q)) := by
-            rw [Finset.mul_sum]
-      _ = c * ∑ a : Fin s, termR a := by
-            congr 1
-            calc
-              (∑ a : Fin s,
-                A x
-                  (fun q : Fin s =>
-                    Function.update (fun b : Fin s => V b x) a
-                      ((cov (fun p : M => V a p) x) (X x)) (σ q))) =
-                  ∑ a : Fin s, termR (σ.symm a) := by
-                    refine Finset.sum_congr rfl fun a _ => ?_
-                    have hslots_update :=
-                      update_comp_perm (s := s) σ
-                        (fun b : Fin s => V b x) a
-                        ((cov (fun p : M => V a p) x) (X x))
-                    simpa [termR, Vσ] using
-                      congrArg (fun slots : Fin s -> TangentSpace I x => A x slots)
-                        hslots_update
-              _ = ∑ a : Fin s, termR a := by
-                    simpa using (Equiv.sum_comp σ.symm termR)
-  rw [← hslots]
-  change
-    ((nabla0SFun (𝕜 := Real) (E := E) (H := H) (I := I) (M := M)
-        s cov X A x) (fun a : Fin s => V a x)) =
-      c * ((nabla0SFun (𝕜 := Real) (E := E) (H := H) (I := I) (M := M)
-        s cov X A x) (fun a : Fin s => Vσ a x))
-  rw [hleft, hright, hderiv, hsum]
-  ring
+  have hdom : Tensor0SField.domDomCongr (∞ : WithTop ℕ∞) σ A = c⁻¹ • A := by
+    apply DFunLike.ext _ _
+    intro y
+    apply tensor0SSpace_ext (I := I) s y
+    intro slots
+    rw [Tensor0SField.domDomCongr_apply, Tensor0SSpace.domDomCongr_apply]
+    change (A y) (fun i => slots (σ i)) = c⁻¹ * (A y) slots
+    rw [hperm y slots, inv_mul_cancel_left₀ hc]
+  have h := nabla0SFun_domDomCongr (I := I) cov X σ A x slots
+  rw [hdom, nabla0SFun_smul] at h
+  rw [Tensor0SSpace.smul_apply, smul_eq_mul] at h
+  have hmul := congrArg (fun t : Real => c * t) h
+  rw [← mul_assoc, mul_inv_cancel₀ hc, one_mul] at hmul
+  exact hmul
 
 omit [FiniteDimensional ℝ E] [CompleteSpace E] [I.Boundaryless] [IsManifold I ∞ M]
     [IsManifold I 1 M] [SigmaCompactSpace M] [T2Space M] in
@@ -343,7 +240,7 @@ theorem covariant_derivative_preserves_output_skew
     have h := hskew y (slots 0) (slots 1) (slots 2) (slots 3)
     simpa [σ, vec4, Equiv.swap_apply_def] using h
   have h := nabla0SFun_perm (I := I)
-    cov X Rm04 x σ (-1 : Real) hperm (vec4 (I := I) W Y Z U)
+    cov X Rm04 x σ (-1 : Real) (by norm_num) hperm (vec4 (I := I) W Y Z U)
   rw [slots4_eq_vec4 (I := I) (fun q : Fin 4 => vec4 (I := I) W Y Z U (σ q))] at h
   simpa [σ, vec4, Equiv.swap_apply_def] using h
 
@@ -372,7 +269,7 @@ theorem covariant_derivative_preserves_input_skew
     have h := hskew y (slots 1) (slots 0) (slots 2) (slots 3)
     simpa [σ, vec4, Equiv.swap_apply_def] using h
   have h := nabla0SFun_perm (I := I)
-    cov X Rm04 x σ (-1 : Real) hperm (vec4 (I := I) Y W Z U)
+    cov X Rm04 x σ (-1 : Real) (by norm_num) hperm (vec4 (I := I) Y W Z U)
   rw [slots4_eq_vec4 (I := I) (fun q : Fin 4 => vec4 (I := I) Y W Z U (σ q))] at h
   simpa [σ, vec4, Equiv.swap_apply_def] using h
 
@@ -401,7 +298,7 @@ theorem covariant_derivative_preserves_pair_symmetry
     have h := hpair y (slots 0) (slots 1) (slots 2) (slots 3)
     simpa [σ, vec4, Equiv.swap_apply_def] using h
   have h := nabla0SFun_perm (I := I)
-    cov X Rm04 x σ (1 : Real) hperm (vec4 (I := I) W Y Z U)
+    cov X Rm04 x σ (1 : Real) (by norm_num) hperm (vec4 (I := I) W Y Z U)
   rw [slots4_eq_vec4 (I := I) (fun q : Fin 4 => vec4 (I := I) W Y Z U (σ q))] at h
   simpa [σ, vec4, Equiv.swap_apply_def] using h
 
@@ -930,18 +827,24 @@ theorem levi_civita_second_bianchi
         g.inner x W (curvCovDerivOpAt (I := I) cov Ysec Asec Xsec Zsec x) := by
     simpa [hAsec, hXsec, hZsec] using
       term_eq Ysec Y hYsec Asec Xsec Zsec hcovA hcovX hcovZ
-  have hb :=
-    curvSecondBianchi (I := I) cov hcov
-      (DifferentialGeometry.Geometry.Connection.leviCivitaConnectionOfMetric_isTorsionFree (I := I)
-        g)
-      Asec Xsec Ysec Zsec x
+  have hb :
+      curvCovDerivOpAt (I := I) cov Asec Xsec Ysec Zsec x +
+        curvCovDerivOpAt (I := I) cov Xsec Ysec Asec Zsec x +
+          curvCovDerivOpAt (I := I) cov Ysec Asec Xsec Zsec x = 0 :=
+    second_bianchi_levi_civita (I := I) cov
+      (hcov := by
+        dsimp [cov]
+        exact leviCivitaConnectionOfMetric_contMDiffCovariantDerivative (I := I) g)
+      (htor := by
+        funext y
+        exact leviCivitaConnectionOfMetric_isTorsionFree (I := I) g y)
+      Asec.contMDiff Xsec.contMDiff Ysec.contMDiff Zsec.contMDiff
   have hinner :
       g.inner x W
         (curvCovDerivOpAt (I := I) cov Asec Xsec Ysec Zsec x +
           curvCovDerivOpAt (I := I) cov Xsec Ysec Asec Zsec x +
             curvCovDerivOpAt (I := I) cov Ysec Asec Xsec Zsec x) = 0 := by
-    rw [hb]
-    simp
+    rw [hb, map_zero]
   rw [h1, h2, h3]
   simpa [add_assoc] using hinner
 
@@ -1306,7 +1209,7 @@ theorem levi_civita_second_covariant_riemann_symmetries
         (I := I) (F := E) (V := TangentSpace I)
         (n := (⊤ : ℕ∞)) x A
     have h := nabla0SFun_perm (I := I)
-      cov Asec nablaRm04 x σ (-1 : Real) hperm
+      cov Asec nablaRm04 x σ (-1 : Real) (by norm_num) hperm
         (vec5 (I := I) B X Y Z W)
     rw [slots5_eq_vec5 (I := I)
       (fun q : Fin 5 => vec5 (I := I) B X Y Z W (σ q))] at h
@@ -1337,7 +1240,7 @@ theorem levi_civita_second_covariant_riemann_symmetries
         (I := I) (F := E) (V := TangentSpace I)
         (n := (⊤ : ℕ∞)) x A
     have h := nabla0SFun_perm (I := I)
-      cov Asec nablaRm04 x σ (-1 : Real) hperm
+      cov Asec nablaRm04 x σ (-1 : Real) (by norm_num) hperm
         (vec5 (I := I) B Y X Z W)
     rw [slots5_eq_vec5 (I := I)
       (fun q : Fin 5 => vec5 (I := I) B Y X Z W (σ q))] at h
@@ -1367,7 +1270,7 @@ theorem levi_civita_second_covariant_riemann_symmetries
         (I := I) (F := E) (V := TangentSpace I)
         (n := (⊤ : ℕ∞)) x A
     have h := nabla0SFun_perm (I := I)
-      cov Asec nablaRm04 x σ (1 : Real) hperm
+      cov Asec nablaRm04 x σ (1 : Real) (by norm_num) hperm
         (vec5 (I := I) B X Y Z W)
     rw [slots5_eq_vec5 (I := I)
       (fun q : Fin 5 => vec5 (I := I) B X Y Z W (σ q))] at h

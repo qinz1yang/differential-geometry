@@ -1,4 +1,6 @@
 import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition.Base
+import DifferentialGeometry.Geometry.Metric.RadialAnnulus
+import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.Topology.Manifold.ProductBoundary
 
 set_option autoImplicit false
 
@@ -48,27 +50,17 @@ theorem sqDist_zero_eq (r : ℝ) (z : ℂ) : sqDist 0 r z = (‖z‖ - r) * (‖
 variable {B} in
 theorem bandProfile_eq_zero_iff {z : ℂ} :
     sqDist 0 B.r0 z * sqDist 0 B.r1 z = 0 ↔ ‖z‖ = B.r0 ∨ ‖z‖ = B.r1 := by
-  rw [sqDist_zero_eq, sqDist_zero_eq]
-  have h0 : ‖z‖ + B.r0 ≠ 0 := by linarith [norm_nonneg z, B.r0_pos]
-  have h1 : ‖z‖ + B.r1 ≠ 0 := by linarith [norm_nonneg z, B.r1_pos]
-  constructor
-  · intro h
-    rcases mul_eq_zero.mp h with h | h
-    · exact Or.inl (sub_eq_zero.mp ((mul_eq_zero.mp h).resolve_right h0))
-    · exact Or.inr (sub_eq_zero.mp ((mul_eq_zero.mp h).resolve_right h1))
-  · rintro (h | h) <;> simp [h]
-
+  rw [show sqDist 0 B.r0 z = ‖z‖ ^ 2 - B.r0 ^ 2 by simp [sqDist],
+    show sqDist 0 B.r1 z = ‖z‖ ^ 2 - B.r1 ^ 2 by simp [sqDist]]
+  change radialAnnulusProfile B.r0 B.r1 z = 0 ↔ _
+  exact radialAnnulus_profile_eq_zero_iff B.r0_pos B.r1_pos
 variable {B} in
 theorem bandProfile_nonpos_iff {z : ℂ} :
     sqDist 0 B.r0 z * sqDist 0 B.r1 z ≤ 0 ↔ (‖z‖ - B.r0) * (‖z‖ - B.r1) ≤ 0 := by
-  rw [sqDist_zero_eq, sqDist_zero_eq]
-  have h0 : 0 < ‖z‖ + B.r0 := by linarith [norm_nonneg z, B.r0_pos]
-  have h1 : 0 < ‖z‖ + B.r1 := by linarith [norm_nonneg z, B.r1_pos]
-  have hp : 0 < (‖z‖ + B.r0) * (‖z‖ + B.r1) := mul_pos h0 h1
-  rw [show (‖z‖ - B.r0) * (‖z‖ + B.r0) * ((‖z‖ - B.r1) * (‖z‖ + B.r1)) =
-    ((‖z‖ - B.r0) * (‖z‖ - B.r1)) * ((‖z‖ + B.r0) * (‖z‖ + B.r1)) by ring]
-  exact ⟨fun h => nonpos_of_mul_nonpos_left h hp, fun h => mul_nonpos_of_nonpos_of_nonneg h hp.le⟩
-
+  rw [show sqDist 0 B.r0 z = ‖z‖ ^ 2 - B.r0 ^ 2 by simp [sqDist],
+    show sqDist 0 B.r1 z = ‖z‖ ^ 2 - B.r1 ^ 2 by simp [sqDist]]
+  change radialAnnulusProfile B.r0 B.r1 z ≤ 0 ↔ _
+  exact radialAnnulus_profile_nonpos_iff B.r0_pos B.r1_pos
 variable {B} in
 theorem mem_bandSet_iff {p : PlaneLift.{0} × Circle} :
     p ∈ bandSet B ↔ (‖p.1.down‖ - B.r0) * (‖p.1.down‖ - B.r1) ≤ 0 :=
@@ -85,22 +77,23 @@ theorem between_bounds {ρ : ℝ} (h : (ρ - B.r0) * (ρ - B.r1) ≤ 0) : 1 / 2 
 
 theorem bandProfile_regular {z : ℂ} (hz : sqDist 0 B.r0 z * sqDist 0 B.r1 z = 0) :
     fderiv ℝ (fun w => sqDist 0 B.r0 w * sqDist 0 B.r1 w) z ≠ 0 := by
-  have hd (c : ℂ) (ρ : ℝ) : DifferentiableAt ℝ (sqDist c ρ) z :=
-    (contDiff_sqDist c ρ).differentiable (by simp) z
-  rcases mul_eq_zero.mp hz with h | h
-  · refine fderiv_sqDist_mul_ne_zero (hd _ _) h ?_ B.r0_pos.ne'
-    have hn := norm_sub_eq_of_sqDist_eq_zero B.r0_pos.le h
-    rw [sub_zero] at hn
-    rw [sqDist_zero_eq, hn]
-    exact mul_ne_zero (sub_ne_zero.mpr B.ne) (by linarith [B.r0_pos, B.r1_pos])
-  · rw [show (fun w => sqDist 0 B.r0 w * sqDist 0 B.r1 w) =
-      fun w => sqDist 0 B.r1 w * sqDist 0 B.r0 w from funext fun w => mul_comm _ _]
-    refine fderiv_sqDist_mul_ne_zero (hd _ _) h ?_ B.r1_pos.ne'
-    have hn := norm_sub_eq_of_sqDist_eq_zero B.r1_pos.le h
-    rw [sub_zero] at hn
-    rw [sqDist_zero_eq, hn]
-    exact mul_ne_zero (sub_ne_zero.mpr B.ne.symm) (by linarith [B.r0_pos, B.r1_pos])
-
+  have hz' : radialAnnulusProfile B.r0 B.r1 z = 0 := by
+    simpa [radialAnnulusProfile, sqDist] using hz
+  have hx := (radialAnnulus_profile_eq_zero_iff B.r0_pos B.r1_pos).mp hz'
+  have hm : mfderiv 𝓘(ℝ, ℂ) 𝓘(ℝ, ℝ)
+      (radialAnnulusProfile B.r0 B.r1) z ≠ 0 := by
+    rcases lt_or_gt_of_ne B.ne with hlt | hgt
+    · exact radialAnnulus_mfderiv_ne_zero B.r0_pos hlt hx
+    · rw [show radialAnnulusProfile B.r0 B.r1 = radialAnnulusProfile B.r1 B.r0 by
+        funext w
+        simp only [radialAnnulusProfile]
+        ring]
+      exact radialAnnulus_mfderiv_ne_zero B.r1_pos hgt hx.symm
+  rw [show (fun w => sqDist 0 B.r0 w * sqDist 0 B.r1 w) =
+      radialAnnulusProfile B.r0 B.r1 by
+    funext w
+    simp [radialAnnulusProfile, sqDist]]
+  rwa [mfderiv_eq_fderiv] at hm
 theorem bandFn_regular (p : PlaneLift.{0} × Circle) (hp : bandFn B p = 0) :
     mfderiv (𝓘(ℝ, ℂ).prod (𝓡 1)) 𝓘(ℝ, ℝ) (bandFn B) p ≠ 0 := by
   refine mfderiv_ne_zero_of_comp (J := 𝓘(ℝ, ℂ))
@@ -428,10 +421,26 @@ theorem bandEnd_range (b : Bool) :
 theorem band_boundary_eq :
     (𝓡∂ 3).boundary (BandPiece B) =
       range (bandEnd B false) ∪ range (bandEnd B true) := by
-  rw [bandEnd_range B false, bandEnd_range B true]
+  have h0 : iccEnd false = (0 : Icc (0 : ℝ) 1) := Subtype.ext rfl
+  have h1 : iccEnd true = (1 : Icc (0 : ℝ) 1) := Subtype.ext rfl
+  rw [← (bandProduct B).image_boundary (by simp), boundary_prod_eq_ends]
   ext p
-  exact bandPiece_isBoundaryPoint_iff
-
+  constructor
+  · rintro ⟨q, hq, rfl⟩
+    rcases hq with hq | hq
+    · left
+      have hq' : q = (q.1, (0 : Icc (0 : ℝ) 1)) :=
+        Prod.ext rfl (by simpa using hq.2)
+      refine ⟨q.1, ?_⟩
+      rw [bandEnd, hq', h0]
+    · right
+      have hq' : q = (q.1, (1 : Icc (0 : ℝ) 1)) :=
+        Prod.ext rfl (by simpa using hq.2)
+      refine ⟨q.1, ?_⟩
+      rw [bandEnd, hq', h1]
+  · rintro (⟨t, rfl⟩ | ⟨t, rfl⟩)
+    · exact ⟨(t, iccEnd false), Or.inl ⟨mem_univ t, Subtype.ext (by simp [iccEnd])⟩, rfl⟩
+    · exact ⟨(t, iccEnd true), Or.inr ⟨mem_univ t, Subtype.ext (by simp [iccEnd])⟩, rfl⟩
 theorem bandEnd_in_boundary (b : Bool) :
     range (bandEnd B b) ⊆ (𝓡∂ 3).boundary (BandPiece B) := by
   rw [band_boundary_eq]
@@ -516,21 +525,51 @@ private theorem bandEnd_coord_const_XPI {X : Type} [TopologicalSpace X]
 theorem bandEnd_component (b : Bool) :
     connectedComponentIn ((𝓡∂ 3).boundary (BandPiece B)) (bandEndPoint B b) =
       range (bandEnd B b) := by
-  set C := connectedComponentIn ((𝓡∂ 3).boundary (BandPiece B)) (bandEndPoint B b)
-  have hpoint : bandEndPoint B b ∈ (𝓡∂ 3).boundary (BandPiece B) :=
-    bandEnd_in_boundary B b (mem_range_self (1, 1))
-  have hmem : bandEndPoint B b ∈ C := mem_connectedComponentIn hpoint
-  have hsub : C ⊆ (𝓡∂ 3).boundary (BandPiece B) := connectedComponentIn_subset _ _
-  apply Set.Subset.antisymm
-  · intro p hp
-    rw [bandEnd_range]
-    apply (bandCoord_eq_iff (B := B) (b := b)).mp
-    exact (bandEnd_coord_const_XPI (bandCoord B) (continuous_bandCoord B)
-      isPreconnected_connectedComponentIn (fun q hq => bandCoord_of_boundary B (hsub hq))
-      hp hmem).trans (bandCoord_bandEnd B b (1, 1))
-  · exact (isPreconnected_range (bandEnd_continuous B b)).subset_connectedComponentIn
-      (mem_range_self (1, 1)) (bandEnd_in_boundary B b)
-
+  have h0 : iccEnd false = (0 : Icc (0 : ℝ) 1) := Subtype.ext rfl
+  have h1 : iccEnd true = (1 : Icc (0 : ℝ) 1) := Subtype.ext rfl
+  have hbdy : ((1, 1), iccEnd b) ∈
+      (torusModel.prod (𝓡∂ 1)).boundary (Torus × Icc (0 : ℝ) 1) := by
+    rw [boundary_prod_eq_ends]
+    cases b
+    · exact Or.inl ⟨mem_univ _, Subtype.ext (by simp [iccEnd])⟩
+    · exact Or.inr ⟨mem_univ _, Subtype.ext (by simp [iccEnd])⟩
+  have hmap := (bandProduct B).toHomeomorph.image_connectedComponentIn
+    (s := (torusModel.prod (𝓡∂ 1)).boundary (Torus × Icc (0 : ℝ) 1)) hbdy
+  have himg : bandProduct B ''
+      (torusModel.prod (𝓡∂ 1)).boundary (Torus × Icc (0 : ℝ) 1) =
+      (𝓡∂ 3).boundary (BandPiece B) :=
+    (bandProduct B).image_boundary (by simp)
+  rw [Diffeomorph.coe_toHomeomorph] at hmap
+  rw [himg] at hmap
+  have hslice : connectedComponentIn
+      ((torusModel.prod (𝓡∂ 1)).boundary (Torus × Icc (0 : ℝ) 1))
+      ((1, 1), iccEnd b) = Set.prod univ ({iccEnd b} : Set (Icc (0 : ℝ) 1)) := by
+    cases b
+    · rw [h0]
+      simpa using connectedComponentIn_boundary_prod_zero
+        (I := torusModel) (B := Torus) (p := (1, 1))
+    · rw [h1]
+      simpa using connectedComponentIn_boundary_prod_one
+        (I := torusModel) (B := Torus) (p := (1, 1))
+  have hleft : bandProduct B '' connectedComponentIn
+      ((torusModel.prod (𝓡∂ 1)).boundary (Torus × Icc (0 : ℝ) 1))
+      ((1, 1), iccEnd b) = range (bandEnd B b) := by
+    rw [hslice]
+    ext p
+    constructor
+    · rintro ⟨q, hq, rfl⟩
+      have hq' : q = (q.1, iccEnd b) :=
+        Prod.ext rfl (by simpa using hq.2)
+      exact ⟨q.1, by rw [hq']; rfl⟩
+    · rintro ⟨t, rfl⟩
+      exact ⟨(t, iccEnd b), ⟨mem_univ t, rfl⟩, rfl⟩
+  calc connectedComponentIn ((𝓡∂ 3).boundary (BandPiece B)) (bandEndPoint B b)
+      = connectedComponentIn ((𝓡∂ 3).boundary (BandPiece B))
+          (bandProduct B ((1, 1), iccEnd b)) := rfl
+    _ = bandProduct B '' connectedComponentIn
+          ((torusModel.prod (𝓡∂ 1)).boundary (Torus × Icc (0 : ℝ) 1))
+          ((1, 1), iccEnd b) := hmap.symm
+    _ = range (bandEnd B b) := hleft
 def bandModelFace (b : Bool) : ModelBoundaryFace (bandPiece B) :=
   ⟨range (bandEnd B b), bandEndPoint B b,
     bandEnd_in_boundary B b (mem_range_self (1, 1)), (bandEnd_component B b).symm⟩

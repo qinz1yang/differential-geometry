@@ -25,62 +25,17 @@ theorem retained_coordinate_of_unit_pp {H E : Type*} [NormedAddCommGroup H]
     (d0 : H) (y0 : E) (hv : 1 / 2 ≤ ‖L.starProjection d0‖)
     (hclose : ‖d0 - L.starProjection d0‖ < e) (hrough : ‖d0 - Tm y0‖ < e) (hΩ : 1 ≤ Ω)
     (hsmall : 8 * e * (1 + Ω) ≤ 1) :
-    ∀ v ∈ L, ‖v‖ ≤ 2 * Ω * ‖pr v‖ := by
-  set v₀ := L.starProjection d0 with hv₀
-  have hv₀L : v₀ ∈ L := Submodule.starProjection_apply_mem L d0
-  have he : 0 < e := lt_of_le_of_lt (norm_nonneg _) hclose
-  have hclose2 : ‖v₀ - Tm y0‖ < 2 * e := by
-    have h := norm_sub_le (d0 - Tm y0) (d0 - v₀)
-    rw [show d0 - Tm y0 - (d0 - v₀) = v₀ - Tm y0 by abel] at h
-    linarith
-  have hpr0 : ‖y0‖ - 2 * e ≤ ‖pr v₀‖ := by
-    have h1 : pr v₀ = y0 + pr (v₀ - Tm y0) := by rw [map_sub, hprT]; abel
-    have h2 : ‖pr (v₀ - Tm y0)‖ ≤ 2 * e :=
-      (pr.le_opNorm _).trans ((mul_le_of_le_one_left (norm_nonneg _) hpr).trans hclose2.le)
-    have h3 : ‖y0‖ ≤ ‖pr v₀‖ + ‖pr (v₀ - Tm y0)‖ := by
-      have := norm_sub_le (pr v₀) (pr (v₀ - Tm y0))
-      rwa [show pr v₀ - pr (v₀ - Tm y0) = y0 by rw [h1]; abel] at this
-    linarith
-  have hv₀up : ‖v₀‖ ≤ Ω * ‖y0‖ + 2 * e := by
-    have h := norm_add_le (Tm y0) (v₀ - Tm y0)
-    rw [add_sub_cancel] at h
-    linarith [hT y0]
-  have hΩ0 : 0 < Ω := by linarith
-  have key : ‖v₀‖ ≤ 2 * Ω * ‖pr v₀‖ := by
-    have h1 : Ω * (‖y0‖ - 2 * e) ≤ Ω * ‖pr v₀‖ := mul_le_mul_of_nonneg_left hpr0 hΩ0.le
-    nlinarith
-  have hne : (⟨v₀, hv₀L⟩ : L) ≠ 0 := by
-    intro h
-    have h' : v₀ = 0 := congrArg Subtype.val h
-    rw [h', norm_zero] at hv
-    linarith
-  intro v hv
-  obtain ⟨t, ht⟩ := (finrank_eq_one_iff_of_nonzero' (⟨v₀, hv₀L⟩ : L) hne).mp hL ⟨v, hv⟩
-  have hvt : v = t • v₀ := (congrArg Subtype.val ht).symm
-  rw [hvt, norm_smul, map_smul, norm_smul]
-  have := norm_nonneg t
-  nlinarith
+    ∀ v ∈ L, ‖v‖ ≤ 2 * Ω * ‖pr v‖ :=
+  DifferentialGeometry.Analysis.retained_coordinate_of_pp_line L hL pr hpr Tm hprT hT d0 y0 hv
+    hclose hrough hΩ hsmall
 
 theorem exists_bounded_preimage_line {V H : Type*} [AddCommGroup V] [Module ℝ V]
     [NormedAddCommGroup H] [NormedSpace ℝ H] (L : Submodule ℝ H) (hL : Module.finrank ℝ L = 1)
     (Pm D : V →ₗ[ℝ] H) (hPL : ∀ w, Pm w ∈ L) (N : V → ℝ) (hN : ∀ (t : ℝ) w, N (t • w) = |t| * N w)
     {e : ℝ} (w₀ : V) (hN₀ : N w₀ = 1) (hP₀ : 1 / 2 ≤ ‖Pm w₀‖) (hD₀ : ‖D w₀ - Pm w₀‖ ≤ e) :
-    ∀ v ∈ L, ∃ w, Pm w = v ∧ N w ≤ 2 * ‖v‖ ∧ ‖D w - Pm w‖ ≤ e * N w := by
-  have hne : (⟨Pm w₀, hPL w₀⟩ : L) ≠ 0 := by
-    intro h
-    have h' : Pm w₀ = 0 := congrArg Subtype.val h
-    rw [h', norm_zero] at hP₀
-    linarith
-  intro v hv
-  obtain ⟨t, ht⟩ := (finrank_eq_one_iff_of_nonzero' (⟨Pm w₀, hPL w₀⟩ : L) hne).mp hL ⟨v, hv⟩
-  have hvt : t • Pm w₀ = v := congrArg Subtype.val ht
-  refine ⟨t • w₀, by rw [map_smul, hvt], ?_, ?_⟩
-  · rw [hN, hN₀, mul_one, ← hvt, norm_smul, Real.norm_eq_abs]
-    have := abs_nonneg t
-    nlinarith
-  · rw [map_smul, map_smul, ← smul_sub, norm_smul, Real.norm_eq_abs, hN, hN₀, mul_one]
-    have := abs_nonneg t
-    nlinarith
+    ∀ v ∈ L, ∃ w, Pm w = v ∧ N w ≤ 2 * ‖v‖ ∧ ‖D w - Pm w‖ ≤ e * N w :=
+  DifferentialGeometry.Analysis.exists_bounded_preimage_line (e := e) L hL Pm D hPL N hN w₀ hN₀
+    hP₀ hD₀
 
 theorem nine_twenty_le {Sg ρj ρq ρs : ℝ} (hS : 0 ≤ Sg) (h1 : 3 / 5 * ρq ≤ ρs)
     (h2 : 3 / 4 * ρj ≤ ρq) : 9 / 20 * Sg * ρj ≤ Sg * ρs := by

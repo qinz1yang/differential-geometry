@@ -1,4 +1,5 @@
 import Mathlib.Analysis.InnerProductSpace.LaxMilgram
+import DifferentialGeometry.Analysis.Calculus.Inverse.FiniteFamilyBounds
 
 set_option autoImplicit false
 
@@ -374,3 +375,65 @@ theorem sharp_var_le
       · exact hBco.sharp_sub_le hCco hcB hcC hB hC theta
 
 end IsCoercive
+
+namespace DifferentialGeometry
+
+open scoped ContDiff
+
+private theorem gramCLM_norm_le
+    {F : Type*} [NormedAddCommGroup F] [InnerProductSpace Real F] [CompleteSpace F] :
+    ‖(IsCoercive.gramCLM : (F →L[Real] F →L[Real] Real) →L[Real] F →L[Real] F)‖ ≤ 1 := by
+  apply ContinuousLinearMap.opNorm_le_bound _ zero_le_one
+  intro B
+  rw [one_mul]
+  apply ContinuousLinearMap.opNorm_le_bound _ (norm_nonneg B)
+  intro v
+  change ‖(InnerProductSpace.toDual Real F).symm (B v)‖ ≤ ‖B‖ * ‖v‖
+  rw [LinearIsometryEquiv.norm_map]
+  exact B.le_opNorm v
+
+theorem contDiffOn_ringInverse_gramCLM
+    {E : Type*} [NormedAddCommGroup E] [InnerProductSpace Real E] [CompleteSpace E]
+    (K : Nat) (D : Real) {U : Set E} (hU : IsOpen U)
+    {B : E → E →L[Real] E →L[Real] Real} (hB : ContDiffOn Real K B U)
+    (hlower : ∀ x ∈ U, ∀ v : E, (1 / 2 : Real) * ‖v‖ ^ 2 ≤ B x v v)
+    (hderiv : ∀ q, q ≤ K → ∀ x ∈ U, ‖iteratedFDeriv Real q B x‖ ≤ D) :
+    ContDiffOn Real K (fun x => Ring.inverse (IsCoercive.gramCLM (B x))) U ∧
+      ∀ q, q ≤ K → ∀ x ∈ U,
+        ‖iteratedFDeriv Real q
+          (fun y => Ring.inverse (IsCoercive.gramCLM (B y))) x‖ ≤
+          (K.factorial : Real) * ((K.factorial : Real) * 2 ^ (K + 1)) * max D 1 ^ K := by
+  let G : E → E →L[Real] E := fun x => IsCoercive.gramCLM (B x)
+  have hG : ContDiffOn Real K G U :=
+    (IsCoercive.gramCLM (F := E)).contDiff.comp_contDiffOn hB
+  have hco (x : E) (hx : x ∈ U) : IsCoercive (B x) :=
+    ⟨1 / 2, by norm_num, fun v => by
+      simpa only [pow_two, mul_assoc] using hlower x hx v⟩
+  have hGunit : ∀ x ∈ U, IsUnit (G x) := fun x hx =>
+    IsCoercive.gramCLM_isUnit (hco x hx)
+  have hGinv : ∀ x ∈ U, ‖Ring.inverse (G x)‖ ≤ 2 := by
+    intro x hx
+    apply ContinuousLinearMap.opNorm_le_bound _ (by norm_num)
+    intro v
+    have hc := (hco x hx).sharp_norm_le (c := 1 / 2) (by norm_num)
+      (fun u => by simpa only [pow_two, mul_assoc] using hlower x hx u)
+      (InnerProductSpace.toDual Real E v)
+    rw [(hco x hx).sharp_eq_inverse] at hc
+    change ‖Ring.inverse (IsCoercive.gramCLM (B x)) v‖ ≤ 2 * ‖v‖
+    simpa only [IsCoercive.gramCLM_apply, LinearIsometryEquiv.symm_apply_apply,
+      LinearIsometryEquiv.norm_map, one_div, inv_inv, Nat.cast_ofNat] using hc
+  have hGderiv : ∀ q, 1 ≤ q → q ≤ K → ∀ x ∈ U,
+      ‖iteratedFDeriv Real q G x‖ ≤ D := by
+    intro q _ hq x hx
+    have hb := (IsCoercive.gramCLM (F := E)).norm_iteratedFDeriv_comp_left
+      (x := x) (hB.contDiffAt (hU.mem_nhds hx)) (Nat.cast_le.mpr hq)
+    refine hb.trans ((mul_le_mul_of_nonneg_right gramCLM_norm_le (norm_nonneg _)).trans ?_)
+    simpa only [one_mul] using hderiv q hq x hx
+  obtain ⟨hreg, hbound⟩ := Analysis.uniform_iteratedFDeriv_ringInverse_bound K 2 D
+    (fun _ : Unit => G) U hU (fun _ => hG) (fun _ x hx => hGunit x hx)
+    (fun _ x hx => hGinv x hx) (fun _ => hGderiv)
+  refine ⟨hreg (), ?_⟩
+  intro q hq x hx
+  simpa only [max_eq_left (by norm_num : (1 : Real) ≤ 2)] using hbound () q hq x hx
+
+end DifferentialGeometry

@@ -26,7 +26,7 @@ theorem exists_smooth_retraction_near_interior_compact {e : M → F}
       ContMDiffOn 𝓘(ℝ, F) I ∞ r U ∧ MapsTo r U (I.interior M) ∧
       ∀ x, e x ∈ U → r (e x) = x := by
   have h0 : (∞ : ℕ∞ω) ≠ 0 := by simp
-  let U₀ : TopologicalSpace.Opens M := intrinsicInterior I ∞ h0
+  let U₀ : TopologicalSpace.Opens M := Manifold.intrinsicInterior I ∞ h0
   obtain ⟨c, hc⟩ := hCne
   let c₀ : U₀ := ⟨c, hCi hc⟩
   have : Nonempty U₀ := ⟨c₀⟩

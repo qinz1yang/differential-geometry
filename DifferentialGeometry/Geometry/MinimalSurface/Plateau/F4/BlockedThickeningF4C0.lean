@@ -1,5 +1,6 @@
 import DifferentialGeometry.Geometry.MinimalSurface.Plateau.F4.OutputF4D
 import DifferentialGeometry.Topology.PiecewiseLinear.Approximation.PiecewiseApproximation
+import DifferentialGeometry.Topology.GraphSlab
 
 set_option autoImplicit false
 noncomputable section
@@ -32,31 +33,7 @@ theorem isTwoSidedFace_of_sections {Nb : Set M} {R : M → M} {O : Set M}
     (hdisj : ∀ y ∈ O, ∀ y' ∈ O, sec true y ≠ sec false y')
     (hcover : frontier Nb ∩ R ⁻¹' O ⊆ sec true '' O ∪ sec false '' O) :
     IsTwoSidedFace Nb R O (fun b => sec b '' O) := by
-  refine ⟨?_, ?_, fun b => ⟨hO.image _ (hcont b), ?_, ?_, sec b, hcont b,
-    fun y hy => ⟨⟨y, hy, rfl⟩, hR b y hy⟩⟩⟩
-  · rw [Set.disjoint_left]
-    rintro _ ⟨y, hy, rfl⟩ ⟨y', hy', hyy⟩
-    exact hdisj y hy y' hy' hyy.symm
-  · refine Subset.antisymm ?_ hcover
-    rintro _ (⟨y, hy, rfl⟩ | ⟨y, hy, rfl⟩)
-    · refine ⟨hfr true y hy, ?_⟩
-      change R (sec true y) ∈ O
-      rw [hR true y hy]
-      exact hy
-    · refine ⟨hfr false y hy, ?_⟩
-      change R (sec false y) ∈ O
-      rw [hR false y hy]
-      exact hy
-  · rintro _ ⟨y, hy, rfl⟩ _ ⟨y', hy', rfl⟩ hyy
-    rw [hR b y hy, hR b y' hy'] at hyy
-    rw [hyy]
-  · ext y
-    constructor
-    · rintro ⟨_, ⟨y', hy', rfl⟩, rfl⟩
-      rw [hR b y' hy']
-      exact hy'
-    · intro hy
-      exact ⟨sec b y, ⟨y, hy, rfl⟩, hR b y hy⟩
+  exact _root_.DifferentialGeometry.Topology.isTwoSidedFace_of_sections sec hO hcont hfr hR hdisj hcover
 
 theorem isTwoSidedFace_congr {Nb : Set M} {R R' : M → M} {O : Set M} {sd : Bool → Set M}
     (hpre : frontier Nb ∩ R ⁻¹' O = frontier Nb ∩ R' ⁻¹' O)

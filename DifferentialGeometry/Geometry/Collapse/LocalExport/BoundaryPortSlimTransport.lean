@@ -2,6 +2,7 @@ import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundarySupplySlots
 import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryPortGlobalBlockMapBridge
 import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryPortSlimGraphApprox
 import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryPortSlimRowsSupply
+import DifferentialGeometry.Analysis.Normed.FiniteBlock
 
 set_option autoImplicit false
 
@@ -29,9 +30,8 @@ attribute [local instance] interiorCharted interiorManifold
 
 theorem blockRestrict_congr {κ : Type*} (i₁ i₂ : DecidableEq κ) {s₁ s₂ : Finset κ}
     (hs : s₁ = s₂) (x : BlockSpace (fun _ : κ => ℝ²)) :
-    (letI := i₁; blockRestrict s₁ x) = (letI := i₂; blockRestrict s₂ x) := by
-  subst hs
-  rw [Subsingleton.elim i₁ i₂]
+    (letI := i₁; blockRestrict s₁ x) = (letI := i₂; blockRestrict s₂ x) :=
+  DifferentialGeometry.Analysis.blockRestrict_congr i₁ i₂ hs x
 
 variable {K : ℕ} {A : ℝ → ℝ} {β : ℕ → ℝ}
   {βd εN Λ w Δ σs σc μ b s b' s' ε γc βc Lmax τ γ δ εr e T V vs ζ Λz θ : ℝ}

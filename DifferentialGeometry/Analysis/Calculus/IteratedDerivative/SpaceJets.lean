@@ -269,7 +269,7 @@ theorem spaceJet_comp_Icc
     FormalMultilinearSeries.compAlongOrderedFinpartition, ftaylorSeries, Function.comp_def] using
     iteratedFDeriv_comp hΦp hup le_rfl
 
-theorem SpaceJetDiff.fderiv
+protected theorem SpaceJetDiff.fderiv
     {G : ℝ → E → F} {J : Set ℝ} {V : Set E} {q : ℕ}
     (hG : SpaceJetDiff q G J V) :
     SpaceJetDiff q (fun t x => _root_.fderiv ℝ (G t) x) J V := by

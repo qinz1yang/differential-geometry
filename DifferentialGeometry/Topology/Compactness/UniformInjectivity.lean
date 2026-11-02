@@ -2,12 +2,44 @@ import Mathlib.Topology.Separation.Hausdorff
 import Mathlib.Topology.Order.Compact
 import Mathlib.Topology.MetricSpace.Pseudo.Lemmas
 import DifferentialGeometry.Topology.Embedding.Compact
+import DifferentialGeometry.Topology.Embedding.OpenStrip
 
 open Set Filter Topology
 
 namespace DifferentialGeometry.Topology.Compactness
 
-set_option backward.isDefEq.respectTransparency false in
+theorem exists_isOpen_injOn_of_isCompact_of_locallyInjOn {X Y : Type*} [TopologicalSpace X]
+    [TopologicalSpace Y] [T2Space Y] {f : X → Y} {N K : Set X} (hN : IsOpen N)
+    (hf : ContinuousOn f N) (hK : IsCompact K) (hKN : K ⊆ N) (hinj : InjOn f K)
+    (hloc : ∀ x ∈ K, ∃ U ∈ 𝓝 x, InjOn f U) :
+    ∃ N', IsOpen N' ∧ K ⊆ N' ∧ N' ⊆ N ∧ InjOn f N' := by
+  let O : Set (X × X) := {z | ∀ᶠ w in 𝓝 z, f w.1 = f w.2 → w.1 = w.2}
+  have hO : IsOpen O := isOpen_setOfPred_eventually_nhds
+  have hKO : K ×ˢ K ⊆ O := by
+    rintro ⟨x, y⟩ ⟨hx, hy⟩
+    by_cases hxy : x = y
+    · subst hxy
+      obtain ⟨U, hU, hinjU⟩ := hloc x hx
+      change ∀ᶠ w in 𝓝 (x, x), f w.1 = f w.2 → w.1 = w.2
+      filter_upwards [prod_mem_nhds hU hU] with w hw heq using hinjU hw.1 hw.2 heq
+    · have hne : f x ≠ f y := fun h => hxy (hinj hx hy h)
+      have hcx : ContinuousAt f x := hf.continuousAt (hN.mem_nhds (hKN hx))
+      have hcy : ContinuousAt f y := hf.continuousAt (hN.mem_nhds (hKN hy))
+      have h1 : Tendsto (fun w : X × X => f w.1) (𝓝 (x, y)) (𝓝 (f x)) :=
+        (hcx.comp continuousAt_fst).tendsto
+      have h2 : Tendsto (fun w : X × X => f w.2) (𝓝 (x, y)) (𝓝 (f y)) :=
+        (hcy.comp continuousAt_snd).tendsto
+      have hopen : IsOpen {p : Y × Y | p.1 ≠ p.2} :=
+        (isClosed_eq continuous_fst continuous_snd).isOpen_compl
+      change ∀ᶠ w in 𝓝 (x, y), f w.1 = f w.2 → w.1 = w.2
+      filter_upwards [(h1.prodMk_nhds h2) (hopen.mem_nhds hne)] with w hw heq
+      exact absurd heq hw
+  obtain ⟨u, v, hu, hv, hKu, hKv, huv⟩ := generalized_tube_lemma hK hK hO hKO
+  refine ⟨u ∩ v ∩ N, (hu.inter hv).inter hN, fun x hx => ⟨⟨hKu hx, hKv hx⟩, hKN hx⟩,
+    inter_subset_right, fun x hx y hy hxy => ?_⟩
+  have hmem : (x, y) ∈ O := huv ⟨hx.1.1, hy.1.2⟩
+  exact hmem.self_of_nhds hxy
+
 theorem exists_isClosedEmbedding_on_Icc
     {X Z : Type*} [TopologicalSpace X] [CompactSpace X]
     [TopologicalSpace Z] [T2Space Z]
@@ -18,31 +50,8 @@ theorem exists_isClosedEmbedding_on_Icc
     ∃ ε > 0, ∃ hερ : ε < ρ,
       IsClosedEmbedding (fun z : X × Icc (0 : ℝ) ε ↦
         f (z.1, ⟨z.2.1, z.2.2.1, z.2.2.2.trans hερ.le⟩)) := by
-  let t₀ : Icc (0 : ℝ) ρ := ⟨0, le_rfl, hρ.le⟩
-  obtain ⟨V, hV, hinj⟩ := DifferentialGeometry.Topology.exists_injOn_prod_nhds_of_compact hf hzero hlocal
-  have hV' : V ∈ comap (Subtype.val : Icc (0 : ℝ) ρ → ℝ) (𝓝 0) := by
-    simpa only [t₀, nhds_subtype_eq_comap] using hV
-  obtain ⟨A, hA, hAV⟩ := mem_comap.mp hV'
-  obtain ⟨δ, hδ, hδA⟩ := Metric.mem_nhds_iff.mp hA
-  let ε := min (ρ / 2) (δ / 2)
-  have hε : 0 < ε := lt_min (half_pos hρ) (half_pos hδ)
-  have hερ : ε < ρ := (min_le_left _ _).trans_lt (half_lt_self hρ)
-  let j : Icc (0 : ℝ) ε → Icc (0 : ℝ) ρ := fun r ↦
-    ⟨r.1, r.2.1, r.2.2.trans hερ.le⟩
-  have hj : Continuous j := continuous_subtype_val.subtype_mk _
-  have hjV : ∀ r, j r ∈ V := by
-    intro r
-    apply hAV
-    apply hδA
-    change dist r.1 0 < δ
-    rw [Real.dist_eq, sub_zero, abs_of_nonneg r.2.1]
-    exact (r.2.2.trans (min_le_right _ _)).trans_lt (half_lt_self hδ)
-  refine ⟨ε, hε, hερ, ?_⟩
-  apply (hf.comp (continuous_id.prodMap hj)).isClosedEmbedding
-  intro z w heq
-  have heq' : (z.1, j z.2) = (w.1, j w.2) :=
-    hinj ⟨mem_univ _, hjV z.2⟩ ⟨mem_univ _, hjV w.2⟩ heq
-  exact Prod.ext (Prod.mk.inj heq').1
-    (Subtype.ext (congrArg (fun y : Icc (0 : ℝ) ρ ↦ y.1) (Prod.mk.inj heq').2))
+  obtain ⟨ε, hε, hερ, hemb⟩ :=
+    DifferentialGeometry.Topology.exists_isClosedEmbedding_prod_Icc hρ hf hzero hlocal
+  exact ⟨ε, hε, hερ, hemb⟩
 
 end DifferentialGeometry.Topology.Compactness

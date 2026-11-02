@@ -1,5 +1,7 @@
 import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.KappaSolutions.AncientReducedVolumeTerminalReduction
 import DifferentialGeometry.Geometry.Neck.ModelWitness
+import Mathlib.Topology.Order.LiminfLimsup
+import Mathlib.Topology.Order.OrderClosed
 
 set_option autoImplicit false
 noncomputable section
@@ -45,19 +47,17 @@ theorem ancient_reducedVolume_antitone_of_terminal_semicontinuity
     (hlower : TerminalReducedVolumeLowerSemicontinuous F p)
     (hupper : TerminalReducedVolumeUpperSemicontinuous F p) :
     AntitoneOn (intrinsicReducedVolume F.S 0 p) (Set.Ioi 0) := by
-  intro tau₁ h₁ tau₂ h₂ h₁₂
-  have hregular : ∀ᶠ T in 𝓝[<] (0 : ℝ), T ∈ ancientTimeInterval.regular := by
+  apply antitoneOn_of_frequently_antitoneOn_of_tendsto
+    (l := 𝓝[<] (0 : ℝ))
+    (F := fun T : ℝ => intrinsicReducedVolume F.S T p)
+    (f := intrinsicReducedVolume F.S 0 p)
+    (s := Set.Ioi 0)
+  · apply Filter.Eventually.frequently
     filter_upwards [self_mem_nhdsWithin] with T hT
-    simpa only [ancientTimeInterval_regular, Set.mem_Iio] using hT
-  have hcompare : ∀ᶠ T in 𝓝[<] (0 : ℝ),
-      intrinsicReducedVolume F.S T p tau₂ ≤ intrinsicReducedVolume F.S T p tau₁ := by
-    filter_upwards [hregular] with T hT
-    exact (ancient_reducedVolume_antitone_of_regular_base F hF p hT) h₁ h₂ h₁₂
-  have hliminf := Filter.liminf_le_liminf hcompare
-  have hliminf_limsup := Filter.liminf_le_limsup (f := 𝓝[<] (0 : ℝ))
-    (u := fun T : ℝ => intrinsicReducedVolume F.S T p tau₁)
-  exact (hlower tau₂ h₂).trans
-    (hliminf.trans (hliminf_limsup.trans (hupper tau₁ h₁)))
+    exact ancient_reducedVolume_antitone_of_regular_base F hF p
+      (by simpa only [ancientTimeInterval_regular, Set.mem_Iio] using hT)
+  · intro tau htau
+    exact tendsto_of_le_liminf_of_limsup_le (hlower tau htau) (hupper tau htau)
 
 omit [I.Boundaryless] in
 theorem terminalReducedVolume_lowerSemicontinuous_of_metric_eq_const

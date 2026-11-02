@@ -100,7 +100,7 @@ private theorem halfSpace_volume :
         rw [hempty] at this
         exact this.elim
       linarith
-    rw [← tsum_subtype_eq_of_support_subset hsupp]
+    rw [← Measure.tsum_subtype_eq_of_support_subset hsupp]
     exact tsum_ofReal_pou_eq_one (I := Ihs) ρ x
   rw [hsum, withDensity_one]
 

@@ -94,12 +94,12 @@ variable
   (hcd : Disjoint (c.chart '' Metric.closedBall 0 2) (d.chart '' Metric.closedBall 0 2))
   (hcd' : Disjoint (c'.chart '' Metric.closedBall 0 2) (d'.chart '' Metric.closedBall 0 2))
   (a : Sphere (n := 3) ≃ₜ Sphere (n := 3))
-  [ChartedSpace E3 (Quotient c' d' hcd' a)] [IsManifold (𝓡 3) ∞ (Quotient c' d' hcd' a)]
+  [ChartedSpace E3 (SelfAttachment.Quotient c' d' hcd' a)] [IsManifold (𝓡 3) ∞ (SelfAttachment.Quotient c' d' hcd' a)]
 
 theorem core_orientation_of_chart_transport
     (oM : ManifoldOrientation (𝓡 3) M 3) (oN : ManifoldOrientation (𝓡 3) N 3)
     (hF : F.preservesOrientation oM oN)
-    (O' : ManifoldOrientation (𝓡 3) (Quotient c' d' hcd' a) 3)
+    (O' : ManifoldOrientation (𝓡 3) (SelfAttachment.Quotient c' d' hcd' a) 3)
     (hcore' : IsLocalDiffeomorph (𝓡 3) (𝓡 3) ∞ (coreInteriorInclusion c' d' hcd' a))
     (hcoreO' : ∀ x, Orientation.map (Fin 3)
       (hcore'.mfderivToContinuousLinearEquiv (by simp) x).toLinearEquiv
@@ -108,7 +108,7 @@ theorem core_orientation_of_chart_transport
     let _ := DifferentialGeometry.Manifold.Homeomorph.pullbackChartedSpace (H := E3) Hq
     let _ := DifferentialGeometry.Manifold.Homeomorph.instIsManifoldPullback (I := 𝓡 3) (n := ∞) Hq
     let G := DifferentialGeometry.Manifold.Homeomorph.pullbackDiffeomorph (I := 𝓡 3) (n := ∞) Hq
-    ∀ (O : ManifoldOrientation (𝓡 3) (Quotient c d hcd a) 3),
+    ∀ (O : ManifoldOrientation (𝓡 3) (SelfAttachment.Quotient c d hcd a) 3),
       G.preservesOrientation O O' →
       ∀ (hcore : IsLocalDiffeomorph (𝓡 3) (𝓡 3) ∞ (coreInteriorInclusion c d hcd a)),
       ∀ x, Orientation.map (Fin 3)

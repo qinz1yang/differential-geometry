@@ -25,6 +25,8 @@ import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.CanonicalNeighborho
 import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.CanonicalNeighborhood.TerminalCurvatureJets
 import DifferentialGeometry.Geometry.Neck.FiniteHornGeometry
 import DifferentialGeometry.Geometry.Neck.ModelWitness
+import DifferentialGeometry.Geometry.Compactness.CheegerGromov.SourceCapture
+import DifferentialGeometry.Topology.MetricSpace.CompactClosure
 
 set_option autoImplicit false
 noncomputable section
@@ -386,29 +388,9 @@ theorem metricSourceCapture_of_metric_lower_crossModel
             (mfderiv I3 I3 (F.partialDiffeomorph i) y v)
             (mfderiv I3 I3 (F.partialDiffeomorph i) y v)) :
     MetricSourceCapture F := by
-  have hrs : RiemannianMetricComplete (I := I3) P.metric :=
-    ⟨MetricComplete.complete P hcomplete⟩
-  intro r hr
-  have hR : 0 < L * r + 1 := by positivity
-  have hrr : r ≤ (L * r + 1) / L := by
-    rw [le_div_iff₀ hL]
-    linarith [hr.le, hL]
-  have hK : IsCompact
-      (riemannianClosedBallOf (I := I3) P.metric P.basepoint (L * r + 1)) :=
-    RiemannianMetricComplete.closedEBall_isCompact hrs P.basepoint (L * r + 1)
-  filter_upwards [hlower (L * r + 1) hR] with i hi
-  obtain ⟨hsrc, hbd⟩ := hi
-  have hcap := PartialDiffeomorph.ball_subset_image_closedBall_of_metric_lower (J := I3) (I := I3)
-    P.metric ((X.obj (f i)).metric) (F.partialDiffeomorph i) P.basepoint hR hL hK hsrc hbd
-  have hbase : (F.partialDiffeomorph i) P.basepoint = (X.obj (f i)).basepoint :=
-    F.basepoint_map i
-  intro z hz
-  have hz' : z ∈ riemannianBallOf (I := I3) ((X.obj (f i)).metric)
-      ((F.partialDiffeomorph i) P.basepoint) ((L * r + 1) / L) := by
-    rw [hbase]
-    exact DifferentialGeometry.riemannianBallOf_mono _ _ hrr hz
-  obtain ⟨w, hw, hwz⟩ := hcap hz'
-  exact ⟨w, hsrc hw, hwz⟩
+  simpa only [MetricSourceCapture] using
+    _root_.DifferentialGeometry.CheegerGromovCompactness.metricSourceCapture_of_metric_lower_crossModel
+      (I := I3) F hcomplete hL hlower
 
 theorem isCompact_closure_source_of_subset_closedBall
     {X : PointedRiemannianSeq.{u, 0, 0} I3} {P : PointedRiemannianManifold.{u, 0, 0} I3}
@@ -418,13 +400,8 @@ theorem isCompact_closure_source_of_subset_closedBall
       (F.partialDiffeomorph i).source ⊆
         riemannianClosedBallOf (I := I3) P.metric P.basepoint R) :
     ∀ i, IsCompact (closure (F.partialDiffeomorph i).source) := by
-  have hrs : RiemannianMetricComplete (I := I3) P.metric :=
-    ⟨MetricComplete.complete P hcomplete⟩
-  intro i
-  obtain ⟨R, hR⟩ := hbounded i
-  have hK := RiemannianMetricComplete.closedEBall_isCompact hrs P.basepoint R
-  exact IsCompact.of_isClosed_subset hK isClosed_closure
-    ((closure_mono hR).trans (le_of_eq hK.isClosed.closure_eq))
+  exact _root_.DifferentialGeometry.Topology.isCompact_closure_source_of_subset_closedBall
+    (I := I3) F hcomplete hbounded
 
 theorem metricScalarAt_limit_le_of_eventually_le
     {X : PointedRiemannianSeq.{u, 0, 0} I3} {P : PointedRiemannianManifold.{u, 0, 0} I3}

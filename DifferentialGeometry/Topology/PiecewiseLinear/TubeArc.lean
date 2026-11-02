@@ -4,6 +4,7 @@ Released under Apache 2.0 license as described in the file LICENSE.
 Authors: DifferentialGeometry contributors
 -/
 import DifferentialGeometry.Topology.PiecewiseLinear.TubeGeneralPath
+import DifferentialGeometry.Topology.Order.FirstExit
 
 open Set Topology Metric
 
@@ -14,24 +15,55 @@ local notation "E3" => EuclideanSpace ℝ (Fin 3)
 theorem exists_first_notMem_param {O : Set E3} (hO : IsOpen O) {u v : E3} {l : ℝ}
     (hl : u + l • (v - u) ∈ O) (hv : ∃ s ∈ Icc l 1, u + s • (v - u) ∉ O) :
     ∃ t ∈ Ioc l 1, u + t • (v - u) ∉ O ∧ ∀ s ∈ Ico l t, u + s • (v - u) ∈ O := by
-  set T := {t : ℝ | t ∈ Icc l 1 ∧ u + t • (v - u) ∉ O} with hT
-  have hTc : IsClosed T := isClosed_Icc.inter (hO.isClosed_compl.preimage (by fun_prop))
-  have hTne : T.Nonempty := by
-    obtain ⟨s, hs, hsO⟩ := hv
-    exact ⟨s, hs, hsO⟩
-  have hTb : BddBelow T := ⟨l, fun t ht => ht.1.1⟩
-  have hmem := hTc.csInf_mem hTne hTb
-  have hpos : l < sInf T := by
-    rcases hmem.1.1.lt_or_eq with h | h
+  obtain ⟨s, hs, hsO⟩ := hv
+  have hl1le : l ≤ 1 := hs.1.trans hs.2
+  have hl1 : l < 1 := by
+    rcases hl1le.lt_or_eq with h | h
     · exact h
     · exfalso
-      apply hmem.2
-      rw [← h]
-      exact hl
-  refine ⟨sInf T, ⟨hpos, hmem.1.2⟩, hmem.2, fun s hs => ?_⟩
-  by_contra hno
-  have := csInf_le hTb ⟨⟨hs.1, hs.2.le.trans hmem.1.2⟩, hno⟩
-  linarith [hs.2]
+      apply hsO
+      have hs1 : s = 1 := le_antisymm hs.2 (by simpa [h] using hs.1)
+      simpa [hs1, h] using hl
+  let c : ℝ := 1 - l
+  have hc : 0 < c := by dsimp [c]; linarith
+  let γ : ℝ → E3 := fun t => u + (l + t * c) • (v - u)
+  have hγ : ContinuousOn γ (Icc 0 1) := by
+    dsimp [γ]
+    fun_prop
+  have h0 : γ 0 ∈ O := by
+    change u + (l + 0 * c) • (v - u) ∈ O
+    simpa using hl
+  have hex : ∃ t ∈ Icc 0 1, γ t ∉ O := by
+    refine ⟨(s - l) / c, ⟨?_, ?_⟩, ?_⟩
+    · exact div_nonneg (sub_nonneg.mpr hs.1) hc.le
+    · rw [div_le_one hc]
+      dsimp [c]
+      linarith [hs.2]
+    · have harg : l + ((s - l) / c) * c = s := by
+        field_simp [hc.ne']
+        ring
+      change u + (l + ((s - l) / c) * c) • (v - u) ∉ O
+      rw [harg]
+      exact hsO
+  obtain ⟨τ, hτ, hτO, hτbefore⟩ :=
+    DifferentialGeometry.Topology.exists_first_notMem_of_isOpen hO hγ h0 hex
+  refine ⟨l + τ * c, ⟨?_, ?_⟩, ?_, fun s' hs' => ?_⟩
+  · have := mul_pos hτ.1 hc
+    linarith
+  · have htc : τ * c ≤ 1 * c := mul_le_mul_of_nonneg_right hτ.2 hc.le
+    have hlc : l + c = 1 := by dsimp [c]; ring
+    nlinarith
+  · simpa [γ] using hτO
+  · have hσ0 : 0 ≤ (s' - l) / c := div_nonneg (sub_nonneg.mpr hs'.1) hc.le
+    have hστ : (s' - l) / c < τ := by
+      rw [div_lt_iff₀ hc]
+      linarith [hs'.2]
+    have harg : l + ((s' - l) / c) * c = s' := by
+      field_simp [hc.ne']
+      ring
+    have := hτbefore ((s' - l) / c) ⟨hσ0, hστ⟩
+    change u + (l + ((s' - l) / c) * c) • (v - u) ∈ O at this
+    rwa [harg] at this
 
 theorem exists_crossing_params {X W : Set E3} (hXc : IsClosed X) (hWc : IsClosed W)
     (hXW : X ⊆ interior W) {w : ℕ → E3} {N : ℕ} (hN : 0 < N) (hw0 : w 0 ∈ X) (hwN : w N ∉ W)

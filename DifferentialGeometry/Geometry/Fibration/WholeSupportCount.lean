@@ -1,6 +1,7 @@
 import DifferentialGeometry.Geometry.Collapse.LocalChartFamilyCurvatureEdgeSections
 import DifferentialGeometry.Geometry.Fibration.AdjustmentChoice
 import DifferentialGeometry.Geometry.Fibration.SlimRawAlignment
+import DifferentialGeometry.Geometry.Comparison.Volume.Model
 
 set_option autoImplicit false
 
@@ -28,7 +29,8 @@ theorem fc08Ratio_mono {r t : ℝ} (hr : 0 ≤ r) (hrt : r ≤ t) :
       modelVolume (-(1 ^ 2)) 3 t / modelVolume (-(1 ^ 2)) 3 (1 / 3) := by
   have hden : 0 < modelVolume (-(1 ^ 2)) 3 (1 / 3) :=
     modelVolume_pos (by norm_num) (by norm_num) ⟨by norm_num, by norm_num⟩
-  exact div_le_div_of_nonneg_right (negative_modelVolume_mono_radius hr hrt 3) hden.le
+  exact div_le_div_of_nonneg_right
+    (modelVolume_mono_of_nonpos (by norm_num) hr hrt 3) hden.le
 
 theorem fc08Ratio_nonneg {t : ℝ} (ht : 0 ≤ t) :
     0 ≤ modelVolume (-(1 ^ 2)) 3 t / modelVolume (-(1 ^ 2)) 3 (1 / 3) := by

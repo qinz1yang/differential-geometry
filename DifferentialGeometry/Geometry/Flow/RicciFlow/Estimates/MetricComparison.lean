@@ -4,6 +4,7 @@ import DifferentialGeometry.Geometry.Flow.RicciFlow.Evolution.Ricci.Estimate.Qua
 import DifferentialGeometry.Geometry.Metric.Family.Comparison
 import DifferentialGeometry.Geometry.Metric.Variation.TimeDerivativeBounds
 import DifferentialGeometry.Geometry.Metric.SolutionBasic
+import DifferentialGeometry.Geometry.Metric.Completeness
 
 open DifferentialGeometry.RicciFlow
 open DifferentialGeometry.Geometry.Curvature
@@ -19,7 +20,7 @@ namespace DifferentialGeometry.RicciFlow
 
 open Bundle Set DifferentialGeometry.Tensor0SBundle
 
-open scoped Manifold ContDiff Bundle _root_.Topology
+open scoped _root_.Manifold ContDiff Bundle _root_.Topology
 
 variable {E : Type uE} [NormedAddCommGroup E] [NormedSpace Real E]
 variable [FiniteDimensional Real E] [NeZero (Module.finrank Real E)] [CompleteSpace E]
@@ -381,29 +382,28 @@ theorem complete_of_ricBound
     (ha : RiemannianMetricComplete (I := I) (S.base.metric a))
     {s : Real} (hs : s ∈ Set.Icc a b) :
     RiemannianMetricComplete (I := I) (S.base.metric s) := by
-  rcases eq_or_lt_of_le hs.1 with rfl | has
-  · exact ha
-  · have hslab' : Set.Icc a s ⊆ D.carrier :=
-      fun _ ht ↦ hslab ⟨ht.1, ht.2.trans hs.2⟩
-    have hreg' : Set.Ioc a s ⊆ D.regular :=
-      fun _ ht ↦ hreg ⟨ht.1, ht.2.trans hs.2⟩
-    have hpde := metricPDE_Icc (I := I) S hS hslab' (fun _ h => hreg' ⟨h.1, h.2.le⟩)
-    have hequiv := metricEquiv_Icc (I := I) (fun t ↦ S.base.metric t) hpde
-      (fun t ht x v ↦ hric t ⟨ht.1, ht.2.trans hs.2⟩ x v)
-      s ⟨has.le, le_rfl⟩
-    have hC : 1 ≤ Real.exp (2 * K * (s - a)) := by
-      rw [← Real.exp_zero]
-      exact Real.exp_le_exp.mpr
-        (mul_nonneg (mul_nonneg (by norm_num) hK) (sub_nonneg.mpr has.le))
-    refine RiemannianMetricComplete.of_uniformEquiv ha hC ?_
-    intro x v
-    simpa only [Real.exp_neg] using hequiv x v
+  have _ : 0 ≤ K := hK
+  let _ : IsManifold I 1 M := IsManifold.of_le (n := ∞) (by decide)
+  have hpde := metricPDE_Icc (I := I) S hS hslab (fun r hr => hreg ⟨hr.1, hr.2.le⟩)
+  have hpde' : ∀ r ∈ Set.Icc a b, ∀ x : M, ∀ v w : TangentSpace I x,
+      HasDerivWithinAt (fun u => (S.base.metric u).inner x v w)
+        ((-2 : ℝ) * metricRicciAt (S.base.metric r) x (vec2 v w))
+        (Set.Icc a b) r := by
+    intro r hr x v w
+    simpa only [← metricRicciAt_apply_eq_ricciTensor] using hpde r hr x v w
+  have hric' : ∀ r ∈ Set.Icc a b, ∀ x : M, ∀ v : TangentSpace I x,
+      |metricRicciAt (S.base.metric r) x (vec2 v v)| ≤
+        K * (S.base.metric r).inner x v v := by
+    intro r hr x v
+    simpa only [← metricRicciAt_apply_eq_ricciTensor] using hric r hr x v
+  exact riemannianMetricComplete_of_abs_ricci_le (g := fun r => S.base.metric r)
+    hpde' hric' hs ⟨le_rfl, hs.1.trans hs.2⟩ ha
 
 end DifferentialGeometry.RicciFlow
 
 namespace DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood
 
-open scoped Manifold ContDiff
+open scoped _root_.Manifold ContDiff
 
 variable {E : Type uE} [NormedAddCommGroup E] [NormedSpace ℝ E]
   [FiniteDimensional ℝ E] [CompleteSpace E]
@@ -439,7 +439,7 @@ end DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood
 namespace DifferentialGeometry.RicciFlow
 
 open DifferentialGeometry.Geometry.Curvature
-open scoped Manifold ContDiff
+open scoped _root_.Manifold ContDiff
 
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
   [FiniteDimensional ℝ E]
@@ -458,19 +458,49 @@ theorem complete_at_earlier_time_of_ricci_nonnegative
     RiemannianMetricComplete (I := I) (S.base.metric s) := by
   let _ : CompleteSpace E := FiniteDimensional.complete ℝ E
   let _ : IsManifold I 1 M := IsManifold.of_le (n := ∞) (by decide)
+  have hcont : ∀ x : M, ∀ v : TangentSpace I x,
+      ContinuousOn (fun r => (S.base.metric r).inner x v v) (Set.Icc s b) := by
+    intro x v
+    have hc : ContinuousOn (fun r => (S.base.metric r).inner x v v) D.carrier := by
+      rw [continuousOn_iff_continuous_domRestrict]
+      exact hS.smoothMetric.metricTensor_cont.eval_continuous
+        (P := {r : ℝ // r ∈ D.carrier}) (τ := Subtype.val) (b := fun _ => x)
+        continuous_subtype_val (fun p => p.2) continuous_const
+        (v := fun i _ => vec2 v v i) (fun _ => continuous_const)
+    exact hc.mono (fun q hq => hslab ⟨hs.1.trans hq.1, hq.2⟩)
+  have hpde' : ∀ r ∈ Set.Ioo s b, ∀ x : M, ∀ v w : TangentSpace I x,
+      HasDerivWithinAt (fun u => (S.base.metric u).inner x v w)
+        ((-2 : ℝ) * metricRicciAt (S.base.metric r) x (vec2 v w))
+        (Set.Ioo s b) r := by
+    intro r hr x v w
+    have h := metricDerivAt (I := I) S hS
+      ⟨r, hreg ⟨hs.1.trans_lt hr.1, hr.2⟩⟩ x v w
+    have h' : HasDerivAt (fun u => (S.base.metric u).inner x v w)
+        ((-2 : ℝ) * metricRicciAt (S.base.metric r) x (vec2 v w)) r := by
+      simpa only [SolutionOn.family, SolutionOn.ricciAt, SolutionFamily.ricciAt] using h
+    exact h'.hasDerivWithinAt
+  have hRic' : ∀ q ∈ Set.Ioo s b, ∀ x : M, ∀ u : TangentSpace I x,
+      -(0 : ℝ) * (S.base.metric q).inner x u u ≤
+        metricRicciAt (S.base.metric q) x (vec2 u u) := by
+    intro q hq x u
+    have h := hRic q ⟨hs.1.trans_lt hq.1, hq.2⟩ x u
+    simpa only [zero_mul, neg_zero, SolutionOn.ricciAt, SolutionFamily.ricciAt] using h
+  have hle : ∀ x : M, ∀ v : TangentSpace I x,
+      (S.base.metric b).inner x v v ≤ (S.base.metric s).inner x v v := by
+    intro x v
+    have h := inner_le_exp_mul_of_ricci_lower_bound (g := fun r => S.base.metric r)
+      (a := s) (b := b) (delta := 0) hs.2 hpde' hRic' x v (hcont x v)
+    simpa only [mul_zero, zero_mul, Real.exp_zero, one_mul] using h
   refine RiemannianMetricComplete.of_lower hb (c := 1) zero_lt_one ?_
   intro x v
-  have hanti :=
-    Perelman.CanonicalNeighborhood.metric_inner_antitoneOn_of_ricci_nonnegative_interior
-      S hS hslab hreg hRic x v
-  simpa only [one_mul] using hanti hs ⟨hs.1.trans hs.2, le_rfl⟩ hs.2
+  simpa only [one_mul] using hle x v
 
 end DifferentialGeometry.RicciFlow
 
 namespace DifferentialGeometry.RicciFlow
 
 open Set DifferentialGeometry.Geometry.Curvature DifferentialGeometry.Tensor0SBundle
-open scoped Manifold ContDiff
+open scoped _root_.Manifold ContDiff
 
 variable {E : Type uE} [NormedAddCommGroup E] [NormedSpace ℝ E]
   [FiniteDimensional ℝ E] {H : Type uH} [TopologicalSpace H]
@@ -487,29 +517,21 @@ theorem complete_of_abs_ricciTensor_le
     (hs : s ∈ Icc a b) (ht : t ∈ Icc a b)
     (hcomplete : RiemannianMetricComplete (S.base.metric t)) :
     RiemannianMetricComplete (S.base.metric s) := by
+  let _ : CompleteSpace E := FiniteDimensional.complete ℝ E
+  let _ : IsManifold I 1 M := IsManifold.of_le (n := ∞) (by decide)
   have hpde := metricPDE_Icc S hS hslab hreg
-  refine RiemannianMetricComplete.of_lower hcomplete
-    (Real.exp_pos (-(2 * K * |t - s|))) ?_
-  intro x v
-  have hderiv : ∀ r ∈ Icc a b,
-      ∃ d : ℝ, HasDerivWithinAt (fun u => (S.base.metric u).inner x v v)
-        d (Icc a b) r ∧ |d| ≤ (2 * K) * (S.base.metric r).inner x v v := by
-    intro r hr
-    refine ⟨_, hpde r hr x v v, ?_⟩
-    rw [abs_mul, abs_neg, abs_two]
-    calc
-      2 * |ricciTensor (S.base.metric r) x v v| ≤
-          2 * (K * (S.base.metric r).inner x v v) :=
-        mul_le_mul_of_nonneg_left (hRic r hr x v) (by norm_num)
-      _ = (2 * K) * (S.base.metric r).inner x v v := by ring
-  have hbound := inner_le_exp_mul_inner_of_abs_deriv_le S.base.metric x v hderiv ht hs
-  calc
-    Real.exp (-(2 * K * |t - s|)) * (S.base.metric t).inner x v v ≤
-        Real.exp (-(2 * K * |t - s|)) *
-          (Real.exp (2 * K * |t - s|) * (S.base.metric s).inner x v v) :=
-      mul_le_mul_of_nonneg_left hbound (Real.exp_pos _).le
-    _ = (S.base.metric s).inner x v v := by
-      rw [← mul_assoc, ← Real.exp_add, neg_add_cancel, Real.exp_zero, one_mul]
+  have hpde' : ∀ r ∈ Icc a b, ∀ x : M, ∀ v w : TangentSpace I x,
+      HasDerivWithinAt (fun u => (S.base.metric u).inner x v w)
+        ((-2 : ℝ) * metricRicciAt (S.base.metric r) x (vec2 v w)) (Icc a b) r := by
+    intro r hr x v w
+    simpa only [← metricRicciAt_apply_eq_ricciTensor] using hpde r hr x v w
+  have hric' : ∀ r ∈ Icc a b, ∀ x : M, ∀ v : TangentSpace I x,
+      |metricRicciAt (S.base.metric r) x (vec2 v v)| ≤
+        K * (S.base.metric r).inner x v v := by
+    intro r hr x v
+    simpa only [← metricRicciAt_apply_eq_ricciTensor] using hRic r hr x v
+  exact riemannianMetricComplete_of_abs_ricci_le (g := fun r => S.base.metric r)
+    hpde' hric' hs ht hcomplete
 
 theorem complete_of_curvature_bound
     {D : RealTimeInterval} (S : SolutionOn (I := I) (M := M) D)

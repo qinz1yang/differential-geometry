@@ -207,14 +207,14 @@ instance CircleRegion.traceCompactSpace : CompactSpace (R.traceSet i) :=
 theorem CircleRegion.trace_isBoundaryPoint_iff {R : CircleRegion W} {i : Fin R.definingCount}
     {x : R.traceSet i} :
     (𝓡∂ 1).IsBoundaryPoint x ↔ R.traceBd i x.1 :=
-  DifferentialGeometry.Topology.Manifold.normalCrossingTrace_isBoundaryPoint_iff
+  (DifferentialGeometry.Topology.Manifold.isManifold_trace_of_normalCrossing
     (C := R.cornerBase) R.defining i R.defining_smooth R.defining_regular R.depth_le_two
-    R.defining_independent R.cornerBase_eq
+    R.defining_independent R.cornerBase_eq).2.2.2 x
 
 theorem CircleRegion.trace_val_isSmoothEmbedding :
     IsSmoothEmbedding (𝓡∂ 1) (𝓡 2) ∞ (Subtype.val : R.traceSet i → R.Base) :=
-  DifferentialGeometry.Topology.Manifold.normalCrossingTrace_val_isSmoothEmbedding
+  (DifferentialGeometry.Topology.Manifold.isManifold_trace_of_normalCrossing
     (C := R.cornerBase) R.defining i R.defining_smooth R.defining_regular R.depth_le_two
-    R.defining_independent R.cornerBase_eq
+    R.defining_independent R.cornerBase_eq).2.1
 
 end DifferentialGeometry.Topology.ThreeManifold.GraphManifold

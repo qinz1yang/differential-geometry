@@ -8,6 +8,7 @@ import Mathlib.Topology.UniformSpace.Ascoli
 import DifferentialGeometry.Geometry.Compactness.CheegerGromov.BoundedGeometry.NormalCoordinates.RadiusProfile
 import DifferentialGeometry.Geometry.Compactness.CheegerGromov.Gluing.CenterMap.Indexing
 import DifferentialGeometry.Geometry.Compactness.CheegerGromov.Gluing.Source.Cage
+import DifferentialGeometry.Geometry.Comparison.NormalCoordinates.BallBounds
 
 open DifferentialGeometry.Geometry.Curvature
 open DifferentialGeometry.Geometry.Connection
@@ -79,37 +80,22 @@ theorem normalChart_image_closedBall_subset_expMapC2_ball
   let : MetricSpace Y.M := P.ms
   let : RiemannianBundle (fun x : Y.M => TangentSpace I x) :=
     ⟨Y.metric.toRiemannianMetric⟩
-  have hEnorm :
-      ∀ x : Y.M, ∀ v : TangentSpace I x,
-        ‖v‖ₑ = ENNReal.ofReal (Real.sqrt (Y.metric.inner x v v)) := by
-    intro x v
-    rw [← ofReal_norm, norm_eq_sqrt_real_inner]
-    rfl
-  rintro a ⟨q, hq, rfl⟩
-  have hdist_le : dist c q ≤ R := by
-    simpa [dist_comm] using (Metric.mem_closedBall.mp hq)
-  have hed : riemannianEDist I c q = ENNReal.ofReal (dist c q) := by
-    calc
-      riemannianEDist I c q =
-          (letI : EMetricSpace Y.M := Y.emetricSpace (I := I); edist c q) := by rfl
-      _ = ENNReal.ofReal (dist c q) := P.realizes c q
-  have hfin : riemannianEDist I c q ≠ (⊤ : ℝ≥0∞) := by
-    rw [hed]; exact ENNReal.ofReal_ne_top
-  have hsmall : (riemannianEDist I c q).toReal < metricCoerciveExpRadius (I := I) Y.metric c := by
-    rw [hed, ENNReal.toReal_ofReal (dist_nonneg : 0 ≤ dist c q)]
-    exact lt_of_le_of_lt hdist_le hR
-  obtain ⟨v, hv_target, _hv_dom, hv_len, hy_eq⟩ :=
-    metricBall_subset_normalBall_of_exp (I := I) Y.metric c hEnorm hfin hsmall
-  have hchart : NormalCoordinates.normalChartAt (I := I) Y.metric c q = v := by
-    have hsymm : (NormalCoordinates.normalChartAt (I := I) Y.metric c).symm v = q := by
-      rw [NormalCoordinates.normalChartAt_symm_apply (I := I) Y.metric c hv_target]
-      exact hy_eq.symm
-    rw [← hsymm]
-    exact (NormalCoordinates.normalChartAt (I := I) Y.metric c).right_inv hv_target
-  rw [Metric.mem_ball, dist_zero_right, hchart]
-  have hsq : Real.sqrt (Y.metric.inner c v v) < metricCoerciveExpRadius (I := I) Y.metric c := by
-    rw [hv_len]; exact hsmall
-  exact norm_lt_expMapC2Radius_of_sqrt_inner_lt (I := I) Y.metric c hsq
+  let : (x : Y.M) → InnerProductSpace ℝ (TangentSpace I x) :=
+    Y.riemInner (I := I)
+  let : IsRiemannianManifold I Y.M := P.isRiemannianManifold Y
+  have hreal : ∀ x y : Y.M, dist x y = (riemannianEDist I x y).toReal := by
+    intro x y
+    rw [← IsRiemannianManifold.out (I := I) x y, edist_dist,
+      ENNReal.toReal_ofReal dist_nonneg]
+  have hcoerc : 0 < metricCoerciveConst (I := I) Y.metric c :=
+    metricCoerciveConst_pos (I := I) Y.metric c
+  have hsc : 0 < Real.sqrt (metricCoerciveConst (I := I) Y.metric c) :=
+    Real.sqrt_pos.mpr hcoerc
+  have hσ : R / Real.sqrt (metricCoerciveConst (I := I) Y.metric c) <
+      expMapC2Radius (I := I) Y.metric c := by
+    rw [metricCoerciveExpRadius] at hR
+    rwa [div_lt_iff₀ hsc, mul_comm]
+  exact Geometry.NormalCoordinates.normalChart_image_closedBall_subset_ball (I := I) Y hreal hR hσ
 
 theorem normalChart_image_closedBall_subset_ball_of_coercive_bound
     (Y : PointedRiemannianManifold.{u, uE, uH} (I := I))
@@ -144,56 +130,14 @@ theorem normalChart_image_closedBall_subset_ball_of_coercive_bound
   let : MetricSpace Y.M := P.ms
   let : RiemannianBundle (fun x : Y.M => TangentSpace I x) :=
     ⟨Y.metric.toRiemannianMetric⟩
-  have hEnorm :
-      ∀ x : Y.M, ∀ v : TangentSpace I x,
-        ‖v‖ₑ = ENNReal.ofReal (Real.sqrt (Y.metric.inner x v v)) := by
-    intro x v
-    rw [← ofReal_norm, norm_eq_sqrt_real_inner]
-    rfl
-  rintro a ⟨q, hq, rfl⟩
-  have hdist_le : dist c q ≤ R := by
-    simpa [dist_comm] using (Metric.mem_closedBall.mp hq)
-  have hed : riemannianEDist I c q = ENNReal.ofReal (dist c q) := by
-    calc
-      riemannianEDist I c q =
-          (letI : EMetricSpace Y.M := Y.emetricSpace (I := I); edist c q) := by rfl
-      _ = ENNReal.ofReal (dist c q) := P.realizes c q
-  have hfin : riemannianEDist I c q ≠ (⊤ : ℝ≥0∞) := by
-    rw [hed]; exact ENNReal.ofReal_ne_top
-  have hsmall : (riemannianEDist I c q).toReal < metricCoerciveExpRadius (I := I) Y.metric c := by
-    rw [hed, ENNReal.toReal_ofReal (dist_nonneg : 0 ≤ dist c q)]
-    exact lt_of_le_of_lt hdist_le hR
-  obtain ⟨v, hv_target, _hv_dom, hv_len, hy_eq⟩ :=
-    metricBall_subset_normalBall_of_exp (I := I) Y.metric c hEnorm hfin hsmall
-  have hchart : NormalCoordinates.normalChartAt (I := I) Y.metric c q = v := by
-    have hsymm : (NormalCoordinates.normalChartAt (I := I) Y.metric c).symm v = q := by
-      rw [NormalCoordinates.normalChartAt_symm_apply (I := I) Y.metric c hv_target]
-      exact hy_eq.symm
-    rw [← hsymm]
-    exact (NormalCoordinates.normalChartAt (I := I) Y.metric c).right_inv hv_target
-  rw [Metric.mem_ball, dist_zero_right, hchart]
-  have hcoerc : 0 < metricCoerciveConst (I := I) Y.metric c := metricCoerciveConst_pos (I := I) Y.metric c
-  have hsc : 0 < Real.sqrt (metricCoerciveConst (I := I) Y.metric c) := Real.sqrt_pos.mpr hcoerc
-  have hcle : metricCoerciveConst (I := I) Y.metric c * ‖v‖ ^ 2 ≤ Y.metric.inner c v v :=
-    metricCoerciveConst_le (I := I) Y.metric c v
-  have hsqrt_le :
-      Real.sqrt (metricCoerciveConst (I := I) Y.metric c) * ‖v‖ ≤
-        Real.sqrt (Y.metric.inner c v v) := by
-    have hrw : Real.sqrt (metricCoerciveConst (I := I) Y.metric c) * ‖v‖
-        = Real.sqrt (metricCoerciveConst (I := I) Y.metric c * ‖v‖ ^ 2) := by
-      rw [Real.sqrt_mul (le_of_lt hcoerc), Real.sqrt_sq (norm_nonneg v)]
-    rw [hrw]
-    exact Real.sqrt_le_sqrt hcle
-  have hgc_le : Real.sqrt (Y.metric.inner c v v) ≤ R := by
-    rw [hv_len, hed, ENNReal.toReal_ofReal (dist_nonneg : 0 ≤ dist c q)]
-    exact hdist_le
-  have hbound : ‖v‖ ≤ R / Real.sqrt (metricCoerciveConst (I := I) Y.metric c) := by
-    rw [le_div_iff₀ hsc]
-    calc ‖v‖ * Real.sqrt (metricCoerciveConst (I := I) Y.metric c)
-        = Real.sqrt (metricCoerciveConst (I := I) Y.metric c) * ‖v‖ := by ring
-      _ ≤ Real.sqrt (Y.metric.inner c v v) := hsqrt_le
-      _ ≤ R := hgc_le
-  exact lt_of_le_of_lt hbound hσ
+  let : (x : Y.M) → InnerProductSpace ℝ (TangentSpace I x) :=
+    Y.riemInner (I := I)
+  let : IsRiemannianManifold I Y.M := P.isRiemannianManifold Y
+  have hreal : ∀ x y : Y.M, dist x y = (riemannianEDist I x y).toReal := by
+    intro x y
+    rw [← IsRiemannianManifold.out (I := I) x y, edist_dist,
+      ENNReal.toReal_ofReal dist_nonneg]
+  exact Geometry.NormalCoordinates.normalChart_image_closedBall_subset_ball (I := I) Y hreal hR hσ
 
 theorem normalChart_image_hatSourceCage_subset_expMapC2_ball (hd : InjectivityRadiusDecay (I := I) X) {D : Real}
     (P : forall k : Nat, ProperMetricOn (I := I) (X.obj k))

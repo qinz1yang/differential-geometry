@@ -49,6 +49,7 @@ import DifferentialGeometry.Geometry.Geodesic.FiniteMetric.Completeness
 import DifferentialGeometry.Geometry.Geodesic.Flow.FiniteMetric
 import DifferentialGeometry.Geometry.TensorField.Defs
 import DifferentialGeometry.Geometry.Curvature.Bochner.Tensor.Basic
+import DifferentialGeometry.Geometry.Curve.NormalField
 
 set_option autoImplicit false
 
@@ -124,11 +125,6 @@ theorem exists_unitNormal_closedGeodesic_dim_two
     Bundle.ContMDiffRiemannianMetric.geodesicFlowDomain_eq_univ g hr hnorm
   have hmem : ∀ (Q : TangentBundle I M) (τ : ℝ), (Q, τ) ∈ g.geodesicFlowDomain := fun Q τ => by
     rw [hD]; exact mem_univ _
-  have hshift : ∀ (k : ℤ) (t : ℝ), g.geodesicFlow p (t - k * ℓ) = g.geodesicFlow p t := by
-    intro k t
-    have h := geodesicFlow_add_int_mul g hr1 hD hper (t - k * ℓ) k
-    rw [sub_add_cancel] at h
-    exact h.symm
   set U : E := p.snd with hUdef
   obtain ⟨w, hw, hwU⟩ := exists_unit_orthogonal_dim_two g hdim p.proj (U := U) hunit
   obtain ⟨ξ, hξc, hξ, hξ0⟩ := exists_unitNormal_dim_two g hr1 hdim p (fun t => hmem p t) hunit
@@ -155,93 +151,30 @@ theorem exists_unitNormal_closedGeodesic_dim_two
     rcases hs with hs | hs
     · exact ⟨1, by rw [heq, hs]; simp⟩
     · exact ⟨-1, by rw [heq, hs]; simp⟩
-  set c : ℤ → ℝ := fun k => (((σ ^ k : ℤˣ) : ℤ) : ℝ) with hcdef
-  have hc_succ : ∀ k : ℤ, c (k + 1) = c k * ((σ : ℤ) : ℝ) := by
-    intro k
-    simp only [c, zpow_add_one, Units.val_mul, Int.cast_mul]
-  have hc_sq : ∀ k : ℤ, c k * c k = 1 := by
-    intro k
-    rcases Int.units_eq_one_or (σ ^ k) with h | h
-    · simp only [c, h]; norm_num
-    · simp only [c, h]; norm_num
-  have hc_pm : ∀ k : ℤ, c k = 1 ∨ c k = -1 := by
-    intro k
-    rcases Int.units_eq_one_or (σ ^ k) with h | h
-    · left; simp only [c, h]; norm_num
-    · right; simp only [c, h]; norm_num
-  set ν : ℝ → E := fun t => c ⌊t / ℓ⌋ • ξ (t - ⌊t / ℓ⌋ * ℓ) with hνdef
-  have hpiece : ∀ (k : ℤ) (t : ℝ), t ∈ Icc ((k : ℝ) * ℓ) (k * ℓ + ℓ) →
-      ν t = c k • ξ (t - k * ℓ) := by
-    intro k t ht
-    rcases eq_or_lt_of_le ht.2 with htop | hlt
-    · have hfl : ⌊t / ℓ⌋ = k + 1 := by
-        rw [Int.floor_eq_iff, htop]
-        constructor
-        · rw [le_div_iff₀ hℓ]; push_cast; linarith
-        · rw [div_lt_iff₀ hℓ]; push_cast; linarith
-      simp only [ν, hfl]
-      have h1 : t - ((k + 1 : ℤ) : ℝ) * ℓ = 0 := by rw [htop]; push_cast; ring
-      have h2 : t - (k : ℝ) * ℓ = ℓ := by rw [htop]; ring
-      rw [h1, h2, hξ0, hσ, smul_smul, hc_succ]
-    · have hfl : ⌊t / ℓ⌋ = k := by
-        rw [Int.floor_eq_iff]
-        constructor
-        · rw [le_div_iff₀ hℓ]; exact ht.1
-        · rw [div_lt_iff₀ hℓ]; linarith
-      simp only [ν, hfl]
-  have hpiece_cont : ∀ k : ℤ, ContinuousOn
-      (fun t => (⟨(g.geodesicFlow p t).proj, ν t⟩ : TangentBundle I M))
-      (Icc ((k : ℝ) * ℓ) (k * ℓ + ℓ)) := by
-    intro k
-    have hmaps : MapsTo (fun t : ℝ => t - k * ℓ) (Icc ((k : ℝ) * ℓ) (k * ℓ + ℓ)) (Icc 0 ℓ) :=
-      fun t ht => ⟨by linarith [ht.1], by linarith [ht.2]⟩
-    have hbase : ContinuousOn
-        (fun t => (⟨(g.geodesicFlow p (t - k * ℓ)).proj, ξ (t - k * ℓ)⟩ : TangentBundle I M))
-        (Icc ((k : ℝ) * ℓ) (k * ℓ + ℓ)) :=
-      hξc.comp (continuous_id.sub continuous_const).continuousOn hmaps
-    have hsigned : ContinuousOn
-        (fun t => (⟨(g.geodesicFlow p (t - k * ℓ)).proj, c k • ξ (t - k * ℓ)⟩ :
-          TangentBundle I M)) (Icc ((k : ℝ) * ℓ) (k * ℓ + ℓ)) := by
-      rcases hc_pm k with h | h
-      · rw [h]; simpa only [one_smul] using hbase
-      · rw [h]; simpa only [neg_one_smul] using continuousOn_neg_field hbase
-    refine hsigned.congr fun t ht => ?_
-    simp only []
-    rw [hpiece k t ht, hshift k t]
-  refine ⟨ν, ?_, ?_, ?_⟩
-  · refine continuous_iff_continuousAt.2 fun t => ?_
-    set k : ℤ := ⌊t / ℓ⌋ with hkdef
-    have h1 : (k : ℝ) * ℓ ≤ t := by rw [← le_div_iff₀ hℓ]; exact Int.floor_le _
-    have h2 : t < (k : ℝ) * ℓ + ℓ := by
-      have := Int.lt_floor_add_one (t / ℓ)
-      rw [div_lt_iff₀ hℓ] at this
-      linarith
-    have hk1 : ((k - 1 : ℤ) : ℝ) * ℓ + ℓ = (k : ℝ) * ℓ := by push_cast; ring
-    have hunion : ContinuousOn (fun t => (⟨(g.geodesicFlow p t).proj, ν t⟩ : TangentBundle I M))
-        (Icc (((k - 1 : ℤ) : ℝ) * ℓ) (((k - 1 : ℤ) : ℝ) * ℓ + ℓ) ∪
-          Icc ((k : ℝ) * ℓ) (k * ℓ + ℓ)) :=
-      (hpiece_cont (k - 1)).union_of_isClosed (hpiece_cont k) isClosed_Icc isClosed_Icc
-    refine hunion.continuousAt (mem_of_superset (Icc_mem_nhds (a := ((k - 1 : ℤ) : ℝ) * ℓ)
-      (b := (k : ℝ) * ℓ + ℓ) ?_ h2) ?_)
-    · have : ((k - 1 : ℤ) : ℝ) * ℓ = (k : ℝ) * ℓ - ℓ := by push_cast; ring
-      rw [this]; linarith
-    · intro τ hτ
-      rcases le_total τ ((k : ℝ) * ℓ) with h | h
-      · exact Or.inl ⟨hτ.1, by rw [hk1]; exact h⟩
-      · exact Or.inr ⟨h, hτ.2⟩
-  all_goals intro t
-  all_goals
-    set k : ℤ := ⌊t / ℓ⌋ with hkdef
-    have h1 : (k : ℝ) * ℓ ≤ t := by rw [← le_div_iff₀ hℓ]; exact Int.floor_le _
-    have h2 : t < (k : ℝ) * ℓ + ℓ := by
-      have := Int.lt_floor_add_one (t / ℓ)
-      rw [div_lt_iff₀ hℓ] at this
-      linarith
-    have hτ : t - k * ℓ ∈ Icc (0 : ℝ) ℓ := ⟨by linarith, by linarith⟩
-    have hνt : ν t = c k • ξ (t - k * ℓ) := hpiece k t ⟨h1, h2.le⟩
-    rw [hνt, ← hshift k t]
-  · rw [inner_smul_smul_self_finite, (hξ _ hτ).1, mul_one, ← hc_sq k]
-    ring
-  · exact (inner_smul_left_finite g _ (c k) _ _).trans (mul_eq_zero_of_right _ (hξ _ hτ).2)
+  have hflow : ∀ t, g.geodesicFlow p (t + ℓ) = g.geodesicFlow p t := by
+    intro t
+    simpa using geodesicFlow_add_int_mul g hr1 hD hper t 1
+  have hb : ∀ t, (g.geodesicFlow p (t + ℓ)).proj = (g.geodesicFlow p t).proj :=
+    fun t => congrArg Bundle.TotalSpace.proj (hflow t)
+  have hB : ∀ t, g.inner (g.geodesicFlow p (t + ℓ)).proj =
+      g.inner (g.geodesicFlow p t).proj := by
+    intro t
+    rw [hflow t]
+  have hT : ∀ t, (g.geodesicFlow p (t + ℓ)).snd = (g.geodesicFlow p t).snd :=
+    fun t => congrArg Bundle.TotalSpace.snd (hflow t)
+  have hξunit : ∀ t ∈ Icc (0 : ℝ) ℓ,
+      g.inner (g.geodesicFlow p t).proj (ξ t) (ξ t) = 1 :=
+    fun t ht => (hξ t ht).1
+  have hξorth : ∀ t ∈ Icc (0 : ℝ) ℓ,
+      g.inner (g.geodesicFlow p t).proj (ξ t) (g.geodesicFlow p t).snd = 0 :=
+    fun t ht => (hξ t ht).2
+  have hσ' : ξ ℓ = (((σ : ℤ) : ℝ)) • ξ 0 := by
+    simpa only [hξ0] using hσ
+  obtain ⟨ν, hνc, hνu, hνo, -⟩ :=
+    DifferentialGeometry.Geometry.exists_unit_normal_of_closed_curve
+      (b := fun t => (g.geodesicFlow p t).proj) (ℓ := ℓ) hℓ hb
+      (B := fun t => g.inner (g.geodesicFlow p t).proj) hB
+      (T := fun t => (g.geodesicFlow p t).snd) hT hξc hξunit hξorth (σ := σ) hσ'
+  exact ⟨ν, hνc, hνu, hνo⟩
 
 end DifferentialGeometry.Geometry.FiniteSoul

@@ -5,6 +5,7 @@ import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.LateKdataDiagonal
 import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.History.PreparedSpatialChain
 import DifferentialGeometry.Geometry.Neck.PinchingDatum
 import DifferentialGeometry.Topology.ThreeManifold.EventData
+import DifferentialGeometry.Analysis.ODE.QuadraticBackwardBound
 
 set_option autoImplicit false
 
@@ -111,22 +112,32 @@ theorem RetainedCoreHistory.derivativeBoundBefore_finalSlab_rescale
   have hD := hG y (c * t) hct hq'
   have hfun : (fun v => (((K.rescale c hc).finalSlab hfin).restrictIncoming le_rfl hfin
       le_rfl).flow.scalar v y) =
-      fun v => c • (fun u => ((K.finalSlab h').restrictIncoming le_rfl h' le_rfl).flow.scalar u y)
-        (c * v) := by
+      fun v => c * ((K.finalSlab h').restrictIncoming le_rfl h' le_rfl).flow.scalar (c * v) y := by
     funext v
-    rw [hs, smul_eq_mul]
-  rw [hfun, derivWithin_fun_const_smul_field,
-    derivWithin_comp_mul_left c
-      (fun u => ((K.finalSlab h').restrictIncoming le_rfl h' le_rfl).flow.scalar u y),
-    LinearOrderedField.smul_Iic hc, hs, smul_eq_mul, smul_eq_mul]
-  set D := derivWithin (fun u => ((K.finalSlab h').restrictIncoming le_rfl h' le_rfl).flow.scalar
-    u y) (Iic (c * t)) (c * t)
-  set Rz := ((K.finalSlab h').restrictIncoming le_rfl h' le_rfl).flow.scalar (c * t) y
-  have hc2 : 0 < c ^ 2 := by positivity
-  rw [show |c * (c * D)| = c ^ 2 * |D| by
-      rw [abs_mul, abs_mul, abs_of_pos hc]; ring,
-    show (Ctime : ℝ) * (c * Rz) ^ 2 = c ^ 2 * (Ctime * Rz ^ 2) by ring]
-  exact (mul_le_mul_iff_of_pos_left hc2).mpr hD
+    rw [hs]
+  have hdiff : DifferentiableWithinAt ℝ
+      (fun u => ((K.finalSlab h').restrictIncoming le_rfl h' le_rfl).flow.scalar u y)
+      (Iic (c * t)) (c * t) := by
+    have hmem : c * t ∈ Set.Ioo (K.time (Fin.last K.eventCount)) K.horizon := hct
+    have hnhds : Set.Ioo (K.time (Fin.last K.eventCount)) K.horizon ∈ 𝓝 (c * t) :=
+      Ioo_mem_nhds hct.1 hct.2
+    exact ((((K.finalSlab h').restrictIncoming le_rfl h' le_rfl).equation.scalarTime
+      hmem (fun x hx => ⟨hx.1.le, hx.2⟩) y).differentiableAt hnhds).differentiableWithinAt
+  have hdiff' : DifferentiableWithinAt ℝ
+      (fun u => ((K.finalSlab h').restrictIncoming le_rfl h' le_rfl).flow.scalar u y)
+      (Iic (0 + t / c⁻¹)) (0 + t / c⁻¹) := by
+    simpa only [zero_add, div_eq_mul_inv, inv_inv, mul_comm] using hdiff
+  have hD' : |derivWithin
+      (fun u => ((K.finalSlab h').restrictIncoming le_rfl h' le_rfl).flow.scalar u y)
+      (Iic (0 + t / c⁻¹)) (0 + t / c⁻¹)| ≤
+      (Ctime : ℝ) * ((K.finalSlab h').restrictIncoming le_rfl h' le_rfl).flow.scalar
+        (0 + t / c⁻¹) y ^ 2 := by
+    simpa only [zero_add, div_eq_mul_inv, inv_inv, mul_comm] using hD
+  have hkey := (DifferentialGeometry.Analysis.abs_derivWithin_le_sq_iff_comp_affine
+    (f := fun u => ((K.finalSlab h').restrictIncoming le_rfl h' le_rfl).flow.scalar u y)
+    (T := 0) (Q := c⁻¹) (s := t) (C := (Ctime : ℝ)) (inv_pos.mpr hc) hdiff').mp hD'
+  rw [hfun, hs t]
+  simpa only [inv_inv, zero_add, div_eq_mul_inv, mul_comm, mul_left_comm, mul_assoc] using hkey
 
 theorem finalSlabDerivative_qcanSup {pBase : CutoffParameters}
     {C : DifferentialGeometry.RicciFlow.Surgery.ClosedBirthConstants} {P : OrientedThreeStage.{u}} {g : P.Metric}

@@ -195,44 +195,44 @@ theorem seven_quarters_mem : (7 / 4 : ℂ) ∈ annulus := by
   constructor <;> norm_num
 
 theorem deck_real {t : ℝ} (ht : |t| < 7 / 4) :
-    deck ((7 / 4 + t : ℝ) : ℂ) = ((t - 7 / 4 : ℝ) : ℂ) := by
+    MobiusCover.deck ((7 / 4 + t : ℝ) : ℂ) = ((t - 7 / 4 : ℝ) : ℂ) := by
   have hpos : 0 < 7 / 4 + t := by linarith [neg_abs_le t]
-  rw [deck, Complex.norm_real, Real.norm_eq_abs, abs_of_pos hpos, Complex.real_smul,
+  rw [MobiusCover.deck, Complex.norm_real, Real.norm_eq_abs, abs_of_pos hpos, Complex.real_smul,
     ← Complex.ofReal_mul, ← Complex.ofReal_neg]
   congr 1
   rw [div_mul_cancel₀ _ hpos.ne']
   ring
 
 theorem deck_circle (t : ℝ) :
-    deck ((7 / 4 : ℂ) * Complex.exp (t * Complex.I)) =
+    MobiusCover.deck ((7 / 4 : ℂ) * Complex.exp (t * Complex.I)) =
       -((7 / 4 : ℂ) * Complex.exp (t * Complex.I)) := by
   have hn : ‖(7 / 4 : ℂ) * Complex.exp (t * Complex.I)‖ = 7 / 4 := by
     rw [norm_mul, Complex.norm_exp_ofReal_mul_I, mul_one,
       show (7 / 4 : ℂ) = ((7 / 4 : ℝ) : ℂ) by push_cast; ring, Complex.norm_real,
       Real.norm_eq_abs, abs_of_pos (by norm_num)]
-  rw [deck, hn]
+  rw [MobiusCover.deck, hn]
   norm_num
 
 theorem fderiv_deck_seven_quarters :
-    fderiv ℝ deck (7 / 4 : ℂ) = (Complex.conjCLE : ℂ →L[ℝ] ℂ) := by
-  have hd : DifferentiableAt ℝ deck (7 / 4 : ℂ) :=
+    fderiv ℝ MobiusCover.deck (7 / 4 : ℂ) = (Complex.conjCLE : ℂ →L[ℝ] ℂ) := by
+  have hd : DifferentiableAt ℝ MobiusCover.deck (7 / 4 : ℂ) :=
     (contDiffAt_deck (ne_zero_of_mem_annulus seven_quarters_mem)).differentiableAt (by simp)
-  set L := fderiv ℝ deck (7 / 4 : ℂ)
+  set L := fderiv ℝ MobiusCover.deck (7 / 4 : ℂ)
   have h1 : L 1 = 1 := by
     have hc : HasDerivAt (fun t : ℝ => ((7 / 4 + t : ℝ) : ℂ)) 1 0 := by
       have := ((hasDerivAt_id (0 : ℝ)).const_add (7 / 4 : ℝ)).ofReal_comp
       simpa using this
     have h0 : ((7 / 4 + (0 : ℝ) : ℝ) : ℂ) = 7 / 4 := by push_cast; ring
-    have hA : HasDerivAt (fun t : ℝ => deck ((7 / 4 + t : ℝ) : ℂ)) (L 1) 0 := by
-      have h' : HasFDerivAt deck L (((7 / 4 + (0 : ℝ) : ℝ) : ℂ)) := by
+    have hA : HasDerivAt (fun t : ℝ => MobiusCover.deck ((7 / 4 + t : ℝ) : ℂ)) (L 1) 0 := by
+      have h' : HasFDerivAt MobiusCover.deck L (((7 / 4 + (0 : ℝ) : ℝ) : ℂ)) := by
         rw [h0]
         exact hd.hasFDerivAt
-      exact HasFDerivAt.comp_hasDerivAt (l := deck)
+      exact HasFDerivAt.comp_hasDerivAt (l := MobiusCover.deck)
         (f := fun t : ℝ => ((7 / 4 + t : ℝ) : ℂ)) (0 : ℝ) h' hc
     have hB : HasDerivAt (fun t : ℝ => ((t - 7 / 4 : ℝ) : ℂ)) 1 0 := by
       have := ((hasDerivAt_id (0 : ℝ)).sub_const (7 / 4 : ℝ)).ofReal_comp
       simpa using this
-    have hev : (fun t : ℝ => deck ((7 / 4 + t : ℝ) : ℂ)) =ᶠ[𝓝 0]
+    have hev : (fun t : ℝ => MobiusCover.deck ((7 / 4 + t : ℝ) : ℂ)) =ᶠ[𝓝 0]
         fun t : ℝ => ((t - 7 / 4 : ℝ) : ℂ) := by
       filter_upwards [Metric.ball_mem_nhds (0 : ℝ) (show (0 : ℝ) < 7 / 4 by norm_num)]
         with t ht
@@ -246,12 +246,12 @@ theorem fderiv_deck_seven_quarters :
       have h2 := h.const_mul (7 / 4 : ℂ)
       simpa using h2
     have h0 : (7 / 4 : ℂ) * Complex.exp ((0 : ℝ) * Complex.I) = 7 / 4 := by simp
-    have hA : HasDerivAt (fun t : ℝ => deck ((7 / 4 : ℂ) * Complex.exp (t * Complex.I)))
+    have hA : HasDerivAt (fun t : ℝ => MobiusCover.deck ((7 / 4 : ℂ) * Complex.exp (t * Complex.I)))
         (L ((7 / 4 : ℂ) * Complex.I)) 0 := by
-      have h' : HasFDerivAt deck L ((7 / 4 : ℂ) * Complex.exp ((0 : ℝ) * Complex.I)) := by
+      have h' : HasFDerivAt MobiusCover.deck L ((7 / 4 : ℂ) * Complex.exp ((0 : ℝ) * Complex.I)) := by
         rw [h0]
         exact hd.hasFDerivAt
-      exact HasFDerivAt.comp_hasDerivAt (l := deck)
+      exact HasFDerivAt.comp_hasDerivAt (l := MobiusCover.deck)
         (f := fun t : ℝ => (7 / 4 : ℂ) * Complex.exp (t * Complex.I)) (0 : ℝ) h' hc
     have hB : HasDerivAt (fun t : ℝ => -((7 / 4 : ℂ) * Complex.exp (t * Complex.I)))
         (-((7 / 4 : ℂ) * Complex.I)) 0 := hc.neg
@@ -304,11 +304,11 @@ theorem annDeckDiffeo_reverses :
     have hD : MDifferentiableAt (SurfaceModel.model annulusSurface.{u}.kind)
         (SurfaceModel.model annulusSurface.{u}.kind) annDeck x₀ :=
       (contMDiff_annDeck.mdifferentiable (by simp)) _
-    have hdk : MDifferentiableAt 𝓘(ℝ, ℂ) 𝓘(ℝ, ℂ) deck (annEmb x₀) :=
+    have hdk : MDifferentiableAt 𝓘(ℝ, ℂ) 𝓘(ℝ, ℂ) MobiusCover.deck (annEmb x₀) :=
       ((contDiffAt_deck (ne_zero_of_mem_annulus (annEmb_mem x₀))).differentiableAt
         (by simp)).mdifferentiableAt
     rw [← mfderiv_comp_apply x₀ hE1 hD]
-    have he : annEmb.{u} ∘ annDeck.{u} = deck ∘ annEmb.{u} := rfl
+    have he : annEmb.{u} ∘ annDeck.{u} = MobiusCover.deck ∘ annEmb.{u} := rfl
     rw [he, mfderiv_comp_apply x₀ hdk hE2, mfderiv_eq_fderiv, hx₀,
       fderiv_deck_seven_quarters]
     rfl
@@ -598,11 +598,11 @@ theorem deck_factor_pos (x : annulusSurface.{u}.Carrier) :
 
 theorem re_annEmb_annDeck (x : annulusSurface.{u}.Carrier) :
     (annEmb (annDeck x)).re = -((7 / 2 - ‖annEmb x‖) / ‖annEmb x‖ * (annEmb x).re) := by
-  rw [annEmb_annDeck, deck, Complex.neg_re, Complex.smul_re, smul_eq_mul]
+  rw [annEmb_annDeck, MobiusCover.deck, Complex.neg_re, Complex.smul_re, smul_eq_mul]
 
 theorem im_annEmb_annDeck (x : annulusSurface.{u}.Carrier) :
     (annEmb (annDeck x)).im = -((7 / 2 - ‖annEmb x‖) / ‖annEmb x‖ * (annEmb x).im) := by
-  rw [annEmb_annDeck, deck, Complex.neg_im, Complex.smul_im, smul_eq_mul]
+  rw [annEmb_annDeck, MobiusCover.deck, Complex.neg_im, Complex.smul_im, smul_eq_mul]
 
 theorem re_ne_zero_of_im_eq_zero {x : annulusSurface.{u}.Carrier} (h : (annEmb x).im = 0) :
     (annEmb x).re ≠ 0 := by

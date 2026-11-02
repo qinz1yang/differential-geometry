@@ -11,7 +11,7 @@ namespace DifferentialGeometry.Topology.PiecewiseLinear
 
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
 
-theorem HasPLCurveCrossingOnAt.congr {S A B S' A' B' : Set E} {x : E}
+protected theorem HasPLCurveCrossingOnAt.congr {S A B S' A' B' : Set E} {x : E}
     (hc : HasPLCurveCrossingOnAt S A B x) (hS : ∀ᶠ y in 𝓝 x, y ∈ S ↔ y ∈ S')
     (hA : ∀ᶠ y in 𝓝 x, y ∈ A ↔ y ∈ A') (hB : ∀ᶠ y in 𝓝 x, y ∈ B ↔ y ∈ B') :
     HasPLCurveCrossingOnAt S' A' B' x := by

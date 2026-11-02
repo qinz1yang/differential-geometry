@@ -8,6 +8,7 @@ import Mathlib.Topology.MetricSpace.HausdorffDimension
 import DifferentialGeometry.Topology.Engulfing.EngulfingSequence
 import DifferentialGeometry.Topology.SimplicialComplex.Expansion.ElementaryCollapse
 import DifferentialGeometry.Topology.SimplicialComplex.Subcomplex.SubcomplexSpaces
+import DifferentialGeometry.Topology.Engulfing.Expansion
 
 namespace DifferentialGeometry.Topology.Engulfing
 
@@ -183,52 +184,11 @@ theorem exists_map_engulfing_of_skeletal_expansion
       (∀ x, dist (g x) (f x) < ε) ∧
       X ∪ g '' (Subtype.val ⁻¹' skeletalCovered K A C q) ⊆ H '' U ∧
       IsCompact (closure {x | H x ≠ x}) := by
-  induction hexp generalizing ε with
-  | refl =>
-    refine ⟨f, Homeomorph.refl M, hfGood, fun _ _ => rfl, ?_, ?_, ?_⟩
-    · intro x
-      simpa only [dist_self] using hε
-    · rw [skeletalCovered_self]
-      exact fun x hx => ⟨x, hstart hx, rfl⟩
-    · simp
-  | @snoc C V B h hV ha ih =>
-    have hCK : C ⊆ K.space := subset_union_left.trans hC
-    have hRegion₀ : C ⊆ Region := subset_union_left.trans hRegion
-    have hbound₀ : ∀ W ∈ K.faces, convexHull ℝ (W : Set E) ⊆ C →
-        convexHull ℝ (W : Set E) ⊆ A ∨ W.card ≤ q + 2 :=
-      fun W hW hWC => hbound W hW (hWC.trans subset_union_left)
-    rcases hbound V hV subset_union_right with hVA | hcard
-    · obtain ⟨g, H, hgGood, hgfix, hgnear, hgcover, hcompact⟩ := ih hCK hRegion₀ hbound₀ hε
-      refine ⟨g, H, hgGood, hgfix, hgnear, ?_, hcompact⟩
-      rwa [skeletalCovered_union_of_subset K A C _ q hVA]
-    · obtain ⟨g, H, hgGood, hgfix, hgnear, hgcover, hHcompact⟩ :=
-        ih hCK hRegion₀ hbound₀ (half_pos hε)
-      have hsmall : skeletalCovered K A C q ⊆ (skeleton K p).space :=
-        union_subset hAdim (inter_subset_right.trans (skeleton_space_mono K hqp))
-      obtain ⟨g', G, hg'Good, hg'fix, hg'near, hg'cover, hGcompact⟩ :=
-        hstep (skeletalCovered K A C q) V B
-          (skeletalCovered_isCompact hK hA (h.isCompact hA) q)
-          (hApoly.union ((h.isSubcomplexSpace hApoly).inter (.skeleton K q))) subset_union_left
-          ((skeletalCovered_subset h.subset).trans hCK) hsmall hV hcard
-          (ha.skeletalCovered hV h.subset hcard)
-          ((union_subset_union (skeletalCovered_subset h.subset) subset_rfl).trans hRegion) g H hgGood hgcover (ε / 2) (half_pos hε)
-      refine ⟨g', H.trans G, hg'Good, fun x hx => (hg'fix x hx).trans (hgfix x hx),
-        ?_, ?_, isCompact_closure_moved_trans H G hHcompact hGcompact⟩
-      · intro x
-        calc
-          dist (g' x) (f x) ≤ dist (g' x) (g x) + dist (g x) (f x) := dist_triangle _ _ _
-          _ < ε / 2 + ε / 2 := add_lt_add (hg'near x) (hgnear x)
-          _ = ε := add_halves ε
-      · intro x hx
-        have hx' : x ∈ X ∪ g' '' (Subtype.val ⁻¹' (skeletalCovered K A C q ∪
-            (convexHull ℝ (V : Set E) ∩ (skeleton K q).space))) := by
-          rcases hx with hx | ⟨z, hz, rfl⟩
-          · exact Or.inl hx
-          · refine Or.inr ⟨z, ?_, rfl⟩
-            rw [skeletalCovered_union] at hz
-            exact hz
-        obtain ⟨y, ⟨z, hz, rfl⟩, hy⟩ := hg'cover hx'
-        exact ⟨z, hz, hy⟩
+  simpa only [skeletalCovered] using
+    exists_map_engulfing_of_finite_simplex_expansion K L hK f X U Good hfGood hqp
+      (by simpa only [mapSkeletalSimplexStep] using hstep)
+      hexp hA hApoly hC hRegion hAdim hbound hstart hε
+
 
 end
 

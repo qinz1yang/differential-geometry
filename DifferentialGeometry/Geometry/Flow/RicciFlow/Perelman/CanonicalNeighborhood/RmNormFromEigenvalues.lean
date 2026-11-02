@@ -1,5 +1,6 @@
 import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.CanonicalNeighborhood.LocalPropagation
 import DifferentialGeometry.Geometry.Metric.SolutionBasic
+import DifferentialGeometry.Geometry.Curvature.DimensionThree.SectionalScalarBounds
 
 set_option autoImplicit false
 
@@ -74,16 +75,9 @@ theorem normSq0S_eq_four_mul_sum_sq_orderedSectionalCurvaturesAt
     (A : algebraicCurvatureTensorSubmodule (I := I) (M := M) x) :
     normSq0S (I := I) g x 4 (A : Tensor04At (I := I) (M := M) x) =
       4 * ∑ i : Fin 3, orderedSectionalCurvaturesAt (I := I) x basis A i ^ 2 := by
-  classical
-  have hM : (curvatureOperatorMatrixAt (I := I) x basis A).IsHermitian :=
-    curvatureOperatorMatrixAt_isHermitian (I := I) x basis A
-  have hperm : ∑ i : Fin 3, hM.eigenvalues i ^ 2 =
-      ∑ i : Fin 3, orderedSectionalCurvaturesAt (I := I) x basis A i ^ 2 := by
-    unfold orderedSectionalCurvaturesAt Matrix.IsHermitian.eigenvalues
-    exact (Fintype.equivOfCardEq (Fintype.card_fin 3)).symm.sum_comp
-      (fun j => hM.eigenvalues₀ j ^ 2)
-  rw [normSq0S, inner0S_algebraic_eq_four_mul_operatorInner (I := I) g x basis horth A A,
-    sum_mul_self_eq_sum_sq_eigenvalues hM, hperm]
+  exact
+    DifferentialGeometry.Geometry.Curvature.DimensionThree.normSq0S_eq_four_mul_sum_sq_orderedSectionalCurvaturesAt
+      (I := I) g x basis horth A
 
 omit [CompleteSpace E] [IsManifold I 1 M] [T2Space M] [SigmaCompactSpace M] in
 theorem sqrt_normSq0S_le_of_abs_orderedSectionalCurvaturesAt_le

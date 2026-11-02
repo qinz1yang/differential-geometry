@@ -2,6 +2,7 @@ import Mathlib
 import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.LGeometry.Action.Chart.Defs
 import DifferentialGeometry.Topology.Manifold.CurveChart.SegmentReplacement
 import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.LGeometry.Action.Compactness.CarrierDensity
+import DifferentialGeometry.Analysis.Calculus.Variation.Restriction
 
 set_option autoImplicit false
 
@@ -224,114 +225,114 @@ theorem lChartAction_isLocalMinOn_of_lRegularizedAction_minimizer_of_carrier
     IsLocalMinOn (lChartAction S T (t i.castSucc) (p i))
       (sameTimeEnds (u i)) (u i) := by
   classical
-  let L : Real := partitionIntervalLength t i
-  have hL : 0 ≤ L := by
-    dsimp only [L, partitionIntervalLength]
-    exact sub_nonneg.mpr hpos.le
-  have hshift : MapsTo (fun r : Real ↦ t i.castSucc + r)
-      (Icc (0 : Real) L) (Icc (t i.castSucc) (t i.succ)) := by
-    intro r hr
-    dsimp only [L, partitionIntervalLength] at hr
-    exact ⟨by linarith [hr.1], by linarith [hr.2]⟩
-  have hutar (r : Real) (hr : r ∈ Icc (0 : Real) L) :
-      (u i).toFun r ∈ (extChartAt I (p i)).target := by
-    rw [hrep i (by simpa only [L] using hr)]
-    exact (extChartAt I (p i)).map_source (by
-      simpa only [extChartAt_source] using hsrc i (hshift hr))
-  let K : Set E := range fun r : Icc (0 : Real) L ↦ (u i).toFun r.1
-  have hKc : IsCompact K :=
-    isCompact_range (u i).continuousOn_toFun.domRestrict
-  have hKtar : K ⊆ (extChartAt I (p i)).target := by
-    rintro _ ⟨r, rfl⟩
-    exact hutar r.1 r.2
-  obtain ⟨d, hd, hdsub⟩ := hKc.exists_thickening_subset_open
-    (isOpen_extChartAt_target (I := I) (p i)) hKtar
-  let c : Real := 1 + Real.sqrt L
-  have hc : 0 < c := by
-    dsimp only [c]
-    positivity
-  let eps : Real := d / c
-  have heps : 0 < eps := div_pos hd hc
-  rw [IsLocalMinOn, IsMinFilter]
-  filter_upwards
-    [mem_nhdsWithin_of_mem_nhds (Metric.ball_mem_nhds (u i) heps),
-      self_mem_nhdsWithin] with v hvball hvends
-  have hvnorm : ‖v - u i‖ < eps := by
-    simpa only [Metric.mem_ball, dist_eq_norm] using hvball
-  have hvtar : MapsTo v.toFun (Icc (0 : Real) L)
-      (extChartAt I (p i)).target := by
-    intro r hr
-    apply hdsub
-    rw [Metric.mem_thickening_iff]
-    refine ⟨(u i).toFun r, ⟨⟨r, hr⟩, rfl⟩, ?_⟩
-    have hfun : (v - u i).toFun r = v.toFun r - (u i).toFun r := by
+  let F : (j : Fin m) → timeH1 E (partitionIntervalLength t j) → Real :=
+    fun j v => lChartAction S T (t j.castSucc) (p j) v
+  let A : ((j : Fin m) → timeH1 E (partitionIntervalLength t j)) → Real :=
+    fun v => ∑ j, F j (v j)
+  let C1 : Set ((j : Fin m) → timeH1 E (partitionIntervalLength t j)) :=
+    {v | ∃ alpha : Real → M,
+      ContMDiff (modelWithCornersSelf Real Real) I 1 alpha ∧
+      alpha a = gamma a ∧ alpha b = gamma b ∧
+      (∀ j, MapsTo alpha (Icc (t j.castSucc) (t j.succ)) (chartAt H (p j)).source) ∧
+      (∀ j, EqOn (v j).toFun
+        (fun r => extChartAt I (p j) (alpha (t j.castSucc + r)))
+        (Icc (0 : Real) (partitionIntervalLength t j)))}
+  refine DifferentialGeometry.Analysis.Calculus.Variation.isLocalMinOn_of_isMinOn_additiveAction
+    (F := F) (A := A) (u := u) (i := i) (s := sameTimeEnds (u i)) (C1 := C1) ?_ ?_ ?_
+  · intro v
+    rfl
+  · intro v hv
+    obtain ⟨alpha, halpha, halphaa, halphab, hsrcA, hrepA⟩ := hv
+    have hsumA := lRegularizedAction_eq_sum_lChartAction_of_carrier S hMet hSc T a b t htmono ht0 htlast p
+      alpha v hsrcA hrepA hreg
+    have hsumU := lRegularizedAction_eq_sum_lChartAction_of_carrier S hMet hSc T a b t htmono ht0 htlast p
+      gamma u hsrc hrep hreg
+    have hg := hmin alpha halpha halphaa halphab
+    calc A u = lRegularizedAction S T gamma a b := hsumU.symm
+      _ ≤ lRegularizedAction S T alpha a b := hg
+      _ = A v := hsumA
+  · let L : Real := partitionIntervalLength t i
+    have hL : 0 ≤ L := by
+      dsimp only [L, partitionIntervalLength]
+      exact sub_nonneg.mpr hpos.le
+    have hshift : MapsTo (fun r : Real => t i.castSucc + r)
+        (Icc (0 : Real) L) (Icc (t i.castSucc) (t i.succ)) := by
+      intro r hr
+      dsimp only [L, partitionIntervalLength] at hr
+      exact ⟨by linarith [hr.1], by linarith [hr.2]⟩
+    have hutar (r : Real) (hr : r ∈ Icc (0 : Real) L) :
+        (u i).toFun r ∈ (extChartAt I (p i)).target := by
+      rw [hrep i (by simpa only [L] using hr)]
+      exact (extChartAt I (p i)).map_source (by
+        simpa only [extChartAt_source] using hsrc i (hshift hr))
+    let K : Set E := range fun r : Icc (0 : Real) L => (u i).toFun r.1
+    have hKc : IsCompact K :=
+      isCompact_range (u i).continuousOn_toFun.domRestrict
+    have hKtar : K ⊆ (extChartAt I (p i)).target := by
+      rintro _ ⟨r, rfl⟩
+      exact hutar r.1 r.2
+    obtain ⟨d, hd, hdsub⟩ := hKc.exists_thickening_subset_open
+      (isOpen_extChartAt_target (I := I) (p i)) hKtar
+    let c : Real := 1 + Real.sqrt L
+    have hc : 0 < c := by
+      dsimp only [c]
+      positivity
+    let eps : Real := d / c
+    have heps : 0 < eps := div_pos hd hc
+    filter_upwards
+      [mem_nhdsWithin_of_mem_nhds (Metric.ball_mem_nhds (u i) heps),
+        self_mem_nhdsWithin] with v hvball hvends
+    have hvnorm : ‖v - u i‖ < eps := by
+      simpa only [Metric.mem_ball, dist_eq_norm] using hvball
+    have hvtar : MapsTo v.toFun (Icc (0 : Real) L)
+        (extChartAt I (p i)).target := by
+      intro r hr
+      apply hdsub
+      rw [Metric.mem_thickening_iff]
+      refine ⟨(u i).toFun r, ⟨⟨r, hr⟩, rfl⟩, ?_⟩
+      have hfun : (v - u i).toFun r = v.toFun r - (u i).toFun r := by
+        calc
+          (v - u i).toFun r = (v + -u i).toFun r := by
+            rw [sub_eq_add_neg]
+          _ = v.toFun r + (-u i).toFun r :=
+            timeH1.toFun_add v (-u i) hr
+          _ = v.toFun r + (-1 : Real) • (u i).toFun r := by
+            rw [show -u i = (-1 : Real) • u i by simp only [neg_one_smul],
+              timeH1.toFun_smul (-1 : Real) (u i) hr]
+          _ = v.toFun r - (u i).toFun r := by simp only [neg_one_smul, sub_eq_add_neg]
       calc
-        (v - u i).toFun r = (v + -u i).toFun r := by
-          rw [sub_eq_add_neg]
-        _ = v.toFun r + (-u i).toFun r :=
-          timeH1.toFun_add v (-u i) hr
-        _ = v.toFun r + (-1 : Real) • (u i).toFun r := by
-          rw [show -u i = (-1 : Real) • u i by simp only [neg_one_smul],
-            timeH1.toFun_smul (-1 : Real) (u i) hr]
-        _ = v.toFun r - (u i).toFun r := by simp only [neg_one_smul, sub_eq_add_neg]
-    calc
-      dist (v.toFun r) ((u i).toFun r) = ‖(v - u i).toFun r‖ := by
-        rw [dist_eq_norm, hfun]
-      _ ≤ c * ‖v - u i‖ := by
-        simpa only [c] using (v - u i).norm_toFun_le_norm hr
-      _ < c * eps := mul_lt_mul_of_pos_left hvnorm hc
-      _ = d := by
-        dsimp only [eps]
-        exact mul_div_cancel₀ d hc.ne'
-  obtain ⟨gammaV, hgammaV, hVa0, hVab, hsrcV, hrepV⟩ :=
-    exists_continuous_curve_of_chartH1_segment_replacement (I := I) t htmono p gamma hgamma u hsrc hrep i hpos v
-      hvends (by simpa only [L] using hvtar)
-  have hVa : gammaV a = gamma a := by
-    rw [← ht0]
-    exact hVa0
-  have hVb : gammaV b = gamma b := by
-    rw [← htlast]
-    exact hVab
-  obtain ⟨alpha, w, halpha, halphaa, halphab, _hsrcA, _hrepA, _hw,
-      _huniform, hact⟩ :=
-    lAction_c1_dense_of_carrier (I := I) S hMet hSc T a b t htmono ht0 htlast p
-      gammaV (Function.update u i v) hsrcV hrepV hreg
-  have hneg : Tendsto (fun n ↦ -lRegularizedAction S T (alpha n) a b) atTop
-      (nhds (-lRegularizedAction S T gammaV a b)) :=
-    continuousAt_neg.tendsto.comp hact
-  have hglobal : lRegularizedAction S T gamma a b ≤ lRegularizedAction S T gammaV a b := by
-    have hlim := le_of_tendsto' hneg fun n ↦ neg_le_neg
-      (hmin (alpha n) (halpha n) ((halphaa n).trans hVa)
-        ((halphab n).trans hVb))
-    linarith
-  let F : Fin m → Real := fun j ↦
-    lChartAction S T (t j.castSucc) (p j) (u j)
-  let G : Fin m → Real := fun j ↦
-    lChartAction S T (t j.castSucc) (p j) ((Function.update u i v) j)
-  have hsum : ∑ j, F j ≤ ∑ j, G j := by
-    rw [show (∑ j, F j) = lRegularizedAction S T gamma a b from
-      (lRegularizedAction_eq_sum_lChartAction_of_carrier S hMet hSc T a b t htmono ht0 htlast p gamma
-        u hsrc hrep hreg).symm]
-    rw [show (∑ j, G j) = lRegularizedAction S T gammaV a b from
-      (lRegularizedAction_eq_sum_lChartAction_of_carrier S hMet hSc T a b t htmono ht0 htlast p gammaV
-        (Function.update u i v) hsrcV hrepV hreg).symm]
-    exact hglobal
-  have hrest : ∑ j ∈ Finset.univ.erase i, G j =
-      ∑ j ∈ Finset.univ.erase i, F j := by
-    apply Finset.sum_congr rfl
-    intro j hj
-    have hji : j ≠ i := (Finset.mem_erase.mp hj).1
-    simp only [G, F, Function.update_of_ne hji]
-  have hcancel : F i ≤ G i := by
-    apply (add_le_add_iff_left (∑ j ∈ Finset.univ.erase i, F j)).mp
-    calc
-      (∑ j ∈ Finset.univ.erase i, F j) + F i = ∑ j, F j :=
-        Finset.sum_erase_add _ _ (Finset.mem_univ i)
-      _ ≤ ∑ j, G j := hsum
-      _ = (∑ j ∈ Finset.univ.erase i, F j) + G i := by
-        rw [← hrest]
-        exact (Finset.sum_erase_add _ _ (Finset.mem_univ i)).symm
-  simpa only [F, G, Function.update_self] using hcancel
+        dist (v.toFun r) ((u i).toFun r) = ‖(v - u i).toFun r‖ := by
+          rw [dist_eq_norm, hfun]
+        _ ≤ c * ‖v - u i‖ := by
+          simpa only [c] using (v - u i).norm_toFun_le_norm hr
+        _ < c * eps := mul_lt_mul_of_pos_left hvnorm hc
+        _ = d := by
+          dsimp only [eps]
+          exact mul_div_cancel₀ d hc.ne'
+    obtain ⟨gammaV, _hgammaV, hVa0, hVab, hsrcV, hrepV⟩ :=
+      exists_continuous_curve_of_chartH1_segment_replacement (I := I) t htmono p gamma hgamma u hsrc hrep i hpos v
+        hvends (by simpa only [L] using hvtar)
+    have hVa : gammaV a = gamma a := by
+      rw [← ht0]
+      exact hVa0
+    have hVb : gammaV b = gamma b := by
+      rw [← htlast]
+      exact hVab
+    obtain ⟨alpha, w, halpha, halphaa, halphab, hsrcA, hrepA, _hw, _huniform, hact⟩ :=
+      lAction_c1_dense_of_carrier (I := I) S hMet hSc T a b t htmono ht0 htlast p
+        gammaV (Function.update u i v) hsrcV hrepV hreg
+    have hsumA (n : Nat) : A (fun j => w j n) =
+        lRegularizedAction S T (alpha n) a b :=
+      (lRegularizedAction_eq_sum_lChartAction_of_carrier S hMet hSc T a b t htmono ht0 htlast p
+        (alpha n) (fun j => w j n) (fun j => hsrcA j n) (fun j => hrepA j n) hreg).symm
+    have hsumV : A (Function.update u i v) = lRegularizedAction S T gammaV a b :=
+      (lRegularizedAction_eq_sum_lChartAction_of_carrier S hMet hSc T a b t htmono ht0 htlast p
+        gammaV (Function.update u i v) hsrcV hrepV hreg).symm
+    refine ⟨fun n j => w j n, ?_, ?_⟩
+    · intro n
+      exact ⟨alpha n, halpha n, (halphaa n).trans hVa, (halphab n).trans hVb,
+        fun j => hsrcA j n, fun j => hrepA j n⟩
+    · simpa only [hsumA, hsumV] using hact
 
 end DifferentialGeometry.RicciFlow.Perelman
 

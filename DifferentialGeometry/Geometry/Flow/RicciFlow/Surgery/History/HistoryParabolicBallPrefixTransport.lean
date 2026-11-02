@@ -1,5 +1,6 @@
 import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.HistoryNoncollapsePrefix.Basic
 import DifferentialGeometry.Topology.ThreeManifold.EventData
+import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.History.ParabolicBallPresentation
 
 set_option autoImplicit false
 noncomputable section
@@ -44,72 +45,8 @@ private theorem controlled_ball_of_samePresentation
     (hpq : HEq q p) (r : ℝ)
     (hball : K.isParabolicallyRmControlledBall
       ⟨t.1, t.2.1, by rw [← R.horizon_eq]; exact t.2.2⟩ q r) :
-    H.isParabolicallyRmControlledBall t p r := by
-  rcases H with ⟨T, hT, n, times, htimes, hzero, hlast, stages, initialH,
-    eventsH, hinitialH, houtputH, finalH, hfinalH⟩
-  rcases K with ⟨T', hT', n', times', htimes', hzero', hlast', stages', initialK,
-    eventsK, hinitialK, houtputK, finalK, hfinalK⟩
-  have hhorizon : T = T' := R.horizon_eq
-  subst T'
-  have hcount : n = n' := R.count_eq
-  subst n'
-  have htime : times = times' := funext fun j => R.time_eq j
-  subst times'
-  have hstage : stages = stages' := funext fun j => R.stage_eq j
-  subst stages'
-  have hqp : q = p := eq_of_heq hpq
-  subst q
-  let L : ObservedHistory.{u} :=
-    ⟨T, hT, n, times, htimes, hzero, hlast, stages, initialH,
-      eventsH, hinitialH, houtputH, finalH, hfinalH⟩
-  let K : ObservedHistory.{u} :=
-    ⟨T, hT', n, times, htimes', hzero', hlast', stages, initialK,
-      eventsK, hinitialK, houtputK, finalK, hfinalK⟩
-  change L.SamePresentation K at R
-  change K.isParabolicallyRmControlledBall t p r at hball
-  change L.isParabolicallyRmControlledBall t p r
-  have hmetric (j : Fin (n + 1)) (v : ℝ) (hv : v ∈ L.stageDomain j) :
-      L.stageMetric j v = K.stageMetric j v :=
-    eq_of_heq (R.metric_heq j v hv)
-  obtain ⟨hrpos, a, hat, ha, htraces⟩ := hball
-  refine ⟨hrpos, a, hat, ha, ?_⟩
-  intro x hx
-  have hxK : x ∈ riemannianBallOf (K.stageMetric (K.activeStage t) t) p r := by
-    change x ∈ riemannianBallOf (K.stageMetric (L.activeStage t) t) p r
-    rw [← hmetric (L.activeStage t) t (L.activeStage_mem t)]
-    exact hx
-  obtain ⟨A, hA⟩ := htraces x hxK
-  let B : BackwardPointTrace L (L.activeStage a) (L.activeStage t)
-      (L.activeStage_mono hat) x :=
-    { point := fun j hf hl => A.point j hf hl
-      endpoint_eq := A.endpoint_eq
-      crossing := fun i hf hl =>
-        (regularCrossing_iff_of_samePresentation (R.event_eq i) _ _).mpr (A.crossing i hf hl) }
-  refine ⟨B, ?_, ?_⟩
-  · intro v hav hvt
-    change r ^ 4 * normSq0S (L.stageMetric (L.activeStage v) v)
-      (A.point (L.activeStage v) (L.activeStage_mono hav) (L.activeStage_mono hvt)) 4
-      (metricRm04At (L.stageMetric (L.activeStage v) v)
-        (A.point (L.activeStage v) (L.activeStage_mono hav) (L.activeStage_mono hvt))) ≤ 1
-    rw [hmetric (L.activeStage v) v (L.activeStage_mem v)]
-    exact hA.1 v hav hvt
-  · intro i hf hl
-    let yL : (L.event i).incoming.terminalRegularOpen :=
-      ⟨B.point i.castSucc hf (i.castSucc_lt_succ.le.trans hl),
-        (B.crossing i hf hl).mem_terminalRegularRegion (L.event i)⟩
-    let yK : (K.event i).incoming.terminalRegularOpen :=
-      ⟨A.point i.castSucc hf (i.castSucc_lt_succ.le.trans hl),
-        (A.crossing i hf hl).mem_terminalRegularRegion (K.event i)⟩
-    have hnorm : normSq0S (L.event i).terminal.metric yL 4
-        (metricRm04At (L.event i).terminal.metric yL) =
-        normSq0S (K.event i).terminal.metric yK 4
-          (metricRm04At (K.event i).terminal.metric yK) :=
-      terminal_curvature_normSq_eq_of_samePresentation (R.event_eq i)
-        (A.point i.castSucc hf (i.castSucc_lt_succ.le.trans hl)) yL.property yK.property
-    change r ^ 4 * normSq0S (L.event i).terminal.metric yL 4
-      (metricRm04At (L.event i).terminal.metric yL) ≤ 1
-    rw [hnorm]
-    exact hA.2 i hf hl
+    H.isParabolicallyRmControlledBall t p r :=
+  (isParabolicallyRmControlledBall_iff_of_samePresentation R t p q hpq r).mp hball
 
 private theorem controlled_ball_iff_of_samePresentation
     {H K : ObservedHistory.{u}} (R : H.SamePresentation K)
@@ -118,11 +55,8 @@ private theorem controlled_ball_iff_of_samePresentation
     (hpq : HEq q p) (r : ℝ) :
     K.isParabolicallyRmControlledBall
       ⟨t.1, t.2.1, by rw [← R.horizon_eq]; exact t.2.2⟩ q r ↔
-      H.isParabolicallyRmControlledBall t p r := by
-  constructor
-  · exact controlled_ball_of_samePresentation R t p q hpq r
-  · exact controlled_ball_of_samePresentation R.symm
-      ⟨t.1, t.2.1, by rw [← R.horizon_eq]; exact t.2.2⟩ q p hpq.symm r
+      H.isParabolicallyRmControlledBall t p r :=
+  isParabolicallyRmControlledBall_iff_of_samePresentation R t p q hpq r
 
 private def restricted_stage_index (H : ObservedHistory.{u})
     (a : Icc (0 : ℝ) H.horizon) (t : Icc (0 : ℝ) (H.restrict a).horizon)

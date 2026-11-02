@@ -12,7 +12,7 @@ namespace DifferentialGeometry.Analysis.Sobolev
 
 open scoped BigOperators
 
-private lemma sum_range_shift_le (g : ℕ → ℝ) (hg : ∀ j, 0 ≤ g j) (m c : ℕ) :
+lemma sum_range_shift_le (g : ℕ → ℝ) (hg : ∀ j, 0 ≤ g j) (m c : ℕ) :
     ∑ i ∈ Finset.range m, g (i + c) ≤ ∑ j ∈ Finset.range (m + c), g j := by
   classical
   have hsub :

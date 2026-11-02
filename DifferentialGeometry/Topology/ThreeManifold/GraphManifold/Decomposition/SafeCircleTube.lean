@@ -1,4 +1,6 @@
 import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition.Base
+import DifferentialGeometry.Topology.FiberBundle.Proper
+import DifferentialGeometry.Topology.ProperMap.Shrinking
 
 set_option autoImplicit false
 
@@ -70,70 +72,59 @@ theorem tube_eq_image (c : R.Base) {K : Set R.Base} (hK : K ⊆ R.neighborhood c
 theorem fibre_nonempty_GSAFE (c : R.Base) : (R.fibre c).Nonempty :=
   ⟨_, R.trivInv_mem_fibre c (⟨c, R.mem_neighborhood c⟩, 1)⟩
 
-theorem isCompact_tube_of_subset (c : R.Base) {K : Set R.Base} (hKc : IsCompact K)
-    (hK : K ⊆ R.neighborhood c) : IsCompact (R.tube K) := by
-  rw [R.tube_eq_image c hK]
-  refine IsCompact.image (IsCompact.prod ?_ isCompact_univ) (R.continuous_trivInv c)
-  rw [Subtype.isCompact_iff, image_preimage_eq_inter_range, Subtype.range_coe,
-    inter_eq_left.2 hK]
-  exact hKc
-
-theorem isCompact_tube {K : Set R.Base} (hK : IsCompact K) : IsCompact (R.tube K) := by
+private theorem isCompact_preimage_proj {K : Set R.Base} (hK : IsCompact K) :
+    IsCompact (R.proj ⁻¹' K) := by
   have : LocallyCompactSpace R.Base :=
     ChartedSpace.locallyCompactSpace (EuclideanSpace ℝ (Fin 2)) R.Base
-  have hloc : ∀ c ∈ K, ∃ L : Set R.Base, IsCompact L ∧ c ∈ interior L ∧
-      L ⊆ R.neighborhood c := fun c _ =>
-    exists_compact_subset (R.neighborhood c).isOpen (R.mem_neighborhood c)
-  choose! L hLc hcL hLN using hloc
-  obtain ⟨t, htK, hcover⟩ := hK.elim_nhds_subcover (fun c => interior (L c))
-    (fun c hc => isOpen_interior.mem_nhds (hcL c hc))
-  have heq : R.tube K = ⋃ c ∈ t, R.tube (K ∩ L c) := by
-    apply subset_antisymm
-    · rintro _ ⟨y, hy, rfl⟩
-      obtain ⟨c, hc, hyc⟩ := mem_iUnion₂.1 (hcover hy)
-      exact mem_iUnion₂.2 ⟨c, hc, y, ⟨hy, interior_subset hyc⟩, rfl⟩
-    · exact iUnion₂_subset fun c _ => R.tube_mono_GSAFE inter_subset_left
-  rw [heq]
-  exact t.isCompact_biUnion fun c hc =>
-    R.isCompact_tube_of_subset c (hK.inter_right (hLc c (htK c hc)).isClosed)
-      (inter_subset_right.trans (hLN c (htK c hc)))
+  exact DifferentialGeometry.Topology.FiberBundle.isCompact_preimage_of_locallyTrivial
+    R.proj.continuous (fun b => by
+      refine ⟨R.neighborhood b, (R.neighborhood b).isOpen.mem_nhds (R.mem_neighborhood b), ?_⟩
+      exact ⟨(R.trivialization b).toHomeomorph, fun x => R.projection_trivialization b x⟩) hK
+
+private theorem isProperMap_proj : IsProperMap R.proj := by
+  have : LocallyCompactSpace R.Base :=
+    ChartedSpace.locallyCompactSpace (EuclideanSpace ℝ (Fin 2)) R.Base
+  have : CompactlyCoherentSpace R.Base := inferInstance
+  rw [isProperMap_iff_isCompact_preimage]
+  exact ⟨R.proj.continuous, fun K hK => R.isCompact_preimage_proj hK⟩
+
+theorem isCompact_tube {K : Set R.Base} (hK : IsCompact K) : IsCompact (R.tube K) :=
+  (R.isCompact_preimage_proj hK).image continuous_subtype_val
+
+theorem isCompact_tube_of_subset (c : R.Base) {K : Set R.Base} (hKc : IsCompact K)
+    (hK : K ⊆ R.neighborhood c) : IsCompact (R.tube K) := by
+  let _ := hK
+  exact R.isCompact_tube hKc
 
 theorem exists_tube_closure_subset (c : R.Base) {O : Set W.Carrier} (hO : IsOpen O)
     (hcO : R.fibre c ⊆ O) {V₀ : Set R.Base} (hV₀ : IsOpen V₀) (hc : c ∈ V₀) :
     ∃ V : Set R.Base, IsOpen V ∧ c ∈ V ∧ V ⊆ V₀ ∧ closure (R.tube V) ⊆ O ∩ R.tube V₀ := by
   have : LocallyCompactSpace R.Base :=
     ChartedSpace.locallyCompactSpace (EuclideanSpace ℝ (Fin 2)) R.Base
-  let c' : R.neighborhood c := ⟨c, R.mem_neighborhood c⟩
-  have hA : IsOpen (R.trivInv c ⁻¹' O) := hO.preimage (R.continuous_trivInv c)
-  have hsub : ({c'} : Set (R.neighborhood c)) ×ˢ (univ : Set Circle) ⊆
-      R.trivInv c ⁻¹' O := by
-    rintro ⟨m, z⟩ ⟨hm, -⟩
-    rw [mem_singleton_iff] at hm
-    subst hm
-    exact hcO (R.trivInv_mem_fibre c (c', z))
-  obtain ⟨u, v, hu, -, hcu, hv, huv⟩ :=
-    generalized_tube_lemma isCompact_singleton isCompact_univ hA hsub
-  have hu' : IsOpen (Subtype.val '' u : Set R.Base) :=
-    (R.neighborhood c).isOpen.isOpenMap_subtype_val u hu
-  obtain ⟨K, hK, hcK, hKsub⟩ :=
-    exists_compact_subset (hV₀.inter hu') ⟨hc, c', hcu (mem_singleton c'), rfl⟩
-  have hKN : K ⊆ R.neighborhood c := fun x hx => by
-    obtain ⟨m, -, rfl⟩ := (hKsub hx).2
-    exact m.2
-  refine ⟨interior K, isOpen_interior, hcK,
-    interior_subset.trans (hKsub.trans inter_subset_left), ?_⟩
-  have hcl : closure (R.tube (interior K)) ⊆ R.tube K :=
-    closure_minimal (R.tube_mono_GSAFE interior_subset)
-      (R.isCompact_tube_of_subset c hK hKN).isClosed
-  refine hcl.trans (subset_inter ?_ (R.tube_mono_GSAFE (hKsub.trans inter_subset_left)))
-  rw [R.tube_eq_image c hKN]
-  rintro _ ⟨p, ⟨hp, -⟩, rfl⟩
-  have hpu : p.1 ∈ u := by
-    obtain ⟨m, hm, hm'⟩ := (hKsub hp).2
-    have hmp : m = p.1 := Subtype.ext hm'
-    rw [← hmp]
-    exact hm
-  exact huv ⟨hpu, hv (mem_univ _)⟩
+  let O' : Set R.domain := Subtype.val ⁻¹' O
+  have hO' : IsOpen O' := hO.preimage continuous_subtype_val
+  have hfib : R.proj ⁻¹' {c} ⊆ O' := by
+    intro x hx
+    exact hcO ⟨x, hx, rfl⟩
+  obtain ⟨V₁, hV₁, hcV₁, hV₁V₀, hcl⟩ :=
+    DifferentialGeometry.Topology.exists_isOpen_closure_preimage_subset
+      R.isProperMap_proj hO' hfib hV₀ hc
+  have hpreO : R.proj ⁻¹' V₁ ⊆ O' := fun x hx => (hcl (subset_closure hx)).1
+  have hIntOpen : IsOpen (V₁ ∩ V₀ ∩ (R.neighborhood c : Set R.Base)) :=
+    (hV₁.inter hV₀).inter (R.neighborhood c).isOpen
+  have hcInt : c ∈ V₁ ∩ V₀ ∩ (R.neighborhood c : Set R.Base) :=
+    ⟨⟨hcV₁, hc⟩, R.mem_neighborhood c⟩
+  obtain ⟨K, hK, hcK, hKsub⟩ := exists_compact_subset hIntOpen hcInt
+  refine ⟨interior K, isOpen_interior, hcK, ?_, ?_⟩
+  · exact interior_subset.trans (hKsub.trans fun x hx => hx.1.2)
+  · have hKtube : IsCompact (R.tube K) := R.isCompact_tube hK
+    have hclK : closure (R.tube (interior K)) ⊆ R.tube K :=
+      closure_minimal (R.tube_mono_GSAFE interior_subset) hKtube.isClosed
+    refine hclK.trans ?_
+    rintro x ⟨y, hy, rfl⟩
+    have hyV₁ : R.proj y ∈ V₁ := (hKsub hy).1.1
+    have hyV₀ : R.proj y ∈ V₀ := (hKsub hy).1.2
+    exact ⟨hpreO hyV₁, ⟨y, hyV₀, rfl⟩⟩
 
 end CircleBundle
 

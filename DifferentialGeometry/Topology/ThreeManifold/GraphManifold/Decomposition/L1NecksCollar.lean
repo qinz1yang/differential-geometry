@@ -350,10 +350,8 @@ theorem exists_slab_subset {K : Set (EuclideanSpace ℝ (Fin 2))} (hK : IsCompac
     {V : Set (EuclideanSpace ℝ (Fin 2) × ℝ)} (hV : IsOpen V)
     (hKV : ∀ z ∈ K, (z, (0 : ℝ)) ∈ V) :
     ∃ η : ℝ, 0 < η ∧ ∀ z ∈ K, ∀ s : ℝ, |s| < η → (z, s) ∈ V := by
-  obtain ⟨η, hη, hηV⟩ :=
+  simpa only [Real.norm_eq_abs] using
     IsCompact.exists_slab_subset (E := EuclideanSpace ℝ (Fin 2)) (F := ℝ) hK hV hKV
-  exact ⟨η, hη,
-    fun z hz s hs => hηV z hz s (by simpa only [Real.norm_eq_abs] using hs)⟩
 
 theorem isOpen_bijective_inner_pos
     {G : EuclideanSpace ℝ (Fin 2) × ℝ → EuclideanSpace ℝ (Fin 3)}

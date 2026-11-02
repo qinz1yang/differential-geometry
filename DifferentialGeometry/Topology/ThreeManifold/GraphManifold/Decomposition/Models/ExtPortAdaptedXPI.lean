@@ -1,6 +1,7 @@
 import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition.RimBundleRestrict
 import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition.AdaptedEdgeRim
 import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition.Models.ExtPortRegressionXPI
+import DifferentialGeometry.Geometry.Metric.RadialAnnulus
 
 set_option autoImplicit false
 
@@ -26,25 +27,15 @@ theorem roundBase_eq (c : circleBaseOpens) :
   change (-(9 / 4) + 1 * ‖c.val‖ ^ 2) * (-4 + 1 * ‖c.val‖ ^ 2) = _
   ring
 
+private theorem roundBase_eq_radialAnnulusProfile (c : circleBaseOpens) :
+    roundBase c = radialAnnulusProfile (3 / 2) 2 c.val := by
+  rw [roundBase_eq, radialAnnulusProfile]
+  norm_num
+
 theorem roundBase_nonpos_iff_mem_cbase {c : circleBaseOpens} :
     roundBase c ≤ 0 ↔ c ∈ circleCbase := by
-  rw [roundBase_eq]
-  change _ ↔ 3 / 2 ≤ ‖c.val‖ ∧ ‖c.val‖ ≤ 2
-  have h0 := norm_nonneg c.val
-  constructor
-  · intro h
-    by_contra hn
-    rw [not_and_or, not_le, not_le] at hn
-    rcases hn with hn | hn
-    · have h1 : ‖c.val‖ ^ 2 < 9 / 4 := by nlinarith
-      nlinarith
-    · have h1 : 4 < ‖c.val‖ ^ 2 := by nlinarith
-      nlinarith
-  · rintro ⟨h1, h2⟩
-    have h3 : 9 / 4 ≤ ‖c.val‖ ^ 2 := by nlinarith
-    have h4 : ‖c.val‖ ^ 2 ≤ 4 := by nlinarith
-    nlinarith
-
+  rw [roundBase_eq_radialAnnulusProfile]
+  exact radialAnnulus_profile_nonpos_iff_bounds (by norm_num) (by norm_num)
 theorem mfderiv_roundBase_self (c : circleBaseOpens) :
     mfderiv (𝓡 2) 𝓘(ℝ, ℝ) roundBase c c.val =
       (2 * ‖c.val‖ ^ 2 - 25 / 4) * (2 * ‖c.val‖ ^ 2) := by
@@ -64,24 +55,16 @@ theorem mfderiv_roundBase_self (c : circleBaseOpens) :
 
 theorem roundBase_regular (c : circleBaseOpens) (h : roundBase c = 0) :
     mfderiv (𝓡 2) 𝓘(ℝ, ℝ) roundBase c ≠ 0 := by
-  intro h0
-  have h1 := mfderiv_roundBase_self c
-  rw [h0] at h1
-  change (0 : ℝ) = _ at h1
-  rw [roundBase_eq] at h
-  have hpos : 0 < ‖c.val‖ := by
-    have hc := c.2
-    change 5 / 4 < ‖c.val‖ ∧ ‖c.val‖ < 9 / 4 at hc
-    linarith [hc.1]
-  have hsq : 0 < ‖c.val‖ ^ 2 := by positivity
-  rcases mul_eq_zero.mp h with h2 | h2
-  · have h3 : ‖c.val‖ ^ 2 = 9 / 4 := by linarith
-    rw [h3] at h1
-    norm_num at h1
-  · have h3 : ‖c.val‖ ^ 2 = 4 := by linarith
-    rw [h3] at h1
-    norm_num at h1
-
+  have hx : ‖c.val‖ = 3 / 2 ∨ ‖c.val‖ = 2 := by
+    have h' : radialAnnulusProfile (3 / 2) 2 c.val = 0 := by
+      rwa [← roundBase_eq_radialAnnulusProfile]
+    exact (radialAnnulus_profile_eq_zero_iff (by norm_num) (by norm_num)).mp h'
+  have hder := radialAnnulus_mfderiv_ne_zero (E := E2) (a := 3 / 2) (b := 2)
+    (by norm_num) (by norm_num) hx
+  rw [show roundBase = fun y : circleBaseOpens => radialAnnulusProfile (3 / 2) 2 y.val
+    from funext roundBase_eq_radialAnnulusProfile]
+  rw [DifferentialGeometry.mfderiv_restrict_open]
+  exact hder
 variable (GF : GlobalFaceFunctionsWithLocalCorners extportRowsW)
 
 abbrev preparedOf : PreparedGraphManifoldRows carrierW portsE :=

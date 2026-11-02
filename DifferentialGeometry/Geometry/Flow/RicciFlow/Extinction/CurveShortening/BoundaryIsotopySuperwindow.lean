@@ -1,4 +1,6 @@
 import DifferentialGeometry.Geometry.Flow.RicciFlow.Extinction.CurveShortening.VelocityExtensionManifoldFrontier
+import DifferentialGeometry.Analysis.Calculus.LoopExtension
+import DifferentialGeometry.Topology.Diffeomorph.CompactIsotopy
 
 noncomputable section
 open Bundle Manifold Set Filter
@@ -119,28 +121,18 @@ theorem loopFamilyGlobalSmoothExtension_of_smoothOn_superwindow {α β : ℝ}
     (hemb : ∀ t ∈ Icc α β, Function.Injective (fun z : Surgery.Topology.Circle => γ t z))
     (hi : (curveOfLoopFamily γ).ImmersedOn (I := 𝓘(ℝ, E)) (Icc α β)) :
     LoopFamilyGlobalSmoothExtension a b γ := by
-  have hmaps : MapsTo (fun q : ℝ × ℝ => (loopTimeFold a b α β q.1, q.2)) univ
-      (Icc α β ×ˢ univ) :=
-    fun q _ => ⟨by simpa using loopTimeFold_mem_Icc (t := q.1) hα hab hβ, trivial⟩
-  have hfold : ContDiff ℝ ∞ (fun q : ℝ × ℝ => (loopTimeFold a b α β q.1, q.2)) :=
-    ((contDiff_loopTimeFold a b α β).comp contDiff_fst).prodMk contDiff_snd
-  have hsm : ContDiff ℝ ∞
-      (fun q : ℝ × ℝ => γ (loopTimeFold a b α β q.1) (q.2 : Surgery.Topology.Circle)) := by
-    have hcomp := hγ.comp hfold.contDiffOn hmaps
-    rw [contDiffOn_univ] at hcomp
-    exact hcomp
-  refine ⟨fun t => γ (loopTimeFold a b α β t), ?_, hsm, ?_, ?_⟩
-  · intro t ht
-    change γ (loopTimeFold a b α β t) = γ t
-    rw [loopTimeFold_eq_self hα hβ ht]
-  · intro t
-    change Function.Injective (fun z : Surgery.Topology.Circle => γ (loopTimeFold a b α β t) z)
-    exact hemb _ (loopTimeFold_mem_Icc (t := t) hα hab hβ)
-  · intro q
-    have himm : (curveOfLoopFamily (fun t : ℝ => γ (loopTimeFold a b α β t))).ImmersedOn
-        (I := 𝓘(ℝ, E)) univ :=
-      fun x t _ => hi x _ (loopTimeFold_mem_Icc (t := t) hα hab hβ)
-    exact injective_fderiv_graphLift_of_immersedOn hsm himm (mem_univ q)
+  have hi' : ∀ (x t : ℝ), t ∈ Icc α β →
+      deriv (fun y : ℝ => γ t (y : Surgery.Topology.Circle)) x ≠ 0 := by
+    intro x t ht hzero
+    refine hi x t ht ?_
+    simp only [CurveMap.X, CurveMap.lift, curveOfLoopFamily, mfderiv_eq_fderiv]
+    exact hzero
+  obtain ⟨γtilde, hagree, hγtilde, hembtilde, hitilde⟩ :=
+    DifferentialGeometry.Analysis.exists_globalSmoothExtension_of_smoothOn_superwindow
+      hα hab hβ hγ hemb hi'
+  refine ⟨γtilde, hagree, hγtilde, hembtilde, ?_⟩
+  rintro ⟨t, x⟩
+  exact injective_fderiv_graphLift_of_slice_deriv_ne hγtilde (hitilde x t)
 
 theorem loopFamilyVelocityExtension_modelSpace_of_smoothOn_superwindow {α β : ℝ}
     (hα : α < a) (hab : a ≤ b) (hβ : b < β) {γ : ℝ → ContinuousFreeLoop E}
@@ -183,9 +175,11 @@ theorem rfs_csf_boundary_isotopy_modelSpace_of_smoothOn_superwindow {α β : ℝ
         (fun p : E × ℝ => Φ p.2 p.1)
         (univ ×ˢ (Icc a b ∩ Ioo (t₀ - ε) (t₀ + ε))) ∧
       (∀ p, Φ t₀ p = p) ∧
-      ∀ t ∈ Icc a b ∩ Ioo (t₀ - ε) (t₀ + ε), ∀ z, Φ t (γ t₀ z) = γ t z :=
-  rfs_csf_boundary_isotopy_of_velocityExtension a b γ t₀ ht₀
-    (loopFamilyVelocityExtension_modelSpace_of_smoothOn_superwindow hα hab hβ hγ hemb hi)
+      ∀ t ∈ Icc a b ∩ Ioo (t₀ - ε) (t₀ + ε), ∀ z, Φ t (γ t₀ z) = γ t z := by
+  obtain ⟨X, hX, hvelIci, hvelIic⟩ :=
+    loopFamilyVelocityExtension_modelSpace_of_smoothOn_superwindow hα hab hβ hγ hemb hi
+  exact Diffeomorph.exists_isotopy_of_velocityExtension (I := 𝓘(ℝ, E)) (M := E)
+    a b γ t₀ ht₀ X hX hvelIci hvelIic
 
 end ModelSpaceHeadline
 
@@ -220,8 +214,10 @@ theorem rfs_csf_boundary_isotopy_of_producerOnSuperwindow {α β : ℝ}
   let _ := hγ
   let _ := hi
   let _ := hemb
-  exact rfs_csf_boundary_isotopy_of_velocityExtension a b γ t₀ ht₀
-    (loopFamilyVelocityExtension_of_subset hα hβ (h γ hγ' hi' hemb'))
+  obtain ⟨X, hX, hvelIci, hvelIic⟩ :=
+    loopFamilyVelocityExtension_of_subset hα hβ (h γ hγ' hi' hemb')
+  exact Diffeomorph.exists_isotopy_of_velocityExtension (I := I) (M := M)
+    a b γ t₀ ht₀ X hX hvelIci hvelIic
 
 end Manifold
 

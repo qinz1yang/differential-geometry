@@ -1,6 +1,8 @@
 import DifferentialGeometry.Topology.Manifold.LinearChartMaps74
 import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition.StageFaceDisjoint
 import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition.StageFaceModel
+import DifferentialGeometry.Geometry.Collapse.EdgeDisk.CompactDomain
+import DifferentialGeometry.Topology.Maps.Proper.FibreNeighborhood
 
 set_option autoImplicit false
 
@@ -22,41 +24,43 @@ theorem exists_edge_tube (P : EdgeBundle W) {Ω : Set W.Carrier} (hΩ : IsOpen �
     ∃ V : TopologicalSpace.Opens P.Base, c ∈ V ∧ ∀ c' ∈ V, P.disk c' ⊆ Ω := by
   have : LocallyCompactSpace P.Base :=
     ChartedSpace.locallyCompactSpace (EuclideanSpace ℝ (Fin 1)) P.Base
-  obtain ⟨K₀, hK₀, hK₀c⟩ := exists_compact_mem_nhds c
-  have hZ := P.proper K₀ hK₀
-  have hZ' : IsCompact (Subtype.val '' {x : P.source | P.proj x ∈ K₀ ∧ P.height x ≤ P.level} \ Ω) :=
-    hZ.diff hΩ
-  let Zs : Set P.source := {x | (x : W.Carrier) ∈
-    Subtype.val '' {x : P.source | P.proj x ∈ K₀ ∧ P.height x ≤ P.level} \ Ω}
-  have hZs : IsCompact Zs := by
-    have hemb : Topology.IsEmbedding (Subtype.val : P.source → W.Carrier) :=
-      Topology.IsEmbedding.subtypeVal
-    refine hemb.isCompact_iff.2 ?_
-    have : Subtype.val '' Zs = Subtype.val '' {x : P.source | P.proj x ∈ K₀ ∧
-        P.height x ≤ P.level} \ Ω := by
+  let Y := {x : P.source // P.height x ≤ P.level}
+  let g : Y → W.Carrier := fun y => (y.1 : W.Carrier)
+  let f : Y → P.Base := fun y => P.proj y.1
+  have hg : Topology.IsInducing g :=
+    Topology.IsInducing.subtypeVal.comp Topology.IsInducing.subtypeVal
+  have hfc : Continuous f := P.proj.continuous.comp continuous_subtype_val
+  have hproper : IsProperMap f := by
+    rw [isProperMap_iff_isCompact_preimage]
+    refine ⟨hfc, fun K hK => ?_⟩
+    have h := P.proper K hK
+    rw [hg.isCompact_iff]
+    have heq : g '' (f ⁻¹' K) =
+        Subtype.val '' {x : P.source | P.proj x ∈ K ∧ P.height x ≤ P.level} := by
       ext z
       constructor
-      · rintro ⟨x, hx, rfl⟩
-        exact hx
-      · intro hz
-        obtain ⟨x, hx, rfl⟩ := hz.1
-        exact ⟨x, hz, rfl⟩
-    rw [this]
-    exact hZ'
-  have hY : IsClosed (P.proj '' Zs) := (hZs.image P.proj.continuous).isClosed
-  refine ⟨⟨interior K₀ \ P.proj '' Zs, isOpen_interior.sdiff hY⟩,
-    ⟨mem_interior_iff_mem_nhds.2 hK₀c, ?_⟩, ?_⟩
-  · rintro ⟨x, hx, hxc⟩
-    obtain ⟨y, ⟨-, hyh⟩, hyx⟩ := hx.1
-    have hyx' : y = x := Subtype.ext hyx
-    subst hyx'
-    exact hx.2 (hc ⟨y, ⟨hxc, hyh⟩, rfl⟩)
-  · rintro c' ⟨hc'K, hc'Y⟩ z ⟨x, ⟨hxc, hxh⟩, rfl⟩
-    by_contra hzΩ
-    have hxK : P.proj x ∈ K₀ := by
-      rw [hxc]
-      exact interior_subset hc'K
-    exact hc'Y ⟨x, ⟨⟨x, ⟨hxK, hxh⟩, rfl⟩, hzΩ⟩, hxc⟩
+      · rintro ⟨y, hy, rfl⟩
+        exact ⟨y.1, ⟨hy, y.2⟩, rfl⟩
+      · rintro ⟨x, ⟨hx1, hx2⟩, rfl⟩
+        exact ⟨⟨x, hx2⟩, hx1, rfl⟩
+    rw [heq]
+    exact h
+  let N : Set Y := {y | (y.1 : W.Carrier) ∈ Ω}
+  have hN : IsOpen N := hΩ.preimage (continuous_subtype_val.comp continuous_subtype_val)
+  have hfib : f ⁻¹' {c} ⊆ N := by
+    rintro ⟨x, hxlevel⟩ hx
+    exact hc ⟨x, ⟨hx, hxlevel⟩, rfl⟩
+  obtain ⟨V, hV, hcV, hVsub⟩ :=
+    DifferentialGeometry.Topology.exists_isOpen_fibre_subset_of_isClosedMap
+      hproper.isClosedMap hN hfib
+  refine ⟨⟨V, hV⟩, hcV, ?_⟩
+  intro c' hc' z hz
+  obtain ⟨x, ⟨hxproj, hxlevel⟩, rfl⟩ := hz
+  have hyV : (⟨x, hxlevel⟩ : Y) ∈ f ⁻¹' V := by
+    change P.proj x ∈ V
+    rw [hxproj]
+    exact hc'
+  exact hVsub hyV
 
 variable {n : ℕ} {E : BoundaryTori W n} {A : SmoothStageGeometry74 W E} {D : StageCutChoice74 A}
   (R : StageCutRows74 A D)
@@ -85,39 +89,29 @@ theorem mfderiv_ne_zero_of_eq (e : R.edge.EdgeEnd) (Fl : R.slimPieces.ResidualFa
     (hEq : ∀ x (hx : x ∈ R.edge.source), x ∈ (R.slimPieces.residualNear Fl : Set W.Carrier) →
       R.slimPieces.residualFn Fl x = b (R.edge.proj ⟨x, hx⟩)) :
     mfderiv (𝓡 1) 𝓘(ℝ, ℝ) b e.1 ≠ 0 := by
-  intro h0
-  obtain ⟨x₀, hx₀⟩ := R.disk_nonempty e.1
-  have hmem := hdisk hx₀
-  obtain ⟨z, ⟨hzc, -⟩, rfl⟩ := hx₀
-  have hreg := R.slimPieces.residualFn_mfderiv_ne_zero Fl hmem
-  have hF : MDifferentiableAt W.model 𝓘(ℝ, ℝ) (R.slimPieces.residualFn Fl) (z : W.Carrier) := by
+  obtain ⟨z, hzdisk⟩ := R.disk_nonempty e.1
+  have hmem := hdisk hzdisk
+  obtain ⟨x, ⟨hxc, hxh⟩, rfl⟩ := hzdisk
+  have hFne := R.slimPieces.residualFn_mfderiv_ne_zero Fl hmem
+  have hF : MDifferentiableAt W.model 𝓘(ℝ, ℝ) (R.slimPieces.residualFn Fl) (x : W.Carrier) := by
     by_contra hn
-    exact hreg (mfderiv_zero_of_not_mdifferentiableAt hn)
-  have hnear : (z : W.Carrier) ∈ (R.slimPieces.residualNear Fl : Set W.Carrier) :=
+    exact hFne (mfderiv_zero_of_not_mdifferentiableAt hn)
+  have hnear : (x : W.Carrier) ∈ (R.slimPieces.residualNear Fl : Set W.Carrier) :=
     R.slimPieces.residualSet_subset_residualNear Fl hmem
-  have hev : (fun w : R.edge.source => R.slimPieces.residualFn Fl w.1) =ᶠ[nhds z]
-      fun w => b (R.edge.proj w) := by
+  have hev : (fun w : R.edge.source => R.slimPieces.residualFn Fl w) =ᶠ[nhds x]
+      b ∘ R.edge.proj := by
     have hopen : IsOpen {w : R.edge.source |
         (w.1 : W.Carrier) ∈ (R.slimPieces.residualNear Fl : Set W.Carrier)} :=
       (R.slimPieces.residualNear Fl).isOpen.preimage continuous_subtype_val
-    filter_upwards [hopen.mem_nhds hnear] with w hw using hEq w.1 w.2 hw
-  have hg1 : mfderiv W.model 𝓘(ℝ, ℝ) (fun w : R.edge.source => R.slimPieces.residualFn Fl w.1) z =
-      mfderiv W.model 𝓘(ℝ, ℝ) (R.slimPieces.residualFn Fl) (z : W.Carrier) :=
-    DifferentialGeometry.Topology.Manifold.mfderiv_comp_subtype_val R.edge.source
-      (fun _ => rfl) z hF
-  have hbd : MDifferentiableAt (𝓡 1) 𝓘(ℝ, ℝ) b (R.edge.proj z) :=
-    (hb.contMDiffAt (U₀.isOpen.mem_nhds (by rw [hzc]; exact heU₀))).mdifferentiableAt (by simp)
-  have hpd : MDifferentiableAt W.model (𝓡 1) R.edge.proj z :=
-    (R.edge.proj_smooth z).mdifferentiableAt (by simp)
-  have hg2 := mfderiv_comp z hbd hpd
-  have h0' : mfderiv (𝓡 1) 𝓘(ℝ, ℝ) b (R.edge.proj z) = 0 := by
-    rw [hzc]
-    exact h0
-  apply hreg
-  rw [← hg1, hev.mfderiv_eq]
-  change mfderiv W.model 𝓘(ℝ, ℝ) (b ∘ R.edge.proj) z = 0
-  rw [hg2, h0']
-  exact ContinuousLinearMap.zero_comp _
+    filter_upwards [hopen.mem_nhds hnear] with w hw
+    exact hEq w.1 w.2 hw
+  have hpd : MDifferentiableAt W.model (𝓡 1) R.edge.proj x :=
+    (R.edge.proj_smooth x).mdifferentiableAt (by simp)
+  have hbd : MDifferentiableAt (𝓡 1) 𝓘(ℝ, ℝ) b (R.edge.proj x) :=
+    (hb.contMDiffAt (U₀.isOpen.mem_nhds (by rw [hxc]; exact heU₀))).mdifferentiableAt (by simp)
+  have h := DifferentialGeometry.Geometry.Collapse.EdgeDisk.mfderiv_ne_zero_of_descent
+    R.edge.source x hpd hbd hF hFne hev
+  rwa [hxc] at h
 
 theorem hprim_of_eq [IsEmpty (Fin n)] (F : JunctionFaceFacts74 A D R)
     (hKR : ∀ i, pieceBoundary (A.zero.piece i) ∩ D.slimSet ⊆

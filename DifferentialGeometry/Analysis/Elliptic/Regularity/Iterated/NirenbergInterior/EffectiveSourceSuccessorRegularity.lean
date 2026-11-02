@@ -1,4 +1,5 @@
 import DifferentialGeometry.Analysis.Elliptic.Regularity.Iterated.VariationalIdentity.SuccessorSource
+import DifferentialGeometry.Analysis.Sobolev.Euclidean.WeakDerivative.Locality
 
 open DifferentialGeometry.Geometry.Curvature
 

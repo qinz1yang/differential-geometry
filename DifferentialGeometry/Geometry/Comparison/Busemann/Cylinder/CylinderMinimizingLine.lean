@@ -11,6 +11,7 @@ import DifferentialGeometry.Geometry.Comparison.HopfRinow.Proper
 import DifferentialGeometry.Geometry.Exponential.Intrinsic.Geodesic.Smoothness
 import DifferentialGeometry.Geometry.Exponential.Intrinsic.Velocity
 import DifferentialGeometry.Geometry.Metric.PointwiseInner.Bounds
+import DifferentialGeometry.Geometry.Geodesic.Minimizing.Line.Existence
 
 set_option autoImplicit false
 
@@ -407,16 +408,11 @@ theorem exists_minimizing_line_on_cylinder
   have hsurj : Surjective (Prod.snd : Cyl3 → ℝ) := by
     intro t
     exact ⟨(Classical.choice (inferInstance : Nonempty Sphere3), t), rfl⟩
-  obtain ⟨u, hu0, hline⟩ := line_initial_of_compact_level g hEnorm
-    (Prod.snd : Cyl3 → ℝ) continuous_snd hsurj hzero
-  let gamma : ℝ → Cyl3 := lineEval g hEnorm u
-  refine ⟨gamma, intrinsicGeodesic_contMDiff g hEnorm _ _,
-    intrinsicGeodesic_isGeodesic g hEnorm _ _, ?_, fun s t ↦ ?_⟩
-  · change (lineEval g hEnorm u 0).2 = 0
-    rw [line_eval_zero]
-    exact hu0
-  · rw [riemannianEDistOf_eq_riemannianEDist g hEnorm,
-      ← IsRiemannianManifold.out (I := ICyl3), edist_dist, hline]
+  obtain ⟨gamma, hsmooth, hgeo, hzero0, hline⟩ :=
+    DifferentialGeometry.Geometry.Riemannian.exists_minimizing_line_of_compact_level
+      (I := ICyl3) (M := Cyl3) (E := EuclideanSpace ℝ (Fin 2) × ℝ)
+      g hEnorm continuous_snd hsurj hzero
+  exact ⟨gamma, hsmooth, hgeo, hzero0, hline⟩
 
 end DifferentialGeometry.Geometry.Metric
 

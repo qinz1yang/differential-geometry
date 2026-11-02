@@ -1,5 +1,6 @@
 import DifferentialGeometry.Geometry.Fibration.StageChainGaf05
 import DifferentialGeometry.Geometry.Fibration.StageChainGaf06
+import DifferentialGeometry.Analysis.Calculus.LinearPerturbation
 
 set_option autoImplicit false
 
@@ -68,27 +69,14 @@ theorem coordinate_close_of_full_block {H W : Type*} [NormedAddCommGroup H]
     ‖R⁻¹ • u E - η‖ < 1 / 800 ∧
       ∀ τ ∈ Icc (0 : ℝ) 1, ∀ a : W, ‖a‖ < 4 * ℓ → (1 - τ) • η + τ • (R⁻¹ • u E) = a →
         ‖η‖ < 401 / 100 * ℓ := by
-  have hc0 : 0 < c₃ := by
+  have hc0 : 0 ≤ c₃ := by
     by_contra h
-    have := mul_nonpos_of_nonpos_of_nonneg (not_lt.mp h) hρ0.le
+    have hlt : c₃ < 0 := lt_of_not_ge h
+    have := mul_nonpos_of_nonpos_of_nonneg hlt.le hρ0.le
     linarith [norm_nonneg (E - F)]
-  have hd : ‖E - F‖ < R / 800 := by
-    have h1 : c₃ * ρ ≤ c₃ * (5 * R / 4) := mul_le_mul_of_nonneg_left hρ hc0.le
-    have h2 : c₃ * (5 * R / 4) < 1 / 1000 * (5 * R / 4) :=
-      mul_lt_mul_of_pos_right hc₃ (by linarith)
-    linarith
-  have huE : ‖u E - R • η‖ ≤ ‖E - F‖ := by
-    rw [← huF, ← map_sub]
-    exact (u.le_opNorm _).trans (mul_le_of_le_one_left (norm_nonneg _) hu)
-  have hclose : ‖R⁻¹ • u E - η‖ < 1 / 800 := by
-    have h : R⁻¹ • u E - η = R⁻¹ • (u E - R • η) := by
-      rw [smul_sub, smul_smul, inv_mul_cancel₀ hR.ne', one_smul]
-    rw [h, norm_smul, Real.norm_eq_abs, abs_of_pos (inv_pos.mpr hR)]
-    have h1 : R⁻¹ * ‖u E - R • η‖ ≤ R⁻¹ * ‖E - F‖ :=
-      mul_le_mul_of_nonneg_left huE (inv_pos.mpr hR).le
-    have h2 : R⁻¹ * ‖E - F‖ < R⁻¹ * (R / 800) := mul_lt_mul_of_pos_left hd (inv_pos.mpr hR)
-    have h3 : R⁻¹ * (R / 800) = 1 / 800 := by field_simp
-    linarith
+  have hclose := norm_inv_smul_sub_le_of_linear_perturbation u hu hR huF hE hρ hc0 (by
+    have h := mul_lt_mul_of_pos_right hc₃ (by norm_num : (0 : ℝ) < 5 / 4)
+    linarith)
   refine ⟨hclose, fun τ hτ a ha hlev => ?_⟩
   have h : η = a - τ • (R⁻¹ • u E - η) := by
     rw [← hlev, smul_sub, sub_smul, one_smul]
@@ -116,7 +104,7 @@ theorem vector_stageQ {N C : X → Type} [∀ a, MetricSpace (N a)] [∀ a, Char
     blockVectorCLM (V := fun _ : CGPTag L Z => ℝ²) t ((gafStageQ L Z st).starProjection y) =
       blockVectorCLM (V := fun _ : CGPTag L Z => ℝ²) t y := by
   simp only [gafStageQ_starProjection L Z st, blockVectorCLM_apply, blockRestrict_apply,
-    if_pos ht]
+    ite_eq_left ht]
 
 def gaf07CircleRatio (P : LocalChartPackets X g hmetric ρ hρ Λ β Δ σs K σc μ b s b' s' ε γc βc
     Lmax τ γ δ εr e T V) : Set (BlockSpace (fun _ : CGPTag P.toLocalChartFamily P.zero => ℝ²)) :=

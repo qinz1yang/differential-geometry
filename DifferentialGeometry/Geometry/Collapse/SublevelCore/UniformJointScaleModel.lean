@@ -1,6 +1,7 @@
 import DifferentialGeometry.Geometry.Collapse.SublevelCore.OpenBallModelTypeJoint
 import DifferentialGeometry.Geometry.Collapse.SublevelCore.UniformJointScaleConeRadial
 import DifferentialGeometry.Geometry.Curvature.Bochner.Tensor.Basic
+import DifferentialGeometry.Analysis.Calculus.UniformParameter
 
 set_option autoImplicit false
 
@@ -101,7 +102,8 @@ theorem exists_uniform_scale_interval_joint_witnesses {mdim : ℕ}
               (gradFun gR (fun x => annularCutoff cutoffProfile (F x)) q)) ≤ L * (1 + ε)) ∧
         ∀ ρ' ∈ Icc (1 / 5 : ℝ) 2, ∃ Ψ : PartialDiffeomorph I I (M α) (N b) ∞,
           Ψ.source = Metric.ball p (ρ' * (s * ρ α p)) ∧ Ψ.target = univ := by
-  refine exists_uniform_scale_interval_of_eventual_witnesses (X := M) _ T ?_
+  refine DifferentialGeometry.Analysis.exists_uniform_parameter_interval_of_eventual_witnesses
+    (X := M) _ T ?_
   intro a ha z
   obtain ⟨b, k, hk, hGH, ⟨jm, hjn, hA1⟩, Hb, hHb, hsec⟩ := hmodel a ha z
   obtain ⟨R₁, hR₁, h12⟩ := exists_scale_eventually_normalized_cone_radial_witnesses

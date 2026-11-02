@@ -30,7 +30,7 @@ private abbrev boundedPlugOpenBall : Opens (EuclideanSpace ℝ (Fin 3)) :=
   ⟨Metric.ball 0 1, isOpen_ball⟩
 
 private abbrev boundedPlugCellInterior : Opens (ClosedCell 3) :=
-  intrinsicInterior (𝓡∂ 3) ∞ (by simp)
+  Manifold.intrinsicInterior (𝓡∂ 3) ∞ (by simp)
 
 private def boundedPlugCellInteriorCongr :
     boundedPlugCellInterior ≃ₘ⟮𝓡∂ 3, 𝓡∂ 3⟯ sphereCapBallOpen := by

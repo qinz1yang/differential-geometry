@@ -186,13 +186,7 @@ variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
 theorem exists_surgeryHalfCoordinates_of_euclidean
     (d : PartialDiffeomorph I (𝓡 3) M SurgeryE3 ∞) {x : M} (hx : x ∈ d.source) :
     ∃ e : PartialDiffeomorph I (𝓡∂ 3) M (EuclideanHalfSpace 3) ∞, x ∈ e.source := by
-  let a := (halfSpaceThreeSplit (d x)).1 - 1
-  let e := d.trans (halfSpaceThreeInteriorPartialDiffeomorph a)
-  refine ⟨e, hx, ?_⟩
-  change d x ∈ (halfSpaceThreeInteriorChart a).source
-  rw [halfSpaceThreeInteriorChart_mem_source]
-  dsimp [a]
-  linarith
+  exact DifferentialGeometry.Topology.Manifold.exists_halfSpaceCoordinates_of_euclidean d hx
 
 end HalfCoordinates
 

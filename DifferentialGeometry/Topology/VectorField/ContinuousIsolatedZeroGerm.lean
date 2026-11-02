@@ -9,7 +9,7 @@ variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
   {H M : Type*} [TopologicalSpace H] [TopologicalSpace M] [ChartedSpace H M]
   {I : ModelWithCorners ℝ E H} [IsManifold I 1 M]
 
-theorem HasContinuousIsolatedZero.congr {V W : ∀ x : M, TangentSpace I x} {x : M}
+protected theorem HasContinuousIsolatedZero.congr {V W : ∀ x : M, TangentSpace I x} {x : M}
     (hV : HasContinuousIsolatedZero I V x) (hVW : V =ᶠ[𝓝 x] W) :
     HasContinuousIsolatedZero I W x where
   zero := hVW.self_of_nhds.symm.trans hV.zero

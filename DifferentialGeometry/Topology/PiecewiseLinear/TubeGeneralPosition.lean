@@ -22,6 +22,9 @@ import Mathlib.Topology.MetricSpace.HausdorffDimension
 import Mathlib.Topology.MetricSpace.PartitionOfUnity
 import Mathlib.Topology.NatEmbedding
 import DifferentialGeometry.Topology.PiecewiseLinear.CompressionPocket
+import Mathlib.Topology.GDelta.Basic
+import DifferentialGeometry.Analysis.Normed.Affine.AffineSubspace
+import DifferentialGeometry.Topology.Metric.LocalHalfSpace
 
 open Set Topology Metric
 
@@ -32,15 +35,16 @@ local notation "E3" => EuclideanSpace ℝ (Fin 3)
 theorem exists_mem_forall_notMem_of_finite {𝒮 : Set (Set E3)} (h𝒮 : 𝒮.Finite)
     (hcl : ∀ B ∈ 𝒮, IsClosed B) (hint : ∀ B ∈ 𝒮, interior B = ∅) {O : Set E3} (hO : IsOpen O)
     (hne : O.Nonempty) : ∃ x ∈ O, ∀ B ∈ 𝒮, x ∉ B := by
-  have hZ : IsClosed (⋃₀ 𝒮) ∧ interior (⋃₀ 𝒮) = ∅ := by
-    induction 𝒮, h𝒮 using Set.Finite.induction_on with
-    | empty => simp
-    | @insert B 𝒯 _ _ ih =>
-      obtain ⟨ihc, ihi⟩ := ih (fun B' hB' => hcl B' (mem_insert_of_mem _ hB'))
-        (fun B' hB' => hint B' (mem_insert_of_mem _ hB'))
-      rw [sUnion_insert, union_comm]
-      exact ⟨ihc.union (hcl B (mem_insert _ _)),
-        (interior_union_isClosed_of_interior_empty ihc (hint B (mem_insert _ _))).trans ihi⟩
+  classical
+  have hZ : interior (⋃₀ 𝒮) = ∅ := by
+    have hSc : IsClosed (⋃₀ 𝒮) := h𝒮.isClosed_sUnion hcl
+    have hnow : IsNowhereDense (⋃₀ 𝒮) := by
+      let _ : Finite 𝒮 := h𝒮.to_subtype
+      have := IsNowhereDense.iUnion (f := fun B : 𝒮 => (B : Set E3)) (fun B => by
+        rw [IsClosed.isNowhereDense_iff (hcl B B.2)]
+        exact hint B B.2)
+      simpa [Set.sUnion_eq_iUnion] using this
+    rwa [IsNowhereDense, hSc.closure_eq] at hnow
   by_contra hno
   push Not at hno
   obtain ⟨x, hx⟩ := hne
@@ -48,7 +52,7 @@ theorem exists_mem_forall_notMem_of_finite {𝒮 : Set (Set E3)} (h𝒮 : 𝒮.F
     obtain ⟨B, hB, hyB⟩ := hno y hy
     exact ⟨B, hB, hyB⟩
   have := interior_maximal hsub hO hx
-  rw [hZ.2] at this
+  rw [hZ] at this
   exact this
 
 theorem interior_affineSpan_eq_empty {s : Finset E3} (hs : s.card ≤ 3) :
@@ -57,38 +61,46 @@ theorem interior_affineSpan_eq_empty {s : Finset E3} (hs : s.card ≤ 3) :
   rcases s.eq_empty_or_nonempty with h0 | hpos
   · subst h0
     simp
-  by_contra hne
-  rw [← ne_eq, ← nonempty_iff_ne_empty] at hne
-  have htop := affineSpan_eq_top_of_nonempty_interior
-    (hne.mono (interior_mono (subset_convexHull ℝ _)))
-  rw [AffineSubspace.affineSpan_coe] at htop
-  have hdir := congrArg AffineSubspace.direction htop
-  rw [direction_affineSpan, AffineSubspace.direction_top] at hdir
-  have hfin := congrArg (fun S : Submodule ℝ E3 => Module.finrank ℝ S) hdir
-  simp only [finrank_top, finrank_euclideanSpace_fin] at hfin
-  obtain ⟨n, hn⟩ : ∃ n, s.card = n + 1 := ⟨s.card - 1, by have := hpos.card_pos; omega⟩
-  have hle := finrank_vectorSpan_image_finset_le ℝ (id : E3 → E3) s hn
-  rw [Finset.image_id] at hle
-  omega
+  have hsne : affineSpan ℝ (s : Set E3) ≠ ⊤ := by
+    intro htop
+    have hdir := congrArg AffineSubspace.direction htop
+    rw [direction_affineSpan, AffineSubspace.direction_top] at hdir
+    have hfin := congrArg (fun S : Submodule ℝ E3 => Module.finrank ℝ S) hdir
+    simp only [finrank_top, finrank_euclideanSpace_fin] at hfin
+    obtain ⟨n, hn⟩ : ∃ n, s.card = n + 1 := ⟨s.card - 1, by
+      have := Finset.card_pos.mpr hpos
+      omega⟩
+    have hle := finrank_vectorSpan_image_finset_le ℝ (id : E3 → E3) s hn
+    rw [Finset.image_id] at hle
+    omega
+  exact AffineSubspace.interior_eq_empty hsne
 
 theorem interior_setOf_inner_eq_eq_empty {n : E3} (hn : n ≠ 0) (c : ℝ) :
     interior {x : E3 | inner ℝ n x = c} = ∅ := by
-  by_contra hne
-  rw [← ne_eq, ← nonempty_iff_ne_empty] at hne
-  obtain ⟨y, hy⟩ := hne
-  obtain ⟨r, hr, hball⟩ := Metric.isOpen_iff.mp isOpen_interior y hy
-  have hnn : 0 < inner ℝ n n := real_inner_self_pos.mpr hn
-  set t := r / (2 * (‖n‖ + 1)) with ht
-  have ht0 : 0 < t := div_pos hr (by positivity)
-  have hmem : y + t • n ∈ ball y r := by
-    rw [mem_ball, dist_eq_norm, add_sub_cancel_left, norm_smul, Real.norm_eq_abs, abs_of_pos ht0,
-      ht, div_mul_eq_mul_div, div_lt_iff₀ (by positivity)]
-    nlinarith [norm_nonneg n]
-  have h1 := interior_subset (hball hmem)
-  have h2 := interior_subset hy
-  simp only [mem_ofPred_eq] at h1 h2
-  rw [inner_add_right, real_inner_smul_right, h2] at h1
-  nlinarith
+  classical
+  let p : E3 := (c / ‖n‖ ^ 2) • n
+  have hp : inner ℝ n p = c := by
+    rw [real_inner_smul_right, real_inner_self_eq_norm_sq]
+    field_simp [pow_ne_zero 2 (norm_ne_zero_iff.mpr hn)]
+  let L : E3 →ₗ[ℝ] ℝ := innerₗ E3 n
+  have hker : LinearMap.ker L ≠ ⊤ := by
+    intro htop
+    have hnker : n ∈ LinearMap.ker L := by rw [htop]; exact Submodule.mem_top
+    rw [LinearMap.mem_ker] at hnker
+    exact hn (by simpa [L, innerₗ_apply_apply] using hnker)
+  have hs : AffineSubspace.mk' p (LinearMap.ker L) ≠ ⊤ := by
+    intro htop
+    apply hker
+    have := congrArg AffineSubspace.direction htop
+    simpa using this
+  have hset : {x : E3 | inner ℝ n x = c} =
+      (AffineSubspace.mk' p (LinearMap.ker L) : Set E3) := by
+    ext x
+    change inner ℝ n x = c ↔ x - p ∈ LinearMap.ker L
+    change inner ℝ n x = c ↔ inner ℝ n (x - p) = 0
+    rw [inner_sub_right, hp, sub_eq_zero]
+  rw [hset]
+  exact AffineSubspace.interior_eq_empty hs
 
 theorem notMem_segment_of_notMem_affineSpan {u v e : E3} (hue : u ≠ e)
     (hv : v ∉ affineSpan ℝ ({u, e} : Set E3)) : e ∉ segment ℝ u v := by
@@ -192,92 +204,7 @@ theorem inter_ball_eq_of_frontier_subset_plane {X : Set E3} {a n q : E3} {ρ : �
     (hfr : frontier X ∩ ball a ρ ⊆ {x | inner ℝ n (x - a) = 0}) (hq : q ∈ ball a ρ)
     (hqn : 0 < inner ℝ n (q - a)) (hqX : q ∉ X) :
     X ∩ ball a ρ = {x | inner ℝ n (x - a) ≤ 0} ∩ ball a ρ := by
-  have hcont : Continuous fun x : E3 => inner ℝ n (x - a) :=
-    continuous_const.inner (continuous_id.sub continuous_const)
-  set Hp := {x : E3 | 0 < inner ℝ n (x - a)} ∩ ball a ρ with hHp
-  set Hm := {x : E3 | inner ℝ n (x - a) < 0} ∩ ball a ρ with hHm
-  have hHpc : IsPreconnected Hp := by
-    have h1 : {x : E3 | 0 < inner ℝ n (x - a)} = {x | inner ℝ n a < innerₗ E3 n x} := by
-      ext x
-      simp only [mem_ofPred_eq, innerₗ_apply_apply, inner_sub_right, sub_pos]
-    rw [hHp, h1]
-    exact ((convex_halfSpace_gt (innerₗ E3 n).isLinear _).inter (convex_ball a ρ)).isPreconnected
-  have hHmc : IsPreconnected Hm := by
-    have h1 : {x : E3 | inner ℝ n (x - a) < 0} = {x | innerₗ E3 n x < inner ℝ n a} := by
-      ext x
-      simp only [mem_ofPred_eq, innerₗ_apply_apply, inner_sub_right, sub_neg]
-    rw [hHm, h1]
-    exact ((convex_halfSpace_lt (innerₗ E3 n).isLinear _).inter (convex_ball a ρ)).isPreconnected
-  have hdisj : ∀ H ⊆ ball a ρ, H ⊆ {x | inner ℝ n (x - a) ≠ 0} → Disjoint H (frontier X) :=
-    fun H hHb hH0 => Set.disjoint_left.mpr fun x hxH hxF =>
-      hH0 hxH (hfr ⟨hxF, hHb hxH⟩)
-  have hHpX : Hp ⊆ Xᶜ := by
-    rcases subset_interior_or_subset_compl_of_disjoint_frontier hXc hHpc
-      (hdisj Hp inter_subset_right fun x hx => hx.1.ne') with h | h
-    · exact absurd (interior_subset (h ⟨hqn, hq⟩)) hqX
-    · exact h
-  have hHmX : Hm ⊆ interior X := by
-    rcases subset_interior_or_subset_compl_of_disjoint_frontier hXc hHmc
-      (hdisj Hm inter_subset_right fun x hx => hx.1.ne) with h | h
-    · exact h
-    · exfalso
-      have haint : a ∈ closure (interior X) := by rw [hXcl]; exact hXc.frontier_subset ha
-      obtain ⟨y, hyb, hyint⟩ := mem_closure_iff.mp haint (ball a ρ) isOpen_ball
-        (mem_ball_self (pos_of_mem_ball hq))
-      have hy0 : inner ℝ n (y - a) = 0 := by
-        rcases lt_trichotomy (inner ℝ n (y - a)) 0 with h' | h' | h'
-        · exact absurd (interior_subset hyint) (h ⟨h', hyb⟩)
-        · exact h'
-        · exact absurd (interior_subset hyint) (hHpX ⟨h', hyb⟩)
-      obtain ⟨r, hr, hrsub⟩ := Metric.isOpen_iff.mp (isOpen_interior.inter isOpen_ball) y
-        ⟨hyint, hyb⟩
-      have hnn : 0 < inner ℝ n n := real_inner_self_pos.mpr hn
-      set t := r / (2 * (‖n‖ + 1)) with ht
-      have ht0 : 0 < t := div_pos hr (by positivity)
-      have hmem : y - t • n ∈ ball y r := by
-        rw [mem_ball, dist_eq_norm, sub_sub_cancel_left, norm_neg, norm_smul, Real.norm_eq_abs,
-          abs_of_pos ht0, ht, div_mul_eq_mul_div, div_lt_iff₀ (by positivity)]
-        nlinarith [norm_nonneg n]
-      obtain ⟨hmint, hmb⟩ := hrsub hmem
-      have hneg : inner ℝ n (y - t • n - a) < 0 := by
-        have : y - t • n - a = (y - a) - t • n := by abel
-        rw [this, inner_sub_right, hy0, real_inner_smul_right]
-        nlinarith
-      exact h ⟨hneg, hmb⟩ (interior_subset hmint)
-  ext x
-  constructor
-  · rintro ⟨hxX, hxb⟩
-    refine ⟨?_, hxb⟩
-    change inner ℝ n (x - a) ≤ 0
-    by_contra hpos
-    push Not at hpos
-    exact hHpX ⟨hpos, hxb⟩ hxX
-  · rintro ⟨hle, hxb⟩
-    change inner ℝ n (x - a) ≤ 0 at hle
-    refine ⟨?_, hxb⟩
-    rcases hle.lt_or_eq with hlt | heq
-    · exact interior_subset (hHmX ⟨hlt, hxb⟩)
-    · rw [← hXc.closure_eq]
-      have hnn : 0 < inner ℝ n n := real_inner_self_pos.mpr hn
-      have hdx : 0 < ρ - dist x a := sub_pos.mpr (mem_ball.mp hxb)
-      refine mem_closure_iff.mpr fun U hU hxU => ?_
-      obtain ⟨r, hr, hrU⟩ := Metric.isOpen_iff.mp hU x hxU
-      set t := min r (ρ - dist x a) / (2 * (‖n‖ + 1)) with ht
-      have ht0 : 0 < t := div_pos (lt_min hr hdx) (by positivity)
-      have hdist : dist (x - t • n) x < min r (ρ - dist x a) := by
-        rw [dist_eq_norm, sub_sub_cancel_left, norm_neg, norm_smul, Real.norm_eq_abs,
-          abs_of_pos ht0, ht, div_mul_eq_mul_div, div_lt_iff₀ (by positivity)]
-        nlinarith [norm_nonneg n, lt_min hr hdx]
-      have hmb : x - t • n ∈ ball a ρ := by
-        rw [mem_ball]
-        have := dist_triangle (x - t • n) x a
-        have := min_le_right r (ρ - dist x a)
-        linarith
-      have hneg : inner ℝ n (x - t • n - a) < 0 := by
-        have : x - t • n - a = (x - a) - t • n := by abel
-        rw [this, inner_sub_right, heq, real_inner_smul_right]
-        nlinarith
-      exact ⟨x - t • n, hrU (lt_of_lt_of_le hdist (min_le_left _ _)),
-        interior_subset (hHmX ⟨hneg, hmb⟩)⟩
+  exact DifferentialGeometry.Topology.Metric.inter_ball_eq_of_frontier_subset_plane
+    hXc hXcl ha hn hfr hq hqn hqX
 
 end DifferentialGeometry.Topology.PiecewiseLinear

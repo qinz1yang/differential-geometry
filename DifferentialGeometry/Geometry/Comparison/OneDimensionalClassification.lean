@@ -1,5 +1,7 @@
 import DifferentialGeometry.Geometry.Comparison.GlobalOneDimensionalModels
 import DifferentialGeometry.Topology.MetricSpace.ModelTypeUniqueness
+import DifferentialGeometry.Geometry.Comparison.CurvatureWeakening
+import DifferentialGeometry.Geometry.Comparison.LocalUnitComparisonClassification
 
 set_option autoImplicit false
 
@@ -27,7 +29,8 @@ theorem pointed_one_dimensional_classification
        Nonempty (X ≃ᵢ Ici (0 : ℝ)),
        ∃ L : ℝ, 0 < L ∧ Nonempty (X ≃ᵢ Icc (0 : ℝ) L),
        ∃ L : ℝ, 0 < L ∧ Nonempty (X ≃ᵢ AddCircle L)] := by
-  exact ⟨exists_pointed_one_dimensional_model hcurves hcomp hdim p,
+  exact ⟨pointed_one_dimensional_model_of_local_unit_comparison hcurves
+    (fun z => ⟨univ, isOpen_univ, hcomp.of_zero (by norm_num), mem_univ z⟩) hdim p,
     one_dimensional_model_types_pairwise⟩
 
 end DifferentialGeometry.Geometry.Comparison.Toponogov

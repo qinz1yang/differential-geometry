@@ -41,4 +41,36 @@ theorem iteratedDerivWithin_eq_of_hasDerivWithinAt {s : Set 𝕜}
     (fun q x hx => ((hg q x hx).derivWithin (hs x hx)).symm)
   exact hzero
 
+theorem timeJets_restrict (J : ℕ → ℝ → ℝ) {a b c : ℝ}
+    (hab : a < b) (hbc : b < c)
+    (hzero : ContDiffOn ℝ ∞ (J 0) (Ioo a c))
+    (hstep : ∀ k s, s ∈ Icc a c →
+      J (k + 1) s = derivWithin (J k) (Icc a c) s) :
+    ∀ k s, s ∈ Icc b c →
+      J (k + 1) s = derivWithin (J k) (Icc b c) s := by
+  have hsmooth : ∀ k, ContDiffOn ℝ ∞ (J k) (Ioo a c) := by
+    intro k
+    induction k with
+    | zero => exact hzero
+    | succ k hk =>
+      apply (hk.deriv_of_isOpen isOpen_Ioo (by simp)).congr
+      intro s hs
+      exact (hstep k s ⟨hs.1.le, hs.2.le⟩).trans
+        (derivWithin_of_mem_nhds (Icc_mem_nhds hs.1 hs.2))
+  intro k s hs
+  rw [hstep k s ⟨hab.le.trans hs.1, hs.2⟩]
+  rcases hs.2.eq_or_lt with heq | hlt
+  · subst s
+    apply derivWithin_congr_set
+    filter_upwards [Ioi_mem_nhds hbc] with t ht
+    have hbt : b < t := ht
+    apply propext
+    change (a ≤ t ∧ t ≤ c) ↔ (b ≤ t ∧ t ≤ c)
+    simp only [(hab.trans hbt).le, hbt.le, true_and]
+  · have hsin : s ∈ Ioo a c := ⟨hab.trans_le hs.1, hlt⟩
+    have hd : DifferentiableAt ℝ (J k) s :=
+      ((hsmooth k).contDiffAt (isOpen_Ioo.mem_nhds hsin)).differentiableAt (by simp)
+    rw [hd.derivWithin (uniqueDiffOn_Icc (hab.trans hbc) s ⟨hsin.1.le, hs.2⟩),
+      hd.derivWithin (uniqueDiffOn_Icc hbc s hs)]
+
 end DifferentialGeometry.Analysis

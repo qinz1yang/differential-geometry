@@ -262,7 +262,7 @@ private theorem edist_comparison_of_metric_close (g : SmoothRiemannianMetric I3 
     (fun y v => by linarith [(hb y v).2]) a b
   have hlo := DifferentialGeometry.edistOf_le_of_quad g metric (c := 10 / 9) (by norm_num)
     (fun y v => by linarith [(hb y v).1]) a b
-  have h0top := edist_ne_top a b
+  have h0top := StandardCap.edist_ne_top a b
   have hfin : riemannianEDistOf g a b ≠ ⊤ :=
     ne_top_of_le_ne_top (ENNReal.mul_ne_top ENNReal.ofReal_ne_top h0top) hup
   have hs1 : Real.sqrt (11 / 10) ≤ 11 / 10 := by
@@ -284,7 +284,7 @@ private theorem metric_distance_bounds (a b : ThreeSpace) :
       (riemannianEDistOf metric a b).toReal ≤ ‖a‖ + ‖b‖ := by
   constructor
   · have h := radial_difference_le_edist a b
-    rw [ENNReal.ofReal_le_iff_le_toReal (edist_ne_top a b)] at h
+    rw [ENNReal.ofReal_le_iff_le_toReal (StandardCap.edist_ne_top a b)] at h
     exact (le_abs_self _).trans h
   · have h := ENNReal.toReal_mono (_root_.edist_ne_top a b) (edist_le_euclidean a b)
     rw [edist_dist, ENNReal.toReal_ofReal dist_nonneg, dist_eq_norm] at h

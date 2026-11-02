@@ -1,5 +1,6 @@
 import DifferentialGeometry.Topology.Manifold.OpenTarget
 import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition.SublevelPieces
+import DifferentialGeometry.Topology.Manifold.RegularLevel.SublevelPieces
 
 set_option autoImplicit false
 
@@ -51,48 +52,17 @@ theorem isLocalDiffeomorphAt_carrierSublevel_val (y : {x : W.Carrier // f x ≤ 
     (hy : f y.1 < c) :
     letI := carrierSublevelChartedSpace W f c hf hreg hint
     IsLocalDiffeomorphAt (𝓡∂ 3) W.model ∞
-      (Subtype.val : {x : W.Carrier // f x ≤ c} → W.Carrier) y := by
-  let _ := carrierSublevelChartedSpace W f c hf hreg hint
-  let V := carrierSublevelOpenPart W f c hf.continuous
-  let O := carrierStrictSublevel W f c hf.continuous
-  have hV : Nonempty V := ⟨⟨y, hy⟩⟩
-  have hO : Nonempty O := ⟨⟨y.1, hy⟩⟩
-  let φ := carrierSublevelOpenPartDiffeomorph W f c hf hreg hint
-  let Ψ := (DifferentialGeometry.Manifold.openSubtypePartialDiffeomorph (𝓡∂ 3) V hV).symm.trans
-    (φ.toPartialDiffeomorph.trans
-      (DifferentialGeometry.Manifold.openSubtypePartialDiffeomorph W.model O hO))
-  have hsource : ∀ z, z ∈ Ψ.source ↔ z ∈ (V : Set {x : W.Carrier // f x ≤ c}) := by
-    intro z
-    constructor
-    · intro hz
-      have hz1 : z ∈ (DifferentialGeometry.Manifold.openSubtypePartialDiffeomorph (𝓡∂ 3) V
-          hV).target := hz.1
-      simpa only [DifferentialGeometry.Manifold.openSubtypePartialDiffeomorph_target] using hz1
-    · intro hz
-      refine ⟨?_, mem_univ _, mem_univ _⟩
-      change z ∈ (DifferentialGeometry.Manifold.openSubtypePartialDiffeomorph (𝓡∂ 3) V hV).target
-      simpa only [DifferentialGeometry.Manifold.openSubtypePartialDiffeomorph_target] using hz
-  refine ⟨Ψ, (hsource y).mpr hy, ?_⟩
-  intro z hz
-  have hzV := (hsource z).mp hz
-  change z.1 = ((φ ((DifferentialGeometry.Manifold.openSubtypePartialDiffeomorph (𝓡∂ 3) V
-    hV).symm z) : W.Carrier))
-  rw [DifferentialGeometry.Manifold.openSubtypePartialDiffeomorph_symm_apply (𝓡∂ 3) V hV hzV]
-  rfl
+      (Subtype.val : {x : W.Carrier // f x ≤ c} → W.Carrier) y :=
+  DifferentialGeometry.Topology.Manifold.isLocalDiffeomorphAt_regularSublevel_val
+    W f c hf hreg hint y hy
 
 theorem carrierSublevelPiece_isLocalDiffeomorphAt
     (i : ConnectedComponents {x : W.Carrier // f x ≤ c})
     (q : (carrierSublevelPiece W f c hf hreg hint i).Piece)
     (hq : f ((carrierSublevelPiece W f c hf hreg hint i).map q) < c) :
-    IsLocalDiffeomorphAt (𝓡∂ 3) W.model ∞ (carrierSublevelPiece W f c hf hreg hint i).map q := by
-  let _ := carrierSublevelChartedSpace W f c hf hreg hint
-  let C := carrierSublevelComponent W f c hf hreg hint i
-  let q' : C := q
-  have h1 : IsLocalDiffeomorphAt (𝓡∂ 3) (𝓡∂ 3) ∞
-      (Subtype.val : C → {x : W.Carrier // f x ≤ c}) q' :=
-    ⟨DifferentialGeometry.Manifold.openSubtypePartialDiffeomorph (𝓡∂ 3) C ⟨q'⟩, mem_univ _,
-      fun _ _ => rfl⟩
-  exact h1.comp W.model W.Carrier (isLocalDiffeomorphAt_carrierSublevel_val W f c hf hreg hint q'.1 hq)
+    IsLocalDiffeomorphAt (𝓡∂ 3) W.model ∞ (carrierSublevelPiece W f c hf hreg hint i).map q :=
+  DifferentialGeometry.Topology.Manifold.regularSublevelPiece_isLocalDiffeomorphAt
+    W f c hf hreg hint i q hq
 
 end Local
 
@@ -107,36 +77,8 @@ theorem exists_pieces_of_regular_sublevel_isLocalDiffeomorphAt (W : CompactCarri
         (W.model.IsBoundaryPoint ((P k).map q) ∨ f ((P k).map q) = c)) ∧
       (∀ k q, f ((P k).map q) < c → IsLocalDiffeomorphAt (𝓡∂ 3) W.model ∞ (P k).map q) ∧
       ∀ k q, W.model.IsBoundaryPoint ((P k).map q) →
-        IsLocalDiffeomorphAt (𝓡∂ 3) W.model ∞ (P k).map q := by
-  have := locallyConnectedSpace_carrierSublevel W f c hf hreg hint
-  have := compactSpace_carrierSublevel W f c hf.continuous
-  let e := Finite.equivFin (ConnectedComponents {x : W.Carrier // f x ≤ c})
-  have hlt : ∀ k q, f ((carrierSublevelPiece W f c hf hreg hint (e.symm k)).map q) < c →
-      IsLocalDiffeomorphAt (𝓡∂ 3) W.model ∞
-        (carrierSublevelPiece W f c hf hreg hint (e.symm k)).map q :=
-    fun k q hq => carrierSublevelPiece_isLocalDiffeomorphAt W f c hf hreg hint (e.symm k) q hq
-  refine ⟨Nat.card (ConnectedComponents {x : W.Carrier // f x ≤ c}),
-    fun k => carrierSublevelPiece W f c hf hreg hint (e.symm k), ?_, ?_, ?_, hlt, ?_⟩
-  · ext x
-    simp only [mem_iUnion, range_carrierSublevelPiece, mem_ofPred_eq]
-    constructor
-    · rintro ⟨k, y, -, rfl⟩
-      exact y.2
-    · intro hx
-      refine ⟨e (ConnectedComponents.mk ⟨x, hx⟩), ⟨x, hx⟩, ?_, rfl⟩
-      simp only [Set.mem_preimage, Set.mem_singleton_iff, Equiv.symm_apply_apply]
-  · intro k k' hkk'
-    rw [range_carrierSublevelPiece, range_carrierSublevelPiece]
-    refine (Set.disjoint_image_iff Subtype.val_injective).mpr (Disjoint.preimage _ ?_)
-    exact disjoint_singleton.mpr (fun h => hkk' (e.symm.injective h))
-  · intro k q
-    exact carrierSublevelPiece_isBoundaryPoint_iff (i := e.symm k) (q := q)
-  · intro k q hb
-    refine hlt k q (lt_of_le_of_ne ?_ ?_)
-    · exact (show carrierSublevelComponent W f c hf hreg hint (e.symm k) from q).1.2
-    · intro heq
-      have hi : W.model.IsInteriorPoint ((carrierSublevelPiece W f c hf hreg hint (e.symm k)).map q) :=
-        hint _ heq
-      exact ((W.model.isInteriorPoint_iff_not_isBoundaryPoint _).mp hi) hb
+        IsLocalDiffeomorphAt (𝓡∂ 3) W.model ∞ (P k).map q :=
+  DifferentialGeometry.Topology.Manifold.exists_pieces_of_regular_sublevel_isLocalDiffeomorphAt
+    W f c hf hreg hint
 
 end DifferentialGeometry.Topology.ThreeManifold.GraphManifold

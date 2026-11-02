@@ -172,7 +172,7 @@ theorem exists_band_diffeomorph_of_interior_vertical_chart [T2Space M] [SigmaCom
   have hk0 : (k : WithTop ℕ∞) ≠ 0 := by exact_mod_cast (Nat.one_le_iff_ne_zero.mp hk)
   set D : Set (S × ℝ) := univ ×ˢ Ioo a₀ b₀ with hDdef
   have hDo : IsOpen D := isOpen_univ.prod isOpen_Ioo
-  let U := intrinsicInterior I ∞ (by simp) (M := M)
+  let U := Manifold.intrinsicInterior I ∞ (by simp) (M := M)
   let _ := interiorChartedSpace I ∞ (M := U)
   let _ : IsManifold 𝓘(ℝ, E) ∞ U := interiorIsManifold I ∞
   let IJ := (𝓘(ℝ, E)).transContinuousLinearEquiv e

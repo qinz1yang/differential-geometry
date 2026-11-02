@@ -34,27 +34,25 @@ theorem riemannianVolumeMeasure_ball_eq_of_le_deck_displacement
   let _ : SecondCountableTopology H := ModelWithCorners.secondCountableTopology I
   let _ : SecondCountableTopology M := ChartedSpace.secondCountable_of_sigmaCompact H M
   let ĝ := liftedMetric (I := I) g
-  have hinj : Set.InjOn (proj : UniversalCover M → M) (riemannianBallOf ĝ x r) := by
-    intro y hy z hz heq
-    obtain ⟨γ, hγ⟩ := (proj_eq_iff_smul z y).mp heq.symm
-    by_cases h1 : γ = 1
-    · simpa only [h1, one_smul] using hγ.symm
-    · have hr : 0 < r := ENNReal.ofReal_pos.mp (lt_of_le_of_lt bot_le hy)
-      have hdist : riemannianEDistOf ĝ x (γ • x) < ENNReal.ofReal (2 * r) := calc
-        _ ≤ riemannianEDistOf ĝ x y + riemannianEDistOf ĝ y (γ • x) :=
-          riemannianEDistOf_triangle ĝ x y (γ • x)
-        _ = riemannianEDistOf ĝ x y + riemannianEDistOf ĝ x z := by
-          rw [← hγ, riemannianEDistOf_deck, riemannianEDistOf_comm ĝ z x]
-        _ < ENNReal.ofReal r + ENNReal.ofReal r := ENNReal.add_lt_add hy hz
-        _ = ENNReal.ofReal (2 * r) := by rw [two_mul, ENNReal.ofReal_add hr.le hr.le]
-      exact (not_lt_of_ge (hx γ h1) hdist).elim
+  have hfiber : ∀ x y : UniversalCover M,
+      proj x = proj y ↔ ∃ a : FundamentalGroup M (default : M), a • x = y := by
+    intro x y
+    exact proj_eq_iff_smul x y
+  have hiso (a : FundamentalGroup M (default : M)) (y z : UniversalCover M) :
+      riemannianEDistOf ĝ (a • y) (a • z) = riemannianEDistOf ĝ y z :=
+    riemannianEDistOf_deck g a y z
   have hp : IsLocalDiffeomorph I I ∞ (proj : UniversalCover M → M) := proj_localDiffeo
   have hpull : localPullMetric g proj hp = ĝ := by
     apply SmoothRiemannianMetric.ext_inner
     intro y v w
     rw [localPullMetric_inner, (proj_hasMFDerivAt_id (I := I) y).mfderiv]
     rfl
-  exact DifferentialGeometry.Geometry.Measure.riemannianVolumeMeasure_ball_eq_of_injOn_coveringMap
-    ĝ g hp proj_isCoveringMap hpull x r hinj
+  have hx' : ∀ a : FundamentalGroup M (default : M), a ≠ 1 →
+      ENNReal.ofReal (2 * r) ≤ riemannianEDistOf ĝ (a • x) x := by
+    intro a ha
+    rw [riemannianEDistOf_comm]
+    exact hx a ha
+  exact (DifferentialGeometry.Geometry.Measure.riemannianVolumeMeasure_ball_eq_of_le_deck_displacement
+    ĝ g hp proj_isCoveringMap hpull hfiber hiso x r hx').2
 
 end DifferentialGeometry.Geometry.Riemannian.Topology.UniversalCover

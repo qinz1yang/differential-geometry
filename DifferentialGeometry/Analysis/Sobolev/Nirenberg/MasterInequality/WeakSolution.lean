@@ -44,7 +44,7 @@ theorem exists_extension_nirenberg_master_inequality
             diffQuot k h (fun y => hU.weakGrad y i) x ^ 2
           ∂(volume : Measure E) ≤
         |∑ i : Fin d, ∑ j : Fin d, ∫ x,
-            2 * translate k h (fun y : E => B.a y i j) x * eta x *
+            2 * DifferentialGeometry.Analysis.Sobolev.translate k h (fun y : E => B.a y i j) x * eta x *
               (fderiv ℝ eta x) (EuclideanSpace.single j 1) *
               diffQuot k h (fun y => hU.weakGrad y i) x * diffQuot k h U x
             ∂(volume : Measure E)| +
@@ -84,7 +84,7 @@ theorem exists_extension_nirenberg_master_inequality
     (Ω' := Set.univ) (Set.subset_univ _) (R₀ := R₀)
     (fun {_} _ => Set.subset_univ _) k hh_le
   linarith [neg_le_abs (∑ i : Fin d, ∑ j : Fin d, ∫ x,
-            2 * translate k h (fun y : E => B.a y i j) x * eta x *
+            2 * DifferentialGeometry.Analysis.Sobolev.translate k h (fun y : E => B.a y i j) x * eta x *
               (fderiv ℝ eta x) (EuclideanSpace.single j 1) *
               diffQuot k h (fun y => hU.weakGrad y i) x * diffQuot k h U x
             ∂(volume : Measure E)),
@@ -123,7 +123,7 @@ theorem IsSolution.exists_extension_nirenberg_master_inequality
             diffQuot k h (fun y => hU.weakGrad y i) x ^ 2
           ∂(volume : Measure E) ≤
         |∑ i : Fin d, ∑ j : Fin d, ∫ x,
-            2 * translate k h (fun y : E => B.a y i j) x * eta x *
+            2 * DifferentialGeometry.Analysis.Sobolev.translate k h (fun y : E => B.a y i j) x * eta x *
               (fderiv ℝ eta x) (EuclideanSpace.single j 1) *
               diffQuot k h (fun y => hU.weakGrad y i) x * diffQuot k h U x
             ∂(volume : Measure E)| +

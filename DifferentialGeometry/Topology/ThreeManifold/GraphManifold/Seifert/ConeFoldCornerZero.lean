@@ -1,4 +1,5 @@
 import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.ConeFoldCornerBlend
+import DifferentialGeometry.Analysis.Complex.NormSq
 
 set_option autoImplicit false
 
@@ -91,21 +92,7 @@ theorem continuous_horoCurve {z : ℂ} (hz : 0 < z.im) : Continuous (horoCurve z
 theorem hasDerivAt_normSq_curve {γ : ℝ → ℂ} {V : ℂ} (hγ : HasDerivAt γ V 0) (c : ℂ) :
     HasDerivAt (fun t => normSq (γ t - c))
       (2 * ((γ 0 - c).re * V.re + (γ 0 - c).im * V.im)) 0 := by
-  have hre : HasDerivAt (fun t => (γ t).re) V.re 0 := by
-    refine (reCLM.hasFDerivAt.comp_hasDerivAt (0 : ℝ) hγ).congr_deriv ?_
-    simp
-  have him : HasDerivAt (fun t => (γ t).im) V.im 0 := by
-    refine (imCLM.hasFDerivAt.comp_hasDerivAt (0 : ℝ) hγ).congr_deriv ?_
-    simp
-  have e : (fun t => normSq (γ t - c)) =
-      fun t => ((γ t).re - c.re) ^ 2 + ((γ t).im - c.im) ^ 2 := by
-    funext t
-    simp [normSq_apply]
-    ring
-  rw [e]
-  refine (((hre.sub_const c.re).pow 2).add ((him.sub_const c.im).pow 2)).congr_deriv ?_
-  simp
-  ring
+  simpa only using HasDerivAt.normSq (hγ.sub_const c)
 
 theorem hasDerivAt_coneHeight_curve {v : ℂ} {γ : ℝ → ℂ} {V : ℂ} (hv : 0 < v.im)
     (hγ : HasDerivAt γ V 0) (hz : 0 < (γ 0).im) (hzv : γ 0 ≠ v) :
@@ -763,7 +750,7 @@ theorem cornerZero_refl_zero {a b : ℝ} (hab : a < b) {z : ℂ} (hX : b ≤ hor
     (hX' : b ≤ horoX (σ.refl 0 z)) :
     σ.cornerZero a b (σ.refl 0 z) = conj (σ.cornerZero a b z) := by
   have e1 : cuspZeroHeight (σ.refl 0 z) = cuspZeroHeight z := by
-    simp [cuspZeroHeight, refl, normSq_apply]
+    simp [cuspZeroHeight, ConeShape.refl, normSq_apply]
   have hβ : σ.angleZeroHole (σ.refl 0 z) = -σ.angleZeroHole z := by
     rw [angleZeroHole, angleZeroHole, σ.bridgeZero_refl_zero, e1, conj_re, conj_im, halfArg_neg]
   rw [cornerZero, cornerZero, angleHole, angleHole, coneStep_eq_one hab hX,

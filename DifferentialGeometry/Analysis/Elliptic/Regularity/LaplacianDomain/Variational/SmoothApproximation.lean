@@ -369,7 +369,7 @@ private lemma integrable_density_pull_mul_test
   have h_symm_cont : ContinuousOn (fun y : EuclN =>
       (extChartAt I α).symm ((toEuclidean (E := E)).symm y))
       (chartTargetEuclid (I := I) (M := M) α) :=
-    (contMDiffOn_chart_symm (I := I) (M := M) α).continuousOn
+    (MetricExtension.contMDiffOn_chart_symm (I := I) (M := M) α).continuousOn
   have h_pull_h_cont : ContinuousOn (fun y : EuclN =>
       h ((extChartAt I α).symm ((toEuclidean (E := E)).symm y)))
       (chartTargetEuclid (I := I) (M := M) α) :=
@@ -507,7 +507,7 @@ private theorem smooth_variational_identity
   have h_symm_cont : ContinuousOn (fun y : EuclN =>
       (extChartAt I α).symm ((toEuclidean (E := E)).symm y))
       (chartTargetEuclid (I := I) (M := M) α) :=
-    (contMDiffOn_chart_symm (I := I) (M := M) α).continuousOn
+    (MetricExtension.contMDiffOn_chart_symm (I := I) (M := M) α).continuousOn
   have hf_pou_cont : Continuous f_pou :=
     (pouScalar (I := I) (M := M) α v).smooth.continuous
   have h_pull_f_cont :

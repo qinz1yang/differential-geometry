@@ -3,6 +3,7 @@ import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.LinkedWindowsWire
 import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.PresentedStaticCapRadialCoordinates
 import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.History.PreparedSpatialChain
 import DifferentialGeometry.Topology.ThreeManifold.EventData
+import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.History.RawSurgery
 
 set_option autoImplicit false
 
@@ -76,11 +77,7 @@ theorem exists_records_of_prepared_chain_with_radialCoordinates
           ∀ h, (records n e).nominalRadius h ≤ η * params.neckRadius t := by
   obtain ⟨F₀, params, _κ, records, hTower₀, hstatic, -, -, -, -, hpref, hbridge, -, hcan, -, -,
     hdecay, hrecent⟩ := S.exists_surgery_with_spatial_control_and_decay
-  have hF : F₀ = F := by
-    have hT := hTower₀.trans hTower.symm
-    cases F₀
-    cases F
-    congr 1
+  have hF : F₀ = F := RawSurgery.ext (hTower₀.trans hTower.symm)
   subst F₀
   have hlinked := hlink_of_narrowTuple S F params records hTower hstatic hbridge
   have hradial := hradial_of_narrowTuple S F params records hTower hstatic hbridge

@@ -2,6 +2,7 @@ import Mathlib.LinearAlgebra.Basis.SMul
 import DifferentialGeometry.Geometry.Metric.SourceTangent
 import DifferentialGeometry.Geometry.MinimalSurface.Plateau.DiskMetricCoefficient
 import DifferentialGeometry.Geometry.Submanifold.SecondFundamentalForm.Pointwise
+import DifferentialGeometry.Geometry.MinimalSurface.Curvature.MeanCurvature
 
 set_option autoImplicit false
 
@@ -242,19 +243,16 @@ theorem exists_orthonormal_secondFundamentalForm_trace_eq_zero_of_disk_tension
   have h11' : G (bC 1) (bC 1) = 1 := by
     simp only [hbC1, map_smul, _root_.smul_apply, smul_eq_mul, hGII]
     nlinarith only [hscale]
-  refine ⟨b, ?_, ?_⟩
-  · intro i j
+  have hb : ∀ i j, gN.inner z (b i) (b j) = if i = j then 1 else 0 := by
+    intro i j
     change G (bC i) (bC j) = if i = j then 1 else 0
     fin_cases i <;> fin_cases j
     · exact h00
     · exact h01
     · exact h10
     · exact h11'
-  · have hzero : II (1 : ℂ) (1 : ℂ) + II Complex.I Complex.I = 0 :=
-      secondFundamentalForm_disk_coordinate_trace_eq_zero_of_tension_eq_zero
-        N gN g U hU hmetric z htension
-    change (∑ i : Fin 2, II (b i : ℂ) (b i : ℂ)) = 0
-    simp only [Fin.sum_univ_two, hb0, hb1, map_smul, _root_.smul_apply,
-      ← smul_add, hzero, smul_zero]
+  exact ⟨b, hb,
+    DifferentialGeometry.Geometry.sum_secondFundamentalForm_orthonormal_eq_zero_of_harmonic_conformal
+      N gN g U hU hmetric z hconf htension b hb⟩
 
 end DifferentialGeometry.Geometry

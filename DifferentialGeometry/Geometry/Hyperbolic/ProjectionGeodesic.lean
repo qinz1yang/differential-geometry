@@ -3,6 +3,7 @@ import DifferentialGeometry.Geometry.Geodesic.Naturality.LocalIsometry.Geodesic
 import DifferentialGeometry.Geometry.Hyperbolic.Hyperboloid.UpperSheetGeodesic
 import DifferentialGeometry.Geometry.Hyperbolic.LorentzModel.Horosphere.SmoothProjection
 import DifferentialGeometry.Geometry.Hyperbolic.ProjectiveQuotient
+import DifferentialGeometry.Geometry.Geodesic.Naturality.Homothety
 
 noncomputable section
 
@@ -97,16 +98,42 @@ private theorem projected_affine_geodesic_properties
   have hdgeo : IsGeodesic Hmetric d := fun t =>
     Riemannian.Geodesic.hasGeodesicEquationAt_comp_affine
       (c := a) (d := b) (t := t) (hcgeoH (a * t + b))
-  have hdgeo4 := isGeodesic_scale Hmetric 4 (by norm_num) d hd hdgeo
   have hmetric (p : H₃) (v w : TangentSpace I₃ p) :
       (scaleMetric 4 (by norm_num) Hmetric).inner p v w =
         g.inner (F p) (mfderiv I₃ I F p v) (mfderiv I₃ I F p w) := by
     rw [scaleMetric_inner, Diffeomorph.pullbackMetricCross_inner]
     exact (hpres p v w).symm
+  have hmetric' (p : H₃) (v w : TangentSpace I₃ p) :
+      g.inner (F p) (mfderiv I₃ I F p v) (mfderiv I₃ I F p w) =
+        4 * Hmetric.inner p v w :=
+    (hmetric p v w).symm
+  let d₂ : ℝ → H₃ := fun t => d (2 * t)
+  have hd₂ : ContMDiff 𝓘(ℝ, ℝ) I₃ ∞ d₂ :=
+    hd.comp (contDiff_const.mul contDiff_id).contMDiff
+  have hd₂geo : IsGeodesic Hmetric d₂ := by
+    change IsGeodesic Hmetric (fun t : ℝ => d (2 * t))
+    intro t
+    simpa only [add_zero] using
+      (Riemannian.Geodesic.hasGeodesicEquationAt_comp_affine
+        (c := 2) (d := 0) (t := t) (by simpa only [mul_zero, add_zero] using hdgeo (2 * t)))
+  have hgeo₂ : IsGeodesic g (fun t : ℝ => F (d₂ (t / Real.sqrt 4))) :=
+    Riemannian.Geodesic.isGeodesic_map_of_pullbackMetric_eq_const_mul
+      (F := (F : H₃ → M)) hF Hmetric g (c := 4) (by norm_num) hmetric' hd₂ hd₂geo
+  have hd₂_eq : (fun t : ℝ => d₂ (t / Real.sqrt 4)) = d := by
+    funext t
+    change d (2 * (t / Real.sqrt 4)) = d t
+    congr 1
+    have hsqrt : Real.sqrt (4 : ℝ) = 2 := by norm_num
+    rw [hsqrt]
+    ring
   refine ⟨hF.contMDiff.comp hd, ?_, ?_⟩
   · intro t
-    exact Riemannian.Geodesic.geoEq_map_localIso (scaleMetric 4 (by norm_num) Hmetric)
-      g hF hmetric d t hd.contMDiffAt (hdgeo4 t)
+    have hfun : (fun t : ℝ => F (d₂ (t / Real.sqrt 4))) =
+        (fun t : ℝ => F (d t)) := by
+      funext s
+      exact congrArg F (congrFun hd₂_eq s)
+    rw [hfun] at hgeo₂
+    simpa only [d] using hgeo₂ t
   · intro t
     let V := mfderiv 𝓘(ℝ, ℝ) I₃ c (a * t + b) (1 : ℝ)
     have hf := mfderiv_comp_apply (I := 𝓘(ℝ, ℝ)) (I' := I₃) (I'' := I)

@@ -146,7 +146,7 @@ theorem isIrreducible_or_orientedDiffeomorph_sphereTwoTimesCircle_of_isPrime
     (h₁ : SphereTubeExtension.{u}) (h₂ : SphereSystemCapping.{u})
     (h₃ : CapSideBallRecognition.{u})
     {M : ConnectedClosedOrientedManifold.{u} 3} (hM : IsPrime M) :
-    IsIrreducible M ∨
+    ThreeManifold.IsIrreducible M ∨
       Nonempty (ClosedOrientedManifold.OrientedDiffeomorph M.toClosedOrientedManifold
         sphereTwoTimesCircleLift.ulift.{0, u}.toClosedOrientedManifold) ∨
       Nonempty (ClosedOrientedManifold.OrientedDiffeomorph M.toClosedOrientedManifold

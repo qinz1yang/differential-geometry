@@ -197,7 +197,7 @@ theorem leftSubtypeMap_continuous (f : OpenPartialHomeomorph M H) :
 theorem leftToFun_continuousOn (hn : 0 < n) (f : OpenPartialHomeomorph M H) :
     ContinuousOn (leftToFun c d a hn f) (leftChartSource c f) := by
   rw [continuousOn_iff_continuous_domRestrict]
-  refine ((continuous_inl c d a).comp (leftSubtypeMap_continuous c f)).congr fun y => ?_
+  refine ((ConnectedSumQuotient.continuous_inl c d a).comp (leftSubtypeMap_continuous c f)).congr fun y => ?_
   exact congrArg (inl c d a) (leftCoord_eq_leftSubtypeMap c hn f y).symm
 
 theorem leftSubtypeMap_image_subset (f : OpenPartialHomeomorph M H)
@@ -472,7 +472,7 @@ theorem rightSubtypeMap_continuous (g : OpenPartialHomeomorph N K) :
 theorem rightToFun_continuousOn (hn : 0 < n) (g : OpenPartialHomeomorph N K) :
     ContinuousOn (rightToFun c d a hn g) (rightChartSource d g) := by
   rw [continuousOn_iff_continuous_domRestrict]
-  refine ((continuous_inr c d a).comp (rightSubtypeMap_continuous d g)).congr fun z => ?_
+  refine ((ConnectedSumQuotient.continuous_inr c d a).comp (rightSubtypeMap_continuous d g)).congr fun z => ?_
   exact congrArg (inr c d a) (rightCoord_eq_rightSubtypeMap d hn g z).symm
 
 theorem rightSubtypeMap_image_subset (g : OpenPartialHomeomorph N K)
@@ -839,7 +839,7 @@ private def interiorLeftGeneral : c.interior → ConnectedSumQuotient c d a :=
 
 omit [Nonempty H] [IsManifold I ∞ M] in
 private theorem continuous_interiorLeftGeneral : Continuous (interiorLeftGeneral c d a) :=
-  (continuous_inl c d a).comp c.continuous_interiorToPunctured
+  (ConnectedSumQuotient.continuous_inl c d a).comp c.continuous_interiorToPunctured
 
 omit [Nonempty H] [IsManifold I ∞ M] in
 private theorem interiorLeftGeneral_injective : Function.Injective (interiorLeftGeneral c d a) :=
@@ -1016,7 +1016,7 @@ private def interiorRightGeneral : d.interior → ConnectedSumQuotient c d a :=
 
 omit [Nonempty K] [IsManifold J ∞ N] in
 private theorem continuous_interiorRightGeneral : Continuous (interiorRightGeneral c d a) :=
-  (continuous_inr c d a).comp d.continuous_interiorToPunctured
+  (ConnectedSumQuotient.continuous_inr c d a).comp d.continuous_interiorToPunctured
 
 omit [Nonempty K] [IsManifold J ∞ N] in
 private theorem interiorRightGeneral_injective : Function.Injective (interiorRightGeneral c d a) :=

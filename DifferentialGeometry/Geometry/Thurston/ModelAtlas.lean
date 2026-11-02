@@ -22,7 +22,7 @@ def ModelAtlas (g : SmoothRiemannianMetric I M) (h : SmoothRiemannianMetric J N)
       g.inner (e y) (mfderiv J I e y v) (mfderiv J I e y w) = h.inner y v w
 
 omit [FiniteDimensional ℝ E] in
-theorem ModelAtlas.refl (g : SmoothRiemannianMetric I M) : ModelAtlas g g := by
+protected theorem ModelAtlas.refl (g : SmoothRiemannianMetric I M) : ModelAtlas g g := by
   intro x
   refine ⟨(Diffeomorph.refl I M ∞).toPartialDiffeomorph, Set.mem_univ x, ?_⟩
   intro y hy v w

@@ -18,7 +18,7 @@ def geometricComplexesCompatible (K L : SimplicialComplex ℝ E) : Prop :=
     convexHull ℝ (s : Set E) ∩ convexHull ℝ (t : Set E) ⊆
       convexHull ℝ ((s : Set E) ∩ (t : Set E))
 
-theorem geometricComplexesCompatible.symm {K L : SimplicialComplex ℝ E}
+protected theorem geometricComplexesCompatible.symm {K L : SimplicialComplex ℝ E}
     (h : geometricComplexesCompatible K L) : geometricComplexesCompatible L K := by
   intro s hs t ht
   simpa only [inter_comm] using h t ht s hs

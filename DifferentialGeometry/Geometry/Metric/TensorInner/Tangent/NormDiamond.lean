@@ -5,6 +5,8 @@ import Mathlib.Topology.VectorBundle.Riemannian
 import Mathlib.Analysis.InnerProductSpace.Basic
 import DifferentialGeometry.Geometry.Metric.Basic
 import DifferentialGeometry.Geometry.TensorField.Defs
+import Mathlib.LinearAlgebra.BilinearForm.Properties
+import Mathlib.Topology.Algebra.Module.Spaces.ContinuousLinearMap
 
 noncomputable section
 
@@ -74,10 +76,22 @@ theorem IsMetricNorm.inner_eq
         ENNReal.toReal_ofReal (Real.sqrt_nonneg _)] using ht
     rw [real_inner_self_eq_norm_sq, hn,
       Real.sq_sqrt (metric_inner_self_nonneg (I := I) g x z)]
-  have h := hdiag (v + w)
-  simp only [inner_add_left, inner_add_right, map_add, add_apply] at h
-  rw [hdiag v, hdiag w, g.symm x w v] at h
-  linarith [real_inner_comm v w]
+  let G : LinearMap.BilinForm ℝ (TangentSpace I x) := (innerSL ℝ).toBilinForm
+  let H : LinearMap.BilinForm ℝ (TangentSpace I x) := (g.inner x).toBilinForm
+  have hG : G.IsSymm := ⟨fun v w => by
+    change inner ℝ v w = inner ℝ w v
+    exact (real_inner_comm v w).symm⟩
+  have hH : H.IsSymm := ⟨fun v w => by
+    change ((g.inner x) v) w = ((g.inner x) w) v
+    exact g.symm x v w⟩
+  have hdiag' : ∀ z, G z z = H z z := by
+    intro z
+    change inner ℝ z z = ((g.inner x) z) z
+    exact hdiag z
+  have hGH : G = H := LinearMap.BilinForm.ext_of_isSymm hG hH hdiag'
+  have hvw : G v w = H v w := by rw [hGH]
+  change inner ℝ v w = ((g.inner x) v) w at hvw
+  exact hvw
 
 omit [Module.Finite ℝ E] [NeZero (Module.finrank ℝ E)] in
 theorem IsMetricNorm.isContinuousRiemannianBundle

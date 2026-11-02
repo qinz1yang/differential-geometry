@@ -1,4 +1,5 @@
 import DifferentialGeometry.Topology.Ehresmann.ArcEndDefiningFunction
+import DifferentialGeometry.Topology.Ehresmann.ArcEndChart
 
 set_option autoImplicit false
 

@@ -1,5 +1,6 @@
 import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition.FibrePlugSphere
 import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.MoveSplitCappedSideModelPorts
+import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.TorusPresentation
 
 set_option autoImplicit false
 
@@ -318,34 +319,13 @@ theorem fibrePlug_external_range_side (hlin : E.IsLinearSeam j) (t : Bool) :
 include h in
 theorem fibrePlug_host_cutMap_injective (hn : E.toTorus.pairing.count = 1) :
     InjOn E.toTorus.cutMap (E.toTorus.components.piece (E.hostPiece j b)) := by
-  intro x hx y hy he
-  have hq := E.toTorus.reconstruction.injective he
-  rcases (Quotient.exact hq : E.toTorus.pairing.gluing.rel x y) with he | ⟨c, hc, hcy⟩
-  · exact he
-  · have hcj : c = j := by
-      apply Fin.ext
-      have hc1 := c.isLt
-      have hj1 := j.isLt
-      omega
-    subst c
-    have hnVH := E.seamPiece_ne_hostPiece h
-    rcases hc with hl | hr
-    · have hxL := E.toTorus.left_owned j hl
-      have hyR : y ∈ E.toTorus.pairing.gluing.right j := by
-        rw [hcy, E.toTorus.pairing.gluing.flip_of_mem_left hl]
-        exact (E.toTorus.pairing.gluing.attaching j ⟨x, hl⟩).property
-      have hyR' := E.toTorus.right_owned j hyR
-      cases b
-      · exact (hnVH (E.toTorus.eq_of_mem_piece' hyR' hy)).elim
-      · exact (hnVH (E.toTorus.eq_of_mem_piece' hxL hx)).elim
-    · have hxR := E.toTorus.right_owned j hr
-      have hyL : y ∈ E.toTorus.pairing.gluing.left j := by
-        rw [hcy, E.toTorus.pairing.gluing.flip_of_mem_right hr]
-        exact ((E.toTorus.pairing.gluing.attaching j).symm ⟨x, hr⟩).property
-      have hyL' := E.toTorus.left_owned j hyL
-      cases b
-      · exact (hnVH (E.toTorus.eq_of_mem_piece' hxR hx)).elim
-      · exact (hnVH (E.toTorus.eq_of_mem_piece' hyL' hy)).elim
+  have hne : E.toTorus.leftPiece j ≠ E.toTorus.rightPiece j := by
+    have hne' := E.seamPiece_ne_hostPiece h
+    cases b
+    · exact fun he => hne' (by simpa [hostPiece, seamPiece] using he.symm)
+    · exact fun he => hne' (by simpa [hostPiece, seamPiece] using he)
+  exact DifferentialGeometry.Topology.ThreeManifold.TorusPresentation.cutMap_injOn_piece
+    E.toTorus hn hne (E.hostPiece j b)
 
 theorem fibrePlugHostSide_disjoint (hn : E.toTorus.pairing.count = 1) :
     Disjoint (E.fibrePlugHostSide h false) (E.fibrePlugHostSide h true) := by

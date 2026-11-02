@@ -131,7 +131,7 @@ private theorem integral_tangentSectionAction_eq_neg_no_u_interior_support
       have hcont_int :
           ContinuousOn (divergenceGWithBoundary (I := I) g X) (I.interior M) :=
         divergence_g_with_boundary_continuousOn_interior (I := I) g X
-      exact (hcont_int x hx_int).continuousAt (isOpen_interior.mem_nhds hx_int)
+      exact (hcont_int x hx_int).continuousAt (Geometry.Operator.WithBoundary.isOpen_interior.mem_nhds hx_int)
     · have h_open : IsOpen (tsupport (divergenceGWithBoundary (I := I) g X))ᶜ :=
         (isClosed_tsupport _).isOpen_compl
       have hev_zero : (divergenceGWithBoundary (I := I) g X) =ᶠ[𝓝 x]

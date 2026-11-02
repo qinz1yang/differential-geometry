@@ -157,7 +157,7 @@ theorem cornerInfW_eq_bridgeOne {ν : ℂ → ℝ} {Y₁ Y₂ : ℝ} (hY : Y₁ 
 theorem cornerInfW_refl_zero {ν : ℂ → ℝ} (Y₁ Y₂ : ℝ) {z : ℂ} (hν : ν z = 0)
     (hν' : ν (σ.refl 0 z) = 0) :
     σ.cornerInfW ν Y₁ Y₂ (σ.refl 0 z) = conj (σ.cornerInfW ν Y₁ Y₂ z) := by
-  have e2 : (σ.refl 0 z).im = z.im := by simp [refl]
+  have e2 : (σ.refl 0 z).im = z.im := by simp [ConeShape.refl]
   rw [cornerInfW, cornerInfW, angleInfW, angleInfW, e2, hν, hν', angleZeroInf_refl_zero]
   simp only [sub_zero, one_mul, zero_mul, add_zero, map_mul, Complex.conj_ofReal]
   rw [← Complex.exp_conj]

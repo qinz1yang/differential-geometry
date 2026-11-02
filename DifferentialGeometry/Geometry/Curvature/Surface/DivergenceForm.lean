@@ -322,7 +322,7 @@ theorem coefficientSectional_mul_sqrt_eq_fderiv_sub (hE : Module.finrank ℝ E =
     ring
   have hPd' := hPd
   have hQd' := hQd
-  simp only [fderiv_apply₂ (hbd y), fderiv_apply₃ (hb2d y)] at hPd' hQd'
+  simp only [fderiv_apply₂ (hbd y)] at hPd' hQd'
   rw [hNPd'] at hPd'
   rw [hNQd'] at hQd'
   rw [hPfun, hQfun, hPd', hQd']

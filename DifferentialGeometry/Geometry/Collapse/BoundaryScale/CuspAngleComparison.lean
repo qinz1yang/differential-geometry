@@ -3,6 +3,7 @@ import DifferentialGeometry.Geometry.Collapse.BoundaryScale.CuspAngleDensity
 import DifferentialGeometry.Geometry.Collapse.BoundaryScale.CuspFinitePatch
 import DifferentialGeometry.Geometry.Collapse.BoundaryScale.CuspProductUpperDistance
 import DifferentialGeometry.Topology.Manifold.HalfLine
+import DifferentialGeometry.Analysis.InnerProductSpace.QuadraticFormComparison
 
 set_option autoImplicit false
 
@@ -142,20 +143,36 @@ theorem CuspEmbedding.paramDensity_cuspAngle_bounds (e : CuspEmbedding W g K δ 
     intro x
     rw [mfderiv_comp v (e.mdifferentiableAt_toFun hp) hparam]
     rfl
-  have hH : ∀ x : E₃, e.cusp.metric.inner (cuspAngleParam v)
-      (mfderiv 𝓘(ℝ, E₃) halfCollarModel cuspAngleParam v x)
-      (mfderiv 𝓘(ℝ, E₃) halfCollarModel cuspAngleParam v x) = B x x :=
-    fun x => metric_inner_mfderiv_cuspAngleParam e.cusp hv0 x x
+  let D : E₃ →L[ℝ] TangentSpace W.model (e.toFun (cuspAngleParam v)) :=
+    mfderiv 𝓘(ℝ, E₃) W.model (e.toFun ∘ cuspAngleParam) v
+  let Bpull : LinearMap.BilinForm ℝ E₃ :=
+    ((g.inner (e.toFun (cuspAngleParam v))).toBilinForm).comp D.toLinearMap D.toLinearMap
+  have hBpull : ∀ x y : E₃, Bpull x y = g.inner (e.toFun (cuspAngleParam v))
+      (mfderiv 𝓘(ℝ, E₃) W.model (e.toFun ∘ cuspAngleParam) v x)
+      (mfderiv 𝓘(ℝ, E₃) W.model (e.toFun ∘ cuspAngleParam) v y) := by
+    intro x y
+    dsimp [Bpull, D]
+    rfl
+  have hmain : ∀ x : E₃, (1 - δ) * B x x ≤ Bpull x x ∧ Bpull x x ≤ (1 + δ) * B x x := by
+    intro x
+    refine DifferentialGeometry.Analysis.smul_le_of_abs_sub_le_of_nonneg
+      (H := B) (B := Bpull) hpos ?_ x
+    intro y z
+    have h := e.abs_pullback_inner_sub_le hp
+      (mfderiv 𝓘(ℝ, E₃) halfCollarModel cuspAngleParam v y)
+      (mfderiv 𝓘(ℝ, E₃) halfCollarModel cuspAngleParam v z)
+    rw [← hchain y, ← hchain z] at h
+    simpa only [hBpull y z, hBpull y y, hBpull z z,
+      metric_inner_mfderiv_cuspAngleParam e.cusp hv0 y z,
+      metric_inner_mfderiv_cuspAngleParam e.cusp hv0 y y,
+      metric_inner_mfderiv_cuspAngleParam e.cusp hv0 z z,
+      hBapp y z, hBapp y y, hBapp z z] using h
   constructor
   · have h := rpow_mul_sqrt_det_le_paramDensity g (e.toFun ∘ cuspAngleParam) v hsymm hpos
-      (sub_nonneg.mpr hδ.le) (fun x => by
-        rw [hchain, ← hH]
-        exact e.one_sub_mul_le_pullback_inner hp _)
+      (sub_nonneg.mpr hδ.le) (fun x => (hmain x).1)
     rwa [finrank_euclideanSpace_three_div_two, hsqrt] at h
   · have h := paramDensity_le_rpow_mul_sqrt_det g (e.toFun ∘ cuspAngleParam) v hsymm
-      (by linarith : (0 : ℝ) ≤ 1 + δ) (fun x => by
-        rw [hchain, ← hH]
-        exact e.pullback_inner_le_one_add_mul hp _)
+      (by linarith : (0 : ℝ) ≤ 1 + δ) (fun x => (hmain x).2)
     rwa [finrank_euclideanSpace_three_div_two, hsqrt] at h
 
 end DifferentialGeometry.Geometry.Collapse

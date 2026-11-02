@@ -50,7 +50,7 @@ def velocity (c : CurveMap M) (J : Set ℝ) (x t : ℝ) :
 def speed (c : CurveMap M) (g : ℝ → SmoothRiemannianMetric I M) (x t : ℝ) : ℝ :=
   Real.sqrt ((g t).inner (c.lift x t) (c.X (I := I) x t) (c.X (I := I) x t))
 
-abbrev Field (c : CurveMap M) := (x t : ℝ) → TangentSpace I (c.lift x t)
+protected abbrev Field (c : CurveMap M) := (x t : ℝ) → TangentSpace I (c.lift x t)
 
 def unitTangent (c : CurveMap M) (g : ℝ → SmoothRiemannianMetric I M) : c.Field (I := I) :=
   fun x t => (c.speed g x t)⁻¹ • c.X x t

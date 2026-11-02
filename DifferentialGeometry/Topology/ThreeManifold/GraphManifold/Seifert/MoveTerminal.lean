@@ -1412,7 +1412,7 @@ namespace ProductFibredPiece
 variable {W : CompactCarrier.{u}} {T : TorusPresentation.{u} W} {i : Fin T.components.count}
   {k : ℕ}
 
-def flip (P : ProductFibredPiece T i k) (σ : Fin T.pairing.count → Bool) :
+protected def flip (P : ProductFibredPiece T i k) (σ : Fin T.pairing.count → Bool) :
     ProductFibredPiece (T.flipSeams σ) i k where
   base := P.base
   port := P.port.trans (T.ownedSideFlip σ i)
@@ -1427,7 +1427,7 @@ namespace ElementaryPresentation
 
 variable {W : CompactCarrier.{u}}
 
-def flip (E : ElementaryPresentation W) (σ : Fin E.toTorus.pairing.count → Bool) :
+protected def flip (E : ElementaryPresentation W) (σ : Fin E.toTorus.pairing.count → Bool) :
     ElementaryPresentation W where
   toTorus := E.toTorus.flipSeams σ
   kind := E.kind
@@ -1447,7 +1447,7 @@ theorem kind_flip (i : Fin E.toTorus.components.count) : (E.flip σ).kind i = E.
 theorem seamPiece_flip (j : Fin E.toTorus.pairing.count) (b : Bool) :
     (E.flip σ).seamPiece j b = E.seamPiece j (b ^^ σ j) := by
   cases b <;> by_cases h : σ j = true <;>
-    simp [seamPiece, flip, TorusPresentation.flipSeams, TorusPresentation.flipLeftPiece,
+    simp [seamPiece, ElementaryPresentation.flip, TorusPresentation.flipSeams, TorusPresentation.flipLeftPiece,
       TorusPresentation.flipRightPiece, h]
 
 theorem hostPiece_flip (j : Fin E.toTorus.pairing.count) (b : Bool) :

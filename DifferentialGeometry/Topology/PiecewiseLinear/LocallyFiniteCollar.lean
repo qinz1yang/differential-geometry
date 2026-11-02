@@ -80,7 +80,7 @@ section LocalManifold
 
 variable {n : ℕ} {X : Type*} [TopologicalSpace X] [ChartedSpace (EuclideanSpace ℝ (Fin n)) X]
 
-theorem IsPolyhedralManifold.not_subsingleton {k : ℕ} {S : Set X}
+protected theorem IsPolyhedralManifold.not_subsingleton {k : ℕ} {S : Set X}
     (hS : IsPolyhedralManifold (n := n) (k + 1) S) (hne : S.Nonempty) : ¬ S.Subsingleton := by
   intro hsub
   obtain ⟨T, hT⟩ := hS

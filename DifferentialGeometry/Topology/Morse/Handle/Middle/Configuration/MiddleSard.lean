@@ -382,11 +382,11 @@ def sameCritIn (I : ModelWithCorners ℝ (Fin n → ℝ) H) (f g : M → ℝ) (a
   (∀ x, f x ∈ Ioo a b → (DifferentialGeometry.Topology.Morse.IsCriticalPointAt I g x ↔ DifferentialGeometry.Topology.Morse.IsCriticalPointAt I f x)) ∧
     ∀ x, f x ∈ Ioo a b → DifferentialGeometry.Topology.Morse.IsCriticalPointAt I f x → morseIndex I g x = morseIndex I f x
 
-theorem sameCritIn.refl (I : ModelWithCorners ℝ (Fin n → ℝ) H) (f : M → ℝ) (a b : ℝ) :
+protected theorem sameCritIn.refl (I : ModelWithCorners ℝ (Fin n → ℝ) H) (f : M → ℝ) (a b : ℝ) :
     sameCritIn I f f a b :=
   ⟨fun _ _ => Iff.rfl, fun _ _ _ => rfl⟩
 
-theorem sameCritIn.trans {I : ModelWithCorners ℝ (Fin n → ℝ) H} {f g k : M → ℝ} {a b : ℝ}
+protected theorem sameCritIn.trans {I : ModelWithCorners ℝ (Fin n → ℝ) H} {f g k : M → ℝ} {a b : ℝ}
     (hfg : sameCritIn I f g a b) (hmod : ModifiedWithin f a b g) (hgk : sameCritIn I g k a b) :
     sameCritIn I f k a b := by
   refine ⟨fun x hx => ?_, fun x hx hc => ?_⟩

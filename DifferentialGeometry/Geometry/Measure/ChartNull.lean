@@ -82,7 +82,7 @@ theorem riemannianMeasure_null_of_chartLocalMeasure
     refine MeasureTheory.Measure.ext (fun B hB => ?_)
     rw [MeasureTheory.Measure.sum_apply _ hB,
       MeasureTheory.Measure.sum_apply _ hB]
-    refine tsum_subtype_eq_of_support_subset ?_
+    refine Integral.Measure.tsum_subtype_eq_of_support_subset ?_
     intro α hα
     by_contra hnot
     exact hα (by

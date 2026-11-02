@@ -25,13 +25,7 @@ theorem exists_developing_const_of_closed (hE : Module.finrank ℝ E = 2)
     {B₀ : E →L[ℝ] E →L[ℝ] ℝ} (hsymm : ∀ u v, B₀ u v = B₀ v u)
     (hpos : ∀ v, v ≠ 0 → 0 < B₀ v v) {v₁ v₂ : E} (hli : LinearIndependent ℝ ![v₁, v₂]) :
     ∃ (φ : E ≃ₜ ℂ) (l₁ l₂ : ℂ), ∀ y, φ (y + v₁) = φ y + l₁ ∧ φ (y + v₂) = φ y + l₂ := by
-  have hP : surfaceConnectionP (fun _ => B₀) v₁ v₂ = fun _ => 0 :=
-    funext fun y => surfaceConnectionP_const B₀ v₁ v₂ y
-  have hQ : surfaceConnectionQ (fun _ => B₀) v₁ v₂ = fun _ => 0 :=
-    funext fun y => surfaceConnectionQ_const B₀ v₁ v₂ y
-  obtain ⟨φ, -, l₁, l₂, -, -, -, -, -, h₁, h₂⟩ := exists_developing_of_closed_connection hE
-    (b := fun _ => B₀) contDiff_const (fun _ => hsymm) (fun _ => hpos) hli (fun _ => rfl)
-    (fun _ => rfl) (fun y => by rw [hP, hQ]; simp)
+  obtain ⟨φ, l₁, l₂, -, -, h₁, h₂⟩ := exists_developing_const hE hsymm hpos hli
   exact ⟨φ, l₁, l₂, fun y => ⟨h₁ y, h₂ y⟩⟩
 
 end DifferentialGeometry.Analysis

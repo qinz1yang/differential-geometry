@@ -1,12 +1,13 @@
 import DifferentialGeometry.Geometry.Flow.RicciFlow.Compactness.Bounds.Ricci.QuadraticForm
 import DifferentialGeometry.Geometry.Flow.RicciFlow.Evolution.Metric.ClosedIntervalDerivative
 import DifferentialGeometry.Geometry.Metric.SolutionBasic
+import DifferentialGeometry.Geometry.Curvature.Bounds.RicciQuadraticForm
 
 namespace DifferentialGeometry.RicciFlow
 
 open Bundle Filter Set
 open DifferentialGeometry.Geometry.Curvature DifferentialGeometry.Tensor0SBundle
-open scoped Manifold ContDiff _root_.Topology
+open scoped _root_.Manifold ContDiff _root_.Topology
 
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimensional ℝ E]
   {H : Type*} [TopologicalSpace H] {I : ModelWithCorners ℝ E H}
@@ -26,18 +27,48 @@ theorem abs_metric_inner_derivWithin_le_riemannNorm
           (S.base.metric t).inner x v v := by
   have hd := (metric_inner_hasDerivWithinAt_on_closed_interval S hS hab hcarrier hregular ht x v v).derivWithin
     (uniqueDiffOn_Icc hab t ht)
-  have hric := tensor02_quadForm_abs_le_of_unit_bound (S.base.metric t) (S.ricciAt t x)
-    (fun u hu => ricci_quadratic_form_on_unit_vector_le_of_solution S x u hu) v
+  have hric := abs_ricciTensor_le_finrank_sq_mul_sqrt_normSq
+    (I := I) (M := M) (g := S.base.metric t) (x := x) v v
+  have hvv : 0 ≤ (S.base.metric t).inner x v v :=
+    DifferentialGeometry.metric_inner_self_nonneg (S.base.metric t) x v
+  have hric' : |S.ricciAt t x (vec2 v v)| ≤
+      (Module.finrank ℝ E : ℝ) ^ 2 *
+        Real.sqrt (normSq0S (S.base.metric t) x 4 (S.base.rm04 t x)) *
+          (S.base.metric t).inner x v v := by
+    change |metricRicciAt (I := I) (M := M) (S.base.metric t) x
+      (vec2 (I := I) v v)| ≤
+      (Module.finrank ℝ E : ℝ) ^ 2 *
+        Real.sqrt (normSq0S (I := I) (S.base.metric t) x 4
+          (metricRm04At (I := I) (S.base.metric t) x)) *
+          (S.base.metric t).inner x v v
+    calc
+      |metricRicciAt (I := I) (M := M) (S.base.metric t) x
+          (vec2 (I := I) v v)| ≤
+          (Module.finrank ℝ E : ℝ) ^ 2 *
+            Real.sqrt (normSq0S (I := I) (S.base.metric t) x 4
+              (metricRm04At (I := I) (S.base.metric t) x)) *
+              Real.sqrt ((S.base.metric t).inner x v v) *
+                Real.sqrt ((S.base.metric t).inner x v v) := hric
+      _ = (Module.finrank ℝ E : ℝ) ^ 2 *
+            Real.sqrt (normSq0S (I := I) (S.base.metric t) x 4
+              (metricRm04At (I := I) (S.base.metric t) x)) *
+              (Real.sqrt ((S.base.metric t).inner x v v) *
+                Real.sqrt ((S.base.metric t).inner x v v)) := by ring
+      _ = (Module.finrank ℝ E : ℝ) ^ 2 *
+            Real.sqrt (normSq0S (I := I) (S.base.metric t) x 4
+              (metricRm04At (I := I) (S.base.metric t) x)) *
+              (S.base.metric t).inner x v v := by
+        rw [Real.mul_self_sqrt hvv]
   change |S.ricciAt t x (vec2 v v)| ≤
     (Module.finrank ℝ E : ℝ) ^ 2 *
       Real.sqrt (normSq0S (S.base.metric t) x 4 (S.base.rm04 t x)) *
-        (S.base.metric t).inner x v v at hric
+        (S.base.metric t).inner x v v at hric'
   rw [hd, abs_mul, show |(-2 : ℝ)| = 2 by norm_num]
   calc
     _ ≤ 2 * ((Module.finrank ℝ E : ℝ) ^ 2 *
         Real.sqrt (normSq0S (S.base.metric t) x 4 (S.base.rm04 t x)) *
           (S.base.metric t).inner x v v) :=
-      mul_le_mul_of_nonneg_left hric (by norm_num)
+      mul_le_mul_of_nonneg_left hric' (by norm_num)
     _ = _ := by ring
 
 end DifferentialGeometry.RicciFlow

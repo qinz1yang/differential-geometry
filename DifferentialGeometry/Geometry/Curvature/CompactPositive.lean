@@ -124,7 +124,7 @@ omit [I.Boundaryless] [SigmaCompactSpace M] [BoundarylessManifold I M]
 
 omit [CompleteSpace E] [I.Boundaryless] [SigmaCompactSpace M]
     [BoundarylessManifold I M] in
-theorem isCompact_univ
+protected theorem isCompact_univ
     {g : SmoothRiemannianMetric I M} {K : Set M} (hK : IsCompact K) :
     IsCompact (Set.univ : Set (MetricOrthonormalTwoFrameOn (I := I) g K)) := by
   let U : Set (MetricUnitTangent (I := I) (M := M) g) :=

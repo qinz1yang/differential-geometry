@@ -22,14 +22,14 @@ private noncomputable def tangentSpaceSeminormedAddCommGroup (x : M) :
 attribute [local instance] tangentSpaceSeminormedAddCommGroup
 
 @[instance_reducible]
-private noncomputable def tangentSpaceNormedAddCommGroup (x : M) :
+noncomputable def tangentSpaceNormedAddCommGroup (x : M) :
     NormedAddCommGroup (TangentSpace I x) :=
   inferInstanceAs (NormedAddCommGroup E)
 
 attribute [local instance] tangentSpaceNormedAddCommGroup
 
 @[instance_reducible]
-private noncomputable def tangentSpaceNormedSpace (x : M) :
+noncomputable def tangentSpaceNormedSpace (x : M) :
     NormedSpace ℝ (TangentSpace I x) :=
   inferInstanceAs (NormedSpace ℝ E)
 

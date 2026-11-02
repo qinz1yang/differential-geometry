@@ -127,7 +127,7 @@ lemma small_fin_two (U V : Set X) :
   exact sup_le (le_iSup (fun i ↦ singSub X (![U, V] i)) 0)
     (le_iSup (fun i ↦ singSub X (![U, V] i)) 1)
 
-lemma small_pair (U V : Set X) :
+protected lemma small_pair (U V : Set X) :
     small X (fun b : Bool ↦ bif b then U else V) = singSub X U ⊔ singSub X V := by
   simp [small_bool]
 

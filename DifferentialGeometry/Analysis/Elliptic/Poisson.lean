@@ -415,9 +415,9 @@ theorem exists_mean_zero_smooth_poisson
       rw [hμ1, one_smul] at h
       exact h
     let v : laplacianDomain (I := I) (M := M) g :=
-      ⟨resolvent (I := I) (M := M) g b,
+      ⟨Laplacian.resolvent (I := I) (M := M) g b,
         (laplacianDomain_mem_iff (I := I) (M := M) g).mpr ⟨b, rfl⟩⟩
-    have hv : (v : H1Compl (I := I) (M := M) g) = resolvent (I := I) (M := M) g b := rfl
+    have hv : (v : H1Compl (I := I) (M := M) g) = Laplacian.resolvent (I := I) (M := M) g b := rfl
     have hpre : laplacianDomain.preimage (I := I) (M := M) g v = b := by
       apply resolvent_injective (I := I) (M := M) g
       rw [resolvent_laplacianDomain_preimage_eq (I := I) (M := M) g v, hv]

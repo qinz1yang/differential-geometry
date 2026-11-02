@@ -1,4 +1,5 @@
 import DifferentialGeometry.Geometry.Flow.RicciFlow.Extinction.CurveShortening.CurvatureDerivativeBounds
+import DifferentialGeometry.Geometry.Curve.ArcLengthBounds
 
 open Set
 open scoped Manifold ContDiff
@@ -47,25 +48,81 @@ theorem exists_iterated_ds_inner_bounds
       Real.sqrt (c.normSq g (c.iteratedDs g m W) x t) ≤ C) :
     ∀ m, ∃ C : ℝ, ∀ x t, t ∈ J →
       |(c.ds g)^[m] (fun y τ => (g τ).inner (c.lift y τ) (V y τ) (W y τ)) x t| ≤ C := by
-  classical
-  choose A hA using hVB
-  choose B hB using hWB
+  have hds_iter : ∀ (m : ℕ) (f : ℝ → ℝ → ℝ) (x t : ℝ),
+      (c.ds g)^[m] f x t =
+        (DifferentialGeometry.Geometry.Curve.ds (g t) (fun y => c.lift y t))^[m]
+          (fun y => f y t) x := by
+    intro m
+    induction m with
+    | zero =>
+      intro f x t
+      rfl
+    | succ m ih =>
+      intro f x t
+      simp only [Function.iterate_succ_apply']
+      change (c.speed g x t)⁻¹ * deriv (fun y => (c.ds g)^[m] f y t) x =
+        (DifferentialGeometry.Geometry.Curve.speed (g t) (fun y => c.lift y t) x)⁻¹ *
+          deriv (fun y =>
+            (DifferentialGeometry.Geometry.Curve.ds (g t) (fun z => c.lift z t))^[m]
+              (fun z => f z t) y) x
+      rw [funext (fun y => ih f y t)]
+      rfl
+  have hDs_slice : ∀ (W : c.Field (I := I)) (x t : ℝ),
+      c.Ds g W x t =
+        DifferentialGeometry.Geometry.Curve.Ds (g t) (fun y => c.lift y t)
+          (fun y => W y t) x := by
+    intro W x t
+    rfl
+  have hiter : ∀ (m : ℕ) (V : c.Field (I := I)) (x t : ℝ),
+      c.iteratedDs g m V x t =
+        DifferentialGeometry.Geometry.Curve.iteratedDs (g t) (fun y => c.lift y t) m
+          (fun y => V y t) x := by
+    intro m
+    induction m with
+    | zero =>
+      intro V x t
+      rfl
+    | succ m ih =>
+      intro V x t
+      rw [CurveMap.iteratedDs]
+      rw [DifferentialGeometry.Geometry.Curve.iteratedDs]
+      rw [Function.iterate_succ_apply', Function.iterate_succ_apply']
+      rw [hDs_slice]
+      rw [show (fun y => (c.Ds g)^[m] V y t) =
+          (DifferentialGeometry.Geometry.Curve.Ds (g t) (fun y => c.lift y t))^[m]
+            (fun y => V y t) from funext (fun y => ih V y t)]
+  have hVB' : ∀ m, ∃ C : ℝ, ∀ x t, t ∈ J →
+      Real.sqrt (DifferentialGeometry.Geometry.Curve.normSq (g t) (fun y => c.lift y t)
+        (DifferentialGeometry.Geometry.Curve.iteratedDs (g t) (fun y => c.lift y t) m
+          (fun y => V y t)) x) ≤ C := by
+    intro m
+    obtain ⟨C, hC⟩ := hVB m
+    refine ⟨C, fun x t ht => ?_⟩
+    simpa only [hiter, CurveMap.normSq,
+      DifferentialGeometry.Geometry.Curve.normSq] using hC x t ht
+  have hWB' : ∀ m, ∃ C : ℝ, ∀ x t, t ∈ J →
+      Real.sqrt (DifferentialGeometry.Geometry.Curve.normSq (g t) (fun y => c.lift y t)
+        (DifferentialGeometry.Geometry.Curve.iteratedDs (g t) (fun y => c.lift y t) m
+          (fun y => W y t)) x) ≤ C := by
+    intro m
+    obtain ⟨C, hC⟩ := hWB m
+    refine ⟨C, fun x t ht => ?_⟩
+    simpa only [hiter, CurveMap.normSq,
+      DifferentialGeometry.Geometry.Curve.normSq] using hC x t ht
   intro m
-  refine ⟨∑ i ∈ Finset.range (m + 1), (m.choose i : ℝ) * A i * B (m - i), ?_⟩
-  intro x t ht
+  obtain ⟨C, hC⟩ :=
+    DifferentialGeometry.Geometry.Curve.exists_iterated_ds_inner_bounds
+      g (fun x t => c.lift x t)
+      (fun t ht => contMDiffOn_univ.mp (c.space_slice_contMDiffOn J hc t ht))
+      (fun t ht x => hi x t ht) V W hV hW hVB' hWB' m
+  refine ⟨C, fun x t ht => ?_⟩
+  have hC' : |(c.ds g)^[m]
+      (fun y τ => (g τ).inner (c.lift y τ) (V y τ) (W y τ)) x t| ≤ C := by
+    rw [hds_iter m (fun y τ => (g τ).inner (c.lift y τ) (V y τ) (W y τ)) x t]
+    exact hC x t ht
+  rw [c.iterated_ds_inner g hc hi V W t ht (hV t ht) (hW t ht) m x] at hC'
   rw [c.iterated_ds_inner g hc hi V W t ht (hV t ht) (hW t ht) m x]
-  apply (Finset.abs_sum_le_sum_abs _ _).trans
-  apply Finset.sum_le_sum
-  intro i hi'
-  rw [abs_mul, abs_of_nonneg (Nat.cast_nonneg _)]
-  have hinner := abs_inner_le_sqrt_mul_sqrt (g t) (c.lift x t)
-    (c.iteratedDs g i V x t) (c.iteratedDs g (m - i) W x t)
-  have hprod : Real.sqrt (c.normSq g (c.iteratedDs g i V) x t) *
-      Real.sqrt (c.normSq g (c.iteratedDs g (m - i) W) x t) ≤ A i * B (m - i) :=
-    mul_le_mul (hA i x t ht) (hB (m - i) x t ht) (Real.sqrt_nonneg _)
-      ((Real.sqrt_nonneg _).trans (hA i x t ht))
-  exact (mul_le_mul_of_nonneg_left (hinner.trans hprod) (Nat.cast_nonneg _)).trans_eq
-    (mul_assoc _ _ _).symm
+  exact hC'
 
 theorem exists_iterated_ds_curvatureSq_bounds
     (g : ℝ → SmoothRiemannianMetric I M) (c : CurveMap M) {J : Set ℝ}

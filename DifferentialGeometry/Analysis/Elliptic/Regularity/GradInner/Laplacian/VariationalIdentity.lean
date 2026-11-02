@@ -41,7 +41,7 @@ noncomputable def gradInnerLaplacianPreimage
     {u_h : H1Compl (I := I) (M := M) g}
     (hu_h : u_h ∈ laplacianDomainPow (I := I) (M := M) g 2) :
     H1Compl (I := I) (M := M) g :=
-  resolvent (I := I) (M := M) g
+  Laplacian.resolvent (I := I) (M := M) g
     (gradInnerLaplacianRhs (I := I) (M := M) g φ hu_h)
 
 theorem gradInnerLaplacianPreimage_mem_laplacianDomain
@@ -74,7 +74,7 @@ theorem gradInnerLaplacianPreimage_eq_resolvent
     {u_h : H1Compl (I := I) (M := M) g}
     (hu_h : u_h ∈ laplacianDomainPow (I := I) (M := M) g 2) :
     gradInnerLaplacianPreimage (I := I) (M := M) g φ hu_h =
-      resolvent (I := I) (M := M) g
+      Laplacian.resolvent (I := I) (M := M) g
         (gradInnerLaplacianRhs
           (I := I) (M := M) g φ hu_h) := rfl
 
@@ -114,7 +114,7 @@ theorem smoothMulH1Compl_mem_pow_two_of_variational_identity
     (hvar_id :
       gradInnerCLM (I := I) (M := M) g φ u_h =
         H1ComplToLp (I := I) (M := M) g
-          (resolvent (I := I) (M := M) g
+          (Laplacian.resolvent (I := I) (M := M) g
             (gradInnerLaplacianRhs
               (I := I) (M := M) g φ hu_h))) :
     smoothMulH1Compl (I := I) (M := M) g φ u_h ∈

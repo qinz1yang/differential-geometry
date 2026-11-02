@@ -4,10 +4,137 @@ import Mathlib.Algebra.BigOperators.Group.Finset.Sigma
 import Mathlib.Data.Fin.Tuple.Basic
 import Mathlib.Tactic.Abel
 import Mathlib.Tactic.FinCases
+import Mathlib.Basic.Real.Basic
 
 open scoped BigOperators
 
 namespace DifferentialGeometry.Tensor.SlotAlgebra
+
+theorem sum_update_add_sum_update_comp_of_antisymm
+    {n : ℕ} {V : Type*} (β : (Fin n → V) → Real) (s d : Fin n → V)
+    (σ : Fin n → Fin n) (hσ : ∀ a, σ (σ a) = a)
+    (hβ : ∀ u, β u + β (u ∘ σ) = 0) :
+    (∑ a : Fin n, β (Function.update s a (d a))) +
+      (∑ a : Fin n, β (Function.update (s ∘ σ) a (d (σ a)))) = 0 := by
+  classical
+  have hupdate : ∀ a : Fin n,
+      Function.update (s ∘ σ) (σ a) (d a) = (Function.update s a (d a)) ∘ σ := by
+    intro a
+    funext b
+    by_cases h : b = σ a
+    · have hb : σ b = a := by
+        rw [h]
+        exact hσ a
+      simp [Function.update, h, hσ a]
+    · have hb : σ b ≠ a := by
+        intro hb
+        apply h
+        have hσb : σ (σ b) = σ a := congrArg σ hb
+        rwa [hσ b] at hσb
+      simp [Function.update, h, hb]
+  have hreindex : (∑ a : Fin n, β (Function.update (s ∘ σ) a (d (σ a)))) =
+      ∑ a : Fin n, β (Function.update (s ∘ σ) (σ a) (d a)) := by
+    refine Finset.sum_bij (fun a _ => σ a) ?_ ?_ ?_ ?_
+    · intro a ha
+      simp
+    · intro a₁ ha₁ a₂ ha₂ h
+      have h' := congrArg σ h
+      rwa [hσ a₁, hσ a₂] at h'
+    · intro b hb
+      refine ⟨σ b, by simp, ?_⟩
+      exact hσ b
+    · intro a ha
+      rw [hσ a]
+  calc
+    (∑ a : Fin n, β (Function.update s a (d a))) +
+        (∑ a : Fin n, β (Function.update (s ∘ σ) a (d (σ a))))
+        = (∑ a : Fin n, β (Function.update s a (d a))) +
+            (∑ a : Fin n, β (Function.update (s ∘ σ) (σ a) (d a))) := by
+          rw [hreindex]
+    _ = (∑ a : Fin n, (β (Function.update s a (d a)) +
+          β (Function.update (s ∘ σ) (σ a) (d a)))) := by
+          simp [Finset.sum_add_distrib]
+    _ = 0 := by
+          simp [hupdate, hβ]
+
+theorem sum_update_add_sum_update_comp_of_antisymm_three_cycle
+    {n : ℕ} {V : Type*} (β : (Fin n → V) → Real) (s d : Fin n → V)
+    (τ : Fin n → Fin n) (hτ : ∀ a, τ (τ (τ a)) = a)
+    (hβ : ∀ u, β u + β (u ∘ τ) + β (u ∘ τ ∘ τ) = 0) :
+    (∑ a : Fin n, β (Function.update s a (d a))) +
+      (∑ a : Fin n, β (Function.update (s ∘ τ) a (d (τ a)))) +
+      (∑ a : Fin n, β (Function.update (s ∘ τ ∘ τ) a (d (τ (τ a))))) = 0 := by
+  classical
+  have hupdate1 : ∀ a : Fin n,
+      Function.update (s ∘ τ) (τ (τ a)) (d a) = (Function.update s a (d a)) ∘ τ := by
+    intro a
+    funext b
+    by_cases h : b = τ (τ a)
+    · have hb : τ b = a := by
+        rw [h]
+        exact hτ a
+      simp [Function.update, h, hτ a]
+    · have hb : τ b ≠ a := by
+        intro hb
+        apply h
+        have hτb : τ (τ (τ b)) = τ (τ a) := congrArg τ (congrArg τ hb)
+        rwa [hτ b] at hτb
+      simp [Function.update, h, hb]
+  have hupdate2 : ∀ a : Fin n,
+      Function.update (s ∘ τ ∘ τ) (τ a) (d a) = (Function.update s a (d a)) ∘ τ ∘ τ := by
+    intro a
+    funext b
+    by_cases h : b = τ a
+    · have hb : τ (τ b) = a := by
+        rw [h]
+        exact hτ a
+      simp [Function.update, h, hτ a]
+    · have hb : τ (τ b) ≠ a := by
+        intro hb
+        apply h
+        have hτb : τ (τ (τ b)) = τ a := congrArg τ hb
+        rwa [hτ b] at hτb
+      simp [Function.update, h, hb]
+  have hreindex1 : (∑ a : Fin n, β (Function.update (s ∘ τ) a (d (τ a)))) =
+      ∑ a : Fin n, β (Function.update (s ∘ τ) (τ (τ a)) (d a)) := by
+    refine Finset.sum_bij (fun a _ => τ a) ?_ ?_ ?_ ?_
+    · intro a ha
+      simp
+    · intro a₁ ha₁ a₂ ha₂ h
+      have h' := congrArg τ (congrArg τ h)
+      rwa [hτ a₁, hτ a₂] at h'
+    · intro b hb
+      refine ⟨τ (τ b), by simp, ?_⟩
+      exact hτ b
+    · intro a ha
+      rw [hτ a]
+  have hreindex2 : (∑ a : Fin n, β (Function.update (s ∘ τ ∘ τ) a (d (τ (τ a))))) =
+      ∑ a : Fin n, β (Function.update (s ∘ τ ∘ τ) (τ a) (d a)) := by
+    refine Finset.sum_bij (fun a _ => τ (τ a)) ?_ ?_ ?_ ?_
+    · intro a ha
+      simp
+    · intro a₁ ha₁ a₂ ha₂ h
+      have h' := congrArg τ h
+      rwa [hτ a₁, hτ a₂] at h'
+    · intro b hb
+      refine ⟨τ b, by simp, ?_⟩
+      exact hτ b
+    · intro a ha
+      rw [hτ a]
+  calc
+    (∑ a : Fin n, β (Function.update s a (d a))) +
+        (∑ a : Fin n, β (Function.update (s ∘ τ) a (d (τ a)))) +
+        (∑ a : Fin n, β (Function.update (s ∘ τ ∘ τ) a (d (τ (τ a)))))
+        = (∑ a : Fin n, β (Function.update s a (d a))) +
+            (∑ a : Fin n, β (Function.update (s ∘ τ) (τ (τ a)) (d a))) +
+            (∑ a : Fin n, β (Function.update (s ∘ τ ∘ τ) (τ a) (d a))) := by
+          rw [hreindex1, hreindex2]
+    _ = (∑ a : Fin n, (β (Function.update s a (d a)) +
+          β (Function.update (s ∘ τ) (τ (τ a)) (d a)) +
+          β (Function.update (s ∘ τ ∘ τ) (τ a) (d a)))) := by
+          simp [Finset.sum_add_distrib]
+    _ = 0 := by
+          simp [hupdate1, hupdate2, hβ]
 
 lemma sum_fin3_fun_eq_triple
     {R ι : Type*} [AddCommMonoid R] [Mul R] [Fintype ι]

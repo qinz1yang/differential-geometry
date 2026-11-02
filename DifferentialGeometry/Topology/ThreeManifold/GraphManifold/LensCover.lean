@@ -35,6 +35,9 @@ theorem contMDiffAt_circleRootOf (p : ℕ) {t : Circle} (ht : (t : ℂ) ∈ Comp
 
 def localRoot (p : ℕ) (t₀ t : Circle) : Circle := circleRootOf p t₀ * circleRootOf p (t * t₀⁻¹)
 
+private theorem localRoot_eq_general (p : ℕ) (t₀ t : Circle) :
+    localRoot p t₀ t = DifferentialGeometry.Circle.localRoot p t₀ t := rfl
+
 theorem localRoot_pow (p : ℕ) [NeZero p] (t₀ t : Circle) : localRoot p t₀ t ^ p = t :=
   DifferentialGeometry.Circle.localRoot_pow p t₀ t
 

@@ -9,7 +9,7 @@ noncomputable section
 namespace DifferentialGeometry
 
 open Bundle Filter
-open scoped Manifold ContDiff Topology
+open scoped Manifold ContDiff _root_.Topology
 
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace Real E]
   [FiniteDimensional Real E]

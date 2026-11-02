@@ -1,5 +1,7 @@
 import DifferentialGeometry.Analysis.Parabolic.QuasiLinear.TensorMaximalRegularity.FixedPoint.TameForcing
 import DifferentialGeometry.Analysis.Spectral.Intrinsic.HeatSemigroup.Galerkin.DeTurckEnergy
+import DifferentialGeometry.Analysis.FunctionalAnalysis.CompositionBounds
+import DifferentialGeometry.Analysis.Spectral.HilbertScale.NormGrowth
 
 noncomputable section
 
@@ -85,11 +87,16 @@ theorem galerkinCoordNormLe (g₀ : SmoothRiemannianMetric I M) (a : ℕ)
   classical
   set c : TensorEigenIdx (I := I) (M := M) g₀ 0 2 → ℝ :=
     fun i => if h : i ∈ S then w ⟨i, h⟩ else 0 with hc
+  let wLow : TensorEigenIdx (I := I) (M := M) g₀ 0 2 → ℝ :=
+    fun i => (1 + TensorEigenIdx.lambda (I := I) (M := M) i) ^ ((a : ℝ) + 1)
+  have hwLow : ∀ i, 1 ≤ wLow i := fun i =>
+    Real.one_le_rpow (one_le_one_add_lambda (I := I) (M := M) i) (by positivity)
+  have hmain := (finiteEigenCombo_norm_le_sqrt_mul_norm wLow wLow hwLow S
+    (by norm_num : (0 : ℝ) ≤ 1) (fun i _ => by simp [wLow]) c).2
   have hview := galerkinViewCombo (I := I) (M := M) g₀ a S w
   have hsq : ‖galerkinLowView (I := I) (M := M) g₀ a
       (galerkinCoordEmbed (I := I) (M := M) g₀ a S w)‖ ^ 2 =
-      ∑ i ∈ S, (1 + TensorEigenIdx.lambda (I := I) (M := M) i) ^ ((a : ℝ) + 1) *
-        (c i) ^ 2 := by
+      ∑ i ∈ S, wLow i * (c i) ^ 2 := by
     rw [hview]
     exact finiteEigenCombo_spectral_normSq (I := I) (M := M) g₀ S c _
   have hwsq : ‖w‖ ^ 2 = ∑ i ∈ S, (c i) ^ 2 := by
@@ -98,17 +105,8 @@ theorem galerkinCoordNormLe (g₀ : SmoothRiemannianMetric I M) (a : ℕ)
     refine Finset.sum_congr rfl (fun j _ => ?_)
     have hj : (j : TensorEigenIdx (I := I) (M := M) g₀ 0 2) ∈ S := j.2
     simp only [hc, dite_eq_left hj, Subtype.coe_eta, Real.norm_eq_abs, sq_abs]
-  have hle : ‖w‖ ^ 2 ≤ ‖galerkinLowView (I := I) (M := M) g₀ a
-      (galerkinCoordEmbed (I := I) (M := M) g₀ a S w)‖ ^ 2 := by
-    rw [hwsq, hsq]
-    refine Finset.sum_le_sum (fun i _ => ?_)
-    have hone : (1 : ℝ) ≤
-        (1 + TensorEigenIdx.lambda (I := I) (M := M) i) ^ ((a : ℝ) + 1) :=
-      Real.one_le_rpow (one_le_one_add_lambda (I := I) (M := M) i)
-        (by positivity)
-    simpa using mul_le_mul_of_nonneg_right hone (sq_nonneg (c i))
-  have hfin := Real.sqrt_le_sqrt hle
-  rwa [Real.sqrt_sq (norm_nonneg _), Real.sqrt_sq (norm_nonneg _)] at hfin
+  rw [← hwsq, ← hsq, Real.sqrt_sq (norm_nonneg _), Real.sqrt_sq (norm_nonneg _)] at hmain
+  exact hmain
 
 omit [NeZero (Module.finrank ℝ E)] [BoundarylessManifold I M] in
 theorem galerkinTopNormLe (g₀ : SmoothRiemannianMetric I M) (a : ℕ)
@@ -119,36 +117,37 @@ theorem galerkinTopNormLe (g₀ : SmoothRiemannianMetric I M) (a : ℕ)
     ‖finiteEigenComboHs (I := I) (M := M) g₀ S c ((a : ℝ) + 2)‖ ≤
       Real.sqrt κ *
         ‖finiteEigenComboHs (I := I) (M := M) g₀ S c ((a : ℝ) + 1)‖ := by
-  have htop := finiteEigenCombo_spectral_normSq (I := I) (M := M) g₀ S c
-    ((a : ℝ) + 2)
-  have hlow := finiteEigenCombo_spectral_normSq (I := I) (M := M) g₀ S c
-    ((a : ℝ) + 1)
-  have hsum : ‖finiteEigenComboHs (I := I) (M := M) g₀ S c ((a : ℝ) + 2)‖ ^ 2 ≤
-      κ * ‖finiteEigenComboHs (I := I) (M := M) g₀ S c ((a : ℝ) + 1)‖ ^ 2 := by
-    rw [htop, hlow, Finset.mul_sum]
-    refine Finset.sum_le_sum (fun i hi => ?_)
+  let wLow : TensorEigenIdx (I := I) (M := M) g₀ 0 2 → ℝ :=
+    fun i => (1 + TensorEigenIdx.lambda (I := I) (M := M) i) ^ ((a : ℝ) + 1)
+  let wTop : TensorEigenIdx (I := I) (M := M) g₀ 0 2 → ℝ :=
+    fun i => (1 + TensorEigenIdx.lambda (I := I) (M := M) i) ^ ((a : ℝ) + 2)
+  have hwLow : ∀ i, 1 ≤ wLow i := fun i =>
+    Real.one_le_rpow (one_le_one_add_lambda (I := I) (M := M) i) (by positivity)
+  have htop : ∀ i ∈ S, wTop i ≤ κ * wLow i := by
+    intro i hi
     have hbase : (0 : ℝ) < 1 + TensorEigenIdx.lambda (I := I) (M := M) i :=
       lt_of_lt_of_le one_pos (one_le_one_add_lambda (I := I) (M := M) i)
-    have hsplit :
-        (1 + TensorEigenIdx.lambda (I := I) (M := M) i) ^ ((a : ℝ) + 2) =
-          (1 + TensorEigenIdx.lambda (I := I) (M := M) i) ^ ((a : ℝ) + 1) *
-            (1 + TensorEigenIdx.lambda (I := I) (M := M) i) := by
+    have hsplit : wTop i = (1 + TensorEigenIdx.lambda (I := I) (M := M) i) * wLow i := by
+      change (1 + TensorEigenIdx.lambda (I := I) (M := M) i) ^ ((a : ℝ) + 2) =
+        (1 + TensorEigenIdx.lambda (I := I) (M := M) i) *
+          (1 + TensorEigenIdx.lambda (I := I) (M := M) i) ^ ((a : ℝ) + 1)
       rw [show (a : ℝ) + 2 = ((a : ℝ) + 1) + 1 by ring,
         Real.rpow_add_one (ne_of_gt hbase)]
-    have hpq : (0 : ℝ) ≤
-        (1 + TensorEigenIdx.lambda (I := I) (M := M) i) ^ ((a : ℝ) + 1) *
-          (c i) ^ 2 :=
-      mul_nonneg (Real.rpow_nonneg hbase.le _) (sq_nonneg _)
-    calc (1 + TensorEigenIdx.lambda (I := I) (M := M) i) ^ ((a : ℝ) + 2) *
-          (c i) ^ 2
-        = (1 + TensorEigenIdx.lambda (I := I) (M := M) i) *
-            ((1 + TensorEigenIdx.lambda (I := I) (M := M) i) ^ ((a : ℝ) + 1) *
-              (c i) ^ 2) := by rw [hsplit]; ring
-      _ ≤ κ * ((1 + TensorEigenIdx.lambda (I := I) (M := M) i) ^ ((a : ℝ) + 1) *
-            (c i) ^ 2) := mul_le_mul_of_nonneg_right (hκ i hi) hpq
-  have hsqrt := Real.sqrt_le_sqrt hsum
-  rwa [Real.sqrt_sq (norm_nonneg _), Real.sqrt_mul hκ0,
-    Real.sqrt_sq (norm_nonneg _)] at hsqrt
+      ring
+    calc wTop i = (1 + TensorEigenIdx.lambda (I := I) (M := M) i) * wLow i := hsplit
+      _ ≤ κ * wLow i := mul_le_mul_of_nonneg_right (hκ i hi)
+          (Real.rpow_nonneg hbase.le _)
+  have hmain := (finiteEigenCombo_norm_le_sqrt_mul_norm wLow wTop hwLow S hκ0 htop c).1
+  have htopSq := finiteEigenCombo_spectral_normSq (I := I) (M := M) g₀ S c
+    ((a : ℝ) + 2)
+  have hlowSq := finiteEigenCombo_spectral_normSq (I := I) (M := M) g₀ S c
+    ((a : ℝ) + 1)
+  change Real.sqrt (∑ i ∈ S, (1 + TensorEigenIdx.lambda (I := I) (M := M) i) ^
+      ((a : ℝ) + 2) * (c i) ^ 2) ≤ Real.sqrt κ *
+        Real.sqrt (∑ i ∈ S, (1 + TensorEigenIdx.lambda (I := I) (M := M) i) ^
+          ((a : ℝ) + 1) * (c i) ^ 2) at hmain
+  rw [← htopSq, ← hlowSq] at hmain
+  simpa only [Real.sqrt_sq (norm_nonneg _)] using hmain
 
 omit [NeZero (Module.finrank ℝ E)] [BoundarylessManifold I M] in
 theorem galerkinEmbTopLe (g₀ : SmoothRiemannianMetric I M) (a : ℕ)
@@ -377,6 +376,41 @@ theorem galerkinTameRetr_ball (g₀ : SmoothRiemannianMetric I M) (a : ℕ) {R :
   exact galerkinTameRetr_top (I := I) (M := M) g₀ a hR S hκ0 hκ w
 
 omit [NeZero (Module.finrank ℝ E)] [BoundarylessManifold I M] in
+private theorem galerkinTameNonlinearity_lipschitzWith (g₀ : SmoothRiemannianMetric I M) (a : ℕ)
+    {R : ℝ} (hR : 0 ≤ R)
+    (Nfun : lowerState (I := I) (M := M) g₀ a R →
+      TensorHs (I := I) (M := M) g₀ 0 2 (a : ℝ))
+    (S : Finset (TensorEigenIdx (I := I) (M := M) g₀ 0 2))
+    {κ : ℝ} (hκ0 : 0 ≤ κ)
+    (hκ : ∀ i ∈ S, 1 + TensorEigenIdx.lambda (I := I) (M := M) i ≤ κ)
+    {K : ℝ≥0}
+    (hK : LipschitzOnWith K Nfun (galerkinTameBall (I := I) (M := M) g₀ a R κ)) :
+    LipschitzWith (K * Real.toNNReal (Real.sqrt κ *
+      ‖(galerkinLowView (I := I) (M := M) g₀ a).comp
+        (galerkinCoordEmbed (I := I) (M := M) g₀ a S)‖))
+      (fun w => Nfun ⟨galerkinCoordEmbed (I := I) (M := M) g₀ a S
+        (galerkinTameRetr (I := I) (M := M) g₀ a R S w),
+          galerkinTameRetr_mem (I := I) (M := M) g₀ a hR S w⟩) := by
+  let Emb := galerkinCoordEmbed (I := I) (M := M) g₀ a S
+  let L := (galerkinLowView (I := I) (M := M) g₀ a).comp Emb
+  let E : EuclideanSpace ℝ {i // i ∈ S} → lowerState (I := I) (M := M) g₀ a R :=
+    fun w => ⟨Emb (galerkinTameRetr (I := I) (M := M) g₀ a R S w),
+      galerkinTameRetr_mem (I := I) (M := M) g₀ a hR S w⟩
+  have hE : LipschitzWith (Real.toNNReal (Real.sqrt κ * ‖L‖)) E := by
+    refine LipschitzWith.of_dist_le_mul (fun w w' => ?_)
+    have h := galerkinTameState_lip (I := I) (M := M) g₀ a hR S hκ0 hκ w w'
+    have hc : (Real.toNNReal (Real.sqrt κ * ‖L‖) : ℝ) = Real.sqrt κ * ‖L‖ :=
+      Real.coe_toNNReal _ (mul_nonneg (Real.sqrt_nonneg κ) (norm_nonneg L))
+    rw [Subtype.dist_eq, dist_eq_norm, dist_eq_norm, hc]
+    simpa [E, Emb, L] using h
+  have hmaps : Set.MapsTo E Set.univ (galerkinTameBall (I := I) (M := M) g₀ a R κ) :=
+    fun w _ => galerkinTameRetr_ball (I := I) (M := M) g₀ a hR S hκ0 hκ w
+  have hcomp : LipschitzOnWith (K * Real.toNNReal (Real.sqrt κ * ‖L‖))
+      (Nfun ∘ E) Set.univ :=
+    hK.comp hE.lipschitzOnWith hmaps
+  simpa [E, Emb, L, Function.comp_def] using (lipschitzOnWith_univ.mp hcomp)
+
+omit [NeZero (Module.finrank ℝ E)] [BoundarylessManifold I M] in
 theorem galerkinTameField_lip (g₀ : SmoothRiemannianMetric I M) (a : ℕ) {R : ℝ}
     (hR : 0 ≤ R)
     (Nfun : lowerState (I := I) (M := M) g₀ a R →
@@ -388,50 +422,20 @@ theorem galerkinTameField_lip (g₀ : SmoothRiemannianMetric I M) (a : ℕ) {R :
     (hK : LipschitzOnWith K Nfun (galerkinTameBall (I := I) (M := M) g₀ a R κ)) :
     ∃ K' : ℝ≥0,
       LipschitzWith K' (galerkinTameField (I := I) (M := M) g₀ a hR Nfun S) := by
-  set Emb := galerkinCoordEmbed (I := I) (M := M) g₀ a S with hEmb
-  set Rst := galerkinCoordRestrict (I := I) (M := M) g₀ a S with hRst
-  set Dg := galerkinCoordDiag (I := I) (M := M) g₀ S with hDg
-  set L := (galerkinLowView (I := I) (M := M) g₀ a).comp Emb with hL
-  refine ⟨Real.toNNReal (‖Dg‖ + ‖Rst‖ * ((K : ℝ) * (Real.sqrt κ * ‖L‖))), ?_⟩
-  refine LipschitzWith.of_dist_le_mul (fun w w' => ?_)
-  set uw : lowerState (I := I) (M := M) g₀ a R :=
-    ⟨Emb (galerkinTameRetr (I := I) (M := M) g₀ a R S w),
-      galerkinTameRetr_mem (I := I) (M := M) g₀ a hR S w⟩ with huw
-  set uw' : lowerState (I := I) (M := M) g₀ a R :=
-    ⟨Emb (galerkinTameRetr (I := I) (M := M) g₀ a R S w'),
-      galerkinTameRetr_mem (I := I) (M := M) g₀ a hR S w'⟩ with huw'
-  have hN : ‖Nfun uw - Nfun uw'‖ ≤ (K : ℝ) *
-      ‖Emb (galerkinTameRetr (I := I) (M := M) g₀ a R S w) -
-        Emb (galerkinTameRetr (I := I) (M := M) g₀ a R S w')‖ := by
-    have h := hK.dist_le_mul uw
-      (galerkinTameRetr_ball (I := I) (M := M) g₀ a hR S hκ0 hκ w) uw'
-      (galerkinTameRetr_ball (I := I) (M := M) g₀ a hR S hκ0 hκ w')
-    rwa [dist_eq_norm, Subtype.dist_eq, dist_eq_norm] at h
-  have hst := galerkinTameState_lip (I := I) (M := M) g₀ a hR S hκ0 hκ w w'
-  have hdecomp : galerkinTameField (I := I) (M := M) g₀ a hR Nfun S w -
-      galerkinTameField (I := I) (M := M) g₀ a hR Nfun S w' =
-      Dg (w - w') + Rst (Nfun uw - Nfun uw') := by
-    simp only [galerkinTameField, hEmb, hRst, hDg, huw, huw', map_sub]
-    abel
-  rw [dist_eq_norm, dist_eq_norm, hdecomp]
-  have hstep : ‖Dg (w - w') + Rst (Nfun uw - Nfun uw')‖ ≤
-      (‖Dg‖ + ‖Rst‖ * ((K : ℝ) * (Real.sqrt κ * ‖L‖))) * ‖w - w'‖ := by
-    have h1 : ‖Dg (w - w')‖ ≤ ‖Dg‖ * ‖w - w'‖ := Dg.le_opNorm _
-    have h2 : ‖Rst (Nfun uw - Nfun uw')‖ ≤ ‖Rst‖ * ‖Nfun uw - Nfun uw'‖ :=
-      Rst.le_opNorm _
-    have h3 : ‖Nfun uw - Nfun uw'‖ ≤
-        (K : ℝ) * (Real.sqrt κ * ‖L‖ * ‖w - w'‖) := by
-      refine hN.trans ?_
-      exact mul_le_mul_of_nonneg_left hst K.coe_nonneg
-    have h4 : ‖Rst‖ * ‖Nfun uw - Nfun uw'‖ ≤
-        ‖Rst‖ * ((K : ℝ) * (Real.sqrt κ * ‖L‖ * ‖w - w'‖)) :=
-      mul_le_mul_of_nonneg_left h3 (norm_nonneg Rst)
-    have h5 := norm_add_le (Dg (w - w')) (Rst (Nfun uw - Nfun uw'))
-    nlinarith only [h1, h2, h4, h5]
-  refine hstep.trans ?_
-  refine mul_le_mul_of_nonneg_right ?_ (norm_nonneg _)
-  rw [Real.coe_toNNReal']
-  exact le_max_left _ _
+  let Emb := galerkinCoordEmbed (I := I) (M := M) g₀ a S
+  let Rst := galerkinCoordRestrict (I := I) (M := M) g₀ a S
+  let Dg := galerkinCoordDiag (I := I) (M := M) g₀ S
+  let Nbar : EuclideanSpace ℝ {i // i ∈ S} →
+      TensorHs (I := I) (M := M) g₀ 0 2 (a : ℝ) :=
+    fun w => Nfun ⟨Emb (galerkinTameRetr (I := I) (M := M) g₀ a R S w),
+      galerkinTameRetr_mem (I := I) (M := M) g₀ a hR S w⟩
+  have hNbar := galerkinTameNonlinearity_lipschitzWith (I := I) (M := M) g₀ a hR Nfun S
+    hκ0 hκ hK
+  obtain ⟨K', hLip, _⟩ := DifferentialGeometry.Analysis.lipschitzWith_add_comp
+    (D := Dg) (Rmap := Rst) (E := ContinuousLinearMap.id ℝ _) (N := Nbar)
+    (K := K * Real.toNNReal (Real.sqrt κ * ‖(galerkinLowView (I := I) (M := M) g₀ a).comp
+      (galerkinCoordEmbed (I := I) (M := M) g₀ a S)‖)) hNbar
+  exact ⟨K', hLip⟩
 
 omit [NeZero (Module.finrank ℝ E)] [BoundarylessManifold I M] in
 theorem galerkinTameField_aff (g₀ : SmoothRiemannianMetric I M) (a : ℕ) {R : ℝ}
@@ -447,46 +451,25 @@ theorem galerkinTameField_aff (g₀ : SmoothRiemannianMetric I M) (a : ℕ) {R :
       ∀ w : EuclideanSpace ℝ {i // i ∈ S},
         ‖galerkinTameField (I := I) (M := M) g₀ a hR Nfun S w‖ ≤
           Cst + (K' : ℝ) * ‖w‖ := by
-  set Emb := galerkinCoordEmbed (I := I) (M := M) g₀ a S with hEmb
-  set Rst := galerkinCoordRestrict (I := I) (M := M) g₀ a S with hRst
-  set Dg := galerkinCoordDiag (I := I) (M := M) g₀ S with hDg
-  set N0 : TensorHs (I := I) (M := M) g₀ 0 2 (a : ℝ) :=
-    Nfun ⟨0, zero_mem_lowerState (I := I) (M := M) g₀ a hR⟩ with hN0
-  have hsqR : 0 ≤ Real.sqrt κ * R := mul_nonneg (Real.sqrt_nonneg κ) hR
-  have hzeroMem : (⟨0, zero_mem_lowerState (I := I) (M := M) g₀ a hR⟩ :
-      lowerState (I := I) (M := M) g₀ a R) ∈
-      galerkinTameBall (I := I) (M := M) g₀ a R κ := by
-    change dist (0 : TensorHs (I := I) (M := M) g₀ 0 2 ((a : ℝ) + 2))
-      (0 : TensorHs (I := I) (M := M) g₀ 0 2 ((a : ℝ) + 2)) ≤ Real.sqrt κ * R
-    rw [dist_self]
-    exact hsqR
-  refine ⟨‖Rst‖ * (‖N0‖ + (K : ℝ) * (Real.sqrt κ * R)), ‖Dg‖₊, by positivity, ?_⟩
+  let Emb := galerkinCoordEmbed (I := I) (M := M) g₀ a S
+  let Rst := galerkinCoordRestrict (I := I) (M := M) g₀ a S
+  let Dg := galerkinCoordDiag (I := I) (M := M) g₀ S
+  let Nbar : EuclideanSpace ℝ {i // i ∈ S} →
+      TensorHs (I := I) (M := M) g₀ 0 2 (a : ℝ) :=
+    fun w => Nfun ⟨Emb (galerkinTameRetr (I := I) (M := M) g₀ a R S w),
+      galerkinTameRetr_mem (I := I) (M := M) g₀ a hR S w⟩
+  have hNbar := galerkinTameNonlinearity_lipschitzWith (I := I) (M := M) g₀ a hR Nfun S
+    hκ0 hκ hK
+  obtain ⟨_, _, hBd⟩ := DifferentialGeometry.Analysis.lipschitzWith_add_comp
+    (D := Dg) (Rmap := Rst) (E := ContinuousLinearMap.id ℝ _) (N := Nbar)
+    (K := K * Real.toNNReal (Real.sqrt κ * ‖(galerkinLowView (I := I) (M := M) g₀ a).comp
+      (galerkinCoordEmbed (I := I) (M := M) g₀ a S)‖)) hNbar
+  refine ⟨‖Rst‖ * ‖Nbar 0‖, ‖Dg‖₊ + ‖Rst‖₊ *
+    (K * Real.toNNReal (Real.sqrt κ * ‖(galerkinLowView (I := I) (M := M) g₀ a).comp
+      (galerkinCoordEmbed (I := I) (M := M) g₀ a S)‖)) *
+      ‖(ContinuousLinearMap.id ℝ (EuclideanSpace ℝ {i // i ∈ S}))‖₊, by positivity, ?_⟩
   intro w
-  set uw : lowerState (I := I) (M := M) g₀ a R :=
-    ⟨Emb (galerkinTameRetr (I := I) (M := M) g₀ a R S w),
-      galerkinTameRetr_mem (I := I) (M := M) g₀ a hR S w⟩ with huw
-  have hNdiff : ‖Nfun uw - N0‖ ≤ (K : ℝ) * (Real.sqrt κ * R) := by
-    have h := hK.dist_le_mul uw
-      (galerkinTameRetr_ball (I := I) (M := M) g₀ a hR S hκ0 hκ w) _ hzeroMem
-    rw [dist_eq_norm, Subtype.dist_eq, dist_eq_norm, sub_zero] at h
-    refine h.trans (mul_le_mul_of_nonneg_left ?_ K.coe_nonneg)
-    exact galerkinTameRetr_top (I := I) (M := M) g₀ a hR S hκ0 hκ w
-  have hNbd : ‖Nfun uw‖ ≤ ‖N0‖ + (K : ℝ) * (Real.sqrt κ * R) := by
-    have htri : ‖Nfun uw‖ ≤ ‖Nfun uw - N0‖ + ‖N0‖ := by
-      simpa using norm_add_le (Nfun uw - N0) N0
-    linarith
-  have hdecomp : galerkinTameField (I := I) (M := M) g₀ a hR Nfun S w =
-      Dg w + Rst (Nfun uw) := rfl
-  rw [hdecomp]
-  have h1 : ‖Dg w‖ ≤ ‖Dg‖ * ‖w‖ := Dg.le_opNorm _
-  have h2 : ‖Rst (Nfun uw)‖ ≤ ‖Rst‖ * ‖Nfun uw‖ := Rst.le_opNorm _
-  have h3 : ‖Rst‖ * ‖Nfun uw‖ ≤
-      ‖Rst‖ * (‖N0‖ + (K : ℝ) * (Real.sqrt κ * R)) :=
-    mul_le_mul_of_nonneg_left hNbd (norm_nonneg Rst)
-  have h4 := norm_add_le (Dg w) (Rst (Nfun uw))
-  have hcoe : ((‖Dg‖₊ : ℝ≥0) : ℝ) = ‖Dg‖ := coe_nnnorm Dg
-  rw [hcoe]
-  linarith
+  simpa [galerkinTameField, Nbar, Emb, Rst, Dg] using hBd w
 
 open scoped Classical in
 def galerkinTameForce (g₀ : SmoothRiemannianMetric I M) (a : ℕ) {R : ℝ} (hR : 0 ≤ R)

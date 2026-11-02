@@ -3,6 +3,8 @@ import DifferentialGeometry.Geometry.Metric.SolutionBasic
 import DifferentialGeometry.Geometry.Neck.FiniteHornGeometry
 import DifferentialGeometry.Geometry.Neck.PinchingDatum
 import DifferentialGeometry.Topology.ThreeManifold.EventData
+import DifferentialGeometry.Geometry.Curvature.DimensionThree.CurvatureOperator.LeastEigenvalue
+import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.CanonicalNeighborhood.PinchingDatum
 
 set_option autoImplicit false
 
@@ -23,35 +25,19 @@ private theorem curvatureOperatorLowerBoundAt_mono_three {M : Type u} [Topologic
     (A : algebraicCurvatureTensorSubmodule (I := I3) (M := M) x) {K K' : ℝ}
     (h : curvatureOperatorLowerBoundAt (I := I3) g x A K) (hK : K ≤ K') :
     curvatureOperatorLowerBoundAt (I := I3) g x A K' := by
-  intro n c v w
   have hdim : Module.finrank ℝ ThreeSpace = 3 := by simp [ThreeSpace]
   obtain ⟨basis, horth⟩ := exists_orthonormalBasisAt (I := I3) g x hdim
-  have h1 := h n c v w
-  have h2 := DimensionThree.algebraicCurvatureIdentityQuadraticEval_nonneg (I := I3) g x c v w
-    basis horth
-  have h3 := mul_le_mul_of_nonneg_right hK h2
-  linarith
+  exact (DimensionThree.curvatureOperatorLowerBoundAt_iff_neg_sectionalMin_le
+      (I := I3) g basis horth).mpr
+    (((DimensionThree.curvatureOperatorLowerBoundAt_iff_neg_sectionalMin_le
+      (I := I3) g basis horth).mp h).trans hK)
 
 private theorem rescalePinchingFunction_antitone_scale {Phi : ℝ → ℝ}
     (hPhi : Perelman.AdmissiblePinchingFunction Phi) {A₀ A : ℝ} (hA₀ : 0 < A₀)
     (hA : A₀ ≤ A) (v : ℝ) :
     Perelman.rescalePinchingFunction A Phi v ≤ Perelman.rescalePinchingFunction A₀ Phi v := by
-  have hApos : 0 < A := hA₀.trans_le hA
-  unfold Perelman.rescalePinchingFunction
-  rcases le_or_gt v 0 with hv | hv
-  · have h1 : Phi (A * v) ≤ Phi (A₀ * v) := hPhi.mono (by nlinarith)
-    have h2 : A⁻¹ ≤ A₀⁻¹ := inv_anti₀ hA₀ hA
-    have h3 := hPhi.pos (A * v)
-    calc A⁻¹ * Phi (A * v) ≤ A₀⁻¹ * Phi (A * v) := mul_le_mul_of_nonneg_right h2 h3.le
-      _ ≤ A₀⁻¹ * Phi (A₀ * v) := mul_le_mul_of_nonneg_left h1 (inv_nonneg.mpr hA₀.le)
-  · have hq := hPhi.quotientAntitoneOn (show A₀ * v ∈ Ioi 0 from mul_pos hA₀ hv)
-      (show A * v ∈ Ioi 0 from mul_pos hApos hv) (mul_le_mul_of_nonneg_right hA hv.le)
-    have e1 : A⁻¹ * Phi (A * v) = v * (Phi (A * v) / (A * v)) := by
-      field_simp
-    have e2 : A₀⁻¹ * Phi (A₀ * v) = v * (Phi (A₀ * v) / (A₀ * v)) := by
-      field_simp
-    rw [e1, e2]
-    exact mul_le_mul_of_nonneg_left hq hv.le
+  exact DifferentialGeometry.PDE.RicciFlow.Perelman.rescalePinchingFunction_antitone
+    hPhi hA₀ hA v
 
 theorem exists_uniform_canonical_threshold_of_parabolically_noncollapsed
     {eps : ℝ} (heps : 0 < eps) (hsmall : eps < 1 / 11) :

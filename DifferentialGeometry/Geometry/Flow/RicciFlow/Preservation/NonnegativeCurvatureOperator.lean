@@ -2,6 +2,7 @@ import DifferentialGeometry.Geometry.Curvature.Algebraic.TensorMetric
 import DifferentialGeometry.Geometry.Curvature.DimensionThree.CurvatureOperator.ReactionPreservation
 import DifferentialGeometry.Geometry.Flow.RicciFlow.Preservation.RicciPinching
 import DifferentialGeometry.Geometry.Metric.SolutionBasic
+import DifferentialGeometry.Analysis.InnerProductSpace.PositiveSemidefinite
 
 set_option autoImplicit false
 
@@ -760,9 +761,12 @@ private theorem ricci_upper_bound_reaction_null_symm
     have hblock : ShiftBlockAt (I := I) (M := M) (G t) A x nb.basis a b c :=
       shiftBlockOfNull (I := I) (M := M) nb.orthonormal hsym hbilin hpsd hv hscale hr
     have hdet : 0 ≤ a * b - c ^ 2 := by
-      exact twoBlockDet_nonneg (I := I) (M := M) hsym hbilin hpsd
-        (nb.basis 1) (nb.basis 2) a b c (by dsimp [a]) (by dsimp [b])
-        (by dsimp [c])
+      let B : LinearMap.BilinForm ℝ (TangentSpace I x) :=
+        LinearMap.mk₂ ℝ (A x) hbilin.add_left hbilin.smul_left hbilin.add_right hbilin.smul_right
+      have h := DifferentialGeometry.Analysis.InnerProductSpace.twoByTwo_det_nonneg_of_posSemidef
+        (A := B) (fun v w => by simpa [B] using hsym v w)
+        (fun v => by simpa [B] using hpsd v) (nb.basis 1) (nb.basis 2)
+      simpa [B, a, b, c] using h
     have heval :
         (ricciUpperBoundReact t (G t) A) x v v = r ^ 2 * (2 * (a * b - c ^ 2)) := by
       rw [hscale]

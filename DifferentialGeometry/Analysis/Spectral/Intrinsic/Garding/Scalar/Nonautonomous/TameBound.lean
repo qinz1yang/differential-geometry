@@ -216,15 +216,18 @@ theorem cc_top_pair
         (I := I) (M := M) q) := by
     simpa only [SmoothCcTensor.toFun_apply] using
       (SmoothCcTensor.integrable_inner_cross (I := I) (M := M) A A)
-  have hneg := neg_gInvDiffSlot_le (I := I) (M := M)
-    q h k htie hδ_lt hδ_nn hδ (0 + n) (fun x => A.toSection x) hWS_int hWW_int
+  have hneg := negSlotAtL2_le (I := I) (M := M)
+    q h k htie hδ_lt hδ_nn hδ (0 + n + 1) ⟨0, by omega⟩
+      (fun x => A.toSection x) hWS_int hWW_int
   have hAfun :
       (fun x => TensorRSSpace.toModel (A.toSection x)) = A.toFun := rfl
   have hnegfun :
       (fun x => -TensorRSSpace.toModel
-        (gInvDiffSlotApplied (I := I) q h (0 + n) x (A.toSection x))) = -B.toFun := by
+        (gInvDiffSlotAt (I := I) q h (0 + n + 1) ⟨0, by omega⟩ x
+          (A.toSection x))) = -B.toFun := by
     funext x
     rw [Pi.neg_apply, hBfun]
+    rfl
   rw [hAfun, hnegfun] at hneg
   have hminus :
       tensorL2Inner (I := I) (M := M) q 0 (0 + n + 1) A.toFun (-B.toFun) =
@@ -557,15 +560,18 @@ theorem cc_principal_pair
         (I := I) (M := M) q) := by
     simpa only [SmoothCcTensor.toFun_apply] using
       (SmoothCcTensor.integrable_inner_cross (I := I) (M := M) A A)
-  have hneg := neg_gInvDiffSlot_le (I := I) (M := M)
-    q h k htie hδ_lt hδ_nn hδ 0 (fun x => A.toSection x) hWS_int hWW_int
+  have hneg := negSlotAtL2_le (I := I) (M := M)
+    q h k htie hδ_lt hδ_nn hδ 1 ⟨0, by omega⟩
+      (fun x => A.toSection x) hWS_int hWW_int
   have hAfun :
       (fun x => TensorRSSpace.toModel (A.toSection x)) = A.toFun := rfl
   have hnegfun :
       (fun x => -TensorRSSpace.toModel
-        (gInvDiffSlotApplied (I := I) q h 0 x (A.toSection x))) = -B.toFun := by
+        (gInvDiffSlotAt (I := I) q h 1 ⟨0, by omega⟩ x
+          (A.toSection x))) = -B.toFun := by
     funext x
     rw [Pi.neg_apply, hBfun]
+    rfl
   rw [hAfun, hnegfun] at hneg
   have hminus :
       tensorL2Inner (I := I) (M := M) q 0 1 A.toFun (-B.toFun) =

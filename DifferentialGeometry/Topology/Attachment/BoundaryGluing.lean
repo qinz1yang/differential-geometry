@@ -171,21 +171,21 @@ theorem isClosed_block (G : BoundaryGluing X ι) (i : ι) : IsClosed (G.block i)
   (G.isClosed_left i).union (G.isClosed_right i)
 
 open Classical in
-def flip (G : BoundaryGluing X ι) (i : ι) : X → X := fun x =>
+protected def flip (G : BoundaryGluing X ι) (i : ι) : X → X := fun x =>
   if hx : x ∈ G.left i then G.attaching i ⟨x, hx⟩
   else if hx : x ∈ G.right i then (G.attaching i).symm ⟨x, hx⟩ else x
 
 theorem flip_of_mem_left (G : BoundaryGluing X ι) {i : ι} {x : X} (hx : x ∈ G.left i) :
     G.flip i x = G.attaching i ⟨x, hx⟩ := by
-  rw [flip, dite_eq_left hx]
+  rw [BoundaryGluing.flip, dite_eq_left hx]
 
 theorem flip_of_mem_right (G : BoundaryGluing X ι) {i : ι} {x : X} (hx : x ∈ G.right i) :
     G.flip i x = (G.attaching i).symm ⟨x, hx⟩ := by
-  rw [flip, dite_eq_right (fun h => (G.disjoint_left_right i).le_bot ⟨h, hx⟩), dite_eq_left hx]
+  rw [BoundaryGluing.flip, dite_eq_right (fun h => (G.disjoint_left_right i).le_bot ⟨h, hx⟩), dite_eq_left hx]
 
 theorem flip_of_notMem (G : BoundaryGluing X ι) {i : ι} {x : X} (hx : x ∉ G.block i) :
     G.flip i x = x := by
-  rw [flip, dite_eq_right (fun h => hx (Or.inl h)), dite_eq_right (fun h => hx (Or.inr h))]
+  rw [BoundaryGluing.flip, dite_eq_right (fun h => hx (Or.inl h)), dite_eq_right (fun h => hx (Or.inr h))]
 
 theorem flip_mem_block (G : BoundaryGluing X ι) {i : ι} {x : X} (hx : x ∈ G.block i) :
     G.flip i x ∈ G.block i := by

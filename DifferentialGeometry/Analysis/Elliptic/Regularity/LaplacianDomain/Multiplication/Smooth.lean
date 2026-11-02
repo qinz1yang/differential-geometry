@@ -64,7 +64,7 @@ noncomputable def phiMulUH
     (g : SmoothRiemannianMetric I M) (α : M)
     {u_h : H1Compl g} (hu_h : u_h ∈ laplacianDomain (I := I) (M := M) g) :
     H1Compl (I := I) (M := M) g :=
-  resolvent (I := I) (M := M) g
+  Laplacian.resolvent (I := I) (M := M) g
     (leibnizCompensatedSource (I := I) (M := M) g α u_h hu_h)
 
 omit [NeZero (Module.finrank ℝ E)] in

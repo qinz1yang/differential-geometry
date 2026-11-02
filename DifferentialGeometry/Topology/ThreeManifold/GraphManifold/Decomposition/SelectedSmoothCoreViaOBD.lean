@@ -86,7 +86,7 @@ theorem modelVia_isRight_iff_isClosed {Q : SelectedSmoothCore74.{u, v} A} (ι : 
     (hι : ContMDiff (𝓡 3) W.model ∞ ι) (hιb : ∀ x, Bijective (mfderiv (𝓡 3) W.model ι x))
     (hιi : Injective ι) (Ψ : W.Carrier ≃ₘ⟮W.model, W.model⟯ W.Carrier) :
     (Q.modelVia ι hι hιb hιi Ψ).isRight = true ↔ Q.IsClosed := by
-  cases Q <;> simp [modelVia, IsClosed]
+  cases Q <;> simp [modelVia, SelectedSmoothCore74.IsClosed]
 
 theorem range_pieceVia (Q : SelectedSmoothCore74.{u, v} A) (ι : X → W.Carrier)
     (hι : ContMDiff (𝓡 3) W.model ∞ ι) (hιb : ∀ x, Bijective (mfderiv (𝓡 3) W.model ι x))

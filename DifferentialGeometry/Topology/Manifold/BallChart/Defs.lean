@@ -59,7 +59,7 @@ theorem continuous_boundaryMap : Continuous c.boundaryMap := by
   exact c.chart.contMDiffOn_toFun.continuousOn.comp_continuous
     continuous_subtype_val (fun x => c.sphere_subset_source x.2)
 
-theorem continuous_inclusion : Continuous (Subtype.val : c.Punctured → M) :=
+protected theorem continuous_inclusion : Continuous (Subtype.val : c.Punctured → M) :=
   continuous_subtype_val
 
 theorem inclusion_injective : Function.Injective (Subtype.val : c.Punctured → M) :=

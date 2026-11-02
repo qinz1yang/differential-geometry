@@ -5,6 +5,7 @@ import DifferentialGeometry.Topology.Engulfing.Newman.Membrane.NewmanMembranePre
 import DifferentialGeometry.Topology.Engulfing.Simplex.Columns.ColumnPreimage
 import DifferentialGeometry.Topology.Order.SemicontinuousInsertion.WeakInsertion
 import DifferentialGeometry.Topology.SimplicialComplex.Refinement.RefinementSupport
+import DifferentialGeometry.Topology.Engulfing.Expansion
 
 namespace DifferentialGeometry.Topology.Engulfing
 

@@ -5,6 +5,8 @@ import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.SlabPointPi
 import DifferentialGeometry.Geometry.Neck.PinchingDatum
 import DifferentialGeometry.Topology.ThreeManifold.EventData
 import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.HistoryParabolicSeedRicciPort
+import DifferentialGeometry.Geometry.Curvature.Bounds.RiemannTensorOperator
+import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.CanonicalNeighborhood.ScalarComparison
 
 set_option autoImplicit false
 
@@ -70,15 +72,24 @@ theorem ricciTensor_le_of_sqrt_rmNormSq_le {P : OrientedThreeStage.{u}} (g : P.M
     (x : P.Carrier) {K : ℝ} (hK : Real.sqrt (normSq0S g x 4 (metricRm04At g x)) ≤ K)
     (w : TangentSpace ThreeModel x) :
     ricciTensor g x w w ≤ 3 * K * g.inner x w w := by
-  have h := abs_ricciTensor_le_finrank_mul_sqrt_normSq0S_mul_inner g x w
-  have hdim : Module.finrank ℝ ThreeSpace = 3 := by simp
-  rw [hdim] at h
+  have h := DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood.abs_ricciTensor_le_of_riemannOp_le (I := ThreeModel) g
+    (z := x) (Kr := Real.sqrt (normSq0S g x 4 (metricRm04At g x)))
+    (fun a b c => sqrt_inner_riemannOp_le g x a b c) w w
+  have hdim : (Module.finrank ℝ ThreeSpace : ℝ) = 3 := by simp
+  have hsq : Real.sqrt (g.inner x w w) * Real.sqrt (g.inner x w w) = g.inner x w w := by
+    rw [← pow_two, Real.sq_sqrt (metric_inner_self_nonneg g x w)]
   have hg : 0 ≤ g.inner x w w := metric_inner_self_nonneg g x w
+  rw [hdim] at h
   calc ricciTensor g x w w ≤ |ricciTensor g x w w| := le_abs_self _
-    _ ≤ ((3 : ℕ) : ℝ) * Real.sqrt (normSq0S g x 4 (metricRm04At g x)) * g.inner x w w := h
+    _ ≤ 3 * Real.sqrt (normSq0S g x 4 (metricRm04At g x)) *
+          Real.sqrt (g.inner x w w) * Real.sqrt (g.inner x w w) := h
+    _ = 3 * Real.sqrt (normSq0S g x 4 (metricRm04At g x)) * g.inner x w w := by
+        ring_nf
+        conv_rhs => rw [← hsq]
+        ring
     _ ≤ 3 * K * g.inner x w w := by
-      push_cast
-      exact mul_le_mul_of_nonneg_right (mul_le_mul_of_nonneg_left hK (by norm_num)) hg
+        have hm := mul_le_mul_of_nonneg_right hK hg
+        nlinarith only [hm]
 
 theorem sqrt_rmNormSq_stage_le_of_pinched (H : ObservedHistory.{u}) {phi : ℝ → ℝ} {a : ℝ}
     (hphi : Perelman.AdmissiblePinchingFunction phi)

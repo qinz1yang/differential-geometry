@@ -7,6 +7,7 @@ import DifferentialGeometry.Topology.Connected.CompactRegion
 import DifferentialGeometry.Topology.PiecewiseLinear.BallRegularClosed
 import DifferentialGeometry.Topology.PiecewiseLinear.BallUnionFrontier
 import DifferentialGeometry.Topology.PiecewiseLinear.BicollarEmbedding
+import DifferentialGeometry.Topology.PiecewiseLinear.BallSeparation
 
 open Set Topology
 
@@ -51,136 +52,15 @@ theorem mem_interior_union_of_inter_frontier_eq {P Y O : Set E3} (hP : IsPLBall 
     (hint : Disjoint (interior P) (interior Y)) {y : E3} (hyO : y ∈ O)
     (hy : y ∈ frontier P) : y ∈ interior (P ∪ Y) := by
   have hdim : Module.finrank ℝ E3 = 2 + 1 := by simp
-  have hPc : IsClosed P := hP.isPolyhedron.isClosed
-  have hYc : IsClosed Y := hY.isPolyhedron.isClosed
-  have hyY : y ∈ frontier Y := (hPY.subset ⟨hyO, hy⟩).2
-  set S := frontier P with hSdef
-  have hSP : S ⊆ P := hPc.frontier_subset
-  have : LocallyConnectedSpace S := hP.isPLSphere_frontier.isPolyhedron.locallyConnectedSpace
-  obtain ⟨Φ, hΦ, hΦ0⟩ :=
-    (isBicollared_iff_exists_isOpenEmbedding S).mp hP.isBicollared_frontier
-  set y' : S := ⟨y, hy⟩ with hy'def
-  have hmem : Φ ⁻¹' O ∈ 𝓝 (y', (0 : ℝ)) := by
-    apply hΦ.continuous.continuousAt.preimage_mem_nhds
-    rw [hΦ0 y']
-    exact hO.mem_nhds hyO
-  rw [nhds_prod_eq] at hmem
-  obtain ⟨u, hu, v, hv, huv⟩ := Filter.mem_prod_iff.mp hmem
-  obtain ⟨δ, hδ, hδv⟩ := Metric.mem_nhds_iff.mp hv
-  obtain ⟨N, ⟨hNo, hyN, hNc⟩, hNu⟩ :=
-    (LocallyConnectedSpace.open_connected_basis y').mem_iff.mp hu
-  have hoff : ∀ (n : S) (t : ℝ), Φ (n, t) ∈ S → t = 0 := by
-    intro n t h
-    have h2 : Φ (n, t) = Φ (⟨Φ (n, t), h⟩, 0) := (hΦ0 ⟨Φ (n, t), h⟩).symm
-    exact congrArg Prod.snd (hΦ.injective h2)
-  have hbox : ∀ n ∈ N, ∀ t : ℝ, t ∈ Ioo (-δ) δ → Φ (n, t) ∈ O := by
-    intro n hn t ht
-    refine huv ⟨hNu hn, hδv ?_⟩
-    rw [Metric.mem_ball, Real.dist_eq, sub_zero, abs_lt]
-    exact ht
-  set Ap := Φ '' (N ×ˢ Ioo 0 δ) with hApdef
-  set Am := Φ '' (N ×ˢ Ioo (-δ) 0) with hAmdef
-  set Nb := Φ '' (N ×ˢ Ioo (-δ) δ) with hNbdef
-  have hNb : IsOpen Nb := hΦ.isOpenMap _ (hNo.prod isOpen_Ioo)
-  have hyNb : y ∈ Nb := ⟨(y', 0), ⟨hyN, neg_lt_zero.mpr hδ, hδ⟩, hΦ0 y'⟩
-  have hNbO : Nb ⊆ O := by
-    rintro _ ⟨⟨n, t⟩, ⟨hn, ht⟩, rfl⟩
-    exact hbox n hn t ht
-  have hsplit : Nb ⊆ Ap ∪ Am ∪ S := by
-    rintro _ ⟨⟨n, t⟩, ⟨hn, ht⟩, rfl⟩
-    rcases lt_trichotomy t 0 with h | rfl | h
-    · exact Or.inl (Or.inr ⟨(n, t), ⟨hn, ht.1, h⟩, rfl⟩)
-    · refine Or.inr ?_
-      rw [hΦ0 n]
-      exact n.2
-    · exact Or.inl (Or.inl ⟨(n, t), ⟨hn, h, ht.2⟩, rfl⟩)
-  have hApc : IsPreconnected Ap :=
-    (hNc.isPreconnected.prod isPreconnected_Ioo).image _ hΦ.continuous.continuousOn
-  have hAmc : IsPreconnected Am :=
-    (hNc.isPreconnected.prod isPreconnected_Ioo).image _ hΦ.continuous.continuousOn
-  have hApne : Ap.Nonempty :=
-    ⟨Φ (y', δ / 2), (y', δ / 2), ⟨hyN, by linarith, by linarith⟩, rfl⟩
-  have hAmne : Am.Nonempty :=
-    ⟨Φ (y', -(δ / 2)), (y', -(δ / 2)), ⟨hyN, by linarith, by linarith⟩, rfl⟩
-  have hApS : ∀ X : Set E3, O ∩ frontier X = O ∩ S → Disjoint Ap (frontier X) := by
-    intro X hX
-    refine Set.disjoint_left.mpr ?_
-    rintro _ ⟨⟨n, t⟩, ⟨hn, ht⟩, rfl⟩ hfr
-    have hO' : Φ (n, t) ∈ O := hbox n hn t ⟨by linarith [ht.1], ht.2⟩
-    exact (ne_of_gt ht.1) (hoff n t (hX.subset ⟨hO', hfr⟩).2)
-  have hAmS : ∀ X : Set E3, O ∩ frontier X = O ∩ S → Disjoint Am (frontier X) := by
-    intro X hX
-    refine Set.disjoint_left.mpr ?_
-    rintro _ ⟨⟨n, t⟩, ⟨hn, ht⟩, rfl⟩ hfr
-    have hO' : Φ (n, t) ∈ O := hbox n hn t ⟨ht.1, by linarith [ht.2]⟩
-    exact (ne_of_lt ht.2) (hoff n t (hX.subset ⟨hO', hfr⟩).2)
-  have hexcl : ∀ X : Set E3, IsClosed X → closure (interior X) = X → y ∈ frontier X →
-      Nb ⊆ Ap ∪ Am ∪ frontier X →
-      ¬(Ap ⊆ interior X ∧ Am ⊆ interior X) ∧ ¬(Ap ⊆ Xᶜ ∧ Am ⊆ Xᶜ) := by
-    intro X hX hXreg hyX hNbX
-    constructor
-    · rintro ⟨h1, h2⟩
-      have hsub : Nb ⊆ X := by
-        intro z hz
-        rcases hNbX hz with (h | h) | h
-        · exact interior_subset (h1 h)
-        · exact interior_subset (h2 h)
-        · exact hX.frontier_subset h
-      exact hyX.2 (mem_interior.mpr ⟨Nb, hsub, hNb, hyNb⟩)
-    · rintro ⟨h1, h2⟩
-      have hyc : y ∈ closure (interior X) := by
-        rw [hXreg]
-        exact hX.frontier_subset hyX
-      obtain ⟨z, hzNb, hzi⟩ := mem_closure_iff.mp hyc Nb hNb hyNb
-      rcases hNbX hzNb with (h | h) | h
-      · exact h1 h (interior_subset hzi)
-      · exact h2 h (interior_subset hzi)
-      · exact h.2 hzi
-  have hNbP : Nb ⊆ Ap ∪ Am ∪ frontier P := hsplit
-  have hNbY : Nb ⊆ Ap ∪ Am ∪ frontier Y := by
-    intro z hz
-    rcases hsplit hz with h | h
-    · exact Or.inl h
-    · exact Or.inr (hPY.subset ⟨hNbO hz, h⟩).2
-  obtain ⟨hPi, hPo⟩ := hexcl P hPc (hP.closure_interior_of_finrank hdim) hy hNbP
-  obtain ⟨hYi, hYo⟩ := hexcl Y hYc (hY.closure_interior_of_finrank hdim) hyY hNbY
-  have hflip : ∀ A : Set E3, A.Nonempty → A ⊆ interior P → IsPreconnected A →
-      Disjoint A (frontier Y) → A ⊆ Yᶜ := by
-    intro A hAne hAP hAc hAY
-    rcases subset_interior_or_subset_compl_of_disjoint_frontier hYc hAc hAY with h | h
-    · obtain ⟨z, hz⟩ := hAne
-      exact (Set.disjoint_left.mp hint (hAP hz) (h hz)).elim
-    · exact h
-  have hNbPY : Nb ⊆ P ∪ Y := by
-    rcases subset_interior_or_subset_compl_of_disjoint_frontier hPc hApc (hApS P rfl) with
-      hApP | hApP <;>
-    rcases subset_interior_or_subset_compl_of_disjoint_frontier hPc hAmc (hAmS P rfl) with
-      hAmP | hAmP
-    · exact absurd ⟨hApP, hAmP⟩ hPi
-    · have hApY := hflip Ap hApne hApP hApc (hApS Y hPY.symm)
-      have hAmY : Am ⊆ interior Y := by
-        rcases subset_interior_or_subset_compl_of_disjoint_frontier hYc hAmc
-          (hAmS Y hPY.symm) with h | h
-        · exact h
-        · exact absurd ⟨hApY, h⟩ hYo
-      intro z hz
-      rcases hsplit hz with (h | h) | h
-      · exact Or.inl (interior_subset (hApP h))
-      · exact Or.inr (interior_subset (hAmY h))
-      · exact Or.inl (hSP h)
-    · have hAmY := hflip Am hAmne hAmP hAmc (hAmS Y hPY.symm)
-      have hApY : Ap ⊆ interior Y := by
-        rcases subset_interior_or_subset_compl_of_disjoint_frontier hYc hApc
-          (hApS Y hPY.symm) with h | h
-        · exact h
-        · exact absurd ⟨h, hAmY⟩ hYo
-      intro z hz
-      rcases hsplit hz with (h | h) | h
-      · exact Or.inr (interior_subset (hApY h))
-      · exact Or.inl (interior_subset (hAmP h))
-      · exact Or.inl (hSP h)
-    · exact absurd ⟨hApP, hAmP⟩ hPo
-  exact mem_interior.mpr ⟨Nb, hNbPY, hNb, hyNb⟩
+  have hPreg : P ⊆ closure (interior P) := by
+    rw [hP.closure_interior_of_finrank hdim]
+  have hYreg : Y ⊆ closure (interior Y) := by
+    rw [hY.closure_interior_of_finrank hdim]
+  let _ : LocallyConnectedSpace (frontier P) :=
+    IsPolyhedron.locallyConnectedSpace hP.isPLSphere_frontier.isPolyhedron
+  exact DifferentialGeometry.Topology.mem_interior_union_of_inter_frontier_eq
+    hP.isBicollared_frontier hP.isPolyhedron.isClosed hY.isPolyhedron.isClosed
+    hPreg hYreg hO hPY hint hyO hy
 
 theorem frontier_union_subset_of_theta {P D Ea Eb Ya J : Set E3} (hP : IsPLBall 3 P)
     (hYa : IsPLBall 3 Ya) (hE : Ea ∪ Eb = frontier P) (hEab : Ea ∩ Eb = J)
@@ -233,105 +113,10 @@ theorem union_eq_and_disjoint_or_of_theta {P D E₁ E₂ Y₁ Y₂ J : Set E3} (
     (hY₂f : frontier Y₂ = D ∪ E₂) (hE₁c : IsClosed E₁) (hE₂c : IsClosed E₂)
     (hDc : IsClosed D) (hE₁J : (E₁ \ J).Nonempty) :
     (P ∪ Y₁ = Y₂ ∧ Disjoint (interior P) Y₁) ∨ (P ∪ Y₂ = Y₁ ∧ Disjoint (interior P) Y₂) := by
-  have hdim : Module.finrank ℝ E3 = 2 + 1 := by simp
-  have hPc : IsClosed P := hP.isPolyhedron.isClosed
-  have hY₁c : IsClosed Y₁ := hY₁.isPolyhedron.isClosed
-  have hY₂c : IsClosed Y₂ := hY₂.isPolyhedron.isClosed
-  have hPreg : closure (interior P) = P := hP.closure_interior_of_finrank hdim
-  have hPi : IsConnected (interior P) := hP.isConnected_interior_of_finrank hdim
-  have hE₁P : E₁ ⊆ P := fun z hz => hPc.frontier_subset (hE ▸ Or.inl hz)
-  have hJD : J ⊆ D := fun z hz => (hDP ▸ hz : z ∈ D ∩ P).1
-  have hdz : ∀ Ei : Set E3, Ei ⊆ frontier P → Disjoint (interior P) (D ∪ Ei) := by
-    intro Ei hEi
-    refine Set.disjoint_left.mpr fun z hzi hz => ?_
-    rcases hz with hzD | hzE
-    · have hzJ : z ∈ J := hDP ▸ ⟨hzD, interior_subset hzi⟩
-      have hzfr : z ∈ frontier P := hE ▸ Or.inl (hE₁₂ ▸ hzJ : z ∈ E₁ ∩ E₂).1
-      exact hzfr.2 hzi
-    · exact (hEi hzE).2 hzi
-  have hcase : ∀ Yi : Set E3, IsClosed Yi → ∀ Ei : Set E3, Ei ⊆ frontier P →
-      frontier Yi = D ∪ Ei → interior P ⊆ Yi ∨ Disjoint (interior P) Yi := by
-    intro Yi hYi Ei hEi hYif
-    rcases subset_interior_or_subset_compl_of_disjoint_frontier hYi hPi.isPreconnected
-      (hYif ▸ hdz Ei hEi) with h | h
-    · exact Or.inl (h.trans interior_subset)
-    · exact Or.inr (Set.disjoint_left.mpr fun z hz hzY => h hz hzY)
-  have hfill : ∀ (Ea Eb Ya Yb : Set E3), IsPLBall 3 Ya → IsPLBall 3 Yb →
-      Ea ∪ Eb = frontier P → Ea ∩ Eb = J → frontier Ya = D ∪ Ea → frontier Yb = D ∪ Eb →
-      IsClosed Eb → Disjoint (interior P) Ya → P ∪ Ya ⊆ Yb ∧ (interior P ⊆ Yb → Yb ⊆ P ∪ Ya) := by
-    intro Ea Eb Ya Yb hYa hYb hEab hEabJ hYaf hYbf hEbc hPa
-    have hfr := frontier_union_subset_of_theta hP hYa hEab hEabJ hDP hYaf hEbc hDc hPa
-    have hYbc : IsClosed Yb := hYb.isPolyhedron.isClosed
-    refine ⟨hYb.subset_of_isCompact_frontier_subset
-      (hP.isPolyhedron.isCompact.union hYa.isPolyhedron.isCompact)
-      (hfr.trans (by rw [← hYbf]; exact hYbc.frontier_subset)), fun hPb => ?_⟩
-    refine hYb.subset_of_disjoint_interior_frontier (hPc.union hYa.isPolyhedron.isClosed)
-      (disjoint_interior_frontier.mono_right (hfr.trans hYbf.symm.subset)) ?_
-    obtain ⟨z, hz⟩ := hPi.nonempty
-    exact ⟨z, interior_maximal hPb isOpen_interior hz, Or.inl (interior_subset hz)⟩
-  have hE₁fr : E₁ ⊆ frontier P := hE ▸ subset_union_left
-  have hE₂fr : E₂ ⊆ frontier P := hE ▸ subset_union_right
-  rcases hcase Y₁ hY₁c E₁ hE₁fr hY₁f with h1 | h1 <;>
-  rcases hcase Y₂ hY₂c E₂ hE₂fr hY₂f with h2 | h2
-  · exfalso
-    have hPY₁ : P ⊆ Y₁ := hPreg ▸ closure_minimal h1 hY₁c
-    have hPY₂ : P ⊆ Y₂ := hPreg ▸ closure_minimal h2 hY₂c
-    have hin : ∀ (Ea Eb Ya : Set E3), frontier Ya = D ∪ Ea → P ⊆ Ya → Ea ∩ Eb = J →
-        Eb ⊆ frontier P → ∀ z ∈ Eb, z ∉ J → z ∈ interior Ya := by
-      intro Ea Eb Ya hYaf hPYa hEabJ hEb z hz hzJ
-      have hzP : z ∈ P := hPc.frontier_subset (hEb hz)
-      refine (mem_interior_iff_notMem_frontier (hPYa hzP)).mpr ?_
-      rw [hYaf]
-      rintro (hzD | hzE)
-      · exact hzJ (hDP ▸ ⟨hzD, hzP⟩)
-      · exact hzJ (hEabJ ▸ ⟨hzE, hz⟩)
-    have h21 := hin E₁ E₂ Y₁ hY₁f hPY₁ hE₁₂ hE₂fr
-    have h12 := hin E₂ E₁ Y₂ hY₂f hPY₂ (by rw [inter_comm]; exact hE₁₂) hE₁fr
-    have hfrD : frontier (Y₁ ∪ Y₂) ⊆ D := by
-      intro z hz
-      have hzU : z ∈ Y₁ ∪ Y₂ := (hY₁c.union hY₂c).frontier_subset hz
-      have hnot1 : z ∉ interior Y₁ := fun h => hz.2 (interior_mono subset_union_left h)
-      have hnot2 : z ∉ interior Y₂ := fun h => hz.2 (interior_mono subset_union_right h)
-      rcases hzU with hzY | hzY
-      · have hzf : z ∈ D ∪ E₁ := hY₁f ▸ ⟨subset_closure hzY, hnot1⟩
-        rcases hzf with hzD | hzE
-        · exact hzD
-        · by_cases hzJ : z ∈ J
-          · exact hJD hzJ
-          · exact absurd (h12 z hzE hzJ) hnot2
-      · have hzf : z ∈ D ∪ E₂ := hY₂f ▸ ⟨subset_closure hzY, hnot2⟩
-        rcases hzf with hzD | hzE
-        · exact hzD
-        · by_cases hzJ : z ∈ J
-          · exact hJD hzJ
-          · exact absurd (h21 z hzE hzJ) hnot1
-    have hcomp : IsCompact (Y₁ ∪ Y₂) :=
-      hY₁.isPolyhedron.isCompact.union hY₂.isPolyhedron.isCompact
-    have hDY₁ : D ⊆ Y₁ := fun w hw => hY₁c.frontier_subset (hY₁f ▸ Or.inl hw)
-    have hDY₂ : D ⊆ Y₂ := fun w hw => hY₂c.frontier_subset (hY₂f ▸ Or.inl hw)
-    have hs1 := hY₁.subset_of_isCompact_frontier_subset hcomp (hfrD.trans hDY₁)
-    have hs2 := hY₂.subset_of_isCompact_frontier_subset hcomp (hfrD.trans hDY₂)
-    have heq : Y₁ = Y₂ :=
-      subset_antisymm (subset_union_left.trans hs2) (subset_union_right.trans hs1)
-    obtain ⟨e, heE, heJ⟩ := hE₁J
-    have he : e ∈ D ∪ E₂ := by
-      rw [← hY₂f, ← heq, hY₁f]
-      exact Or.inr heE
-    rcases he with heD | heE2
-    · exact heJ (hDP ▸ ⟨heD, hE₁P heE⟩)
-    · exact heJ (hE₁₂ ▸ ⟨heE, heE2⟩)
-  · exact Or.inr ⟨subset_antisymm
-      (hfill E₂ E₁ Y₂ Y₁ hY₂ hY₁ (by rw [union_comm]; exact hE) (by rw [inter_comm]; exact hE₁₂)
-        hY₂f hY₁f hE₁c h2).1
-      ((hfill E₂ E₁ Y₂ Y₁ hY₂ hY₁ (by rw [union_comm]; exact hE)
-        (by rw [inter_comm]; exact hE₁₂) hY₂f hY₁f hE₁c h2).2 h1), h2⟩
-  · exact Or.inl ⟨subset_antisymm
-      (hfill E₁ E₂ Y₁ Y₂ hY₁ hY₂ hE hE₁₂ hY₁f hY₂f hE₂c h1).1
-      ((hfill E₁ E₂ Y₁ Y₂ hY₁ hY₂ hE hE₁₂ hY₁f hY₂f hE₂c h1).2 h2), h1⟩
-  · exfalso
-    obtain ⟨z, hz⟩ := hPi.nonempty
-    have hsub := (hfill E₁ E₂ Y₁ Y₂ hY₁ hY₂ hE hE₁₂ hY₁f hY₂f hE₂c h1).1
-    exact Set.disjoint_left.mp h2 hz (hsub (Or.inl (interior_subset hz)))
+  have hdim : Module.finrank ℝ E3 = 3 := by simp
+  exact isPLBall_union_eq_or_of_frontier_eq_union (E := E3) (n := 3)
+    (by norm_num) hdim hP hY₁ hY₂ hP.isBicollared_frontier hY₁.isBicollared_frontier
+    hY₂.isBicollared_frontier hE hE₁₂ hDP hY₁f hY₂f hE₁c hE₂c hDc hE₁J
 
 theorem bentSide_of_chart {P Y U : Set E3} {φ : E3 → ℝ × ℝ × ℝ} {r ε : ℝ} {p : E3}
     (hU : IsOpen U) (hpU : p ∈ U) (hr : 0 < r) (hφ : IsPLHomeomorphOn φ U (Metric.ball 0 r))

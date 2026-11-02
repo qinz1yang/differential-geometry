@@ -2,6 +2,9 @@ import DifferentialGeometry.Geometry.Flow.RicciFlow.Estimates.FiniteTime.Curvatu
 import DifferentialGeometry.Geometry.Flow.RicciFlow.Evolution.Curvature.Derivatives.Evolution.SolutionHeatEquation
 import DifferentialGeometry.Geometry.Flow.RicciFlow.Extension.Maximal.Time
 import DifferentialGeometry.Geometry.Metric.SolutionBasic
+import DifferentialGeometry.Geometry.Flow.RicciFlow.Evolution.Curvature.Derivatives.Evolution.HeatEquation
+import DifferentialGeometry.Geometry.Flow.RicciFlow.Evolution.Curvature.Derivatives.Evolution.TowerHeatBound
+import DifferentialGeometry.Geometry.Flow.RicciFlow.Evolution.Curvature.Derivatives.Regularity.NormJoint
 
 open DifferentialGeometry.Geometry.Curvature
 open DifferentialGeometry.Geometry.Operator
@@ -57,15 +60,6 @@ variable [FiniteDimensional Real E] [NeZero (Module.finrank Real E)] [CompleteSp
 variable [I.Boundaryless]
 variable [IsManifold I 1 M] [IsManifold I 2 M] [IsManifold I ∞ M]
 variable [SigmaCompactSpace M] [T2Space M] [BoundarylessManifold I M]
-
-omit [NeZero (Module.finrank Real E)] [I.Boundaryless] [SigmaCompactSpace M]
-  [BoundarylessManifold I M] in
-theorem nablaKNormLap_eq_laplacianAt
-    {D : RealTimeInterval} (S : SolutionOn (I := I) (M := M) D) (k : Nat)
-    (t : Real) (x : M) :
-    nablaKNormLap (I := I) S k t x =
-      laplacianAt (I := I) (flowG (I := I) S) t
-        (nablaKRm04NormSqIntrinsic (I := I) S k t) x := rfl
 
 omit [SigmaCompactSpace M] in
 theorem isHeatPotSubsolutionOn_nablaKRm04NormSqIntrinsic_of_solution
@@ -343,8 +337,11 @@ theorem exists_bound_nablaKRm04NormSqIntrinsic_zero_on_initial_Icc
   have hcont := (rm04NormSqIntrinsic_zero_continuousOn_carrier (I := I) hS).mono hsub
   have hcompact : IsCompact (Set.Icc alpha t0 ×ˢ (Set.univ : Set M)) :=
     isCompact_Icc.prod isCompact_univ
-  obtain ⟨B, hB⟩ := (hcompact.image_of_continuousOn hcont).bddAbove
-  exact ⟨B, fun t x h1 h2 => hB ⟨(t, x), ⟨⟨h1, h2⟩, trivial⟩, rfl⟩⟩
+  obtain ⟨B, hB⟩ := hcompact.exists_bound_of_continuousOn hcont
+  refine ⟨B, fun t x h1 h2 => ?_⟩
+  have h := hB (t, x) ⟨⟨h1, h2⟩, trivial⟩
+  rw [Real.norm_eq_abs] at h
+  exact (le_abs_self _).trans h
 
 theorem curvatureDoublingSpan_le_of_maximal_of_bddOn_initial
     {alpha omega : Real} {halphaomega : alpha < omega}

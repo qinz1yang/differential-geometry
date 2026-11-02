@@ -38,15 +38,22 @@ theorem sectionalBoundedBelowAt_of_curvature_bound
     {K : Real} (hK : 0 ≤ K) (y : M)
     (hcurv : nablaKRm04NormSqIntrinsic (I := I) S 0 0 y ≤ K ^ 2) :
     SectionalBoundedBelowAt (I := I) (S.base.metric 0) y (-K) := by
+  let _h3 : IsManifold I 3 M := inferInstance
   have hnorm : normSq0S (I := I) (S.base.metric 0) y 4
       (metricRm04At (I := I) (M := M) (S.base.metric 0) y) ≤ K ^ 2 := by
     have h : normSq0S (I := I) (S.base.metric 0) y 4 (S.base.rm04 0 y) ≤ K ^ 2 := by
       simpa only [nablaKRm04NormSqIntrinsic, nablaKRm04Field_zero,
         Nat.add_zero] using hcurv
     simpa only [SolutionFamily.rm04, metricRm04_apply] using h
-  have h := sectionalBoundedBelowAt_neg_sqrt_of_normSq0S_le
-    (I := I) (S.base.metric 0) y hnorm
-  rwa [Real.sqrt_sq hK] at h
+  have hroot : Real.sqrt (normSq0S (I := I) (S.base.metric 0) y 4
+      (metricRm04At (I := I) (M := M) (S.base.metric 0) y)) ≤ K := by
+    calc
+      Real.sqrt (normSq0S (I := I) (S.base.metric 0) y 4
+          (metricRm04At (I := I) (M := M) (S.base.metric 0) y)) ≤
+          Real.sqrt (K ^ 2) := Real.sqrt_le_sqrt hnorm
+      _ = K := Real.sqrt_sq hK
+  exact DifferentialGeometry.Geometry.Curvature.sectionalBoundedBelowAt_neg_of_sqrt_normSq0S_le
+    (I := I) (M := M) (S.base.metric 0) y hroot
 
 end Sectional
 

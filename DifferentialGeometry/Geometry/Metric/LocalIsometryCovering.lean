@@ -184,7 +184,7 @@ theorem IsPathLiftOn.contMDiffOn {f : N → M} (hf : IsLocalDiffeomorph J I ∞ 
     (heq.eq_of_nhdsWithin hs)
 
 omit [FiniteDimensional ℝ E] [IsManifold J ∞ N] [IsManifold I ∞ M] in
-theorem IsPathLiftOn.contMDiffOn_one {f : N → M} (hf : IsLocalDiffeomorph J I ∞ f)
+protected theorem IsPathLiftOn.contMDiffOn_one {f : N → M} (hf : IsLocalDiffeomorph J I ∞ f)
     {γ : ℝ → M} {z : N} {a t : ℝ} {η : ℝ → N}
     (hγ : ContMDiffOn 𝓘(ℝ, ℝ) I 1 γ (Icc a t)) (hη : IsPathLiftOn f γ z a t η) :
     ContMDiffOn 𝓘(ℝ, ℝ) J 1 η (Icc a t) := by

@@ -80,7 +80,7 @@ theorem exists_regular_substrip [T2Space M] (hf : MorseStrip I f a b)
       · exact Or.inr (hinj ⟨hxab', hc⟩ ⟨hq, hcq⟩ h2)
     · exact Or.inl (hinj ⟨hxab', hc⟩ ⟨hp, hcp⟩ h1.symm)
 
-theorem exists_swap [T2Space M] [SigmaCompactSpace M] (hf : MorseStrip I f a b)
+protected theorem exists_swap [T2Space M] [SigmaCompactSpace M] (hf : MorseStrip I f a b)
     (hinj : InjOn f {x | f x ∈ Ioo a b ∧ DifferentialGeometry.Topology.Morse.IsCriticalPointAt I f x}) {p q : M}
     (hp : f p ∈ Ioo a b) (hq : f q ∈ Ioo a b) (hcp : DifferentialGeometry.Topology.Morse.IsCriticalPointAt I f p)
     (hcq : DifferentialGeometry.Topology.Morse.IsCriticalPointAt I f q) (hlt : f p < f q)
@@ -400,7 +400,7 @@ theorem exists_selfIndexing_of_injOn [T2Space M] [SigmaCompactSpace M] (N : ℕ)
     · have hne : (invSet I f a b).Nonempty := nonempty_iff_ne_empty.2 h0
       obtain ⟨p, q, hp, hq, hcp, hcq, hlt, hidx, hadj⟩ := exists_adjacent_inversion hf hne
       obtain ⟨g, hmod, hg, hcritIff, hidxEq, hgp, hgq, -, hother, hsep, hinjg⟩ :=
-        exists_swap hf hinj hp hq hcp hcq hlt hadj hidx
+        Swap.exists_swap hf hinj hp hq hcp hcq hlt hadj hidx
       have hss := invSet_ssubset_of_swap hinj hp hq hcp hcq hlt hadj hidx hmod hcritIff hidxEq hgp
         hgq hother hsep
       have hlt' : (invSet I g a b).ncard < N := by

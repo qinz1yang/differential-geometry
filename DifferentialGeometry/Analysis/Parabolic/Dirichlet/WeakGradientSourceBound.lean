@@ -294,8 +294,8 @@ private theorem gradient_source_formula_rearrange
   simp only [Finset.sum_add_distrib]
   ring
 
-open Bundle Manifold Set
-open scoped ContDiff Manifold NNReal _root_.Topology
+open Bundle _root_.Manifold Set
+open scoped ContDiff _root_.Manifold NNReal _root_.Topology
 open DifferentialGeometry.Analysis.Laplacian.WithBoundary.Dirichlet
 open DifferentialGeometry.Analysis.Laplacian
 open DifferentialGeometry.Analysis.Parabolic.TimeSobolev

@@ -3,6 +3,8 @@ import Mathlib.MeasureTheory.Function.LpSeminorm.LpNorm
 import DifferentialGeometry.Analysis.Integration.L2.Tensor.FiberNormBounds
 import DifferentialGeometry.Analysis.Spectral.Tensor.CovGrad.OperatorField.Bounds.FiberNormJets
 import DifferentialGeometry.Analysis.Sobolev.TensorHilbert.MetricPerturbation.InverseMetricSlotCoefficient
+import DifferentialGeometry.Analysis.Integration.L2.Tensor.FiberNormProduct
+import DifferentialGeometry.Analysis.Integration.L2.Pairing.PointwiseDomination
 
 open DifferentialGeometry.TensorMetric (riemannianFiberNormSq
   riemannianFiberNormSq_eq_tensorInnerPointwise
@@ -30,61 +32,6 @@ private local instance : CompleteSpace E := FiniteDimensional.complete ℝ E
 private local instance : MeasurableSpace M := borel M
 private local instance : BorelSpace M := ⟨rfl⟩
 
-noncomputable def fiberLpFun
-    (g : SmoothRiemannianMetric I M) (r s : ℕ)
-    (S : SmoothCcTensor g r s) : M → ℝ := fun x =>
-  Real.sqrt
-    (riemannianFiberNormSq (I := I) (M := M) g r s x (S.toSection x))
-
-omit [NeZero (Module.finrank ℝ E)] [CompactSpace M] [I.Boundaryless] [BoundarylessManifold I M]
-  [T2Space M] [SigmaCompactSpace M] in
-private theorem fiberLpFun_continuous
-    (g : SmoothRiemannianMetric I M) (r s : ℕ)
-    (S : SmoothCcTensor g r s) : Continuous (fiberLpFun g r s S) := by
-  apply Real.continuous_sqrt.comp
-  have h := SmoothCcTensor.continuous_inner_self (I := I) (M := M) S
-  refine h.congr (fun x => ?_)
-  rw [riemannianFiberNormSq_eq_tensorInnerPointwise
-    (I := I) (M := M) g r s x (S.toSection x),
-    ← SmoothCcTensor.toFun_apply (I := I) (M := M) S x]
-
-omit [NeZero (Module.finrank ℝ E)] [CompactSpace M] [I.Boundaryless] [BoundarylessManifold I M]
-  [T2Space M] [SigmaCompactSpace M] in
-private theorem fiberLpFun_nonneg
-    (g : SmoothRiemannianMetric I M) (r s : ℕ)
-    (S : SmoothCcTensor g r s) (x : M) : 0 ≤ fiberLpFun g r s S x :=
-  Real.sqrt_nonneg _
-
-omit [NeZero (Module.finrank ℝ E)] [CompactSpace M] [I.Boundaryless]
-  [BoundarylessManifold I M] in
-private theorem fiber_lp2_eq_l2
-    (g : SmoothRiemannianMetric I M) (r s : ℕ)
-    (S : SmoothCcTensor g r s) :
-    lpNorm (fiberLpFun g r s S) 2
-        (riemannianVolumeMeasure (I := I) (M := M) g) = ‖S‖ := by
-  let μ := riemannianVolumeMeasure (I := I) (M := M) g
-  have hcont := fiberLpFun_continuous (I := I) (M := M) g r s S
-  have hmeas : AEStronglyMeasurable (fiberLpFun g r s S) μ :=
-    hcont.aestronglyMeasurable
-  rw [lpNorm_eq_integral_norm_rpow_toReal (by norm_num) (by norm_num) hmeas]
-  have hpoint : ∀ x : M,
-      ‖fiberLpFun g r s S x‖ ^ ((2 : ENNReal).toReal) =
-        riemannianFiberNormSq (I := I) (M := M) g r s x
-          (S.toSection x) := by
-    intro x
-    rw [show ((2 : ENNReal).toReal) = (2 : ℝ) by norm_num,
-      Real.norm_eq_abs, abs_of_nonneg (fiberLpFun_nonneg g r s S x),
-      Real.rpow_two]
-    exact Real.sq_sqrt
-      (riemannianFiberNormSq_nonneg (I := I) (M := M) g r s x _)
-  simp_rw [hpoint]
-  rw [show ((2 : ENNReal).toReal)⁻¹ = (1 / 2 : ℝ) by norm_num,
-    ← Real.sqrt_eq_rpow]
-  rw [← Sobolev.tensorL2Norm_sq_toFun_eq_integral_riemannianFiberNormSq_rs
-    (I := I) (M := M) g r s S,
-    Real.sqrt_sq (tensorL2Norm_nonneg (I := I) (M := M) g r s S.toFun),
-    ← SmoothCcTensor.norm_def (I := I) (M := M) S]
-
 omit [NeZero (Module.finrank ℝ E)] [I.Boundaryless]
   [BoundarylessManifold I M] in
 theorem fiber_mul3_l632
@@ -100,87 +47,13 @@ theorem fiber_mul3_l632
           (riemannianVolumeMeasure (I := I) (M := M) g) *
         lpNorm (fiberLpFun g r3 s3 B) 3
           (riemannianVolumeMeasure (I := I) (M := M) g) * ‖C‖ := by
-  let μ := riemannianVolumeMeasure (I := I) (M := M) g
-  let : IsFiniteMeasure μ := by
-    dsimp [μ]
-    exact riemannianVolumeMeasure_isFiniteMeasure_of_compactSpace
-      (I := I) (M := M) g
-  let f6 : M → ℝ := fiberLpFun g r6 s6 A
-  let f3 : M → ℝ := fiberLpFun g r3 s3 B
-  let f2 : M → ℝ := fiberLpFun g r2 s2 C
-  have hf6c : Continuous f6 :=
-    fiberLpFun_continuous (I := I) (M := M) g r6 s6 A
-  have hf3c : Continuous f3 :=
-    fiberLpFun_continuous (I := I) (M := M) g r3 s3 B
-  have hf2c : Continuous f2 :=
-    fiberLpFun_continuous (I := I) (M := M) g r2 s2 C
-  have hf6mem : MemLp f6 6 μ :=
-    hf6c.memLp_of_hasCompactSupport (HasCompactSupport.of_compactSpace _)
-  have hf3mem : MemLp f3 3 μ :=
-    hf3c.memLp_of_hasCompactSupport (HasCompactSupport.of_compactSpace _)
-  have hf2mem : MemLp f2 2 μ :=
-    hf2c.memLp_of_hasCompactSupport (HasCompactSupport.of_compactSpace _)
-  have hfc : Continuous (fun x => f6 x * f3 x * f2 x) :=
-    (hf6c.mul hf3c).mul hf2c
-  have : ENNReal.HolderTriple (6 : ENNReal) 3 2 := by
-    exact ENNReal.HolderTriple.of_toReal (by
-      rw [Real.holderTriple_iff]
-      norm_num)
-  have : ENNReal.HolderTriple (2 : ENNReal) 2 1 := by
-    exact ENNReal.HolderTriple.of_toReal (by
-      rw [Real.holderTriple_iff]
-      norm_num)
-  have h63 :
-      eLpNorm (fun x => f6 x * f3 x) 2 μ ≤
-        eLpNorm f6 6 μ * eLpNorm f3 3 μ := by
-    simpa using
-      (eLpNorm_le_eLpNorm_mul_eLpNorm_of_norm
-        (p := (6 : ENNReal)) (q := 3) (r := 2) (μ := μ)
-        (fun a b : ℝ => a * b) 1 (by fun_prop)
-        hf6c.aestronglyMeasurable hf3c.aestronglyMeasurable
-        (Filter.Eventually.of_forall (fun _ => by
-          rw [Real.norm_eq_abs, abs_mul]
-          norm_num)))
-  have h221 :
-      eLpNorm (fun x => (f6 x * f3 x) * f2 x) 1 μ ≤
-        eLpNorm (fun x => f6 x * f3 x) 2 μ * eLpNorm f2 2 μ := by
-    have h :=
-      eLpNorm_le_eLpNorm_mul_eLpNorm_of_norm
-        (p := (2 : ENNReal)) (q := 2) (r := 1) (μ := μ)
-        (fun a b : ℝ => a * b) 1 (by fun_prop)
-        (hf6c.mul hf3c).aestronglyMeasurable hf2c.aestronglyMeasurable
-        (Filter.Eventually.of_forall (fun _ => by
-          rw [Real.norm_eq_abs, abs_mul]
-          norm_num))
-    have hmul : f6 * f3 = fun x => f6 x * f3 x := by
-      funext x
-      rfl
-    rw [hmul] at h
-    simpa only [ENNReal.coe_one, one_mul] using h
-  have hENN :
-      eLpNorm (fun x => f6 x * f3 x * f2 x) 1 μ ≤
-        (eLpNorm f6 6 μ * eLpNorm f3 3 μ) * eLpNorm f2 2 μ :=
-    h221.trans (mul_le_mul_left h63 _)
-  have hfinite :
-      (eLpNorm f6 6 μ * eLpNorm f3 3 μ) * eLpNorm f2 2 μ ≠ ⊤ :=
-    ENNReal.mul_ne_top
-      (ENNReal.mul_ne_top hf6mem.eLpNorm_ne_top hf3mem.eLpNorm_ne_top)
-      hf2mem.eLpNorm_ne_top
-  have hreal := ENNReal.toReal_mono hfinite hENN
-  rw [toReal_eLpNorm,
-    ENNReal.toReal_mul, ENNReal.toReal_mul,
-    toReal_eLpNorm,
-    toReal_eLpNorm,
-    toReal_eLpNorm] at hreal
-  rw [lpNorm_one_eq_integral_norm hfc.aestronglyMeasurable] at hreal
-  have hnonneg : ∀ x : M, 0 ≤ f6 x * f3 x * f2 x := fun x =>
-    mul_nonneg
-      (mul_nonneg (fiberLpFun_nonneg g r6 s6 A x)
-        (fiberLpFun_nonneg g r3 s3 B x))
-      (fiberLpFun_nonneg g r2 s2 C x)
-  simp_rw [Real.norm_eq_abs, abs_of_nonneg (hnonneg _)] at hreal
-  rw [fiber_lp2_eq_l2 (I := I) (M := M) g r2 s2 C] at hreal
-  simpa only [μ, f6, f3, f2, mul_assoc] using hreal
+  have h := DifferentialGeometry.Analysis.Spectral.integral_fiberLpFun_mul_three_le_lpNorm
+    (I := I) (M := M) (p := 6) (q := 3) g r6 s6 r3 s3 r2 s2 A B C
+    (hpq := by
+      exact ENNReal.HolderTriple.of_toReal (by
+        rw [Real.holderTriple_iff]
+        norm_num))
+  simpa only [fiber_lp2_eq_l2 (I := I) (M := M) g r2 s2 C] using h
 
 omit [NeZero (Module.finrank ℝ E)] [I.Boundaryless]
   [BoundarylessManifold I M] in
@@ -196,73 +69,72 @@ theorem fiber_mul3_linf22
           fiberLpFun g r2b s2b C x
         ∂(riemannianVolumeMeasure (I := I) (M := M) g) ≤
       K * ‖B‖ * ‖C‖ := by
-  let μ := riemannianVolumeMeasure (I := I) (M := M) g
-  let : IsFiniteMeasure μ := by
-    dsimp [μ]
-    exact riemannianVolumeMeasure_isFiniteMeasure_of_compactSpace
-      (I := I) (M := M) g
-  let fInf : M → ℝ := fiberLpFun g rInf sInf A
-  let f2a : M → ℝ := fiberLpFun g r2a s2a B
-  let f2b : M → ℝ := fiberLpFun g r2b s2b C
-  have hfInfc : Continuous fInf :=
-    fiberLpFun_continuous (I := I) (M := M) g rInf sInf A
-  have hf2ac : Continuous f2a :=
-    fiberLpFun_continuous (I := I) (M := M) g r2a s2a B
-  have hf2bc : Continuous f2b :=
-    fiberLpFun_continuous (I := I) (M := M) g r2b s2b C
-  have hf2amem : MemLp f2a 2 μ :=
-    hf2ac.memLp_of_hasCompactSupport (HasCompactSupport.of_compactSpace _)
-  have hf2bmem : MemLp f2b 2 μ :=
-    hf2bc.memLp_of_hasCompactSupport (HasCompactSupport.of_compactSpace _)
-  have hfc : Continuous (fun x => f2a x * f2b x) := hf2ac.mul hf2bc
-  have : ENNReal.HolderTriple (2 : ENNReal) 2 1 := by
-    exact ENNReal.HolderTriple.of_toReal (by
-      rw [Real.holderTriple_iff]
-      norm_num)
-  have h22 :
-      eLpNorm (fun x => f2a x * f2b x) 1 μ ≤
-        eLpNorm f2a 2 μ * eLpNorm f2b 2 μ := by
-    simpa using
-      (eLpNorm_le_eLpNorm_mul_eLpNorm_of_norm
-        (p := (2 : ENNReal)) (q := 2) (r := 1) (μ := μ)
-        (fun a b : ℝ => a * b) 1 (by fun_prop)
-        hf2ac.aestronglyMeasurable hf2bc.aestronglyMeasurable
-        (Filter.Eventually.of_forall (fun _ => by
-          rw [Real.norm_eq_abs, abs_mul]
-          norm_num)))
-  have hfinite : eLpNorm f2a 2 μ * eLpNorm f2b 2 μ ≠ ⊤ :=
-    ENNReal.mul_ne_top hf2amem.eLpNorm_ne_top hf2bmem.eLpNorm_ne_top
-  have hreal := ENNReal.toReal_mono hfinite h22
-  rw [toReal_eLpNorm,
-    ENNReal.toReal_mul,
-    toReal_eLpNorm,
-    toReal_eLpNorm] at hreal
-  rw [lpNorm_one_eq_integral_norm hfc.aestronglyMeasurable] at hreal
-  have hprod_nonneg : ∀ x : M, 0 ≤ f2a x * f2b x := fun x =>
-    mul_nonneg (fiberLpFun_nonneg g r2a s2a B x)
-      (fiberLpFun_nonneg g r2b s2b C x)
-  simp_rw [Real.norm_eq_abs, abs_of_nonneg (hprod_nonneg _)] at hreal
-  rw [fiber_lp2_eq_l2 (I := I) (M := M) g r2a s2a B,
-    fiber_lp2_eq_l2 (I := I) (M := M) g r2b s2b C] at hreal
-  have hleft : Integrable (fun x => fInf x * f2a x * f2b x) μ :=
-    ((hfInfc.mul hf2ac).mul hf2bc).integrable_of_hasCompactSupport
-      (HasCompactSupport.of_compactSpace _)
-  have hright : Integrable (fun x => K * (f2a x * f2b x)) μ :=
-    (continuous_const.mul (hf2ac.mul hf2bc)).integrable_of_hasCompactSupport
-      (HasCompactSupport.of_compactSpace _)
+  exact DifferentialGeometry.Analysis.Spectral.integral_fiberLpFun_mul_three_le_linf_l2_l2
+    (I := I) (M := M) g rInf sInf r2a s2a r2b s2b A B C K hK hA
+
+omit [NeZero (Module.finrank ℝ E)] [I.Boundaryless]
+  [BoundarylessManifold I M] in
+theorem abs_inner_le_lpNorm_six_mul_three_mul_two
+    (g : SmoothRiemannianMetric I M) (r s : ℕ)
+    (Q B : SmoothCcTensor g r s)
+    (rA sA rC sC : ℕ)
+    (A : SmoothCcTensor g rA sA) (C : SmoothCcTensor g rC sC)
+    (K : ℝ) (hK : 0 ≤ K)
+    (hQ : ∀ x : M,
+      fiberLpFun g r s Q x ≤
+        K * fiberLpFun g rA sA A x * fiberLpFun g rC sC C x) :
+    |Inner.inner ℝ Q B| ≤
+      K * (lpNorm (fiberLpFun g rA sA A) 6
+          (riemannianVolumeMeasure (I := I) (M := M) g) *
+        lpNorm (fiberLpFun g rC sC C) 3
+          (riemannianVolumeMeasure (I := I) (M := M) g) * ‖B‖) := by
+  have hdom :=
+    DifferentialGeometry.Analysis.Integral.L2.abs_inner_le_integral_of_pointwise_fiberNorm_le
+      (I := I) (M := M) g r s Q B rA sA rC sC A C K hQ
+  have hholder := fiber_mul3_l632 (I := I) (M := M) g
+    rA sA rC sC r s A C B
   calc
-    ∫ x, fiberLpFun g rInf sInf A x * fiberLpFun g r2a s2a B x *
-          fiberLpFun g r2b s2b C x
-        ∂(riemannianVolumeMeasure (I := I) (M := M) g) =
-        ∫ x, fInf x * f2a x * f2b x ∂μ := by rfl
-    _ ≤ ∫ x, K * (f2a x * f2b x) ∂μ := by
-      exact integral_mono hleft hright (fun x => by
-        rw [mul_assoc]
-        exact mul_le_mul_of_nonneg_right (hA x) (hprod_nonneg x))
-    _ = K * ∫ x, f2a x * f2b x ∂μ := by
-      rw [integral_const_mul]
-    _ ≤ K * (‖B‖ * ‖C‖) := mul_le_mul_of_nonneg_left hreal hK
-    _ = K * ‖B‖ * ‖C‖ := by ring
+    |Inner.inner ℝ Q B| ≤
+        K * ∫ x, fiberLpFun g rA sA A x * fiberLpFun g r s B x *
+          fiberLpFun g rC sC C x
+        ∂(riemannianVolumeMeasure (I := I) (M := M) g) := hdom
+    _ = K * ∫ x, fiberLpFun g rA sA A x * fiberLpFun g rC sC C x *
+          fiberLpFun g r s B x
+        ∂(riemannianVolumeMeasure (I := I) (M := M) g) := by
+      congr 1
+      apply MeasureTheory.integral_congr_ae
+      exact Filter.Eventually.of_forall (fun x => by ring)
+    _ ≤ K * (lpNorm (fiberLpFun g rA sA A) 6
+          (riemannianVolumeMeasure (I := I) (M := M) g) *
+        lpNorm (fiberLpFun g rC sC C) 3
+          (riemannianVolumeMeasure (I := I) (M := M) g) * ‖B‖) :=
+      mul_le_mul_of_nonneg_left hholder hK
+
+omit [NeZero (Module.finrank ℝ E)] [I.Boundaryless]
+  [BoundarylessManifold I M] in
+theorem abs_inner_le_of_pointwise_fiberNorm_le_mul_linf
+    (g : SmoothRiemannianMetric I M) (r s : ℕ)
+    (Q B : SmoothCcTensor g r s)
+    (rA sA rC sC : ℕ)
+    (A : SmoothCcTensor g rA sA) (C : SmoothCcTensor g rC sC)
+    (K KA : ℝ) (hK : 0 ≤ K) (hKA : 0 ≤ KA)
+    (hQ : ∀ x : M,
+      fiberLpFun g r s Q x ≤
+        K * fiberLpFun g rA sA A x * fiberLpFun g rC sC C x)
+    (hA : ∀ x : M, fiberLpFun g rA sA A x ≤ KA) :
+    |Inner.inner ℝ Q B| ≤ K * (KA * ‖B‖ * ‖C‖) := by
+  have hdom :=
+    DifferentialGeometry.Analysis.Integral.L2.abs_inner_le_integral_of_pointwise_fiberNorm_le
+      (I := I) (M := M) g r s Q B rA sA rC sC A C K hQ
+  have hholder := fiber_mul3_linf22 (I := I) (M := M) g
+    rA sA r s rC sC A B C KA hKA hA
+  calc
+    |Inner.inner ℝ Q B| ≤
+        K * ∫ x, fiberLpFun g rA sA A x * fiberLpFun g r s B x *
+          fiberLpFun g rC sC C x
+        ∂(riemannianVolumeMeasure (I := I) (M := M) g) := hdom
+    _ ≤ K * (KA * ‖B‖ * ‖C‖) :=
+      mul_le_mul_of_nonneg_left hholder hK
 
 omit [I.Boundaryless]
   [BoundarylessManifold I M] in

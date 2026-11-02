@@ -131,67 +131,8 @@ lemma secondMetricPairTraceOperator_apply_toModel (X : SmoothCcTensor g₀ 0 4) 
                 (smoothOrthoFrame (I := I) g₁ x a x),
               tangentSpaceModelContinuousLinearEquiv (I := I) x
                 (smoothOrthoFrame (I := I) g₁ x b x)] := by
-  classical
-  set Y : Tensor0SSpace 6 I x :=
-    (show Tensor0SSpace 2 I x →L[ℝ] Tensor0SSpace 6 I x from
-      (rsDomDomCongrSection (I := I) (M := M) g₀ 2 6 ricciContractionRemainderSlotPerm
-        (slotExtendIter (I := I) (M := M) g₀ 0 4 2 X)).toSection x) D with hY_def
-  have hYval : ∀ w : Fin 6 → E,
-      Tensor0SSpace.toModel Y w =
-        Tensor0SSpace.toModel D ![w 1, w 3] *
-          unitModel (I := I) (M := M) g₀ 4 X x ![w 4, w 5, w 0, w 2] := by
-    intro w
-    rw [hY_def]
-    rw [show ((show Tensor0SSpace 2 I x →L[ℝ] Tensor0SSpace 6 I x from
-        (rsDomDomCongrSection (I := I) (M := M) g₀ 2 6 ricciContractionRemainderSlotPerm
-          (slotExtendIter (I := I) (M := M) g₀ 0 4 2 X)).toSection x) D) =
-        ((show Tensor0SSpace 2 I x →L[ℝ] Tensor0SSpace 6 I x from
-          tensorRSDomDomCongr ricciContractionRemainderSlotPerm
-            ((slotExtendIter (I := I) (M := M) g₀ 0 4 2 X).toSection x)) D) from by
-      rw [rsDomDomCongrSection_toSection]]
-    rw [toModel_rsDomDomCongr_apply (I := I) (M := M) ricciContractionRemainderSlotPerm
-      ((slotExtendIter (I := I) (M := M) g₀ 0 4 2 X).toSection x) D]
-    rw [ContinuousMultilinearMap.domDomCongr_apply]
-    rw [slotExtendIter_two_toModel (I := I) (M := M) g₀ X x D
-      (fun i => w (ricciContractionRemainderSlotPerm i))]
-    refine congrArg₂ (· * ·) ?_ ?_
-    · refine congrArg _ ?_
-      funext k
-      fin_cases k <;> rfl
-    · refine congrArg _ ?_
-      funext k
-      fin_cases k <;> rfl
-  rw [show ((show Tensor0SSpace 2 I x →L[ℝ] Tensor0SSpace 2 I x from
-      (ccOperatorFieldComp (I := I) (M := M) g₀ 2 6 2
-        (secondMetricPairTraceOperator (I := I) (M := M) g₀ g₁)
-        (rsDomDomCongrSection (I := I) (M := M) g₀ 2 6 ricciContractionRemainderSlotPerm
-          (slotExtendIter (I := I) (M := M) g₀ 0 4 2 X))).toSection x) D) =
-      cometricDoubleTraceFib (I := I) g₁ 2 x
-        (cometricDoubleTraceFib (I := I) g₁ 4 x Y) from by
-    rw [hY_def]
-    rw [operatorFieldComposition_toSection]
-    rfl]
-  rw [cometricDoubleTraceFib_toModel (I := I) g₁ 2 x]
-  rw [modelDoubleTrace_apply (E := E) 2 (cometricLmodel (I := I) g₁ x)]
-  rw [cometric_dualTrace_eq_orthoFrame_diag (I := I) g₁ x
-    (mem_smoothOrthoFrameNeighborhood_self (I := I) (M := M) x)
-    (Tensor0SSpace.toModel (cometricDoubleTraceFib (I := I) g₁ 4 x Y))
-    (fun j => (v j : E))]
-  refine Finset.sum_congr rfl fun b _ => ?_
-  rw [cometricDoubleTraceFib_toModel (I := I) g₁ 4 x Y]
-  rw [modelDoubleTrace_apply (E := E) 4 (cometricLmodel (I := I) g₁ x)]
-  with_unfolding_all
-    rw [cometric_dualTrace_eq_orthoFrame_diag (I := I) g₁ x
-      (mem_smoothOrthoFrameNeighborhood_self (I := I) (M := M) x)
-      (Tensor0SSpace.toModel Y)
-      (Fin.cons (tangentSpaceModelContinuousLinearEquiv (I := I) x
-          (smoothOrthoFrame (I := I) g₁ x b x))
-        (Fin.cons (tangentSpaceModelContinuousLinearEquiv (I := I) x
-            (smoothOrthoFrame (I := I) g₁ x b x))
-          (fun j => (v j : E))))]
-  refine Finset.sum_congr rfl fun a _ => ?_
-  rw [hYval]
-  rfl
+  exact DifferentialGeometry.Analysis.Spectral.CurvatureCoefficientDifferenceJetTower.pairTraceOp_apply_toModel
+    (I := I) (M := M) g₀ g₁ X x D v
 
 def riemannCometricDoubleTraceContraction : SmoothCcTensor g₀ 2 4 :=
   ccOperatorFieldComp (I := I) (M := M) g₀ 2 6 4 (cometricDoubleTraceField (I := I) g₀ 4)

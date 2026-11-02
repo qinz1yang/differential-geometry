@@ -1,4 +1,5 @@
 import DifferentialGeometry.Topology.Manifold.SmoothOrientationCompatible
+import DifferentialGeometry.Topology.Manifold.SmoothOrientationPullback
 
 noncomputable section
 open Bundle Manifold Set Filter
@@ -36,7 +37,6 @@ theorem continuousAt_mfderiv_coordinates (f : M ≃ₘ⟮I, I⟯ N) (x₀ : M) :
 
 variable {n : ℕ}
 
-set_option backward.isDefEq.respectTransparency false in
 theorem isCompatibleOrientation_diffeomorph_map
     (f : M ≃ₘ⟮I, I⟯ N) (hdim : Module.finrank ℝ E = n)
     (o : ∀ x : M, Orientation ℝ (TangentSpace I x) (Fin n))
@@ -162,8 +162,7 @@ theorem isCompatibleOrientation_diffeomorph_map
           DifferentialGeometry.VectorBundle.map_orientation_trans_between A (B.trans D) q
       _ = Orientation.map (Fin n) (Cfun y) q := by
           rw [hCfun_apply y hb (hUsub hu)]
-          simp only [ContinuousLinearEquiv.trans_toLinearEquiv,
-            ContinuousLinearEquiv.toLinearEquiv_symm, A, B, D]
+          congr 1
   rcases lt_or_gt_of_ne hdet₀ with hneg | hpos
   · refine ⟨trivializationAt E (TangentSpace I) (f x₀), inferInstance,
       (trivializationAt E (TangentSpace I) (f x₀)).baseSet ∩ f.symm ⁻¹' U ∩
@@ -186,7 +185,6 @@ theorem isCompatibleOrientation_diffeomorph_map
       obtain ⟨⟨hyb, hyU⟩, hsign⟩ := hy
       rw [key y hyb hyU, (Orientation.map_eq_iff_det_pos q (Cfun y) hcard).2 hsign]
 
-set_option backward.isDefEq.respectTransparency false in
 theorem exists_manifoldOrientation_diffeomorph_map (f : M ≃ₘ⟮I, I⟯ N)
     (O : ManifoldOrientation I M n) :
     ∃ O' : ManifoldOrientation I N n,
@@ -196,6 +194,48 @@ theorem exists_manifoldOrientation_diffeomorph_map (f : M ≃ₘ⟮I, I⟯ N)
   exists_manifoldOrientation_eq_of_compatibleOrientation I O.dimension_eq _
     (isCompatibleOrientation_diffeomorph_map f O.dimension_eq O.orientation
       (isCompatibleOrientation_of_manifoldOrientation O))
+
+theorem isClosed_setOf_preservesOrientation
+    (e : M ≃ₘ⟮I, I⟯ N) (oM : ManifoldOrientation I M n)
+    (oN : ManifoldOrientation I N n) :
+    IsClosed {x : M | Orientation.map (Fin n)
+      ((e.mfderivToContinuousLinearEquiv (by simp) x).toLinearEquiv) (oM.orientation x) =
+      oN.orientation (e x)} := by
+  let L := fun x => e.mfderivToContinuousLinearEquiv (by simp) x
+  have hpush := isCompatibleOrientation_diffeomorph_map e oN.dimension_eq oM.orientation
+    (isCompatibleOrientation_of_manifoldOrientation oM)
+  obtain ⟨OP, hOP⟩ :=
+    exists_manifoldOrientation_eq_of_compatibleOrientation I oN.dimension_eq
+      (fun y => Orientation.map (Fin n) (L (e.symm y)).toLinearEquiv (oM.orientation (e.symm y)))
+      hpush
+  have hclosed : IsClosed {y : N | OP.orientation y = oN.orientation y} := by
+    rw [← isOpen_compl_iff, isOpen_iff_mem_nhds]
+    intro y hy
+    have hychart : y ∈ (trivializationAt E (TangentSpace I) y).baseSet := by
+      rw [TangentBundle.trivializationAt_baseSet]
+      exact mem_chart_source H y
+    obtain ⟨UP, hUP, hyP, hUPsrc, hP⟩ := OP.locally_constant y y hychart
+    obtain ⟨UY, hUY, hyY, hUYsrc, hY⟩ := oN.locally_constant y y hychart
+    apply Filter.mem_of_superset ((hUP.inter hUY).mem_nhds ⟨hyP, hyY⟩)
+    intro z hz hzeq
+    have heq : tangentChartEquiv I N y z (hUPsrc hz.1) =
+        tangentChartEquiv I N y z (hUYsrc hz.2) := by
+      rw [Subsingleton.elim (hUPsrc hz.1) (hUYsrc hz.2)]
+    have htransport := (hP z hz.1).symm
+    rw [heq, hzeq, hY z hz.2] at htransport
+    exact hy ((Orientation.map (Fin n) (tangentChartEquiv I N y y hychart)).injective htransport)
+  have hpre := hclosed.preimage e.continuous
+  have heq : e ⁻¹' {y : N | OP.orientation y = oN.orientation y} =
+      {x : M | Orientation.map (Fin n)
+        (e.mfderivToContinuousLinearEquiv (by simp) x).toLinearEquiv (oM.orientation x) =
+        oN.orientation (e x)} := by
+    ext x
+    change OP.orientation (e x) = oN.orientation (e x) ↔ _
+    rw [hOP]
+    beta_reduce
+    erw [e.symm_apply_apply]
+    rfl
+  exact heq ▸ hpre
 
 end DifferentialGeometry.Topology.Manifold
 
@@ -209,7 +249,32 @@ variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimension
   {N : Type*} [TopologicalSpace N] [ChartedSpace H N] [IsManifold I ∞ N]
   {n : ℕ}
 
-set_option backward.isDefEq.respectTransparency false in
+theorem preservesOrientation_of_dense
+    (f : M ≃ₘ⟮I, I⟯ N) (oM : ManifoldOrientation I M n)
+    (oN : ManifoldOrientation I N n)
+    (h : Dense {x : M | Orientation.map (Fin n)
+      ((f.mfderivToContinuousLinearEquiv (by simp) x).toLinearEquiv)
+      (oM.orientation x) = oN.orientation (f x)}) :
+    f.preservesOrientation oM oN := by
+  have hclosed :=
+    DifferentialGeometry.Topology.Manifold.isClosed_setOf_preservesOrientation f oM oN
+  have huniv : {x : M | Orientation.map (Fin n)
+      ((f.mfderivToContinuousLinearEquiv (by simp) x).toLinearEquiv)
+      (oM.orientation x) = oN.orientation (f x)} = univ := by
+    apply eq_univ_of_forall
+    intro x
+    have hx : x ∈ closure {x : M | Orientation.map (Fin n)
+        ((f.mfderivToContinuousLinearEquiv (by simp) x).toLinearEquiv)
+        (oM.orientation x) = oN.orientation (f x)} := h x
+    rwa [hclosed.closure_eq] at hx
+  intro x
+  have hx : x ∈ {x : M | Orientation.map (Fin n)
+      ((f.mfderivToContinuousLinearEquiv (by simp) x).toLinearEquiv)
+      (oM.orientation x) = oN.orientation (f x)} := by
+    rw [huniv]
+    exact mem_univ x
+  exact hx
+
 theorem preservesOrientation_of_eq_at [PreconnectedSpace N]
     (f : M ≃ₘ⟮I, I⟯ N) (oM : DifferentialGeometry.ManifoldOrientation I M n)
     (oN : DifferentialGeometry.ManifoldOrientation I N n) (x₀ : M)
@@ -250,7 +315,6 @@ theorem preservesOrientation_of_eq_at [PreconnectedSpace N]
   rw [← hO'O]
   exact hpres
 
-set_option backward.isDefEq.respectTransparency false in
 theorem preservesOrientation_iff_eq_at [PreconnectedSpace N]
     (f : M ≃ₘ⟮I, I⟯ N) (oM : DifferentialGeometry.ManifoldOrientation I M n)
     (oN : DifferentialGeometry.ManifoldOrientation I N n) (x₀ : M) :
@@ -261,3 +325,40 @@ theorem preservesOrientation_iff_eq_at [PreconnectedSpace N]
   ⟨fun h => h x₀, fun h => preservesOrientation_of_eq_at f oM oN x₀ h⟩
 
 end Diffeomorph
+
+
+namespace DifferentialGeometry.Manifold
+
+open DifferentialGeometry.Topology.Manifold
+open Bundle Manifold Set Filter
+open scoped Manifold ContDiff
+
+theorem nonempty_smoothOrientation_of_localDiffeomorph
+    {E H M E' H' N : Type*}
+    [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimensional ℝ E] [TopologicalSpace H]
+    {I : ModelWithCorners ℝ E H}
+    [NormedAddCommGroup E'] [NormedSpace ℝ E'] [FiniteDimensional ℝ E'] [TopologicalSpace H']
+    {J : ModelWithCorners ℝ E' H'}
+    [TopologicalSpace M] [ChartedSpace H M] [IsManifold I ∞ M]
+    [TopologicalSpace N] [ChartedSpace H' N] [IsManifold J ∞ N]
+    (f : M → N) (hf : IsLocalDiffeomorph I J ∞ f)
+    (hbij : ∀ x, Function.Bijective (mfderiv I J f x))
+    (o : SmoothOrientation J N) : Nonempty (SmoothOrientation I M) :=
+  ⟨pullbackSmoothOrientation I J f hf.contMDiff hbij o⟩
+
+theorem nonempty_smoothOrientation_of_diffeomorph
+    {E H M E' H' N : Type*}
+    [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimensional ℝ E] [TopologicalSpace H]
+    {I : ModelWithCorners ℝ E H}
+    [NormedAddCommGroup E'] [NormedSpace ℝ E'] [FiniteDimensional ℝ E'] [TopologicalSpace H']
+    {J : ModelWithCorners ℝ E' H'}
+    [TopologicalSpace M] [ChartedSpace H M] [IsManifold I ∞ M]
+    [TopologicalSpace N] [ChartedSpace H' N] [IsManifold J ∞ N]
+    (o : SmoothOrientation I M) (Φ : M ≃ₘ⟮I, J⟯ N) :
+    Nonempty (SmoothOrientation J N) :=
+  nonempty_smoothOrientation_of_localDiffeomorph
+    (I := J) (J := I) (M := N) (N := M) (f := Φ.symm)
+    Φ.symm.isLocalDiffeomorph
+    (fun y => (Φ.symm.mfderivToContinuousLinearEquiv (by simp) y).bijective) o
+
+end DifferentialGeometry.Manifold

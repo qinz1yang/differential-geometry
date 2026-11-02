@@ -32,7 +32,7 @@ namespace TensorHs
 
 variable {g : SmoothRiemannianMetric I M} {r s : ℕ}
 
-def cast {σ τ : ℝ} (h : σ = τ)
+protected def cast {σ τ : ℝ} (h : σ = τ)
     (T : TensorHs (I := I) (M := M) g r s σ) :
     TensorHs (I := I) (M := M) g r s τ where
   coeff := T.coeff
@@ -43,45 +43,45 @@ omit [NeZero (Module.finrank ℝ E)] in
 @[simp] lemma cast_coeff {σ τ : ℝ} (h : σ = τ)
     (T : TensorHs (I := I) (M := M) g r s σ)
     (i : TensorEigenIdx (I := I) (M := M) g r s) :
-    (cast (I := I) (M := M) h T).coeff i = T.coeff i := rfl
+    (TensorHs.cast (I := I) (M := M) h T).coeff i = T.coeff i := rfl
 
 omit [NeZero (Module.finrank ℝ E)] in
 @[simp] lemma cast_coeff_fun {σ τ : ℝ} (h : σ = τ)
     (T : TensorHs (I := I) (M := M) g r s σ) :
-    (cast (I := I) (M := M) h T).coeff = T.coeff := rfl
+    (TensorHs.cast (I := I) (M := M) h T).coeff = T.coeff := rfl
 
 omit [NeZero (Module.finrank ℝ E)] in
 @[simp] lemma cast_rfl {σ : ℝ}
     (T : TensorHs (I := I) (M := M) g r s σ) :
-    cast (I := I) (M := M) (rfl : σ = σ) T = T := rfl
+    TensorHs.cast (I := I) (M := M) (rfl : σ = σ) T = T := rfl
 
 omit [NeZero (Module.finrank ℝ E)] in
 lemma cast_add {σ τ : ℝ} (h : σ = τ)
     (S T : TensorHs (I := I) (M := M) g r s σ) :
-    cast (I := I) (M := M) h (S + T) =
-      cast (I := I) (M := M) h S + cast (I := I) (M := M) h T := by
+    TensorHs.cast (I := I) (M := M) h (S + T) =
+      TensorHs.cast (I := I) (M := M) h S + TensorHs.cast (I := I) (M := M) h T := by
   ext i
   simp only [cast_coeff, add_coeff]
 
 omit [NeZero (Module.finrank ℝ E)] in
 lemma cast_smul {σ τ : ℝ} (h : σ = τ) (c : ℝ)
     (T : TensorHs (I := I) (M := M) g r s σ) :
-    cast (I := I) (M := M) h (c • T) =
-      c • cast (I := I) (M := M) h T := by
+    TensorHs.cast (I := I) (M := M) h (c • T) =
+      c • TensorHs.cast (I := I) (M := M) h T := by
   ext i
   simp only [cast_coeff, smul_coeff]
 
 omit [NeZero (Module.finrank ℝ E)] in
 lemma norm_cast {σ τ : ℝ} (h : σ = τ)
     (T : TensorHs (I := I) (M := M) g r s σ) :
-    ‖cast (I := I) (M := M) h T‖ = ‖T‖ := by
+    ‖TensorHs.cast (I := I) (M := M) h T‖ = ‖T‖ := by
   subst h; rfl
 
 def castEquiv {σ τ : ℝ} (h : σ = τ) :
     TensorHs (I := I) (M := M) g r s σ ≃ₗᵢ[ℝ]
       TensorHs (I := I) (M := M) g r s τ where
-  toFun := cast (I := I) (M := M) h
-  invFun := cast (I := I) (M := M) h.symm
+  toFun := TensorHs.cast (I := I) (M := M) h
+  invFun := TensorHs.cast (I := I) (M := M) h.symm
   map_add' := cast_add (I := I) (M := M) h
   map_smul' := cast_smul (I := I) (M := M) h
   left_inv T := by ext i; simp only [cast_coeff]

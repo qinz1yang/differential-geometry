@@ -1,5 +1,6 @@
 import DifferentialGeometry.Analysis.Integration.Lp.ContinuousOn
 import DifferentialGeometry.Analysis.Parabolic.Dirichlet.LocalCoefficientRegularity
+import DifferentialGeometry.Analysis.Integration.Lp.SpatialDerivative
 
 noncomputable section
 
@@ -44,22 +45,28 @@ theorem potentialCoefficient_family_fderiv_memLp_top
     traceTimeDerivMetric_comp_chartInverse_contDiffOn hG Subset.rfl α Subset.rfl
   have hQ : ContDiffOn ℝ ∞ Q (D.regular ×ˢ U) :=
     hρ.mul ((contDiffOn_const (c := (1 / 2 : ℝ))).mul hτ)
-  have hDρ : ContDiffOn ℝ ∞ (fun p : ℝ × EuclN =>
-      fderiv ℝ (fun y => ρ (p.1, y)) p.2 v) (D.regular ×ˢ U) :=
-    (DifferentialGeometry.Analysis.spatialFDeriv_contDiffOn
-      (G := fun t y => ρ (t, y)) D.regular_isOpen.uniqueDiffOn hU hρ).clm_apply
-      (contDiffOn_const (c := v))
-  have hDQ : ContDiffOn ℝ ∞ (fun p : ℝ × EuclN =>
-      fderiv ℝ (fun y => Q (p.1, y)) p.2 v) (D.regular ×ˢ U) :=
-    (DifferentialGeometry.Analysis.spatialFDeriv_contDiffOn
-      (G := fun t y => Q (t, y)) D.regular_isOpen.uniqueDiffOn hU hQ).clm_apply
-      (contDiffOn_const (c := v))
-  have hc : ContinuousOn (fun p : ℝ × EuclN =>
+  have hDρ : MemLp (fun p : ℝ × EuclN =>
+      fderiv ℝ (fun y => ρ (p.1, y)) p.2 v) ∞ (μ.restrict (J ×ˢ Ω)) :=
+    DifferentialGeometry.Analysis.memLp_top_spatial_fderiv_of_contDiffOn
+      (E := EuclN) (F := ℝ) (b := ρ) (S := D.regular) (U := U)
+      D.regular_isOpen hU (hρ.of_le (by simp : (1 : ℕ∞ω) ≤ (∞ : ℕ∞ω)))
+      hJc hΩ hΩc hJ hΩs v μ
+  have hDQ : MemLp (fun p : ℝ × EuclN =>
+      fderiv ℝ (fun y => Q (p.1, y)) p.2 v) ∞ (μ.restrict (J ×ˢ Ω)) :=
+    DifferentialGeometry.Analysis.memLp_top_spatial_fderiv_of_contDiffOn
+      (E := EuclN) (F := ℝ) (b := Q) (S := D.regular) (U := U)
+      D.regular_isOpen hU (hQ.of_le (by simp : (1 : ℕ∞ω) ≤ (∞ : ℕ∞ω)))
+      hJc hΩ hΩc hJ hΩs v μ
+  have haMem : MemLp (fun p : ℝ × EuclN => a p.1) ∞ (μ.restrict (J ×ˢ Ω)) := by
+    have hcont : ContinuousOn (fun p : ℝ × EuclN => a p.1) (J ×ˢ closure Ω) :=
+      ha.comp continuousOn_fst (fun _ hp => hp.1)
+    exact hcont.memLp_top_of_subset_isCompact (hJc.prod hΩc)
+      (hJc.measurableSet.prod hΩ) (prod_mono Subset.rfl subset_closure)
+  have hmain : MemLp (fun p : ℝ × EuclN =>
       fderiv ℝ (fun y => Q (p.1, y)) p.2 v -
-        a p.1 * fderiv ℝ (fun y => ρ (p.1, y)) p.2 v) (J ×ˢ closure Ω) :=
-    (hDQ.continuousOn.mono (prod_mono hJ hΩs)).sub
-      ((ha.comp continuousOn_fst (fun _ hp => hp.1)).mul
-        (hDρ.continuousOn.mono (prod_mono hJ hΩs)))
+        a p.1 * fderiv ℝ (fun y => ρ (p.1, y)) p.2 v) ∞
+      (μ.restrict (J ×ˢ Ω)) :=
+    hDQ.sub (haMem.mul hDρ)
   have heq (p : ℝ × EuclN) (hp : p ∈ J ×ˢ closure Ω) :
       fderiv ℝ (fun y => ρ (p.1, y) * ((1 / 2 : ℝ) * τ (p.1, y) - a p.1)) p.2 v =
         fderiv ℝ (fun y => Q (p.1, y)) p.2 v -
@@ -77,8 +84,16 @@ theorem potentialCoefficient_family_fderiv_memLp_top
       ring
     rw [hf, fderiv_fun_sub hq' (hr'.const_mul _), fderiv_const_mul hr']
     rfl
-  have hresult := (hc.congr (fun p hp => heq p hp)).memLp_top_of_subset_isCompact
-    (hJc.prod hΩc) (hJc.measurableSet.prod hΩ) (prod_mono Subset.rfl subset_closure) (μ := μ)
-  simpa [ρ, τ] using hresult
+  have hmeas : AEStronglyMeasurable (fun p : ℝ × EuclN => fderiv ℝ (fun y =>
+      densityOnEuclid (I := I) (G.metric p.1) α y *
+        ((1 / 2 : ℝ) * traceTimeDerivMetric (I := I) G.metric p.1
+          ((extChartAt I α).symm ((toEuclidean (E := E)).symm y)) - a p.1)) p.2 v)
+      (μ.restrict (J ×ˢ Ω)) := by
+    apply hmain.aestronglyMeasurable.congr
+    filter_upwards [ae_restrict_mem (hJc.measurableSet.prod hΩ)] with p hp
+    exact (heq p ⟨hp.1, subset_closure hp.2⟩).symm
+  exact hmain.congr_norm hmeas (by
+    filter_upwards [ae_restrict_mem (hJc.measurableSet.prod hΩ)] with p hp
+    rw [heq p ⟨hp.1, subset_closure hp.2⟩])
 
 end DifferentialGeometry.Analysis.Laplacian.MetricExtension

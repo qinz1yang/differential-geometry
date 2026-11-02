@@ -1,5 +1,6 @@
 import DifferentialGeometry.Topology.ThreeManifold.FundamentalClassGeneratorFrontier
 import DifferentialGeometry.Topology.ThreeManifold.LocalClassRealizationTransport
+import DifferentialGeometry.Topology.Homology.Relative.Basic
 
 noncomputable section
 
@@ -47,19 +48,8 @@ omit [ChartedSpace ThreeSpace M] [IsManifold ThreeModel ∞ M] in
 theorem integralRelativeConnecting_eq_zero_iff_puncturedInclusion_injective (x : M) :
     integralRelativeConnecting 2 ({x}ᶜ : Set M) = 0 ↔
       Function.Injective
-        (integralSingularHomologyMap 2 (singularSubspaceInclusion ({x}ᶜ : Set M))) := by
-  have hex := LinearMap.exact_iff.mp
-    (integralRelative_exact_subspace (X := M) 2 ({x}ᶜ : Set M))
-  constructor
-  · intro h0
-    rw [← LinearMap.ker_eq_bot, hex, h0, LinearMap.range_zero]
-  · intro hinj
-    ext y
-    have hmem : integralRelativeConnecting 2 ({x}ᶜ : Set M) y ∈
-        LinearMap.range (integralRelativeConnecting 2 ({x}ᶜ : Set M)) :=
-      LinearMap.mem_range_self _ y
-    rw [← hex, LinearMap.ker_eq_bot.mpr hinj] at hmem
-    simpa using hmem
+        (integralSingularHomologyMap 2 (singularSubspaceInclusion ({x}ᶜ : Set M))) :=
+  integralRelativeConnecting_eq_zero_iff_inclusion_injective ({x}ᶜ : Set M) 2
 
 omit [ChartedSpace ThreeSpace M] [IsManifold ThreeModel ∞ M] in
 theorem integralRelativeConnecting_eq_zero_of_subsingleton_punctured (x : M)

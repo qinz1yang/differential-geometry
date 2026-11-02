@@ -2,6 +2,7 @@ import DifferentialGeometry.Analysis.Sobolev.TensorHilbert.LieCorrection.ZeroOrd
 import DifferentialGeometry.Analysis.Sobolev.TensorHilbert.OperatorField.JetProduct
 import DifferentialGeometry.Geometry.Flow.RicciFlow.ShortTime.LowRegularity.Coefficients.FirstOrderLipschitzBounds
 import DifferentialGeometry.Analysis.Spectral.Tensor.CovGrad.Permutation.Jets
+import DifferentialGeometry.Analysis.Spectral.Intrinsic.DeTurck.LieCorrection.BackgroundDifference.FirstOrder
 
 noncomputable section
 set_option backward.isDefEq.respectTransparency false
@@ -3129,21 +3130,17 @@ theorem exists_deTurckLieCoefficient_backgroundDifference_pairing_firstOrder_bou
     exists_lieCorrectionZeroMixedConnection_backgroundDifference_pairing_firstOrder_bound
       (I := I) (M := M) hDim g gB
   let ρ : ℝ := min ρa (min ρb ρm)
-  let B0 : ℝ → ℝ → ℝ := fun R A => 2 * Ba0 R A
-  let B1 : ℝ → ℝ := fun A => 2 * (Ba1 A + Cb + Cm)
   have hρ : 0 < ρ := lt_min hρa (lt_min hρb hρm)
-  refine ⟨ρ, B0, B1, hρ, ?_, ?_, ?_⟩
-  · intro R A
-    exact mul_nonneg (by norm_num) (hBa0 R A)
-  · intro A
-    exact mul_nonneg (by norm_num) (add_nonneg (add_nonneg (hBa1 A) hCb) hCm)
+  obtain ⟨B0, B1, hB0, hB1, hmain⟩ :=
+    DifferentialGeometry.Analysis.Spectral.exists_deTurckLieCoefficient_background_difference_covariantJetNormSq_one_tame_bound
+      (I := I) (M := M) g gB hδ₀0 hδ₀ ρ Ba0 Ba1 Cb Cm hρ hBa0 hBa1 hCb hCm
+  refine ⟨ρ, B0, B1, hρ, hB0, hB1, ?_⟩
   intro gT gU T U hT hU hTtie hUtie
     δT δU hδT_le hδT0 hδT hδU_le hδU0 hδU
     hTHs hUHs R A D2 hR hA hD2 hU2 hT3 hTU2
   dsimp only
   let N : ℝ :=
     ‖ccTensorToHs (I := I) (M := M) g 2 (2 : ℝ) (T - U)‖
-  let S : ℝ := Ba0 R A * D2 + Ba1 A * N
   let X : SmoothCcTensor g 2 2 :=
     (deTurckLieConnectionDifferenceDerivCoeffField (I := I) (M := M) g gT gB -
         deTurckLieConnectionDifferenceDerivCoeffField (I := I) (M := M) g gT g) -
@@ -3163,11 +3160,15 @@ theorem exists_deTurckLieCoefficient_backgroundDifference_pairing_firstOrder_bou
         lieCorrectionZeroMixedConnection (I := I) (M := M) g gT g) -
       (lieCorrectionZeroMixedConnection (I := I) (M := M) g gU gB -
         lieCorrectionZeroMixedConnection (I := I) (M := M) g gU g)
+  let SX : ℝ := Ba0 R A * D2 + Ba1 A * N
+  let SY : ℝ := Cb * N
+  let SZ : ℝ := Cm * N
   have hN : 0 ≤ N := norm_nonneg _
-  have hS : 0 ≤ S := by
-    dsimp only [S]
-    exact add_nonneg (mul_nonneg (hBa0 R A) hD2)
-      (mul_nonneg (hBa1 A) hN)
+  have hSX : 0 ≤ SX := by
+    dsimp only [SX]
+    exact add_nonneg (mul_nonneg (hBa0 R A) hD2) (mul_nonneg (hBa1 A) hN)
+  have hSY : 0 ≤ SY := mul_nonneg hCb hN
+  have hSZ : 0 ≤ SZ := mul_nonneg hCm hN
   have hTHsa : ‖ccTensorToHs (I := I) (M := M) g 2
       (2 : ℝ) T‖ ≤ ρa := hTHs.trans (min_le_left _ _)
   have hUHsa : ‖ccTensorToHs (I := I) (M := M) g 2
@@ -3184,17 +3185,17 @@ theorem exists_deTurckLieCoefficient_backgroundDifference_pairing_firstOrder_bou
   have hUHsm : ‖ccTensorToHs (I := I) (M := M) g 2
       (2 : ℝ) U‖ ≤ ρm :=
     hUHs.trans (le_trans (min_le_right _ _) (min_le_right _ _))
-  have hX : covariantJetNormSq (I := I) (M := M) g 1 X ≤ S ^ 2 := by
-    simpa only [X, S, N] using
-      hDLa gT gU T U hT hU hTtie hUtie
-        hδT_le hδT0 hδT hδU_le hδU0 hδU hTHsa hUHsa
-        R A D2 hR hA hD2 hU2 hT3 hTU2
-  have hY : covariantJetNormSq (I := I) (M := M) g 1 Y ≤ (Cb * N) ^ 2 := by
-    simpa only [Y, N] using
-      hDLb T U gT gU hTtie hUtie hTHsb hUHsb
-  have hZ : covariantJetNormSq (I := I) (M := M) g 1 Z ≤ (Cm * N) ^ 2 := by
-    simpa only [Z, N] using
-      hAMix T U gT gU hTtie hUtie hTHsm hUHsm
+  have hX : covariantJetNormSq (I := I) (M := M) g 1 X ≤ SX ^ 2 := by
+    dsimp only [X, SX, N]
+    exact hDLa gT gU T U hT hU hTtie hUtie
+      hδT_le hδT0 hδT hδU_le hδU0 hδU hTHsa hUHsa
+      R A D2 hR hA hD2 hU2 hT3 hTU2
+  have hY : covariantJetNormSq (I := I) (M := M) g 1 Y ≤ SY ^ 2 := by
+    dsimp only [Y, SY, N]
+    exact hDLb T U gT gU hTtie hUtie hTHsb hUHsb
+  have hZ : covariantJetNormSq (I := I) (M := M) g 1 Z ≤ SZ ^ 2 := by
+    dsimp only [Z, SZ, N]
+    exact hAMix T U gT gU hTtie hUtie hTHsm hUHsm
   have hsplit :
       ((deTurckLieCoeffField (I := I) (M := M) g gT gB +
             lieCorrectionZeroField (I := I) (M := M) g gT gB) -
@@ -3207,40 +3208,8 @@ theorem exists_deTurckLieCoefficient_backgroundDifference_pairing_firstOrder_bou
         (X + Y) + Z := by
     simpa only [X, Y, Z] using
       deTurckLieCoefficient_backgroundDifference_decomposition (I := I) (M := M) g gT gU gB
-  have hsum : covariantJetNormSq (I := I) (M := M) g 1 ((X + Y) + Z) ≤
-      4 * S ^ 2 + 4 * (Cb * N) ^ 2 + 2 * (Cm * N) ^ 2 := by
-    calc
-      covariantJetNormSq (I := I) (M := M) g 1 ((X + Y) + Z) ≤
-          2 * (covariantJetNormSq (I := I) (M := M) g 1 (X + Y) +
-            covariantJetNormSq (I := I) (M := M) g 1 Z) :=
-        Analysis.Sobolev.covariantJetNormSq_add_le (I := I) (M := M) g 1 (X + Y) Z
-      _ ≤ 2 * (2 * (covariantJetNormSq (I := I) (M := M) g 1 X +
-              covariantJetNormSq (I := I) (M := M) g 1 Y) +
-            covariantJetNormSq (I := I) (M := M) g 1 Z) := by
-        exact mul_le_mul_of_nonneg_left
-          (add_le_add
-            (Analysis.Sobolev.covariantJetNormSq_add_le (I := I) (M := M) g 1 X Y) le_rfl) (by norm_num)
-      _ ≤ 2 * (2 * (S ^ 2 + (Cb * N) ^ 2) + (Cm * N) ^ 2) := by
-        exact mul_le_mul_of_nonneg_left
-          (add_le_add
-            (mul_le_mul_of_nonneg_left (add_le_add hX hY) (by norm_num)) hZ)
-          (by norm_num)
-      _ = 4 * S ^ 2 + 4 * (Cb * N) ^ 2 + 2 * (Cm * N) ^ 2 := by ring
-  have hCbN : 0 ≤ Cb * N := mul_nonneg hCb hN
-  have hCmN : 0 ≤ Cm * N := mul_nonneg hCm hN
-  have hsq : 4 * S ^ 2 + 4 * (Cb * N) ^ 2 + 2 * (Cm * N) ^ 2 ≤
-      (2 * (S + Cb * N + Cm * N)) ^ 2 := by
-    nlinarith [mul_nonneg hS hCbN, mul_nonneg hS hCmN,
-      mul_nonneg hCbN hCmN, sq_nonneg (Cm * N)]
-  have hlin : B0 R A * D2 + B1 A * N =
-      2 * (S + Cb * N + Cm * N) := by
-    dsimp only [B0, B1, S]
-    ring
-  rw [hsplit]
-  calc
-    covariantJetNormSq (I := I) (M := M) g 1 ((X + Y) + Z) ≤
-        4 * S ^ 2 + 4 * (Cb * N) ^ 2 + 2 * (Cm * N) ^ 2 := hsum
-    _ ≤ (2 * (S + Cb * N + Cm * N)) ^ 2 := hsq
-    _ = (B0 R A * D2 + B1 A * N) ^ 2 := by rw [hlin]
+  exact hmain gT gU T U hT hU hTtie hUtie
+    hδT_le hδT0 hδT hδU_le hδU0 hδU
+    hTHs hUHs R A D2 hR hA hD2 hU2 hT3 hTU2 hsplit hX hY hZ
 
 end DifferentialGeometry.RicciFlow.IntrinsicSpectral

@@ -1,4 +1,8 @@
 import DifferentialGeometry.Geometry.Neck.Spatial
+import DifferentialGeometry.Analysis.Calculus.Cutoff.Compact
+import DifferentialGeometry.Geometry.Metric.Convergence.MetricComparisonTowerNonempty
+import DifferentialGeometry.Geometry.Neck.FiniteHornGeometry
+import DifferentialGeometry.Topology.Manifold.PartialDiffeomorph.Opens
 
 set_option autoImplicit false
 noncomputable section
@@ -106,3 +110,97 @@ end NeckTransport
 end DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHorn
 
 end
+
+namespace DifferentialGeometry
+
+open Set
+open scoped _root_.Manifold ContDiff _root_.Topology
+open DifferentialGeometry.Geometry.Metric
+open DifferentialGeometry.RicciFlow.Surgery.Topology
+open DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHorn
+
+universe u
+
+theorem MetricComparisonOn.exists_trans_on_open
+    {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
+    [FiniteDimensional ℝ E] [CompleteSpace E]
+    {H : Type*} [TopologicalSpace H] {I : ModelWithCorners ℝ E H}
+    {N : Type*} [TopologicalSpace N] [ChartedSpace H N] [IsManifold I ∞ N]
+    [T2Space N] [SigmaCompactSpace N]
+    {P : Type u} [TopologicalSpace P] [ChartedSpace ThreeSpace P] [IsManifold I3 ∞ P]
+    [T2Space P] [SigmaCompactSpace P]
+    {M : Type u} [TopologicalSpace M] [ChartedSpace ThreeSpace M] [IsManifold I3 ∞ M]
+    {h : ℝ → SmoothRiemannianMetric I N} {k : ℝ → SmoothRiemannianMetric I3 P}
+    {g : ℝ → SmoothRiemannianMetric I3 M}
+    (Phi : PartialDiffeomorph I I3 N P ∞) (F : PartialDiffeomorph I3 I3 P M ∞)
+    (U W : TopologicalSpace.Opens N) {V : Set P} {times : Set ℝ}
+    (hU : (U : Set N) ⊆ Phi.source) (hWU : (W : Set N) ⊆ U)
+    (hUV : MapsTo Phi U V) (hV : V ⊆ F.source)
+    {order order' : ℕ} {alpha eps : ℝ}
+    (C : MetricComparisonOn h k Phi W times order alpha)
+    (C' : MetricComparisonOn k g F V times order' eps)
+    (horder : order ≤ order') (heps : 0 ≤ eps) (halpha : 0 < alpha)
+    (hsmall : alpha ≤ backgroundJetSmallness E order)
+    (hC : ∀ b s, s ∈ times → UniqueDiffWithinAt ℝ times s → ∀ y ∈ W,
+      ∀ v : Fin 2 → TangentSpace I y,
+        DifferentiableWithinAt ℝ (fun a => C.jet b a y v) times s)
+    (hC' : ∀ b s, s ∈ times → ∀ z ∈ Phi '' (U : Set N),
+      ∀ v : Fin 2 → TangentSpace I3 z,
+        DifferentiableWithinAt ℝ (fun a => C'.jet b a z v) times s)
+    (hWK : IsCompact (closure (W : Set N))) (hWKU : closure (W : Set N) ⊆ U) :
+    Nonempty (MetricComparisonOn h g (fun y => F (Phi y)) W times order
+      (alpha + backgroundJetConstant E order * ((order : ℝ) + 1) * eps)) := by
+  obtain ⟨chi, hchi, _hcompact, hone, hsupp, _hrange⟩ :=
+    DifferentialGeometry.Analysis.exists_mfd_bump (I := I) hWK U.isOpen hWKU
+  obtain ⟨W0, hW0open, hKW0, hW0one⟩ := mem_nhdsSet_iff_exists.mp hone
+  have honeW : EqOn chi (fun _ => 1) W := fun y hy => hW0one (hKW0 (subset_closure hy))
+  obtain ⟨T⟩ := MetricTransportedErrorTower.nonempty_of_partial_pullback C' h Phi U W
+    hU hWU hUV chi hchi hsupp honeW C horder heps halpha hsmall hC'
+  exact ⟨DifferentialGeometry.Geometry.Metric.MetricComparisonOn.trans C C' T
+    (fun _ hy => hUV (hWU hy))
+    (fun _ hy => Phi.mdifferentiableAt (by simp) (hU (hWU hy)))
+    (fun _ hy => F.mdifferentiableAt (by simp) (hV (hUV (hWU hy))))
+    hC⟩
+
+theorem MetricComparisonOn.exists_trans_on_compact
+    {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
+    [FiniteDimensional ℝ E] [CompleteSpace E]
+    {H : Type*} [TopologicalSpace H] {I : ModelWithCorners ℝ E H}
+    {N : Type*} [TopologicalSpace N] [ChartedSpace H N] [IsManifold I ∞ N]
+    [T2Space N] [SigmaCompactSpace N]
+    {P : Type u} [TopologicalSpace P] [ChartedSpace ThreeSpace P] [IsManifold I3 ∞ P]
+    [T2Space P] [SigmaCompactSpace P]
+    {M : Type u} [TopologicalSpace M] [ChartedSpace ThreeSpace M] [IsManifold I3 ∞ M]
+    {h : ℝ → SmoothRiemannianMetric I N} {k : ℝ → SmoothRiemannianMetric I3 P}
+    {g : ℝ → SmoothRiemannianMetric I3 M}
+    (Phi : PartialDiffeomorph I I3 N P ∞) (F : PartialDiffeomorph I3 I3 P M ∞)
+    (U : TopologicalSpace.Opens N) {V : Set P} {times : Set ℝ}
+    (hU : (U : Set N) ⊆ Phi.source) (hV : V ⊆ F.source) (hUV : MapsTo Phi U V)
+    {order order' : ℕ} {alpha eps : ℝ}
+    (C : MetricComparisonOn h k Phi U times order alpha)
+    (C' : MetricComparisonOn k g F V times order' eps)
+    (horder : order ≤ order') (heps : 0 ≤ eps) (halpha : 0 < alpha)
+    (hsmall : alpha ≤ backgroundJetSmallness E order)
+    (hC : ∀ b s, s ∈ times → UniqueDiffWithinAt ℝ times s → ∀ y ∈ U,
+      ∀ v : Fin 2 → TangentSpace I y,
+        DifferentiableWithinAt ℝ (fun a => C.jet b a y v) times s)
+    (hC' : ∀ b s, s ∈ times → ∀ z ∈ Phi '' (U : Set N),
+      ∀ v : Fin 2 → TangentSpace I3 z,
+        DifferentiableWithinAt ℝ (fun a => C'.jet b a z v) times s)
+    {K : Set N} (hK : IsCompact K) (hKU : K ⊆ U) :
+    Nonempty (MetricComparisonOn h g (fun y => F (Phi y)) K times order
+      (alpha + backgroundJetConstant E order * ((order : ℝ) + 1) * eps)) := by
+  let _ : LocallyCompactSpace H := I.locallyCompactSpace
+  let _ : LocallyCompactSpace N := ChartedSpace.locallyCompactSpace H N
+  obtain ⟨S, hSopen, hKS, hclosureSU, hScompact⟩ :=
+    exists_open_between_and_isCompact_closure hK U.isOpen hKU
+  have hSU : S ⊆ U := subset_closure.trans hclosureSU
+  obtain ⟨T⟩ := MetricComparisonOn.exists_trans_on_open Phi F U ⟨S, hSopen⟩
+    hU hSU hUV hV
+    (DifferentialGeometry.Geometry.Metric.MetricComparisonOn.mono C hSU le_rfl le_rfl)
+    C' horder heps halpha hsmall
+    (fun b s hs hu y hy v => hC b s hs hu y (hSU hy) v) hC'
+    hScompact hclosureSU
+  exact ⟨DifferentialGeometry.Geometry.Metric.MetricComparisonOn.mono T hKS le_rfl le_rfl⟩
+
+end DifferentialGeometry

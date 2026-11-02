@@ -19,7 +19,7 @@ variable (X : PointedRiemannianManifold I)
 local instance : TopologicalSpace X.M := X.topology
 local instance : ChartedSpace H X.M := X.charted
 
-def connectedComponent : PointedRiemannianManifold I :=
+protected def connectedComponent : PointedRiemannianManifold I :=
   X.restrictOpen (connectedComponentOpen (I := I) X.basepoint) mem_connectedComponent
 
 theorem connectedComponent_connected :
@@ -30,14 +30,14 @@ theorem connectedComponent_connected :
 
 end PointedRiemannianManifold
 
-theorem MetricComplete.connectedComponent
+protected theorem MetricComplete.connectedComponent
     {X : PointedRiemannianManifold I} (hX : MetricComplete X) :
     MetricComplete X.connectedComponent := by
   let : TopologicalSpace X.M := X.topology
   let : ChartedSpace H X.M := X.charted
   exact metricComplete_restrictOpen X _ mem_connectedComponent isClosed_connectedComponent hX
 
-theorem HasCurvDerivBound.connectedComponent
+protected theorem HasCurvDerivBound.connectedComponent
     {X : PointedRiemannianManifold I} {k : ℕ} {C : ℝ}
     (hX : HasCurvDerivBound X k C) : HasCurvDerivBound X.connectedComponent k C := by
   let : TopologicalSpace X.M := X.topology
@@ -51,18 +51,18 @@ variable (S : PointedRiemannianSeq I)
 local instance (i : ℕ) : TopologicalSpace (S.obj i).M := (S.obj i).topology
 local instance (i : ℕ) : ChartedSpace H (S.obj i).M := (S.obj i).charted
 
-def connectedComponent : PointedRiemannianSeq I :=
+protected def connectedComponent : PointedRiemannianSeq I :=
   S.restrictOpen (fun i => connectedComponentOpen (I := I) (S.obj i).basepoint)
     (fun _ => mem_connectedComponent)
 
 end PointedRiemannianSeq
 
-theorem SeqMetricComplete.connectedComponent
+protected theorem SeqMetricComplete.connectedComponent
     {S : PointedRiemannianSeq I} (hS : SeqMetricComplete S) :
     SeqMetricComplete S.connectedComponent where
   complete i := (hS.complete i).connectedComponent
 
-def SeqBoundedGeometry.connectedComponent
+protected def SeqBoundedGeometry.connectedComponent
     {S : PointedRiemannianSeq I} (hS : SeqBoundedGeometry S) :
     SeqBoundedGeometry S.connectedComponent where
   C := hS.C
@@ -77,7 +77,7 @@ variable {E : Type*} [NormedAddCommGroup E] [InnerProductSpace ℝ E]
   [FiniteDimensional ℝ E] [NeZero (Module.finrank ℝ E)]
   {H : Type*} [TopologicalSpace H] {I : ModelWithCorners ℝ E H} [I.Boundaryless]
 
-def BaseInjBound.connectedComponent
+protected def BaseInjBound.connectedComponent
     {S : PointedRiemannianSeq I} (hρ : BaseInjBound S) (hS : SeqMetricComplete S) :
     BaseInjBound S.connectedComponent where
   ρ := hρ.ρ

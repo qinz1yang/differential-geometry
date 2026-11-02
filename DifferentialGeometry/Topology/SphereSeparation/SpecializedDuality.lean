@@ -7,6 +7,7 @@ import Mathlib.Topology.Category.TopCat.EpiMono
 import Mathlib.Topology.MetricSpace.Pseudo.Lemmas
 import DifferentialGeometry.Topology.Simplex.Coordinates
 import DifferentialGeometry.Topology.SphereSeparation.AlexanderDuality
+import DifferentialGeometry.Topology.Homology.Relative
 
 set_option autoImplicit false
 
@@ -517,13 +518,9 @@ noncomputable abbrev relativeSingularChainSequence
 theorem relativeSingularChainSequence_shortExact
     {X : Type} [TopologicalSpace X] (A : Set X) :
     (relativeSingularChainSequence A).ShortExact := by
-  change (ShortComplex.cokernelSequence
-    (integerSingularChainMap (topologicalSubspaceInclusion A))).ShortExact
-  apply ShortComplex.ShortExact.mk'
-  · exact ShortComplex.cokernelSequence_exact
-      (integerSingularChainMap (topologicalSubspaceInclusion A))
-  · exact mono_integerSingularChainMap_subspace A
-  · infer_instance
+  change (DifferentialGeometry.Homology.relativeShortComplex (TopCat.of X) A
+    (ModuleCat.of ℤ ℤ)).ShortExact
+  exact DifferentialGeometry.Homology.relativeShortExact (TopCat.of X) A (ModuleCat.of ℤ ℤ)
 
 noncomputable def relativeSingularChainSequenceMap
     {A X B Y : TopCat} (i : A ⟶ X) (j : B ⟶ Y)

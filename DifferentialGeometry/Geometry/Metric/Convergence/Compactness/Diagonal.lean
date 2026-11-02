@@ -1,5 +1,6 @@
 import DifferentialGeometry.Geometry.Metric.Construction.SmoothMetricFromCoefficients
 import DifferentialGeometry.Geometry.Metric.Convergence.Compactness.Components
+import DifferentialGeometry.Analysis.Calculus.Compactness.ChartCompactness
 
 open DifferentialGeometry.Geometry.Curvature
 

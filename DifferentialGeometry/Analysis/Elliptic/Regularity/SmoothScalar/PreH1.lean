@@ -236,7 +236,7 @@ theorem SmoothScalar.inner_grad_self_le_gradientSqSup
     (Set.mem_range_self x)).trans (le_max_left _ _)
 
 omit [Module.Finite ℝ E] [I.Boundaryless] [T2Space M] [CompactSpace M] in
-lemma SmoothScalar.continuous_mul {g : SmoothRiemannianMetric I M}
+protected lemma SmoothScalar.continuous_mul {g : SmoothRiemannianMetric I M}
     (f h : SmoothScalar g) :
     Continuous (fun x : M => f.toFun x * h.toFun x) :=
   f.smooth.continuous.mul h.smooth.continuous

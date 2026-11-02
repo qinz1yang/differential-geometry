@@ -5,6 +5,7 @@ import DifferentialGeometry.Geometry.Metric.RicciSoliton.Models
 import DifferentialGeometry.Geometry.MinimalSurface.Variation.UnitNormal
 import DifferentialGeometry.Geometry.Operator.Restriction
 import DifferentialGeometry.Geometry.Metric.Euclidean.Curvature
+import DifferentialGeometry.Geometry.Operator.Laplacian.Euclidean
 
 set_option autoImplicit false
 noncomputable section
@@ -25,56 +26,7 @@ theorem trace_complex (L : ℂ →L[ℝ] ℂ) :
 theorem laplacian_euclidean_complex {F : ℂ → ℝ} {z : ℂ} (hF : ContDiffAt ℝ 2 F z) :
     laplacian (LeviCivita (euclideanMetric ℂ)) (euclideanMetric ℂ) F z =
       Laplacian.laplacian F z := by
-  have hmet : euclideanMetric ℂ = conformalEuclideanMetric (fun _ : ℂ => (0 : ℝ))
-      contDiff_const := by
-    apply SmoothRiemannianMetric.ext_inner
-    intro x v w
-    change inner ℝ (v : ℂ) (w : ℂ) = Real.exp (2 * 0) * inner ℝ (v : ℂ) (w : ℂ)
-    simp
-  have hgrad : gradientFun (euclideanMetric ℂ) F = fun x => gradient F x := by
-    funext x
-    apply Connection.SmoothRiemannianMetric.eq_of_inner_eq (euclideanMetric ℂ)
-    intro v
-    rw [inner_gradientFun]
-    have h := inner_gradient_left (f := F) (x := x) (y := (v : ℂ))
-    change mvfderiv 𝓘(ℝ, ℂ) F x (v : ℂ) = inner ℝ (gradient F x) (v : ℂ)
-    rw [h, mvfderiv_eq_fderiv]
-    rfl
-  have hY : DifferentiableAt ℝ (fun x => gradient F x) z := by
-    have h1 : ContDiffAt ℝ 1 (fderiv ℝ F) z := hF.fderiv_right (by norm_num)
-    have h2 : ContDiffAt ℝ 1 (fun x => (InnerProductSpace.toDual ℝ ℂ).symm (fderiv ℝ F x)) z :=
-      (InnerProductSpace.toDual ℝ ℂ).symm.contDiff.contDiffAt.comp z h1
-    exact (h2.differentiableAt (by norm_num))
-  have hcov : ∀ v : ℂ, LeviCivita (euclideanMetric ℂ) (gradientFun (euclideanMetric ℂ) F) z v =
-      fderiv ℝ (fun x => gradient F x) z v := by
-    intro v
-    rw [hgrad, hmet, leviCivita_conformalEuclidean contDiff_const hY v]
-    simp [conformalEuclideanCorrection]
-    rfl
-  have hre : fderiv ℝ (fun q => fderiv ℝ F q 1) z =
-      Complex.reCLM.comp (fderiv ℝ (fun x => gradient F x) z) := by
-    have h := (Complex.reCLM.hasFDerivAt.comp z hY.hasFDerivAt).fderiv
-    have hfun : (fun q => fderiv ℝ F q 1) = Complex.reCLM ∘ (fun x => gradient F x) := by
-      funext q
-      exact (DifferentialGeometry.Analysis.gradient_complex_re F q).symm
-    rw [hfun]
-    exact h
-  have him : fderiv ℝ (fun q => fderiv ℝ F q Complex.I) z =
-      Complex.imCLM.comp (fderiv ℝ (fun x => gradient F x) z) := by
-    have h := (Complex.imCLM.hasFDerivAt.comp z hY.hasFDerivAt).fderiv
-    have hfun : (fun q => fderiv ℝ F q Complex.I) = Complex.imCLM ∘ (fun x => gradient F x) := by
-      funext q
-      exact (DifferentialGeometry.Analysis.gradient_complex_im F q).symm
-    rw [hfun]
-    exact h
-  have hdiv := DifferentialGeometry.Analysis.complexDivergence_gradient hF
-  rw [DifferentialGeometry.Analysis.complexDivergence, hre, him] at hdiv
-  have htr : (LeviCivita (euclideanMetric ℂ) (gradientFun (euclideanMetric ℂ) F) z).toLinearMap =
-      (fderiv ℝ (fun x => gradient F x) z).toLinearMap := LinearMap.ext hcov
-  change LinearMap.trace ℝ ℂ
-    (LeviCivita (euclideanMetric ℂ) (gradientFun (euclideanMetric ℂ) F) z).toLinearMap = _
-  rw [htr, trace_complex]
-  exact hdiv
+  exact laplacian_euclideanMetric hF
 
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
   {M : Type*} [TopologicalSpace M] [ChartedSpace E M] [IsManifold 𝓘(ℝ, E) ∞ M]

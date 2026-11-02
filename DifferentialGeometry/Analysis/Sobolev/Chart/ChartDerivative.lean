@@ -25,7 +25,7 @@ variable {H : Type*} [TopologicalSpace H] {I : ModelWithCorners ℝ E H}
 variable {M : Type*} [TopologicalSpace M] [ChartedSpace H M] [IsManifold I ∞ M]
 
 omit [FiniteDimensional ℝ E] [IsManifold I ∞ M] in
-private lemma mvfderiv_apply_scalar
+lemma mvfderiv_apply_scalar
     (f : M → ℝ) {x : M} (v : TangentSpace I x) :
     mvfderiv (I := I) f x v = mfderiv I 𝓘(ℝ, ℝ) f x v := by
   simp only [mvfderiv, ContinuousLinearMap.comp_apply,

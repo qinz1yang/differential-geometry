@@ -21,18 +21,18 @@ private theorem eLpNorm_diffQuot_le_inv
       ENNReal.ofReal (2 * |h⁻¹|) * eLpNorm u 2 volume := by
   by_cases hh : h = 0
   · simp [hh]
-  have heq : diffQuot k h u = h⁻¹ • (translate k h u - u) := by
+  have heq : diffQuot k h u = h⁻¹ • (Sobolev.translate k h u - u) := by
     funext x
     simp only [diffQuot_apply_of_ne k hh, Pi.smul_apply, Pi.sub_apply, smul_eq_mul,
-      translate, div_eq_mul_inv, mul_comm]
+      Sobolev.translate, div_eq_mul_inv, mul_comm]
   have hnorm := NirenbergTestFunction.eLpNorm_translate_eq k h u
   rw [heq, eLpNorm_const_smul, Real.enorm_eq_ofReal_abs]
   calc
-    ENNReal.ofReal |h⁻¹| * eLpNorm (translate k h u - u) 2 volume ≤
+    ENNReal.ofReal |h⁻¹| * eLpNorm (Sobolev.translate k h u - u) 2 volume ≤
         ENNReal.ofReal |h⁻¹| * (eLpNorm u 2 volume + eLpNorm u 2 volume) :=
       mul_le_mul' le_rfl (by
         simpa only [hnorm] using
-          eLpNorm_sub_le (f := translate k h u) (g := u) (μ := volume)
+          eLpNorm_sub_le (f := Sobolev.translate k h u) (g := u) (μ := volume)
             (by norm_num : (1 : ℝ≥0∞) ≤ 2))
     _ = ENNReal.ofReal (2 * |h⁻¹|) * eLpNorm u 2 volume := by
       rw [ENNReal.ofReal_mul (by norm_num), ENNReal.ofReal_ofNat, ← two_mul]

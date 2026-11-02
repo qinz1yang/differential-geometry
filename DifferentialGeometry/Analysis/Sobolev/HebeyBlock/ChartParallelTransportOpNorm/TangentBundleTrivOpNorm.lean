@@ -11,6 +11,7 @@ import DifferentialGeometry.Geometry.Metric.Basic
 import DifferentialGeometry.Geometry.Metric.TensorInner.Tangent.ContinuousRiemannianMetric
 import DifferentialGeometry.Geometry.Metric.TensorInner.Tensor0S.Bundle.SectionRegularity
 import DifferentialGeometry.Geometry.TensorField.Defs
+import DifferentialGeometry.Topology.VectorBundle.Trivialization.OpNorm
 
 noncomputable section
 
@@ -149,70 +150,10 @@ theorem chartTriv_opNorm_isBounded_on_compact
     g.toContinuousRiemannianMetric
   let rb : Bundle.RiemannianBundle (TangentSpace I : M → Type _) :=
     ⟨cg.toRiemannianMetric⟩
-  let W : M → Set M := fun y₀ =>
-    if hy : y₀ ∈ (trivializationAt E (TangentSpace I) α).baseSet then
-      (exists_W_and_constant_tangent (I := I) (M := M) g α y₀ hy).choose
-    else ∅
-  have hW_open : ∀ y₀, IsOpen (W y₀) := by
-    intro y₀; simp only [W]
-    split_ifs with hy
-    · exact (exists_W_and_constant_tangent (I := I) (M := M) g α y₀ hy).choose_spec.1
-    · exact isOpen_empty
-  have hW_mem : ∀ y₀, y₀ ∈ (trivializationAt E (TangentSpace I) α).baseSet → y₀ ∈ W y₀ := by
-    intro y₀ hy; simp only [W, dite_eq_left hy]
-    exact (exists_W_and_constant_tangent (I := I) (M := M) g α y₀ hy).choose_spec.2.1
-  let N : M → ℝ := fun y₀ =>
-    if hy : y₀ ∈ (trivializationAt E (TangentSpace I) α).baseSet then
-      (exists_W_and_constant_tangent (I := I) (M := M) g α y₀ hy).choose_spec.2.2.choose
-    else 1
-  have hN_pos : ∀ y₀, 0 < N y₀ := by
-    intro y₀; simp only [N]
-    split_ifs with hy
-    · exact (exists_W_and_constant_tangent (I := I) (M := M) g α y₀
-      hy).choose_spec.2.2.choose_spec.1
-    · exact one_pos
-  have hN_bound : ∀ y₀, y₀ ∈ (trivializationAt E (TangentSpace I) α).baseSet →
-      ∀ b ∈ W y₀,
-      ‖(trivializationAt E (TangentSpace I) α).continuousLinearMapAt ℝ b‖ ≤ N y₀ := by
-    intro y₀ hy b hb
-    simp only [W, dite_eq_left hy] at hb
-    simp only [N, dite_eq_left hy]
-    exact (exists_W_and_constant_tangent (I := I) (M := M) g α y₀ hy).choose_spec.2.2.choose_spec.2
-      b hb
-  have h_cover : K ⊆ ⋃ y₀ ∈ K, W y₀ := fun b hb =>
-    Set.mem_iUnion₂.mpr ⟨b, hb, hW_mem b (hK_base hb)⟩
-  rcases hK.elim_finite_subcover_image (b := K) (c := W)
-    (fun y₀ _ => hW_open y₀) h_cover with ⟨S, hS_sub, hS_finite, hS_cover⟩
-  set S' : Finset M := hS_finite.toFinset with hS'_def
-  have hS_cover' : K ⊆ ⋃ y₀ ∈ S', W y₀ := by
-    intro b hb
-    rcases Set.mem_iUnion.mp (hS_cover hb) with ⟨y₀, hy₀⟩
-    rcases Set.mem_iUnion.mp hy₀ with ⟨hy₀_S, hb_in⟩
-    refine Set.mem_iUnion.mpr ⟨y₀, ?_⟩
-    refine Set.mem_iUnion.mpr ⟨?_, hb_in⟩
-    rw [hS'_def]; exact hS_finite.mem_toFinset.mpr hy₀_S
-  have hS_sub_K : ∀ y₀ ∈ S', y₀ ∈ K := by
-    intro y₀ hy₀; rw [hS'_def] at hy₀
-    exact hS_sub (hS_finite.mem_toFinset.mp hy₀)
-  by_cases hS_empty : S' = ∅
-  · refine ⟨0, le_refl _, ?_⟩
-    intro b hb
-    have : b ∈ ⋃ y₀ ∈ S', W y₀ := hS_cover' hb
-    rw [hS_empty] at this; simp at this
-  have hS_nonempty : S'.Nonempty := Finset.nonempty_iff_ne_empty.mpr hS_empty
-  set C_max : ℝ := S'.sup' hS_nonempty N with hCmax_def
-  have h_C_max_pos : 0 < C_max := by
-    rcases hS_nonempty with ⟨y₀, hy₀⟩
-    exact (hN_pos y₀).trans_le (Finset.le_sup' (f := N) hy₀)
-  refine ⟨C_max, le_of_lt h_C_max_pos, ?_⟩
-  intro b hb
-  rcases Set.mem_iUnion.mp (hS_cover' hb) with ⟨y₀, hy₀⟩
-  rcases Set.mem_iUnion.mp hy₀ with ⟨hy₀_S, hb_in⟩
-  have hy₀_base : y₀ ∈ (trivializationAt E (TangentSpace I) α).baseSet :=
-    hK_base (hS_sub_K y₀ hy₀_S)
-  have hN_b := hN_bound y₀ hy₀_base b hb_in
-  have h_le_Cmax : N y₀ ≤ C_max := Finset.le_sup' (f := N) hy₀_S
-  exact hN_b.trans h_le_Cmax
+  obtain ⟨C, hCpos, hC⟩ := Bundle.Trivialization.exists_opNorm_le_on_compact
+    (F := E) (E := fun b : M => TangentSpace I b)
+    (e := trivializationAt E (TangentSpace I) α) hK hK_base
+  exact ⟨C, le_of_lt hCpos, fun b hb => (hC b hb).1⟩
 
 end DifferentialGeometry.Analysis.Sobolev.HebeyBlock
 

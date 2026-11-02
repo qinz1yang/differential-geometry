@@ -288,7 +288,7 @@ variable {lam : ι → ℝ} {σ : ℝ} {T : ℝ}
 noncomputable def norm (c : SpectralModes lam σ T) : ℝ :=
   Real.sqrt (∑' i, spectralWeight lam σ i * ‖c.coeff i‖ ^ 2)
 
-lemma norm_nonneg (c : SpectralModes lam σ T) : 0 ≤ c.norm :=
+protected lemma norm_nonneg (c : SpectralModes lam σ T) : 0 ≤ c.norm :=
   Real.sqrt_nonneg _
 
 lemma norm_sq (hlam : ∀ i, 0 ≤ lam i) (c : SpectralModes lam σ T) :
@@ -443,7 +443,7 @@ noncomputable def norm (u : SpectralH1 lam σ T) : ℝ :=
   Real.sqrt ((∑' i, spectralWeight lam σ i * (u.initial i) ^ 2) +
     ∑' i, spectralWeight lam σ i * ‖u.deriv.coeff i‖ ^ 2)
 
-lemma norm_nonneg (u : SpectralH1 lam σ T) : 0 ≤ u.norm :=
+protected lemma norm_nonneg (u : SpectralH1 lam σ T) : 0 ≤ u.norm :=
   Real.sqrt_nonneg _
 
 lemma norm_sq (hlam : ∀ i, 0 ≤ lam i) (u : SpectralH1 lam σ T) :

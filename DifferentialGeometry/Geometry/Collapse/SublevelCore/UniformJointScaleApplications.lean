@@ -1,5 +1,6 @@
 import Mathlib.Topology.MetricSpace.Sequences
 import DifferentialGeometry.Geometry.Collapse.SublevelCore.UniformJointScale
+import DifferentialGeometry.Analysis.Calculus.UniformParameter
 
 set_option autoImplicit false
 
@@ -10,7 +11,7 @@ namespace DifferentialGeometry.Geometry.Collapse
 theorem exists_uniform_scale_of_continuous_on_compact {K : Type*} [MetricSpace K] [CompactSpace K]
     (f : K → ℝ) (hf : Continuous f) (T : ℝ) :
     ∃ V : ℝ, T ≤ V ∧ ∀ p : K, ∃ s ∈ Icc T V, f p ≤ s := by
-  obtain ⟨V, hTV, α₀, hV⟩ := exists_uniform_scale_interval_of_eventual_witnesses
+  obtain ⟨V, hTV, α₀, hV⟩ := DifferentialGeometry.Analysis.exists_uniform_parameter_interval_of_eventual_witnesses
     (X := fun _ => K) (fun _ p s => f p ≤ s) T (by
       intro a _ p
       obtain ⟨x, -, φ, hφ, hlim⟩ := isCompact_univ.tendsto_subseq (x := p) (fun _ => mem_univ _)

@@ -2,6 +2,7 @@ import Mathlib.Analysis.InnerProductSpace.ProdL2
 import Mathlib.Analysis.InnerProductSpace.Adjoint
 import DifferentialGeometry.Analysis.InnerProductSpace.AnchorAlignment
 import DifferentialGeometry.Geometry.Metric.Approximation.CompatibilityRecentering
+import DifferentialGeometry.Analysis.InnerProductSpace.BlockCoisometry
 
 set_option autoImplicit false
 
@@ -16,8 +17,14 @@ def splittingFirstBlock {j k : ℕ}
     (Q : EuclideanSpace ℝ (Fin k) ≃ₗᵢ[ℝ]
       WithLp 2 (EuclideanSpace ℝ (Fin j) × EuclideanSpace ℝ (Fin (k - j)))) :
     EuclideanSpace ℝ (Fin k) →L[ℝ] EuclideanSpace ℝ (Fin j) :=
-  LinearMap.toContinuousLinearMap ((LinearMap.fst ℝ _ _).comp
-    ((WithLp.linearEquiv 2 ℝ _).toLinearMap.comp Q.toLinearEquiv.toLinearMap))
+  DifferentialGeometry.Analysis.splittingFirstBlock Q
+
+theorem splittingFirstBlock_eq_general {j k : ℕ}
+    (Q : EuclideanSpace ℝ (Fin k) ≃ₗᵢ[ℝ]
+      WithLp 2 (EuclideanSpace ℝ (Fin j) × EuclideanSpace ℝ (Fin (k - j)))) :
+    LinearMap.toContinuousLinearMap ((LinearMap.fst ℝ _ _).comp
+      ((WithLp.linearEquiv 2 ℝ _).toLinearMap.comp Q.toLinearEquiv.toLinearMap)) =
+      DifferentialGeometry.Analysis.splittingFirstBlock Q := rfl
 
 theorem splittingFirstBlock_apply {j k : ℕ}
     (Q : EuclideanSpace ℝ (Fin k) ≃ₗᵢ[ℝ]

@@ -13,7 +13,7 @@ section
 variable {E F : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
   [NormedAddCommGroup F] [NormedSpace ℝ F]
 
-theorem MapCPConvergenceOn.fderiv
+protected theorem MapCPConvergenceOn.fderiv
     {K : Set E} {p : ℕ} {f : ℕ → E → F} {g : E → F}
     (hconv : MapCPConvergenceOn K (p + 1) f g)
     (hf : ∀ᶠ n in atTop, ∀ x ∈ K, ∀ᶠ y in 𝓝 x, DifferentiableAt ℝ (f n) y)

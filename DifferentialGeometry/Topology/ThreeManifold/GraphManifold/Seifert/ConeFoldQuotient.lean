@@ -148,16 +148,16 @@ def PairRel (z w : ℂ) : Prop :=
 def foldExt (f : ℂ → ℂ) (z : ℂ) : ℂ := if 0 ≤ z.re then f z else conj (f (σ.refl 0 z))
 
 theorem refl_zero_refl_zero (z : ℂ) : σ.refl 0 (σ.refl 0 z) = z := by
-  simp [refl]
+  simp [ConeShape.refl]
 
 theorem refl_zero_re (z : ℂ) : (σ.refl 0 z).re = -z.re := by
-  simp [refl]
+  simp [ConeShape.refl]
 
 theorem refl_zero_im (z : ℂ) : (σ.refl 0 z).im = z.im := by
-  simp [refl]
+  simp [ConeShape.refl]
 
 theorem sidePair_one (z : ℂ) : σ.sidePair 1 z = z - 2 * σ.width := by
-  apply Complex.ext <;> simp [sidePair, refl]
+  apply Complex.ext <;> simp [sidePair, ConeShape.refl]
 
 theorem sidePair_eq_refl_zero {i : Fin 3} {z : ℂ} (hz : z ∈ σ.foldWall i) :
     σ.sidePair i z = σ.refl 0 z := by

@@ -41,9 +41,9 @@ theorem exists_uniform_chart_coefficients_translate_diffQuot_bound
     let B := fun t i z => chartCoeffOnE (I := I) α (X t) i ((toEuclidean (E := E)).symm z)
     ∃ δ : ℝ, 0 < δ ∧ ∃ L : ℝ, 0 ≤ L ∧ Metric.cthickening δ K ⊆ Ω ∧
       ∀ t ∈ J, ∀ (k : Fin (Module.finrank ℝ E)) (s : ℝ), |s| ≤ δ → ∀ z ∈ K,
-        (∀ i j, (|translate k s (A t i j) z| ≤ L ∧ |diffQuot k s (A t i j) z| ≤ L) ∧
-          (|translate k s (R t i j) z| ≤ L ∧ |diffQuot k s (R t i j) z| ≤ L)) ∧
-        (∀ i, |translate k s (B t i) z| ≤ L ∧ |diffQuot k s (B t i) z| ≤ L) := by
+        (∀ i j, (|Sobolev.translate k s (A t i j) z| ≤ L ∧ |diffQuot k s (A t i j) z| ≤ L) ∧
+          (|Sobolev.translate k s (R t i j) z| ≤ L ∧ |diffQuot k s (R t i j) z| ≤ L)) ∧
+        (∀ i, |Sobolev.translate k s (B t i) z| ≤ L ∧ |diffQuot k s (B t i) z| ≤ L) := by
   intro A P R B
   let Ix := Fin (Module.finrank ℝ E)
   let c : ((Ix × Ix) ⊕ ((Ix × Ix) ⊕ Ix)) → ℝ → EuclN → ℝ :=

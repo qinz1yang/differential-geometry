@@ -1,5 +1,6 @@
 import DifferentialGeometry.Analysis.Sobolev.TensorHilbert.MetricPerturbation.InverseMetricSlotCoefficient
 import DifferentialGeometry.Analysis.Spectral.Tensor.CovGrad.Permutation.FiberNorm
+import DifferentialGeometry.Geometry.Metric.Contraction.InteriorProduct
 
 open DifferentialGeometry.TensorMetric
   (riemannianFiberNormSq riemannianFiberNormSq_nonneg riemannianFiberNormSq_zero)
@@ -276,132 +277,8 @@ theorem ipLowCc_toSec_ip (g : SmoothRiemannianMetric I M) (om : SmoothCcTensor g
     (show Tensor0SSpace 2 I x →L[ℝ] Tensor0SSpace 1 I x from
         (ipLowCc (I := I) (M := M) g om).toSection x) =
       Tensor0SBundle.interiorProduct (𝕜 := ℝ) (I := I) 1 x V := by
-  classical
-  apply ContinuousLinearMap.ext
-  intro A
-  apply Tensor0SSpace.toModel_injective
-  apply ContinuousMultilinearMap.ext
-  intro m
-  have hRHS : Tensor0SSpace.toModel
-      (Tensor0SBundle.interiorProduct (𝕜 := ℝ) (I := I) 1 x V A) m =
-      Tensor0SSpace.toModel A
-        (Fin.cons (tangentSpaceModelContinuousLinearEquiv (I := I) x V) (fun k => m k)) := by
-    have h1 : Tensor0SSpace.toModel
-        (Tensor0SBundle.interiorProduct (𝕜 := ℝ) (I := I) 1 x V A) =
-        Tensor0SBundle.modelInteriorProduct (𝕜 := ℝ) (E := E) 1
-          (tangentSpaceModelContinuousLinearEquiv (I := I) x V)
-          (Tensor0SSpace.toModel A) := rfl
-    rw [h1]
-    rfl
-  rw [hRHS]
-  rw [show ((show Tensor0SSpace 2 I x →L[ℝ] Tensor0SSpace 1 I x from
-      (ipLowCc (I := I) (M := M) g om).toSection x) A) =
-      reindexCoefficientInputSlotsFiber (I := I) 3 1 ipTracePerm x
-        (show Tensor0SSpace 3 I x →L[ℝ] Tensor0SSpace 1 I x from
-          (cometricDoubleTraceField (I := I) g 1).toSection x)
-        ((show Tensor0SSpace 2 I x →L[ℝ] Tensor0SSpace 3 I x from
-          (slotExtend (I := I) (M := M) g 1 2
-            (slotExtend (I := I) (M := M) g 0 1 om)).toSection x) A) from rfl]
-  set S : Tensor0SSpace 3 I x :=
-    (show Tensor0SSpace 2 I x →L[ℝ] Tensor0SSpace 3 I x from
-      (slotExtend (I := I) (M := M) g 1 2
-        (slotExtend (I := I) (M := M) g 0 1 om)).toSection x) A with hS_def
-  rw [reindexCoefficientInputSlotsFiber_apply (I := I) 3 1 ipTracePerm x
-    (show Tensor0SSpace 3 I x →L[ℝ] Tensor0SSpace 1 I x from
-      (cometricDoubleTraceField (I := I) g 1).toSection x) S]
-  rw [show ((show Tensor0SSpace 3 I x →L[ℝ] Tensor0SSpace 1 I x from
-      (cometricDoubleTraceField (I := I) g 1).toSection x)
-        (Tensor0SSpace.ofModel (𝕜 := ℝ) (I := I) (x := x)
-          (ContinuousMultilinearMap.domDomCongr ipTracePerm
-            (Tensor0SSpace.toModel S)))) =
-      cometricDoubleTraceFib (I := I) g 1 x
-        (Tensor0SSpace.ofModel (𝕜 := ℝ) (I := I) (x := x)
-          (ContinuousMultilinearMap.domDomCongr ipTracePerm
-            (Tensor0SSpace.toModel S))) from by
-    rw [cometricDoubleTraceField_toSection]]
-  rw [ipjb_trace_center (I := I) (M := M) g x _ m]
-  have hterm : ∀ c : Fin (Module.finrank ℝ E),
-      Tensor0SSpace.toModel
-          (Tensor0SSpace.ofModel (𝕜 := ℝ) (I := I) (x := x)
-            (ContinuousMultilinearMap.domDomCongr ipTracePerm
-              (Tensor0SSpace.toModel S)))
-          (Fin.cons
-            (tangentSpaceModelContinuousLinearEquiv (I := I) x
-              (smoothOrthoFrame (I := I) g x c x))
-            (Fin.cons
-              (tangentSpaceModelContinuousLinearEquiv (I := I) x
-                (smoothOrthoFrame (I := I) g x c x)) m)) =
-      g.inner x V (smoothOrthoFrame (I := I) g x c x) *
-        Tensor0SSpace.toModel A
-          (Fin.cons
-            (tangentSpaceModelContinuousLinearEquiv (I := I) x
-              (smoothOrthoFrame (I := I) g x c x)) (fun k => m k)) := by
-    intro c
-    rw [Tensor0SSpace.toModel_ofModel, ContinuousMultilinearMap.domDomCongr_apply]
-    have htuple : (fun i : Fin 3 =>
-        ((Fin.cons
-          (tangentSpaceModelContinuousLinearEquiv (I := I) x
-            (smoothOrthoFrame (I := I) g x c x))
-          (Fin.cons
-            (tangentSpaceModelContinuousLinearEquiv (I := I) x
-              (smoothOrthoFrame (I := I) g x c x)) m) :
-            Fin 3 → E))
-          (ipTracePerm i)) =
-        (![tangentSpaceModelContinuousLinearEquiv (I := I) x
-            (smoothOrthoFrame (I := I) g x c x), m 0,
-          tangentSpaceModelContinuousLinearEquiv (I := I) x
-            (smoothOrthoFrame (I := I) g x c x)] : Fin 3 → E) := by
-      funext i
-      fin_cases i
-      · rfl
-      · rfl
-      · rfl
-    rw [htuple]
-    rw [hS_def, ipjb_slotExt2_toModel (I := I) (M := M) g om x A _ _ _]
-    have hω : unitModel (I := I) (M := M) g 1 om x
-        ![tangentSpaceModelContinuousLinearEquiv (I := I) x
-          (smoothOrthoFrame (I := I) g x c x)] =
-        g.inner x V (smoothOrthoFrame (I := I) g x c x) := by
-      rw [show (![tangentSpaceModelContinuousLinearEquiv (I := I) x
-          (smoothOrthoFrame (I := I) g x c x)] :
-          Fin 1 → E) =
-          (fun _ : Fin 1 => tangentSpaceModelContinuousLinearEquiv (I := I) x
-            (smoothOrthoFrame (I := I) g x c x))
-          from by funext k; fin_cases k; rfl]
-      exact hflat (smoothOrthoFrame (I := I) g x c x)
-    rw [hω]
-    rw [show (![tangentSpaceModelContinuousLinearEquiv (I := I) x
-        (smoothOrthoFrame (I := I) g x c x), m 0] :
-        Fin 2 → E) =
-        Fin.cons (tangentSpaceModelContinuousLinearEquiv (I := I) x
-          (smoothOrthoFrame (I := I) g x c x))
-          (fun k : Fin 1 => m k) from by
-      funext k
-      fin_cases k <;> rfl]
-    ring
-  rw [Finset.sum_congr rfl (fun c _ => hterm c)]
-  have hVexp : tangentSpaceModelContinuousLinearEquiv (I := I) x V =
-      ∑ c : Fin (Module.finrank ℝ E),
-        g.inner x V (smoothOrthoFrame (I := I) g x c x) •
-          tangentSpaceModelContinuousLinearEquiv (I := I) x
-            (smoothOrthoFrame (I := I) g x c x) := by
-    have h := congrArg (tangentSpaceModelContinuousLinearEquiv (I := I) x)
-      (eq_sum_inner_smoothOrthoFrame_smul (I := I) (M := M) g x V)
-    simpa only [map_sum, map_smul] using h
-  rw [show Tensor0SSpace.toModel A
-      (Fin.cons (tangentSpaceModelContinuousLinearEquiv (I := I) x V) (fun k => m k)) =
-      Tensor0SSpace.toModel A
-        (Fin.cons (∑ c : Fin (Module.finrank ℝ E),
-          g.inner x V (smoothOrthoFrame (I := I) g x c x) •
-            tangentSpaceModelContinuousLinearEquiv (I := I) x
-              (smoothOrthoFrame (I := I) g x c x))
-          (fun k => m k)) from by rw [← hVexp]]
-  exact (continuousMultilinearMap_cons_sum_smul (Tensor0SSpace.toModel A)
-    (Module.finrank ℝ E)
-    (fun c => g.inner x V (smoothOrthoFrame (I := I) g x c x))
-    (fun c => tangentSpaceModelContinuousLinearEquiv (I := I) x
-      (smoothOrthoFrame (I := I) g x c x))
-    (fun k => m k)).symm
+  exact DifferentialGeometry.Geometry.Metric.Contraction.interiorProduct_eq_cometricDoubleTrace_slotExtend
+    (I := I) (M := M) g om x V hflat
 
 omit [NeZero (Module.finrank ℝ E)] [BoundarylessManifold I M] in
 omit [CompactSpace M] [SigmaCompactSpace M] in

@@ -48,7 +48,7 @@ theorem radial_difference_le_edist (x y : E3) :
   · simpa only [norm_zero, sub_zero, abs_of_nonneg (norm_nonneg _)] using
       radial_difference_le_edist 0 x
 
-theorem edist_ne_top (x y : E3) : riemannianEDistOf metric x y ≠ ⊤ :=
+protected theorem edist_ne_top (x y : E3) : riemannianEDistOf metric x y ≠ ⊤ :=
   ne_top_of_le_ne_top (_root_.edist_ne_top x y) (edist_le_euclidean x y)
 
 theorem distance_zero (x : E3) : (riemannianEDistOf metric 0 x).toReal = ‖x‖ := by
@@ -75,7 +75,7 @@ private theorem compact_euclidean_radial_ball (r : ℝ) :
 
 private abbrev intrinsicMetricSpace : MetricSpace E3 :=
   letI : EMetricSpace E3 := EMetricSpace.ofRiemannianMetric (𝓡 3) E3
-  EMetricSpace.toMetricSpace (fun x y => edist_ne_top x y)
+  EMetricSpace.toMetricSpace (fun x y => StandardCap.edist_ne_top x y)
 
 private theorem intrinsicMetricSpace_dist_zero (x : E3) :
     @dist E3 intrinsicMetricSpace.toDist 0 x = ‖x‖ := distance_zero x

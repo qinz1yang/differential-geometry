@@ -1,5 +1,6 @@
 import DifferentialGeometry.Geometry.Compactness.CheegerGromov.Pointed.Bounds.VolumeInjectivity
 import DifferentialGeometry.Geometry.Curvature.CurvatureOperator.Derivatives.Norm
+import DifferentialGeometry.Geometry.Comparison.InjectivityRadius.Volume
 
 set_option autoImplicit false
 noncomputable section
@@ -31,8 +32,9 @@ theorem uniform_injectivity_and_unit_ball_curvature (n K : ℕ) (hn : 2 ≤ n) {
           curvDerivNorm j P.metric y ≤ A := by
   let : NeZero (Module.finrank ℝ (EuclideanSpace ℝ (Fin n))) :=
       ⟨by simpa using (show n ≠ 0 by omega)⟩
-  obtain ⟨ι, hι, hi⟩ := exists_uniform_injRadius_of_base_volume n hn hr hv
-    (show 0 < S+1 by linarith) hA
+  obtain ⟨ι, hι, hi⟩ :=
+    DifferentialGeometry.Geometry.Riemannian.exists_uniform_injectivityRadius_of_base_ball_volume
+      n (by omega) hr hv (show 0 < S+1 by linarith) hA
   refine ⟨ι, hι, ?_⟩
   intro P hcomplete hvol hcurv z hz
   have hRm : ∀ y ∈ riemannianBallOf P.metric P.basepoint (2*(S+1)+r+2),

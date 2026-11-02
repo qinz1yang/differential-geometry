@@ -2,6 +2,7 @@ import Mathlib.LinearAlgebra.CrossProduct
 import DifferentialGeometry.Geometry.Metric.SourceTangentSmooth
 import DifferentialGeometry.Geometry.Submanifold.NormalBundle.UnitNormal
 import DifferentialGeometry.Topology.Manifold.OpenSubtype
+import DifferentialGeometry.Geometry.Metric.LinearAlgebra.CrossProduct
 
 set_option autoImplicit false
 noncomputable section
@@ -12,15 +13,8 @@ open scoped ContDiff Manifold _root_.Topology
 namespace DifferentialGeometry.Geometry
 
 theorem cross_not_mem_span {a b : Fin 3 → ℝ} (hab : LinearIndependent ℝ ![a, b]) (x y : ℝ) :
-    crossProduct a b ≠ x • a + y • b := by
-  intro h
-  have h1 : crossProduct a b ⬝ᵥ crossProduct a b = 0 := by
-    have : crossProduct a b ⬝ᵥ crossProduct a b = crossProduct a b ⬝ᵥ (x • a + y • b) := by
-      rw [← h]
-    rw [this, dotProduct_add, dotProduct_smul, dotProduct_smul, dotProduct_comm _ a,
-      dotProduct_comm _ b, dot_self_cross, dot_cross_self]
-    simp
-  exact (crossProduct_ne_zero_iff_linearIndependent.mpr hab) (dotProduct_self_eq_zero.mp h1)
+    crossProduct a b ≠ x • a + y • b :=
+  crossProduct_not_mem_span hab x y
 
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimensional ℝ E]
   {M : Type*} [TopologicalSpace M] [ChartedSpace E M] [IsManifold 𝓘(ℝ, E) ∞ M]

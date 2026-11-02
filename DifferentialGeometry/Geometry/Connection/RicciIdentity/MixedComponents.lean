@@ -33,6 +33,13 @@ def covariantCurvAction {Idx : Type*} [Fintype Idx] {n : ℕ}
   -∑ q : Fin n, ∑ m : Idx,
     R i j m (K q) * A (Function.update K q m)
 
+private theorem covariantCurvAction_eq_general
+    {Idx : Type*} [Fintype Idx] {n : ℕ}
+    (R : Idx -> Idx -> Idx -> Idx -> Real) (i j : Idx)
+    (A : (Fin n -> Idx) -> Real) (K : Fin n -> Idx) :
+    covariantCurvAction R i j A K =
+      DifferentialGeometry.Tensor.Coordinates.covariantCurvAction R i j A K := rfl
+
 theorem contractUpper_components_eq_component_applyInput
     {Idx : Type*} [Fintype Idx] {r s : ℕ} {x : M}
     (basis : Module.Basis Idx Real (TangentSpace I x))

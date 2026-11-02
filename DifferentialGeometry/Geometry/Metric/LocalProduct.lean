@@ -9,7 +9,7 @@ noncomputable section
 namespace DifferentialGeometry
 
 open Set TopologicalSpace
-open scoped Manifold ContDiff Topology
+open scoped Manifold ContDiff _root_.Topology
 
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
   [FiniteDimensional ℝ E]
@@ -186,7 +186,7 @@ end DifferentialGeometry
 namespace DifferentialGeometry
 
 open Set
-open scoped Manifold ContDiff Topology
+open scoped Manifold ContDiff _root_.Topology
 
 variable {T : Type*} [TopologicalSpace T]
 

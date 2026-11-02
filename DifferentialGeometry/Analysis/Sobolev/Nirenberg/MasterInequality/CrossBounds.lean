@@ -92,7 +92,7 @@ theorem translated_coeff_cutoff_deriv_diffQuot_cross_bound
     translated_coeff_cutoff_gradient_pointwise_bound (d := d) B hu hη hη_range h_fderiv_eta
       hΛ i j k h_thick_in_Ω' hε'_pos x
   set S : ℝ := ∑ i : Fin d, ∑ j : Fin d, ∫ x, 2 *
-        translate k h (fun y : E => B.a y i j) x * (η x) *
+        Sobolev.translate k h (fun y : E => B.a y i j) x * (η x) *
         ((fderiv ℝ η x) (EuclideanSpace.single j 1)) *
         diffQuot k h (fun y : E => (fderiv ℝ u y) (EuclideanSpace.single i 1)) x *
         diffQuot k h u x
@@ -101,7 +101,7 @@ theorem translated_coeff_cutoff_deriv_diffQuot_cross_bound
   rw [h_neg_abs]
   have h_abs_sum : |S| ≤
       ∑ i : Fin d, ∑ j : Fin d, |∫ x, 2 *
-          translate k h (fun y : E => B.a y i j) x * (η x) *
+          Sobolev.translate k h (fun y : E => B.a y i j) x * (η x) *
           ((fderiv ℝ η x) (EuclideanSpace.single j 1)) *
           diffQuot k h (fun y : E => (fderiv ℝ u y) (EuclideanSpace.single i 1)) x *
           diffQuot k h u x
@@ -112,7 +112,7 @@ theorem translated_coeff_cutoff_deriv_diffQuot_cross_bound
     exact Finset.abs_sum_le_sum_abs _ _
   refine h_abs_sum.trans ?_
   have h_integrand_int : ∀ i j : Fin d, Integrable (fun x : E =>
-      2 * translate k h (fun y => B.a y i j) x * (η x) *
+      2 * Sobolev.translate k h (fun y => B.a y i j) x * (η x) *
         ((fderiv ℝ η x) (EuclideanSpace.single j 1)) *
         diffQuot k h (fun y => (fderiv ℝ u y) (EuclideanSpace.single i 1)) x *
         diffQuot k h u x) volume :=
@@ -137,7 +137,7 @@ theorem translated_coeff_cutoff_deriv_diffQuot_cross_bound
         (diffQuot k h u x)^2) volume :=
     fun i _ => (h_first_int i).add h_indicator_int
   have h_per_pair_bound : ∀ i j : Fin d,
-      |∫ x, 2 * translate k h (fun y => B.a y i j) x * (η x) *
+      |∫ x, 2 * Sobolev.translate k h (fun y => B.a y i j) x * (η x) *
           ((fderiv ℝ η x) (EuclideanSpace.single j 1)) *
           diffQuot k h (fun y => (fderiv ℝ u y) (EuclideanSpace.single i 1)) x *
           diffQuot k h u x ∂(volume : Measure E)| ≤
@@ -148,7 +148,7 @@ theorem translated_coeff_cutoff_deriv_diffQuot_cross_bound
         (diffQuot k h u x)^2) ∂(volume : Measure E) := by
     intro i j
     have h_tri := abs_integral_le_integral_abs (μ := (volume : Measure E))
-      (f := fun x : E => 2 * translate k h (fun y => B.a y i j) x * (η x) *
+      (f := fun x : E => 2 * Sobolev.translate k h (fun y => B.a y i j) x * (η x) *
         ((fderiv ℝ η x) (EuclideanSpace.single j 1)) *
         diffQuot k h (fun y => (fderiv ℝ u y) (EuclideanSpace.single i 1)) x *
         diffQuot k h u x)
@@ -159,7 +159,7 @@ theorem translated_coeff_cutoff_deriv_diffQuot_cross_bound
     exact h_each_pointwise i j x
   have h_outer_sum :
       ∑ i : Fin d, ∑ j : Fin d, |∫ x, 2 *
-          translate k h (fun y => B.a y i j) x * (η x) *
+          Sobolev.translate k h (fun y => B.a y i j) x * (η x) *
           ((fderiv ℝ η x) (EuclideanSpace.single j 1)) *
           diffQuot k h (fun y => (fderiv ℝ u y) (EuclideanSpace.single i 1)) x *
           diffQuot k h u x ∂(volume : Measure E)| ≤

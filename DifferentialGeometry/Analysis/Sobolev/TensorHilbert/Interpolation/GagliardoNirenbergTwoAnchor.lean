@@ -1,5 +1,6 @@
 import DifferentialGeometry.Analysis.Integration.L2.Tensor.FiniteProductHolder
 import DifferentialGeometry.Analysis.Sobolev.TensorHilbert.CovariantJet.PointwiseBounds
+import DifferentialGeometry.Analysis.Integration.L2.Interpolation
 
 open DifferentialGeometry.TensorMetric
   (riemannianFiberNormSq riemannianFiberNormSq_eq_tensorInnerPointwise riemannianFiberNormSq_nonneg)
@@ -44,97 +45,8 @@ private lemma gnMixCore (F : α → ℝ) (hFnn : ∀ x, 0 ≤ F x)
     (hEB : ∫ x, F x ^ pB ∂μ ≤ KB ^ pB * Λ ^ (2 * (pB - 1)) * R ^ (2 : ℝ)) :
     (∫ x, F x ^ (1 / θ) ∂μ) ^ θ ≤
       KA * KB ^ (2 : ℝ) * Λ ^ (2 * (pB - 1) * (1 - lam) * θ) * R ^ (2 * θ) := by
-  have hKA0 : (0 : ℝ) ≤ KA := le_trans zero_le_one hKA
-  have hKB0 : (0 : ℝ) ≤ KB := le_trans zero_le_one hKB
-  have hR2 : (0 : ℝ) ≤ R ^ (2 : ℝ) := Real.rpow_nonneg hR _
-  have hΛe : (0 : ℝ) ≤ Λ ^ (2 * (pB - 1)) := Real.rpow_nonneg hΛ _
-  have hlam1' : (0 : ℝ) ≤ 1 - lam := by linarith
-  have hIAnn : 0 ≤ ∫ x, F x ^ pA ∂μ :=
-    MeasureTheory.integral_nonneg (fun x => Real.rpow_nonneg (hFnn x) _)
-  have hIBnn : 0 ≤ ∫ x, F x ^ pB ∂μ :=
-    MeasureTheory.integral_nonneg (fun x => Real.rpow_nonneg (hFnn x) _)
-  have hIθnn : 0 ≤ ∫ x, F x ^ (1 / θ) ∂μ :=
-    MeasureTheory.integral_nonneg (fun x => Real.rpow_nonneg (hFnn x) _)
-  have e3 : (R ^ (2 : ℝ)) ^ lam * (R ^ (2 : ℝ)) ^ (1 - lam) = R ^ (2 : ℝ) := by
-    rw [← Real.rpow_add' hR2 (by intro hcon; linarith)]
-    norm_num
-  have key : ∫ x, F x ^ (1 / θ) ∂μ ≤
-      KA ^ (pA * lam) * KB ^ (pB * (1 - lam)) * Λ ^ (2 * (pB - 1) * (1 - lam)) *
-        R ^ (2 : ℝ) := by
-    have h1 := lyapunov_pow_le (μ := μ) F (Filter.Eventually.of_forall hFnn) hpA hpB
-      hlam0 hlam1 hmix hIA hIB
-    have h2 : (∫ x, F x ^ pA ∂μ) ^ lam * (∫ x, F x ^ pB ∂μ) ^ (1 - lam) ≤
-        (KA ^ pA * R ^ (2 : ℝ)) ^ lam *
-          (KB ^ pB * Λ ^ (2 * (pB - 1)) * R ^ (2 : ℝ)) ^ (1 - lam) := by
-      refine mul_le_mul (Real.rpow_le_rpow hIAnn hEA hlam0)
-        (Real.rpow_le_rpow hIBnn hEB hlam1') (Real.rpow_nonneg hIBnn _)
-        (Real.rpow_nonneg (mul_nonneg (Real.rpow_nonneg hKA0 _) hR2) _)
-    have e1 : (KA ^ pA * R ^ (2 : ℝ)) ^ lam = KA ^ (pA * lam) * (R ^ (2 : ℝ)) ^ lam := by
-      rw [Real.mul_rpow (Real.rpow_nonneg hKA0 _) hR2, ← Real.rpow_mul hKA0]
-    have e2 : (KB ^ pB * Λ ^ (2 * (pB - 1)) * R ^ (2 : ℝ)) ^ (1 - lam) =
-        KB ^ (pB * (1 - lam)) * Λ ^ (2 * (pB - 1) * (1 - lam)) *
-          (R ^ (2 : ℝ)) ^ (1 - lam) := by
-      rw [Real.mul_rpow (mul_nonneg (Real.rpow_nonneg hKB0 _) hΛe) hR2,
-        Real.mul_rpow (Real.rpow_nonneg hKB0 _) hΛe, ← Real.rpow_mul hKB0,
-        ← Real.rpow_mul hΛ]
-    refine le_trans h1 (le_trans h2 (le_of_eq ?_))
-    rw [e1, e2]
-    calc KA ^ (pA * lam) * (R ^ (2 : ℝ)) ^ lam *
-          (KB ^ (pB * (1 - lam)) * Λ ^ (2 * (pB - 1) * (1 - lam)) *
-            (R ^ (2 : ℝ)) ^ (1 - lam))
-        = KA ^ (pA * lam) * KB ^ (pB * (1 - lam)) * Λ ^ (2 * (pB - 1) * (1 - lam)) *
-            ((R ^ (2 : ℝ)) ^ lam * (R ^ (2 : ℝ)) ^ (1 - lam)) := by ring
-      _ = KA ^ (pA * lam) * KB ^ (pB * (1 - lam)) * Λ ^ (2 * (pB - 1) * (1 - lam)) *
-            R ^ (2 : ℝ) := by rw [e3]
-  have hZ0 : (0 : ℝ) ≤ KA ^ (pA * lam) * KB ^ (pB * (1 - lam)) *
-      Λ ^ (2 * (pB - 1) * (1 - lam)) * R ^ (2 : ℝ) :=
-    mul_nonneg (mul_nonneg (mul_nonneg (Real.rpow_nonneg hKA0 _) (Real.rpow_nonneg hKB0 _))
-      (Real.rpow_nonneg hΛ _)) hR2
-  have h5 : (∫ x, F x ^ (1 / θ) ∂μ) ^ θ ≤
-      (KA ^ (pA * lam) * KB ^ (pB * (1 - lam)) * Λ ^ (2 * (pB - 1) * (1 - lam)) *
-        R ^ (2 : ℝ)) ^ θ := Real.rpow_le_rpow hIθnn key hθ0.le
-  have h6 : (KA ^ (pA * lam) * KB ^ (pB * (1 - lam)) * Λ ^ (2 * (pB - 1) * (1 - lam)) *
-        R ^ (2 : ℝ)) ^ θ =
-      KA ^ (pA * lam * θ) * KB ^ (pB * (1 - lam) * θ) *
-        Λ ^ (2 * (pB - 1) * (1 - lam) * θ) * R ^ (2 * θ) := by
-    rw [Real.mul_rpow (mul_nonneg (mul_nonneg (Real.rpow_nonneg hKA0 _)
-        (Real.rpow_nonneg hKB0 _)) (Real.rpow_nonneg hΛ _)) hR2,
-      Real.mul_rpow (mul_nonneg (Real.rpow_nonneg hKA0 _) (Real.rpow_nonneg hKB0 _))
-        (Real.rpow_nonneg hΛ _),
-      Real.mul_rpow (Real.rpow_nonneg hKA0 _) (Real.rpow_nonneg hKB0 _),
-      ← Real.rpow_mul hKA0, ← Real.rpow_mul hKB0, ← Real.rpow_mul hΛ, ← Real.rpow_mul hR]
-  rw [h6] at h5
-  refine le_trans h5 ?_
-  have hcA : KA ^ (pA * lam * θ) ≤ KA := by
-    have hθpA0 : 0 ≤ θ * pA := mul_nonneg hθ0.le hpA.le
-    have hexp : pA * lam * θ ≤ 1 := by
-      calc
-        pA * lam * θ = lam * (θ * pA) := by ring
-        _ ≤ 1 * (θ * pA) := mul_le_mul_of_nonneg_right hlam1 hθpA0
-        _ ≤ 1 := by simpa using hθpA
-    calc KA ^ (pA * lam * θ) ≤ KA ^ (1 : ℝ) :=
-          Real.rpow_le_rpow_of_exponent_le hKA hexp
-      _ = KA := Real.rpow_one KA
-  have hcB : KB ^ (pB * (1 - lam) * θ) ≤ KB ^ (2 : ℝ) := by
-    have hθpB0 : 0 ≤ θ * pB := mul_nonneg hθ0.le hpB.le
-    have h1mlam_le : 1 - lam ≤ 1 := by linarith only [hlam0]
-    have hexp : pB * (1 - lam) * θ ≤ 2 := by
-      calc
-        pB * (1 - lam) * θ = (1 - lam) * (θ * pB) := by ring
-        _ ≤ 1 * (θ * pB) := mul_le_mul_of_nonneg_right h1mlam_le hθpB0
-        _ ≤ 2 := by simpa using hθpB
-    exact Real.rpow_le_rpow_of_exponent_le hKB hexp
-  have hrest : (0 : ℝ) ≤ Λ ^ (2 * (pB - 1) * (1 - lam) * θ) * R ^ (2 * θ) :=
-    mul_nonneg (Real.rpow_nonneg hΛ _) (Real.rpow_nonneg hR _)
-  calc KA ^ (pA * lam * θ) * KB ^ (pB * (1 - lam) * θ) *
-        Λ ^ (2 * (pB - 1) * (1 - lam) * θ) * R ^ (2 * θ)
-      = (KA ^ (pA * lam * θ) * KB ^ (pB * (1 - lam) * θ)) *
-          (Λ ^ (2 * (pB - 1) * (1 - lam) * θ) * R ^ (2 * θ)) := by ring
-    _ ≤ (KA * KB ^ (2 : ℝ)) *
-          (Λ ^ (2 * (pB - 1) * (1 - lam) * θ) * R ^ (2 * θ)) :=
-        mul_le_mul_of_nonneg_right
-          (mul_le_mul hcA hcB (Real.rpow_nonneg hKB0 _) hKA0) hrest
-    _ = KA * KB ^ (2 : ℝ) * Λ ^ (2 * (pB - 1) * (1 - lam) * θ) * R ^ (2 * θ) := by ring
+  exact integral_rpow_le_of_two_anchor_bounds (F := F) hFnn hpA hpB hθ0 hlam0 hlam1 hmix
+    hθpA hθpB hΛ hR hKA hKB hIA hIB hEA hEB
 
 end RealCore
 

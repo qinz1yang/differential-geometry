@@ -1,5 +1,6 @@
 import DifferentialGeometry.Geometry.Comparison.Busemann.Ray.CalibratedCoray
 import DifferentialGeometry.Geometry.Comparison.Soul.SoulAngles
+import DifferentialGeometry.Geometry.Geodesic.LocalGeodesic
 
 set_option autoImplicit false
 
@@ -257,40 +258,9 @@ theorem exists_intrinsicGeodesic_eqOn_of_isGeodesicOn
     (hgeo : Geodesic.IsGeodesicOn (I := I) g gamma (Icc a b))
     (hcont : ContinuousOn gamma (Icc a b)) :
     ∃ (q : M) (v : TangentSpace I q) (r : ℝ),
-      EqOn gamma (fun t => intrinsicGeodesic (I := I) g hEnorm q v (t - r)) (Icc a b) := by
-  let r : ℝ := (a + b) / 2
-  let delta : ℝ → M := fun t => gamma (t + r)
-  let q : M := delta 0
-  let v : TangentSpace I q := mfderiv 𝓘(ℝ, ℝ) I delta 0 1
-  let eta := intrinsicGeodesic (I := I) g hEnorm q v
-  have hrleft : a < r := by dsimp [r]; linarith
-  have hrright : r < b := by dsimp [r]; linarith
-  have hmap : MapsTo (fun t : ℝ => t + r) (Icc (a - r) (b - r)) (Icc a b) := by
-    intro t ht
-    constructor <;> linarith [ht.1, ht.2]
-  have hdcont : ContinuousOn delta (Icc (a - r) (b - r)) :=
-    hcont.comp (continuous_id.add continuous_const).continuousOn hmap
-  have hdgeo : Geodesic.IsGeodesicOn (I := I) g delta (Ioo (a - r) (b - r)) := by
-    have h := Geodesic.isGeodesicOn_comp_affine (I := I) (c := 1) (d := r) hgeo
-    intro t ht
-    simpa only [one_mul] using h t (by
-      change 1 * t + r ∈ Icc a b
-      simpa only [one_mul] using hmap (Ioo_subset_Icc_self ht))
-  have heq : EqOn delta eta (Ioo (a - r) (b - r)) := by
-    apply geo_eqOn_of_initial (I := I) g isOpen_Ioo isPreconnected_Ioo
-      (show (0 : ℝ) ∈ Ioo (a - r) (b - r) by constructor <;> linarith)
-      hdgeo ((intrinsicGeodesic_isGeodesic (I := I) g hEnorm q v).isGeodesicOn _)
-      (hdcont.mono Ioo_subset_Icc_self) (intrinsicGeodesic_continuous g hEnorm q v).continuousOn
-    · exact (intrinsicGeodesic_zero (I := I) g hEnorm q v).symm
-    · exact (intrinsicGeodesic_mfderiv_zero (I := I) g hEnorm q v).symm
-  have heqClosed : EqOn delta eta (Icc (a - r) (b - r)) := by
-    apply heq.of_subset_closure hdcont (intrinsicGeodesic_continuous g hEnorm q v).continuousOn
-      Ioo_subset_Icc_self
-    rw [closure_Ioo (by linarith : a - r ≠ b - r)]
-  refine ⟨q, v, r, ?_⟩
-  intro t ht
-  have ht' : t - r ∈ Icc (a - r) (b - r) := by constructor <;> linarith [ht.1, ht.2]
-  simpa only [delta, sub_add_cancel] using heqClosed ht'
+      EqOn gamma (fun t => intrinsicGeodesic (I := I) g hEnorm q v (t - r)) (Icc a b) :=
+  DifferentialGeometry.Geometry.Geodesic.exists_intrinsicGeodesic_eqOn_Icc
+    (I := I) g hEnorm hab hgeo hcont
 
 def IsTotallyConvex (g : SmoothRiemannianMetric I M) (S : Set M) : Prop :=
   ∀ {gamma : ℝ → M} {a b : ℝ}, a ≤ b →
@@ -306,7 +276,9 @@ theorem isTotallyConvex_rayBusemannSublevel
   rcases hab.eq_or_lt with rfl | hab
   · have ht' : t = a := le_antisymm ht.2 ht.1
     simpa only [ht'] using ha
-  obtain ⟨q, v, r, heq⟩ := exists_intrinsicGeodesic_eqOn_of_isGeodesicOn g hEnorm hab hgeo hcont
+  obtain ⟨q, v, r, heq⟩ :=
+    DifferentialGeometry.Geometry.Geodesic.exists_intrinsicGeodesic_eqOn_Icc
+      (I := I) g hEnorm hab hgeo hcont
   rw [heq ht]
   apply intrinsicGeodesic_mem_rayBusemannSublevel (I := I) g hEnorm hsec p q v
     (a := a - r) (b := b - r) ⟨sub_le_sub_right ht.1 r, sub_le_sub_right ht.2 r⟩

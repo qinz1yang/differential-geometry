@@ -1,6 +1,7 @@
 import Mathlib.MeasureTheory.Measure.Lebesgue.VolumeOfBalls
 import DifferentialGeometry.Analysis.Integration.Measure.NormalizedHausdorffMeasure
 import DifferentialGeometry.Geometry.Comparison.Volume.Model
+import DifferentialGeometry.Analysis.Integration.Measure.HausdorffImage
 
 set_option autoImplicit false
 
@@ -28,11 +29,7 @@ theorem ball_le_normalizedHausdorffMeasure_three
     {v : EuclideanSpace ℝ (Fin 3)} {ρ : ℝ} (hρ : 0 ≤ ρ) (himage : ball v ρ ⊆ f '' s) :
     ENNReal.ofReal (euclideanUnitBallVolume 3 * ρ ^ 3) / (K : ℝ≥0∞) ^ 3 ≤
       normalizedHausdorffMeasure 3 s := by
-  have h := (measure_mono (μ := normalizedHausdorffMeasure 3) himage).trans
-    (normalizedHausdorffMeasure_image_le hf 3)
-  rw [normalizedHausdorffMeasure_euclidean, volume_euclidean_ball_three v hρ] at h
-  apply (ENNReal.div_le_iff_le_mul (Or.inl (pow_ne_zero _ (by exact_mod_cast hK.ne')))
-    (Or.inl (ENNReal.pow_ne_top ENNReal.coe_ne_top))).mpr
-  simpa only [mul_comm] using h
+  exact DifferentialGeometry.Analysis.le_normalizedHausdorffMeasure_of_lipschitzOn_image
+    (n := 3) (by norm_num) hf hK hρ himage
 
 end DifferentialGeometry.RicciFlow.LongTime

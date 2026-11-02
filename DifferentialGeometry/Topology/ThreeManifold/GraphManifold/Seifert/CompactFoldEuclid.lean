@@ -239,7 +239,7 @@ def wallSide : Fin 3 → ℂ → ℝ
 
 def triangle : Set ℂ := {z | ∀ i, 0 ≤ σ.wallSide i z}
 
-def refl : Fin 3 → ℂ → ℂ
+protected def refl : Fin 3 → ℂ → ℂ
   | 0 => fun z => conj z
   | 1 => fun z => exp (2 * (σ.θ₃ : ℂ) * I) * conj z
   | 2 => fun z => σ.vertexTwo + exp (-(2 * (σ.θ₂ : ℂ) * I)) * conj (z - σ.vertexTwo)
@@ -266,7 +266,7 @@ theorem conj_vertexOne : conj σ.vertexOne = exp (-(2 * (σ.θ₃ : ℂ) * I)) *
 
 theorem refl_refl (i : Fin 3) (z : ℂ) : σ.refl i (σ.refl i z) = z := by
   fin_cases i
-  · simp [refl]
+  · simp [EuclidShape.refl]
   · change exp (2 * (σ.θ₃ : ℂ) * I) * conj (exp (2 * (σ.θ₃ : ℂ) * I) * conj z) = z
     rw [exp_two_mul_conj, ← mul_assoc, ← Complex.exp_add, add_neg_cancel, Complex.exp_zero,
       one_mul]
@@ -346,7 +346,7 @@ theorem im_conj_mul (a w : ℂ) : (conj a * conj w).im = -(a * w).im := by
 
 theorem wallSide_refl (i : Fin 3) (z : ℂ) : σ.wallSide i (σ.refl i z) = -σ.wallSide i z := by
   fin_cases i
-  · simp [wallSide, refl]
+  · simp [wallSide, EuclidShape.refl]
   · change (exp ((σ.θ₃ : ℂ) * I) * conj (exp (2 * (σ.θ₃ : ℂ) * I) * conj z)).im =
       -(exp ((σ.θ₃ : ℂ) * I) * conj z).im
     rw [exp_two_mul_conj, ← mul_assoc, ← Complex.exp_add,

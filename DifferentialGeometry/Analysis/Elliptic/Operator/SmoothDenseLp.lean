@@ -28,7 +28,7 @@ private local instance : BorelSpace M := ⟨rfl⟩
 
 variable [I.Boundaryless] [T2Space M] [CompactSpace M]
 
-def SmoothScalar.toContinuousMap {g : SmoothRiemannianMetric I M}
+protected def SmoothScalar.toContinuousMap {g : SmoothRiemannianMetric I M}
     (f : SmoothScalar g) : C(M, ℝ) :=
   ⟨f.toFun, f.smooth.continuous⟩
 

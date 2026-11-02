@@ -39,6 +39,7 @@ theorem exists_level_point_between {M : Type*} [TopologicalSpace M]
     (h₁ : metricScalarAt g y₁ ≤ a) (h₂ : b ≤ metricScalarAt g y₂) (hac : a ≤ c)
     (hcb : c ≤ b) :
     ∃ z ∈ riemannianBallOf g p ρ, metricScalarAt g z = c ∧ z ∈ connectedComponent p := by
+  have hSigma_keep : SigmaCompactSpace M := ‹SigmaCompactSpace M›
   have hpc := isPathConnected_riemannianBallOf (I := ThreeModel) g p hρ
   have hpre := hpc.isConnected.isPreconnected
   have hpm : p ∈ riemannianBallOf g p ρ := by

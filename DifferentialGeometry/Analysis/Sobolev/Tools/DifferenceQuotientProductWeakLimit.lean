@@ -65,9 +65,17 @@ theorem ae_hasWeakPartialDeriv_spatialSteklovAverage (k : Fin d) (h : ℝ) (u : 
     Measure.ae_ae_of_ae_prod (Lp.coeFn_spatialDiffQuot k h u),
     Measure.ae_ae_of_ae_prod (Lp.coeFn_spatialSteklovAverage (EuclideanSpace.single k 1) h u)]
     with t ht hdiff hav
-  have hweak := hasWeakPartialDeriv_integral_translate ht k h
+  have hweak := hasWeakPartialDeriv_steklovAverage (d := d) (ht.locallyIntegrable (by norm_num)) k h
+  have hconv : (fun x => (u (t, x + h • EuclideanSpace.single k 1) - u (t, x)) / h) =
+      diffQuot k h (fun x => u (t, x)) := by
+    funext x
+    by_cases hh : h = 0
+    · subst h
+      simp [diffQuot]
+    · rw [diffQuot_apply_of_ne k hh]
   intro φ hφ hφc hφs
   have htest := hweak φ hφ hφc hφs
+  rw [hconv] at htest
   simp only [Measure.restrict_univ] at htest ⊢
   have hl : (∫ x, Lp.spatialSteklovAverage (EuclideanSpace.single k 1) h u (t, x) *
         fderiv ℝ φ x (EuclideanSpace.single k 1)) =

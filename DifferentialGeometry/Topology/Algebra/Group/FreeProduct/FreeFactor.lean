@@ -10,10 +10,10 @@ namespace DifferentialGeometry.GroupTheory
 def IsFreeFactor (G H : Type u) [Group G] [Group H] : Prop :=
   ∃ (K : Type u) (_ : Group K), Nonempty (H ≃* Monoid.Coprod G K)
 
-theorem IsFreeFactor.refl (G : Type u) [Group G] : IsFreeFactor G G :=
+protected theorem IsFreeFactor.refl (G : Type u) [Group G] : IsFreeFactor G G :=
   ⟨PUnit, inferInstance, ⟨(MulEquiv.coprodPUnit G).symm⟩⟩
 
-theorem IsFreeFactor.trans {G H J : Type u} [Group G] [Group H] [Group J]
+protected theorem IsFreeFactor.trans {G H J : Type u} [Group G] [Group H] [Group J]
     (h : IsFreeFactor G H) (k : IsFreeFactor H J) : IsFreeFactor G J := by
   obtain ⟨K, hK, ⟨e⟩⟩ := h
   obtain ⟨L, hL, ⟨f⟩⟩ := k
@@ -21,7 +21,7 @@ theorem IsFreeFactor.trans {G H J : Type u} [Group G] [Group H] [Group J]
     ⟨f.trans ((e.coprodCongr (MulEquiv.refl L)).trans
       (MulEquiv.coprodAssoc G K L))⟩⟩
 
-theorem IsFreeFactor.congr {G H G' H' : Type u}
+protected theorem IsFreeFactor.congr {G H G' H' : Type u}
     [Group G] [Group H] [Group G'] [Group H']
     (h : IsFreeFactor G H) (e : G ≃* G') (f : H ≃* H') :
     IsFreeFactor G' H' := by

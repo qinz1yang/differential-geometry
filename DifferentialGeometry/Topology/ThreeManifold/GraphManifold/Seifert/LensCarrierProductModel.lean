@@ -1,4 +1,6 @@
 import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.LensCarrierArithmetic
+import DifferentialGeometry.Geometry.Coordinates.SphereEquator
+import DifferentialGeometry.Geometry.Coordinates.SphereHemisphere
 
 set_option autoImplicit false
 
@@ -13,15 +15,7 @@ namespace DifferentialGeometry.Topology.ThreeManifold.Seifert
 abbrev ProductSphere := sphere (0 : EuclideanSpace ℝ (Fin 3)) 1
 
 def productSphereCoordinates : EuclideanSpace ℝ (Fin 3) ≃L[ℝ] ℂ × ℝ :=
-  LinearEquiv.toContinuousLinearEquiv
-    { toFun := fun x => (⟨x 0, x 1⟩, x 2)
-      invFun := fun z => !₂[z.1.re, z.1.im, z.2]
-      map_add' := fun x y => by
-        refine Prod.ext (Complex.ext ?_ ?_) ?_ <;> simp
-      map_smul' := fun c x => by
-        refine Prod.ext (Complex.ext ?_ ?_) ?_ <;> simp
-      left_inv := fun x => by ext i; fin_cases i <;> simp
-      right_inv := fun z => by ext <;> simp }
+  DifferentialGeometry.Geometry.spherePlaneHeightCoordinates
 
 theorem productSphereCoordinates_norm_sq (x : EuclideanSpace ℝ (Fin 3)) :
     ‖x‖ ^ 2 = ‖(productSphereCoordinates x).1‖ ^ 2 + (productSphereCoordinates x).2 ^ 2 := by
@@ -85,14 +79,7 @@ theorem productSphereHeight_smooth :
   c.contDiff.contMDiff.comp contMDiff_coe_sphere
 
 def productHemisphere (b : Bool) (z : UnitDisc.{0}) : ProductSphere :=
-  let w := if b then z.down.val else star z.down.val
-  let h := if b then ‖z.down.val‖ ^ 2 - 1 else 1 - ‖z.down.val‖ ^ 2
-  productSphereOfCoordinates (Real.sqrt (2 - ‖z.down.val‖ ^ 2) • w) h (by
-    have hb : ‖z.down.val‖ ^ 2 ≤ 1 := z.down.property
-    rw [norm_smul, mul_pow, Real.norm_eq_abs, sq_abs,
-      Real.sq_sqrt (by linarith : 0 ≤ 2 - ‖z.down.val‖ ^ 2)]
-    dsimp only [w, h]
-    cases b <;> simp only [Bool.false_eq_true, ↓reduceIte, norm_star] <;> ring)
+  DifferentialGeometry.Geometry.discToClosedHemisphere b z
 
 theorem productHemisphere_plane (b : Bool) (z : UnitDisc.{0}) :
     productSpherePlane (productHemisphere b z) =
@@ -470,57 +457,8 @@ theorem productEquatorRadius_smooth :
   · rw [productEquatorRadius, seamClamp_of_mem hs.1.le hs.2.le]
 
 def productEquator :
-    PartialDiffeomorph ((𝓡 1).prod 𝓘(ℝ, ℝ)) (𝓡 2) (Circle × ℝ) ProductSphere ∞ where
-  toFun := productEquatorMap
-  invFun := productEquatorInv
-  source := {y | -1 < y.2 ∧ y.2 < 1}
-  target := {x | productSpherePlane x ≠ 0}
-  map_source' := by
-    intro y hy
-    change productSpherePlane (productEquatorMap y) ≠ 0
-    rw [productEquatorMap_plane]
-    exact smul_ne_zero (productEquatorRadius_pos hy).ne' (Circle.coe_ne_zero _)
-  map_target' := fun x hx => productEquator_height_mem hx
-  left_inv' := by
-    intro y hy
-    apply Prod.ext
-    · change unitOf (productSpherePlane (productEquatorMap y)) = y.1
-      rw [productEquatorMap_plane]
-      exact unitOf_smul (productEquatorRadius_pos hy) y.1
-    · exact (productEquatorMap_height y).trans (seamClamp_of_mem hy.1.le hy.2.le)
-  right_inv' := by
-    intro x hx
-    apply productSphere_ext
-    · rw [productEquatorMap_plane]
-      change productEquatorRadius (productSphereHeight x) •
-        (unitOf (productSpherePlane x) : ℂ) = productSpherePlane x
-      rw [productEquatorRadius_height, norm_smul_unitOf]
-    · rw [productEquatorMap_height]
-      exact seamClamp_of_mem (productSphereHeight_bounds x).1 (productSphereHeight_bounds x).2
-  open_source :=
-    (isOpen_lt continuous_const continuous_snd).inter (isOpen_lt continuous_snd continuous_const)
-  open_target := isOpen_ne.preimage productSpherePlane_smooth.continuous
-  contMDiffOn_toFun := by
-    have ho : IsOpen {y : Circle × ℝ | -1 < y.2 ∧ y.2 < 1} :=
-      (isOpen_lt continuous_const continuous_snd).inter
-        (isOpen_lt continuous_snd continuous_const)
-    apply contMDiffOn_sphere_of_val ho
-    have hs : ContMDiffOn ((𝓡 1).prod 𝓘(ℝ, ℝ)) 𝓘(ℝ, ℝ) ∞
-        (fun y : Circle × ℝ => y.2) {y | -1 < y.2 ∧ y.2 < 1} :=
-      contMDiff_snd.contMDiffOn
-    have hr := productEquatorRadius_smooth.contMDiffOn.comp hs (fun y hy => hy)
-    have hp := contMDiffOn_smul_of_real hr
-      (contMDiff_circle_coe.comp contMDiff_fst).contMDiffOn
-    have hh : ContMDiffOn ((𝓡 1).prod 𝓘(ℝ, ℝ)) 𝓘(ℝ, ℝ) ∞
-        (fun y : Circle × ℝ => seamClamp y.2) {y | -1 < y.2 ∧ y.2 < 1} := by
-      apply hs.congr
-      intro y hy
-      exact seamClamp_of_mem hy.1.le hy.2.le
-    exact productSphereCoordinates.symm.contDiff.contMDiff.comp_contMDiffOn
-      (hp.prodMk_space hh)
-  contMDiffOn_invFun :=
-    (contMDiffOn_unitOf.comp productSpherePlane_smooth.contMDiffOn (fun x hx => hx)).prodMk
-      productSphereHeight_smooth.contMDiffOn
+    PartialDiffeomorph ((𝓡 1).prod 𝓘(ℝ, ℝ)) (𝓡 2) (Circle × ℝ) ProductSphere ∞ :=
+  DifferentialGeometry.Geometry.sphereEquatorCoordinates
 
 theorem productEquator_source :
     productEquator.source = {y | -1 < y.2 ∧ y.2 < 1} := rfl

@@ -207,7 +207,7 @@ def psiC (z : ℂ) : Circle := Circle.exp (-(K.phase.theta z (K.D.f z)))
 def liftP (x : ModelCoordinates) : ℂ × Circle :=
   (K.D.f (planeOf x), eC (x 2 / K.ℓ) * K.psiC (planeOf x))
 
-def liftM (x : ModelCoordinates) : ℂ × Circle := conjPair (K.liftP (reflectMap K.c₀ x))
+protected def liftM (x : ModelCoordinates) : ℂ × Circle := conjPair (K.liftP (reflectMap K.c₀ x))
 
 def betaOne (z : ℂ) : ℝ :=
   -(K.phase.psi K.σ.vertexOne z / K.ℓ) -
@@ -431,7 +431,7 @@ theorem liftM_eq_liftP {x : ModelCoordinates} (hV : planeOf x ∈ K.D.V 0)
   set z := planeOf x with hz
   have hfl : K.D.f (conj z) = conj (K.D.f z) := f_refl' K.D 0 hV
   have hθ := K.phase.theta_wallZero (z := z) (z' := conj z) hre (K.psi_vertexTwo_conj z)
-  unfold liftM liftP conjPair
+  unfold FlatDatum.liftM liftP conjPair
   rw [planeOf_reflectMap, ← hz, hfl, Complex.conj_conj, reflectMap_two]
   congr 1
   rw [psiC, hfl, mul_inv, ← Circle.exp_neg, neg_neg, eC, eC, ← Circle.exp_neg, ← Circle.exp_add,

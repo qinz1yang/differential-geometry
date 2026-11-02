@@ -193,7 +193,7 @@ theorem center_eq (F : datumIsometry d d') :
   simpa only [d.center_eq, d'.center_eq] using
     F.chart_eq (cylinderCenter δ d.precision_pos)
 
-def refl (d : normalizedDatum g x₀ δ k) : datumIsometry d d where
+protected def refl (d : normalizedDatum g x₀ δ k) : datumIsometry d d where
   source := ⊤
   target := ⊤
   image_source := fun _ => Set.mem_univ _

@@ -265,7 +265,7 @@ def IsLocallyFiniteRegularNeighborhoodOf (N K U : Set X) : Prop :=
     N ∈ nhdsSet K ∧
     IsLocallyFinitePolyhedralManifoldWithBoundary (n := n) n N
 
-theorem IsLocallyFiniteRegularNeighborhoodOf.mem_nhdsSet {N K U : Set X}
+protected theorem IsLocallyFiniteRegularNeighborhoodOf.mem_nhdsSet {N K U : Set X}
     (h : IsLocallyFiniteRegularNeighborhoodOf (n := n) N K U) : N ∈ nhdsSet K := by
   exact h.2.1
 

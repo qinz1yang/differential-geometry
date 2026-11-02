@@ -1,6 +1,7 @@
 import DifferentialGeometry.Topology.ThreeManifold.SelfAttachment.Collar
 import DifferentialGeometry.Topology.ThreeManifold.SelfAttachment.Sphere.RadialReparametrization
 import DifferentialGeometry.Topology.ThreeManifold.SelfAttachment.Sphere.Topology
+import DifferentialGeometry.Topology.Manifold.IntervalDiffeomorphism
 
 set_option autoImplicit false
 noncomputable section
@@ -20,7 +21,7 @@ def reparametrizationHomeomorph : Space f ≃ₜ Space f := by
     SelfAttachment.boundaryInclusion (attachingMap f)
     SelfAttachment.boundaryInclusion (attachingMap f)
     (Homeomorph.refl _) (Homeomorph.refl _)
-    ((Homeomorph.refl SphereTwo).prodCongr (Manifold.unitIntervalRestriction D hI).toHomeomorph)
+    ((Homeomorph.refl SphereTwo).prodCongr (Diffeomorph.of_image_Icc D hI).toHomeomorph)
   · intro q
     rfl
   · rintro ⟨b, z⟩

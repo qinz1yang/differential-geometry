@@ -7,6 +7,7 @@ import DifferentialGeometry.Geometry.Thurston.ModelAtlas.LocalPullback
 import DifferentialGeometry.Geometry.Thurston.Models.HomogeneousCompleteness
 import DifferentialGeometry.Geometry.Thurston.Transport
 import DifferentialGeometry.Topology.Manifold.ContMDiff.OpenSubtype
+import DifferentialGeometry.Analysis.Integration.Measure.AddHaar.HalfSpace
 
 set_option autoImplicit false
 noncomputable section
@@ -60,7 +61,7 @@ theorem smul_def (γ : TorusLattice) (x : E3) :
     γ • x = LinearIsometryEquiv.refl ℝ E3 x + γ.translationPart :=
   rfl
 
-theorem smul_apply (γ : TorusLattice) (x : E3) (i : Fin 3) :
+protected theorem smul_apply (γ : TorusLattice) (x : E3) (i : Fin 3) :
     (γ • x) i = x i + γ.shift i :=
   rfl
 
@@ -68,7 +69,7 @@ theorem eq_one_of_smul_eq (γ : TorusLattice) (x : E3) (h : γ • x = x) : γ =
   ext1
   funext i
   have hi := congrArg (fun y : E3 => y i) h
-  simp only [smul_apply, add_eq_left, Int.cast_eq_zero] at hi
+  simp only [TorusLattice.smul_apply, add_eq_left, Int.cast_eq_zero] at hi
   exact hi
 
 theorem finite_norm_translationPart_le (R : ℝ) :
@@ -632,29 +633,17 @@ theorem inner_self_le_coordinateInner_hyperbolic (p v : E3) (hp : p 2 ≤ 0) :
   simp [coordinateInner, coordinateCoframe, Fin.sum_univ_three]
   nlinarith [mul_self_nonneg (v 0), mul_self_nonneg (v 1)]
 
+private theorem euclideanSpace_proj_two_ne_zero :
+    (EuclideanSpace.proj (2 : Fin 3) : E3 →L[ℝ] ℝ) ≠ 0 := by
+  intro h
+  have hz := congrArg (fun f : E3 →L[ℝ] ℝ => f modelZAxis) h
+  simp [modelZAxis, EuclideanSpace.proj] at hz
+
 theorem addHaar_lowerHalfSpace_eq_top [MeasurableSpace E3] [BorelSpace E3]
     (μ : MeasureTheory.Measure E3) [μ.IsAddHaarMeasure] : μ {p : E3 | p 2 ≤ 0} = ⊤ := by
-  have hball (n : ℕ) : Metric.closedBall (-(n : ℝ) • modelZAxis) n ⊆ {p : E3 | p 2 ≤ 0} := by
-    intro p hp
-    have h1 := PiLp.norm_apply_le (p - (-(n : ℝ) • modelZAxis)) 2
-    have h2 : ‖p - (-(n : ℝ) • modelZAxis)‖ ≤ n := mem_closedBall_iff_norm.mp hp
-    have h3 : (p - (-(n : ℝ) • modelZAxis)) 2 = p 2 + n := by simp [modelZAxis]
-    rw [h3, Real.norm_eq_abs] at h1
-    change p 2 ≤ 0
-    linarith [(abs_le.mp (h1.trans h2)).2]
-  have hpos : μ (Metric.ball 0 1) ≠ 0 := (Metric.measure_ball_pos μ 0 one_pos).ne'
-  have hlim : Filter.Tendsto (fun n : ℕ => μ (Metric.closedBall (-(n : ℝ) • modelZAxis) n))
-      Filter.atTop (𝓝 ⊤) := by
-    have hpow : Filter.Tendsto (fun n : ℕ => ENNReal.ofReal ((n : ℝ) ^ Module.finrank ℝ E3))
-        Filter.atTop (𝓝 ⊤) :=
-      ENNReal.tendsto_ofReal_atTop.comp ((Filter.tendsto_pow_atTop (by simp)).comp
-        tendsto_natCast_atTop_atTop)
-    have h := ENNReal.Tendsto.mul_const (b := μ (Metric.ball 0 1)) hpow
-      (Or.inl ENNReal.top_ne_zero)
-    rw [ENNReal.top_mul hpos] at h
-    refine h.congr fun n => ?_
-    rw [MeasureTheory.Measure.addHaar_closedBall μ _ (Nat.cast_nonneg n)]
-  exact top_unique (le_of_tendsto' hlim fun n => MeasureTheory.measure_mono (hball n))
+  simpa using
+    Measure.addHaar_halfSpace_eq_top μ (EuclideanSpace.proj (2 : Fin 3))
+      euclideanSpace_proj_two_ne_zero 0
 
 theorem coordinateHyperbolic_volume_eq_top :
     Integral.Measure.riemannianVolumeMeasure (𝓡 3) E3 (coordinateModelMetric .hyperbolic)
@@ -676,7 +665,9 @@ theorem coordinateHyperbolic_volume_eq_top :
         (MeasureTheory.volume : MeasureTheory.Measure E3) :=
       Integral.Measure.riemannianVolumeMeasure_euclideanMetric
     rw [hv]
-    exact addHaar_lowerHalfSpace_eq_top _
+    simpa using
+      Measure.addHaar_halfSpace_eq_top MeasureTheory.volume (EuclideanSpace.proj (2 : Fin 3))
+        euclideanSpace_proj_two_ne_zero 0
   have h1 := MeasureTheory.Measure.le_iff'.mp hle Set.univ
   rw [MeasureTheory.Measure.restrict_apply_univ, MeasureTheory.Measure.smul_apply,
     MeasureTheory.Measure.restrict_apply_univ, one_pow, Real.sqrt_one, ENNReal.ofReal_one,

@@ -6,6 +6,7 @@ import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.History.PreparedSpa
 import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.History.PreparedSpatialStatePort
 import DifferentialGeometry.Topology.ThreeManifold.EventData
 import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.History.PreparedSpatialQualityTransport
+import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.HistoryShiftTransport
 
 set_option autoImplicit false
 noncomputable section
@@ -29,14 +30,38 @@ namespace ReserveShiftedTracePresentation
 variable {K J : ObservedHistory.{u}} {c : ℝ} {offset : ℕ}
   (A : ReserveShiftedTracePresentation K J c offset)
 
+private theorem traceEquiv_eq_backwardPointTrace_shiftEquiv
+    {first last : Fin (K.eventCount + 1)} {hle : first ≤ last}
+    {p : (K.stage last).Carrier} :
+    A.traceEquiv first last hle p =
+      DifferentialGeometry.PDE.RicciFlow.Surgery.Topology.ObservedHistory.backwardPointTrace_shiftEquiv
+        A.count_eq A.time_eq A.stage_eq A.metric_heq (fun i => A.crossing_iff i)
+        first last hle p := by
+  apply Equiv.ext
+  intro B
+  exact Subsingleton.elim _ _
+
+private theorem timeTraceEquiv_eq_backwardPointTrace_shiftEquiv_time
+    (hhor : J.horizon = K.horizon + c)
+    (a t : Icc (0 : ℝ) K.horizon) (hat : a ≤ t) (p : (K.stageAt t).Carrier) :
+    A.timeTraceEquiv hhor a t hat p =
+      DifferentialGeometry.PDE.RicciFlow.Surgery.Topology.ObservedHistory.backwardPointTrace_shiftEquiv_time
+        A.count_eq A.time_eq A.stage_eq A.metric_heq (fun i => A.crossing_iff i)
+        hhor a t hat p := by
+  apply Equiv.ext
+  intro B
+  exact Subsingleton.elim _ _
+
 private theorem traceEquiv_point_heq {first last : Fin (K.eventCount + 1)} {hle : first ≤ last}
     {p : (K.stage last).Carrier} (B : BackwardPointTrace K first last hle p)
     (j : Fin (K.eventCount + 1)) (hf : first ≤ j) (hl : j ≤ last) :
     HEq ((A.traceEquiv first last hle p B).point (A.stageIndex j)
       ((A.stageIndex_le_iff _ _).mpr hf) ((A.stageIndex_le_iff _ _).mpr hl))
-      (B.point j hf hl) :=
-  A.pushTracePoint_heq B j hf hl ((A.stageIndex_le_iff first j).mpr hf)
-    ((A.stageIndex_le_iff j last).mpr hl)
+      (B.point j hf hl) := by
+  rw [A.traceEquiv_eq_backwardPointTrace_shiftEquiv]
+  exact
+    DifferentialGeometry.PDE.RicciFlow.Surgery.Topology.ObservedHistory.backwardPointTrace_shiftEquiv_point_heq
+      A.count_eq A.time_eq A.stage_eq A.metric_heq (fun i => A.crossing_iff i) B j hf hl
 
 private theorem timeTraceEquiv_point_heq (hhor : J.horizon = K.horizon + c)
     {a t : Icc (0 : ℝ) K.horizon} {hat : a ≤ t} {p : (K.stageAt t).Carrier}
@@ -49,9 +74,10 @@ private theorem timeTraceEquiv_point_heq (hhor : J.horizon = K.horizon + c)
       (J.activeStage_mono ((A.shiftTime_le_iff hhor s t).mpr hst)))
       (B.point (K.activeStage s)
         (K.activeStage_mono has) (K.activeStage_mono hst)) := by
-  unfold timeTraceEquiv
-  exact (traceIndexEquiv_point_heq _ _ _ _ _ _ _ _ (A.activeStage_shift_eq hhor s) _ _ _ _).trans
-    (A.traceEquiv_point_heq B _ _ _)
+  rw [A.timeTraceEquiv_eq_backwardPointTrace_shiftEquiv_time]
+  exact
+    DifferentialGeometry.PDE.RicciFlow.Surgery.Topology.ObservedHistory.backwardPointTrace_shiftEquiv_time_point_heq
+      A.count_eq A.time_eq A.stage_eq A.metric_heq (fun i => A.crossing_iff i) hhor B s has hst
 
 private theorem timeTraceEquiv_controlled (hhor : J.horizon = K.horizon + c)
     {a t : Icc (0 : ℝ) K.horizon} {hat : a ≤ t} {p : (K.stageAt t).Carrier}
@@ -59,54 +85,18 @@ private theorem timeTraceEquiv_controlled (hhor : J.horizon = K.horizon + c)
       (K.activeStage_mono hat) p) (r : ℝ) (hB : B.isRmControlled (hat := hat) r) :
     (A.timeTraceEquiv hhor a t hat p B).isRmControlled
       (hat := (A.shiftTime_le_iff hhor a t).mpr hat) r := by
-  apply controlled_of_regular _ r
-  intro s has hst
-  let v : Icc (0 : ℝ) K.horizon := ⟨(s : ℝ) - c, by
-    have ha0 := a.property.1
-    change (a : ℝ) + c ≤ (s : ℝ) at has
-    linarith, by
-    have htK := t.property.2
-    change (s : ℝ) ≤ (t : ℝ) + c at hst
-    linarith⟩
-  have he : A.shiftTime hhor v = s := by apply Subtype.ext; dsimp [shiftTime, v]; ring
-  have hav : a ≤ v := by
-    change (a : ℝ) ≤ (s : ℝ) - c
-    change (a : ℝ) + c ≤ (s : ℝ) at has
-    linarith
-  have hvt : v ≤ t := by
-    change (s : ℝ) - c ≤ (t : ℝ)
-    change (s : ℝ) ≤ (t : ℝ) + c at hst
-    linarith
-  have hn := normSq_eq_of_metric_heq (A.stageAt_shift_eq hhor v)
-    (A.sliceMetric_shift_heq hhor v) (A.timeTraceEquiv_point_heq (hat := hat) hhor B v hav hvt)
-  have hb := hB.1 v hav hvt
-  rw [← hn] at hb
-  clear_value v
-  subst he
-  exact hb
+  rw [A.timeTraceEquiv_eq_backwardPointTrace_shiftEquiv_time]
+  exact
+    DifferentialGeometry.PDE.RicciFlow.Surgery.Topology.ObservedHistory.backwardPointTrace_shiftEquiv_time_isRmControlled
+      A.count_eq A.time_eq A.stage_eq A.metric_heq (fun i => A.crossing_iff i) hhor B r hB
 
 private theorem transport_ball (hhor : J.horizon = K.horizon + c)
     (t : Icc (0 : ℝ) K.horizon) (p : (K.stageAt t).Carrier) (r : ℝ)
     (hball : K.isParabolicallyRmControlledBall t p r) :
     J.isParabolicallyRmControlledBall (A.shiftTime hhor t)
-      ((A.stageAt_shift_eq hhor t).symm ▸ p) r := by
-  obtain ⟨hr, a, hat, ha, htraces⟩ := hball
-  have hat' := (A.shiftTime_le_iff hhor a t).mpr hat
-  refine ⟨hr, A.shiftTime hhor a, hat', ?_, ?_⟩
-  · change (a : ℝ) + c = ((t : ℝ) + c) - r ^ 2
-    linarith
-  · intro y hy
-    let x : (K.stageAt t).Carrier := castPoint (A.stageAt_shift_eq hhor t) y
-    have hx : x ∈ riemannianBallOf (K.stageMetric (K.activeStage t) t) p r :=
-      (ball_mem_iff_of_metric_heq (A.stageAt_shift_eq hhor t)
-        (A.sliceMetric_shift_heq hhor t) (castPoint_heq _ y).symm
-        (castPoint_heq _ p) r).mp hy
-    obtain ⟨B, hB⟩ := htraces x hx
-    have he : ((A.stageAt_shift_eq hhor t).symm ▸ x :
-        (J.stageAt (A.shiftTime hhor t)).Carrier) = y :=
-      eq_of_heq ((castPoint_heq _ x).trans (castPoint_heq _ y))
-    exact he ▸ ⟨A.timeTraceEquiv hhor a t hat x B,
-      A.timeTraceEquiv_controlled hhor B r hB⟩
+      ((A.stageAt_shift_eq hhor t).symm ▸ p) r :=
+  DifferentialGeometry.PDE.RicciFlow.Surgery.Topology.ObservedHistory.isParabolicallyRmControlledBall_shift
+    A.count_eq A.time_eq A.stage_eq A.metric_heq (fun i => A.crossing_iff i) hhor t p r hball
 
 end ReserveShiftedTracePresentation
 

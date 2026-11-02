@@ -93,31 +93,46 @@ omit [NeZero (Module.finrank ℝ E)] in
 lemma norm_inclusionFun_le {τ σ : ℝ} (hτσ : τ ≤ σ)
     (T : ScalarHs (I := I) (M := M) g σ) :
     ‖inclusionFun (I := I) (M := M) hτσ T‖ ≤ ‖T‖ := by
-  have h_t_sq : ‖inclusionFun (I := I) (M := M) hτσ T‖ ^ 2 =
-      ∑' i, scalarSobolevWeight (I := I) (M := M) i τ * (T.coeff i) ^ 2 := by
-    have h := norm_sq_eq_tsum (I := I) (M := M)
-      (inclusionFun (I := I) (M := M) hτσ T)
-    rwa [inclusionFun_coeff] at h
-  have h_s_sq : ‖T‖ ^ 2 =
-      ∑' i, scalarSobolevWeight (I := I) (M := M) i σ * (T.coeff i) ^ 2 :=
-    norm_sq_eq_tsum (I := I) (M := M) T
-  have h_le_terms : ∀ i : EigenIdx (I := I) (M := M) g,
-      scalarSobolevWeight (I := I) (M := M) i τ * (T.coeff i) ^ 2 ≤
-        scalarSobolevWeight (I := I) (M := M) i σ * (T.coeff i) ^ 2 := by
-    intro i
-    exact mul_le_mul_of_nonneg_right
-      (scalarSobolevWeight_mono (I := I) (M := M) i hτσ) (sq_nonneg _)
-  have h_tsum_le :
-      ∑' i, scalarSobolevWeight (I := I) (M := M) i τ * (T.coeff i) ^ 2 ≤
-        ∑' i, scalarSobolevWeight (I := I) (M := M) i σ *
-          (T.coeff i) ^ 2 :=
-    Summable.tsum_le_tsum h_le_terms
-      (weighted_summable_of_le (I := I) (M := M) hτσ T) T.weighted_summable
-  have h_sq_le : ‖inclusionFun (I := I) (M := M) hτσ T‖ ^ 2 ≤ ‖T‖ ^ 2 := by
-    rw [h_t_sq, h_s_sq]; exact h_tsum_le
-  have h1 : 0 ≤ ‖inclusionFun (I := I) (M := M) hτσ T‖ := norm_nonneg _
-  have h2 : 0 ≤ ‖T‖ := norm_nonneg T
-  nlinarith [h_sq_le, h1, h2]
+  let eσ := weightedL2IsometryEquiv (I := I) (M := M) (g := g) (σ := σ)
+  let eτ := weightedL2IsometryEquiv (I := I) (M := M) (g := g) (σ := τ)
+  have hmap : eτ (inclusionFun (I := I) (M := M) hτσ T) =
+      _root_.DifferentialGeometry.Analysis.WeightedL2.inclusion
+        (fun i : EigenIdx (I := I) (M := M) g =>
+          scalarSobolevWeight (I := I) (M := M) i τ)
+        (fun i : EigenIdx (I := I) (M := M) g =>
+          scalarSobolevWeight (I := I) (M := M) i σ)
+        (fun i => scalarSobolevWeight_pos (I := I) (M := M) i τ)
+        (fun i => scalarSobolevWeight_pos (I := I) (M := M) i σ)
+        (fun i => scalarSobolevWeight_mono (I := I) (M := M) i hτσ)
+        (eσ T) := by
+    ext i
+    rfl
+  calc
+    ‖inclusionFun (I := I) (M := M) hτσ T‖
+        = ‖eτ (inclusionFun (I := I) (M := M) hτσ T)‖ := by
+            rw [eτ.norm_map]
+    _ = ‖_root_.DifferentialGeometry.Analysis.WeightedL2.inclusion
+          (fun i : EigenIdx (I := I) (M := M) g =>
+            scalarSobolevWeight (I := I) (M := M) i τ)
+          (fun i : EigenIdx (I := I) (M := M) g =>
+            scalarSobolevWeight (I := I) (M := M) i σ)
+          (fun i => scalarSobolevWeight_pos (I := I) (M := M) i τ)
+          (fun i => scalarSobolevWeight_pos (I := I) (M := M) i σ)
+          (fun i => scalarSobolevWeight_mono (I := I) (M := M) i hτσ)
+          (eσ T)‖ := by
+            rw [hmap]
+    _ ≤ ‖eσ T‖ :=
+        _root_.DifferentialGeometry.Analysis.WeightedL2.norm_inclusion_apply_le
+          (fun i : EigenIdx (I := I) (M := M) g =>
+            scalarSobolevWeight (I := I) (M := M) i τ)
+          (fun i : EigenIdx (I := I) (M := M) g =>
+            scalarSobolevWeight (I := I) (M := M) i σ)
+          (fun i => scalarSobolevWeight_pos (I := I) (M := M) i τ)
+          (fun i => scalarSobolevWeight_pos (I := I) (M := M) i σ)
+          (fun i => scalarSobolevWeight_mono (I := I) (M := M) i hτσ)
+          (eσ T)
+    _ = ‖T‖ := by
+        rw [eσ.norm_map]
 
 end ScalarHs
 
@@ -166,7 +181,9 @@ omit [SigmaCompactSpace M] in
 omit [NeZero (Module.finrank ℝ E)] in
 theorem scalarHsInclusion_opNorm_le_one {τ σ : ℝ} (hτσ : τ ≤ σ) :
     ‖scalarHsInclusion (I := I) (M := M) (g := g) hτσ‖ ≤ 1 :=
-  LinearMap.mkContinuous_norm_le _ zero_le_one _
+  ContinuousLinearMap.opNorm_le_bound _ zero_le_one (fun T => by
+    rw [scalarHsInclusion_apply]
+    simpa using norm_inclusionFun_le (I := I) (M := M) hτσ T)
 
 omit [SigmaCompactSpace M] in
 omit [NeZero (Module.finrank ℝ E)] in

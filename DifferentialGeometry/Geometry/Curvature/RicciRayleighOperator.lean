@@ -3,6 +3,7 @@ import DifferentialGeometry.Geometry.Curvature.TraceNormalizedOperator
 import DifferentialGeometry.Geometry.Curvature.DimensionThree.PositiveRicciReaction
 import DifferentialGeometry.Geometry.Metric.Convergence.CovariantDerivative.Pullback
 import DifferentialGeometry.Geometry.Curvature.Bochner.Tensor.Basic
+import DifferentialGeometry.Geometry.Curvature.DimensionThree.CurvatureOperatorRicciShift
 
 set_option autoImplicit false
 noncomputable section
@@ -17,176 +18,82 @@ namespace DifferentialGeometry.Geometry.Curvature
 
 private abbrev E3 := EuclideanSpace ℝ (Fin 3)
 
-private theorem actual_metric_traceData
+private theorem shiftedRayleigh_tangent_eq_upper
     (g : SmoothRiemannianMetric (𝓡 3) E3) (x : E3)
-    (B : Module.Basis (Fin 3) ℝ (TangentSpace (𝓡 3) x))
-    (hB : OrthonormalBasisAt g x B) :
-    RiemannFromRicci3DTraceDataAt g
-      (-metricRicciAt g x) (-metricScalarAt g x)
-      (metricRm04At g x) B := by
-  have hLower :=
-    rm04LowersRm13At_of_realizes
-      g (leviCivitaConnectionOfMetric g)
-      (metricRm13 g) (metricRm04 g)
-      (metricCurvatureSections g).rm13Realizes
-      (metricCurvatureSections g).rm04Realizes x
-  have hcurv :
-      AlgebraicCurvatureSymmetries3
-        (standardRmCompAt B (metricRm04 g x)) :=
-    algebraicCurvatureSymmetries3_standardRmCompAt_of_leviCivita_realizes
-      (g := g) (Rm04 := metricRm04 g)
-      (hRm04 := (metricCurvatureSections g).rm04Realizes) B
-  have hinv : MetricInverseInBasis g x B delta3 :=
-    orthonormal_invBasis3 g B hB
-  have hRicFirst :
-      RicciRealizesRm04FirstTraceAt
-        (metricRicci g x) (metricRm04 g x) delta3 B :=
-    ricciFirstTraceAt_of_rm13 g B delta3 hinv
-      (metricRicci g x) (metricRm13 g x) (metricRm04 g x)
-      ((metricCurvatureSections g).ricciRealizes x) hLower
-  have hScalar :
-      ScalarRealizesRicciTraceAt
-        (metricScalarAt g x) (metricRicci g x) delta3 B := by
-    unfold ScalarRealizesRicciTraceAt
-    rw [metricRicci_apply]
-    exact metricTracePair0SAt_eq_sum_basis
-      g B delta3 hinv (metricRicciAt g x)
-  simpa only [metricRicci_apply, metricRm04_apply] using
-    traceDataOfFirst hB hcurv hRicFirst hScalar
+    (v : TangentSpace (𝓡 3) x) :
+    ((metricScalarAt g x / 2) * g.inner x v v -
+        metricRicciAt g x (vec2 (I := 𝓡 3) v v)) / g.inner x v v =
+      upperRicciRayleighAt g x
+        (NormedSpace.fromTangentSpace (𝕜 := ℝ) (x : E3) v) := by
+  rw [upperRicciRayleighAt, metricRicciAt_apply_eq_ricciTensor]
+  have h : NormedSpace.fromTangentSpace (𝕜 := ℝ) (x : E3) v = v := rfl
+  rw [h]
 
-private theorem actual_operator_matrix_in_ricci_frame
-    (g : SmoothRiemannianMetric (𝓡 3) E3) (x : E3)
-    (B : Module.Basis (Fin 3) ℝ (TangentSpace (𝓡 3) x))
-    (hB : OrthonormalBasisAt g x B)
-    (r1 r2 r3 : ℝ)
-    (hdiag : ∀ i j : Fin 3,
-      metricRicciAt g x (vec2 (I := 𝓡 3) (B i) (B j)) =
-        ricciDiag3 r1 r2 r3 i j) :
-    curvatureOperatorMatrixAt x B (metricAlgebraicCurvatureTensorAt g x) =
-      Matrix.diagonal
-        ![metricScalarAt g x / 2 - r3,
-          metricScalarAt g x / 2 - r2,
-          metricScalarAt g x / 2 - r1] := by
-  have hR : metricScalarAt g x = r1 + r2 + r3 := by
-    change metricTracePair0SAt g (metricRicciAt g x) = _
-    rw [metricTrace_comp_orthonormal B hB]
-    simp [ricciScal3, hdiag, ricciDiag3, Fin.sum_univ_three, Fin.reduceEq]
-  have htrace := actual_metric_traceData g x B hB
-  have hneg (i j : Fin 3) :
-      ricciCompAt B (-metricRicciAt g x) i j =
-        -ricciDiag3 r1 r2 r3 i j := by
-    rw [ricciCompAt_apply]
-    change -metricRicciAt g x
-      (vec2 (I := 𝓡 3) (B i) (B j)) = _
-    rw [hdiag]
-  ext i j
-  change metricRm04At g x
-    (vec4 (I := 𝓡 3)
-      (B (bivectorIndex3 i).1) (B (bivectorIndex3 i).2)
-      (B (bivectorIndex3 j).2) (B (bivectorIndex3 j).1)) = _
-  rw [← rm04CompAt_apply,
-    rm04Comp_displayedRiemannFromRicci3D_at htrace]
-  simp only [hneg]
-  fin_cases i <;> fin_cases j <;>
-    norm_num [bivectorIndex3, Matrix.diagonal, ricciDiag3, delta3, hR,
-      Matrix.cons_val_two,
-      show (0 : Fin 3) ≠ 1 by decide, show (0 : Fin 3) ≠ 2 by decide,
-      show (1 : Fin 3) ≠ 0 by decide, show (1 : Fin 3) ≠ 2 by decide,
-      show (2 : Fin 3) ≠ 0 by decide, show (2 : Fin 3) ≠ 1 by decide] <;>
-    ring
-
-theorem curvatureOperatorLowerBoundAt_iff_neg_leastUpperRicciAt_le
-    (g : SmoothRiemannianMetric (𝓡 3) E3) (x : E3) (K : ℝ) :
-    curvatureOperatorLowerBoundAt g x
-        (metricAlgebraicCurvatureTensorAt g x) K ↔
-      -leastUpperRicciAt g x ≤ K := by
-  obtain ⟨B, r1, r2, r3, hB, h21, h32, hdiag,
-    hmin, _hunit, _hvalue, _hleft, _hright⟩ :=
-    exists_ordered_ricci_frame_leastUpperRicciAt g x
-  have hmat := actual_operator_matrix_in_ricci_frame
-    g x B hB r1 r2 r3 hdiag
-  have hslot :
-      metricRm04StandardAt g x (B 1) (B 2) (B 2) (B 1) =
-        leastUpperRicciAt g x := by
-    have hh := congrArg
-      (fun A : Matrix (Fin 3) (Fin 3) ℝ => A 2 2) hmat
-    simpa [curvatureOperatorMatrixAt, bivectorIndex3,
-      Matrix.diagonal, hmin, metricRm04StandardAt] using hh
-  have hbase (n : ℕ) (c : Fin n → ℝ)
-      (v w : Fin n → TangentSpace (𝓡 3) x) :
-      leastUpperRicciAt g x *
-          algebraicCurvatureIdentityQuadraticEval g c v w ≤
-        algebraicCurvatureOperatorQuadraticEval
-          (metricAlgebraicCurvatureTensorAt g x) c v w := by
-    let a : Fin 3 → ℝ := fun i =>
-      ∑ k : Fin n, c k *
-        (B.repr (v k) (bivectorIndex3 i).1 *
-            B.repr (w k) (bivectorIndex3 i).2 -
-          B.repr (v k) (bivectorIndex3 i).2 *
-            B.repr (w k) (bivectorIndex3 i).1)
-    have hid :
-        algebraicCurvatureIdentityQuadraticEval g c v w =
-          ∑ i : Fin 3, a i ^ 2 :=
-      algebraicCurvatureIdentityQuadraticEval_eq_bivectorNormSq
-        g x c v w B hB
-    have hquad :
-        algebraicCurvatureOperatorQuadraticEval
-            (metricAlgebraicCurvatureTensorAt g x) c v w =
-          ∑ i : Fin 3, ∑ j : Fin 3, a i * a j *
-            curvatureOperatorMatrixAt x B
-              (metricAlgebraicCurvatureTensorAt g x) i j :=
-      algebraicCurvatureOperatorQuadraticEval_eq_bivectorQuad
-        x B (metricAlgebraicCurvatureTensorAt g x) c v w
-    rw [hid, hquad, hmat, hmin]
-    have h0 := mul_nonneg
-      (sub_nonneg.mpr (h32.trans h21)) (sq_nonneg (a 0))
-    have h1 := mul_nonneg
-      (sub_nonneg.mpr h21) (sq_nonneg (a 1))
-    norm_num [Fin.sum_univ_three, Matrix.diagonal, Matrix.cons_val_two, Fin.reduceEq]
-    nlinarith only [h0, h1]
-  constructor
-  · intro hK
-    have hh := hK 1 (fun _ => 1) (fun _ => B 1) (fun _ => B 2)
-    simp only [algebraicCurvatureOperatorQuadraticEval,
-      algebraicCurvatureIdentityQuadraticEval,
-      Fin.sum_univ_one, one_mul] at hh
-    change 0 ≤ metricRm04StandardAt g x (B 1) (B 2) (B 2) (B 1) +
-      K * (g.inner x (B 1) (B 1) * g.inner x (B 2) (B 2) -
-        g.inner x (B 1) (B 2) * g.inner x (B 2) (B 1)) at hh
-    rw [hslot] at hh
-    have h11 : g.inner x (B 1) (B 1) = 1 := by simpa [delta3] using hB 1 1
-    have h22 : g.inner x (B 2) (B 2) = 1 := by simpa [delta3] using hB 2 2
-    have h12 : g.inner x (B 1) (B 2) = 0 := by simpa [delta3, Fin.reduceEq] using hB 1 2
-    have h21 : g.inner x (B 2) (B 1) = 0 := by simpa [delta3, Fin.reduceEq] using hB 2 1
-    rw [h11, h22, h12, h21] at hh
-    norm_num only [mul_one, zero_mul, sub_zero] at hh
-    linarith only [hh]
-  · intro hK n c v w
-    have hb := hbase n c v w
-    have hid :=
-      algebraicCurvatureIdentityQuadraticEval_nonneg g x c v w B hB
-    have hcoeff : 0 ≤ leastUpperRicciAt g x + K := by
-      linarith only [hK]
-    have hm := mul_nonneg hcoeff hid
-    change 0 ≤
-      algebraicCurvatureOperatorQuadraticEval
-          (metricAlgebraicCurvatureTensorAt g x) c v w +
-        K * algebraicCurvatureIdentityQuadraticEval g c v w
-    nlinarith only [hb, hm]
+private theorem sInf_shiftedRicci_eq_leastUpperRicciAt
+    (g : SmoothRiemannianMetric (𝓡 3) E3) (x : E3) :
+    sInf (Set.range fun v : {v : TangentSpace (𝓡 3) x // v ≠ 0} =>
+      ((metricScalarAt g x / 2) * g.inner x v.1 v.1 -
+        metricRicciAt g x (vec2 (I := 𝓡 3) v.1 v.1)) /
+          g.inner x v.1 v.1) = leastUpperRicciAt g x := by
+  classical
+  let e : TangentSpace (𝓡 3) x ≃L[ℝ] E3 :=
+    NormedSpace.fromTangentSpace (𝕜 := ℝ) (x : E3)
+  let f : {v : TangentSpace (𝓡 3) x // v ≠ 0} → ℝ := fun v =>
+    ((metricScalarAt g x / 2) * g.inner x v.1 v.1 -
+      metricRicciAt g x (vec2 (I := 𝓡 3) v.1 v.1)) / g.inner x v.1 v.1
+  obtain ⟨s, hs, _hmin⟩ := exists_unitSphere_minimizer_upperRicciRayleighAt g x
+  have hf_eq (v : {v : TangentSpace (𝓡 3) x // v ≠ 0}) :
+      f v = upperRicciRayleighAt g x (e v.1) :=
+    shiftedRayleigh_tangent_eq_upper g x v.1
+  have hs_ne : s.1 ≠ 0 := Metric.ne_of_mem_sphere s.2 one_ne_zero
+  have hes_ne : e.symm s.1 ≠ 0 := by
+    intro h
+    apply hs_ne
+    have h' := congrArg e h
+    simpa using h'
+  have hf_min : f ⟨e.symm s.1, hes_ne⟩ = leastUpperRicciAt g x := by
+    rw [hf_eq, ContinuousLinearEquiv.apply_symm_apply, hs]
+  have hnonempty : (Set.range f).Nonempty :=
+    ⟨f ⟨e.symm s.1, hes_ne⟩, Set.mem_range_self _⟩
+  have hbdd : BddBelow (Set.range f) := by
+    refine ⟨leastUpperRicciAt g x, ?_⟩
+    rintro y ⟨v, rfl⟩
+    rw [hf_eq v]
+    exact leastUpperRicciAt_le_rayleigh g x (e v.1) (by
+      intro h
+      exact v.2 (e.injective (by simpa using h)))
+  apply le_antisymm
+  · calc
+      sInf (Set.range f) ≤ f ⟨e.symm s.1, hes_ne⟩ :=
+        csInf_le hbdd (Set.mem_range_self _)
+      _ = leastUpperRicciAt g x := hf_min
+  · apply le_csInf hnonempty
+    rintro y ⟨v, rfl⟩
+    rw [hf_eq v]
+    exact leastUpperRicciAt_le_rayleigh g x (e v.1) (by
+      intro h
+      exact v.2 (e.injective (by simpa using h)))
 
 theorem leastCurvatureOperatorEigenvalueAt_eq_leastUpperRicciAt
     (g : SmoothRiemannianMetric (𝓡 3) E3) (x : E3) :
     leastCurvatureOperatorEigenvalueAt g x
         (metricAlgebraicCurvatureTensorAt g x) =
       leastUpperRicciAt g x := by
-  have hset :
-      {K : ℝ | curvatureOperatorLowerBoundAt g x
-        (metricAlgebraicCurvatureTensorAt g x) K} =
-        Ici (-leastUpperRicciAt g x) := by
-    ext K
-    exact curvatureOperatorLowerBoundAt_iff_neg_leastUpperRicciAt_le g x K
-  unfold leastCurvatureOperatorEigenvalueAt
-  rw [hset, csInf_Ici, neg_neg]
+  rw [leastCurvatureOperatorEigenvalue_eq_least_shiftedRicci
+    (I := 𝓡 3) (M := E3) g x
+      (finrank_euclideanSpace_fin (𝕜 := ℝ) (n := 3)),
+    sInf_shiftedRicci_eq_leastUpperRicciAt]
+
+theorem curvatureOperatorLowerBoundAt_iff_neg_leastUpperRicciAt_le
+    (g : SmoothRiemannianMetric (𝓡 3) E3) (x : E3) (K : ℝ) :
+    curvatureOperatorLowerBoundAt g x
+        (metricAlgebraicCurvatureTensorAt g x) K ↔
+      -leastUpperRicciAt g x ≤ K := by
+  obtain ⟨B, hB⟩ := exists_orthonormalBasisAt g x
+    (finrank_euclideanSpace_fin (𝕜 := ℝ) (n := 3))
+  rw [curvatureOperatorLowerBoundAt_iff_neg_leastCurvatureOperatorEigenvalueAt_le
+      (g := g) (x := x) B hB (K := K),
+    leastCurvatureOperatorEigenvalueAt_eq_leastUpperRicciAt g x]
 
 theorem algebraicCurvatureOperatorQuadraticEval_pos_of_leastUpperRicciAt_pos
     (g : SmoothRiemannianMetric (𝓡 3) E3) (x : E3)

@@ -1,4 +1,6 @@
 import Mathlib.MeasureTheory.Function.Holder
+import Mathlib.MeasureTheory.Function.LpSpace.ContinuousFunctions
+import Mathlib.Analysis.Normed.Operator.Mul
 
 noncomputable section
 open Filter MeasureTheory
@@ -128,5 +130,108 @@ theorem norm_double_varying_coefficient_sum_le
       apply Finset.sum_le_sum
       intro j _
       exact hEnorm i j
+
+end MeasureTheory
+
+namespace MeasureTheory
+
+variable {X : Type*} [TopologicalSpace X] [CompactSpace X] [MeasurableSpace X]
+  [BorelSpace X] (μ : Measure X) [IsFiniteMeasure μ]
+
+noncomputable def continuousMapMulLp (φ : C(X, ℝ)) : Lp ℝ 2 μ →L[ℝ] Lp ℝ 2 μ :=
+  ((ContinuousLinearMap.mul ℝ ℝ).holderL μ ∞ 2 2) (ContinuousMap.toLp ∞ μ ℝ φ)
+
+theorem continuousMapMulLp_apply_coeFn (φ : C(X, ℝ)) (f : Lp ℝ 2 μ) :
+    (continuousMapMulLp μ φ f : X → ℝ) =ᵐ[μ] fun x => φ x * f x := by
+  change (((ContinuousLinearMap.mul ℝ ℝ).holderL μ ∞ 2 2)
+      (ContinuousMap.toLp ∞ μ ℝ φ) f : X → ℝ) =ᵐ[μ] fun x => φ x * f x
+  rw [ContinuousLinearMap.holderL_apply_apply]
+  have h := ContinuousLinearMap.coeFn_holder (B := ContinuousLinearMap.mul ℝ ℝ)
+    (r := 2) (ContinuousMap.toLp ∞ μ ℝ φ) f
+  have hφ := ContinuousMap.coeFn_toLp (E := ℝ) (p := ∞) (μ := μ) (𝕜 := ℝ) φ
+  filter_upwards [h, hφ] with x hx hφx
+  rw [hx, hφx]
+  rfl
+
+theorem norm_continuousMapMulLp_apply_le_of_bound (φ : C(X, ℝ)) {C : ℝ}
+    (hφ : ∀ x, |φ x| ≤ C) (f : Lp ℝ 2 μ) :
+    ‖continuousMapMulLp μ φ f‖ ≤ C * ‖f‖ := by
+  apply Lp.norm_le_mul_norm_of_ae_le_mul
+  filter_upwards [continuousMapMulLp_apply_coeFn μ φ f] with x hx
+  rw [hx, norm_mul, Real.norm_eq_abs]
+  exact mul_le_mul_of_nonneg_right (hφ x) (norm_nonneg _)
+
+theorem norm_continuousMapMulLp_apply_le (φ : C(X, ℝ)) (f : Lp ℝ 2 μ) :
+    ‖continuousMapMulLp μ φ f‖ ≤ ‖φ‖ * ‖f‖ := by
+  apply norm_continuousMapMulLp_apply_le_of_bound
+  intro x
+  exact ContinuousMap.norm_coe_le_norm φ x
+
+theorem norm_continuousMapMulLp_le_of_bound (φ : C(X, ℝ)) {C : ℝ} (hC : 0 ≤ C)
+    (hφ : ∀ x, |φ x| ≤ C) :
+    ‖continuousMapMulLp μ φ‖ ≤ C :=
+  ContinuousLinearMap.opNorm_le_bound _ hC
+    (fun f => norm_continuousMapMulLp_apply_le_of_bound μ φ hφ f)
+
+theorem norm_continuousMapMulLp_le (φ : C(X, ℝ)) :
+    ‖continuousMapMulLp μ φ‖ ≤ ‖φ‖ := by
+  apply norm_continuousMapMulLp_le_of_bound
+  · exact norm_nonneg φ
+  · intro x
+    exact ContinuousMap.norm_coe_le_norm φ x
+
+theorem continuousMapMulLp_injective (φ : C(X, ℝ))
+    (hφ : ∀ᵐ x ∂μ, φ x ≠ 0) :
+    Function.Injective (continuousMapMulLp μ φ) := by
+  intro f g hfg
+  apply Lp.ext
+  filter_upwards [hφ, continuousMapMulLp_apply_coeFn μ φ f,
+    continuousMapMulLp_apply_coeFn μ φ g] with x hx hfx hgx
+  have h := congrArg (fun e : Lp ℝ 2 μ => e x) hfg
+  rw [hfx, hgx] at h
+  exact mul_left_cancel₀ hx h
+
+theorem continuousMapMulLp_mul (φ ψ : C(X, ℝ)) :
+    (continuousMapMulLp μ φ).comp (continuousMapMulLp μ ψ) =
+      continuousMapMulLp μ (φ * ψ) := by
+  apply ContinuousLinearMap.ext
+  intro f
+  apply Lp.ext
+  filter_upwards [continuousMapMulLp_apply_coeFn μ φ (continuousMapMulLp μ ψ f),
+    continuousMapMulLp_apply_coeFn μ ψ f,
+    continuousMapMulLp_apply_coeFn μ (φ * ψ) f] with x hφ hψ hmul
+  rw [ContinuousLinearMap.comp_apply, hφ, hψ, hmul]
+  rw [ContinuousMap.mul_apply]
+  ring
+
+theorem continuousMapMulLp_one :
+    continuousMapMulLp μ (1 : C(X, ℝ)) =
+      ContinuousLinearMap.id ℝ (Lp ℝ 2 μ) := by
+  apply ContinuousLinearMap.ext
+  intro f
+  apply Lp.ext
+  filter_upwards [continuousMapMulLp_apply_coeFn μ (1 : C(X, ℝ)) f] with x hx
+  rw [hx, ContinuousLinearMap.id_apply]
+  simp
+
+theorem dist_continuousMapMulLp_le (φ ψ : C(X, ℝ)) :
+    dist (continuousMapMulLp μ φ) (continuousMapMulLp μ ψ) ≤ dist φ ψ := by
+  rw [dist_eq_norm, dist_eq_norm]
+  apply ContinuousLinearMap.opNorm_le_bound _ (norm_nonneg _)
+  intro f
+  rw [sub_apply]
+  apply Lp.norm_le_mul_norm_of_ae_le_mul
+  have hsub := Lp.coeFn_sub
+    (continuousMapMulLp μ φ f) (continuousMapMulLp μ ψ f)
+  have hφ := continuousMapMulLp_apply_coeFn μ φ f
+  have hψ := continuousMapMulLp_apply_coeFn μ ψ f
+  filter_upwards [hsub, hφ, hψ] with x hsubx hφx hψx
+  rw [hsubx, Pi.sub_apply, hφx, hψx]
+  calc
+    ‖φ x * f x - ψ x * f x‖ = ‖φ x - ψ x‖ * ‖f x‖ := by
+      rw [← sub_mul, norm_mul]
+    _ ≤ ‖φ - ψ‖ * ‖f x‖ := by
+      gcongr
+      exact ContinuousMap.norm_coe_le_norm (φ - ψ) x
 
 end MeasureTheory

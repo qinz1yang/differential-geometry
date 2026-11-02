@@ -5,6 +5,7 @@ import Mathlib.MeasureTheory.Measure.Haar.Unique
 import DifferentialGeometry.Analysis.ODE.AreaUpperBarrierDV
 import DifferentialGeometry.Geometry.Measure.Area.Positivity
 import DifferentialGeometry.Geometry.MinimalSurface.Variation.DiskAreaTwoParameterDV
+import DifferentialGeometry.Analysis.Integration.ParametricIntegral
 
 set_option autoImplicit false
 noncomputable section
@@ -20,53 +21,9 @@ theorem contDiffOn_setIntegral_closedBall {ρ : ℝ × ℂ → ℝ} {V : Set ℝ
     (hV : IsOpen V) (hW : IsOpen W) (hBW : Metric.closedBall (0 : ℂ) 1 ⊆ W)
     (hρ : ContDiffOn ℝ ∞ ρ (V ×ˢ W)) :
     ContDiffOn ℝ ∞ (fun t : ℝ => ∫ z in Metric.closedBall (0 : ℂ) 1, ρ (t, z)) V := by
-  obtain ⟨δ, hδ, hcth⟩ := (isCompact_closedBall (0 : ℂ) 1).exists_cthickening_subset_open hW hBW
-  rw [cthickening_closedBall hδ.le zero_le_one (0 : ℂ)] at hcth
-  let c : ContDiffBump (0 : ℂ) := ⟨1, δ + 1, one_pos, by rw [add_comm]; exact lt_add_of_pos_right 1 hδ⟩
-  have hsupp : ∀ x : ℂ, x ∉ Metric.closedBall (0 : ℂ) (δ + 1) → c x = 0 := by
-    intro x hx
-    by_contra h
-    have : x ∈ Function.support c := h
-    rw [c.support_eq] at this
-    exact hx (Metric.ball_subset_closedBall this)
-  let g : ℝ → ℂ → ℝ := fun p x => c x * ρ (p, x)
-  have hg : ContDiffOn ℝ ∞ (↿g) (V ×ˢ univ) := by
-    intro q hq
-    refine (ContDiffAt.contDiffWithinAt ?_)
-    by_cases hx : q.2 ∈ Metric.closedBall (0 : ℂ) (δ + 1)
-    · have hqW : q ∈ V ×ˢ W := ⟨hq.1, hcth hx⟩
-      have h1 : ContDiffAt ℝ ∞ ρ q := hρ.contDiffAt ((hV.prod hW).mem_nhds hqW)
-      exact ((c.contDiff.contDiffAt (x := q.2)).comp q contDiffAt_snd).mul h1
-    · have hxo : (Metric.closedBall (0 : ℂ) (δ + 1))ᶜ ∈ 𝓝 q.2 :=
-        Metric.isClosed_closedBall.isOpen_compl.mem_nhds hx
-      have hev : (↿g) =ᶠ[𝓝 q] fun _ => (0 : ℝ) := by
-        have : (fun p : ℝ × ℂ => p.2) ⁻¹' (Metric.closedBall (0 : ℂ) (δ + 1))ᶜ ∈ 𝓝 q :=
-          ((continuous_snd : Continuous (fun p : ℝ × ℂ => p.2)).continuousAt.preimage_mem_nhds hxo)
-        filter_upwards [this] with p hp
-        simp [Function.HasUncurry.uncurry, g, hsupp p.2 hp]
-      exact contDiffAt_const.congr_of_eventuallyEq hev
-  have hconv := contDiffOn_convolution_left_with_param_comp (μ := (volume : Measure ℂ))
-    (ContinuousLinearMap.mul ℝ ℝ) (v := fun _ : ℝ => (0 : ℂ)) contDiffOn_const
-    (f := (Metric.closedBall (0 : ℂ) 1).indicator (fun _ => (1 : ℝ))) (g := g)
-    (k := Metric.closedBall (0 : ℂ) (δ + 1)) hV (isCompact_closedBall _ _)
-    (fun p x _ hx => by simp only [g, hsupp x hx, zero_mul])
-    ((locallyIntegrable_const (1 : ℝ)).indicator measurableSet_closedBall) hg
-  refine hconv.congr ?_
-  intro p hp
-  simp only [convolution_def, ContinuousLinearMap.mul_apply', zero_sub]
-  have h1 : ∀ x : ℂ, g p x * (Metric.closedBall (0 : ℂ) 1).indicator (fun _ => (1 : ℝ)) (-x) =
-      (Metric.closedBall (0 : ℂ) 1).indicator (g p) x := by
-    intro x
-    by_cases hx : x ∈ Metric.closedBall (0 : ℂ) 1
-    · have hx' : -x ∈ Metric.closedBall (0 : ℂ) 1 := by simpa using hx
-      simp only [Set.indicator_of_mem hx', Set.indicator_of_mem hx, mul_one]
-    · have hx' : -x ∉ Metric.closedBall (0 : ℂ) 1 := by simpa using hx
-      simp only [Set.indicator_of_notMem hx', Set.indicator_of_notMem hx, mul_zero]
-  simp_rw [h1]
-  rw [integral_indicator measurableSet_closedBall]
-  refine setIntegral_congr_fun measurableSet_closedBall fun x hx => ?_
-  have hgx : g p x = c x * ρ (p, x) := rfl
-  rw [hgx, c.one_of_mem_closedBall (show x ∈ Metric.closedBall (0 : ℂ) 1 from hx), one_mul]
+  simpa only [Function.uncurry_apply_pair] using
+    DifferentialGeometry.Analysis.contDiffOn_integral_of_contDiffOn
+      (rho := fun t z => ρ (t, z)) hV hW (isCompact_closedBall (0 : ℂ) 1) hBW hρ
 
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimensional ℝ E]
   {M : Type*} [TopologicalSpace M] [ChartedSpace E M] [IsManifold 𝓘(ℝ, E) ∞ M]

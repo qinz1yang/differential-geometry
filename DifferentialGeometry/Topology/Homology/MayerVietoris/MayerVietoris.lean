@@ -14,7 +14,7 @@ variable (R : ModuleCat.{u} ℤ) (X : TopCat.{u}) (U V : Set X)
 abbrev coverFam : Bool → Set X := fun b ↦ bif b then U else V
 
 lemma small_coverFam : small X (coverFam X U V) = singSub X U ⊔ singSub X V :=
-  small_pair U V
+  SingularPair.small_pair U V
 
 variable {X U V} in
 lemma iUnion_interior_coverFam (hU : IsOpen U) (hV : IsOpen V) (hUV : U ∪ V = Set.univ) :

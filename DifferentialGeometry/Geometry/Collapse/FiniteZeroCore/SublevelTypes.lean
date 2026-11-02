@@ -1,5 +1,6 @@
 import DifferentialGeometry.Geometry.Collapse.FiniteZeroCore.CarrierMetricSelectedZeroFamilies
 import DifferentialGeometry.Geometry.Collapse.ZeroModel.FiniteZeroModelClassification
+import DifferentialGeometry.Topology.Manifold.OrientationDiffeomorphTransport
 
 set_option autoImplicit false
 
@@ -49,7 +50,8 @@ theorem nonempty_smoothOrientation_of_ball_chart
     obtain ⟨L, hL⟩ := hloc.isInvertible_mfderiv (by simp) z
     rw [← hL]
     exact L.bijective
-  exact ⟨pullbackSmoothOrientation (IB.prod 𝓘(ℝ, F)) I3 _ hloc.contMDiff hbij oM⟩
+  exact DifferentialGeometry.Manifold.nonempty_smoothOrientation_of_localDiffeomorph
+    (f := fun z => Ψ.symm (D z)) hloc hbij oM
 
 def CompactModelSublevel {M : Type} [TopologicalSpace M] [ChartedSpace E3 M] [IsManifold I3 ∞ M]
     (oM : ManifoldOrientation I3 M 3) (Nc : Type) [TopologicalSpace Nc] [ChartedSpace E3 Nc]

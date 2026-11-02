@@ -2,6 +2,8 @@ import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.ScaledShiEstimates
 import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.HistorySurvivorAction
 import DifferentialGeometry.Geometry.Metric.SolutionBasic
 import DifferentialGeometry.Topology.ThreeManifold.TracedRegionShiWholeBall
+import DifferentialGeometry.Geometry.Metric.Family.JointSmoothness
+import DifferentialGeometry.Geometry.Flow.RicciFlow.Scaling.DerivativeNorm
 
 set_option autoImplicit false
 
@@ -166,27 +168,16 @@ theorem commonFlow_closedGram_traced (H : ObservedHistory.{u})
       Tensor.Coordinates.chartGramMatrix
         (localPullMetric (H.stageMetric ja.val q.1) (f ja) (hf ja)) x₀ q.2 i k
     rw [hmetric ja q.1 hq.1.1 hq.1.2]
-  intro q hq
-  rcases eq_or_lt_of_le hq.1.1 with hqa | hqa
+  refine DifferentialGeometry.Geometry.Curvature.contMDiffOn_chartGramMatrix_of_closedWindow
+    (B := B) S.base.metric x₀ i k hint ?_ ?_
   · obtain ⟨O, hO, haO, hOsub⟩ := exists_open_right_stageDomain H (H.activeStage a)
       (H.activeStage_mem a)
-    refine (hleft q ⟨⟨hq.1, ?_⟩, hq.2⟩).mono_of_mem_nhdsWithin ?_
-    · rw [← hqa]; exact H.activeStage_mem a
-    · refine mem_nhdsWithin.2 ⟨O ×ˢ univ, hO.prod isOpen_univ, ⟨hqa ▸ haO, mem_univ _⟩, ?_⟩
-      rintro r ⟨⟨hrO, -⟩, hrI, hrB⟩
-      exact ⟨⟨hrI, hOsub r.1 hrI.1 (hrI.2.trans t.2.2) hrO⟩, hrB⟩
-  · rcases eq_or_lt_of_le hq.1.2 with hqt | hqt
-    · refine (hright q ⟨⟨?_, hq.1.2⟩, hq.2⟩).mono_of_mem_nhdsWithin ?_
-      · rw [hqt]; exact hct.le
-      · refine mem_nhdsWithin.2 ⟨Ioi c ×ˢ univ, isOpen_Ioi.prod isOpen_univ,
-          ⟨by rw [hqt]; exact hct, mem_univ _⟩, ?_⟩
-        rintro r ⟨⟨hrc, -⟩, hrI, hrB⟩
-        exact ⟨⟨le_of_lt hrc, hrI.2⟩, hrB⟩
-    · refine (hint q ⟨⟨hqa, hqt⟩, hq.2⟩).mono_of_mem_nhdsWithin ?_
-      refine mem_nhdsWithin.2 ⟨Ioo a.val t.val ×ˢ univ, isOpen_Ioo.prod isOpen_univ,
-        ⟨⟨hqa, hqt⟩, mem_univ _⟩, ?_⟩
-      rintro r ⟨⟨hrO, -⟩, -, hrB⟩
-      exact ⟨hrO, hrB⟩
+    refine ⟨O, hO, haO, hleft.mono ?_⟩
+    intro q hq
+    exact ⟨⟨hq.1.1, by simpa only [ja] using (hOsub q.1 hq.1.1.1 (hq.1.1.2.trans t.2.2) hq.1.2)⟩, hq.2⟩
+  · refine ⟨Ioi c, isOpen_Ioi, hct, hright.mono ?_⟩
+    intro q hq
+    exact ⟨⟨le_of_lt hq.1.2, hq.1.1.2⟩, hq.2⟩
 
 theorem exists_reset_shi_commonFlow_scaled_traced (N : ℕ) (T R K : ℝ) (hR : 0 < R)
     (A : ℕ → ℝ) (hA : ∀ k, 1 ≤ k → k ≤ N → 0 ≤ A k) :

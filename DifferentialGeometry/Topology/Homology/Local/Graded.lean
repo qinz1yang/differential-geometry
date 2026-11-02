@@ -12,13 +12,20 @@ namespace DifferentialGeometry.Homology
 
 variable {k : Type} [Ring k] (R : ModuleCat k)
 
-def localEuclideanSphereHomologyIso (n q : ℕ) :
+def relativeHomologyEuclideanSphereIso (n q : ℕ) :
     relativeHomology (TopCat.of (EuclideanSpace ℝ (Fin n)))
       ({0}ᶜ : Set (EuclideanSpace ℝ (Fin n))) R (q + 1) ≅
         reducedSingularHomology R
           (TopCat.of (sphere (0 : EuclideanSpace ℝ (Fin n)) 1)) q :=
   relativeReducedConnectingIso _ _ R q ≪≫
     reducedSingularHomologyIso R (puncturedSpaceSphereHomotopyEquiv _) q
+
+def localEuclideanSphereHomologyIso (n q : ℕ) :
+    relativeHomology (TopCat.of (EuclideanSpace ℝ (Fin n)))
+      ({0}ᶜ : Set (EuclideanSpace ℝ (Fin n))) R (q + 1) ≅
+        reducedSingularHomology R
+          (TopCat.of (sphere (0 : EuclideanSpace ℝ (Fin n)) 1)) q :=
+  relativeHomologyEuclideanSphereIso R n q
 
 theorem isZero_localEuclidean_succ (n q : ℕ) (h : q + 1 ≠ n) :
     IsZero (relativeHomology (TopCat.of (EuclideanSpace ℝ (Fin n)))

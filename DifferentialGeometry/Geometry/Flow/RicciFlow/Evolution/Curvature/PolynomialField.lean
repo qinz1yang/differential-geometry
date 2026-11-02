@@ -1,5 +1,6 @@
 import DifferentialGeometry.Geometry.Flow.RicciFlow.Evolution.Metric.TimeCoefficientContinuity
 import DifferentialGeometry.Geometry.Metric.TensorInner.Tensor0S.Chart.Inner
+import DifferentialGeometry.Analysis.Calculus.TimeJet.PolynomialEvolution
 
 set_option autoImplicit false
 
@@ -24,18 +25,6 @@ private local instance polynomialFieldC1 : IsManifold I 1 M :=
   IsManifold.of_le (I := I) (M := M) (n := ∞) (by decide)
 private local instance polynomialFieldC2 : IsManifold I 2 M :=
   IsManifold.of_le (I := I) (M := M) (n := ∞) (by decide)
-
-omit [FiniteDimensional ℝ E] [CompleteSpace E] [IsManifold I ∞ M] [T2Space M] in
-private theorem polynomial_eval_contMDiffAt
-    {σ : Type*} [Finite σ] (P : MvPolynomial σ ℝ)
-    {v : M → σ → ℝ} {x : M}
-    (hv : ∀ i, ContMDiffAt I 𝓘(ℝ) ∞ (fun y => v y i) x) :
-    ContMDiffAt I 𝓘(ℝ) ∞ (fun y => MvPolynomial.eval (v y) P) x := by
-  classical
-  let : Fintype σ := Fintype.ofFinite σ
-  simp only [MvPolynomial.eval_eq']
-  exact ContMDiffAt.sum fun d _ => contMDiffAt_const.mul
-    (ContMDiffAt.prod fun i _ => (hv i).pow (d i))
 
 private def chartCurvatureValues {D : RealTimeInterval}
     (S : SolutionOn (I := I) (M := M) D) (N : ℕ) (t : ℝ) (x₀ x : M) :
@@ -97,8 +86,8 @@ theorem exists_curvature_polynomial_field {D : RealTimeInterval}
   let b := chartModelBasis E
   refine (contMDiff_multilinearSection_iff_coord (TangentSpace I) ∞ b T).mpr ?_
   intro slots x₀
-  have hpoly := polynomial_eval_contMDiffAt (I := I) (P slots)
-    (chartCurvatureValues_contMDiffAt S N t x₀)
+  have hpoly := DifferentialGeometry.Analysis.polynomial_eval_contMDiffAt_of_variables
+    (I := I) (chartCurvatureValues_contMDiffAt S N t x₀) (P slots)
   refine hpoly.congr_of_eventuallyEq ?_
   let e := trivializationAt E (TangentSpace I : M → Type _) x₀
   have hx₀ : x₀ ∈ e.baseSet := FiberBundle.mem_baseSet_trivializationAt' x₀

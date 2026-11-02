@@ -11,7 +11,7 @@ namespace DifferentialGeometry.Analysis
 
 variable {Y : Type*} [NormedAddCommGroup Y] [InnerProductSpace ℝ Y] [CompleteSpace Y]
 
-private theorem dualRepresentative_aestronglyMeasurable_of_hilbertBasis
+theorem dualRepresentative_aestronglyMeasurable_of_hilbertBasis
     {ι : Type*} [Encodable ι] (b : HilbertBasis ι ℝ Y)
     (μ : Measure ℝ) (F : ℝ → Y →L[ℝ] ℝ)
     (hF : ∀ y, AEStronglyMeasurable (fun t => F t y) μ) :

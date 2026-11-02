@@ -84,7 +84,7 @@ def wallSide : Fin 3 → ℂ → ℝ
 
 def triangle : Set ℂ := {z | 0 < z.im ∧ ∀ i, 0 ≤ σ.wallSide i z}
 
-def refl : Fin 3 → ℂ → ℂ
+protected def refl : Fin 3 → ℂ → ℂ
   | 0 => fun z => -conj z
   | 1 => fun z => 2 * (σ.width : ℂ) - conj z
   | 2 => fun z => (σ.centre : ℂ) + 1 / 16 / (conj z - σ.centre)
@@ -160,7 +160,7 @@ theorem vertexTwo_eq :
 theorem refl_one_eq (z : ℂ) : σ.refl 1 z = 2 * (σ.vertexOne.re : ℂ) - conj z := rfl
 
 theorem refl_zero_eq (z : ℂ) : σ.refl 0 z = 2 * (σ.vertexTwo.re : ℂ) - conj z := by
-  simp [refl, vertexTwo_re]
+  simp [ConeShape.refl, vertexTwo_re]
 
 theorem coneDisc_vertexOne_refl_one (z : ℂ) :
     coneDisc σ.vertexOne (σ.refl 1 z) = conj (coneDisc σ.vertexOne z) := by
@@ -220,7 +220,7 @@ theorem conj_centre_ne {z : ℂ} (hz : 0 < z.im) : conj z - σ.centre ≠ 0 := b
   linarith
 
 theorem refl_two_sub (z : ℂ) : σ.refl 2 z - σ.centre = 1 / 16 / (conj z - σ.centre) := by
-  simp [refl]
+  simp [ConeShape.refl]
 
 theorem refl_two_im {z : ℂ} (hz : 0 < z.im) :
     (σ.refl 2 z).im = z.im / (16 * normSq (z - σ.centre)) := by
@@ -235,8 +235,8 @@ theorem refl_two_im {z : ℂ} (hz : 0 < z.im) :
 
 theorem refl_im_pos {z : ℂ} (hz : 0 < z.im) (i : Fin 3) : 0 < (σ.refl i z).im := by
   fin_cases i
-  · simpa [refl] using hz
-  · simpa [refl] using hz
+  · simpa [ConeShape.refl] using hz
+  · simpa [ConeShape.refl] using hz
   · change 0 < (σ.refl 2 z).im
     rw [σ.refl_two_im hz]
     have := normSq_pos.2 (σ.centre_ne hz)
@@ -244,8 +244,8 @@ theorem refl_im_pos {z : ℂ} (hz : 0 < z.im) (i : Fin 3) : 0 < (σ.refl i z).im
 
 theorem refl_refl {z : ℂ} (hz : 0 < z.im) (i : Fin 3) : σ.refl i (σ.refl i z) = z := by
   fin_cases i
-  · simp [refl]
-  · simp [refl, map_ofNat]
+  · simp [ConeShape.refl]
+  · simp [ConeShape.refl, map_ofNat]
   · change σ.refl 2 (σ.refl 2 z) = z
     have h2 := σ.centre_ne hz
     have e : σ.refl 2 (σ.refl 2 z) - σ.centre = z - σ.centre := by
@@ -262,12 +262,12 @@ theorem wallSide_two_eq (z : ℂ) : σ.wallSide 2 z = normSq (z - σ.centre) - 1
 theorem refl_of_wallSide_eq_zero {z : ℂ} (hz : 0 < z.im) {i : Fin 3}
     (hw : σ.wallSide i z = 0) : σ.refl i z = z := by
   fin_cases i
-  · apply Complex.ext <;> simp_all [refl, wallSide]
+  · apply Complex.ext <;> simp_all [ConeShape.refl, wallSide]
   · apply Complex.ext
     · simp only [wallSide] at hw
-      simp [refl]
+      simp [ConeShape.refl]
       linarith
-    · simp [refl]
+    · simp [ConeShape.refl]
   · change σ.refl 2 z = z
     have hw' : normSq (z - σ.centre) = 1 / 16 := by
       have := σ.wallSide_two_eq z
@@ -282,10 +282,10 @@ theorem refl_of_wallSide_eq_zero {z : ℂ} (hz : 0 < z.im) {i : Fin 3}
     exact sub_left_injective e
 
 theorem wallSide_refl_zero (z : ℂ) : σ.wallSide 0 (σ.refl 0 z) = -σ.wallSide 0 z := by
-  simp [wallSide, refl]
+  simp [wallSide, ConeShape.refl]
 
 theorem wallSide_refl_one (z : ℂ) : σ.wallSide 1 (σ.refl 1 z) = -σ.wallSide 1 z := by
-  simp [wallSide, refl]
+  simp [wallSide, ConeShape.refl]
   ring
 
 theorem wallSide_refl_two {z : ℂ} (hz : 0 < z.im) :

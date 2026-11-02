@@ -141,7 +141,7 @@ private lemma eLpNorm_const_mul
 
 omit [NeZero d] in
 lemma eLpNorm_translate_eq (k : Fin d) (h : ℝ) (F : EuclN → ℝ) :
-    eLpNorm (translate k h F) 2 (volume : Measure EuclN) =
+    eLpNorm (Sobolev.translate k h F) 2 (volume : Measure EuclN) =
       eLpNorm F 2 (volume : Measure EuclN) := by
   set τ : EuclN ≃ₜ EuclN :=
     Homeomorph.addRight (h • EuclideanSpace.single k 1) with hτ_def
@@ -150,7 +150,7 @@ lemma eLpNorm_translate_eq (k : Fin d) (h : ℝ) (F : EuclN → ℝ) :
       from rfl]
     exact measurePreserving_add_right volume _
   have hτ_emb : MeasurableEmbedding τ := τ.measurableEmbedding
-  have h_eq : translate k h F = F ∘ (τ : EuclN → EuclN) := rfl
+  have h_eq : Sobolev.translate k h F = F ∘ (τ : EuclN → EuclN) := rfl
   rw [h_eq]
   rw [show eLpNorm F 2 (volume : Measure EuclN) =
       eLpNorm F 2 (Measure.map τ volume) from by rw [hMP.map_eq]]
@@ -163,27 +163,27 @@ private lemma eLpNorm_diffQuot_neg_le
       (2 / ENNReal.ofReal |h|) * eLpNorm F 2 (volume : Measure EuclN) := by
   have hnh : (-h) ≠ 0 := neg_ne_zero.mpr hh
   have h_dq_eq : diffQuot k (-h) F =
-      fun x => (-h)⁻¹ * (translate k (-h) F x - F x) := by
+      fun x => (-h)⁻¹ * (Sobolev.translate k (-h) F x - F x) := by
     funext x
     rw [diffQuot_apply_of_ne (d := d) k hnh F x]
     change (F (x + (-h) • EuclideanSpace.single k 1) - F x) / (-h) =
       (-h)⁻¹ * (F (x + (-h) • EuclideanSpace.single k 1) - F x)
     field_simp
   rw [h_dq_eq]
-  have h_eq2 : (fun x => (-h)⁻¹ * (translate k (-h) F x - F x)) =
-      fun x => (-h)⁻¹ * ((translate k (-h) F - F) x) := by
+  have h_eq2 : (fun x => (-h)⁻¹ * (Sobolev.translate k (-h) F x - F x)) =
+      fun x => (-h)⁻¹ * ((Sobolev.translate k (-h) F - F) x) := by
     funext x; simp [Pi.sub_apply]
-  rw [h_eq2, eLpNorm_const_mul (-h)⁻¹ (translate k (-h) F - F)]
-  have h_minkowski : eLpNorm (translate k (-h) F - F) 2
+  rw [h_eq2, eLpNorm_const_mul (-h)⁻¹ (Sobolev.translate k (-h) F - F)]
+  have h_minkowski : eLpNorm (Sobolev.translate k (-h) F - F) 2
       (volume : Measure EuclN) ≤
-        eLpNorm (translate k (-h) F) 2 (volume : Measure EuclN) +
+        eLpNorm (Sobolev.translate k (-h) F) 2 (volume : Measure EuclN) +
           eLpNorm F 2 (volume : Measure EuclN) :=
     eLpNorm_sub_le (by norm_num : (1 : ℝ≥0∞) ≤ 2)
-  have h_τF_eq : eLpNorm (translate k (-h) F) 2 (volume : Measure EuclN) =
+  have h_τF_eq : eLpNorm (Sobolev.translate k (-h) F) 2 (volume : Measure EuclN) =
       eLpNorm F 2 (volume : Measure EuclN) :=
     eLpNorm_translate_eq (d := d) k (-h) F
   rw [h_τF_eq] at h_minkowski
-  have h_step : eLpNorm (translate k (-h) F - F) 2 (volume : Measure EuclN) ≤
+  have h_step : eLpNorm (Sobolev.translate k (-h) F - F) 2 (volume : Measure EuclN) ≤
       2 * eLpNorm F 2 (volume : Measure EuclN) := by
     rw [two_mul]; exact h_minkowski
   have h_inv_abs : |(-h)⁻¹| = |h|⁻¹ := by
@@ -195,7 +195,7 @@ private lemma eLpNorm_diffQuot_neg_le
     exact ENNReal.ofReal_inv_of_pos habs_h_pos
   rw [h_ofReal_inv]
   calc (ENNReal.ofReal |h|)⁻¹ *
-        eLpNorm (translate k (-h) F - F) 2 (volume : Measure EuclN)
+        eLpNorm (Sobolev.translate k (-h) F - F) 2 (volume : Measure EuclN)
       ≤ (ENNReal.ofReal |h|)⁻¹ * (2 * eLpNorm F 2 (volume : Measure EuclN)) := by
         gcongr
     _ = 2 / ENNReal.ofReal |h| * eLpNorm F 2 (volume : Measure EuclN) := by

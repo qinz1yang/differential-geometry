@@ -49,7 +49,7 @@ def coverLift (x t : ℝ) : M × ℝ := (c.projection.lift x t, c.y x t)
   · rfl
   · exact c.lift_eq x t
 
-abbrev Field := (x t : ℝ) → TangentSpace I (c.projection.lift x t) × ℝ
+protected abbrev Field := (x t : ℝ) → TangentSpace I (c.projection.lift x t) × ℝ
 
 def inner (g : ℝ → SmoothRiemannianMetric I M) (lambda : ℝ) (x t : ℝ)
     (v w : TangentSpace I (c.projection.lift x t) × ℝ) : ℝ :=

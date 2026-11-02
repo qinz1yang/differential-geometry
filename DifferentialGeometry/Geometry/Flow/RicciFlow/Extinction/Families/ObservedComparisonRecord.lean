@@ -1,6 +1,7 @@
 import DifferentialGeometry.Geometry.Flow.RicciFlow.Extinction.Families.ObservedComparison
 import DifferentialGeometry.Geometry.Flow.RicciFlow.Extinction.Width.SurgeryWidthEvolution
 import DifferentialGeometry.Geometry.Flow.RicciFlow.Preservation.ScalarLowerBound
+import DifferentialGeometry.Analysis.Calculus.DiniComparison
 
 set_option autoImplicit false
 
@@ -212,28 +213,8 @@ theorem upperRightDiniLE_of_incrementBound {V W : ℝ → ℝ} {t m c : ℝ} (hc
     (hm : -3 / (4 * (t + c)) ≤ m)
     (hbound : ∀ ε > 0, ∃ δ > 0, ∀ h ∈ Ioo (0 : ℝ) δ,
       (W (t + h) - W t) / h ≤ -2 * Real.pi - m * W t + ε) :
-    UpperRightDiniLE V t (-2 * Real.pi + 3 * V t / (4 * (t + c))) := by
-  have htc : 0 < 4 * (t + c) := by linarith
-  have hmul : -m * W t ≤ 3 * V t / (4 * (t + c)) := by
-    have h1 : -W t * m ≤ -W t * (-3 / (4 * (t + c))) :=
-      mul_le_mul_of_nonpos_left hm (neg_nonpos.mpr hWt)
-    have h2 : -W t * (-3 / (4 * (t + c))) = 3 * W t / (4 * (t + c)) := by
-      field_simp
-    rw [h2] at h1
-    rw [hVt]
-    linarith
-  intro ε hε
-  obtain ⟨δ, hδpos, hb⟩ := hbound (ε / 2) (by linarith)
-  filter_upwards [hVW, Ioo_mem_nhdsGT (show t < t + δ by linarith)] with y hVy hy
-  obtain ⟨hy1, hy2⟩ := hy
-  have hsub : y - t ∈ Ioo (0 : ℝ) δ := ⟨by linarith, by linarith⟩
-  have hstep := hb (y - t) hsub
-  have hyt2 : t + (y - t) = y := by ring
-  rw [hyt2] at hstep
-  have hslope : slope V t y = (W y - W t) / (y - t) := by
-    rw [slope_def_field, hVy, hVt]
-  rw [hslope]
-  linarith
+    UpperRightDiniLE V t (-2 * Real.pi + 3 * V t / (4 * (t + c))) :=
+  DifferentialGeometry.Analysis.upperRightDiniLE_of_incrementBound hc ht0 hVW hVt hWt hm hbound
 
 theorem scalarLowerBarrier_three_neg_inv {c t : ℝ} (hc : c ≠ 0) (htc : t + c ≠ 0) :
     scalarLowerBarrier 3 (-3 / (2 * c)) t = -3 / (2 * (t + c)) := by

@@ -1,4 +1,5 @@
 import DifferentialGeometry.Geometry.Collapse.CuspBoundary
+import DifferentialGeometry.Analysis.InnerProductSpace.QuadraticFormComparison
 
 set_option autoImplicit false
 noncomputable section
@@ -63,9 +64,24 @@ theorem CuspEmbedding.one_sub_mul_le_pullback_inner {W : CompactCarrier.{u}}
     (1 - δ) * e.cusp.metric.inner p v v ≤
       g.inner (e.toFun p) (mfderiv halfCollarModel W.model e.toFun p v)
         (mfderiv halfCollarModel W.model e.toFun p v) := by
-  have h := e.abs_pullback_inner_sub_le hp v v
-  rw [mul_assoc, Real.mul_self_sqrt (metric_inner_self_nonneg _ _ _)] at h
-  linarith [(abs_le.mp h).1]
+  let H : LinearMap.BilinForm ℝ (TangentSpace halfCollarModel p) :=
+    (e.cusp.metric.inner p).toBilinForm
+  let B : LinearMap.BilinForm ℝ (TangentSpace halfCollarModel p) :=
+    ((g.inner (e.toFun p)).toBilinForm).comp
+      (mfderiv halfCollarModel W.model e.toFun p).toLinearMap
+      (mfderiv halfCollarModel W.model e.toFun p).toLinearMap
+  have hmain := DifferentialGeometry.Analysis.smul_le_of_abs_sub_le
+    (H := H) (B := B)
+    (fun x hx => by
+      dsimp [H]
+      exact e.cusp.metric.pos p x hx)
+    (by
+      intro x y
+      dsimp [H, B]
+      exact e.abs_pullback_inner_sub_le hp x y)
+    v
+  dsimp [H, B] at hmain
+  exact hmain.1
 
 theorem CuspEmbedding.pullback_inner_le_one_add_mul {W : CompactCarrier.{u}}
     {g : SmoothRiemannianMetric W.model W.Carrier} {K : ℕ} {δ : ℝ} {X : Set W.Carrier}
@@ -74,9 +90,24 @@ theorem CuspEmbedding.pullback_inner_le_one_add_mul {W : CompactCarrier.{u}}
     g.inner (e.toFun p) (mfderiv halfCollarModel W.model e.toFun p v)
         (mfderiv halfCollarModel W.model e.toFun p v) ≤
       (1 + δ) * e.cusp.metric.inner p v v := by
-  have h := e.abs_pullback_inner_sub_le hp v v
-  rw [mul_assoc, Real.mul_self_sqrt (metric_inner_self_nonneg _ _ _)] at h
-  linarith [(abs_le.mp h).2]
+  let H : LinearMap.BilinForm ℝ (TangentSpace halfCollarModel p) :=
+    (e.cusp.metric.inner p).toBilinForm
+  let B : LinearMap.BilinForm ℝ (TangentSpace halfCollarModel p) :=
+    ((g.inner (e.toFun p)).toBilinForm).comp
+      (mfderiv halfCollarModel W.model e.toFun p).toLinearMap
+      (mfderiv halfCollarModel W.model e.toFun p).toLinearMap
+  have hmain := DifferentialGeometry.Analysis.smul_le_of_abs_sub_le
+    (H := H) (B := B)
+    (fun x hx => by
+      dsimp [H]
+      exact e.cusp.metric.pos p x hx)
+    (by
+      intro x y
+      dsimp [H, B]
+      exact e.abs_pullback_inner_sub_le hp x y)
+    v
+  dsimp [H, B] at hmain
+  exact hmain.2
 
 theorem CuspEmbedding.abs_height_deriv_le {W : CompactCarrier.{u}}
     {g : SmoothRiemannianMetric W.model W.Carrier} {K : ℕ} {δ : ℝ} {X : Set W.Carrier}

@@ -121,6 +121,8 @@ import Mathlib.Topology.Sheaves.EtaleSpace
 import Mathlib.Topology.UniformSpace.Ascoli
 import Mathlib.Topology.UniformSpace.Dini
 import Mathlib.Topology.UniformSpace.OfCompactT2
+import DifferentialGeometry.Geometry.Manifold.Immersion
+import DifferentialGeometry.Topology.Manifold.BallComplement
 
 set_option autoImplicit false
 
@@ -850,62 +852,9 @@ theorem exists_puncture_of_interiorChart :
           β '' {z : PlaneLift.{u} | ‖z.down‖ = 1} ∧
       Disjoint ((SurfaceModel.model B.kind).boundary B.Carrier)
         (β '' {z : PlaneLift.{u} | ‖z.down‖ = 1}) := by
-  let := punctureCharts B β hβ
-  have := punctureSmooth B β hβ
-  let B' := puncturedSurface B β hβ
-  let b : C(B'.Carrier, B.Carrier) := ⟨Subtype.val, continuous_subtype_val⟩
-  let γ := puncturedCollar B β hβ
-  have hr : range (Subtype.val : punctureSet B β → B.Carrier) = punctureSet B β := by
-    ext x
-    constructor
-    · rintro ⟨y, rfl⟩
-      exact y.property
-    · intro hx
-      exact ⟨⟨x, hx⟩, rfl⟩
-  have hb : (Subtype.val : punctureSet B β → B.Carrier) ''
-      (𝓡∂ 2).boundary (punctureSet B β) =
-        (SurfaceModel.model B.kind).boundary B.Carrier ∪
-          β '' {z : PlaneLift.{u} | ‖z.down‖ = 1} := by
-    ext x
-    constructor
-    · rintro ⟨y, hy, rfl⟩
-      exact (puncture_boundary_iff B β hβ y).mp hy
-    · intro hx
-      have hxK : x ∈ punctureSet B β := by
-        rcases hx with hx | hx
-        · exact retained_subset B β (oldBoundary_retained B β hβ x hx)
-        · obtain ⟨z, hz, he⟩ := hx
-          rintro ⟨w, hw, hew⟩
-          have hzsrc : z ∈ β.source := by
-            apply hβ
-            change ‖z.down‖ ≤ 3
-            change ‖z.down‖ = 1 at hz
-            rw [hz]
-            norm_num
-          have hwsrc : w ∈ β.source := by
-            apply hβ
-            change ‖w.down‖ ≤ 3
-            change ‖w.down‖ < 1 at hw
-            linarith
-          have heq := β.injOn hwsrc hzsrc (hew.trans he.symm)
-          rw [heq] at hw
-          exact (ne_of_lt hw) hz
-      exact ⟨⟨x, hxK⟩, (puncture_boundary_iff B β hβ ⟨x, hxK⟩).mpr hx, rfl⟩
-  have hd : Disjoint ((SurfaceModel.model B.kind).boundary B.Carrier)
-      (β '' {z : PlaneLift.{u} | ‖z.down‖ = 1}) := by
-    apply Set.disjoint_left.mpr
-    intro x hx hxnew
-    obtain ⟨z, hz, he⟩ := hxnew
-    have hzsrc : z ∈ β.source := by
-      apply hβ
-      change ‖z.down‖ ≤ 3
-      change ‖z.down‖ = 1 at hz
-      rw [hz]
-      norm_num
-    have hi := baseChart_interior B β x (he ▸ β.map_source hzsrc)
-    exact ((SurfaceModel.model B.kind).isInteriorPoint_iff_not_isBoundaryPoint x).mp hi hx
-  exact ⟨B', b, γ, rfl, punctureVal_smooth B β hβ, Subtype.val_injective,
-    punctureVal_mfderiv B β hβ, hr, puncturedCollar_source B β hβ, puncturedCollar_val B β hβ, hb, hd⟩
+  obtain ⟨B', b, γ, hk, hs, _, hinj, hbij, hr, hγs, hγ, hb, hd⟩ :=
+    DifferentialGeometry.Topology.exists_compact_surface_with_boundary_compl_image_ball_of_partialDiffeomorph B β hβ
+  exact ⟨B', b, γ, hk, hs, hinj, hbij, hr, hγs, hγ, hb, hd⟩
 
 private abbrev PunctureE2 := EuclideanSpace ℝ (Fin 2)
 
@@ -994,32 +943,29 @@ private theorem punctureLiftImmersion
     (h : IsImmersionAtOfComplement PUnit.{1} (𝓡∂ 2) J ∞ f p)
     (he : ∀ y ∈ d.source, g (d y) = f y) :
     IsImmersionAtOfComplement PUnit.{1} (𝓡∂ 2) J ∞ g (d p) := by
-  let α := d.symm.toOpenPartialHomeomorph.trans h.domChart
-  have hαmax : α ∈ IsManifold.maximalAtlas (𝓡∂ 2) ∞ N := by
-    apply α.mem_maximalAtlas_of_contMDiffOn
-    · exact (contMDiffOn_of_mem_maximalAtlas h.domChart_mem_maximalAtlas).comp
-        (d.symm.contMDiffOn.mono (fun y hy => hy.1)) (fun y hy => hy.2)
-    · exact d.contMDiffOn.comp
-        ((contMDiffOn_symm_of_mem_maximalAtlas h.domChart_mem_maximalAtlas).mono
-          (fun y hy => hy.1)) (fun y hy => hy.2)
-  have hx : d p ∈ α.source := by
-    change d p ∈ d.target ∧ d.symm (d p) ∈ h.domChart.source
-    have hleft : d.symm.toPartialEquiv (d.toPartialEquiv p) = p :=
-      d.toPartialEquiv.left_inv hp
-    rw [hleft]
-    exact ⟨d.map_source hp, h.mem_domChart_source⟩
-  have hm (y : N) (hy : y ∈ α.source) : g y ∈ h.codChart.source := by
-    rw [← d.right_inv hy.1, he _ (d.map_target hy.1)]
-    exact h.source_subset_preimage_source hy.2
-  refine IsImmersionAtOfComplement.mk_of_charts h.equiv α h.codChart hx
-    (by rw [he p hp]; exact h.mem_codChart_source) hαmax h.codChart_mem_maximalAtlas hm ?_
-  intro w hw
-  have hr : w ∈ (h.domChart.extend (𝓡∂ 2)).target := by
-    exact ⟨hw.1, hw.2.1⟩
-  change J (h.codChart (g (d ((h.domChart.extend (𝓡∂ 2)).symm w)))) = _
-  have hz : (h.domChart.extend (𝓡∂ 2)).symm w ∈ d.source := hw.2.2
-  rw [he _ hz]
-  exact h.writtenInCharts hr
+  have hev : (fun y => g (d y)) =ᶠ[𝓝 p] f := by
+    filter_upwards [d.open_source.mem_nhds hp] with y hy
+    exact he y hy
+  have hcomp : IsImmersionAtOfComplement PUnit.{1} (𝓡∂ 2) J ∞ (g ∘ d) p :=
+    h.congr_of_eventuallyEq hev.symm
+  have hsymm : ContinuousAt d.symm (d p) :=
+    d.contMDiffOn_invFun.continuousOn.continuousAt
+      (d.open_target.mem_nhds (d.map_source hp))
+  have hpt : d.symm (d p) = p := d.left_inv hp
+  have hcomp' : ContinuousAt (g ∘ d) (d.symm (d p)) := by
+    rw [hpt]
+    exact hcomp.continuousAt
+  have hgcont : ContinuousAt g (d p) := by
+    have ht : ContinuousAt ((g ∘ d) ∘ d.symm) (d p) :=
+      hcomp'.comp hsymm
+    refine ht.congr ?_
+    filter_upwards [d.open_target.mem_nhds (d.map_source hp)] with z hz
+    have hz' : d.toPartialEquiv (d.symm.toPartialEquiv z) = z := d.right_inv hz
+    change g (d.toPartialEquiv (d.symm.toPartialEquiv z)) = g z
+    rw [hz']
+  exact DifferentialGeometry.Geometry.Manifold.is_immersion_at_of_comp_partial_diffeomorph_of_continuousAt
+    d g (p := p) hgcont (Diffeomorph.refl (𝓡∂ 2) _ ∞)
+    (ContinuousLinearEquiv.refl ℝ PunctureE2) (fun y => rfl) hp hcomp
 
 private theorem punctureAnnulusImmersion_half
     {N : Type u} [TopologicalSpace N] [ChartedSpace (EuclideanHalfSpace 2) N]
@@ -1275,62 +1221,7 @@ theorem exists_puncture_of_interiorChart_with_embedding :
           β '' {z : PlaneLift.{u} | ‖z.down‖ = 1} ∧
       Disjoint ((SurfaceModel.model B.kind).boundary B.Carrier)
         (β '' {z : PlaneLift.{u} | ‖z.down‖ = 1}) := by
-  let := punctureCharts B β hβ
-  have := punctureSmooth B β hβ
-  let B' := puncturedSurface B β hβ
-  let b : C(B'.Carrier, B.Carrier) := ⟨Subtype.val, continuous_subtype_val⟩
-  let γ := puncturedCollar B β hβ
-  have hr : range (Subtype.val : punctureSet B β → B.Carrier) = punctureSet B β := by
-    ext x
-    constructor
-    · rintro ⟨y, rfl⟩
-      exact y.property
-    · intro hx
-      exact ⟨⟨x, hx⟩, rfl⟩
-  have hb : (Subtype.val : punctureSet B β → B.Carrier) ''
-      (𝓡∂ 2).boundary (punctureSet B β) =
-        (SurfaceModel.model B.kind).boundary B.Carrier ∪
-          β '' {z : PlaneLift.{u} | ‖z.down‖ = 1} := by
-    ext x
-    constructor
-    · rintro ⟨y, hy, rfl⟩
-      exact (puncture_boundary_iff B β hβ y).mp hy
-    · intro hx
-      have hxK : x ∈ punctureSet B β := by
-        rcases hx with hx | hx
-        · exact retained_subset B β (oldBoundary_retained B β hβ x hx)
-        · obtain ⟨z, hz, he⟩ := hx
-          rintro ⟨w, hw, hew⟩
-          have hzsrc : z ∈ β.source := by
-            apply hβ
-            change ‖z.down‖ ≤ 3
-            change ‖z.down‖ = 1 at hz
-            rw [hz]
-            norm_num
-          have hwsrc : w ∈ β.source := by
-            apply hβ
-            change ‖w.down‖ ≤ 3
-            change ‖w.down‖ < 1 at hw
-            linarith
-          have heq := β.injOn hwsrc hzsrc (hew.trans he.symm)
-          rw [heq] at hw
-          exact (ne_of_lt hw) hz
-      exact ⟨⟨x, hxK⟩, (puncture_boundary_iff B β hβ ⟨x, hxK⟩).mpr hx, rfl⟩
-  have hd : Disjoint ((SurfaceModel.model B.kind).boundary B.Carrier)
-      (β '' {z : PlaneLift.{u} | ‖z.down‖ = 1}) := by
-    apply Set.disjoint_left.mpr
-    intro x hx hxnew
-    obtain ⟨z, hz, he⟩ := hxnew
-    have hzsrc : z ∈ β.source := by
-      apply hβ
-      change ‖z.down‖ ≤ 3
-      change ‖z.down‖ = 1 at hz
-      rw [hz]
-      norm_num
-    have hi := baseChart_interior B β x (he ▸ β.map_source hzsrc)
-    exact ((SurfaceModel.model B.kind).isInteriorPoint_iff_not_isBoundaryPoint x).mp hi hx
-  exact ⟨B', b, γ, rfl, punctureVal_smooth B β hβ, punctureVal_embedding B β hβ,
-    Subtype.val_injective,
-    punctureVal_mfderiv B β hβ, hr, puncturedCollar_source B β hβ, puncturedCollar_val B β hβ, hb, hd⟩
+  exact DifferentialGeometry.Topology.exists_compact_surface_with_boundary_compl_image_ball_of_partialDiffeomorph
+    B β hβ
 
 end DifferentialGeometry.Topology.ThreeManifold.GraphManifold.CompactSurface

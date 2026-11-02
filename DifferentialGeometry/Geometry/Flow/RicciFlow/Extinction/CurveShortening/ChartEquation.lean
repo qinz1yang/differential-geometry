@@ -2,6 +2,7 @@ import DifferentialGeometry.Analysis.Calculus.TimeJet.ClosedJetEvolution
 import DifferentialGeometry.Geometry.Flow.RicciFlow.Extinction.CurveShortening.CalculusGeometry
 import DifferentialGeometry.Geometry.Flow.RicciFlow.Extinction.CurveShortening.Connection
 import DifferentialGeometry.Geometry.Metric.Family.ChartCurvature.ManifoldSmoothness
+import DifferentialGeometry.Geometry.Curve.Curvature
 
 noncomputable section
 
@@ -24,54 +25,13 @@ theorem curvatureVector_eq_speed_inv_sq_Dx_sub_tangent
       (c.speed g x t) ^ (-2 : ℤ) • c.Dx g c.X x t -
         ((g t).inner (c.lift x t) (c.X x t) (c.Dx g c.X x t) /
           c.speed g x t ^ 4) • c.X x t := by
-  by_cases hx : c.X (I := I) x t = 0
-  · have hs0 : c.speed g x t = 0 := by simp [speed, hx]
-    simp [curvatureVector, Ds, hs0, hx]
-  · have hi : c.X (I := I) x t ≠ 0 := hx
-    have hpos : 0 < (g t).inner (c.lift x t) (c.X x t) (c.X x t) :=
-      (g t).pos _ _ hi
-    have hspos : 0 < c.speed g x t := Real.sqrt_pos.mpr hpos
-    have hne : c.speed g x t ≠ 0 := hspos.ne'
-    have hrep : DifferentiableAt ℝ
-        (chartRepAt (I := I) (fun y => c.lift y t) (fun y => c.X y t) x) x := by
-      simpa only [X] using differentiableAt_chartRepAt_curveVelocity hc
-    have hpair := DifferentialGeometry.Geometry.Riemannian.Variation.inner_deriv_at
-      (by norm_num : (1 : WithTop ℕ∞) ≤ 2) (g t) (fun y => c.lift y t)
-      (fun y => c.X y t) (fun y => c.X y t) x hc hrep hrep
-    have hF : HasDerivAt (fun y => (g t).inner (c.lift y t) (c.X y t) (c.X y t))
-        (2 * (g t).inner (c.lift x t) (c.X x t) (c.Dx g c.X x t)) x := by
-      convert hpair using 1
-      change 2 * (g t).inner (c.lift x t) (c.X x t) (c.Dx g c.X x t) =
-        (g t).inner (c.lift x t) (c.Dx g c.X x t) (c.X x t) +
-          (g t).inner (c.lift x t) (c.X x t) (c.Dx g c.X x t)
-      rw [(g t).symm (c.lift x t) (c.Dx g c.X x t) (c.X x t)]
-      ring
-    have hs : HasDerivAt (fun y => c.speed g y t)
-        ((2 * (g t).inner (c.lift x t) (c.X x t) (c.Dx g c.X x t)) /
-          (2 * c.speed g x t)) x := by
-      simpa only [speed] using hF.sqrt hpos.ne'
-    have hinv : HasDerivAt (fun y => (c.speed g y t)⁻¹)
-        (-(2 * (g t).inner (c.lift x t) (c.X x t) (c.Dx g c.X x t) /
-          (2 * c.speed g x t)) / c.speed g x t ^ 2) x := hs.inv hne
-    have hsmul := covDerivAlong_smulFun (g t) (fun y => c.lift y t)
-      (fun y => (c.speed g y t)⁻¹) (fun y => c.X y t) x hinv.differentiableAt hrep
-    change (c.speed g x t)⁻¹ • covDerivAlong (g t) (fun y => c.lift y t)
-      (fun y => (c.speed g y t)⁻¹ • c.X y t) x = _
-    rw [hsmul, hinv.deriv, smul_add, smul_smul, smul_smul]
-    have hcoef : (c.speed g x t)⁻¹ *
-        (-(2 * (g t).inner (c.lift x t) (c.X x t) (c.Dx g c.X x t) /
-          (2 * c.speed g x t)) / c.speed g x t ^ 2) =
-        -((g t).inner (c.lift x t) (c.X x t) (c.Dx g c.X x t) /
-          c.speed g x t ^ 4) := by
-      field_simp
-    have hz : c.speed g x t ^ (-2 : ℤ) =
-        (c.speed g x t)⁻¹ * (c.speed g x t)⁻¹ := by
-      rw [zpow_neg, zpow_ofNat, pow_two, mul_inv]
-    rw [hcoef, hz, neg_smul]
-    change -(((g t).inner (c.lift x t) (c.X x t) (c.Dx g c.X x t) /
-        c.speed g x t ^ 4) • c.X x t) +
-      ((c.speed g x t)⁻¹ * (c.speed g x t)⁻¹) • c.Dx g c.X x t = _
-    abel
+  convert
+    (DifferentialGeometry.Geometry.Curvature.curvatureVector_eq_speed_inv_sq_smul_covDerivAlong_sub
+      (g := g t) (γ := fun y => c.lift y t) hc) using 2 <;>
+    simp only [CurveMap.curvatureVector, CurveMap.Ds, CurveMap.unitTangent, CurveMap.speed,
+      CurveMap.X, CurveMap.Dx, DifferentialGeometry.Geometry.Curvature.curvatureVector,
+      DifferentialGeometry.Geometry.Curvature.speed, DifferentialGeometry.Geometry.Curvature.velocity,
+      DifferentialGeometry.Geometry.Curvature.unitTangent] <;> rfl
 
 end DifferentialGeometry.RicciFlow.Extinction.CurveShortening.CurveMap
 

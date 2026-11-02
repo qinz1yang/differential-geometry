@@ -8,6 +8,7 @@ import DifferentialGeometry.Topology.Manifold.ModelWithCorners
 import DifferentialGeometry.Topology.Manifold.RegularLevel.Collar.ManifoldField
 import DifferentialGeometry.Topology.Morse.CriticalPoint
 import DifferentialGeometry.Analysis.Calculus.Cutoff.Compact
+import DifferentialGeometry.Analysis.ODE.Flow.Velocity
 
 namespace DifferentialGeometry.Topology.Morse
 
@@ -94,27 +95,7 @@ theorem tangentTrivializationAt_apply (I : ModelWithCorners ℝ E H)
     (trivializationAt E (TangentSpace I) x₀ ⟨x, v⟩).2 =
       tangentSpaceModelContinuousLinearEquiv (I := 𝓘(ℝ, E))
         (extChartAt I x₀ x) ((mfderiv I 𝓘(ℝ, E) (extChartAt I x₀) x) v) := by
-  have hxsrc : x ∈ (chartAt H x₀).source := by
-    rwa [extChartAt_source (I := I) (x := x₀)] at hx
-  have hmd : MDifferentiableAt I 𝓘(ℝ, E) (extChartAt I x₀) x :=
-    mdifferentiableAt_extChartAt hxsrc
-  have htriv :
-      (trivializationAt E (TangentSpace I) x₀ ⟨x, v⟩).2 =
-        fderivWithin ℝ
-          (writtenInExtChartAt I 𝓘(ℝ, E) x (extChartAt I x₀)) (range I)
-          (extChartAt I x x) (tangentSpaceModelContinuousLinearEquiv (I := I) x v) := by
-    rw [TangentBundle.trivializationAt_apply]
-    rfl
-  rw [htriv]
-  have hmf :
-      tangentLinearMapToModel (mfderiv I 𝓘(ℝ, E) (extChartAt I x₀) x) =
-        fderivWithin ℝ (writtenInExtChartAt I 𝓘(ℝ, E) x (extChartAt I x₀))
-          (range I) (extChartAt I x x) :=
-    congrArg (fun A => tangentLinearMapToModel A) hmd.mfderiv
-  have hmfv := DFunLike.congr_fun hmf
-    (tangentSpaceModelContinuousLinearEquiv (I := I) x v)
-  simpa only [tangentLinearMapToModel_apply,
-    ContinuousLinearEquiv.symm_apply_apply] using hmfv.symm
+  exact DifferentialGeometry.Analysis.ODE.tangentTrivializationAt_apply (I := I) x₀ x hx v
 
 omit [FiniteDimensional ℝ E] in
 theorem localUnitSpeedVectorField_at_noncritical (I : ModelWithCorners ℝ E H)

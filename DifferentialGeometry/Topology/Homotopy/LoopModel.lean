@@ -6,11 +6,11 @@ noncomputable section
 
 namespace DifferentialGeometry.RicciFlow.Surgery.Topology
 
-abbrev Circle := AddCircle (1 : ℝ)
+protected abbrev Circle := AddCircle (1 : ℝ)
 
 abbrev Sphere (n : ℕ) := Metric.sphere (0 : EuclideanSpace ℝ (Fin (n + 1))) 1
 
-abbrev ContinuousFreeLoop (Q : Type*) [TopologicalSpace Q] := C(Circle, Q)
+abbrev ContinuousFreeLoop (Q : Type*) [TopologicalSpace Q] := C(Topology.Circle, Q)
 
 abbrev SphereFamily (Q : Type*) [TopologicalSpace Q] := C(Sphere 2, ContinuousFreeLoop Q)
 
@@ -35,7 +35,7 @@ def loopPostcompose (f : C(P, Q)) : C(ContinuousFreeLoop P, ContinuousFreeLoop Q
   ⟨fun γ => f.comp γ, ContinuousMap.continuous_postcomp f⟩
 
 @[simp] theorem loopPostcompose_apply (f : C(P, Q)) (γ : ContinuousFreeLoop P)
-    (z : Circle) : loopPostcompose f γ z = f (γ z) := rfl
+    (z : Topology.Circle) : loopPostcompose f γ z = f (γ z) := rfl
 
 @[simp] theorem loopPostcompose_constantLoops (f : C(P, Q)) (p : P) :
     loopPostcompose f (constantLoops p) = constantLoops (f p) := rfl
@@ -108,9 +108,9 @@ def map (f : C(Y, Z)) : FreeHomotopyClass X Y → FreeHomotopyClass X Z :=
 
 end FreeHomotopyClass
 
-def sphereFamilyUncurry (Γ : SphereFamily Q) : C(Sphere 2 × Circle, Q) := Γ.uncurry
+def sphereFamilyUncurry (Γ : SphereFamily Q) : C(Sphere 2 × Topology.Circle, Q) := Γ.uncurry
 
-@[simp] theorem sphereFamilyUncurry_apply (Γ : SphereFamily Q) (p : Sphere 2) (z : Circle) :
+@[simp] theorem sphereFamilyUncurry_apply (Γ : SphereFamily Q) (p : Sphere 2) (z : Topology.Circle) :
     sphereFamilyUncurry Γ (p, z) = Γ p z := rfl
 
 end DifferentialGeometry.RicciFlow.Surgery.Topology

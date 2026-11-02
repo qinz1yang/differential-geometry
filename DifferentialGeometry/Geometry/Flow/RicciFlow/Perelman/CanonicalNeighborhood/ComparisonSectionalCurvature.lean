@@ -33,7 +33,13 @@ private theorem openPullbackMetric_rm04
       metricRm04StandardAt g (F (y : N)) (mfderiv I3 I3 F (y : N) a)
         (mfderiv I3 I3 F (y : N) b) (mfderiv I3 I3 F (y : N) c)
         (mfderiv I3 I3 F (y : N) d) := by
-  rw [openPullbackMetric, metricRm04Standard_pullback, metricRm04StandardAt_restrictOpen]
+  rw [show openPullbackMetric F U hU g =
+      Diffeomorph.pullbackMetric (I := I3)
+        (g.restrictOpen (I := I3)
+          (⟨(F : N → M) '' (U : Set N), image_opens_isOpen F hU⟩ :
+            TopologicalSpace.Opens M))
+        (PartialDiffeomorph.toOpensDiffeo F hU) from rfl,
+    metricRm04Standard_pullback, metricRm04StandardAt_restrictOpen]
   simp only [PartialDiffeomorph.mfderiv_toOpensDiffeo]
   rw [mfderiv_subtype_val (I := I3)
     (⟨F '' (U : Set N), image_opens_isOpen F hU⟩ : TopologicalSpace.Opens M)]

@@ -234,33 +234,8 @@ private theorem dualRepresentative_aestronglyMeasurable_of_hilbertBasis
     (hF : ∀ y, AEStronglyMeasurable (fun t => F t y) (timeMeasure T)) :
     AEStronglyMeasurable (fun t => (InnerProductSpace.toDual ℝ Y).symm (F t))
       (timeMeasure T) := by
-  classical
-  let z : ℝ → Y := fun t => (InnerProductSpace.toDual ℝ Y).symm (F t)
-  let s : ℕ → Finset ι := fun m =>
-    (Finset.range m).preimage Encodable.encode Encodable.encode_injective.injOn
-  let p : ℕ → ℝ → Y := fun m t => ∑ i ∈ s m, F t (b i) • b i
-  have hs : Tendsto s atTop atTop :=
-    (tendsto_finset_preimage_atTop_atTop Encodable.encode_injective).comp
-      tendsto_finset_range
-  have hp_meas : ∀ m, AEStronglyMeasurable (p m) (timeMeasure T) := by
-    intro m
-    convert Finset.aestronglyMeasurable_sum (s m) (fun i _ =>
-      (hF (b i)).smul_const (b i)) using 1
-    funext t
-    simp only [p, Finset.sum_apply]
-  have hp_tendsto : ∀ t, Tendsto (fun m => p m t) atTop (𝓝 (z t)) := by
-    intro t
-    have hsum := (b.hasSum_repr (z t)).comp hs
-    convert hsum using 1
-    funext m
-    apply Finset.sum_congr rfl
-    intro i hi
-    congr 1
-    rw [b.repr_apply_apply, real_inner_comm]
-    symm
-    exact InnerProductSpace.toDual_symm_apply (x := b i) (y := F t)
-  exact aestronglyMeasurable_of_tendsto_ae atTop hp_meas
-    (Eventually.of_forall hp_tendsto)
+  exact DifferentialGeometry.Analysis.dualRepresentative_aestronglyMeasurable_of_hilbertBasis
+    b (timeMeasure T) F hF
 
 theorem dualRepresentative_aestronglyMeasurable_of_apply_aestronglyMeasurable
     [TopologicalSpace.SeparableSpace Y]

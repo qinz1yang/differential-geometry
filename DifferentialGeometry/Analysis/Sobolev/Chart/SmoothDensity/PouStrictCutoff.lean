@@ -77,39 +77,19 @@ theorem exists_pou_cutoff
       (∀ i, ∀ᶠ x in nhdsSet ((V i)ᶜ), χ i x = 0) ∧
       ∀ i, tsupport (χ i) ⊆ V i := by
   classical
-  have hdisj : ∀ i,
-      Disjoint ((V i)ᶜ)
-        (tsupport ((ρ i : C^∞⟮I, M; ℝ⟯) : M → ℝ)) := by
-    intro i
-    exact Set.disjoint_compl_left_iff_subset.mpr ((hρU i).trans (hUV i))
-  let χb : ι → C^∞⟮I, M; ℝ⟯ := fun i =>
-    ((Classical.choose
-      (exists_contMDiffMap_zero_one_nhds_of_isClosed (I := I) (M := M)
-        (n := (⊤ : ℕ∞)) (hVopen i).isClosed_compl
-        (isClosed_tsupport _) (hdisj i))) : C^∞⟮I, M; ℝ⟯)
-  have hχb : ∀ i,
-      (∀ᶠ x in nhdsSet ((V i)ᶜ),
-        ((χb i : C^∞⟮I, M; ℝ⟯) : M → ℝ) x = 0) ∧
-      (∀ᶠ x in nhdsSet
-        (tsupport ((ρ i : C^∞⟮I, M; ℝ⟯) : M → ℝ)),
-        ((χb i : C^∞⟮I, M; ℝ⟯) : M → ℝ) x = 1) ∧
-      ∀ x, ((χb i : C^∞⟮I, M; ℝ⟯) : M → ℝ) x ∈ Set.Icc (0 : ℝ) 1 := by
-    intro i
-    exact Classical.choose_spec
-      (exists_contMDiffMap_zero_one_nhds_of_isClosed (I := I) (M := M)
-        (n := (⊤ : ℕ∞)) (hVopen i).isClosed_compl
-        (isClosed_tsupport _) (hdisj i))
-  refine ⟨fun i => ((χb i : C^∞⟮I, M; ℝ⟯) : M → ℝ), ?_, ?_, ?_, ?_, ?_⟩
+  choose χ hχ using fun i =>
+    exists_strict_cutoff (I := I) (M := M) (ρ i : M → ℝ) (V i) (hVopen i) ((hρU i).trans (hUV i))
+  refine ⟨χ, ?_, ?_, ?_, ?_, ?_⟩
   · intro i
-    exact (χb i).contMDiff
+    exact (hχ i).1
   · intro i
-    exact (hχb i).2.1
+    exact (hχ i).2.1
   · intro i x
-    exact (hχb i).2.2 x
+    exact (hχ i).2.2.1 x
   · intro i
-    exact (hχb i).1
+    exact (hχ i).2.2.2.1
   · intro i
-    exact tsupport_subset_of_zero_compl (hχb i).1
+    exact (hχ i).2.2.2.2
 
 end Chart
 end Sobolev

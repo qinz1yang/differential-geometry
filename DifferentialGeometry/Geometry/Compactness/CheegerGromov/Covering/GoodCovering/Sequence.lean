@@ -315,7 +315,7 @@ def BInter (hd : InjectivityRadiusDecay (I := I) X) (D : Real)
     (letI : MetricSpace (X.obj k).M := (P k).ms
      ¬ Disjoint (Metric.ball x (5 * lamInf α)) (Metric.ball y (5 * lamInf β)))
 
-theorem BInter.symm (hd : InjectivityRadiusDecay (I := I) X) (D : Real)
+protected theorem BInter.symm (hd : InjectivityRadiusDecay (I := I) X) (D : Real)
     (P : ∀ k : Nat, ProperMetricOn (I := I) (X.obj k)) (lamInf : Nat → Real)
     {a b k : Nat} (h : BInter hd D P lamInf a b k) :
     BInter hd D P lamInf b a k := by

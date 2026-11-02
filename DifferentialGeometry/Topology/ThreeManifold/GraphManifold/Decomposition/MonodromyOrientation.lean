@@ -168,10 +168,15 @@ theorem fibre_monodromyDiffeomorph {p : M → Circle} {Φ : ℝ → (M ≃ₘ⟮
   fibre_fibreReturnMap hΦp hrange Circle.exp_two_pi x
 
 theorem closedCell_two_preconnectedSpace : PreconnectedSpace (ClosedCell 2) := by
-  have hconv : Convex ℝ ({x : EuclideanSpace ℝ (Fin 2) | ‖x‖ ≤ 1} : Set _) := by
-    simpa only [Metric.closedBall, dist_zero_right] using
-      (convex_closedBall (0 : EuclideanSpace ℝ (Fin 2)) (1 : ℝ))
-  exact Subtype.preconnectedSpace hconv.isPreconnected
+  let e : ClosedCell 2 ≃ₜ Metric.closedBall (0 : EuclideanSpace ℝ (Fin 2)) 1 :=
+    Homeomorph.setCongr (by
+      ext x
+      change ‖x‖ ≤ 1 ↔ dist x 0 ≤ 1
+      rw [dist_zero_right])
+  let _ : ContractibleSpace (Metric.closedBall (0 : EuclideanSpace ℝ (Fin 2)) 1) :=
+    Metric.contractibleSpace_closedBall (by norm_num)
+  let _ : ContractibleSpace (ClosedCell 2) := e.contractibleSpace
+  infer_instance
 
 theorem exists_fixedPoint_closedCell_two {f : ClosedCell 2 → ClosedCell 2} (hf : Continuous f) :
     ∃ x, f x = x := by

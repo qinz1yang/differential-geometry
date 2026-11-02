@@ -1,5 +1,6 @@
 import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.PickedBallSeedLocalFirstExit
 import DifferentialGeometry.Geometry.Neck.FiniteHornGeometry
+import DifferentialGeometry.Analysis.Calculus.LocalComparison
 
 set_option autoImplicit false
 
@@ -18,6 +19,10 @@ open DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHorn (S
 
 section Spread
 
+open scoped _root_.Bundle
+attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
+  Tensor0SBundle.tangentSpaceNormedSpace
+
 theorem scalar_spread_local {M : Type u} [TopologicalSpace M] [ChartedSpace ThreeSpace M]
     [IsManifold I3 ∞ M] [T2Space M] [SigmaCompactSpace M]
     (g : SmoothRiemannianMetric I3 M) {ε C1 C2 N Mb ρ : ℝ} (hC2 : 1 ≤ C2) (hMb : 0 < Mb)
@@ -26,58 +31,58 @@ theorem scalar_spread_local {M : Type u} [TopologicalSpace M] [ChartedSpace Thre
     (hcn : ∀ y ∈ riemannianBallOf g x ρ, N < metricScalarAt g y →
       Nonempty (SpatialCanonicalWitness g ε C1 C2 y)) :
     ∀ y ∈ riemannianBallOf g x ρ, metricScalarAt g y < 2 * C2 * Mb := by
-  set L : ℝ := 2 * C2 * Mb with hLdef
-  have hL2 : 2 * Mb ≤ L := by rw [hLdef]; nlinarith
-  have hLpos : 0 < L := by linarith
-  have hNL : N < L := by linarith
-  have hsL : 0 < Real.sqrt L := Real.sqrt_pos.mpr hLpos
-  have hρs : ρ * Real.sqrt L ≤ 1 := by
-    have h2 : (ρ * Real.sqrt L) ^ 2 ≤ 1 := by
-      rw [mul_pow, Real.sq_sqrt hLpos.le]
-      exact hρM
-    nlinarith [mul_nonneg hρ.le hsL.le]
-  have hρL : ρ ≤ (Real.sqrt L)⁻¹ := by
-    rw [← one_div, le_div_iff₀ hsL]
-    exact hρs
+  let : Bundle.RiemannianBundle (TangentSpace I3 : M → Type _) := ⟨g.toRiemannianMetric⟩
+  let : IsContinuousRiemannianBundle ThreeSpace (TangentSpace I3 : M → Type _) :=
+    ⟨⟨g.inner, g.contMDiff.continuous, fun _ _ _ => rfl⟩⟩
+  have : LocallyCompactSpace M := ChartedSpace.locallyCompactSpace ThreeSpace M
+  have : WeaklyLocallyCompactSpace M := inferInstance
+  have : R1Space M := inferInstance
+  have : RegularSpace M := inferInstance
+  let : PseudoEMetricSpace M := .ofRiemannianMetric I3 M
+  have hballEq : Metric.eball x (ENNReal.ofReal ρ) = riemannianBallOf g x ρ := by
+    ext y
+    simp only [Metric.mem_eball, riemannianBallOf, Set.mem_ofPred_eq, edist_comm]
+    rfl
   have hcont : Continuous (metricScalarAt g) := (metricScalar_smooth g).continuous
-  have hBconn : IsPreconnected (riemannianBallOf g x ρ) :=
-    (isPathConnected_riemannianBallOf g x hρ).isConnected.isPreconnected
-  have hu : IsOpen {y | metricScalarAt g y < L} := isOpen_lt hcont continuous_const
-  have hxB : x ∈ riemannianBallOf g x ρ := by
-    change riemannianEDistOf g x x < ENNReal.ofReal _
-    rw [riemannianEDistOf_self]
-    exact ENNReal.ofReal_pos.mpr hρ
-  have hne : (riemannianBallOf g x ρ ∩ {y | metricScalarAt g y < L}).Nonempty :=
-    ⟨x, hxB, show metricScalarAt g x < L by linarith⟩
-  have hcl : closure {y | metricScalarAt g y < L} ∩ riemannianBallOf g x ρ ⊆
-      {y | metricScalarAt g y < L} := by
-    rintro y ⟨hyc, hyB⟩
-    have hle : metricScalarAt g y ≤ L := closure_lt_subset_le hcont continuous_const hyc
-    by_contra hnot
-    have heq : metricScalarAt g y = L := le_antisymm hle (not_lt.mp hnot)
-    obtain ⟨W⟩ := hcn y hyB (by rw [heq]; exact hNL)
-    have hrad : (Real.sqrt L)⁻¹ ≤ W.radius := by
-      have := W.radius_lower
-      rwa [heq] at this
-    have hxout : x ∉ riemannianBallOf g y W.radius := by
-      intro hxin
-      have hxd := W.ball_inside hxin
-      have h1 := (W.scalar_bounds x hxd).1
-      rw [heq] at h1
-      have hC2pos : 0 < C2 := by linarith
-      have h2 : C2⁻¹ * L = 2 * Mb := by
-        rw [hLdef]
-        field_simp
-      rw [h2] at h1
-      linarith
-    have hxy : ENNReal.ofReal W.radius ≤ riemannianEDistOf g y x := not_lt.mp hxout
-    have hyx : riemannianEDistOf g y x < ENNReal.ofReal ρ := by
-      rw [riemannianEDistOf_comm]
-      exact hyB
-    have := hxy.trans_lt hyx
-    rw [ENNReal.ofReal_lt_ofReal_iff hρ] at this
-    linarith
-  exact hBconn.subset_of_closure_inter_subset hu hne hcl
+  have hball := isPathConnected_riemannianBallOf g x hρ
+  have hlocE : ∀ y, edist x y < ENNReal.ofReal ρ → N < metricScalarAt g y →
+      ∃ U : Set M, IsOpen U ∧ y ∈ U ∧
+        Metric.eball y (ENNReal.ofReal (Real.sqrt (metricScalarAt g y))⁻¹) ⊆ U ∧
+        ∀ z ∈ U, C2⁻¹ * metricScalarAt g y ≤ metricScalarAt g z := by
+    intro y hy hyN
+    have hyM : y ∈ Metric.eball x (ENNReal.ofReal ρ) := by
+      rw [Metric.mem_eball]
+      rwa [edist_comm]
+    have hyB : y ∈ riemannianBallOf g x ρ := by rwa [hballEq] at hyM
+    obtain ⟨W⟩ := hcn y hyB hyN
+    have hrad : (Real.sqrt (metricScalarAt g y))⁻¹ ≤ W.radius := W.radius_lower
+    have hpos : 0 < W.radius :=
+      lt_of_lt_of_le (inv_pos.mpr (Real.sqrt_pos.mpr W.Q_pos)) hrad
+    refine ⟨riemannianBallOf g y W.radius, isOpen_riemannianBallOf g y W.radius, ?_, ?_, ?_⟩
+    · change riemannianEDistOf g y y < ENNReal.ofReal W.radius
+      rw [riemannianEDistOf_self]
+      exact ENNReal.ofReal_pos.mpr hpos
+    · intro z hz
+      have hballEq' : Metric.eball y (ENNReal.ofReal (Real.sqrt (metricScalarAt g y))⁻¹) =
+          riemannianBallOf g y (Real.sqrt (metricScalarAt g y))⁻¹ := by
+        ext w
+        simp only [Metric.mem_eball, riemannianBallOf, Set.mem_ofPred_eq, edist_comm]
+        rfl
+      have hz' : z ∈ riemannianBallOf g y (Real.sqrt (metricScalarAt g y))⁻¹ := by
+        rwa [hballEq'] at hz
+      exact riemannianBallOf_mono g y hrad hz'
+    · intro z hz
+      exact (W.scalar_bounds z (W.ball_inside hz)).1
+  have hmain := DifferentialGeometry.Analysis.Calculus.lt_two_mul_of_local_comparison_emetric
+    (x := x) (ρ := ρ) (C := C2) (M := Mb) (N := N) (f := metricScalarAt g)
+    (by rw [hballEq]; exact hcont.continuousOn) hC2 hMb hNM hx hρ hρM
+    (by rw [hballEq]; exact hball.isConnected.isPreconnected) hlocE
+  intro y hy
+  refine hmain y ?_
+  have hyM : y ∈ Metric.eball x (ENNReal.ofReal ρ) := by
+    rw [Metric.mem_eball]
+    rwa [edist_comm]
+  rwa [hballEq] at hyM
 
 end Spread
 

@@ -15,7 +15,7 @@ local notation "EuclN" => EuclideanSpace ℝ (Fin d)
 
 noncomputable def translatedCutoffSqDiffQuot
     (k : Fin d) (h : ℝ) (η u : EuclN → ℝ) : EuclN → ℝ :=
-  translate k (-h) (fun x => (η x)^2 * diffQuot k h u x)
+  Sobolev.translate k (-h) (fun x => (η x)^2 * diffQuot k h u x)
 
 omit [NeZero d] in
 @[simp] lemma translatedCutoffSqDiffQuot_apply
@@ -30,7 +30,7 @@ lemma translatedCutoffSqDiffQuot_apply_sub
     translatedCutoffSqDiffQuot k h η u x =
       (η (x - h • EuclideanSpace.single k 1))^2 *
         diffQuot k h u (x - h • EuclideanSpace.single k 1) := by
-  simp [translatedCutoffSqDiffQuot, translate, sub_eq_add_neg, neg_smul]
+  simp [translatedCutoffSqDiffQuot, Sobolev.translate, sub_eq_add_neg, neg_smul]
 
 omit [NeZero d] in
 theorem translatedCutoffSqDiffQuot_support_subset
@@ -196,7 +196,7 @@ theorem eLpNorm_translatedCutoffSqDiffQuot_le
         eLpNorm (diffQuot k h u) 2 (volume : Measure EuclN) := by
   have hb : eLpNorm (translatedCutoffSqDiffQuot k h η u) 2 volume ≤
       ENNReal.ofReal (M_η^2) *
-        eLpNorm (translate k (-h) (diffQuot k h u)) 2 volume := by
+        eLpNorm (Sobolev.translate k (-h) (diffQuot k h u)) 2 volume := by
     refine eLpNorm_le_mul_eLpNorm_of_ae_le_mul hf ?_ 2
     filter_upwards [] with x
     rw [translatedCutoffSqDiffQuot_apply, norm_mul]
@@ -207,7 +207,7 @@ theorem eLpNorm_translatedCutoffSqDiffQuot_le
       pow_le_pow_left₀ (abs_nonneg _) (hM_η (x + (-h) • EuclideanSpace.single k 1)) 2
   let τ : EuclN ≃ₜ EuclN := Homeomorph.addRight ((-h) • EuclideanSpace.single k 1)
   have hMP : MeasurePreserving τ volume volume := measurePreserving_add_right volume _
-  have heq : eLpNorm (translate k (-h) (diffQuot k h u)) 2 volume =
+  have heq : eLpNorm (Sobolev.translate k (-h) (diffQuot k h u)) 2 volume =
       eLpNorm (diffQuot k h u) 2 volume := by
     change eLpNorm ((diffQuot k h u) ∘ τ) 2 volume = _
     have ht := τ.measurableEmbedding.eLpNorm_map_measure
@@ -228,7 +228,7 @@ theorem eLpNorm_translatedCutoffSqDiffQuot_restrict_le
         eLpNorm (diffQuot k h u) 2 (volume : Measure EuclN) := by
   have hb : eLpNorm (translatedCutoffSqDiffQuot k h η u) 2 (volume.restrict Ω') ≤
       ENNReal.ofReal (M_η^2) *
-        eLpNorm (translate k (-h) (diffQuot k h u)) 2 (volume.restrict Ω') := by
+        eLpNorm (Sobolev.translate k (-h) (diffQuot k h u)) 2 (volume.restrict Ω') := by
     refine eLpNorm_le_mul_eLpNorm_of_ae_le_mul hf ?_ 2
     filter_upwards [] with x
     rw [translatedCutoffSqDiffQuot_apply, norm_mul]
@@ -238,12 +238,12 @@ theorem eLpNorm_translatedCutoffSqDiffQuot_restrict_le
     simpa only [sq_abs] using
       pow_le_pow_left₀ (abs_nonneg _) (hM_η (x + (-h) • EuclideanSpace.single k 1)) 2
   have hrestrict :
-      eLpNorm (translate k (-h) (diffQuot k h u)) 2 (volume.restrict Ω') ≤
-        eLpNorm (translate k (-h) (diffQuot k h u)) 2 volume :=
+      eLpNorm (Sobolev.translate k (-h) (diffQuot k h u)) 2 (volume.restrict Ω') ≤
+        eLpNorm (Sobolev.translate k (-h) (diffQuot k h u)) 2 volume :=
     eLpNorm_mono_measure _ Measure.restrict_le_self
   let τ : EuclN ≃ₜ EuclN := Homeomorph.addRight ((-h) • EuclideanSpace.single k 1)
   have hMP : MeasurePreserving τ volume volume := measurePreserving_add_right volume _
-  have heq : eLpNorm (translate k (-h) (diffQuot k h u)) 2 volume =
+  have heq : eLpNorm (Sobolev.translate k (-h) (diffQuot k h u)) 2 volume =
       eLpNorm (diffQuot k h u) 2 volume := by
     change eLpNorm ((diffQuot k h u) ∘ τ) 2 volume = _
     have ht := τ.measurableEmbedding.eLpNorm_map_measure
@@ -263,7 +263,7 @@ theorem hasWeakPartialDeriv_translatedCutoffSqDiffQuot
       LocallyIntegrable g_j ((volume : Measure EuclN).restrict Set.univ))
     (hwp : DeGiorgi.HasWeakPartialDeriv (d := d) j g_j u Set.univ) :
     DeGiorgi.HasWeakPartialDeriv (d := d) j
-      (translate k (-h)
+      (Sobolev.translate k (-h)
         (fun y => (η y)^2 * diffQuot k h g_j y +
           ((fderiv ℝ (fun z => (η z)^2) y) (EuclideanSpace.single j 1)) *
             diffQuot k h u y))
@@ -284,7 +284,7 @@ theorem hasWeakPartialDeriv_translatedCutoffSqDiffQuot_expanded
       LocallyIntegrable g_j ((volume : Measure EuclN).restrict Set.univ))
     (hwp : DeGiorgi.HasWeakPartialDeriv (d := d) j g_j u Set.univ) :
     DeGiorgi.HasWeakPartialDeriv (d := d) j
-      (translate k (-h)
+      (Sobolev.translate k (-h)
         (fun y =>
           (η y)^2 * diffQuot k h g_j y +
           2 * η y * (fderiv ℝ η y) (EuclideanSpace.single j 1) *

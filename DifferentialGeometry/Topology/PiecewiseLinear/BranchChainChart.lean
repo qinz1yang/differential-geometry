@@ -43,9 +43,9 @@ namespace DifferentialGeometry.Topology.PiecewiseLinear
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimensional ℝ E]
 
 omit [FiniteDimensional ℝ E] in
-theorem isPLHomeomorphOn_iUnion_of_forall {ι : Type*} {U : ι → Set E}
-    {V : ι → Set (ℝ × ℝ × ℝ)} {Φ : E → ℝ × ℝ × ℝ} (hU : ∀ i, IsOpen (U i))
-    (hV : ∀ i, IsOpen (V i))
+theorem isPLHomeomorphOn_iUnion {F : Type*} [NormedAddCommGroup F] [NormedSpace ℝ F]
+    {ι : Type*} {U : ι → Set E} {V : ι → Set F} {Φ : E → F}
+    (hU : ∀ i, IsOpen (U i)) (hV : ∀ i, IsOpen (V i))
     (hPL : ∀ i, IsPLHomeomorphOn Φ (U i) (V i)) (hinj : InjOn Φ (⋃ i, U i)) :
     IsPLHomeomorphOn Φ (⋃ i, U i) (⋃ i, V i) := by
   have himage : Φ '' (⋃ i, U i) = ⋃ i, V i := by
@@ -74,6 +74,14 @@ theorem isPLHomeomorphOn_iUnion_of_forall {ι : Type*} {U : ι → Set E}
     exact hinj h3 (mem_iUnion.mpr ⟨i, h1⟩) (h4.trans h2.symm)
 
 omit [FiniteDimensional ℝ E] in
+theorem isPLHomeomorphOn_iUnion_of_forall {ι : Type*} {U : ι → Set E}
+    {V : ι → Set (ℝ × ℝ × ℝ)} {Φ : E → ℝ × ℝ × ℝ} (hU : ∀ i, IsOpen (U i))
+    (hV : ∀ i, IsOpen (V i))
+    (hPL : ∀ i, IsPLHomeomorphOn Φ (U i) (V i)) (hinj : InjOn Φ (⋃ i, U i)) :
+    IsPLHomeomorphOn Φ (⋃ i, U i) (⋃ i, V i) :=
+  isPLHomeomorphOn_iUnion hU hV hPL hinj
+
+omit [FiniteDimensional ℝ E] in
 theorem exists_chart_branch_chain {ι : Type*} {U : ι → Set E} {V : ι → Set (ℝ × ℝ × ℝ)}
     {Φ : E → ℝ × ℝ × ℝ} {A B S T W : Set E}
     (hU : ∀ i, IsOpen (U i)) (hV : ∀ i, IsOpen (V i))
@@ -86,7 +94,7 @@ theorem exists_chart_branch_chain {ι : Type*} {U : ι → Set E} {V : ι → Se
       IsPLHomeomorphOn Φ O (⋃ i, V i) ∧
         (∀ y ∈ O, y ∈ A → (Φ y).2.2 = 0) ∧ (∀ y ∈ O, y ∈ B → (Φ y).2.1 = 0) := by
   refine ⟨⋃ i, U i, isOpen_iUnion hU, hSU, hUW, ?_,
-    isPLHomeomorphOn_iUnion_of_forall hU hV hPL hinj, ?_, ?_⟩
+    isPLHomeomorphOn_iUnion hU hV hPL hinj, ?_, ?_⟩
   · rw [iUnion_inter]
     exact iUnion_eq_empty.mpr hthird
   · intro y hy hyA
@@ -110,7 +118,7 @@ theorem exists_openPartialHomeomorph_branch_chain {ι : Type*} {U : ι → Set E
           (∀ y ∈ e.source, y ∈ A → (e y).2.2 = 0) ∧
             (∀ y ∈ e.source, y ∈ B → (e y).2.1 = 0) := by
   have hglue : IsPLHomeomorphOn Φ (⋃ i, U i) (⋃ i, V i) :=
-    isPLHomeomorphOn_iUnion_of_forall hU hV hPL hinj
+    isPLHomeomorphOn_iUnion hU hV hPL hinj
   refine ⟨hglue.toOpenPartialHomeomorph (isOpen_iUnion hU) (isOpen_iUnion hV), hSU, hUW, ?_,
     hglue.isPiecewiseAffineOn, hglue.isPiecewiseAffineOn_invFunOn, ?_, ?_⟩
   · change (⋃ i, U i) ∩ T = ∅
@@ -155,7 +163,7 @@ theorem exists_openPartialHomeomorph_branch_chain_slab {ι : Type*} {U : ι → 
                   e '' (M ∩ e.source) = e.target ∩ {p | 0 ≤ p.1 ∧ p.1 ≤ c} ∧
                     e '' (BdM ∩ e.source) = e.target ∩ {p | p.1 = 0 ∨ p.1 = c} := by
   have hglue : IsPLHomeomorphOn Φ (⋃ i, U i) (⋃ i, V i) :=
-    isPLHomeomorphOn_iUnion_of_forall hU hV hPL hinj
+    isPLHomeomorphOn_iUnion hU hV hPL hinj
   have hM' : ∀ y ∈ ⋃ i, U i, y ∈ M ↔ 0 ≤ (Φ y).1 ∧ (Φ y).1 ≤ c := by
     intro y hy
     obtain ⟨i, hi⟩ := mem_iUnion.mp hy

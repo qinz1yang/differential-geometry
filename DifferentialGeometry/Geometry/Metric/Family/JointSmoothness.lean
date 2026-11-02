@@ -5,7 +5,7 @@ import DifferentialGeometry.Geometry.Metric.Pullback.PartialDiffeomorph.OpenSubt
 
 noncomputable section
 
-open Bundle
+open Bundle Set
 open DifferentialGeometry.Integral.Measure
 open DifferentialGeometry.Tensor.Coordinates
 open DifferentialGeometry.Geometry.Operator (chartGramOnE)
@@ -382,5 +382,38 @@ theorem metricTensorField_contDiffOn_time {n : ℕ∞ω}
           Tensor0SBundle.tensor0SBasis b 2 slots) A :=
     ContDiffOn.sum fun slots _ => (hc slots).smul_const _
   simpa only [← Tensor0SBundle.tensor0SBasis_repr, Module.Basis.sum_repr] using hsum
+
+
+theorem contMDiffOn_chartGramMatrix_of_closedWindow
+    (g : ℝ → SmoothRiemannianMetric I M) {a t : ℝ}
+    {B : Set M} (x₀ : M) (i k : Fin (Module.finrank ℝ E))
+    (hinner : ContMDiffOn (𝓘(ℝ, ℝ).prod I) 𝓘(ℝ) ∞
+      (fun q : ℝ × M => chartGramMatrix (g q.1) x₀ q.2 i k) (Ioo a t ×ˢ B))
+    (hleft : ∃ O : Set ℝ, IsOpen O ∧ a ∈ O ∧
+      ContMDiffOn (𝓘(ℝ, ℝ).prod I) 𝓘(ℝ) ∞
+        (fun q : ℝ × M => chartGramMatrix (g q.1) x₀ q.2 i k) ((Icc a t ∩ O) ×ˢ B))
+    (hright : ∃ O : Set ℝ, IsOpen O ∧ t ∈ O ∧
+      ContMDiffOn (𝓘(ℝ, ℝ).prod I) 𝓘(ℝ) ∞
+        (fun q : ℝ × M => chartGramMatrix (g q.1) x₀ q.2 i k) ((Icc a t ∩ O) ×ˢ B)) :
+    ContMDiffOn (𝓘(ℝ, ℝ).prod I) 𝓘(ℝ) ∞
+      (fun q : ℝ × M => chartGramMatrix (g q.1) x₀ q.2 i k) (Icc a t ×ˢ B) := by
+  obtain ⟨Oa, hOa, haO, hLa⟩ := hleft
+  obtain ⟨Ot, hOt, htO, hRt⟩ := hright
+  intro q hq
+  rcases eq_or_lt_of_le hq.1.1 with hqa | hqa
+  · refine (hLa q ⟨⟨hq.1, hqa ▸ haO⟩, hq.2⟩).mono_of_mem_nhdsWithin ?_
+    refine mem_nhdsWithin.2 ⟨Oa ×ˢ univ, hOa.prod isOpen_univ, ⟨hqa ▸ haO, mem_univ _⟩, ?_⟩
+    rintro r ⟨⟨hrO, -⟩, hrI, hrB⟩
+    exact ⟨⟨hrI, hrO⟩, hrB⟩
+  · rcases eq_or_lt_of_le hq.1.2 with hqt | hqt
+    · refine (hRt q ⟨⟨hq.1, hqt.symm ▸ htO⟩, hq.2⟩).mono_of_mem_nhdsWithin ?_
+      refine mem_nhdsWithin.2 ⟨Ot ×ˢ univ, hOt.prod isOpen_univ, ⟨hqt.symm ▸ htO, mem_univ _⟩, ?_⟩
+      rintro r ⟨⟨hrO, -⟩, hrI, hrB⟩
+      exact ⟨⟨hrI, hrO⟩, hrB⟩
+    · refine (hinner q ⟨⟨hqa, hqt⟩, hq.2⟩).mono_of_mem_nhdsWithin ?_
+      refine mem_nhdsWithin.2 ⟨Ioo a t ×ˢ univ, isOpen_Ioo.prod isOpen_univ,
+        ⟨⟨hqa, hqt⟩, mem_univ _⟩, ?_⟩
+      rintro r ⟨⟨hrO, -⟩, hrI, hrB⟩
+      exact ⟨hrO, hrB⟩
 
 end DifferentialGeometry.Geometry.Curvature

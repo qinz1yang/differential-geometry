@@ -1,5 +1,6 @@
 import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition.PlugSideCapping
 import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.MoveTerminal
+import DifferentialGeometry.Topology.ThreeManifold.SphereCut
 
 set_option autoImplicit false
 noncomputable section
@@ -51,19 +52,11 @@ def plugCutBoundaryPorts : BoundaryTori W 2 where
 theorem plugCutFactor_injective (i : Fin 2) :
     Injective (E.plugCutFactor h hlin d hs heq hc hn i) := by
   intro x y hxy
-  rcases (sphereCutFold_fibre_relation (c₀) (hs₀) (hd₀) x.val y.val).mp hxy with
-    he | ⟨z, hz | hz⟩
-  · exact Subtype.ext he
-  · have hx' := (E.fibrePlugCutComponents_zero_mem h hlin hc hn d hs heq i false z).mp
-      (hz.1 ▸ x.property)
-    have hy' := (E.fibrePlugCutComponents_zero_mem h hlin hc hn d hs heq i true z).mp
-      (hz.2 ▸ y.property)
-    exact (Bool.false_ne_true (hx'.trans hy'.symm)).elim
-  · have hx' := (E.fibrePlugCutComponents_zero_mem h hlin hc hn d hs heq i true z).mp
-      (hz.1 ▸ x.property)
-    have hy' := (E.fibrePlugCutComponents_zero_mem h hlin hc hn d hs heq i false z).mp
-      (hz.2 ▸ y.property)
-    exact (Bool.false_ne_true (hy'.trans hx'.symm)).elim
+  have hinj := injOn_piece_of_fold_fibre_relation D₀ rfl
+    (sphereCutFold (c₀)) (sphereCutZero (c₀) 0)
+    (sphereCutFold_fibre_relation (c₀) (hs₀) (hd₀))
+    (fun i b a => E.fibrePlugCutComponents_zero_mem h hlin hc hn d hs heq i b a) i
+  exact Subtype.ext (hinj x.property y.property hxy)
 
 section Cross
 variable {E h hlin d hs heq hc hn}
@@ -75,31 +68,29 @@ theorem plugCutFactor_cross
         y = E.plugCutFactorZero h hlin d hs heq hc hn 1 z := by
   constructor
   · intro hxy
-    rcases (sphereCutFold_fibre_relation (c₀) (hs₀) (hd₀) x.val y.val).mp hxy with
-      he | ⟨z, hz | hz⟩
-    · exact (disjoint_left.mp ((D₀).disjoint (by decide : (0 : Fin 2) ≠ 1))
-        x.property (he.symm ▸ y.property)).elim
-    · exact ⟨z, Subtype.ext hz.1, Subtype.ext hz.2⟩
-    · have hf := (E.fibrePlugCutComponents_zero_mem h hlin hc hn d hs heq 0 true z).mp
-        (hz.1 ▸ x.property)
-      exact (Bool.false_ne_true hf.symm).elim
+    obtain ⟨z, hx, hy⟩ := (cross_of_fold_fibre_relation D₀ rfl
+      (sphereCutFold (c₀)) (sphereCutZero (c₀) 0)
+      (sphereCutFold_fibre_relation (c₀) (hs₀) (hd₀))
+      (fun i b a => E.fibrePlugCutComponents_zero_mem h hlin hc hn d hs heq i b a)
+      x y).mp hxy
+    exact ⟨z, Subtype.ext hx, Subtype.ext hy⟩
   · rintro ⟨z, rfl, rfl⟩
-    change sphereCutFold (c₀) (sphereCutZero (c₀) 0 false z) =
-      sphereCutFold (c₀) (sphereCutZero (c₀) 0 true z)
-    rw [sphereCutZero_fold, sphereCutZero_fold]
+    exact (cross_of_fold_fibre_relation D₀ rfl
+      (sphereCutFold (c₀)) (sphereCutZero (c₀) 0)
+      (sphereCutFold_fibre_relation (c₀) (hs₀) (hd₀))
+      (fun i b a => E.fibrePlugCutComponents_zero_mem h hlin hc hn d hs heq i b a)
+      (E.plugCutFactorZero h hlin d hs heq hc hn 0 z)
+      (E.plugCutFactorZero h hlin d hs heq hc hn 1 z)).mpr ⟨z, rfl, rfl⟩
 
 end Cross
 
 theorem plugCutFactor_covers (y : W.Carrier) :
     (∃ x, E.plugCutFactor h hlin d hs heq hc hn 0 x = y) ∨
       ∃ x, E.plugCutFactor h hlin d hs heq hc hn 1 x = y := by
-  obtain ⟨x, hx⟩ := sphereCut_projection_surjective (c₀) y
-  have hm : x ∈ ⋃ i, ((D₀).piece i : Set (boundedPlugCutCarrier d hs).Carrier) :=
-    (D₀).covers.symm ▸ mem_univ x
-  obtain ⟨i, hi⟩ := mem_iUnion.mp hm
-  fin_cases i
-  · exact Or.inl ⟨⟨x, hi⟩, hx⟩
-  · exact Or.inr ⟨⟨x, hi⟩, hx⟩
+  rcases cover_of_surjective_components D₀ rfl (sphereCutFold (c₀))
+    (sphereCut_projection_surjective (c₀)) y with ⟨x, hx⟩ | ⟨x, hx⟩
+  · exact Or.inl ⟨x, hx⟩
+  · exact Or.inr ⟨x, hx⟩
 
 theorem plugCutFactor_smooth (i : Fin 2) :
     ContMDiff (Cᵢ i).model W.model ∞ (E.plugCutFactor h hlin d hs heq hc hn i) := by
@@ -113,16 +104,10 @@ theorem plugCutFactor_smooth (i : Fin 2) :
 
 theorem plugCutFactor_positive (i : Fin 2) :
     IsOrientedFold (E.plugCutFactor h hlin d hs heq hc hn i) := by
-  have hf : IsOrientedFold (C := boundedPlugCutCarrier d hs) (W := W) (sphereCutFold (c₀)) := by
-    intro x
-    let := sphereCutChartedSpace (c₀) (hs₀) (hd₀)
-    refine ⟨(sphereCutFoldTangentEquiv (c₀) (hs₀) (hd₀) x).toLinearEquiv, ?_,
-      sphereCutFold_orientation_map (c₀) (hs₀) (hd₀) x⟩
-    intro v
-    exact DifferentialGeometry.Topology.Manifold.differentialEquivOfBijective_apply
-      (𝓡∂ 3) W.model (sphereCutFold (c₀))
-      (sphereCutFold_mfderiv_bijective (c₀) (hs₀) (hd₀)) x v
-  exact hf.restrict (sphereCutFold_smooth (c₀) (hs₀) (hd₀)) ((D₀).piece i)
+  exact isOrientedFold_restrict_piece (D := D₀) rfl
+    (F := sphereCutFold (c₀))
+    (sphereCutFold_isOrientedFold (c₀) (hs₀) (hd₀))
+    (sphereCutFold_smooth (c₀) (hs₀) (hd₀)) i
 
 theorem plugCutFactor_collar (i : Fin 2) (p : Torus × EuclideanHalfSpace 1)
     (hp : p ∈ halfCollarSource) :

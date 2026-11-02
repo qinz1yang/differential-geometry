@@ -25,7 +25,7 @@ namespace CollarLedger
 
 variable {A : Type v} {B : Type w}
 
-def refl (σ : Torus × ℝ → A) : CollarLedger Eq σ σ where
+protected def refl (σ : Torus × ℝ → A) : CollarLedger Eq σ σ where
   reparam := Diffeomorph.refl torusModel Torus ∞
   scale := 1
   scale_pos := one_pos
@@ -51,7 +51,7 @@ theorem mem_signedCollarSource_scale {δ : ℝ} (hδ : 0 < δ) (hδ1 : δ ≤ 1)
       _ < 1 := by rw [one_mul]; exact habs
   exact abs_lt.mp this
 
-def trans {C : Type*} {κ₁ : A → B → Prop} {κ₂ : B → C → Prop} {σ₀ : Torus × ℝ → A}
+protected def trans {C : Type*} {κ₁ : A → B → Prop} {κ₂ : B → C → Prop} {σ₀ : Torus × ℝ → A}
     {σ₁ : Torus × ℝ → B} {σ₂ : Torus × ℝ → C} (L₁ : CollarLedger κ₁ σ₀ σ₁)
     (L₂ : CollarLedger κ₂ σ₁ σ₂) : CollarLedger (Relation.Comp κ₁ κ₂) σ₀ σ₂ where
   reparam := L₂.reparam.trans L₁.reparam

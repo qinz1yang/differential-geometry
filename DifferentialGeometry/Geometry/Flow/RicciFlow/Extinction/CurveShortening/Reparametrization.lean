@@ -519,7 +519,7 @@ open scoped Manifold ContDiff
 
 namespace DifferentialGeometry.RicciFlow.Extinction.CurveShortening
 
-def CircleReparametrization.symm {J : Set ℝ} (P : CircleReparametrization J) :
+protected def CircleReparametrization.symm {J : Set ℝ} (P : CircleReparametrization J) :
     CircleReparametrization J where
   map := fun t => (P.map t).symm
   smooth := P.smooth_inverse

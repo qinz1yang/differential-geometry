@@ -1,4 +1,5 @@
 import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition.Models.LoopShellRegular
+import DifferentialGeometry.Topology.Manifold.LinearChartMaps74
 
 set_option autoImplicit false
 
@@ -174,37 +175,17 @@ theorem loopCircleBaseRounding_smooth :
 theorem loopCircleBaseRounding_regular (z : loopCircleBase)
     (hz : loopCircleBaseRounding z = 0) :
     mfderiv (𝓡 2) 𝓘(ℝ, ℝ) loopCircleBaseRounding z ≠ 0 := by
-  have hsource : z ∈ baseInclusion.source := by rw [baseInclusion_source]; trivial
-  have hv : Surjective (mfderiv (𝓡 2) (𝓡 2)
-      (Subtype.val : loopCircleBase → EuclideanSpace ℝ (Fin 2)) z) :=
-    by
-      have hl := baseInclusion.isLocalDiffeomorphAt _ _ _ hsource
-      exact (hl.mfderivToContinuousLinearEquiv (by simp)).surjective
   have hopen : IsOpen {w : EuclideanSpace ℝ (Fin 2) | ‖w‖ < 1} :=
     isOpen_lt continuous_norm continuous_const
   have hf : MDifferentiableAt (𝓡 2) 𝓘(ℝ, ℝ) loopShellRounding z.val :=
-    (loopShellRounding_smooth.contMDiffOn.contMDiffAt
-      (hopen.mem_nhds z.2)).mdifferentiableAt (by simp)
-  have hvalSmooth : ContMDiff (𝓡 2) (𝓡 2) ∞
-      (Subtype.val : loopCircleBase → EuclideanSpace ℝ (Fin 2)) := contMDiff_subtype_val
-  have hval := hvalSmooth.mdifferentiableAt (x := z) (by simp)
-  have hc := mfderiv_comp z hf hval
-  intro hzero
-  have hg : mfderiv (𝓡 2) 𝓘(ℝ, ℝ) loopShellRounding z.val = 0 := by
-    ext w
-    obtain ⟨v, hval⟩ := hv w
-    rw [← hval, ← ContinuousLinearMap.comp_apply, ← hc]
-    change mfderiv (𝓡 2) 𝓘(ℝ, ℝ) loopCircleBaseRounding z v = 0
-    rw [hzero, zero_apply]
-  have hdf : fderiv ℝ loopShellRounding z.val = 0 := by
-    ext w
-    rw [mfderiv_eq_fderiv] at hg
-    have hs := DFunLike.congr_fun hg ((NormedSpace.fromTangentSpace z.val).symm w)
-    simp only [ContinuousLinearMap.comp_apply, ContinuousLinearEquiv.coe_coe,
-      ContinuousLinearEquiv.apply_symm_apply, zero_apply] at hs
-    apply (NormedSpace.fromTangentSpace (𝕜 := ℝ) (loopShellRounding z.val)).symm.injective
-    simpa only [zero_apply, map_zero] using hs
-  exact loopShellRounding_regular hz hdf
+    (loopShellRounding_smooth.contMDiffOn.contMDiffAt (hopen.mem_nhds z.2)).mdifferentiableAt (by simp)
+  have hdf : fderiv ℝ loopShellRounding z.val ≠ 0 := loopShellRounding_regular hz
+  have hfne : mfderiv (𝓡 2) 𝓘(ℝ, ℝ) loopShellRounding z.val ≠ 0 := by
+    rwa [mfderiv_eq_fderiv]
+  have hcomp := DifferentialGeometry.Topology.Manifold.mfderiv_comp_subtype_val
+    loopCircleBase (f := loopShellRounding) (g := loopCircleBaseRounding)
+    (fun _ => rfl) z hf
+  rwa [hcomp]
 
 theorem loopCircleBaseRounding_compact :
     IsCompact {z : loopCircleBase | loopCircleBaseRounding z ≤ 0} := by

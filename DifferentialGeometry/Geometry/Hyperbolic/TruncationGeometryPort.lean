@@ -1,5 +1,6 @@
 import DifferentialGeometry.Geometry.Hyperbolic.ModelAtlasProof
 import DifferentialGeometry.Geometry.Hyperbolic.TruncationInterior
+import DifferentialGeometry.Geometry.Hyperbolic.ModelAtlas
 
 noncomputable section
 

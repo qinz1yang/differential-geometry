@@ -6,6 +6,7 @@ import Mathlib.Analysis.Calculus.Deriv.Pi
 import Mathlib.Analysis.Normed.Module.FiniteDimension
 import DifferentialGeometry.Geometry.Curvature.CurvatureOperator.Ricci.Basic
 import DifferentialGeometry.Geometry.Metric.TensorInner.Cotangent.InverseMetric
+import DifferentialGeometry.Analysis.Calculus.InverseDerivative
 
 set_option autoImplicit false
 noncomputable section
@@ -32,34 +33,6 @@ private theorem matrixOperator_one {ι : Type*} [Fintype ι] [DecidableEq ι] :
   rw [Matrix.toLin'_one]
   rfl
 
-private theorem inverse_matrix_time {ι : Type*} [Fintype ι] [DecidableEq ι]
-    (A B : ℝ → Matrix ι ι ℝ) (Adot : Matrix ι ι ℝ) (J : Set ℝ) (t : ℝ)
-    (hAB : ∀ r, A r * B r = 1) (hBA : ∀ r, B r * A r = 1)
-    (hA : HasDerivWithinAt A Adot J t) :
-    HasDerivWithinAt B (-(B t * Adot * B t)) J t := by
-  let C : Matrix ι ι ℝ ≃L[ℝ] ((ι → ℝ) →L[ℝ] (ι → ℝ)) := matrixOperator
-  let U (r : ℝ) : (((ι → ℝ) →L[ℝ] (ι → ℝ)))ˣ :=
-    { val := C (A r)
-      inv := C (B r)
-      val_inv := by rw [← matrixOperator_mul, hAB r, matrixOperator_one]
-      inv_val := by rw [← matrixOperator_mul, hBA r, matrixOperator_one] }
-  have hC : HasDerivWithinAt (fun r => C (A r)) (C Adot) J t :=
-    C.toContinuousLinearMap.hasFDerivAt.comp_hasDerivWithinAt (f := A) t hA
-  have hi := (hasFDerivAt_ringInverse (U t)).comp_hasDerivWithinAt t hC
-  have he (r : ℝ) : Ring.inverse (C (A r)) = C (B r) := Ring.inverse_unit (U r)
-  have hB : HasDerivWithinAt (fun r => C (B r)) (-(C (B t) * C Adot * C (B t))) J t := by
-    apply hi.congr
-    · intro r _
-      exact (he r).symm
-    · exact (he t).symm
-  have hh := C.symm.toContinuousLinearMap.hasFDerivAt.comp_hasDerivWithinAt
-    (f := fun r => C (B r)) t hB
-  have hc : -(C (B t) * C Adot * C (B t)) = C (-(B t * Adot * B t)) := by
-    simp only [map_neg, C, matrixOperator_mul]
-  rw [hc] at hh
-  change HasDerivWithinAt (fun r => C.symm (C (B r))) (C.symm (C (-(B t * Adot * B t)))) J t at hh
-  simpa only [ContinuousLinearEquiv.symm_apply_apply] using hh
-
 variable {E H M : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimensional ℝ E]
   [TopologicalSpace H] {I : ModelWithCorners ℝ E H}
   [TopologicalSpace M] [ChartedSpace H M] [IsManifold I ∞ M]
@@ -81,11 +54,38 @@ theorem basisInvMetric_hasDerivWithinAt {ι : Type*} [Fintype ι]
   have hBA (r : ℝ) : B r * A r = 1 := by
     ext a b
     exact (basisInvMetric_isInverse (g r) x basis a b).1
-  have hA : HasDerivWithinAt A gdot J t :=
+  let G : Matrix ι ι ℝ := gdot
+  have hA : HasDerivWithinAt A G J t :=
     hasDerivWithinAt_pi.mpr fun a => hasDerivWithinAt_pi.mpr fun b => hg a b
-  have hh := inverse_matrix_time A B gdot J t hAB hBA hA
-  have he := hasDerivWithinAt_pi.mp (hasDerivWithinAt_pi.mp hh i) j
-  apply he.congr_deriv
+  let C : Matrix ι ι ℝ ≃L[ℝ] ((ι → ℝ) →L[ℝ] (ι → ℝ)) := matrixOperator
+  let U : ℝ → (((ι → ℝ) →L[ℝ] (ι → ℝ)))ˣ := fun r =>
+    { val := C (A r)
+      inv := C (B r)
+      val_inv := by rw [← matrixOperator_mul, hAB r, matrixOperator_one]
+      inv_val := by rw [← matrixOperator_mul, hBA r, matrixOperator_one] }
+  have hC : HasDerivWithinAt (fun r => C (A r)) (C G) J t :=
+    C.toContinuousLinearMap.hasFDerivAt.comp_hasDerivWithinAt (f := A) t hA
+  have hhC : HasDerivWithinAt (fun r => Ring.inverse (C (A r)))
+      (-(Ring.inverse (C (A t)) * C G * Ring.inverse (C (A t)))) J t :=
+    HasDerivWithinAt.ringInverse U (C G) J t hC
+  have he (r : ℝ) : Ring.inverse (C (A r)) = C (B r) := Ring.inverse_unit (U r)
+  rw [he t] at hhC
+  have hB : HasDerivWithinAt (fun r => C (B r)) (-(C (B t) * C G * C (B t))) J t := by
+    apply hhC.congr
+    · intro r _
+      exact (he r).symm
+    · exact (he t).symm
+  have hh := C.symm.toContinuousLinearMap.hasFDerivAt.comp_hasDerivWithinAt
+    (f := fun r => C (B r)) t hB
+  have hc : -(C (B t) * C G * C (B t)) = C (-(B (t) * G * B t)) := by
+    simp only [map_neg, C, matrixOperator_mul]
+  rw [hc] at hh
+  change HasDerivWithinAt (fun r => C.symm (C (B r)))
+    (C.symm (C (-(B t * G * B t)))) J t at hh
+  have hhM : HasDerivWithinAt B (-(B t * G * B t)) J t := by
+    simpa only [ContinuousLinearEquiv.symm_apply_apply] using hh
+  have hentry := hasDerivWithinAt_pi.mp (hasDerivWithinAt_pi.mp hhM i) j
+  apply hentry.congr_deriv
   change -(∑ b : ι, (∑ a : ι, B t i a * gdot a b) * B t b j) = _
   simp_rw [Finset.sum_mul]
   rw [Finset.sum_comm]

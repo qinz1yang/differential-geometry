@@ -194,9 +194,9 @@ private theorem eq_polar_of_re_neg {a b r : ℝ} (hr : 0 < r) (ha : 0 < a)
     rw [show 1 + (b / a) ^ 2 = (r / a) ^ 2 by field_simp; linarith]
     exact Real.sqrt_sq (by positivity)
   apply Complex.ext
-  · simp [Complex.exp_re, Real.cos_arctan, hs]
+  · simp [-Complex.ofReal_arctan, Complex.exp_re, Real.cos_arctan, hs]
     field_simp
-  · simp [Complex.exp_im, Real.sin_arctan, hs]
+  · simp [-Complex.ofReal_arctan, Complex.exp_im, Real.sin_arctan, hs]
     field_simp
 
 theorem bridgeTwo_sub_eq_polar {z : ℂ} (hz : 0 < z.im) :

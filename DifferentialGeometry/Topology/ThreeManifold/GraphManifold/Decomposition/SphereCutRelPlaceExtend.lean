@@ -4,6 +4,7 @@ import Mathlib.Analysis.Normed.Module.Connected
 import Mathlib.Analysis.InnerProductSpace.PiL2
 import Mathlib.Geometry.Manifold.LocalDiffeomorph
 import Mathlib.Geometry.Manifold.Instances.Real
+import DifferentialGeometry.Topology.Manifold.BallComplement
 
 set_option autoImplicit false
 
@@ -152,84 +153,8 @@ theorem exists_ball_subset_source (c : PartialDiffeomorph (𝓡 3) I E3 M ∞)
 theorem connectedSpace_compl_ballImage [ConnectedSpace M] [T2Space M]
     (c : PartialDiffeomorph (𝓡 3) I E3 M ∞) (hc : closedBall 0 2 ⊆ c.source) :
     ConnectedSpace ((c '' closedBall 0 2)ᶜ : Set M) := by
-  obtain ⟨ε, hε, hεs⟩ := exists_ball_subset_source c hc
-  set K : Set M := c '' closedBall 0 2
-  have hKc : IsClosed K :=
-    ((isCompact_closedBall (0 : E3) 2).image_of_continuousOn
-      (c.contMDiffOn_toFun.continuousOn.mono hc)).isClosed
-  have hrank : 1 < Module.rank ℝ E3 := by
-    rw [← Module.finrank_eq_rank, finrank_euclideanSpace_fin]
-    norm_num
-  set A : Set E3 := ball 0 (2 + ε) \ closedBall 0 2
-  have hA : IsConnected A := isConnected_normAnnulus hrank (by norm_num) (by linarith)
-  have hAs : A ⊆ c.source := fun x hx => hεs hx.1
-  have hS : IsPreconnected (c '' A) :=
-    hA.isPreconnected.image _ (c.contMDiffOn_toFun.continuousOn.mono hAs)
-  have hSK : c '' A ⊆ Kᶜ := by
-    rintro _ ⟨x, hx, rfl⟩ ⟨y, hy, hxy⟩
-    exact hx.2 ((c.injOn (hc hy) (hAs hx) hxy) ▸ hy)
-  have hopen : IsOpen (c '' ball 0 (2 + ε)) :=
-    c.toOpenPartialHomeomorph.isOpen_image_of_subset_source isOpen_ball hεs
-  have hcover : c '' ball 0 (2 + ε) ⊆ K ∪ c '' A := by
-    rintro _ ⟨x, hx, rfl⟩
-    by_cases hx2 : x ∈ closedBall (0 : E3) 2
-    · exact Or.inl ⟨x, hx2, rfl⟩
-    · exact Or.inr ⟨x, ⟨hx, hx2⟩, rfl⟩
-  have hne : (Kᶜ : Set M).Nonempty := by
-    obtain ⟨x, hx⟩ : A.Nonempty := hA.nonempty
-    exact ⟨c x, hSK ⟨x, hx, rfl⟩⟩
-  have key : ∀ u v : Set M, IsOpen u → IsOpen v → Kᶜ ⊆ u ∪ v → Kᶜ ∩ (u ∩ v) = ∅ →
-      c '' A ⊆ u → (Kᶜ ∩ v) = ∅ := by
-    intro u v hu hv hcov hdisj hSu
-    by_contra hvne
-    have hvne' : (Kᶜ ∩ v).Nonempty := nonempty_iff_ne_empty.mpr hvne
-    have hB : IsClopen (Kᶜ ∩ v) := by
-      refine ⟨?_, hKc.isOpen_compl.inter hv⟩
-      have hcompl : (Kᶜ ∩ v)ᶜ = (Kᶜ ∩ u) ∪ c '' ball 0 (2 + ε) := by
-        ext y
-        constructor
-        · intro hy
-          by_cases hyK : y ∈ K
-          · obtain ⟨x, hx, rfl⟩ := hyK
-            exact Or.inr ⟨x, mem_ball_zero_iff.mpr
-              (lt_of_le_of_lt (mem_closedBall_zero_iff.mp hx) (by linarith)), rfl⟩
-          · rcases hcov hyK with hu' | hv'
-            · exact Or.inl ⟨hyK, hu'⟩
-            · exact (hy ⟨hyK, hv'⟩).elim
-        · rintro (⟨hyK, hyu⟩ | hy) ⟨hyK', hyv⟩
-          · exact (Set.eq_empty_iff_forall_notMem.mp hdisj) y ⟨hyK, hyu, hyv⟩
-          · rcases hcover hy with hK' | hS'
-            · exact hyK' hK'
-            · exact (Set.eq_empty_iff_forall_notMem.mp hdisj) y ⟨hyK', hSu hS', hyv⟩
-      rw [← isOpen_compl_iff, hcompl]
-      exact (hKc.isOpen_compl.inter hu).union hopen
-    rcases isClopen_iff.mp hB with h | h
-    · exact (nonempty_iff_ne_empty.mp hvne') h
-    · obtain ⟨x, hx⟩ : (closedBall (0 : E3) 2).Nonempty := nonempty_closedBall.mpr (by norm_num)
-      have hmem : c x ∈ Kᶜ ∩ v := h ▸ mem_univ _
-      exact hmem.1 ⟨x, hx, rfl⟩
-  apply isConnected_iff_connectedSpace.mp
-  refine ⟨hne, ?_⟩
-  intro u v hu hv hcov hu' hv'
-  by_contra hempty
-  rw [not_nonempty_iff_eq_empty] at hempty
-  have hdisj' : Disjoint (u ∩ Kᶜ) (v ∩ Kᶜ) := by
-    rw [Set.disjoint_iff_inter_eq_empty]
-    apply Set.eq_empty_of_subset_empty
-    rintro y ⟨⟨hyu, hyK⟩, hyv, -⟩
-    exact (Set.eq_empty_iff_forall_notMem.mp hempty) y ⟨hyK, hyu, hyv⟩
-  have hsub : c '' A ⊆ (u ∩ Kᶜ) ∪ (v ∩ Kᶜ) := by
-    intro y hy
-    rcases hcov (hSK hy) with h | h
-    · exact Or.inl ⟨h, hSK hy⟩
-    · exact Or.inr ⟨h, hSK hy⟩
-  rcases hS.subset_or_subset (hu.inter hKc.isOpen_compl) (hv.inter hKc.isOpen_compl) hdisj'
-      hsub with hSu | hSv
-  · have := key u v hu hv hcov hempty (hSu.trans inter_subset_left)
-    exact (nonempty_iff_ne_empty.mp hv') this
-  · have := key v u hv hu (by rw [union_comm]; exact hcov) (by rw [inter_comm v u]; exact hempty)
-      (hSv.trans inter_subset_left)
-    exact (nonempty_iff_ne_empty.mp hu') this
+  exact DifferentialGeometry.Topology.Manifold.connectedSpace_compl_closedBall_image
+    (n := 3) (by norm_num) c hc
 
 end Complement
 

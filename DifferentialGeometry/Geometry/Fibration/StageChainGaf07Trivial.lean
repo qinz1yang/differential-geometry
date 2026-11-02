@@ -1,4 +1,6 @@
 import DifferentialGeometry.Geometry.Fibration.StageChainEGaf07Bases
+import DifferentialGeometry.Topology.Manifold.SubmersionFiber
+import DifferentialGeometry.Analysis.Calculus.LinearFunctionals
 
 set_option autoImplicit false
 
@@ -41,17 +43,20 @@ theorem regularLevel_open_inclusion {M : Type*} [TopologicalSpace M]
       Topology.IsEmbedding ((Subtype.val : V → M) ∘ (Subtype.val : {x // f x = a} → V)) ∧
       ∀ y, Injective (mfderiv 𝓘(ℝ, Fin (Module.finrank ℝ E - Module.finrank ℝ F) → ℝ) I
         ((Subtype.val : V → M) ∘ (Subtype.val : {x // f x = a} → V)) y) := by
-  let _ := regularFiberChartedSpace f a hf hreg
-  have hinc := contMDiff_regularFiberInclusion f a hf hreg
-  refine ⟨(contMDiff_subtype_val (I := I)).comp hinc,
-    Topology.IsEmbedding.subtypeVal.comp Topology.IsEmbedding.subtypeVal, fun y => ?_⟩
-  have hFd := (hinc y).mdifferentiableAt (by simp)
-  have h2 := (DifferentialGeometry.hasMFDerivAt_subtype_val (I := I) _ y.1).comp y
-    hFd.hasMFDerivAt
-  rw [h2.mfderiv]
-  have hi := mfderiv_regularFiberInclusion_injective f a hf hreg y
-  intro u v huv
-  exact hi huv
+  have h : PLift (letI := regularFiberChartedSpace f a hf hreg
+      ContMDiff 𝓘(ℝ, Fin (Module.finrank ℝ E - Module.finrank ℝ F) → ℝ) I ∞
+          ((Subtype.val : V → M) ∘ (Subtype.val : {x // f x = a} → V)) ∧
+        Topology.IsEmbedding ((Subtype.val : V → M) ∘
+          (Subtype.val : {x // f x = a} → V)) ∧
+        ∀ y, Injective (mfderiv 𝓘(ℝ, Fin (Module.finrank ℝ E - Module.finrank ℝ F) → ℝ) I
+          ((Subtype.val : V → M) ∘ (Subtype.val : {x // f x = a} → V)) y)) := by
+    letI := regularFiberChartedSpace f a hf hreg
+    letI : IsManifold 𝓘(ℝ, Fin (Module.finrank ℝ E - Module.finrank ℝ F) → ℝ) ∞
+        {x // f x = a} := regularFiberIsManifold f a hf hreg
+    have hemb := isSmoothEmbedding_regularFiberInclusion V f a hf hreg
+    exact ⟨hemb.contMDiff, hemb.isEmbedding,
+      fun y => hemb.isImmersion.mfderiv_injective (by simp) y⟩
+  exact h.down
 
 variable {M : Type u} [TopologicalSpace M] [ChartedSpace H M] [IsManifold I ∞ M] [T2Space M]
   [LocallyCompactSpace M] [SecondCountableTopology M]
@@ -122,11 +127,10 @@ theorem exists_embedding_pair_level_on_open (hdim : Module.finrank ℝ F < Modul
   have hm0 := regularFiberIsManifold (fun y => h (y, 0)) a hh0 hreg0
   have _ := regularFiberIsManifold (fun y => h (y, 1)) a hh1 hreg1
   obtain ⟨φ⟩ := nonempty_diffeomorph_levelSet_of_compact_transport h hh a hreg hQV hloc
-  obtain ⟨c0, e0, i0⟩ := regularLevel_open_inclusion V (fun y => h (y, 0)) a hh0 hreg0
-  obtain ⟨c1, e1, i1⟩ := regularLevel_open_inclusion V (fun y => h (y, 1)) a hh1 hreg1
-  have he0 := isSmoothEmbedding_of_injective_mfderiv_of_interior (by simp) c0 e0 i0
-    (fun _ => BoundarylessManifold.isInteriorPoint)
-  obtain ⟨he1', hr1⟩ := isSmoothEmbedding_comp_diffeomorph_symm _ c1 e1 i1 φ.symm
+  have he0 := isSmoothEmbedding_regularFiberInclusion V (fun y => h (y, 0)) a hh0 hreg0
+  have he1 := isSmoothEmbedding_regularFiberInclusion V (fun y => h (y, 1)) a hh1 hreg1
+  obtain ⟨he1', hr1⟩ := isSmoothEmbedding_comp_diffeomorph_symm _ he1.contMDiff he1.isEmbedding
+    (fun y => he1.isImmersion.mfderiv_injective (by simp) y) φ.symm
   have h0 : ∀ y : V, h (y, 0) = η y := fun y => by
     change (1 - 0 : ℝ) • η y + (0 : ℝ) • g y = η y
     rw [sub_zero, one_smul, zero_smul, add_zero]
@@ -363,25 +367,10 @@ theorem slim_level_pair (C : Gaf02Chain P Kj Ξ Γ S eg c cw) (hc : c 2 < 1 / 10
     have hyd : dist y i.1 < 91 / 100 * (10 ^ 6 * Δ) * ρ i.1 :=
       cc.dist_lt_of_abs_coord_le (hball ▸ hy.1) (by nlinarith [hy.2, abs_nonneg (cc.coord y)])
     obtain ⟨w, hw1, hw⟩ := cc.derivative hyd
-    set d : ℝ := mvfderiv 𝓘(ℝ, E3) cc.coord y w with hd
-    have hd0 : 0 < d := by linarith
-    refine ⟨ContinuousLinearMap.toSpanSingleton ℝ (d⁻¹ • w), ?_, fun t => ?_⟩
-    · refine ContinuousLinearMap.ext fun t => ?_
-      change (mvfderiv 𝓘(ℝ, E3) cc.coord y) (t • d⁻¹ • w) = t
-      rw [map_smul, map_smul, ← hd, smul_eq_mul, smul_eq_mul, inv_mul_cancel₀ hd0.ne', mul_one]
-    · change Real.sqrt ((ρ i.1)⁻¹ ^ 2 * g.inner y (t • d⁻¹ • w) (t • d⁻¹ • w)) ≤ 4 / 3 * ‖t‖
-      have hsc : g.inner y (t • d⁻¹ • w) (t • d⁻¹ • w) = (t * d⁻¹) ^ 2 * g.inner y w w := by
-        rw [smul_smul, map_smul, map_smul]
-        simp only [smul_apply, smul_eq_mul]
-        ring
-      rw [hsc, show (ρ i.1)⁻¹ ^ 2 * ((t * d⁻¹) ^ 2 * g.inner y w w) =
-        (t * d⁻¹) ^ 2 * ((ρ i.1)⁻¹ ^ 2 * g.inner y w w) by ring, hw1, mul_one,
-        Real.sqrt_sq_eq_abs, abs_mul, abs_of_pos (inv_pos.mpr hd0), Real.norm_eq_abs]
-      have h43 : d⁻¹ ≤ 4 / 3 := by
-        rw [inv_le_comm₀ hd0 (by norm_num)]
-        linarith
-      calc |t| * d⁻¹ ≤ |t| * (4 / 3) := mul_le_mul_of_nonneg_left h43 (abs_nonneg t)
-        _ = 4 / 3 * |t| := by ring
+    exact exists_right_inverse_of_unit_vector
+      (E := TangentSpace (𝓡 3) y)
+      (show TangentSpace (𝓡 3) y →L[ℝ] ℝ from mvfderiv 𝓘(ℝ, E3) cc.coord y)
+      (g.inner y) (r := (ρ i.1)⁻¹ ^ 2) (w := w) hw1 hw
   have hDg : ∀ y ∈ gaf07SlimY P i, ∀ v : E3,
       ‖(show E3 →L[ℝ] ℝ from mfderiv 𝓘(ℝ, E3) 𝓘(ℝ, ℝ) (C.gaf07SlimCoord i) y) v -
         (show E3 →L[ℝ] ℝ from mfderiv 𝓘(ℝ, E3) 𝓘(ℝ, ℝ) cc.coord y) v‖ ≤

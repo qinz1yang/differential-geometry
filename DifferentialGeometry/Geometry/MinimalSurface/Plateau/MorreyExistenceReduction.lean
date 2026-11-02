@@ -1,4 +1,5 @@
 import DifferentialGeometry.Geometry.MinimalSurface.Plateau.MorreyDisk
+import DifferentialGeometry.Analysis.InnerProductSpace.AreaEnergy
 
 noncomputable section
 
@@ -14,25 +15,20 @@ variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
 theorem riemannianAreaDensity_le_diskMapEnergyDensity (g : SmoothRiemannianMetric 𝓘(ℝ, E) M)
     (U : ℂ → M) (z : ℂ) :
     riemannianAreaDensity g U z ≤ diskMapEnergyDensity g U z := by
-  have hspeeds := riemannianAreaDensity_le_mfderiv_speeds g U z
-  have ha : 0 ≤ g.inner (U z) (diskMapPartial U z 1) (diskMapPartial U z 1) :=
-    metric_inner_self_nonneg g (U z) _
-  have hb : 0 ≤ g.inner (U z) (diskMapPartial U z Complex.I) (diskMapPartial U z Complex.I) :=
-    metric_inner_self_nonneg g (U z) _
-  have hamgm :
-      Real.sqrt (g.inner (U z) (diskMapPartial U z 1) (diskMapPartial U z 1)) *
-        Real.sqrt (g.inner (U z) (diskMapPartial U z Complex.I)
-          (diskMapPartial U z Complex.I)) ≤
-      (g.inner (U z) (diskMapPartial U z 1) (diskMapPartial U z 1) +
-        g.inner (U z) (diskMapPartial U z Complex.I)
-          (diskMapPartial U z Complex.I)) / 2 := by
-    nlinarith [
-      sq_nonneg (Real.sqrt (g.inner (U z) (diskMapPartial U z 1) (diskMapPartial U z 1)) -
-        Real.sqrt (g.inner (U z) (diskMapPartial U z Complex.I)
-          (diskMapPartial U z Complex.I))),
-      Real.sq_sqrt ha, Real.sq_sqrt hb]
-  exact hspeeds.trans (by
-    simpa only [diskMapPartial, diskMapEnergyDensity] using hamgm)
+  let core : InnerProductSpace.Core ℝ (TangentSpace 𝓘(ℝ, E) (U z)) :=
+    g.toRiemannianMetric.toCore (U z)
+  let : NormedAddCommGroup (TangentSpace 𝓘(ℝ, E) (U z)) := core.toNormedAddCommGroup
+  let : InnerProductSpace ℝ (TangentSpace 𝓘(ℝ, E) (U z)) := InnerProductSpace.ofCore core.toCore
+  have hinner : ∀ v w : TangentSpace 𝓘(ℝ, E) (U z),
+      inner ℝ v w = g.inner (U z) v w := fun v w => rfl
+  have hnorm : ∀ v : TangentSpace 𝓘(ℝ, E) (U z),
+      ‖v‖ ^ 2 = g.inner (U z) v v := by
+    intro v
+    rw [InnerProductSpace.norm_sq_eq_re_inner (𝕜 := ℝ)]
+    rfl
+  have h := areaElement_le_energyDensity (V := TangentSpace 𝓘(ℝ, E) (U z))
+    (v := diskMapPartial U z (1 : ℂ)) (w := diskMapPartial U z Complex.I)
+  simpa only [riemannianAreaDensity, tangentTwoJacobian, diskMapEnergyDensity, diskMapPartial, hinner, hnorm] using h
 
 theorem diskMapEnergyDensity_nonneg (g : SmoothRiemannianMetric 𝓘(ℝ, E) M) (U : ℂ → M)
     (z : ℂ) : 0 ≤ diskMapEnergyDensity g U z :=
@@ -41,26 +37,25 @@ theorem diskMapEnergyDensity_nonneg (g : SmoothRiemannianMetric 𝓘(ℝ, E) M) 
 theorem riemannianAreaDensity_eq_diskMapEnergyDensity_iff (g : SmoothRiemannianMetric 𝓘(ℝ, E) M)
     (U : ℂ → M) (z : ℂ) :
     riemannianAreaDensity g U z = diskMapEnergyDensity g U z ↔ DiskMapConformalAt g U z := by
-  constructor
-  · intro h
-    set a : ℝ := g.inner (U z) (diskMapPartial U z 1) (diskMapPartial U z 1) with ha
-    set b : ℝ := g.inner (U z) (diskMapPartial U z Complex.I) (diskMapPartial U z Complex.I) with hb
-    set c : ℝ := g.inner (U z) (diskMapPartial U z 1) (diskMapPartial U z Complex.I) with hc
-    have hsq : a * b - c ^ 2 = ((a + b) / 2) ^ 2 := by
-      have h2 : riemannianAreaDensity g U z ^ 2 = diskMapEnergyDensity g U z ^ 2 := by rw [h]
-      rw [ha, hb, hc]
-      simpa only [riemannianAreaDensity, diskMapEnergyDensity, diskMapPartial,
-        tangentTwoJacobian_sq] using h2
-    have hdiff : (a - b) ^ 2 + 4 * c ^ 2 = 0 := by nlinarith [hsq]
-    have hsquare : (a - b) ^ 2 = 0 := by nlinarith [sq_nonneg (a - b), sq_nonneg c]
-    have hcsquare : c ^ 2 = 0 := by nlinarith [sq_nonneg (a - b), sq_nonneg c]
-    have hab : a = b := sub_eq_zero.mp (sq_eq_zero_iff.mp hsquare)
-    have hc0 : c = 0 := sq_eq_zero_iff.mp hcsquare
-    refine ⟨?_, ?_⟩
-    · simpa only [hc] using hc0
-    · simpa only [ha, hb] using hab
-  · intro h
-    exact h.areaDensity_eq_energy
+  let core : InnerProductSpace.Core ℝ (TangentSpace 𝓘(ℝ, E) (U z)) :=
+    g.toRiemannianMetric.toCore (U z)
+  let : NormedAddCommGroup (TangentSpace 𝓘(ℝ, E) (U z)) := core.toNormedAddCommGroup
+  let : InnerProductSpace ℝ (TangentSpace 𝓘(ℝ, E) (U z)) := InnerProductSpace.ofCore core.toCore
+  have hinner : ∀ v w : TangentSpace 𝓘(ℝ, E) (U z),
+      inner ℝ v w = g.inner (U z) v w := fun v w => rfl
+  have hnorm : ∀ v : TangentSpace 𝓘(ℝ, E) (U z),
+      ‖v‖ ^ 2 = g.inner (U z) v v := by
+    intro v
+    rw [InnerProductSpace.norm_sq_eq_re_inner (𝕜 := ℝ)]
+    rfl
+  have hnorm_iff : ∀ v w : TangentSpace 𝓘(ℝ, E) (U z),
+      ‖v‖ = ‖w‖ ↔ g.inner (U z) v v = g.inner (U z) w w := by
+    intro v w
+    rw [← sq_eq_sq₀ (norm_nonneg v) (norm_nonneg w), hnorm v, hnorm w]
+  have h := areaElement_eq_energyDensity_iff (V := TangentSpace 𝓘(ℝ, E) (U z))
+    (v := diskMapPartial U z (1 : ℂ)) (w := diskMapPartial U z Complex.I)
+  simpa only [riemannianAreaDensity, tangentTwoJacobian, diskMapEnergyDensity, diskMapPartial,
+    DiskMapConformalAt, hinner, hnorm, hnorm_iff] using h
 
 theorem riemannianAreaDensity_lt_diskMapEnergyDensity_iff (g : SmoothRiemannianMetric 𝓘(ℝ, E) M)
     (U : ℂ → M) (z : ℂ) :

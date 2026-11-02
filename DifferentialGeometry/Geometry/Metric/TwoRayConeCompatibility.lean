@@ -63,7 +63,7 @@ theorem mem_rays_iff {γ : ℝ≥0 → X} : γ ∈ C.rays ↔ Isometry γ ∧ γ
     rw [hcan.trans hchosen.symm]
     exact C.chosenRay_mem _
 
-theorem not_subsingleton (C : TwoRayConeData p) : ¬ Subsingleton X := by
+protected theorem not_subsingleton (C : TwoRayConeData p) : ¬ Subsingleton X := by
   intro hs
   let := hs
   obtain ⟨γ, hγ, t, _⟩ := C.coverage p

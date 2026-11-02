@@ -1,6 +1,7 @@
 import DifferentialGeometry.Analysis.Calculus.Compactness.EventuallyBounded
 import DifferentialGeometry.Analysis.Calculus.MapConvergence.SmoothInverseOn
 import DifferentialGeometry.Geometry.Compactness.CheegerGromov.BoundedGeometry.NormalChart.BallBounds
+import DifferentialGeometry.Analysis.Calculus.ContDiff.Bounds
 
 set_option autoImplicit false
 
@@ -316,25 +317,12 @@ theorem exists_metricDerivBound_quarter
   let : IsManifold I ∞ (X.obj j).M := (X.obj j).smooth
   let : T2Space (TangentBundle I (X.obj j).M) := (X.obj j).t2TangentBundle
   have hr : 0 < (d.chart j x).radius := (d.chart j x).radius_pos
-  let U : Set E := Metric.ball (0 : E) ((d.chart j x).radius / 2)
-  have hU : IsOpen U := Metric.isOpen_ball
-  have hUrad : U ⊆ Metric.ball (0 : E) (d.chart j x).radius :=
-    _root_.Metric.ball_subset_ball (by linarith)
-  have hcont :=
-    (d.chart j x).metric_cont_diff_on (X.obj j).metric hU
-      ((d.chart j x).smooth_to.mono hUrad)
-  have hK : IsCompact (Metric.closedBall (0 : E) ((d.chart j x).radius / 4)) :=
-    isCompact_closedBall _ _
-  have hKU : Metric.closedBall (0 : E) ((d.chart j x).radius / 4) ⊆ U :=
-    Metric.closedBall_subset_ball (by linarith)
-  obtain ⟨M, hM⟩ := hK.exists_bound_of_continuousOn
-    ((hcont.continuousOn_iteratedFDerivWithin
-      (by exact_mod_cast (le_top (a := (q : ℕ∞)))) hU.uniqueDiffOn).mono hKU)
-  refine ⟨max M 0, le_max_right M 0, fun z hz => ?_⟩
-  have hzK : z ∈ Metric.closedBall (0 : E) ((d.chart j x).radius / 4) :=
-    Metric.ball_subset_closedBall hz
-  rw [← iteratedFDerivWithin_of_isOpen q hU (hKU hzK)]
-  exact (hM z hzK).trans (le_max_left M 0)
+  obtain ⟨C, hC, hbound⟩ :=
+    DifferentialGeometry.Analysis.Calculus.exists_iteratedFDeriv_bound_on_ball
+      (f := (d.chart j x).metric (X.obj j).metric)
+      ((d.chart j x).metric_cont_diff_on (X.obj j).metric Metric.isOpen_ball
+        (d.chart j x).smooth_to) (by linarith : (d.chart j x).radius / 4 < (d.chart j x).radius) q
+  exact ⟨C, hC, hbound⟩
 
 omit [CompleteSpace E] in
 def metricBounds

@@ -1,4 +1,6 @@
 import DifferentialGeometry.Geometry.Comparison.FiniteMetric.MinimizingDirections
+import DifferentialGeometry.Geometry.Metric.UnitTangent.Compactness
+import DifferentialGeometry.Topology.Metric.UniformMargin
 
 set_option autoImplicit false
 
@@ -22,108 +24,8 @@ theorem exists_subseq_tendsto_unit_finite {m : ℕ∞ω}
     (u : ∀ k, TangentSpace I (x k)) (hu : ∀ k, G.inner (x k) (u k) (u k) = 1) :
     ∃ v : TangentBundle I N, v.proj ∈ C ∧ G.inner v.proj v.snd v.snd = 1 ∧
       ∃ φ : ℕ → ℕ, StrictMono φ ∧
-        Tendsto (fun k => (⟨x (φ k), u (φ k)⟩ : TangentBundle I N)) atTop (𝓝 v) := by
-  obtain ⟨b, hbC, σ₁, hσ₁, hx₁⟩ := hC.tendsto_subseq hx
-  set T := trivializationAt E (TangentSpace I) b with hT
-  have hev : ∀ᶠ k in atTop, x (σ₁ k) ∈ (chartAt H b).source ∧ ∀ w : E,
-      G.inner b w w ≤ 2 * G.inner (x (σ₁ k)) (T.symmL ℝ (x (σ₁ k)) w) (T.symmL ℝ (x (σ₁ k)) w) := by
-    filter_upwards [hx₁ (eventually_finite_chart_metric_comparison G b (κ := 2) (by norm_num))]
-      with k hk
-    exact ⟨hk.1, fun w => (hk.2 w).1⟩
-  set w : ℕ → E := fun k => T.continuousLinearMapAt ℝ (x (σ₁ k)) (u (σ₁ k)) with hw
-  have hsymm : ∀ k, x (σ₁ k) ∈ (chartAt H b).source →
-      T.symmL ℝ (x (σ₁ k)) (w k) = u (σ₁ k) := by
-    intro k hk
-    have hk' : x (σ₁ k) ∈ T.baseSet := by
-      rw [hT, TangentBundle.trivializationAt_baseSet]
-      exact hk
-    exact T.symmL_continuousLinearMapAt (R := ℝ) hk' (u (σ₁ k))
-  obtain ⟨c, hc, hcN⟩ := exists_mul_norm_le_finiteMetricSeminormAt G b
-  have hbound : ∀ᶠ k in atTop, w k ∈ closedBall (0 : E) (Real.sqrt 2 / c) := by
-    filter_upwards [hev] with k hk
-    have h1 := hk.2 (w k)
-    rw [hsymm k hk.1, hu] at h1
-    have h3 : finiteMetricSeminormAt G b (w k) ≤ Real.sqrt 2 := by
-      rw [finiteMetricSeminormAt_apply]
-      exact Real.sqrt_le_sqrt (by linarith)
-    have h2 := hcN (w k)
-    rw [mem_closedBall_zero_iff, le_div_iff₀ hc]
-    linarith
-  obtain ⟨w₀, -, σ₂, hσ₂, hw₂⟩ :=
-    (isCompact_closedBall (0 : E) (Real.sqrt 2 / c)).tendsto_subseq' hbound.frequently
-  have hσ₂t := hσ₂.tendsto_atTop
-  have hpair : Tendsto (fun k => (x (σ₁ (σ₂ k)), w (σ₂ k))) atTop (𝓝 (b, w₀)) :=
-    (hx₁.comp hσ₂t).prodMk_nhds hw₂
-  have hcont := (continuousOn_trivializationAt_symm (I := I) b).continuousAt (x := (b, w₀))
-    (prod_mem_nhds ((chartAt H b).open_source.mem_nhds (mem_chart_source H b)) univ_mem)
-  have hlim := hcont.tendsto.comp hpair
-  have hconv : Tendsto (fun k => (⟨x (σ₁ (σ₂ k)), u (σ₁ (σ₂ k))⟩ : TangentBundle I N)) atTop
-      (𝓝 (⟨b, T.symmL ℝ b w₀⟩ : TangentBundle I N)) := by
-    refine hlim.congr' ?_
-    filter_upwards [hσ₂t.eventually hev] with k hk
-    exact congrArg (TotalSpace.mk (x (σ₁ (σ₂ k)))) (hsymm (σ₂ k) hk.1)
-  refine ⟨⟨b, T.symmL ℝ b w₀⟩, hbC, ?_, σ₁ ∘ σ₂, hσ₁.comp hσ₂, hconv⟩
-  have hinner : Continuous (fun q : TangentBundle I N => G.inner q.proj q.snd q.snd) :=
-    continuousOn_univ.mp (continuousOn_finiteInner_of_bundle (g := G)
-      (b := fun q : TangentBundle I N => q.proj) (v := fun q => q.snd) (w := fun q => q.snd)
-      continuousOn_id continuousOn_id)
-  exact tendsto_nhds_unique ((hinner.tendsto _).comp hconv)
-    (tendsto_const_nhds.congr fun k => (hu _).symm)
-
-private theorem exists_uniform_negative_cthickening_of_subseq
-    {X Z : Type*} [MetricSpace X] [TopologicalSpace Z]
-    {C O : Set X} (hC : IsClosed C) (hO : IsOpen O) (hCO : C ⊆ O)
-    {base : Z → X} (hbase : Continuous base) {A : Set Z} {f : Z → ℝ}
-    (hf : ContinuousOn f (base ⁻¹' O)) (hneg : ∀ z ∈ A, base z ∈ C → f z < 0)
-    {δ : ℝ} (hδ : 0 < δ)
-    (hsubseq : ∀ z : ℕ → Z, (∀ k, base (z k) ∈ cthickening δ C) → (∀ k, z k ∈ A) →
-      ∃ p ∈ A, ∃ φ : ℕ → ℕ, StrictMono φ ∧ Tendsto (z ∘ φ) atTop (𝓝 p)) :
-    ∃ α : ℝ, 0 < α ∧ ∃ δ' : ℝ, 0 < δ' ∧ δ' < δ ∧
-      ∀ z ∈ A, base z ∈ cthickening δ' C → f z ≤ -(2 * α) := by
-  classical
-  by_contra hcon
-  have hseq : ∀ k : ℕ, ∃ z : Z, base z ∈ cthickening (δ / ((k : ℝ) + 2)) C ∧
-      z ∈ A ∧ -(2 * (1 / ((k : ℝ) + 1))) < f z := by
-    intro k
-    have hk2 : (1 : ℝ) < (k : ℝ) + 2 :=
-      lt_of_lt_of_le (by norm_num : (1 : ℝ) < 2)
-        (le_add_of_nonneg_left (Nat.cast_nonneg (α := ℝ) k))
-    by_contra hk
-    apply hcon
-    refine ⟨1 / ((k : ℝ) + 1),
-      one_div_pos.mpr (add_pos_of_nonneg_of_pos (Nat.cast_nonneg k) zero_lt_one),
-      δ / ((k : ℝ) + 2), div_pos hδ (zero_lt_one.trans hk2),
-      div_lt_self hδ hk2, ?_⟩
-    intro z hz hzC
-    by_contra hbad
-    exact hk ⟨z, hzC, hz, lt_of_not_ge hbad⟩
-  obtain ⟨z, hz⟩ := Classical.axiomOfChoice hseq
-  have hzK : ∀ k, base (z k) ∈ cthickening δ C := fun k =>
-    cthickening_mono (div_le_self hδ.le
-      ((by norm_num : (1 : ℝ) ≤ 2).trans
-        (le_add_of_nonneg_left (Nat.cast_nonneg (α := ℝ) k)))) C (hz k).1
-  obtain ⟨p, hpA, φ, hφ, hlim⟩ := hsubseq z hzK (fun k => (hz k).2.1)
-  have hφt := hφ.tendsto_atTop
-  have hplim : Tendsto (fun k => base (z (φ k))) atTop (𝓝 (base p)) :=
-    (hbase.tendsto p).comp hlim
-  have hδlim : Tendsto (fun k : ℕ => δ / ((k : ℝ) + 2)) atTop (𝓝 0) :=
-    tendsto_const_nhds.div_atTop
-      (tendsto_atTop_add_const_right _ 2 tendsto_natCast_atTop_atTop)
-  have hpC : base p ∈ C := by
-    rw [← hC.closure_eq, closure_eq_iInter_cthickening]
-    refine mem_iInter₂.mpr fun ε hε => ?_
-    apply isClosed_cthickening.mem_of_tendsto hplim
-    filter_upwards [(hδlim.comp hφt).eventually (ge_mem_nhds hε)] with k hk
-    exact cthickening_mono hk C (hz (φ k)).1
-  have hlimf : Tendsto (fun k => f (z (φ k))) atTop (𝓝 (f p)) :=
-    (hf.continuousAt ((hO.preimage hbase).mem_nhds (hCO hpC))).tendsto.comp hlim
-  have hlow : Tendsto (fun k => -(2 * (1 / ((φ k : ℝ) + 1)))) atTop (𝓝 0) := by
-    have h := ((tendsto_one_div_add_atTop_nhds_zero_nat (𝕜 := ℝ)).const_mul 2).neg.comp hφt
-    rw [mul_zero, neg_zero] at h
-    exact h
-  have h0 : 0 ≤ f p :=
-    le_of_tendsto_of_tendsto' hlow hlimf fun k => (hz (φ k)).2.2.le
-  exact absurd (hneg p hpA hpC) (not_lt.mpr h0)
+        Tendsto (fun k => (⟨x (φ k), u (φ k)⟩ : TangentBundle I N)) atTop (𝓝 v) :=
+  DifferentialGeometry.Geometry.exists_subseq_tendsto_unit G hC x hx u hu
 
 variable [I.Boundaryless] [ProperSpace N]
   [RiemannianBundle (fun x : N => TangentSpace I x)] [IsRiemannianManifold I N]
@@ -163,7 +65,7 @@ theorem exists_uniform_collar_of_strict_point_directions_finite {r : ℕ∞} (hr
   have hmargin : ∃ α : ℝ, 0 < α ∧ ∃ δ' : ℝ, 0 < δ' ∧ δ' < δ ∧
       ∀ q ∈ cthickening δ' C₀, ∀ v ∈ G.finiteMinimizingDirectionsTo {n} q,
         G.inner q (V q) v ≤ -(2 * α) := by
-    have hm := exists_uniform_negative_cthickening_of_subseq
+    have hm := DifferentialGeometry.Topology.exists_uniform_negative_cthickening
       (A := {z : TangentBundle I N | z.snd ∈ G.finiteMinimizingDirectionsTo {n} z.proj})
       hC₀.isClosed hO hC₀O hproj hpairCont
       (fun z hz hzC => hneg z.proj hzC z.snd hz) hδ

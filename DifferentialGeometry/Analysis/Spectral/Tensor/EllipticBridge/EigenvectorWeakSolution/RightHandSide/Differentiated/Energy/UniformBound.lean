@@ -1,6 +1,8 @@
 import DifferentialGeometry.Analysis.Spectral.Tensor.EllipticBridge.EigenvectorWeakSolution.RightHandSide.Differentiated.Sobolev.Bounds
 import DifferentialGeometry.Analysis.Spectral.Tensor.EllipticBridge.EigenvectorWeakSolution.EnergyBound.PartialLpLimitBounds
 import DifferentialGeometry.Analysis.Spectral.Tensor.EllipticBridge.EigenvectorWeakSolution.EnergyBound.CompactResolventSobolevBounds
+import DifferentialGeometry.Analysis.Estimates.AdditiveRecurrence
+import DifferentialGeometry.Analysis.Estimates.WeightedSums
 
 open DifferentialGeometry.Analysis.Spectral
 open DifferentialGeometry.Analysis.Estimates (sum_le_of_le_ofReal_mul)
@@ -46,9 +48,11 @@ private lemma rhs_uniform_sum_le_ofReal_mul
     (hf : ∀ j ∈ t, f j ≤ ENNReal.ofReal C * Rhs) :
     ∑ j ∈ t, f j ≤ ENNReal.ofReal ((t.card : ℝ) * C) * Rhs := by
   classical
-  have h_sum := sum_le_of_le_ofReal_mul t f (fun _ => C) Rhs (fun _ _ => hC) hf
-  rw [Finset.sum_const, nsmul_eq_mul] at h_sum
-  exact h_sum
+  have h := DifferentialGeometry.Analysis.Estimates.finset_sum_le_of_le_ofReal_mul_pow_inv
+    (μ := 1) (by norm_num) le_rfl
+    (fun j : {j // j ∈ t} => f j.1) (fun _ => C) (fun _ => 0) Rhs
+    (fun _ => hC) (fun j => by simpa using hf j.1 j.2)
+  simpa [Finset.sum_attach, Finset.sum_const, nsmul_eq_mul] using h
 
 omit [CompleteSpace E] in
 private lemma rhsZeroAggregate_le_energy_uniform
@@ -636,10 +640,25 @@ theorem diffRHSAggregate_le_energy_uniform
     have : (0 : ℝ) ≤ (Fintype.card (Fin (Module.finrank ℝ E)) : ℝ) + 1 := by
       linarith
     exact mul_nonneg this hCiter_nn
-  set Ctotal : ℝ := Cbase + (m : ℝ) * Chead with hCtotal_def
+  let d : ℕ → ℝ := fun n => if n = 0 then Cbase else Chead
+  let Ctotal : ℝ := ∑ j ∈ Finset.range (m + 1), d j
+  have hzero : (fun n : ℕ => Cbase + (n : ℝ) * Chead) 0 ≤ d 0 := by
+    simp [d]
+  have hsucc : ∀ k : ℕ,
+      (fun n : ℕ => Cbase + (n : ℝ) * Chead) (k + 1) ≤
+        (fun n : ℕ => Cbase + (n : ℝ) * Chead) k + d (k + 1) := by
+    intro k
+    simp [d]
+    linarith
+  have hcoeff : Cbase + (m : ℝ) * Chead ≤ Ctotal := by
+    have h := DifferentialGeometry.Analysis.Estimates.le_sum_range_of_succ_le_add
+      (e := fun n : ℕ => Cbase + (n : ℝ) * Chead) (d := d) hzero hsucc m
+    simpa [Ctotal] using h
   have hCtotal_nn : 0 ≤ Ctotal := by
-    have hm : (0 : ℝ) ≤ (m : ℝ) := by exact_mod_cast Nat.zero_le _
-    exact add_nonneg hCbase_nn (mul_nonneg hm hChead_nn)
+    refine Finset.sum_nonneg (fun j _ => ?_)
+    by_cases hj : j = 0
+    · simp [d, hj, hCbase_nn]
+    · simp [d, hj, hChead_nn]
   refine ⟨Ctotal, hCtotal_nn, fun i => ?_⟩
   have hμ_pos : 0 < i.fst.val :=
     eigenvalue_pos (I := I) (M := M) g r s i
@@ -692,9 +711,13 @@ theorem diffRHSAggregate_le_energy_uniform
         push_cast
         ring
   have h_at_m := h_bare m K l
-  refine h_at_m.trans ?_
-  gcongr
-  nlinarith [hCtotal_nn, hμ_inv_ge_one]
+  have hCtotal_le_mul : Cbase + (m : ℝ) * Chead ≤ Ctotal * (i.fst.val)⁻¹ := by
+    calc
+      Cbase + (m : ℝ) * Chead ≤ Ctotal := hcoeff
+      _ ≤ Ctotal * (i.fst.val)⁻¹ := by
+        nlinarith [hCtotal_nn, hμ_inv_ge_one]
+  exact h_at_m.trans
+    (mul_le_mul_left (ENNReal.ofReal_le_ofReal hCtotal_le_mul) Rhs)
 
 end TensorSpectral
 end Parabolic

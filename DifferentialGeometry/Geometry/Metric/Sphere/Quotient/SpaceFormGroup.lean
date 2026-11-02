@@ -57,7 +57,11 @@ theorem linearIsometryEquiv_det_eq_one_of_fixed_point_free
       linarith
     have hfdet : LinearMap.det (f - 1) = 0 := by
       rw [← LinearMap.det_toMatrix b.toBasis]
-      simpa only [A, map_sub, LinearMap.toMatrix_one] using hdet_sub
+      have hmap : LinearMap.toMatrix b.toBasis b.toBasis (f - 1) = A - 1 := by
+        simpa only [A, LinearEquiv.coe_coe, LinearMap.toMatrix_one] using
+          (LinearMap.toMatrix b.toBasis b.toBasis).toLinearMap.map_sub f 1
+      rw [hmap]
+      exact hdet_sub
     obtain ⟨v, hv, hv_ne⟩ := Submodule.exists_mem_ne_zero_of_ne_bot
       (LinearMap.det_eq_zero_iff_ker_ne_bot.mp hfdet)
     have hv' : f v - v = 0 := hv

@@ -2,6 +2,7 @@ import DifferentialGeometry.Geometry.Metric.BilinearTrace
 import DifferentialGeometry.Geometry.MinimalSurface.MorreyLeastAreaSmoothAT
 import DifferentialGeometry.Geometry.MinimalSurface.Plateau.MorreyDiskExtension
 import DifferentialGeometry.Geometry.MinimalSurface.Variation.ParamStabilityRegularWS
+import DifferentialGeometry.Geometry.MinimalSurface.Curvature.MeanCurvature
 
 set_option autoImplicit false
 noncomputable section
@@ -35,77 +36,9 @@ theorem sum_secondFundamentalForm_orthonormal_eq_zero (N : TopologicalSpace.Open
     (z : N) (hconf : DiskMapConformalAt g U z) (htension : diskMapTension g U z = 0)
     (b : Module.Basis (Fin 2) ℝ (TangentSpace 𝓘(ℝ, ℂ) z))
     (hb : ∀ i j, gN.inner z (b i) (b j) = if i = j then 1 else 0) :
-    ∑ i : Fin 2, secondFundamentalFormAmbientAt gN g (fun q : N => U q) z (b i) (b i) = 0 := by
-  classical
-  let G : ℂ →L[ℝ] ℂ →L[ℝ] ℝ := gN.inner z
-  let coeff : ℝ := G (1 : ℂ) (1 : ℂ)
-  have hcoeff : 0 < coeff := gN.pos z (1 : ℂ) (show (1 : ℂ) ≠ 0 from one_ne_zero)
-  have h1I : G (1 : ℂ) Complex.I = 0 := by
-    change gN.inner z (1 : ℂ) Complex.I = 0
-    rw [← hmetric]
-    exact hconf.1
-  have hI1 : G Complex.I (1 : ℂ) = 0 := (gN.symm z Complex.I (1 : ℂ)).trans h1I
-  have hII : G Complex.I Complex.I = coeff := by
-    calc
-      _ = g.inner (U z) (diskMapPartial U z Complex.I) (diskMapPartial U z Complex.I) :=
-        (hmetric z Complex.I Complex.I).symm
-      _ = g.inner (U z) (diskMapPartial U z 1) (diskMapPartial U z 1) := hconf.2.symm
-      _ = coeff := hmetric z 1 1
-  have hexp (v : ℂ) : v = v.re • (1 : ℂ) + v.im • Complex.I := by
-    apply Complex.ext <;> simp
-  have hGeu (v w : ℂ) : G v w = coeff * ⟪v, w⟫ := by
-    conv_lhs => rw [hexp v, hexp w]
-    simp only [map_add, map_smul, _root_.add_apply, _root_.smul_apply, smul_eq_mul, h1I, hI1, hII,
-      mul_zero, add_zero, zero_add]
-    rw [Complex.inner]
-    simp only [Complex.mul_re, Complex.conj_re, Complex.conj_im]
-    have hc : G (1 : ℂ) (1 : ℂ) = coeff := rfl
-    simp only [hc]
-    ring
-  set s : ℝ := Real.sqrt coeff with hs_def
-  have hsne : s ≠ 0 := ne_of_gt (Real.sqrt_pos.2 hcoeff)
-  have hss : s * s = coeff := Real.mul_self_sqrt hcoeff.le
-  let bC : Module.Basis (Fin 2) ℝ ℂ := b
-  let b' : Module.Basis (Fin 2) ℝ ℂ := bC.unitsSMul (fun _ => Units.mk0 s hsne)
-  have hb' (i : Fin 2) : b' i = s • bC i := by
-    rw [Module.Basis.unitsSMul_apply]
-    rfl
-  have hon : Orthonormal ℝ b' := by
-    rw [orthonormal_iff_ite]
-    intro i j
-    rw [hb' i, hb' j, real_inner_smul_left, real_inner_smul_right]
-    have h' : G (bC i) (bC j) = if i = j then 1 else 0 := hb i j
-    rw [hGeu] at h'
-    calc s * (s * ⟪bC i, bC j⟫) = coeff * ⟪bC i, bC j⟫ := by rw [← hss]; ring
-      _ = _ := h'
-  let f : OrthonormalBasis (Fin 2) ℝ ℂ := b'.toOrthonormalBasis hon
-  have hf (i : Fin 2) : f i = s • bC i := by
-    rw [Module.Basis.coe_toOrthonormalBasis]
-    exact hb' i
-  let II : ℂ →L[ℝ] ℂ →L[ℝ] E := secondFundamentalFormAmbientAt gN g (fun q : N => U q) z
-  let Bm : ℂ →ₗ[ℝ] ℂ →ₗ[ℝ] E :=
-    (ContinuousLinearMap.coeLM ℝ : (ℂ →L[ℝ] E) →ₗ[ℝ] ℂ →ₗ[ℝ] E) ∘ₗ II.toLinearMap
-  have hkey := OrthonormalBasis.sum_bilinear_diag_eq Complex.orthonormalBasisOneI f Bm
-  have hzero : II (1 : ℂ) (1 : ℂ) + II Complex.I Complex.I = 0 :=
-    secondFundamentalForm_disk_coordinate_trace_eq_zero_of_tension_eq_zero
-      N gN g U hU hmetric z htension
-  have hL : (∑ i : Fin 2,
-      Bm (Complex.orthonormalBasisOneI i) (Complex.orthonormalBasisOneI i)) = 0 := by
-    simp only [Fin.sum_univ_two, Complex.coe_orthonormalBasisOneI]
-    exact hzero
-  rw [hL] at hkey
-  have hR : (∑ j : Fin 2, Bm (f j) (f j)) = coeff • ∑ i : Fin 2, II (bC i) (bC i) := by
-    rw [Finset.smul_sum]
-    apply Finset.sum_congr rfl
-    intro j _
-    rw [hf j]
-    change II (s • bC j) (s • bC j) = coeff • II (bC j) (bC j)
-    have h1 : II (s • bC j) = s • II (bC j) := map_smul II s (bC j)
-    rw [h1, _root_.smul_apply, map_smul, smul_smul, hss]
-  rw [hR] at hkey
-  have hsum : coeff • (∑ i : Fin 2, II (bC i) (bC i)) = 0 := hkey.symm
-  change (∑ i : Fin 2, II (bC i) (bC i)) = 0
-  exact (smul_eq_zero.mp hsum).resolve_left (ne_of_gt hcoeff)
+    ∑ i : Fin 2, secondFundamentalFormAmbientAt gN g (fun q : N => U q) z (b i) (b i) = 0 :=
+  DifferentialGeometry.Geometry.sum_secondFundamentalForm_orthonormal_eq_zero_of_harmonic_conformal
+    N gN g U hU hmetric z hconf htension b hb
 
 theorem IsMorreyDisk.stability_inequality_regular [T3Space M] (hdim : Module.finrank ℝ E = 3)
     {g : SmoothRiemannianMetric 𝓘(ℝ, E) M} {γ : freeLoop M}

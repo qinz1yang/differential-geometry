@@ -215,7 +215,7 @@ theorem density_family_at_constantDiskCompetitor (g : SmoothRiemannianMetric I Q
     exists_smoothDiskApproximation_of_constant (I := I) (Q := Q) g q
 
 omit [FiniteDimensional ℝ E] hT2 hCompact hBoundary hSigma in
-def SmoothWeaklyMonotoneCircleMap.id : SmoothWeaklyMonotoneCircleMap where
+protected def SmoothWeaklyMonotoneCircleMap.id : SmoothWeaklyMonotoneCircleMap where
   map := ContinuousMap.id Surgery.Topology.Circle
   lift := fun t => t
   smooth_lift := contDiff_id

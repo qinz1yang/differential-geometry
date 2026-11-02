@@ -1,6 +1,7 @@
 import Mathlib.Analysis.Calculus.FDeriv.Symmetric
 import DifferentialGeometry.Analysis.Elliptic.Regularity.DiffChart.TwiceDifferentiated.EffectiveSource
 import DifferentialGeometry.Analysis.Spectral.Tensor.EllipticBridge.EigenvectorWeakSolution.VariationalIdentity.LeibnizCommutator
+import DifferentialGeometry.Analysis.Sobolev.Euclidean.WeakDerivative.Locality
 
 open DifferentialGeometry.Geometry.Curvature
 
@@ -529,7 +530,7 @@ private lemma chosenFirstPartial_chartPushed_ae_zero_off_chartImagePOUTsupport
   have h_chosen_memLp := chosenWeakPartialOrZero_memLp_of_mem h_w1p i
   have hw_li := locallyIntegrableOn_diff_chartImagePOUTsupport_of_memLp_two
     (I := I) (M := M) (α := α) (f := _) h_chosen_memLp
-  exact CanonicalDerivedChartBilinearH1ComplData.weakPartial_ae_zero_of_ae_eq_zero_on_open hΩ_open hU_open hU_sub (i := i)
+  exact DeGiorgi.HasWeakPartialDeriv.ae_eq_zero_on_open_of_ae_eq_zero hΩ_open hU_open hU_sub (i := i)
     h_isWeak hw_li h_pushed_zero
 
 private noncomputable def twiceDerived_u_chart

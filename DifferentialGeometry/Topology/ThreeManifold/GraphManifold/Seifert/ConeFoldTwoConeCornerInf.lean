@@ -227,7 +227,7 @@ end Inf
 
 theorem angleZeroInfC_refl_zero (z : ℂ) :
     σ.angleZeroInfC (σ.refl 0 z) = -σ.angleZeroInfC z := by
-  have e2 : (σ.refl 0 z).im = z.im := by simp [refl]
+  have e2 : (σ.refl 0 z).im = z.im := by simp [ConeShape.refl]
   rw [angleZeroInfC, angleZeroInfC, σ.bridgeZeroC_refl_zero, e2, conj_re, conj_im, halfArg_neg]
 
 theorem cornerInfC_eq_bridgeOne {ν : ℂ → ℝ} {Y₁ Y₂ : ℝ} (hY : Y₁ < Y₂) {z : ℂ}
@@ -239,7 +239,7 @@ theorem cornerInfC_eq_bridgeOne {ν : ℂ → ℝ} {Y₁ Y₂ : ℝ} (hY : Y₁ 
 theorem cornerInfC_refl_zero {ν : ℂ → ℝ} (Y₁ Y₂ : ℝ) {z : ℂ} (hν : ν z = 0)
     (hν' : ν (σ.refl 0 z) = 0) :
     σ.cornerInfC ν Y₁ Y₂ (σ.refl 0 z) = conj (σ.cornerInfC ν Y₁ Y₂ z) := by
-  have e2 : (σ.refl 0 z).im = z.im := by simp [refl]
+  have e2 : (σ.refl 0 z).im = z.im := by simp [ConeShape.refl]
   rw [cornerInfC, cornerInfC, angleInfC, angleInfC, e2, hν, hν', angleZeroInfC_refl_zero]
   simp only [sub_zero, one_mul, zero_mul, add_zero, map_mul, Complex.conj_ofReal]
   rw [← Complex.exp_conj]

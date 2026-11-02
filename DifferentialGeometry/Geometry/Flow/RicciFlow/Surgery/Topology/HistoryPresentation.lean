@@ -31,7 +31,7 @@ structure SamePresentation
   oldTerminal_heq : HEq E.oldTerminal F.oldTerminal
   oldOutput_heq : HEq E.oldOutput F.oldOutput
 
-@[refl] theorem SamePresentation.refl
+@[refl] protected theorem SamePresentation.refl
     {P Q : OrientedThreeStage.{u}} {a s : ℝ} (E : MetricCutCapEvent P Q a s) :
     E.SamePresentation E where
   incomingStage_eq := rfl
@@ -50,7 +50,7 @@ structure SamePresentation
   oldTerminal_heq := HEq.rfl
   oldOutput_heq := HEq.rfl
 
-@[symm] theorem SamePresentation.symm
+@[symm] protected theorem SamePresentation.symm
     {P Q P' Q' : OrientedThreeStage.{u}} {a s a' s' : ℝ}
     {E : MetricCutCapEvent P Q a s} {F : MetricCutCapEvent P' Q' a' s'}
     (R : E.SamePresentation F) : F.SamePresentation E where
@@ -71,7 +71,7 @@ structure SamePresentation
   oldTerminal_heq := R.oldTerminal_heq.symm
   oldOutput_heq := R.oldOutput_heq.symm
 
-@[trans] theorem SamePresentation.trans
+@[trans] protected theorem SamePresentation.trans
     {P Q P' Q' P'' Q'' : OrientedThreeStage.{u}} {a s a' s' a'' s'' : ℝ}
     {E : MetricCutCapEvent P Q a s} {F : MetricCutCapEvent P' Q' a' s'}
     {G : MetricCutCapEvent P'' Q'' a'' s''}
@@ -111,7 +111,7 @@ structure SamePresentation (H K : ObservedHistory.{u}) : Prop where
   metric_heq : ∀ j : Fin (H.eventCount + 1), ∀ t ∈ H.stageDomain j,
     HEq (H.stageMetric j t) (K.stageMetric (Fin.cast (congrArg (· + 1) count_eq) j) t)
 
-@[refl] theorem SamePresentation.refl (H : ObservedHistory.{u}) : H.SamePresentation H where
+@[refl] protected theorem SamePresentation.refl (H : ObservedHistory.{u}) : H.SamePresentation H where
   horizon_eq := rfl
   count_eq := rfl
   time_eq _ := rfl
@@ -143,7 +143,7 @@ theorem SamePresentation.stageDomain_eq {H K : ObservedHistory.{u}}
     simp only [stageDomain, Fin.lastCases_castSucc]
     exact congrArg₂ Ico ht hu
 
-@[symm] theorem SamePresentation.symm {H K : ObservedHistory.{u}}
+@[symm] protected theorem SamePresentation.symm {H K : ObservedHistory.{u}}
     (R : H.SamePresentation K) : K.SamePresentation H := by
   let back : Fin (K.eventCount + 1) → Fin (H.eventCount + 1) :=
     Fin.cast (congrArg (· + 1) R.count_eq.symm)
@@ -172,7 +172,7 @@ theorem SamePresentation.stageDomain_eq {H K : ObservedHistory.{u}}
     have ht' : t ∈ H.stageDomain (back j) := by rw [hdom]; exact ht
     exact (hj j) ▸ (R.metric_heq (back j) t ht').symm
 
-@[trans] theorem SamePresentation.trans {H K L : ObservedHistory.{u}}
+@[trans] protected theorem SamePresentation.trans {H K L : ObservedHistory.{u}}
     (R : H.SamePresentation K) (S : K.SamePresentation L) : H.SamePresentation L := by
   have hj (j : Fin (H.eventCount + 1)) :
       Fin.cast (congrArg (· + 1) S.count_eq)

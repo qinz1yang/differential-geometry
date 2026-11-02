@@ -2,6 +2,8 @@ import DifferentialGeometry.Analysis.Spectral.Tensor.EllipticBridge.EigenvectorW
 import DifferentialGeometry.Analysis.Spectral.Tensor.EllipticBridge.EigenvectorWeakSolution.RightHandSide.Chart.Sobolev.EnergyBound
 import DifferentialGeometry.Analysis.Spectral.Tensor.EllipticBridge.EigenvectorWeakSolution.EnergyBound.PartialLpLimitBounds
 import DifferentialGeometry.Analysis.Spectral.Tensor.EllipticBridge.EigenvectorWeakSolution.EnergyBound.CompactResolventSobolevBounds
+import DifferentialGeometry.Analysis.Estimates.AdditiveRecurrence
+import DifferentialGeometry.Analysis.Estimates.WeightedSums
 
 open DifferentialGeometry.Analysis.Spectral
 open DifferentialGeometry.Analysis.Estimates (sum_le_of_le_ofReal_mul)
@@ -45,9 +47,11 @@ lemma sum_univ_le_ofReal_card_mul {ι : Type*} [Fintype ι]
     (f : ι → ℝ≥0∞) (C : ℝ) (R : ℝ≥0∞)
     (hC : 0 ≤ C) (hf : ∀ j, f j ≤ ENNReal.ofReal C * R) :
     (∑ j, f j) ≤ ENNReal.ofReal ((Fintype.card ι : ℝ) * C) * R := by
-  have h := sum_le_ofReal_card_mul Finset.univ f C R hC (fun j _ => hf j)
-  rw [Finset.card_univ] at h
-  exact h
+  classical
+  have h := DifferentialGeometry.Analysis.Estimates.finset_sum_le_of_le_ofReal_mul_pow_inv
+    (μ := 1) (by norm_num) le_rfl f (fun _ => C) (fun _ => 0) R
+    (fun _ => hC) (fun j => by simpa using hf j)
+  simpa [Finset.sum_const, nsmul_eq_mul, Finset.card_univ] using h
 
 omit [CompleteSpace E] in
 lemma rhsZeroAggregate_le_energy_perK
@@ -329,7 +333,7 @@ lemma rhsZeroAggregate_le_energy_perK
             (Cqtot + ((transportChartCenters (I := I) (M := M) β).card : ℝ) *
               Cqtot) * Rhs_effective := by
     intro β _hβ
-    have h_inner_β' := sum_le_ofReal_card_mul
+    have h_inner_β' := _root_.DifferentialGeometry.Analysis.Parabolic.TensorSpectral.sum_le_ofReal_card_mul
       (transportChartCenters (I := I) (M := M) β) _ Cqtot Rhs_effective hCqtot_nn
       (fun β' _ => h_high_sum β')
     have h_total := add_le_add (h_high_sum β) h_inner_β'
@@ -375,7 +379,7 @@ lemma rhsZeroAggregate_le_energy_perK
                 EuclN → ℝ) y)
             (chartTargetEuclid (I := I) (M := M) β))
       ≤ ENNReal.ofReal Clow_α * Rhs_effective := by
-    refine sum_le_ofReal_card_mul
+    refine _root_.DifferentialGeometry.Analysis.Parabolic.TensorSpectral.sum_le_ofReal_card_mul
       (transportChartCenters (I := I) (M := M) α) _
       ((Fintype.card (TensorCompIdx (E := E) r s) : ℝ) * lowResolventConstant K)
       Rhs_effective
@@ -949,9 +953,34 @@ theorem diffRHSAggregate_le_energy_perK
   have h_at_m := h_bare m (le_refl _) l
   have h_K_eq : K + (m - m) = K := by simp
   rw [h_K_eq] at h_at_m
+  let d : ℕ → ℝ := fun n => if n = 0 then Cbase_m else Chead_max
+  let Ctotal : ℝ := ∑ j ∈ Finset.range (m + 1), d j
+  have hzero : (fun n : ℕ => Cbase_m + (n : ℝ) * Chead_max) 0 ≤ d 0 := by
+    simp [d]
+  have hsucc : ∀ k : ℕ,
+      (fun n : ℕ => Cbase_m + (n : ℝ) * Chead_max) (k + 1) ≤
+        (fun n : ℕ => Cbase_m + (n : ℝ) * Chead_max) k + d (k + 1) := by
+    intro k
+    simp [d]
+    linarith
+  have hcoeff : Cbase_m + (m : ℝ) * Chead_max ≤ Ctotal := by
+    have h := DifferentialGeometry.Analysis.Estimates.le_sum_range_of_succ_le_add
+      (e := fun n : ℕ => Cbase_m + (n : ℝ) * Chead_max) (d := d) hzero hsucc m
+    simpa [Ctotal] using h
+  have hCtotal_nn' : 0 ≤ Ctotal := by
+    refine Finset.sum_nonneg (fun j _ => ?_)
+    by_cases hj : j = 0
+    · simp [d, hj, hCbase_m_nn]
+    · simp [d, hj, hChead_max_nn]
+  have hsum_eq : Ctotal = Cbase_m + (m : ℝ) * Chead_max := by
+    refine le_antisymm ?_ hcoeff
+    dsimp [Ctotal, d]
+    rw [Finset.sum_range_succ']
+    simp [Finset.sum_const, nsmul_eq_mul]
+    linarith
   have hCtotal_nn : 0 ≤ Cbase_m + (m : ℝ) * Chead_max := by
-    have hm_nn : (0 : ℝ) ≤ (m : ℝ) := by exact_mod_cast Nat.zero_le _
-    exact add_nonneg hCbase_m_nn (mul_nonneg hm_nn hChead_max_nn)
+    rw [← hsum_eq]
+    exact hCtotal_nn'
   have h_rw_back :
       ENNReal.ofReal (Cbase_m + (m : ℝ) * Chead_max) * Rhs_effective
         = ENNReal.ofReal ((Cbase_m + (m : ℝ) * Chead_max) *

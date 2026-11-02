@@ -10,6 +10,7 @@ open DifferentialGeometry.Geometry.Curvature
 noncomputable section
 
 open Bundle Manifold Set Metric Module VectorField
+open DifferentialGeometry.Geometry.VectorField
 open scoped Manifold Topology ContDiff RealInnerProductSpace
 
 namespace DifferentialGeometry

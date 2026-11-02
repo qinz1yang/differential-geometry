@@ -35,7 +35,7 @@ private lemma g_norm_const_smul
     (g : SmoothRiemannianMetric I M) (x : M) (c : ℝ) (v : TangentSpace I x) :
     Real.sqrt (g.inner x (c • v) (c • v)) =
       |c| * Real.sqrt (g.inner x v v) := by
-  rw [inner_smul_left g x c v (c • v),
+  rw [IntrinsicLp.inner_smul_left g x c v (c • v),
     map_smul (g.inner x v), smul_eq_mul]
   rw [show c * (c * g.inner x v v) = c ^ 2 * g.inner x v v from by ring]
   rw [Real.sqrt_mul (sq_nonneg c)]
@@ -109,7 +109,7 @@ theorem zero (g : SmoothRiemannianMetric I M) :
       (fun _ : M => (0 : ℝ)) := by
     funext x
     change g.inner x (0 : TangentSpace I x) (V x) = 0
-    exact inner_zero_left g x (V x)
+    exact IntrinsicLp.inner_zero_left g x (V x)
   rw [hcongr]
   exact aestronglyMeasurable_const
 
@@ -124,7 +124,7 @@ theorem add {g : SmoothRiemannianMetric I M} {G G' : M → E}
       g.inner x ((fun y : M => G y + G' y) x) (V x)) =
       (fun x : M => g.inner x (G x) (V x) + g.inner x (G' x) (V x)) := by
     funext x
-    exact inner_add_left g x (G x) (G' x) (V x)
+    exact IntrinsicLp.inner_add_left g x (G x) (G' x) (V x)
   rw [hcongr]
   exact (hG V hV).add (hG' V hV)
 
@@ -138,7 +138,7 @@ theorem const_smul {g : SmoothRiemannianMetric I M} {G : M → E} (c : ℝ)
       g.inner x ((fun y : M => c • G y) x) (V x)) =
       (fun x : M => c * g.inner x (G x) (V x)) := by
     funext x
-    exact inner_smul_left g x c (G x) (V x)
+    exact IntrinsicLp.inner_smul_left g x c (G x) (V x)
   rw [hcongr]
   exact (hG V hV).const_mul c
 
@@ -210,7 +210,7 @@ theorem zero (g : SmoothRiemannianMetric I M) :
         (fun _ : M => (0 : ℝ)) := by
       funext x
       change Real.sqrt (g.inner x (0 : TangentSpace I x) (0 : TangentSpace I x)) = 0
-      rw [inner_zero_left g x (0 : TangentSpace I x)]
+      rw [IntrinsicLp.inner_zero_left g x (0 : TangentSpace I x)]
       exact Real.sqrt_zero
     rw [hcongr]
     exact MemLp.zero
@@ -353,16 +353,16 @@ theorem add (g : SmoothRiemannianMetric I M)
                 ((G : M → E) x + (G' : M → E) x)
               = g.inner x ((G : M → E) x) ((G : M → E) x + (G' : M → E) x) +
                 g.inner x ((G' : M → E) x) ((G : M → E) x + (G' : M → E) x) :=
-                inner_add_left g x ((G : M → E) x) ((G' : M → E) x)
+                IntrinsicLp.inner_add_left g x ((G : M → E) x) ((G' : M → E) x)
                   ((G : M → E) x + (G' : M → E) x)
             _ = (g.inner x ((G : M → E) x) ((G : M → E) x) +
                   g.inner x ((G : M → E) x) ((G' : M → E) x)) +
                 (g.inner x ((G' : M → E) x) ((G : M → E) x) +
                   g.inner x ((G' : M → E) x) ((G' : M → E) x)) := by
                 congr 1
-                · exact inner_add_right g x ((G : M → E) x)
+                · exact IntrinsicLp.inner_add_right g x ((G : M → E) x)
                     ((G : M → E) x) ((G' : M → E) x)
-                · exact inner_add_right g x ((G' : M → E) x)
+                · exact IntrinsicLp.inner_add_right g x ((G' : M → E) x)
                     ((G : M → E) x) ((G' : M → E) x)
             _ = g.inner x ((G : M → E) x) ((G : M → E) x) +
                   (g.inner x ((G : M → E) x) ((G' : M → E) x) +

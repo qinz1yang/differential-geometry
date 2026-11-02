@@ -1,5 +1,6 @@
 import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.FillingProduct
 import DifferentialGeometry.Geometry.Collapse.BoundaryCollar.CollarLevelTorus
+import DifferentialGeometry.Analysis.Complex.DiskAutomorphism.Smooth
 
 set_option autoImplicit false
 noncomputable section
@@ -782,129 +783,26 @@ local instance : ContMDiffInv₀ 𝓘(ℝ, ℂ) ∞ ℂ where
   contMDiffAt_inv₀ _x hx := (contDiffAt_inv ℝ hx).contMDiffAt
 
 theorem contMDiff_circleMoebius (a η : ℂ) (ha : ‖a‖ < 1) (hη : ‖η‖ = 1) :
-    ContMDiff (𝓡 1) (𝓡 1) ∞ (Complex.diskAutomorphismCircle a η ha hη) := by
-  have he : (Complex.diskAutomorphismCircle a η ha hη : Circle → Circle) =
-      fun t : Circle => unitOf (η * Complex.diskMoebius a t) := by
-    funext t
-    have h := unitOf_smul (r := 1) one_pos (Complex.diskAutomorphismCircle a η ha hη t)
-    simpa only [one_smul, Complex.coe_diskAutomorphismCircle_apply] using h.symm
-  rw [he]
-  intro t
-  have hd := Complex.diskMoebius_denominator_ne_zero ha (Circle.norm_coe t).le
-  have hg : ContMDiffAt (𝓡 1) 𝓘(ℝ, ℂ) ∞ (fun t : Circle =>
-      η * Complex.diskMoebius a t) t :=
-    contMDiffAt_const.mul ((contMDiff_circle_coe.contMDiffAt.sub contMDiffAt_const).div₀
-      (contMDiffAt_const.sub (contMDiffAt_const.mul contMDiff_circle_coe.contMDiffAt)) hd)
-  have hn : η * Complex.diskMoebius a t ≠ 0 := by
-    apply norm_pos_iff.mp
-    rw [norm_mul, hη, Complex.norm_diskMoebius_eq_one ha (Circle.norm_coe t)]
-    norm_num
-  exact (contMDiffOn_unitOf.contMDiffAt (isOpen_ne.mem_nhds hn)).comp t hg
+    ContMDiff (𝓡 1) (𝓡 1) ∞ (Complex.diskAutomorphismCircle a η ha hη) :=
+  Complex.contMDiff_diskAutomorphismCircle a η ha hη
 
 def circleMoebiusDiffeomorph (a η : ℂ) (ha : ‖a‖ < 1) (hη : ‖η‖ = 1) :
-    Circle ≃ₘ⟮𝓡 1, 𝓡 1⟯ Circle where
-  toEquiv := (Complex.diskAutomorphismCircle a η ha hη).toEquiv
-  contMDiff_toFun := contMDiff_circleMoebius a η ha hη
-  contMDiff_invFun := by
-    have he : ((Complex.diskAutomorphismCircle a η ha hη).symm : Circle → Circle) =
-        fun t : Circle => unitOf (Complex.diskMoebius (-a) (conj η * t)) := by
-      funext t
-      have h := unitOf_smul (r := 1) one_pos
-        ((Complex.diskAutomorphismCircle a η ha hη).symm t)
-      rw [one_smul] at h
-      exact h.symm
-    refine ContMDiff.congr
-      (f := fun t : Circle => unitOf (Complex.diskMoebius (-a) (conj η * t))) ?_
-      (fun t => congrFun he t)
-    intro t
-    have ht : ‖conj η * (t : ℂ)‖ = 1 := by
-      rw [norm_mul, Complex.norm_conj, hη, Circle.norm_coe, one_mul]
-    have hd := Complex.diskMoebius_denominator_ne_zero (a := -a) (by simpa using ha) ht.le
-    have hg : ContMDiffAt (𝓡 1) 𝓘(ℝ, ℂ) ∞ (fun t : Circle => conj η * t) t :=
-      contMDiffAt_const.mul contMDiff_circle_coe.contMDiffAt
-    have hr : ContMDiffAt (𝓡 1) 𝓘(ℝ, ℂ) ∞ (fun t : Circle =>
-        Complex.diskMoebius (-a) (conj η * t)) t :=
-      (hg.sub contMDiffAt_const).div₀
-        (contMDiffAt_const.sub (contMDiffAt_const.mul hg)) hd
-    have hn : Complex.diskMoebius (-a) (conj η * t) ≠ 0 := by
-      apply norm_pos_iff.mp
-      rw [Complex.norm_diskMoebius_eq_one (by simpa using ha) ht]
-      norm_num
-    exact (contMDiffOn_unitOf.contMDiffAt (isOpen_ne.mem_nhds hn)).comp t hr
+    Circle ≃ₘ⟮𝓡 1, 𝓡 1⟯ Circle :=
+  Complex.diskAutomorphismCircleDiffeomorph a η ha hη
 
 theorem contMDiff_circleMoebius_family (a : ℝ → ℂ) (η : ℝ → Circle)
     (ha : ∀ s, ‖a s‖ < 1) (hη : ContMDiff 𝓘(ℝ) (𝓡 1) ∞ η)
     (haSmooth : ContMDiff 𝓘(ℝ) 𝓘(ℝ, ℂ) ∞ a) :
     ContMDiff (𝓘(ℝ).prod (𝓡 1)) (𝓡 1) ∞ (fun q : ℝ × Circle =>
       circleMoebiusDiffeomorph (a q.1) (η q.1) (ha q.1) (Circle.norm_coe _) q.2) := by
-  have he : (fun q : ℝ × Circle =>
-      circleMoebiusDiffeomorph (a q.1) (η q.1) (ha q.1) (Circle.norm_coe _) q.2) =
-      fun q : ℝ × Circle => unitOf ((η q.1 : ℂ) * Complex.diskMoebius (a q.1) q.2) := by
-    funext q
-    have h := unitOf_smul (r := 1) one_pos
-      (circleMoebiusDiffeomorph (a q.1) (η q.1) (ha q.1) (Circle.norm_coe _) q.2)
-    rw [one_smul] at h
-    exact h.symm
-  rw [he]
-  intro q
-  have hd := Complex.diskMoebius_denominator_ne_zero (ha q.1) (Circle.norm_coe q.2).le
-  have ht : ContMDiffAt (𝓘(ℝ).prod (𝓡 1)) 𝓘(ℝ, ℂ) ∞
-      (fun q : ℝ × Circle => (q.2 : ℂ)) q :=
-    (contMDiff_circle_coe.comp contMDiff_snd).contMDiffAt
-  have hA : ContMDiffAt (𝓘(ℝ).prod (𝓡 1)) 𝓘(ℝ, ℂ) ∞
-      (fun q : ℝ × Circle => a q.1) q := (haSmooth.comp contMDiff_fst).contMDiffAt
-  have hE : ContMDiffAt (𝓘(ℝ).prod (𝓡 1)) 𝓘(ℝ, ℂ) ∞
-      (fun q : ℝ × Circle => (η q.1 : ℂ)) q :=
-    (contMDiff_circle_coe.comp (hη.comp contMDiff_fst)).contMDiffAt
-  have hconj := Complex.conjCLE.contDiff.contMDiff.contMDiffAt.comp q hA
-  have hg : ContMDiffAt (𝓘(ℝ).prod (𝓡 1)) 𝓘(ℝ, ℂ) ∞ (fun q : ℝ × Circle =>
-      (η q.1 : ℂ) * Complex.diskMoebius (a q.1) q.2) q :=
-    hE.mul ((ht.sub hA).div₀ (contMDiffAt_const.sub (hconj.mul ht)) hd)
-  have hn : (η q.1 : ℂ) * Complex.diskMoebius (a q.1) q.2 ≠ 0 := by
-    apply norm_pos_iff.mp
-    rw [norm_mul, Circle.norm_coe, Complex.norm_diskMoebius_eq_one (ha q.1)
-      (Circle.norm_coe q.2)]
-    norm_num
-  exact (contMDiffOn_unitOf.contMDiffAt (isOpen_ne.mem_nhds hn)).comp q hg
+  exact Complex.contMDiff_diskAutomorphismCircle_family a η ha hη haSmooth
 
 theorem contMDiff_circleMoebius_symm_family (a : ℝ → ℂ) (η : ℝ → Circle)
     (ha : ∀ s, ‖a s‖ < 1) (hη : ContMDiff 𝓘(ℝ) (𝓡 1) ∞ η)
     (haSmooth : ContMDiff 𝓘(ℝ) 𝓘(ℝ, ℂ) ∞ a) :
     ContMDiff (𝓘(ℝ).prod (𝓡 1)) (𝓡 1) ∞ (fun q : ℝ × Circle =>
       (circleMoebiusDiffeomorph (a q.1) (η q.1) (ha q.1) (Circle.norm_coe _)).symm q.2) := by
-  have he : (fun q : ℝ × Circle =>
-      (circleMoebiusDiffeomorph (a q.1) (η q.1) (ha q.1) (Circle.norm_coe _)).symm q.2) =
-      fun q : ℝ × Circle => unitOf
-        (Complex.diskMoebius (-a q.1) (conj (η q.1 : ℂ) * q.2)) := by
-    funext q
-    have h := unitOf_smul (r := 1) one_pos
-      ((circleMoebiusDiffeomorph (a q.1) (η q.1) (ha q.1) (Circle.norm_coe _)).symm q.2)
-    rw [one_smul] at h
-    exact h.symm
-  rw [he]
-  intro q
-  have hnorm : ‖conj (η q.1 : ℂ) * (q.2 : ℂ)‖ = 1 := by
-    rw [norm_mul, Complex.norm_conj, Circle.norm_coe, Circle.norm_coe, one_mul]
-  have hd := Complex.diskMoebius_denominator_ne_zero (a := -a q.1)
-    (by simpa using ha q.1) hnorm.le
-  have ht : ContMDiffAt (𝓘(ℝ).prod (𝓡 1)) 𝓘(ℝ, ℂ) ∞
-      (fun q : ℝ × Circle => (q.2 : ℂ)) q :=
-    (contMDiff_circle_coe.comp contMDiff_snd).contMDiffAt
-  have hA : ContMDiffAt (𝓘(ℝ).prod (𝓡 1)) 𝓘(ℝ, ℂ) ∞
-      (fun q : ℝ × Circle => -a q.1) q := (haSmooth.comp contMDiff_fst).contMDiffAt.neg
-  have hE : ContMDiffAt (𝓘(ℝ).prod (𝓡 1)) 𝓘(ℝ, ℂ) ∞
-      (fun q : ℝ × Circle => (η q.1 : ℂ)) q :=
-    (contMDiff_circle_coe.comp (hη.comp contMDiff_fst)).contMDiffAt
-  have hconj := Complex.conjCLE.contDiff.contMDiff.contMDiffAt.comp q hA
-  have hr := (Complex.conjCLE.contDiff.contMDiff.contMDiffAt.comp q hE).mul ht
-  have hg : ContMDiffAt (𝓘(ℝ).prod (𝓡 1)) 𝓘(ℝ, ℂ) ∞ (fun q : ℝ × Circle =>
-      Complex.diskMoebius (-a q.1) (conj (η q.1 : ℂ) * q.2)) q :=
-    (hr.sub hA).div₀ (contMDiffAt_const.sub (hconj.mul hr)) hd
-  have hn : Complex.diskMoebius (-a q.1) (conj (η q.1 : ℂ) * q.2) ≠ 0 := by
-    apply norm_pos_iff.mp
-    rw [Complex.norm_diskMoebius_eq_one (by simpa using ha q.1) hnorm]
-    norm_num
-  exact (contMDiffOn_unitOf.contMDiffAt (isOpen_ne.mem_nhds hn)).comp q hg
+  exact Complex.contMDiff_diskAutomorphismCircle_symm_family a η ha hη haSmooth
 
 theorem circleMoebiusDiffeomorph_isotopic (a : ℂ) (θ : ℝ) (ha : ‖a‖ < 1) :
     IsotopicDiffeomorph (circleMoebiusDiffeomorph a (Circle.exp θ) ha (Circle.norm_coe _))
@@ -1197,10 +1095,10 @@ def PantsIdentityGerm (ρ : Fin 3 ≃ Fin 3) : Prop :=
       P (planarCollar.{u} 3 (Or.inr rfl) j (p.1.1, p.2), p.1.2) =
         (planarCollar.{u} 3 (Or.inr rfl) (ρ j) (p.1.1, p.2), p.1.2)
 
-theorem PantsIdentityGerm.refl : PantsIdentityGerm.{u} (Equiv.refl (Fin 3)) :=
+protected theorem PantsIdentityGerm.refl : PantsIdentityGerm.{u} (Equiv.refl (Fin 3)) :=
   ⟨1, by norm_num, Diffeomorph.refl _ _ ∞, fun _ _ _ _ => rfl⟩
 
-theorem PantsIdentityGerm.trans {ρ σ : Fin 3 ≃ Fin 3}
+protected theorem PantsIdentityGerm.trans {ρ σ : Fin 3 ≃ Fin 3}
     (hρ : PantsIdentityGerm.{u} ρ) (hσ : PantsIdentityGerm.{u} σ) :
     PantsIdentityGerm.{u} (ρ.trans σ) := by
   obtain ⟨δ, hδ, P, hP⟩ := hρ

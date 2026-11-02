@@ -10,7 +10,7 @@ noncomputable section
 namespace DifferentialGeometry.RicciFlow.Perelman
 
 open Function Set
-open scoped ContDiff Manifold
+open scoped ContDiff _root_.Manifold
 
 open DifferentialGeometry.Analysis.Parabolic.TimeSobolev
 open DifferentialGeometry.Geometry

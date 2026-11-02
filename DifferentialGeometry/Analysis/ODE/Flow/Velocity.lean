@@ -15,7 +15,7 @@ variable {H : Type*} [TopologicalSpace H] {M : Type*} [TopologicalSpace M]
 
 private def unitTangent (t : ℝ) : TangentSpace 𝓘(ℝ, ℝ) t := (1 : ℝ)
 
-private theorem tangentTrivializationAt_apply [IsManifold I ∞ M] (x₀ x : M)
+theorem tangentTrivializationAt_apply [IsManifold I ∞ M] (x₀ x : M)
     (hx : x ∈ (extChartAt I x₀).source) (v : TangentSpace I x) :
     (trivializationAt E (TangentSpace I) x₀ ⟨x, v⟩).2 =
       tangentSpaceModelContinuousLinearEquiv (I := 𝓘(ℝ, E))

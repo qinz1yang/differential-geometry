@@ -1,4 +1,5 @@
 import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.HistoryParabolicBall
+import DifferentialGeometry.Geometry.Curvature.Bounds.RicciQuadraticForm
 
 set_option autoImplicit false
 noncomputable section
@@ -21,42 +22,8 @@ theorem abs_ricciTensor_le_finrank_mul_sqrt_normSq0S_mul_inner
     |ricciTensor g x w w| ≤
       (Module.finrank ℝ E : ℝ) *
         Real.sqrt (normSq0S g x 4 (metricRm04At g x)) * g.inner x w w := by
-  classical
-  obtain ⟨b, hb⟩ := exists_orthonormal_basis g x
-  have hinv := metricInverseInBasis_of_orthonormal g b hb
-  let A := ricciEndo g x w w
-  have htrace : ricciTensor g x w w = ∑ i, b.repr (A (b i)) i := by
-    rw [ricciTensor_apply, LinearMap.trace_eq_matrix_trace ℝ b]
-    simp only [Matrix.trace, Matrix.diag, LinearMap.toMatrix_apply]
-    rfl
-  rw [htrace]
-  calc
-    _ ≤ ∑ i, |b.repr (A (b i)) i| := Finset.abs_sum_le_sum_abs _ _
-    _ ≤ ∑ _i : Fin (Module.finrank ℝ (TangentSpace I x)),
-        Real.sqrt (normSq0S g x 4 (metricRm04At g x)) * g.inner x w w := by
-      apply Finset.sum_le_sum
-      intro i _
-      have hu : g.inner x (b i) (b i) = 1 := by simpa only [ite_true] using hb i i
-      have hrepr : b.repr (A (b i)) i = g.inner x (A (b i)) (b i) := by
-        rw [basis_repr_eq_sum_inv_inner g x b _ hinv]
-        simp [identityInvMetric, diagonalInvMetric]
-      have heval : b.repr (A (b i)) i =
-          metricRm04At g x (vec4 (b i) w w (b i)) := by
-        rw [hrepr]
-        change g.inner x (riemannOp (LeviCivita g) x (b i) w w) (b i) = _
-        rw [g.symm, ← eq_inner, metricRm04StandardAt_apply]
-      rw [heval]
-      have h := abs_apply_le_norm0S g x 4 (metricRm04At g x) (vec4 (b i) w w (b i))
-      have hprod : (∏ a : Fin 4,
-          Real.sqrt (g.inner x ((vec4 (b i) w w (b i)) a)
-            ((vec4 (b i) w w (b i)) a))) = g.inner x w w := by
-        simp [vec4, Fin.prod_univ_succ, hu, ← pow_two,
-          Real.sq_sqrt (metric_inner_self_nonneg g x w)]
-      simpa only [hprod] using h
-    _ = _ := by
-      simp only [Finset.sum_const, Finset.card_univ, Fintype.card_fin, nsmul_eq_mul]
-      rw [show Module.finrank ℝ (TangentSpace I x) = Module.finrank ℝ E from rfl]
-      ring
+  simpa only using
+    abs_ricciTensor_self_le_finrank_mul_sqrt_normSq (I := I) (M := M) (g := g) (x := x) w
 
 theorem sqrt_le_inv_sq_of_scale_bound {r X : ℝ}
     (hr : 0 < r) (hX : 0 ≤ X) (h : r ^ 4 * X ≤ 1) :
@@ -128,7 +95,7 @@ private theorem exists_past_seed_core_traces_of_metric_distortion
     dsimp only [g]
     rw [← hclock]
     exact hmetric j a ⟨ha0a, hat⟩ (H.activeStage_mem a)
-  letI : SigmaCompactSpace U := isSigmaCompact_iff_sigmaCompactSpace.mp
+  let : SigmaCompactSpace U := isSigmaCompact_iff_sigmaCompactSpace.mp
     (Geometry.isSigmaCompact_of_isOpen ThreeModel U.isOpen)
   have hRic (s : ℝ) (hs : s ∈ Icc (a0 : ℝ) (t : ℝ)) (x : U)
       (z : TangentSpace ThreeModel x) :
@@ -137,7 +104,8 @@ private theorem exists_past_seed_core_traces_of_metric_distortion
     have hnorm := sqrt_le_inv_sq_of_scale_bound hr
       (normSq0S_nonneg (S.base.metric s) x 4 (metricRm04At (S.base.metric s) x))
       (hRm s hs x)
-    have hraw := abs_ricciTensor_le_finrank_mul_sqrt_normSq0S_mul_inner (S.base.metric s) x z
+    have hraw := abs_ricciTensor_self_le_finrank_mul_sqrt_normSq
+      (g := S.base.metric s) (x := x) z
     have hdim : Module.finrank ℝ ThreeSpace = 3 := by simp [ThreeSpace]
     rw [hdim, Nat.cast_ofNat] at hraw
     calc
@@ -249,7 +217,8 @@ private theorem ricci_le_on_past_seed_core_of_metric_distortion
     rw [← hclock]
     exact hb
   have hnorm := sqrt_le_inv_sq_of_scale_bound hr (normSq0S_nonneg g y 4 _) hRmY
-  have hraw := abs_ricciTensor_le_finrank_mul_sqrt_normSq0S_mul_inner g y w
+  have hraw := abs_ricciTensor_self_le_finrank_mul_sqrt_normSq
+    (g := g) (x := y) w
   have hdim : Module.finrank ℝ ThreeSpace = 3 := by simp [ThreeSpace]
   rw [hdim, Nat.cast_ofNat] at hraw
   apply (le_abs_self _).trans (hraw.trans ?_)

@@ -1,4 +1,5 @@
 import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryCutoffTwo
+import DifferentialGeometry.Geometry.Metric.LipschitzScale
 
 set_option autoImplicit false
 
@@ -172,11 +173,32 @@ theorem slim_marker_scale (hΛ : 0 ≤ Λ) (hΔ1 : 1 ≤ Δ) (hΛΔ : 1000000 * 
     (hpos : 0 < S.slimMarker j
       ((actualSlots S).stageProj 2 (S.boundaryOriginalMap q.val))) :
     3 * S.rho j.1 / 4 ≤ S.rho q.val ∧ S.rho q.val ≤ 5 * S.rho j.1 / 4 := by
+  have hV0 : 0 ≤ V := hV
+  have hβ1' : 0 < β 1 := hβ1
+  have hb' : 0 < b := hb
   rw [slimMarker_stageProj S 2 j, (S.slimBlock_boundaryOriginalMap j q.val).2] at hpos
   have hrj := S.rho_pos j.1
   have hc : 0 < S.slimCutoffW j q.val := pos_of_mul_pos_right hpos hrj.le
-  obtain ⟨h1, h2, -⟩ := S.slim_scale_comparable hΛ hΔ1 hΛΔ hV hβ1 hb j q.val hc
-  simpa only [div_mul_eq_mul_div] using (And.intro h1 h2)
+  rw [S.slimCutoffW_val] at hc
+  let _ := inducedMetricSpace S.completion.metric
+  let _ := S.completion.complete
+  have hd0 := S.slim_dist_le_of_cutoff_ne_zero j hc.ne'
+  have hΔ0 : 0 ≤ Δ := zero_le_one.trans hΔ1
+  have hD : 910000 * Δ * S.rho j.1 ≤ 1000000 * Δ * S.rho j.1 :=
+    mul_le_mul_of_nonneg_right (mul_le_mul_of_nonneg_right (by norm_num) hΔ0) hrj.le
+  have hd : dist q j.1 ≤ 1000000 * Δ * S.rho j.1 := hd0.trans hD
+  have hD0 : 0 ≤ 1000000 * Δ := mul_nonneg (by norm_num) hΔ0
+  have hΛD : ((Real.toNNReal Λ : NNReal) : ℝ) * (1000000 * Δ) ≤ 1 / 4 := by
+    rw [Real.coe_toNNReal _ hΛ]
+    nlinarith only [hΛΔ]
+  let r : W.pieceInterior ⊤ → ℝ := fun x => S.rho x.val
+  have hr : ∀ x, 0 < r x := fun x => S.rho_pos x.val
+  have hlip : LipschitzWith (Real.toNNReal Λ) r := S.family.lipschitz_scale
+  have h := DifferentialGeometry.Geometry.Metric.ratio_bounds_of_lipschitz_of_dist_le
+    hr hlip hD0 hΛD (c := j.1) (x := q) hd
+  constructor
+  · simpa only [r, div_mul_eq_mul_div] using h.1
+  · simpa only [r, div_mul_eq_mul_div] using h.2
 
 theorem lipschitzWith_slimMarker (j : S.SlimIdx) :
     LipschitzWith 1 (S.slimMarker j) :=

@@ -4,6 +4,7 @@ import DifferentialGeometry.Geometry.Fibration.StageChainChartEdge
 import DifferentialGeometry.Geometry.Fibration.StageChainEdpBlocks
 import DifferentialGeometry.Geometry.Fibration.StageChainReplacement
 import DifferentialGeometry.Geometry.Fibration.StageChainSubmersionInputs
+import DifferentialGeometry.Analysis.LinearAlgebra.Rank
 
 set_option autoImplicit false
 
@@ -56,8 +57,8 @@ theorem surjective_of_pp_tangent {V H E : Type*} [AddCommGroup V] [Module ℝ V]
     have hn : ‖w₁ - w₂‖ = 0 := le_antisymm (by nlinarith [norm_nonneg (w₁ - w₂)]) (norm_nonneg _)
     rw [norm_eq_zero, sub_eq_zero] at hn
     exact hn
-  have hs := surjective_of_rank_le B (Q : H →ₗ[ℝ] H) Tm hQT (κ : H →ₗ[ℝ] E) hinj
-    (hTdim.trans hLdim) (hLdim ▸ hrank)
+  have hs := DifferentialGeometry.Analysis.surjective_of_rank_le B (Q : H →ₗ[ℝ] H) Tm hQT
+    (κ : H →ₗ[ℝ] E) hinj (hTdim.trans hLdim) (hLdim ▸ hrank)
   exact hs
 
 theorem stage_rank_small {Ξ Ω Cu e : ℝ} (hΩ : 1 ≤ Ω) (hΞ0 : 0 ≤ Ξ)
@@ -100,7 +101,8 @@ theorem surjective_of_unit_pp_tangent {V H E : Type*} [AddCommGroup V] [Module �
     have hn : ‖w₁ - w₂‖ = 0 := le_antisymm (by nlinarith [norm_nonneg (w₁ - w₂)]) (norm_nonneg _)
     rw [norm_eq_zero, sub_eq_zero] at hn
     exact hn
-  exact surjective_of_rank_le B (Q : H →ₗ[ℝ] H) Tm hQT (κ : H →ₗ[ℝ] E) hinj hTdim hrank
+  exact DifferentialGeometry.Analysis.surjective_of_rank_le B (Q : H →ₗ[ℝ] H) Tm hQT
+    (κ : H →ₗ[ℝ] E) hinj hTdim hrank
 
 theorem stage_rank_small_delta {Ξ Ω Cu e δ : ℝ} (hΩ : 1 ≤ Ω) (hΞ0 : 0 ≤ Ξ)
     (hΞ : Ξ < 1 / (1000 * (Ω + 1))) (hCu : Cu ≤ 3 * Ω) (he : e ≤ 1)

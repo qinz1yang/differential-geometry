@@ -76,12 +76,8 @@ theorem boundaryFaceSet_eq :
   · intro hp
     exact ⟨p, hp, rfl⟩
 
-theorem isOpen_boundaryFaceSet : IsOpen (boundaryFaceSet P m) := by
-  have _ : LocallyConnectedSpace (BoundaryManifold (𝓡∂ 3) P.Piece) :=
-    ChartedSpace.locallyConnectedSpace (EuclideanSpace ℝ (Fin 2)) _
-  obtain ⟨y, hy⟩ := boundaryFaceSet_eq P m
-  rw [hy]
-  exact isOpen_connectedComponent
+theorem isOpen_boundaryFaceSet : IsOpen (boundaryFaceSet P m) :=
+  DifferentialGeometry.Topology.Manifold.isOpen_boundaryFaceSet P m
 
 theorem isClosed_boundaryFaceSet : IsClosed (boundaryFaceSet P m) := by
   obtain ⟨y, hy⟩ := boundaryFaceSet_eq P m

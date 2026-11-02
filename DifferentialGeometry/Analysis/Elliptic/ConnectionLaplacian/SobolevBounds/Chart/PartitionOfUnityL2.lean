@@ -154,7 +154,7 @@ lemma chartSobolevRawNormPouBridgeConstant_nonneg
     exact add_nonneg
       (chartDensitySupPou_nonneg (I := I) (M := M) g α) zero_le_one
 
-lemma sq_sum_le_card_mul_sum_sq
+protected lemma sq_sum_le_card_mul_sum_sq
     {ι : Type*} (s : Finset ι) (f : ι → ℝ) :
     (∑ i ∈ s, f i) ^ 2 ≤ (s.card : ℝ) * ∑ i ∈ s, (f i) ^ 2 := by
   classical
@@ -228,7 +228,7 @@ private lemma normSq_le_card_mul_sum_pou_sq_mul_normSq
       rw [← Finset.sum_mul, h_sum, one_mul]
     rw [heq]
   have hCS :=
-    sq_sum_le_card_mul_sum_sq sset (fun α => (chartAtlasPOU I M α : M → ℝ) x * v)
+    Elliptic.sq_sum_le_card_mul_sum_sq sset (fun α => (chartAtlasPOU I M α : M → ℝ) x * v)
   have h_factor_eq : ∑ α ∈ sset, ((chartAtlasPOU I M α : M → ℝ) x * v) ^ 2 =
       ∑ α ∈ sset, ((chartAtlasPOU I M α : M → ℝ) x) ^ 2 * v ^ 2 :=
     Finset.sum_congr rfl (fun α _ => mul_pow _ _ 2)

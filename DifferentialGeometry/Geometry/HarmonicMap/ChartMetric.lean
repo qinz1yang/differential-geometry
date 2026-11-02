@@ -109,7 +109,7 @@ theorem fderiv_pullbackMetricCoefficients_inverse_chart_single
       partialDeriv k (chartGramOnE g p i j) ((toEuclidean (E := E)).symm y) := by
   let ψ : Eucl → M := fun z => (extChartAt I p).symm ((toEuclidean (E := E)).symm z)
   have hB := contDiffOn_pullback_metric_coefficients g (chartTargetEuclid_isOpen p)
-    (contMDiffOn_chart_symm p)
+    (Analysis.Laplacian.MetricExtension.contMDiffOn_chart_symm p)
   have hBd : DifferentiableAt ℝ (pullbackMetricCoefficients g ψ) y :=
     (hB.contDiffAt ((chartTargetEuclid_isOpen p).mem_nhds hy)).differentiableAt (by simp)
   have heq : (fun z => pullbackMetricCoefficients g ψ z

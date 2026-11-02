@@ -20,7 +20,7 @@ theorem carrierHomeo_trans {A B C : OrientedThreeStage.{u}} (h1 : A = B) (h2 : B
 
 namespace HistEmb
 
-def trans {H K L : ObservedHistory.{u}} (E1 : HistEmb H K) (E2 : HistEmb K L) :
+protected def trans {H K L : ObservedHistory.{u}} (E1 : HistEmb H K) (E2 : HistEmb K L) :
     HistEmb H L where
   le := E1.le.trans E2.le
   stage_eq j := (E1.stage_eq j).trans (E2.stage_eq (embIdx E1.le j))

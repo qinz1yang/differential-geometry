@@ -4,20 +4,9 @@ Released under Apache 2.0 license as described in the file LICENSE.
 Authors: DifferentialGeometry contributors
 -/
 import DifferentialGeometry.Topology.PiecewiseLinear.HandleDecompositionOfEdgeCollars
+import DifferentialGeometry.Topology.Connected.Separation
 
 open Set Topology
-
-namespace DifferentialGeometry.Topology
-
-theorem Separates.image_homeomorph {X Y : Type*} [TopologicalSpace X] [TopologicalSpace Y]
-    (e : X ≃ₜ Y) {C H K : Set X} (hs : Separates C H K) :
-    Separates (e '' C) (e '' H) (e '' K) := by
-  obtain ⟨U, V, hU, hV, hdis, hcov, hHU, hKV⟩ := hs
-  refine ⟨e '' U, e '' V, e.isOpenMap U hU, e.isOpenMap V hV,
-    (disjoint_image_iff e.injective).mpr hdis, ?_, image_mono hHU, image_mono hKV⟩
-  rw [← image_union, hcov, e.image_compl]
-
-end DifferentialGeometry.Topology
 
 namespace DifferentialGeometry.Topology.PiecewiseLinear
 
@@ -34,41 +23,7 @@ theorem separates_image_interior_of_isEmbedding {N M M' Y : Set E} {f : E → E}
       (((↑) : interior M → E) ⁻¹' {b})) :
     Separates (((↑) : interior M' → E) ⁻¹' (f '' Y)) (((↑) : interior M' → E) ⁻¹' {f a})
       (((↑) : interior M' → E) ⁻¹' {f b}) := by
-  have hcont : ContinuousOn f N := continuousOn_iff_continuous_domRestrict.mpr hf.continuous
-  have hinj : InjOn f N := by
-    intro x hx y hy hxy
-    have hxy' : N.domRestrict f ⟨x, hx⟩ = N.domRestrict f ⟨y, hy⟩ := hxy
-    exact congrArg Subtype.val (hf.injective hxy')
-  have hsub : interior M ⊆ N := interior_subset.trans hMN
-  have hIeq : interior M' = f '' interior M := by
-    rw [← hM']
-    exact interior_image_eq_image_interior_of_isCompact hM (hcont.mono hMN) (hinj.mono hMN)
-  have hg : IsEmbedding (fun x : interior M => f x) := hf.comp (IsEmbedding.inclusion hsub)
-  have hrange : range (fun x : interior M => f x) = interior M' := by
-    rw [hIeq, image_eq_range]
-  let e : interior M ≃ₜ interior M' := hg.toHomeomorph.trans (Homeomorph.setCongr hrange)
-  have he : ∀ x, (e x : E) = f x := by
-    intro x
-    change ((hg.toHomeomorph x : range fun x : interior M => f x) : E) = f x
-    exact hg.toHomeomorph_apply_coe x
-  have hpre : ∀ Z ⊆ N, e '' (((↑) : interior M → E) ⁻¹' Z) =
-      ((↑) : interior M' → E) ⁻¹' (f '' Z) := by
-    intro Z hZN
-    ext y
-    constructor
-    · rintro ⟨x, hx, rfl⟩
-      exact ⟨x, hx, (he x).symm⟩
-    · rintro ⟨w, hw, hwy⟩
-      refine ⟨e.symm y, ?_, e.apply_symm_apply y⟩
-      have hfx : f (e.symm y : E) = f w := by rw [hwy, ← he, e.apply_symm_apply]
-      have hxw : (e.symm y : E) = w := hinj (hsub (e.symm y).2) (hZN hw) hfx
-      change ((e.symm y : interior M) : E) ∈ Z
-      rw [hxw]
-      exact hw
-  have hsep' := hsep.image_homeomorph e
-  rw [hpre Y hYN, hpre {a} (singleton_subset_iff.mpr ha), hpre {b} (singleton_subset_iff.mpr hb),
-    image_singleton, image_singleton] at hsep'
-  exact hsep'
+  exact Separates.image_interior_of_isEmbedding hf hMN hM hM' hYN ha hb hsep
 
 end Transport
 

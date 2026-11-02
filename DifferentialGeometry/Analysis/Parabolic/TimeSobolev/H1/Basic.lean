@@ -83,7 +83,7 @@ def mk (u₀ : X) (v : timeL2 X T) : timeH1 X T :=
 def initial (u : timeH1 X T) : X :=
   (WithLp.ofLp u).1
 
-def deriv (u : timeH1 X T) : timeL2 X T :=
+protected def deriv (u : timeH1 X T) : timeL2 X T :=
   (WithLp.ofLp u).2
 
 omit [CompleteSpace X] [NormedSpace ℝ X] in
@@ -110,7 +110,7 @@ theorem initial_add (u w : timeH1 X T) : (u + w).initial = u.initial + w.initial
 
 omit [CompleteSpace X] [NormedSpace ℝ X] in
 @[simp]
-theorem deriv_add (u w : timeH1 X T) : (u + w).deriv = u.deriv + w.deriv := rfl
+protected theorem deriv_add (u w : timeH1 X T) : (u + w).deriv = u.deriv + w.deriv := rfl
 
 omit [CompleteSpace X] in
 @[simp]
@@ -118,7 +118,7 @@ theorem initial_smul (c : ℝ) (u : timeH1 X T) : (c • u).initial = c • u.in
 
 omit [CompleteSpace X] in
 @[simp]
-theorem deriv_smul (c : ℝ) (u : timeH1 X T) : (c • u).deriv = c • u.deriv := rfl
+protected theorem deriv_smul (c : ℝ) (u : timeH1 X T) : (c • u).deriv = c • u.deriv := rfl
 
 omit [CompleteSpace X] [NormedSpace ℝ X] in
 @[simp]
@@ -126,7 +126,7 @@ theorem initial_zero : (0 : timeH1 X T).initial = 0 := rfl
 
 omit [CompleteSpace X] [NormedSpace ℝ X] in
 @[simp]
-theorem deriv_zero : (0 : timeH1 X T).deriv = 0 := rfl
+protected theorem deriv_zero : (0 : timeH1 X T).deriv = 0 := rfl
 
 omit [CompleteSpace X] [NormedSpace ℝ X] in
 theorem norm_sq_eq (u : timeH1 X T) :
@@ -480,7 +480,7 @@ theorem toFun_add (u w : timeH1 X T) {t : ℝ} (ht : t ∈ Icc (0 : ℝ) T) :
       refine intervalIntegral.integral_congr_ae ?_
       have hae : ⇑((u + w).deriv) =ᵐ[volume.restrict (Icc (0 : ℝ) T)]
           (fun s => u.deriv s + w.deriv s) := by
-        have hd : ((u + w).deriv : timeL2 X T) = u.deriv + w.deriv := deriv_add u w
+        have hd : ((u + w).deriv : timeL2 X T) = u.deriv + w.deriv := timeH1.deriv_add u w
         have := Lp.coeFn_add (u.deriv) (w.deriv)
         rw [hd]
         filter_upwards [this] with s hs using hs
@@ -506,7 +506,7 @@ theorem toFun_smul (c : ℝ) (u : timeH1 X T) {t : ℝ} (ht : t ∈ Icc (0 : ℝ
       refine intervalIntegral.integral_congr_ae ?_
       have hae : ⇑((c • u).deriv) =ᵐ[volume.restrict (Icc (0 : ℝ) T)]
           (fun s => c • u.deriv s) := by
-        have hd : ((c • u).deriv : timeL2 X T) = c • u.deriv := deriv_smul c u
+        have hd : ((c • u).deriv : timeL2 X T) = c • u.deriv := timeH1.deriv_smul c u
         have := Lp.coeFn_smul c (u.deriv)
         rw [hd]
         filter_upwards [this] with s hs using hs

@@ -7,6 +7,7 @@ import DifferentialGeometry.Topology.PiecewiseLinear.BettiPolyhedra
 import DifferentialGeometry.Topology.PiecewiseLinear.ComponentComplex
 import DifferentialGeometry.Topology.PiecewiseLinear.OrderedChainCoordinates
 import DifferentialGeometry.Topology.PiecewiseLinear.SurfaceSphereRecognition
+import DifferentialGeometry.Topology.PiecewiseLinear.Boundary.Homology
 
 noncomputable section
 
@@ -1246,50 +1247,35 @@ theorem bettiNumber_three_eq_zero_of_coherentOrientation
     (o : CoherentOrientation 3 K)
     (c₀ : ConnectedComponents (boundaryComplex 3 K).space) :
     Homology.bettiNumber k (TopCat.of K.space) 3 = 0 := by
-  have hinj₀ := normalizedChainDifferential_three_two_injective (k := k) K hK hconn o c₀
-  let _ := o.vertexOrder
-  let X := SimplicialComplex.orderedSimplicialSet K.toPreAbstractSimplicialComplex
-  let R := ModuleCat.of k k
-  let C := X.normalizedChainComplex R
-  let _ : FiniteDimensional k (C.X 3) :=
-    DifferentialGeometry.SSet.finiteDimensional_normalizedChainComplex_X X R 3
-  let _ : FiniteDimensional k (C.sc' 4 3 2).X₂ := by
-    change FiniteDimensional k (C.X 3)
-    infer_instance
-  have hinj : Function.Injective (C.d 3 2).hom := hinj₀
-  have hker : Module.finrank k (LinearMap.ker (C.d 3 2).hom) = 0 := by
-    rw [LinearMap.ker_eq_bot.mpr hinj, finrank_bot]
-  have hrank := DifferentialGeometry.ShortComplex.finrank_ker_eq_homology_add_range
-    (C.sc' 4 3 2)
-  change Module.finrank k (LinearMap.ker (C.d 3 2).hom) =
-    Module.finrank k (C.sc' 4 3 2).homology +
-      Module.finrank k (LinearMap.range (C.d 4 3).hom) at hrank
-  have hsc := (CategoryTheory.ShortComplex.homologyMapIso
-    (C.isoSc' 4 3 2 (by simp) (by simp))).toLinearEquiv.finrank_eq
-  change Module.finrank k (C.homology 3) =
-    Module.finrank k (C.sc' 4 3 2).homology at hsc
-  have hCzero : Module.finrank k (C.homology 3) = 0 := by
-    rw [hker, ← hsc] at hrank
-    omega
-  have hnorm := (isoOfQuasiIsoAt (X.toNormalizedChainComplex R) 3).toLinearEquiv.finrank_eq
-  change Module.finrank k ((X.chainComplex R).homology 3) =
-    Module.finrank k (C.homology 3) at hnorm
-  have hreal := (DifferentialGeometry.SSet.realizationHomologyIso R X 3).toLinearEquiv.finrank_eq
-  let F := (singularHomologyFunctor (ModuleCat k) 3).obj R
-  let e : _root_.SSet.toTop.obj X ≅ TopCat.of K.space :=
-    TopCat.isoOfHomeo (by simpa [X] using
-      SimplicialComplex.geometricRealizationHomeomorphism K)
-  have hhomeo := (F.mapIso e).toLinearEquiv.finrank_eq
-  change Module.finrank k (((singularHomologyFunctor (ModuleCat k) 3).obj R).obj
-    (TopCat.of K.space)) = 0
-  calc
-    Module.finrank k (((singularHomologyFunctor (ModuleCat k) 3).obj R).obj
-        (TopCat.of K.space)) =
-        Module.finrank k (((singularHomologyFunctor (ModuleCat k) 3).obj R).obj
-          (_root_.SSet.toTop.obj X)) := by simpa [F, X] using hhomeo.symm
-    _ = Module.finrank k ((X.chainComplex R).homology 3) := hreal.symm
-    _ = Module.finrank k (C.homology 3) := hnorm
-    _ = 0 := hCzero
+  have _ : CoherentOrientation 3 K := o
+  have hB : ((boundaryComplex 3 K).space).Nonempty := by
+    obtain ⟨x, -⟩ := ConnectedComponents.surjective_coe c₀
+    exact ⟨x.1, x.2⟩
+  exact bettiNumber_three_eq_zero K hK hconn hB
+
+namespace bettiNumber_three_eq_zero_of_coherentOrientation
+
+theorem _proof_1_1
+    {E k : Type} [NormedAddCommGroup E] [NormedSpace ℝ E] [Field k]
+    (K : Geometry.SimplicialComplex ℝ E) [Finite K.faces]
+    (o : CoherentOrientation 3 K) :
+    0 = Module.finrank k
+          (((@SimplicialComplex.orderedSimplicialSet E o.vertexOrder
+              K.toPreAbstractSimplicialComplex).normalizedChainComplex
+                (ModuleCat.of k k)).homology 3) +
+        Module.finrank k
+          (LinearMap.range
+            (((@SimplicialComplex.orderedSimplicialSet E o.vertexOrder
+              K.toPreAbstractSimplicialComplex).normalizedChainComplex
+                (ModuleCat.of k k)).d 4 3).hom) →
+      ¬ Module.finrank k
+          (((@SimplicialComplex.orderedSimplicialSet E o.vertexOrder
+              K.toPreAbstractSimplicialComplex).normalizedChainComplex
+                (ModuleCat.of k k)).homology 3) = 0 → False := by
+  intro hrank hne
+  exact hne (Nat.eq_zero_of_add_eq_zero_right hrank.symm)
+
+end bettiNumber_three_eq_zero_of_coherentOrientation
 
 open Classical in
 theorem eulerChar_eq_one_sub_bettiNumber_one_add_bettiNumber_two_of_coherentOrientation

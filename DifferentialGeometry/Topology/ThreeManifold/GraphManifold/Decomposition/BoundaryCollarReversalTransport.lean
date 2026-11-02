@@ -1,5 +1,6 @@
 import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition.CarrierSum
 import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.CarrierSurgerySeamOrientation
+import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.Topology.Manifold.BoundaryOrientationNaturality
 
 set_option autoImplicit false
 
@@ -41,52 +42,11 @@ private theorem reversalPullback_trans {C D : CompactCarrier.{u}}
         (C.orientation.orientation (r p)) =
       Orientation.map (Fin 3) (carrierSurgeryPatchTangentEquiv (r.trans τ)
         ((reversalTrans_source r τ hr ht).symm ▸ hp)).symm
-        (D.orientation.orientation ((r.trans τ) p)) := by
-  have hs := reversalTrans_source r τ hr ht
-  obtain ⟨O, hO⟩ := exists_surgeryHalfCollarOrientation r hr
-  obtain ⟨O', hO'⟩ := exists_surgeryHalfCollarOrientation (r.trans τ) hs
-  obtain ⟨A, hA, hAo⟩ := hpos
-  let L : TangentSpace halfCollarModel p0.val ≃ₗ[ℝ] TangentSpace C.model (r p0.val) :=
-    carrierSurgeryPatchTangentEquiv r
-      (hr.symm ▸ (show p0.val ∈ halfCollarSource from p0.property))
-  let R : TangentSpace halfCollarModel p0.val ≃ₗ[ℝ]
-      TangentSpace D.model ((r.trans τ) p0.val) :=
-    carrierSurgeryPatchTangentEquiv (r.trans τ)
-      (hs.symm ▸ (show p0.val ∈ halfCollarSource from p0.property))
-  have hder : R = L.trans A := by
-    apply LinearEquiv.ext
-    intro v
-    change mfderiv halfCollarModel D.model (τ ∘ r) p0.val v = A (L v)
-    have hp : p0.val ∈ r.source := hr.symm ▸
-      (show p0.val ∈ halfCollarSource from p0.property)
-    have hd := mfderiv_comp_apply p0.val
-      (τ.mdifferentiableAt (by simp) (ht (r.map_source' hp)))
-      (r.mdifferentiableAt (by simp) hp) v
-    exact hd.trans (hA (L v)).symm
-  have hpoint : O.orientation p0 = O'.orientation p0 := by
-    apply (Orientation.map (Fin 3) R).injective
-    have hL0 := hO p0
-    have hR0 := hO' p0
-    change Orientation.map (Fin 3) L (O.orientation p0) = _ at hL0
-    change Orientation.map (Fin 3) R (O'.orientation p0) = _ at hR0
-    have hmap := DifferentialGeometry.orientation_map_trans L A (O.orientation p0)
-    have he : Orientation.map (Fin 3) R (O.orientation p0) =
-        Orientation.map (Fin 3) A (Orientation.map (Fin 3) L (O.orientation p0)) := by
-      exact (congrArg (fun B : TangentSpace halfCollarModel p0.val ≃ₗ[ℝ]
-        TangentSpace D.model (τ (r p0.val)) =>
-          Orientation.map (Fin 3) B (O.orientation p0)) hder).trans hmap
-    exact he.trans ((congrArg (Orientation.map (Fin 3) A) hL0).trans (hAo.trans hR0.symm))
-  have hsame : O = O' := O.eq_of_eq_at O' p0 hpoint
-  intro p hp
-  let q : surgeryHalfDomain := ⟨p, hp⟩
-  have hL := hO q
-  have hR := hO' q
-  rw [← hL, ← hR, hsame]
-  exact (Orientation.map (Fin 3)
-    (carrierSurgeryPatchTangentEquiv r (hr.symm ▸ hp))).symm_apply_apply
-    (O'.orientation q) |>.trans
-      ((Orientation.map (Fin 3) (carrierSurgeryPatchTangentEquiv (r.trans τ)
-        (hs.symm ▸ hp))).symm_apply_apply (O'.orientation q)).symm
+        (D.orientation.orientation ((r.trans τ) p)) :=
+  DifferentialGeometry.Topology.Manifold.boundary_orientation_eq_of_orientation_preserving_comp
+    r (r.trans τ) hr (reversalTrans_source r τ hr ht) τ p0
+    (τ.mdifferentiableAt (by simp) (ht (r.map_source' (hr.symm ▸ p0.property))))
+    (fun _ _ => rfl) hpos
 
 private def reversalMatched {C : CompactCarrier.{u}}
     (r : PartialDiffeomorph halfCollarModel C.model

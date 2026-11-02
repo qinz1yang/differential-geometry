@@ -2,9 +2,9 @@ import DifferentialGeometry.Analysis.Sobolev.TensorHilbert.GridWindow.TermJets
 import DifferentialGeometry.Geometry.Flow.RicciFlow.ShortTime.LowRegularity.Action.Remainder
 import DifferentialGeometry.Geometry.Flow.RicciFlow.ShortTime.LowRegularity.Uniform.Coefficients.TopOrderH3Bounds
 import DifferentialGeometry.Geometry.Connection.RicciConnectionTopOrderBounds
+import DifferentialGeometry.Geometry.Comparison.MetricPerturbationBounds
 
 noncomputable section
-set_option backward.isDefEq.respectTransparency false
 
 set_option autoImplicit false
 
@@ -194,6 +194,17 @@ private lemma clSplit (g₀ : SmoothRiemannianMetric I M) :
               (metricComparisonEndomorphismField (I := I) (M := M) g₀ g₁)) Z) :=
   ⟨_, fun _ => rfl⟩
 
+omit [NeZero (Module.finrank ℝ E)] [I.Boundaryless] [BoundarylessManifold I M]
+    [SigmaCompactSpace M] in
+private lemma connectionDifferenceLowOrderOperator_eq_comparison
+    (g₀ g₁ : SmoothRiemannianMetric I M) :
+    connectionDifferenceLowOrderOperator (I := I) (M := M) g₀ g₁ =
+      DifferentialGeometry.Geometry.Comparison.connectionDifferenceLowOrderOperator
+        (I := I) (M := M) g₀ g₁ := by
+  rw [DifferentialGeometry.Geometry.Comparison.connectionDifferenceLowOrderOperator]
+  rw [connectionDifferenceLowOrderOperator_eq_permCoeff_comp_slotInsertEndoCc]
+  rfl
+
 private theorem clAntidiagonalTupleGridWindow (g₀ : SmoothRiemannianMetric I M) {δ₀ : ℝ} (hδ₀ : δ₀ < 1) :
     ∃ C : ℕ → ℝ, (∀ i, 0 ≤ C i) ∧
       ∀ (g₁ : SmoothRiemannianMetric I M) (P : SmoothCcTensor g₀ 0 2)
@@ -207,76 +218,13 @@ private theorem clAntidiagonalTupleGridWindow (g₀ : SmoothRiemannianMetric I M
               (connectionDifferenceLowOrderOperator (I := I) (M := M) g₀ g₁)).toSection x) ≤
           C i * Combinatorics.antidiagonalTupleGridWindow
             (covariantJetFiberNormSqGrid (I := I) (M := M) g₀ P x) (i + 1) := by
-  classical
-  obtain ⟨Z, hZ⟩ := clSplit (I := I) (M := M) g₀
-  obtain ⟨Ce, hCe_nn, hCe⟩ := endoAntidiagonalTupleGridWindow (I := I) (M := M) g₀ hδ₀ 2
-  choose SZ hSZ_nn hSZ using
-    (fun i : ℕ => exists_bound_riemannianFiberNormSq_smoothCcTensor (I := I) (M := M) g₀ 3 (3 + i)
-      (iteratedCovGrad (I := I) g₀ 3 3 i Z))
-  choose SL hSL_nn hSL using
-    (fun i : ℕ => exists_bound_riemannianFiberNormSq_smoothCcTensor (I := I) (M := M) g₀ 3 (3 + i)
-      (iteratedCovGrad (I := I) g₀ 3 3 i (permCoeff (I := I) (M := M) g₀ connectionDifferenceLowOrderPermutation)))
-  set Kin : ℕ → ℝ := operatorFieldCompositionGridConstant (E := E) 0 0 Ce SZ with hKin_def
-  have hKin_nn : ∀ i, 0 ≤ Kin i := fun i =>
-    operatorFieldCompositionGridConstant_nonneg (E := E) (u := 0) (v := 0) hCe_nn hSZ_nn i
-  refine ⟨operatorFieldCompositionGridConstant (E := E) 0 0 SL Kin,
-    fun i => operatorFieldCompositionGridConstant_nonneg (E := E) (u := 0) (v := 0) hSL_nn hKin_nn i, ?_⟩
+  obtain ⟨C, hC_nn, hC⟩ :=
+    DifferentialGeometry.Geometry.Comparison.connectionDifferenceLowOrderOperator_covariantJet_bound
+      (I := I) (M := M) g₀ hδ₀
+  refine ⟨C, hC_nn, ?_⟩
   intro g₁ P htie δ hδ_le hδ0 hδ i x
-  have hconst : ∀ (c : ℕ) (S : ℕ → ℝ), (∀ j, 0 ≤ S j) →
-      ∀ (X : SmoothCcTensor g₀ 3 c), (∀ (j : ℕ) (y : M),
-        riemannianFiberNormSq (I := I) (M := M) g₀ 3 (c + j) y
-          ((iteratedCovGrad (I := I) g₀ 3 c j X).toSection y) ≤ S j) →
-      ∀ (j : ℕ) (y : M),
-        riemannianFiberNormSq (I := I) (M := M) g₀ 3 (c + j) y
-            ((iteratedCovGrad (I := I) g₀ 3 c j X).toSection y) ≤
-          S j * Combinatorics.antidiagonalTupleGridWindow
-            (covariantJetFiberNormSqGrid (I := I) (M := M) g₀ P y) (j + 0 + 1) := by
-    intro c S hS X hX j y
-    have hy : (1 : ℝ) ≤ Combinatorics.antidiagonalTupleGridWindow
-        (covariantJetFiberNormSqGrid (I := I) (M := M) g₀ P y) (j + 0 + 1) :=
-      Combinatorics.one_le_antidiagonalTupleGridWindow _
-        (covariantJetFiberNormSqGrid_nonneg (I := I) (M := M) g₀ P y) (by omega)
-    exact le_trans (hX j y) (le_mul_of_one_le_right (hS j) hy)
-  have hEw : ∀ (j : ℕ) (y : M),
-      riemannianFiberNormSq (I := I) (M := M) g₀ 3 (3 + j) y
-          ((iteratedCovGrad (I := I) g₀ 3 3 j
-            (slotInsertEndoCc (I := I) (M := M) g₀ 2
-              (metricComparisonEndomorphismField (I := I) (M := M) g₀ g₁))).toSection y) ≤
-        Ce j * Combinatorics.antidiagonalTupleGridWindow
-          (covariantJetFiberNormSqGrid (I := I) (M := M) g₀ P y) (j + 0 + 1) := by
-    intro j y
-    have h := hCe g₁ P htie hδ_le hδ0 hδ j y
-    have hidx : j + 0 + 1 = j + 1 := by omega
-    rw [hidx]
-    exact h
-  have hinner := operatorFieldComposition_antidiagonalTupleGridWindow_bound (I := I) (M := M) g₀ (p := 3) (a := 3) (b := 3) 0 0
-    (slotInsertEndoCc (I := I) (M := M) g₀ 2
-      (metricComparisonEndomorphismField (I := I) (M := M) g₀ g₁)) Z P hCe_nn hSZ_nn hEw
-    (hconst 3 SZ hSZ_nn Z (fun j y => hSZ j y))
-  have hinner' : ∀ (l : ℕ) (y : M),
-      riemannianFiberNormSq (I := I) (M := M) g₀ 3 (3 + l) y
-          ((iteratedCovGrad (I := I) g₀ 3 3 l
-            (ccOperatorFieldComp (I := I) (M := M) g₀ 3 3 3
-              (slotInsertEndoCc (I := I) (M := M) g₀ 2
-                (metricComparisonEndomorphismField (I := I) (M := M) g₀ g₁)) Z)).toSection y) ≤
-        Kin l * Combinatorics.antidiagonalTupleGridWindow
-          (covariantJetFiberNormSqGrid (I := I) (M := M) g₀ P y) (l + 0 + 1) := by
-    intro l y
-    have h := hinner l y
-    have hidx : l + 0 + 0 + 1 = l + 0 + 1 := by omega
-    rw [hidx] at h
-    exact h
-  have houter := operatorFieldComposition_antidiagonalTupleGridWindow_bound (I := I) (M := M) g₀ (p := 3) (a := 3) (b := 3) 0 0
-    (permCoeff (I := I) (M := M) g₀ connectionDifferenceLowOrderPermutation)
-    (ccOperatorFieldComp (I := I) (M := M) g₀ 3 3 3
-      (slotInsertEndoCc (I := I) (M := M) g₀ 2
-        (metricComparisonEndomorphismField (I := I) (M := M) g₀ g₁)) Z) P hSL_nn hKin_nn
-    (hconst 3 SL hSL_nn (permCoeff (I := I) (M := M) g₀ connectionDifferenceLowOrderPermutation) (fun j y => hSL j y))
-    hinner' i x
-  rw [hZ g₁]
-  have hidx : i + 0 + 0 + 1 = i + 1 := by omega
-  rw [hidx] at houter
-  exact houter
+  rw [connectionDifferenceLowOrderOperator_eq_comparison (I := I) (M := M) g₀ g₁]
+  exact hC g₁ P htie hδ0 hδ_le hδ i x
 
 theorem exists_ricciCovariantDerivativeConnectionDifferenceLowOrder_capWindow (g₀ : SmoothRiemannianMetric I M)
     {δ₀ : ℝ} (hδ₀ : δ₀ < 1) {Λ : ℝ} (hΛ1 : 1 ≤ Λ) :
@@ -1344,122 +1292,13 @@ private theorem clExact (g₀ : SmoothRiemannianMetric I M) {δ₀ : ℝ} (hδ�
               (connectionDifferenceLowOrderOperator (I := I) (M := M) g₀ g₁)).toSection x) ≤
           C i * Combinatorics.antidiagonalTupleGrid
             (covariantJetFiberNormSqGrid (I := I) (M := M) g₀ P x) (i + 1) := by
-  classical
-  obtain ⟨Cb, hCb_nn, hCb⟩ :=
-    exists_metricComparisonDifferenceEndomorphismField_covariant_jet_bound
+  obtain ⟨C, hC_nn, hC⟩ :=
+    DifferentialGeometry.Geometry.Comparison.connectionDifferenceLowOrderOperator_covariantJetGrid_bound
       (I := I) (M := M) g₀ hδ₀
-  set fr : ℝ := (Module.finrank ℝ E : ℝ) with hfr_def
-  have hfr_nn : (0 : ℝ) ≤ fr := Nat.cast_nonneg _
-  refine ⟨fun i => 3 * (fr ^ 2 * Cb (i + 1)), fun i => by
-    have := hCb_nn (i + 1)
-    have : (0 : ℝ) ≤ fr ^ 2 * Cb (i + 1) := mul_nonneg (by positivity) (hCb_nn (i + 1))
-    linarith, ?_⟩
+  refine ⟨C, hC_nn, ?_⟩
   intro g₁ P htie δ hδ_le hδ0 hδ i x
-  set E₁ : SmoothCcTensor g₀ 3 3 :=
-    slotInsertEndoCc (I := I) (M := M) g₀ 2
-      (metricComparisonEndomorphismField (I := I) (M := M) g₀ g₁) with hE₁_def
-  set Zc : SmoothCcTensor g₀ 3 3 :=
-    (1 / 2 : ℝ) • (permCoeff (I := I) (M := M) g₀ (Equiv.swap (0 : Fin 3) 2) +
-      permCoeff (I := I) (M := M) g₀ (finRotate 3) -
-      permCoeff (I := I) (M := M) g₀ (Equiv.swap (1 : Fin 3) 2)) with hZc_def
-  set Y : SmoothCcTensor g₀ 3 3 := ccOperatorFieldComp (I := I) (M := M) g₀ 3 3 3 E₁ Zc with hY_def
-  have hiso : riemannianFiberNormSq (I := I) (M := M) g₀ 3 (3 + (i + 1)) x
-      ((iteratedCovGrad (I := I) g₀ 3 3 (i + 1)
-        (connectionDifferenceLowOrderOperator (I := I) (M := M) g₀ g₁)).toSection x) =
-      riemannianFiberNormSq (I := I) (M := M) g₀ 3 (3 + (i + 1)) x
-        ((iteratedCovGrad (I := I) g₀ 3 3 (i + 1) Y).toSection x) := by
-    refine riemannianFiberNormSq_iteratedCovGrad_rs_eq_of_section_domDomCongr (I := I) (M := M) g₀ 3 3
-      connectionDifferenceLowOrderPermutation Y (connectionDifferenceLowOrderOperator (I := I) (M := M) g₀ g₁) (fun y d => ?_) (i + 1) x
-    rw [connectionDifferenceLowOrderOperator_eq_permCoeff_comp_slotInsertEndoCc (I := I) (M := M) g₀ g₁, operatorFieldComposition_toSection, ContinuousLinearMap.comp_apply]
-    change Tensor0SSpace.toModel
-        (slotPermCLM (I := I) connectionDifferenceLowOrderPermutation y
-          ((show Tensor0SSpace 3 I y →L[ℝ] Tensor0SSpace 3 I y from Y.toSection y) d)) = _
-    rw [slotPermCLM_apply, Tensor0SSpace.toModel_ofModel]
-  have hYsplit : Y = (1 / 2 : ℝ) •
-      (reindexCoefficientInputSlots (I := I) (M := M) g₀ 3 3 E₁ (Equiv.swap (0 : Fin 3) 2) +
-        reindexCoefficientInputSlots (I := I) (M := M) g₀ 3 3 E₁ (finRotate 3) -
-        reindexCoefficientInputSlots (I := I) (M := M) g₀ 3 3 E₁ (Equiv.swap (1 : Fin 3) 2)) := by
-    rw [hY_def, hZc_def, operatorFieldComposition_smul_right, ccOperatorFieldComp_sub_right, operatorFieldComposition_add_right,
-      operatorFieldComposition_permutation_eq_reindexCoefficient, operatorFieldComposition_permutation_eq_reindexCoefficient, operatorFieldComposition_permutation_eq_reindexCoefficient]
-  set q : ℝ := riemannianFiberNormSq (I := I) (M := M) g₀ 3 (3 + (i + 1)) x
-    ((iteratedCovGrad (I := I) g₀ 3 3 (i + 1) E₁).toSection x) with hq_def
-  have hq_nn : 0 ≤ q := riemannianFiberNormSq_nonneg _ _ _ _ _
-  have hre : ∀ ρ : Equiv.Perm (Fin 3),
-      riemannianFiberNormSq (I := I) (M := M) g₀ 3 (3 + (i + 1)) x
-        ((iteratedCovGrad (I := I) g₀ 3 3 (i + 1)
-          (reindexCoefficientInputSlots (I := I) (M := M) g₀ 3 3 E₁ ρ)).toSection x) = q :=
-    fun ρ => riemannianFiberNormSq_iteratedCovGrad_reindexCoefficientInputSlots_eq (I := I) (M := M) g₀ 3 3 E₁ ρ (i + 1) x
-  have hYq : riemannianFiberNormSq (I := I) (M := M) g₀ 3 (3 + (i + 1)) x
-      ((iteratedCovGrad (I := I) g₀ 3 3 (i + 1) Y).toSection x) ≤ 3 * q := by
-    have hA := hre (Equiv.swap (0 : Fin 3) 2)
-    have hB := hre (finRotate 3)
-    have hC := hre (Equiv.swap (1 : Fin 3) 2)
-    set DA : SmoothCcTensor g₀ 3 (3 + (i + 1)) := iteratedCovGrad (I := I) g₀ 3 3 (i + 1)
-      (reindexCoefficientInputSlots (I := I) (M := M) g₀ 3 3 E₁ (Equiv.swap (0 : Fin 3) 2)) with hDA_def
-    set DB : SmoothCcTensor g₀ 3 (3 + (i + 1)) := iteratedCovGrad (I := I) g₀ 3 3 (i + 1)
-      (reindexCoefficientInputSlots (I := I) (M := M) g₀ 3 3 E₁ (finRotate 3)) with hDB_def
-    set DC : SmoothCcTensor g₀ 3 (3 + (i + 1)) := iteratedCovGrad (I := I) g₀ 3 3 (i + 1)
-      (reindexCoefficientInputSlots (I := I) (M := M) g₀ 3 3 E₁ (Equiv.swap (1 : Fin 3) 2)) with hDC_def
-    rw [hYsplit, iteratedCovGradSm, SmoothCcTensor.toSection_smul, ContMDiffSection.coe_smul,
-      Pi.smul_apply, DifferentialGeometry.TensorMetric.riemannianFiberNormSq_smul, iteratedCovGrad_sub, iteratedCovGrad_add]
-    rw [show ((DA + DB - DC).toSection x) =
-        (DA.toSection x + DB.toSection x) - DC.toSection x from by
-      rw [SmoothCcTensor.toSection_sub, SmoothCcTensor.toSection_add]; rfl]
-    have hsub := riemannianFiberNormSq_sub_le (I := I) (M := M) g₀ 3 (3 + (i + 1)) x
-      (DA.toSection x + DB.toSection x) (DC.toSection x)
-    have hadd := riemannianFiberNormSq_add_le (I := I) (M := M) g₀ 3 (3 + (i + 1)) x
-      (DA.toSection x) (DB.toSection x)
-    rw [hC] at hsub
-    rw [hA, hB] at hadd
-    exact half_sq_three_term_le hq_nn hsub hadd
-  have hE : q ≤ (fr ^ 2 * Cb (i + 1)) * Combinatorics.antidiagonalTupleGrid
-      (covariantJetFiberNormSqGrid (I := I) (M := M) g₀ P x) (i + 1) := by
-    have hzero : iteratedCovGrad (I := I) g₀ 3 3 (i + 1)
-        (slotInsertEndoCc (I := I) (M := M) g₀ 2
-          (metricComparisonEndomorphismField (I := I) (M := M) g₀ g₀)) = 0 :=
-      DifferentialGeometry.Analysis.Parabolic.TensorSpectral.iteratedCovGrad_eq_zero_of_covGrad_eq_zero
-        (I := I) (M := M) g₀ 3 3 _
-        (sieZero (I := I) (M := M) g₀ 2) i
-    have hsplit : iteratedCovGrad (I := I) g₀ 3 3 (i + 1) E₁ =
-        iteratedCovGrad (I := I) g₀ 3 3 (i + 1)
-          (slotInsertEndoCc (I := I) (M := M) g₀ 2
-            (metricComparisonDifferenceEndomorphismField (I := I) g₀ g₁)) := by
-      rw [hE₁_def, sieSplit (I := I) (M := M) g₀ g₁ 2, iteratedCovGrad_add, hzero, add_zero]
-    rw [hq_def, hsplit]
-    have h1 := riemannianFiberNormSq_iteratedCovGrad_slotInsertEndoCc_le_endo (I := I) g₀ 2
-      (metricComparisonDifferenceEndomorphismField (I := I) g₀ g₁) (i + 1) x
-    have h2 := hCb g₁ P htie hδ_le hδ0 hδ (i + 1) x
-    have hgrideq : (∑ n ∈ Finset.range (i + 1 + 1),
-          ∑ e ∈ Finset.Nat.antidiagonalTuple n (i + 1),
-          ∏ m : Fin n, riemannianFiberNormSq (I := I) (M := M) g₀ 0 (2 + e m) x
-            ((iteratedCovGrad (I := I) g₀ 0 2 (e m) P).toSection x)) =
-        Combinatorics.antidiagonalTupleGrid (covariantJetFiberNormSqGrid (I := I) (M := M) g₀ P x) (i + 1) := rfl
-    rw [hgrideq] at h2
-    calc riemannianFiberNormSq (I := I) (M := M) g₀ 3 (3 + (i + 1)) x
-            ((iteratedCovGrad (I := I) g₀ 3 3 (i + 1)
-              (slotInsertEndoCc (I := I) (M := M) g₀ 2
-                (metricComparisonDifferenceEndomorphismField (I := I) g₀ g₁))).toSection x)
-        ≤ fr ^ 2 * riemannianFiberNormSq (I := I) (M := M) g₀ 1 (1 + (i + 1)) x
-            ((iteratedCovGrad (I := I) g₀ 1 1 (i + 1)
-              (slotInsertEndoCc (I := I) (M := M) g₀ 0
-                (metricComparisonDifferenceEndomorphismField (I := I) g₀ g₁))).toSection x) := h1
-      _ ≤ fr ^ 2 * (Cb (i + 1) * Combinatorics.antidiagonalTupleGrid
-            (covariantJetFiberNormSqGrid (I := I) (M := M) g₀ P x) (i + 1)) :=
-          mul_le_mul_of_nonneg_left h2 (sq_nonneg fr)
-      _ = (fr ^ 2 * Cb (i + 1)) * Combinatorics.antidiagonalTupleGrid
-            (covariantJetFiberNormSqGrid (I := I) (M := M) g₀ P x) (i + 1) := by
-          simp only [mul_assoc]
-  rw [hiso]
-  calc
-    _ ≤ 3 * q := hYq
-    _ ≤ 3 * ((fr ^ 2 * Cb (i + 1)) *
-        Combinatorics.antidiagonalTupleGrid
-          (covariantJetFiberNormSqGrid (I := I) (M := M) g₀ P x) (i + 1)) :=
-      mul_le_mul_of_nonneg_left hE (show (0 : ℝ) ≤ 3 by norm_num)
-    _ = (3 * (fr ^ 2 * Cb (i + 1))) *
-        Combinatorics.antidiagonalTupleGrid
-          (covariantJetFiberNormSqGrid (I := I) (M := M) g₀ P x) (i + 1) := by
-      simp only [mul_assoc]
+  rw [connectionDifferenceLowOrderOperator_eq_comparison (I := I) (M := M) g₀ g₁]
+  exact hC g₁ P htie hδ_le hδ0 hδ i x
 
 omit [SigmaCompactSpace M] in
 private theorem clCovMk (g₀ : SmoothRiemannianMetric I M) {δ₀ : ℝ} (hδ₀ : δ₀ < 1) :

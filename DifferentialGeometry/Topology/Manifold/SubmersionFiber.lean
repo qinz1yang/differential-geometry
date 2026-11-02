@@ -1,4 +1,7 @@
 import DifferentialGeometry.Topology.Manifold.Submersion
+import DifferentialGeometry.Topology.Manifold.OpenSubtype
+import DifferentialGeometry.Topology.Manifold.ImmersionCriterion
+import Mathlib.Geometry.Manifold.SmoothEmbedding
 
 set_option autoImplicit false
 noncomputable section
@@ -326,6 +329,39 @@ theorem mfderiv_regularFiberInclusion_injective
       𝓘(ℝ, Fin (Module.finrank ℝ E - Module.finrank ℝ F) → ℝ) I
       (Subtype.val : {x : M // f x = y} → M) x) :=
   mfderiv_submersionFiberInclusion_injective f y _ x
+
+theorem isSmoothEmbedding_regularFiberInclusion
+    (V : TopologicalSpace.Opens M) (f : V → F) (a : F)
+    (hf : ContMDiff I 𝓘(ℝ, F) ∞ f)
+    (hreg : ∀ x, f x = a → Function.Surjective (mfderiv I 𝓘(ℝ, F) f x)) :
+    letI := regularFiberChartedSpace f a hf hreg
+    _root_.Manifold.IsSmoothEmbedding 𝓘(ℝ, Fin (Module.finrank ℝ E - Module.finrank ℝ F) → ℝ) I ∞
+      ((Subtype.val : V → M) ∘ (Subtype.val : {x // f x = a} → V)) := by
+  have h : PLift (letI := regularFiberChartedSpace f a hf hreg
+      _root_.Manifold.IsSmoothEmbedding
+        𝓘(ℝ, Fin (Module.finrank ℝ E - Module.finrank ℝ F) → ℝ) I ∞
+        ((Subtype.val : V → M) ∘ (Subtype.val : {x // f x = a} → V))) := by
+    letI := regularFiberChartedSpace f a hf hreg
+    letI : IsManifold 𝓘(ℝ, Fin (Module.finrank ℝ E - Module.finrank ℝ F) → ℝ) ∞
+        {x // f x = a} := regularFiberIsManifold f a hf hreg
+    let ι := (Subtype.val : V → M) ∘ (Subtype.val : {x // f x = a} → V)
+    have hinc := contMDiff_regularFiberInclusion f a hf hreg
+    have hsm : ContMDiff 𝓘(ℝ, Fin (Module.finrank ℝ E - Module.finrank ℝ F) → ℝ) I ∞ ι :=
+      (contMDiff_subtype_val (I := I)).comp hinc
+    have hemb : Topology.IsEmbedding ι :=
+      Topology.IsEmbedding.subtypeVal.comp Topology.IsEmbedding.subtypeVal
+    have hinj : ∀ x, Function.Injective (mfderiv
+        𝓘(ℝ, Fin (Module.finrank ℝ E - Module.finrank ℝ F) → ℝ) I ι x) := by
+      intro x
+      have hFd := (hinc x).mdifferentiableAt (by simp)
+      have h2 := (DifferentialGeometry.hasMFDerivAt_subtype_val (I := I) _ x.1).comp x
+        hFd.hasMFDerivAt
+      rw [h2.mfderiv]
+      have hi := mfderiv_regularFiberInclusion_injective f a hf hreg x
+      intro u v huv
+      exact hi huv
+    exact ⟨isImmersion_of_injective_mfderiv (by simp) hsm hinj, hemb⟩
+  exact h.down
 
 end FiniteDimensional
 

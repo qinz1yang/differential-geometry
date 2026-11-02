@@ -30,7 +30,7 @@ theorem liftP_shift {y y' : ModelCoordinates} (m : ℤ) (hp : planeOf y' = plane
 
 theorem liftM_shift {y y' : ModelCoordinates} (m : ℤ) (hp : planeOf y' = planeOf y)
     (h2 : y' 2 / K.ℓ = y 2 / K.ℓ + m) : K.liftM y' = K.liftM y := by
-  unfold liftM
+  unfold SphDatum.liftM
   congr 1
   apply K.liftP_shift (-m)
   · rw [planeOf_reflectMap, planeOf_reflectMap, hp]
@@ -129,7 +129,7 @@ theorem liftM_screwZero {y : ModelCoordinates} (hV : planeOf y ∈ K.D.V 1)
   have hfl : K.D.f (K.σ.refl 1 z) = conj (K.D.f z) := K.D.f_refl 1 z hV
   have hθ := K.phase.theta_wallOne (z := z) (z' := K.σ.refl 1 z) hre
     (K.psi_vertexOne_refl_one hz)
-  unfold liftM liftP conjPair
+  unfold SphDatum.liftM liftP conjPair
   rw [planeOf_reflectMap, K.conj_planeOf_screwZero, ← hzdef, hfl, Complex.conj_conj,
     reflectMap_two, K.two_screwZero]
   congr 1
@@ -258,7 +258,7 @@ theorem liftM_screwTwoInv {y : ModelCoordinates} (hV : planeOf y ∈ K.D.V 2)
     rw [h1, h2, hψ'] at hm
     linarith only [hm]
   have hθ := K.phase.theta_wallTwo (z := z) (z' := K.σ.refl 2 z) hre1 hre2 hn K.ℓ_ne hclose
-  unfold liftM liftP conjPair
+  unfold SphDatum.liftM liftP conjPair
   rw [planeOf_reflectMap, hz', Complex.conj_conj, hfl, Complex.conj_conj, reflectMap_two]
   congr 1
   rw [psiC, hfl, mul_inv, ← Circle.exp_neg, neg_neg, eC, eC, ← Circle.exp_neg, ← Circle.exp_add,

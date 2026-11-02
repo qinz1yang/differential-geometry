@@ -85,7 +85,7 @@ private theorem slot_right {V : Type*} (s : ℕ) (q : Fin s) (u w : V) (v : Fin 
   · simp only [Function.comp_apply, slot_nat_ne s q a ha, Fin.cons_succ, Function.update_of_ne ha]
 
 def CurvatureExpression.timeLeaf (k : ℕ) : CurvatureExpression (4 + k) :=
-  .add (.add (.trace (.curvature (k + 2))) (residual k)) (.ricciAction (.curvature k))
+  .add (.add (.trace (.curvature (k + 2))) (CurvatureExpression.residual k)) (.ricciAction (.curvature k))
 
 variable {E H M : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimensional ℝ E]
   [TopologicalSpace H] {I : ModelWithCorners ℝ E H}

@@ -1,6 +1,8 @@
 import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryPortGlobalBlockMap
 import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryPortZeroMeeting
 import DifferentialGeometry.Geometry.Fibration.SlimGraphModel
+import DifferentialGeometry.Analysis.Calculus.AffineComposition
+import DifferentialGeometry.Analysis.Calculus.OrthogonalBlockDerivatives
 
 set_option autoImplicit false
 
@@ -356,7 +358,8 @@ theorem full_graph_iterated_fderiv_le (hΔ : 1 ≤ Δ) (hΛ : 0 ≤ Λ)
     · exact (zero_block_iteratedFDeriv a hn1).le
     · exact zero_model_block_iterated_fderiv_le L Z i zsgn zc hzsgn k (hs0 _ _) a hn1 hn
     · exact (zero_block_iteratedFDeriv a hn1).le
-  have hmain := norm_iteratedFDeriv_orthogonalBlocks_le (fullTag L Z i sgn c zsgn zc)
+  have hmain := DifferentialGeometry.Analysis.norm_iteratedFDeriv_orthogonalBlocks_le
+    (E := ℝ) (fullTag L Z i sgn c zsgn zc)
     (fun t => (cont_diff_slim_full_tag L Z i sgn c zsgn zc t).of_le (by simp)) hn a bd hbd
   have hN := slim_list_ncard_le L hΔ0 hΛ hLΛ i.1
   have hN0 : (0 : ℝ) ≤ ((slimList L.slim i.1).ncard : ℝ) := Nat.cast_nonneg _
@@ -417,7 +420,8 @@ theorem modelGraph_derivative_bounds (hΔ : 1 ≤ Δ) (hΛ : 0 ≤ Λ) (hLΛ : 1
       · exact (zero_block_iteratedFDeriv a hn1).le
       · exact (zero_block_iteratedFDeriv a hn1).le
       · exact (zero_block_iteratedFDeriv a hn1).le
-    have hmain := norm_iteratedFDeriv_orthogonalBlocks_le (modelTag L Z i sgn c)
+    have hmain := DifferentialGeometry.Analysis.norm_iteratedFDeriv_orthogonalBlocks_le
+      (E := ℝ) (modelTag L Z i sgn c)
       (fun t => (cont_diff_slim_model_tag L Z i sgn c t).of_le (by simp)) hn a bd hbd
     have hsum : ∑ t, bd t ^ 2 ≤
         (((slimList L.slim i.1).ncard : ℝ) + 2) * sgpBlockBound ^ 2 := by

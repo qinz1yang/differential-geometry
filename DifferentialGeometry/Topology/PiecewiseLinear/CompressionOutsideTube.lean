@@ -5,6 +5,8 @@ Authors: DifferentialGeometry contributors
 -/
 import DifferentialGeometry.Topology.PiecewiseLinear.CompressionOutside
 import DifferentialGeometry.Topology.PiecewiseLinear.ThroughTube
+import Mathlib.Topology.Constructions
+import DifferentialGeometry.Topology.Frontier
 
 open Set Topology Metric
 
@@ -16,54 +18,16 @@ local notation "E3" => EuclideanSpace ℝ (Fin 3)
 
 theorem frontier_inter_eq_of_inter_eq {A B V : Set E3} (hV : IsOpen V) (h : A ∩ V = B ∩ V) :
     frontier A ∩ V = frontier B ∩ V := by
-  have hcl : ∀ C : Set E3, closure C ∩ V = closure (C ∩ V) ∩ V := by
-    intro C
-    apply Subset.antisymm
-    · rintro x ⟨hx, hxV⟩
-      exact ⟨by rw [inter_comm]; exact hV.inter_closure ⟨hxV, hx⟩, hxV⟩
-    · exact inter_subset_inter_left _ (closure_mono inter_subset_left)
-  have hint : ∀ C : Set E3, interior C ∩ V = interior (C ∩ V) := by
-    intro C
-    rw [interior_inter, hV.interior_eq]
-  ext x
-  constructor
-  · rintro ⟨⟨hxc, hxi⟩, hxV⟩
-    refine ⟨⟨?_, fun hxi' => hxi ?_⟩, hxV⟩
-    · have := (hcl A).subset ⟨hxc, hxV⟩
-      rw [h] at this
-      exact closure_mono inter_subset_left this.1
-    · have := (hint B).subset ⟨hxi', hxV⟩
-      rw [← h, ← hint A] at this
-      exact this.1
-  · rintro ⟨⟨hxc, hxi⟩, hxV⟩
-    refine ⟨⟨?_, fun hxi' => hxi ?_⟩, hxV⟩
-    · have := (hcl B).subset ⟨hxc, hxV⟩
-      rw [← h] at this
-      exact closure_mono inter_subset_left this.1
-    · have := (hint A).subset ⟨hxi', hxV⟩
-      rw [h, ← hint B] at this
-      exact this.1
+  calc
+    frontier A ∩ V = frontier (A ∩ V) ∩ V := (frontier_inter_open_inter hV).symm
+    _ = frontier (B ∩ V) ∩ V := by rw [h]
+    _ = frontier B ∩ V := frontier_inter_open_inter hV
 
 theorem frontier_sdiff_interior_of_subset_interior {W X : Set E3} (hWc : IsClosed W)
     (hXc : IsClosed X) (hXcl : closure (interior X) = X) (hXW : X ⊆ interior W) :
-    frontier (W \ interior X) = frontier W ∪ frontier X := by
-  have hc : IsClosed (W \ interior X) := hWc.sdiff isOpen_interior
-  have hint : interior (W \ interior X) = interior W \ X := by
-    rw [sdiff_eq, interior_inter, interior_compl, hXcl, ← sdiff_eq]
-  rw [hc.frontier_eq, hint, hWc.frontier_eq, hXc.frontier_eq]
-  ext x
-  constructor
-  · rintro ⟨⟨hxW, hxi⟩, hx⟩
-    by_cases hxW' : x ∈ interior W
-    · right
-      have hxX : x ∈ X := by
-        by_contra hxX
-        exact hx ⟨hxW', hxX⟩
-      exact ⟨hxX, hxi⟩
-    · exact Or.inl ⟨hxW, hxW'⟩
-  · rintro (⟨hxW, hxW'⟩ | ⟨hxX, hxi⟩)
-    · refine ⟨⟨hxW, fun h => hxW' (hXW (interior_subset h))⟩, fun h => hxW' h.1⟩
-    · exact ⟨⟨interior_subset (hXW hxX), hxi⟩, fun h => h.2 hxX⟩
+    frontier (W \ interior X) = frontier W ∪ frontier X :=
+  DifferentialGeometry.Topology.frontier_sdiff_interior_of_subset_interior
+    hWc hXc hXcl hXW
 
 theorem isConnected_compl_of_isCombinatorialSolidTorus {S : Set E3}
     (hS : IsCombinatorialSolidTorus S) : IsConnected Sᶜ := by

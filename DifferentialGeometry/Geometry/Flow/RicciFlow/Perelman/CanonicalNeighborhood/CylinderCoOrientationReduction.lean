@@ -25,7 +25,7 @@ theorem cylinderAxialShift_fiberPreserving (c : ℝ) :
     CylinderFiberPreserving (cylinderAxialShift c) :=
   (cylinderAxialShift_cooriented c).1
 
-theorem CylinderFiberPreserving.trans (hΦ : CylinderFiberPreserving Φ)
+protected theorem CylinderFiberPreserving.trans (hΦ : CylinderFiberPreserving Φ)
     (hΨ : CylinderFiberPreserving Ψ) : CylinderFiberPreserving (Φ.trans Ψ) := by
   intro y a
   have h1 : (Φ.trans Ψ) (y.1, a) = Ψ (Φ (y.1, a)) := rfl
@@ -125,14 +125,14 @@ section CoOrientedClosure
 
 variable {Φ Ψ : PartialDiffeomorph IC IC Cylinder Cylinder ∞}
 
-theorem CylinderCoOriented.symm (h : CylinderCoOriented Ψ) : CylinderCoOriented Ψ.symm := by
+protected theorem CylinderCoOriented.symm (h : CylinderCoOriented Ψ) : CylinderCoOriented Ψ.symm := by
   refine ⟨h.2.1, ?_, ?_⟩
   · rw [PartialDiffeomorph.symm_symm]
     exact h.1
   · intro z hz
     exact CylinderCoOriented.axial_fderiv_symm_pos h hz
 
-theorem CylinderCoOriented.trans (hΦ : CylinderCoOriented Φ) (hΨ : CylinderCoOriented Ψ) :
+protected theorem CylinderCoOriented.trans (hΦ : CylinderCoOriented Φ) (hΨ : CylinderCoOriented Ψ) :
     CylinderCoOriented (Φ.trans Ψ) := by
   refine ⟨hΦ.1.trans hΨ.1, ?_, ?_⟩
   · intro y a

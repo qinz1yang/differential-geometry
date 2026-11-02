@@ -1,4 +1,5 @@
 import DifferentialGeometry.Analysis.Spectral.Tensor.EllipticBridge.ChartTransition.TensorChartTransitionTransport
+import DifferentialGeometry.Analysis.Integration.Lp.Operator
 
 open DifferentialGeometry.Geometry.Curvature
 
@@ -189,11 +190,45 @@ private lemma boundedPouMulLpLin_norm_le
   refine ENNReal.toReal_mono (Lp.eLpNorm_ne_top f) ?_
   exact eLpNorm_chartPushedPouWeight_mul_le (I := I) (M := M) α _
 
+omit [CompleteSpace E] [NeZero (Module.finrank ℝ E)] [CompactSpace M] [I.Boundaryless] in
+private lemma chartPushedPouWeight_mul_aestronglyMeasurable (α : M) (v : ℝ) :
+    AEStronglyMeasurable
+      (fun y => (ContinuousLinearMap.mul ℝ ℝ
+        (chartPushedPouWeight (I := I) (M := M) α y)) v)
+      (chartLebesgueMeasure (I := I) (M := M) α) := by
+  simpa only [ContinuousLinearMap.mul_apply'] using
+    ((chartPushedPouWeight_measurable (I := I) (M := M) α).mul_const v).aestronglyMeasurable
+
+omit [CompleteSpace E] [NeZero (Module.finrank ℝ E)] [CompactSpace M] [I.Boundaryless] in
+private lemma chartPushedPouWeight_mul_opNorm_le_one (α : M) :
+    ∀ᵐ y ∂(chartLebesgueMeasure (I := I) (M := M) α),
+      ‖ContinuousLinearMap.mul ℝ ℝ
+        (chartPushedPouWeight (I := I) (M := M) α y)‖ ≤ 1 :=
+  Filter.Eventually.of_forall (fun y => by
+    rw [ContinuousLinearMap.opNorm_mul_apply]
+    exact chartPushedPouWeight_norm_le_one (I := I) (M := M) α y)
+
+def pouWeightMulCLM (α : M) :
+    Lp ℝ 2 (chartLebesgueMeasure (I := I) (M := M) α) →L[ℝ]
+      Lp ℝ 2 (chartLebesgueMeasure (I := I) (M := M) α) :=
+  Lp.multiplicationOperator
+    (μ := chartLebesgueMeasure (I := I) (M := M) α) (p := 2)
+    (A := fun y => ContinuousLinearMap.mul ℝ ℝ
+      (chartPushedPouWeight (I := I) (M := M) α y))
+    (chartPushedPouWeight_mul_aestronglyMeasurable (I := I) (M := M) α)
+    1
+    (chartPushedPouWeight_mul_opNorm_le_one (I := I) (M := M) α)
+
 def boundedPouMulLpCLM (α : M) :
     Lp ℝ 2 (chartLebesgueMeasure (I := I) (M := M) α) →L[ℝ]
       Lp ℝ 2 (chartLebesgueMeasure (I := I) (M := M) α) :=
-  (boundedPouMulLpLin (I := I) (M := M) α).mkContinuous 1
-    (boundedPouMulLpLin_norm_le (I := I) (M := M) α)
+  pouWeightMulCLM (I := I) (M := M) α
+
+omit [CompleteSpace E] [NeZero (Module.finrank ℝ E)] [CompactSpace M] [I.Boundaryless] in
+private theorem boundedPouMulLpCLM_old_eq_pouWeightMulCLM (α : M) :
+    (boundedPouMulLpLin (I := I) (M := M) α).mkContinuous 1
+        (boundedPouMulLpLin_norm_le (I := I) (M := M) α) =
+      pouWeightMulCLM (I := I) (M := M) α := rfl
 
 omit [CompleteSpace E] [NeZero (Module.finrank ℝ E)] [CompactSpace M] [I.Boundaryless] in
 @[simp] private lemma boundedPouMulLpCLM_apply

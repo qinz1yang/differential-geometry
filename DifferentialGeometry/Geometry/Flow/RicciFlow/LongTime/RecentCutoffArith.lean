@@ -1,5 +1,6 @@
 import Mathlib.Analysis.SpecialFunctions.Pow.Real
 import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.History.PreparedSpatialChain
+import DifferentialGeometry.Analysis.Order.GeometricBands
 
 set_option autoImplicit false
 
@@ -63,23 +64,19 @@ theorem fullHorizon_nonneg (k : ℕ) : 0 ≤ fullHorizon k := by
 theorem exists_activation_band (N : ℕ) (t : ℝ)
     (ht : activation (N + 1) ≤ t) :
     ∃ k : ℕ, N ≤ k ∧ activation k < t ∧ t ≤ activation (k + 1) := by
-  classical
-  have hex : ∃ j : ℕ, t ≤ activation j :=
-    ⟨Nat.ceil t, (Nat.le_ceil t).trans (nat_le_activation _)⟩
-  cases hfind : Nat.find hex with
-  | zero =>
-    have hupper : t ≤ activation 0 := by simpa only [hfind] using Nat.find_spec hex
-    exact False.elim ((not_le_of_gt (activation_strictMono (Nat.zero_lt_succ N)))
-      (ht.trans hupper))
-  | succ k =>
-    have hupper : t ≤ activation (k + 1) := by
-      simpa only [hfind] using Nat.find_spec hex
-    refine ⟨k, ?_, ?_, hupper⟩
-    · by_contra hNk
-      have hlt : activation (k + 1) < activation (N + 1) :=
-        activation_strictMono (Nat.succ_lt_succ (lt_of_not_ge hNk))
-      exact (not_le_of_gt hlt) (ht.trans hupper)
-    · exact lt_of_not_ge (Nat.find_min hex (by rw [hfind]; omega))
+  have htop : Filter.Tendsto activation Filter.atTop Filter.atTop :=
+    (tendsto_pow_atTop_atTop_of_one_lt (r := (3 : ℝ)) (by norm_num)).const_mul_atTop
+      (r := (5 / 6 : ℝ)) (by norm_num)
+  have haN : activation N < t :=
+    (activation_strictMono (Nat.lt_succ_self N)).trans_le ht
+  simpa only [activation] using
+    DifferentialGeometry.Analysis.Order.exists_lt_le_succ_of_strictMono_tendsto_atTop
+      activation_strictMono htop haN
+
+theorem exists_activation_band._proof_1_1 : ∀ (t : ℝ),
+    (∃ j, t ≤ activation j) → ∀ (k : ℕ), ¬ k < k + 1 → False := by
+  intro t _ k h
+  exact h (Nat.lt_succ_self k)
 
 theorem cutoffFactor_antitone :
     Antitone (fun n : ℕ => 1 / ((n : ℝ) + 2)) := by

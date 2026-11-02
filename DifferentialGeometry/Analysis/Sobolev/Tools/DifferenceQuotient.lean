@@ -19,14 +19,14 @@ noncomputable def diffQuot (i : Fin d) (h : ℝ) (v : E → ℝ) : E → ℝ :=
     if h = 0 then 0 else
       (v (x + h • EuclideanSpace.single i 1) - v x) / h
 
-noncomputable def translate (i : Fin d) (h : ℝ) (v : E → ℝ) : E → ℝ :=
+protected noncomputable def translate (i : Fin d) (h : ℝ) (v : E → ℝ) : E → ℝ :=
   fun x => v (x + h • EuclideanSpace.single i 1)
 
 omit [NeZero d] in
 @[simp] lemma translate_zero_h (i : Fin d) (v : E → ℝ) :
-    translate i 0 v = v := by
+    Sobolev.translate i 0 v = v := by
   ext x
-  simp [translate]
+  simp [Sobolev.translate]
 
 omit [NeZero d] in
 @[simp] lemma diffQuot_zero_h (i : Fin d) (v : E → ℝ) :
@@ -44,39 +44,39 @@ lemma diffQuot_apply_of_ne (i : Fin d) {h : ℝ} (hh : h ≠ 0) (v : E → ℝ)
 omit [NeZero d] in
 lemma diffQuot_eq_translate_sub_div (i : Fin d) {h : ℝ} (hh : h ≠ 0)
     (v : E → ℝ) :
-    diffQuot i h v = fun x => (translate i h v x - v x) / h := by
+    diffQuot i h v = fun x => (Sobolev.translate i h v x - v x) / h := by
   ext x
-  simp [diffQuot, translate, hh]
+  simp [diffQuot, Sobolev.translate, hh]
 
 omit [NeZero d] in
-@[simp] lemma translate_add (i : Fin d) (h : ℝ) (v w : E → ℝ) :
-    translate i h (v + w) = translate i h v + translate i h w := by
+@[simp] protected lemma translate_add (i : Fin d) (h : ℝ) (v w : E → ℝ) :
+    Sobolev.translate i h (v + w) = Sobolev.translate i h v + Sobolev.translate i h w := by
   ext x
-  simp [translate, Pi.add_apply]
+  simp [Sobolev.translate, Pi.add_apply]
 
 omit [NeZero d] in
 @[simp] lemma translate_sub (i : Fin d) (h : ℝ) (v w : E → ℝ) :
-    translate i h (v - w) = translate i h v - translate i h w := by
+    Sobolev.translate i h (v - w) = Sobolev.translate i h v - Sobolev.translate i h w := by
   ext x
-  simp [translate, Pi.sub_apply]
+  simp [Sobolev.translate, Pi.sub_apply]
 
 omit [NeZero d] in
 @[simp] lemma translate_smul (i : Fin d) (h c : ℝ) (v : E → ℝ) :
-    translate i h (c • v) = c • translate i h v := by
+    Sobolev.translate i h (c • v) = c • Sobolev.translate i h v := by
   ext x
-  simp [translate, Pi.smul_apply]
+  simp [Sobolev.translate, Pi.smul_apply]
 
 omit [NeZero d] in
 @[simp] lemma translate_neg (i : Fin d) (h : ℝ) (v : E → ℝ) :
-    translate i h (-v) = -translate i h v := by
+    Sobolev.translate i h (-v) = -Sobolev.translate i h v := by
   ext x
-  simp [translate, Pi.neg_apply]
+  simp [Sobolev.translate, Pi.neg_apply]
 
 omit [NeZero d] in
-@[simp] lemma translate_zero (i : Fin d) (h : ℝ) :
-    translate i h (0 : E → ℝ) = 0 := by
+@[simp] protected lemma translate_zero (i : Fin d) (h : ℝ) :
+    Sobolev.translate i h (0 : E → ℝ) = 0 := by
   ext x
-  simp [translate]
+  simp [Sobolev.translate]
 
 omit [NeZero d] in
 @[simp] lemma diffQuot_add (i : Fin d) (h : ℝ) (v w : E → ℝ) :
@@ -125,7 +125,7 @@ omit [NeZero d] in
 omit [NeZero d] in
 lemma measurable_translate (i : Fin d) (h : ℝ) {v : E → ℝ}
     (hv : Measurable v) :
-    Measurable (translate i h v) := by
+    Measurable (Sobolev.translate i h v) := by
   have hadd : Measurable (fun x : E => x + h • EuclideanSpace.single i 1) :=
     measurable_id.add_const _
   exact hv.comp hadd
@@ -150,7 +150,7 @@ lemma measurable_diffQuot (i : Fin d) (h : ℝ) {v : E → ℝ}
 
 omit [NeZero d] in
 lemma continuous_translate (i : Fin d) (h : ℝ) {v : E → ℝ}
-    (hv : Continuous v) : Continuous (translate i h v) := by
+    (hv : Continuous v) : Continuous (Sobolev.translate i h v) := by
   have hadd : Continuous (fun x : E => x + h • EuclideanSpace.single i 1) :=
     continuous_id.add continuous_const
   exact hv.comp hadd
@@ -260,10 +260,10 @@ omit [NeZero d] in
 lemma memLp_translate
     {p : ℝ≥0∞} (i : Fin d) (h : ℝ) {v : E → ℝ}
     (hv : MemLp v p volume) :
-    MemLp (translate i h v) p volume := by
+    MemLp (Sobolev.translate i h v) p volume := by
   have hMP := measurePreserving_translate (d := d) i h
   rw [memLp_iff]
-  unfold translate
+  unfold Sobolev.translate
   have h_eq :
       eLpNorm (fun x : E => v (x + h • EuclideanSpace.single i 1)) p volume =
         eLpNorm v p volume :=
@@ -314,7 +314,7 @@ omit [NeZero d] in
 lemma integrable_translate
     (i : Fin d) (h : ℝ) {v : E → ℝ}
     (hv : Integrable v volume) :
-    Integrable (translate i h v) volume := by
+    Integrable (Sobolev.translate i h v) volume := by
   have hMP := measurePreserving_translate (d := d) i h
   exact hMP.integrable_comp_of_integrable hv
 
@@ -765,13 +765,13 @@ theorem hasWeakPartialDeriv_of_diffQuot_tendsto_inner
 
 omit [NeZero d] in
 private lemma eLpNorm_translate_eq {p : ℝ≥0∞} (i : Fin d) (h : ℝ) (f : E → ℝ) :
-    eLpNorm (translate i h f) p (volume : Measure E) = eLpNorm f p (volume : Measure E) := by
+    eLpNorm (Sobolev.translate i h f) p (volume : Measure E) = eLpNorm f p (volume : Measure E) := by
   by_cases hf : AEStronglyMeasurable f (volume : Measure E)
   · exact eLpNorm_comp_measurePreserving hf (measurePreserving_translate i h)
   · have hemb : MeasurableEmbedding (fun x : E => x + h • EuclideanSpace.single i 1) :=
       (Homeomorph.addRight (h • EuclideanSpace.single i 1)).measurableEmbedding
-    have hnot : ¬ AEStronglyMeasurable (translate i h f) (volume : Measure E) := by
-      rw [show translate i h f =
+    have hnot : ¬ AEStronglyMeasurable (Sobolev.translate i h f) (volume : Measure E) := by
+      rw [show Sobolev.translate i h f =
         f ∘ (fun x : E => x + h • EuclideanSpace.single i 1) from rfl]
       rw [(measurePreserving_translate i h).aestronglyMeasurable_comp_iff hemb]
       exact hf
@@ -782,13 +782,13 @@ theorem eLpNorm_diffQuot_le {p : ℝ≥0∞} (hp : 1 ≤ p)
     (i : Fin d) {h : ℝ} (hh : h ≠ 0) (f : E → ℝ) :
     eLpNorm (diffQuot i h f) p (volume : Measure E) ≤
       (2 / ENNReal.ofReal |h|) * eLpNorm f p (volume : Measure E) := by
-  have hdq : diffQuot i h f = h⁻¹ • (translate i h f - f) := by
+  have hdq : diffQuot i h f = h⁻¹ • (Sobolev.translate i h f - f) := by
     funext x
     rw [diffQuot_apply_of_ne (d := d) i hh f x]
-    simp only [Pi.smul_apply, Pi.sub_apply, translate, div_eq_mul_inv, smul_eq_mul]
+    simp only [Pi.smul_apply, Pi.sub_apply, Sobolev.translate, div_eq_mul_inv, smul_eq_mul]
     ring
-  have hsub : eLpNorm (translate i h f - f) p (volume : Measure E) ≤
-      eLpNorm (translate i h f) p (volume : Measure E) +
+  have hsub : eLpNorm (Sobolev.translate i h f - f) p (volume : Measure E) ≤
+      eLpNorm (Sobolev.translate i h f) p (volume : Measure E) +
         eLpNorm f p (volume : Measure E) :=
     eLpNorm_sub_le hp
   rw [eLpNorm_translate_eq i h f] at hsub
@@ -796,7 +796,7 @@ theorem eLpNorm_diffQuot_le {p : ℝ≥0∞} (hp : 1 ≤ p)
     rw [Real.enorm_eq_ofReal_abs, abs_inv]
     exact ENNReal.ofReal_inv_of_pos (abs_pos.mpr hh)
   rw [hdq, eLpNorm_const_smul, hcoef]
-  calc (ENNReal.ofReal |h|)⁻¹ * eLpNorm (translate i h f - f) p (volume : Measure E)
+  calc (ENNReal.ofReal |h|)⁻¹ * eLpNorm (Sobolev.translate i h f - f) p (volume : Measure E)
       ≤ (ENNReal.ofReal |h|)⁻¹ *
           (eLpNorm f p (volume : Measure E) + eLpNorm f p (volume : Measure E)) := by
         gcongr

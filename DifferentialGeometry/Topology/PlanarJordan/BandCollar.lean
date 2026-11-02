@@ -19,34 +19,8 @@ theorem exists_open_band_edge_neighborhood
     (B : (ℝ × ℝ) ≃ₘ[ℝ] Schoenflies.Plane) {U : Set ℝ} (hU : IsOpen U) (a : ℝ)
     (hedge : (fun u => B (a, u)) '' U ⊆ range γ) :
     ∃ V : Set (ℝ × ℝ), IsOpen V ∧ {a} ×ˢ U ⊆ V ∧ V ⊆ univ ×ˢ U ∧
-      ∀ z ∈ V, B z ∈ range γ ↔ z.1 = a := by
-  let O : TopologicalSpace.Opens ℝ := ⟨U, hU⟩
-  let f : O → Schoenflies.Plane := fun u => B (a, u)
-  let A : (ℝ × ℝ) ≃ₘ[ℝ] (ℝ × ℝ) := (ContinuousLinearEquiv.prodComm ℝ ℝ ℝ).toDiffeomorph
-  have hf₀ := ((_root_.Manifold.IsSmoothEmbedding.of_opens (I := 𝓘(ℝ, ℝ)) (n := ∞) O).graph
-    (contDiff_const : ContDiff ℝ ∞ (fun _ : ℝ => a))).diffeomorph_comp A
-  have hf : _root_.Manifold.IsImmersion 𝓘(ℝ, ℝ) 𝓘(ℝ, Schoenflies.Plane) ∞ f :=
-    hf₀.isImmersion.isLocalDiffeomorphOn_comp_of_ne_zero
-      (fun x => B.isLocalDiffeomorph x) (by simp)
-  have hfsub : range f ⊆ range γ := by
-    rintro y ⟨u, rfl⟩
-    exact hedge ⟨u, u.property, rfl⟩
-  have ho := hf.isOpen_preimage_range_of_range_subset hγ (by simp) rfl hfsub
-  obtain ⟨W, hW, hWeq⟩ := hγ.isEmbedding.isInducing.image_eq_isOpen_inter_range ho
-  rw [image_preimage_eq_inter_range, inter_eq_left.mpr hfsub] at hWeq
-  have hWf : range f ⊆ W := hWeq ▸ inter_subset_left
-  refine ⟨B ⁻¹' W ∩ (univ ×ˢ U), (hW.preimage B.continuous).inter (isOpen_univ.prod hU), ?_,
-    inter_subset_right, ?_⟩
-  · rintro ⟨x, u⟩ ⟨rfl, hu⟩
-    exact ⟨hWf ⟨⟨u, hu⟩, rfl⟩, mem_univ _, hu⟩
-  · intro z hz
-    constructor
-    · intro hzg
-      have hzf : B z ∈ range f := hWeq.symm ▸ ⟨hz.1, hzg⟩
-      obtain ⟨u, hu⟩ := hzf
-      exact (congrArg Prod.fst (B.injective hu)).symm
-    · intro hza
-      exact hedge ⟨z.2, hz.2.2, by rw [← hza]⟩
+      ∀ z ∈ V, B z ∈ range γ ↔ z.1 = a :=
+  _root_.Manifold.exists_isOpen_slice_preimage_range (B := B) hγ hU a hedge
 
 theorem exists_band_edge_collar
     {γ : AddCircle (1 : ℝ) → Schoenflies.Plane}

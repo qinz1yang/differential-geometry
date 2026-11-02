@@ -1,5 +1,6 @@
 import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition.SublevelPieces
 import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition.Base
+import DifferentialGeometry.Analysis.Calculus.CutoffExtension
 
 set_option autoImplicit false
 
@@ -25,57 +26,19 @@ theorem exists_regular_extension_agree (W : CompactCarrier.{u})
       (∀ x, F x ≤ c ↔ (x ∈ U ∧ f x ≤ c)) ∧
       (∀ x, F x = c ↔ (x ∈ U ∧ f x = c)) ∧
       ∀ x, x ∈ U → f x ≤ c → F =ᶠ[𝓝 x] f := by
-  have hd : Disjoint (U : Set W.Carrier)ᶜ {x | x ∈ U ∧ f x ≤ c} :=
-    disjoint_left.mpr fun x hx hx' => hx hx'.1
-  obtain ⟨χ, hχ0, hχ1, hχI⟩ := exists_contMDiffMap_zero_one_nhds_of_isClosed W.model (n := ⊤)
-    U.isOpen.isClosed_compl hK.isClosed hd
-  let F : W.Carrier → ℝ := fun x => χ x * f x + (1 - χ x) * (c + 1)
-  have hχK : ∀ x, x ∈ U → f x ≤ c → ∀ᶠ y in 𝓝 x, χ y = 1 := fun x hxU hfx =>
-    hχ1.filter_mono (nhds_le_nhdsSet (show x ∈ {x | x ∈ U ∧ f x ≤ c} from ⟨hxU, hfx⟩))
-  have hFK : ∀ x, x ∈ U → f x ≤ c → F =ᶠ[𝓝 x] f := fun x hxU hfx =>
-    (hχK x hxU hfx).mono fun y hy => by simp only [F, hy, one_mul, sub_self, zero_mul, add_zero]
-  have hFeqK : ∀ x, x ∈ U → f x ≤ c → F x = f x := fun x hxU hfx => (hFK x hxU hfx).self_of_nhds
-  have hmemK : ∀ x, F x ≤ c → x ∈ U ∧ f x ≤ c := by
-    intro x hx
-    by_contra h
-    apply (not_lt.mpr hx)
-    by_cases hxU : x ∈ U
-    · have hfx : c < f x := lt_of_not_ge fun h' => h ⟨hxU, h'⟩
-      obtain ⟨h0, h1⟩ := hχI x
-      rcases h1.lt_or_eq with hlt | heq
-      · nlinarith [mul_nonneg h0 (sub_nonneg.mpr hfx.le)]
-      · simp only [F, heq, one_mul, sub_self, zero_mul, add_zero]
-        exact hfx
-    · have h0 : χ x = 0 := hχ0.self_of_nhdsSet x hxU
-      simp only [F, h0, zero_mul, sub_zero, one_mul, zero_add]
-      linarith
-  have hle : ∀ x, F x ≤ c ↔ (x ∈ U ∧ f x ≤ c) := fun x =>
-    ⟨hmemK x, fun h => (hFeqK x h.1 h.2).symm ▸ h.2⟩
-  have hsm : ContMDiff W.model 𝓘(ℝ, ℝ) ∞ (fun x => χ x * f x) := by
-    intro x
-    by_cases hxU : x ∈ U
-    · exact (χ.contMDiff x).mul (hf.contMDiffAt (U.isOpen.mem_nhds hxU))
-    · have hloc : (fun _ : W.Carrier => (0 : ℝ)) =ᶠ[𝓝 x] fun y => χ y * f y :=
-        (hχ0.filter_mono (nhds_le_nhdsSet hxU)).mono fun y hy => by
-          simp only [hy, zero_mul]
-      exact contMDiffAt_const.congr_of_eventuallyEq hloc.symm
-  have hFs : ContMDiff W.model 𝓘(ℝ, ℝ) ∞ F :=
-    hsm.add ((contMDiff_const.sub χ.contMDiff).mul contMDiff_const)
-  refine ⟨F, hFs, ?_, ?_, hle, ?_, hFK⟩
+  obtain ⟨F, hFs, hregF, hle, hFK⟩ :=
+    DifferentialGeometry.Analysis.exists_contMDiff_regularLevel_extension
+      (I := W.model) U hU f c hf hreg hK
+  refine ⟨F, hFs, hregF, ?_, hle, ?_, hFK⟩
   · intro x hx
-    obtain ⟨hxU, hfx⟩ := hmemK x hx.le
-    rw [(hFK x hxU hfx).mfderiv_eq]
-    exact hreg x hxU ((hFeqK x hxU hfx).symm.trans hx)
-  · intro x hx
-    exact hU (hmemK x hx.le).1
+    exact hU ((hle x).mp hx.le).1
   · intro x
     constructor
     · intro hx
-      obtain ⟨hxU, hfx⟩ := hmemK x hx.le
-      exact ⟨hxU, (hFeqK x hxU hfx) ▸ hx⟩
-    · rintro ⟨hxU, hfx⟩
-      rw [hFeqK x hxU hfx.le]
-      exact hfx
+      obtain ⟨hxU, hfxle⟩ := (hle x).mp hx.le
+      exact ⟨hxU, (hFK x hxU hfxle).self_of_nhds.symm.trans hx⟩
+    · rintro ⟨hxU, hfxc⟩
+      exact (hFK x hxU hfxc.le).self_of_nhds.trans hfxc
 
 namespace Decomposition
 

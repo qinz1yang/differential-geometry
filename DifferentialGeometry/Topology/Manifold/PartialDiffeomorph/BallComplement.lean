@@ -3,6 +3,9 @@ import DifferentialGeometry.Topology.Manifold.PartialDiffeomorph.Boundary
 import DifferentialGeometry.Topology.Manifold.PartialDiffeomorph.CompactGluing
 import DifferentialGeometry.Topology.Manifold.PartialDiffeomorph.Globalization
 import DifferentialGeometry.Topology.Manifold.PartialDiffeomorph.Opens
+import DifferentialGeometry.Topology.Manifold.BallComplement
+import DifferentialGeometry.Topology.Manifold.InjectiveLocalDiffeomorph
+import Mathlib.Geometry.Manifold.SmoothEmbedding
 
 section
 
@@ -182,6 +185,100 @@ theorem exists_diffeomorph_of_ball_complement_and_ball
   · intro z hz
     exact (hJQ (hK1O1 (mem_image_of_mem b hz))).trans (hQapply hz)
 
+
+section GeneralCompInv
+
+open Function
+open _root_.Manifold
+open DifferentialGeometry.Topology.Manifold
+
+variable {n : ℕ} [NeZero n] {Y T M : Type*}
+  [TopologicalSpace Y] [ChartedSpace (EuclideanSpace ℝ (Fin n)) Y]
+  [IsManifold (𝓡 n) ∞ Y] [T2Space Y]
+  [TopologicalSpace T] [ChartedSpace (EuclideanSpace ℝ (Fin n)) T]
+  [IsManifold (𝓡 n) ∞ T]
+  [TopologicalSpace M] [ChartedSpace (EuclideanHalfSpace n) M]
+  [IsManifold (𝓡∂ n) ∞ M] [CompactSpace M] [Nonempty M]
+
+theorem exists_partialDiffeomorph_comp_inv
+    (c : PartialDiffeomorph (𝓡 n) (𝓡 n) (EuclideanSpace ℝ (Fin n)) Y ∞)
+    (hc : Metric.closedBall 0 1 ⊆ c.source)
+    {f : M → Y} (hf : IsSmoothEmbedding (𝓡∂ n) (𝓡 n) ∞ f)
+    (hrange : range f = {x | x ∉ c '' Metric.ball (0 : EuclideanSpace ℝ (Fin n)) 1})
+    (g : M → T) (hg : ContMDiff (𝓡∂ n) (𝓡 n) ∞ g) (hginj : Injective g)
+    (hgb : ∀ q, Bijective (mfderiv (𝓡∂ n) (𝓡 n) g q)) :
+    ∃ Φ : PartialDiffeomorph (𝓡 n) (𝓡 n) Y T ∞,
+      Φ.source = (c '' Metric.closedBall 0 1)ᶜ ∧ ∀ q, f q ∈ Φ.source → Φ (f q) = g q := by
+  have hYne : Nonempty Y := ⟨f (Classical.arbitrary M)⟩
+  set S : Set Y := (c '' Metric.closedBall 0 1)ᶜ with hS_def
+  have hS : IsOpen S :=
+    ((isCompact_closedBall (0 : EuclideanSpace ℝ (Fin n)) 1).image_of_continuousOn
+      (c.contMDiffOn_toFun.continuousOn.mono hc)).isClosed.isOpen_compl
+  let G : Y → T := g ∘ Function.invFun f
+  have hGf : G ∘ f = g := by
+    funext q
+    change g (Function.invFun f (f q)) = g q
+    rw [Function.leftInverse_invFun hf.isEmbedding.injective q]
+  have hSf : ∀ y ∈ S, ∃ q, (𝓡∂ n).IsInteriorPoint q ∧ f q = y := by
+    intro y hy
+    have hyr : y ∈ range f := by
+      rw [hrange]
+      exact fun h => hy (image_mono ball_subset_closedBall h)
+    obtain ⟨q, rfl⟩ := hyr
+    refine ⟨q, ?_, rfl⟩
+    rcases (𝓡∂ n).isInteriorPoint_or_isBoundaryPoint q with h | h
+    · exact h
+    · exact absurd (image_mono sphere_subset_closedBall
+        (mem_image_sphere_of_isBoundaryPoint (c := c) hf hc hrange h)) hy
+  have hGat : ∀ q, (𝓡∂ n).IsInteriorPoint q → ContMDiffAt (𝓡 n) (𝓡 n) ∞ G (f q) := by
+    intro q hq
+    have hcomp : ContMDiffAt (𝓡∂ n) (𝓡 n) ∞ (G ∘ f) q := by
+      rw [hGf]
+      exact hg.contMDiffAt
+    exact hf.contMDiffAt_of_comp_of_isInteriorPoint le_rfl (by simp) hq hcomp
+  have hGon : ContMDiffOn (𝓡 n) (𝓡 n) ∞ G S := by
+    intro y hy
+    obtain ⟨q, hq, rfl⟩ := hSf y hy
+    exact (hGat q hq).contMDiffWithinAt
+  have hloc : IsLocalDiffeomorphOn (𝓡 n) (𝓡 n) ∞ G S := by
+    intro y
+    obtain ⟨q, hq, hqy⟩ := hSf y.1 y.2
+    have hyS : f q ∈ S := hqy ▸ y.2
+    change IsLocalDiffeomorphAt (𝓡 n) (𝓡 n) ∞ G y.1
+    rw [← hqy]
+    have hGd : MDifferentiableAt (𝓡 n) (𝓡 n) G (f q) := (hGat q hq).mdifferentiableAt (by simp)
+    have hchain : mfderiv (𝓡∂ n) (𝓡 n) g q =
+        (mfderiv (𝓡 n) (𝓡 n) G (f q)).comp (mfderiv (𝓡∂ n) (𝓡 n) f q) := by
+      rw [← hGf]
+      exact mfderiv_comp q hGd (hf.contMDiff.mdifferentiableAt (by simp))
+    have hfb := mfderiv_bijective_of_isSmoothEmbedding hf q
+    let D : EuclideanSpace ℝ (Fin n) →L[ℝ] EuclideanSpace ℝ (Fin n) :=
+      mfderiv (𝓡 n) (𝓡 n) G (f q)
+    have hD : Injective D := by
+      intro v w hvw
+      obtain ⟨v', rfl⟩ := hfb.2 v
+      obtain ⟨w', rfl⟩ := hfb.2 w
+      have h' : mfderiv (𝓡∂ n) (𝓡 n) g q v' = mfderiv (𝓡∂ n) (𝓡 n) g q w' := by
+        rw [hchain]
+        exact hvw
+      rw [(hgb q).1 h']
+    let A : EuclideanSpace ℝ (Fin n) ≃L[ℝ] EuclideanSpace ℝ (Fin n) :=
+      (D.toLinearMap.linearEquivOfInjective hD rfl).toContinuousLinearEquiv
+    exact isLocalDiffeomorphAt_of_contMDiffOn_of_hasMFDerivAt_equiv G hGon hS (f q) hyS A
+      hGd.hasMFDerivAt
+  have hinjOn : InjOn G S := by
+    intro y hy y' hy' h
+    obtain ⟨q, -, rfl⟩ := hSf y hy
+    obtain ⟨q', -, rfl⟩ := hSf y' hy'
+    have h' : (G ∘ f) q = (G ∘ f) q' := h
+    rw [hGf] at h'
+    rw [hginj h']
+  obtain ⟨Φ, hsrc, -, hΦ⟩ := exists_partialDiffeomorph_of_injOn hS hloc hinjOn
+  refine ⟨Φ, hsrc, fun q _ => ?_⟩
+  rw [hΦ]
+  exact congrFun hGf q
+
+end GeneralCompInv
 end DifferentialGeometry.Topology.Manifold
 
 end

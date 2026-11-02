@@ -55,7 +55,7 @@ noncomputable def heatSemigroupExplicitLift
     (g : SmoothRiemannianMetric I M) (k : ℕ) (t : ℝ)
     (u_0 : Lp ℝ 2 (riemannianVolumeMeasure (I := I) (M := M) g)) :
     H1Compl (I := I) (M := M) g :=
-  resolvent (I := I) (M := M) g
+  Laplacian.resolvent (I := I) (M := M) g
     (iteratedResolventL2 (I := I) (M := M) g k
       (oneMinusLapHeat (I := I) (M := M) g (k + 1) t u_0))
 
@@ -76,7 +76,7 @@ theorem H1ComplToLp_heatSemigroupExplicitLift
       heatSemigroup (I := I) (M := M) g t u_0 := by
   unfold heatSemigroupExplicitLift
   rw [show H1ComplToLp (I := I) (M := M) g
-        (resolvent (I := I) (M := M) g
+        (Laplacian.resolvent (I := I) (M := M) g
           (iteratedResolventL2 (I := I) (M := M) g k
             (oneMinusLapHeat (I := I) (M := M) g (k + 1) t u_0))) =
       resolventL2 (I := I) (M := M) g

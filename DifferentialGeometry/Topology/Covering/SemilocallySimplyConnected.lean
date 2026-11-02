@@ -8,6 +8,8 @@ import Mathlib.Analysis.InnerProductSpace.Basic
 import Mathlib.Geometry.Manifold.IsManifold.Basic
 import Mathlib.Geometry.Manifold.IsManifold.ExtChartAt
 import Mathlib.Topology.OpenPartialHomeomorph.Constructions
+import Mathlib.Topology.Homotopy.LocallyContractible
+import DifferentialGeometry.Topology.FundamentalGroup.FiniteGeneration.FiniteLocalCover
 
 open Set Function Filter Metric Bundle Manifold
 open scoped Topology Manifold ContDiff
@@ -40,6 +42,13 @@ theorem contractible_loops_nullhomotopic_in_subset
   obtain ⟨F, _⟩ :=
     (isSimplyConnected_iff_exists_homotopy_refl_forall_mem.mp hSC).2 x γ hmem
   exact Quotient.sound ⟨F⟩
+
+theorem semilocallySimplyConnectedSpace_of_stronglyLocallyContractible
+    (X : Type*) [TopologicalSpace X] [StronglyLocallyContractibleSpace X] :
+    SemilocallySimplyConnectedSpace X := by
+  refine ⟨fun x => ?_⟩
+  obtain ⟨U, hU, hUc⟩ := (StronglyLocallyContractibleSpace.contractible_basis x).ex_mem
+  exact ⟨U, hU, fun γ hγ => contractible_loops_nullhomotopic_in_subset γ hγ⟩
 
 section ChartContractible
 
@@ -90,11 +99,14 @@ theorem exists_contractible_open_nhd (x : M) :
 include I in
 omit [InnerProductSpace ℝ E] [IsManifold I ∞ M] in
 theorem manifold_semilocallySimplyConnectedSpace :
-    SemilocallySimplyConnectedSpace M := ⟨by
-  intro x
-  obtain ⟨U, hU_open, hxU, hU_contr⟩ := exists_contractible_open_nhd (I := I) x
-  refine ⟨U, hU_open.mem_nhds hxU, fun γ hγU => ?_⟩
-  exact contractible_loops_nullhomotopic_in_subset γ hγU⟩
+    SemilocallySimplyConnectedSpace M := by
+  let : StronglyLocallyContractibleSpace E :=
+    DifferentialGeometry.Topology.normed_stronglyLocallyContractible E
+  let : StronglyLocallyContractibleSpace H :=
+    I.toHomeomorph.isOpenEmbedding.stronglyLocallyContractibleSpace
+  let : StronglyLocallyContractibleSpace M :=
+    DifferentialGeometry.Topology.charted_stronglyLocallyContractible H M
+  exact semilocallySimplyConnectedSpace_of_stronglyLocallyContractible M
 
 end ChartContractible
 

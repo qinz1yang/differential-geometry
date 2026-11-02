@@ -131,21 +131,27 @@ theorem openSimplex_subset_interior_of_frontier_inter_eq
     (htrace : frontier K.space ∩ convexHull ℝ (t : Set E) =
       ⋃ v ∈ s, convexHull ℝ ((t.erase v : Finset E) : Set E)) :
     openSimplex s ⊆ interior K.space := by
-  have hclosed : IsClosed K.space := (isPolyhedron_space K).isCompact.isClosed
+  let P := (faceStarComplex K s).space
+  let A := ⋃ v ∈ s, convexHull ℝ ((t.erase v : Finset E) : Set E)
+  let _ : Finite (faceStarComplex K s).faces := (faceStarComplex_faces_finite K s).to_subtype
+  have hPclosed : IsClosed P := (isPolyhedron_space (faceStarComplex K s)).isCompact.isClosed
+  have hPK : P ⊆ K.space := space_mono_of_faces_subset (faceStarComplex_faces_subset K s)
+  have htP : t ∈ (faceStarComplex K s).faces := mem_faceStarComplex_faces_of_subset K ht hst
   intro x hx
   have hxt : x ∈ convexHull ℝ (t : Set E) :=
     convexHull_mono (Finset.coe_subset.mpr hst) (openSimplex_subset_convexHull s hx)
-  have hxK := K.convexHull_subset_space ht hxt
-  have hxnot : x ∉ frontier K.space := by
+  have hxP : x ∈ P := (faceStarComplex K s).convexHull_subset_space htP hxt
+  have hxnot : x ∉ frontier P := by
     intro hxfront
-    have hxunion : x ∈ ⋃ v ∈ s, convexHull ℝ ((t.erase v : Finset E) : Set E) := by
-      rw [← htrace]
-      exact ⟨hxfront, hxt⟩
-    obtain ⟨v, hvs, hxv⟩ := mem_iUnion₂.mp hxunion
+    have hxunion : x ∈ frontier P ∩ convexHull ℝ (t : Set E) := ⟨hxfront, hxt⟩
+    rw [frontier_faceStarComplex_inter_convexHull K ht hst htrace] at hxunion
+    obtain ⟨v, hvs, hxv⟩ := mem_iUnion₂.mp (show x ∈ A from hxunion)
     have hsub : s ⊆ t.erase v := subset_of_mem_openSimplex_of_mem_convexHull
       (K.indep ht) hst (Finset.erase_subset v t) hx hxv
     exact Finset.notMem_erase v t (hsub hvs)
-  rw [hclosed.frontier_eq] at hxnot
-  exact Classical.byContradiction fun h => hxnot ⟨hxK, h⟩
+  have hxint : x ∈ interior P := by
+    rw [hPclosed.frontier_eq] at hxnot
+    exact Classical.byContradiction fun h => hxnot ⟨hxP, h⟩
+  exact interior_mono hPK hxint
 
 end DifferentialGeometry.Topology.PiecewiseLinear

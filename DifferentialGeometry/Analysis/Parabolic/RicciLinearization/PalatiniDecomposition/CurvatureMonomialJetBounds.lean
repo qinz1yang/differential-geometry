@@ -1,6 +1,7 @@
 import DifferentialGeometry.Analysis.Parabolic.RicciLinearization.PalatiniDecomposition.CovariantDerivativeTerm
 import DifferentialGeometry.Analysis.Parabolic.RicciLinearization.PalatiniDecomposition.LieCovariantDerivative
 import DifferentialGeometry.Analysis.Sobolev.TensorHilbert.RicciDeTurck.Remainder.ResidualField.GridWindow.BackgroundDecomposition.MultilinearIdentities
+import DifferentialGeometry.Analysis.Sobolev.TensorHilbert.GridWindow.L2Envelope
 
 open DifferentialGeometry.TensorMetric (riemannianFiberNormSq riemannianFiberNormSq_nonneg
   riemannianFiberNormSq_sum_le_card_mul)
@@ -610,7 +611,7 @@ theorem exists_curvatureDecompositionMonomialCoeffField_ccTensor02Symm_metricPer
   obtain ⟨C, hC_nn, hpt⟩ := curvatureDecompositionMonomialCoeffField_pointwise_gridWindow (I := I) (M := M)
     g₀ hδ₁_lt σ
   obtain ⟨Kg, hKg_nn, hKg⟩ :=
-    iteratedCovGrad_normSq_tameEnvelope_of_gridWindow_rank42 (I := I) (M := M) g₀ a ha_super hR
+    exists_l2JetWindow_of_pointwise_gridWindow (I := I) (M := M) g₀ a ha_super hR
   refine ⟨fun i => C i * ∑ k ∈ Finset.range (i + 2), Kg k,
     fun i => mul_nonneg (hC_nn i) (Finset.sum_nonneg fun k _ => hKg_nn k), ?_⟩
   intro T δ hδ_le hδ hδZ hball i s hs
@@ -655,12 +656,13 @@ theorem exists_curvatureDecompositionMonomialCoeffField_ccTensor02Symm_metricPer
       simpa only [one_mul] using mul_le_mul_of_nonneg_right hs2
         (riemannianFiberNormSq_nonneg (I := I) (M := M) g₀ 0 (2 + l) x
           ((iteratedCovGrad (I := I) g₀ 0 2 l T).toSection x))
-    exact hKg T hball i (C i) (hC_nn i)
+    exact hKg T hball 4 2 i
       (curvatureActionMonomialCoeffField (I := I) (M := M) g₀
         (metricPerturbationPath (I := I) g₀ T 0 hδ hδZ s)
         (ccTensorUnitValueSection (I := I) (M := M) g₀ (ccTensor02Symm (I := I) (M := M) g₀ T))
         (ccTensorUnitValueSection_contMDiff (I := I) (M := M) g₀
           (ccTensor02Symm (I := I) (M := M) g₀ T)) σ)
+      (C i) (hC_nn i)
       (fun x => hpt (metricPerturbationPath (I := I) g₀ T 0 hδ hδZ s)
         (convexPerturbation (I := I) g₀ T 0 s) T htie hδ_le' hδ0 hδP hδ hPS i x)
   · let _ : IsEmpty M := not_nonempty_iff.mp hM

@@ -25,14 +25,14 @@ variable (K : HypDatum)
 
 section Deck
 
-def deck (n : ℤ) : ModelCoordinates ≃ₘ⟮𝓡 3, 𝓡 3⟯ ModelCoordinates := fibreTranslation (n * K.ℓ)
+protected def deck (n : ℤ) : ModelCoordinates ≃ₘ⟮𝓡 3, 𝓡 3⟯ ModelCoordinates := fibreTranslation (n * K.ℓ)
 
 theorem metric_deck (n : ℤ) :
     Diffeomorph.pullbackMetric K.m.coneProfile.metric (K.deck n) = K.m.coneProfile.metric :=
   fibreTranslation_isometry _ _
 
 theorem hb_deck (n : ℤ) (x : ModelCoordinates) : hb (K.deck n x) = hb x := by
-  rw [hb, hb, deck, planeOf_fibreTranslation]
+  rw [hb, hb, HypDatum.deck, planeOf_fibreTranslation]
 
 theorem planeOf_deck (n : ℤ) (x : ModelCoordinates) : planeOf (K.deck n x) = planeOf x :=
   planeOf_fibreTranslation _ _
@@ -52,7 +52,7 @@ theorem liftP_deck (n : ℤ) (x : ModelCoordinates) : K.liftP (K.deck n x) = K.l
   K.liftP_shift n (K.hb_deck n x) (K.div_deck n x)
 
 theorem liftM_deck (n : ℤ) (x : ModelCoordinates) : K.liftM (K.deck n x) = K.liftM x := by
-  unfold liftM
+  unfold HypDatum.liftM
   apply congrArg conjPair
   apply K.liftP_shift (-n)
   · rw [hb_reflectMap, hb_reflectMap, hb_deck]
@@ -185,7 +185,7 @@ theorem liftM_screwThree {y : ModelCoordinates} (hp : hb y ∈ patchOne K.D) :
   have hre : 3 / 2 < (K.D.f z).re := hp.2.2.2.2.2.1
   have hfl : K.D.f (K.σ.refl 1 z) = conj (K.D.f z) := K.D.f_refl 1 z hV
   have hθ := K.phase.theta_wallOne (z := z) (z' := K.σ.refl 1 z) hre (K.ψ₁_refl z hz1)
-  unfold liftM liftP conjPair
+  unfold HypDatum.liftM liftP conjPair
   rw [hb_reflectMap, K.conj_hb_screwThree, ← hz, hfl, Complex.conj_conj,
     reflectMap_two, K.two_screwThree]
   congr 1
@@ -255,7 +255,7 @@ theorem liftM_screwTwo_symm {y : ModelCoordinates} (hp : hb y ∈ patchTwo K.D) 
   have hθ := K.phase.theta_wallTwo (z := z) (z' := K.σ.refl 2 z) hre1 hre2 hn K.ℓ_ne
     (K.wallTwo' hz1)
   have hψ := K.ψ₂_conj (K.σ.refl 2 z) hz2
-  unfold liftM liftP conjPair
+  unfold HypDatum.liftM liftP conjPair
   rw [hb_reflectMap, K.hb_screwTwo_symm, Complex.conj_conj, ← hz, hfl, Complex.conj_conj,
     reflectMap_two, K.two_screwTwo_symm, ← hz, hψ]
   congr 1

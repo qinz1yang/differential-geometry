@@ -86,6 +86,9 @@ theorem nonempty_prescribedCuspMeridian_of_compressible_seam
         ∃ u : C(closedDisk, (postStage F.observation t).Carrier),
           isExteriorSpanningDisk (E'.region t) ((portLoopMap E' i' q' t ht).comp loop) u) :
     Nonempty (PrescribedCuspMeridian L.cores) := by
+  have hK_keep := hK
+  have hAdm_keep := hadm
+  have hDec_keep := hdec
   obtain ⟨E, hE, i, q, y, φ, hφ, hn⟩ :=
     exists_persistentCuspExterior_compressible_port L j hj C s x hcomp hperi
       (decompositionPresentation (L.decomposition j C)).presentation

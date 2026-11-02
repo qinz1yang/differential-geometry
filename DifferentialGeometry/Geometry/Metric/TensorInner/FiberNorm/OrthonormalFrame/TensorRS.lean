@@ -326,7 +326,7 @@ lemma exists_tangent_orthonormalBasisS_with_norm_sum
   · intro S
     rfl
 
-lemma map_finset_sum {X Y : Type*}
+protected lemma map_finset_sum {X Y : Type*}
     [TopologicalSpace X] [AddCommMonoid X] [Module ℝ X]
     [TopologicalSpace Y] [AddCommMonoid Y] [Module ℝ Y]
     {ι : Type*} (f : X →L[ℝ] Y) (t : Finset ι) (u : ι → X) :
@@ -438,7 +438,7 @@ lemma tensorRS_dualFrame_expansion
       ∑ K : Fin r → Fin n,
         (τ (fun k : Fin r => e (K k))) • Tclm (coframeS (I := I) (M := M) g x r e K) := by
     conv_lhs => rw [hτexp]
-    rw [map_finset_sum Tclm]
+    rw [TensorMetric.map_finset_sum Tclm]
     refine Finset.sum_congr rfl (fun K _ => ?_)
     rw [ContinuousLinearMap.map_smul]
   have hTcoframe : ∀ K : Fin r → Fin n,

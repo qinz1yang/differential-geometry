@@ -1,4 +1,6 @@
 import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition.StageFaceModelOBDe
+import DifferentialGeometry.Geometry.Collapse.EdgeDisk.CompactDomain
+import DifferentialGeometry.Topology.Maps.Proper.FibreNeighborhood
 
 set_option autoImplicit false
 
@@ -39,9 +41,10 @@ theorem edge_tube (P : EdgeBundle W) {Ω : Set W.Carrier} (hΩ : IsOpen Ω) {c�
       exact ⟨y.1, ⟨hy, y.2⟩, rfl⟩
     · rintro ⟨x, ⟨hx1, hx2⟩, rfl⟩
       exact ⟨⟨x, hx2⟩, hx1, rfl⟩
-  obtain ⟨U, hU, hc₀U, -, hUsub⟩ := Geometry.Collapse.EdgeDisk.exists_open_tube_subset
-    hproper.isClosedMap (N := g ⁻¹' Ω) (hΩ.preimage hg.continuous)
-    (c₀ := c₀) (fun y hy => hfib y.1 hy y.2) (V := Set.univ) isOpen_univ trivial
+  obtain ⟨U, hU, hc₀U, hUsub⟩ :=
+    DifferentialGeometry.Topology.exists_isOpen_fibre_subset_of_isClosedMap
+      hproper.isClosedMap (N := g ⁻¹' Ω) (hΩ.preimage hg.continuous)
+      (y₀ := c₀) (fun y hy => hfib y.1 hy y.2)
   exact ⟨U, hU, hc₀U, fun x hx hT => hUsub (show (⟨x, hT⟩ : Y) ∈ f ⁻¹' U from hx)⟩
 
 namespace StageCutRows74
@@ -127,8 +130,11 @@ theorem mfderiv_descended_ne_zero (F : JunctionFaceFacts74 A D R) (e : R.edge.Ed
     exact ⟨z, hz⟩
   have hzd : (z : W.Carrier) ∈ R.edge.disk e.1 := ⟨z, ⟨hz1, hz2⟩, rfl⟩
   have hzF := F.horizontal_disk e hzd
-  intro h0
-  apply R.slimPieces.residualFn_mfderiv_ne_zero (F.horizontal e) hzF
+  have hFne := R.slimPieces.residualFn_mfderiv_ne_zero (F.horizontal e) hzF
+  have hF : MDifferentiableAt W.model 𝓘(ℝ, ℝ)
+      (R.slimPieces.residualFn (F.horizontal e)) (z : W.Carrier) := by
+    by_contra hn
+    exact hFne (mfderiv_zero_of_not_mdifferentiableAt hn)
   have hbd' : MDifferentiableAt (𝓡 1) 𝓘(ℝ, ℝ) b (R.edge.proj z) := by
     rw [hz1]
     exact hbd
@@ -140,13 +146,10 @@ theorem mfderiv_descended_ne_zero (F : JunctionFaceFacts74 A D R) (e : R.edge.Ed
       (hN'.mem_nhds (hdisk hzd))] with w hw
     obtain ⟨hws, hweq⟩ := hNeq w hw
     have hww : (⟨(w : W.Carrier), hws⟩ : R.edge.source) = w := Subtype.ext rfl
-    rw [hww] at hweq
-    exact hweq
-  rw [← mfderiv_restrict_open (I := W.model) (J := 𝓘(ℝ, ℝ))
-    (R.slimPieces.residualFn (F.horizontal e)) R.edge.source z, hev.mfderiv_eq,
-    mfderiv_comp z hbd' hproj, hz1, h0]
-  ext v
-  rfl
+    rwa [hww] at hweq
+  have h := DifferentialGeometry.Geometry.Collapse.EdgeDisk.mfderiv_ne_zero_of_descent
+    R.edge.source z hproj hbd' hF hFne hev
+  rwa [hz1] at h
 
 theorem exists_hprim_of_descended (F : JunctionFaceFacts74 A D R) (cov : CutCoverFacts74 A D)
     (hKR : ∀ F : NeighbourFace A.zero A.cusp, neighbourSet F ∩ D.slimSet ⊆

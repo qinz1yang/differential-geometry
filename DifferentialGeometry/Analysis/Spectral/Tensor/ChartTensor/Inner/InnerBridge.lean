@@ -1,4 +1,5 @@
 import DifferentialGeometry.Analysis.Spectral.Tensor.ChartTensor.Inner.Defs
+import DifferentialGeometry.Geometry.TensorField.Defs
 
 noncomputable section
 
@@ -123,6 +124,58 @@ lemma chartRSTwist_apply
               b))).compContinuousLinearMap
         (fun _ : Fin s => chartTrivializationLinearMap (I := I) (M := M) α b) := by
   rfl
+
+noncomputable def chartTransitionLinearEquiv
+    (α : M) {b : M}
+    (hb : b ∈ (trivializationAt E (TangentSpace I) α).baseSet) :
+    E ≃L[ℝ] E :=
+  LinearEquiv.toContinuousLinearEquiv
+    { toFun := chartTrivializationLinearMap (I := I) (M := M) α b
+      invFun := chartTrivializationLinearMapSymm (I := I) (M := M) α b
+      left_inv := chartJinv_chartJ (I := I) (M := M) α hb
+      right_inv := chartJ_chartJinv (I := I) (M := M) α hb
+      map_add' := fun x y =>
+        map_add (chartTrivializationLinearMap (I := I) (M := M) α b) x y
+      map_smul' := fun c x =>
+        map_smul (chartTrivializationLinearMap (I := I) (M := M) α b) c x }
+
+@[simp]
+lemma chartTransitionLinearEquiv_apply
+    (α b : M) (hb : b ∈ (trivializationAt E (TangentSpace I) α).baseSet)
+    (v : E) :
+    chartTransitionLinearEquiv (I := I) (M := M) α hb v =
+      chartTrivializationLinearMap (I := I) (M := M) α b v := rfl
+
+@[simp]
+lemma chartTransitionLinearEquiv_symm_apply
+    (α b : M) (hb : b ∈ (trivializationAt E (TangentSpace I) α).baseSet)
+    (v : E) :
+    (chartTransitionLinearEquiv (I := I) (M := M) α hb).symm v =
+      chartTrivializationLinearMapSymm (I := I) (M := M) α b v := rfl
+
+lemma chartRSTwist_eq_congrLinearEquiv
+    (α b : M) (hb : b ∈ (trivializationAt E (TangentSpace I) α).baseSet)
+    (r s : ℕ) (T : TensorRSModel r s ℝ E) :
+    chartRSTwist (I := I) (M := M) α b r s T =
+      TensorRSModel.congrLinearEquiv
+        (chartTransitionLinearEquiv (I := I) (M := M) α hb) r s T := by
+  refine ContinuousLinearMap.ext ?_
+  intro α'
+  rw [chartRSTwist_apply]
+  have hL : ((chartTransitionLinearEquiv (I := I) (M := M) α hb : E ≃L[ℝ] E) :
+      E →L[ℝ] E) = chartTrivializationLinearMap (I := I) (M := M) α b := by
+    ext v
+    rfl
+  have hL' : (((chartTransitionLinearEquiv (I := I) (M := M) α hb).symm : E ≃L[ℝ] E) :
+      E →L[ℝ] E) = chartTrivializationLinearMapSymm (I := I) (M := M) α b := by
+    ext v
+    rfl
+  rw [TensorRSModel.congrLinearEquiv]
+  rw [ContinuousLinearEquiv.arrowCongr_apply]
+  rw [ContinuousLinearEquiv.continuousMultilinearMapCongrLeft_apply]
+  rw [ContinuousLinearEquiv.continuousMultilinearMapCongrLeft_symm]
+  rw [ContinuousLinearEquiv.continuousMultilinearMapCongrLeft_apply]
+  rw [hL, hL']
 
 lemma chartLowerAllUpperIndices_model_compChartJ
     (g : SmoothRiemannianMetric I M) (r s : ℕ) (α : M) {b : M}

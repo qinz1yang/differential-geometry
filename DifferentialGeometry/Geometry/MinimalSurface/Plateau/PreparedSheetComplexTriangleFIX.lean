@@ -47,6 +47,10 @@ import Mathlib.MeasureTheory.SpecificCodomains.Pi
 import Mathlib.RingTheory.Derivation.Lie
 import Mathlib.Tactic
 import DifferentialGeometry.Topology.PiecewiseLinear.ConvexCone
+import DifferentialGeometry.Analysis.Calculus.RadialProjection
+import DifferentialGeometry.Analysis.Convex.GaugeRescale.Lipschitz
+import DifferentialGeometry.Analysis.Convex.SupportingHyperplane
+import DifferentialGeometry.Topology.MetricSpace.Sublevel
 
 set_option autoImplicit false
 noncomputable section
@@ -184,52 +188,13 @@ theorem radialGrid_surjOn :
 
 theorem norm_radialGrid_sub_le_aux {z w : ℂ} (h : ‖w‖ ≤ ‖z‖) :
     ‖radialGrid z - radialGrid w‖ ≤ 6 * ‖z - w‖ := by
-  have hn := norm_nonneg (z - w)
-  by_cases hz : z = 0
-  · have : w = 0 := by
-      rw [hz, norm_zero] at h
-      exact norm_le_zero_iff.mp h
-    rw [hz, this]; simp
-  have hzn : 0 < ‖z‖ := norm_pos_iff.mpr hz
-  by_cases hw : w = 0
-  · rw [hw, radialGrid_zero, sub_zero, norm_radialGrid, sub_zero]
-    have := triGauge_le z
-    linarith
-  have hwn : 0 < ‖w‖ := norm_pos_iff.mpr hw
-  set gz := triGauge z
-  set gw := triGauge w
-  have hdec : radialGrid z - radialGrid w =
-      (gz / ‖z‖) • (z - w) + (gz / ‖z‖ - gw / ‖w‖) • w := by
-    simp only [radialGrid, smul_sub, sub_smul]
-    abel
-  have hgz : gz ≤ 2 * ‖z‖ := triGauge_le z
-  have hgw : gw ≤ 2 * ‖w‖ := triGauge_le w
-  have hgz0 : 0 ≤ gz := triGauge_nonneg z
-  have hgw0 : 0 ≤ gw := triGauge_nonneg w
-  have hdiff : |gz - gw| ≤ 2 * ‖z - w‖ := abs_triGauge_sub_le z w
-  have hnorm : |‖w‖ - ‖z‖| ≤ ‖z - w‖ := by
-    rw [abs_sub_comm]; exact abs_norm_sub_norm_le z w
-  have h1 : ‖(gz / ‖z‖) • (z - w)‖ ≤ 2 * ‖z - w‖ := by
-    rw [norm_smul, Real.norm_of_nonneg (div_nonneg hgz0 hzn.le)]
-    have : gz / ‖z‖ ≤ 2 := by rw [div_le_iff₀ hzn]; linarith
-    exact mul_le_mul_of_nonneg_right this hn
-  have h2 : ‖(gz / ‖z‖ - gw / ‖w‖) • w‖ ≤ 4 * ‖z - w‖ := by
-    rw [norm_smul, Real.norm_eq_abs]
-    have hkey : (gz / ‖z‖ - gw / ‖w‖) * ‖w‖ = (gz * ‖w‖ - gw * ‖z‖) / ‖z‖ := by
-      field_simp
-    rw [show |gz / ‖z‖ - gw / ‖w‖| * ‖w‖ = |(gz / ‖z‖ - gw / ‖w‖) * ‖w‖| by
-      rw [abs_mul, abs_of_pos hwn], hkey, abs_div, abs_of_pos hzn, div_le_iff₀ hzn]
-    have hsplit : gz * ‖w‖ - gw * ‖z‖ = (gz - gw) * ‖w‖ + gw * (‖w‖ - ‖z‖) := by ring
-    rw [hsplit]
-    refine (abs_add_le _ _).trans ?_
-    rw [abs_mul, abs_mul, abs_of_nonneg hwn.le, abs_of_nonneg hgw0]
-    have e1 : |gz - gw| * ‖w‖ ≤ 2 * ‖z - w‖ * ‖z‖ :=
-      mul_le_mul hdiff h (norm_nonneg w) (by positivity)
-    have e2 : gw * |‖w‖ - ‖z‖| ≤ 2 * ‖w‖ * ‖z - w‖ :=
-      mul_le_mul hgw hnorm (abs_nonneg _) (by positivity)
-    nlinarith [mul_le_mul_of_nonneg_left h hn]
-  rw [hdec]
-  exact (norm_add_le _ _).trans (by linarith)
+  have _ : ‖w‖ ≤ ‖z‖ := h
+  have hmain := (DifferentialGeometry.Analysis.Convex.lipschitzWith_gaugeRescale (g := triGauge) (c := 2) (L := 2)
+    triGauge_nonneg triGauge_le abs_triGauge_sub_le).dist_le_mul z w
+  rw [dist_eq_norm, dist_eq_norm] at hmain
+  have hconst : ((2 * 2 + 2 : ℝ≥0) : ℝ) = 6 := by norm_num
+  rw [hconst] at hmain
+  simpa only [radialGrid] using hmain
 
 theorem norm_radialGrid_sub_le (z w : ℂ) :
     ‖radialGrid z - radialGrid w‖ ≤ 6 * ‖z - w‖ := by
@@ -238,10 +203,13 @@ theorem norm_radialGrid_sub_le (z w : ℂ) :
   · rw [norm_sub_rev, norm_sub_rev z w]
     exact norm_radialGrid_sub_le_aux h
 
-theorem radialGrid_lipschitz : LipschitzWith 6 radialGrid :=
-  LipschitzWith.of_dist_le_mul fun z w => by
-    rw [dist_eq_norm, dist_eq_norm]
-    exact_mod_cast norm_radialGrid_sub_le z w
+theorem radialGrid_lipschitz : LipschitzWith 6 radialGrid := by
+  have h := DifferentialGeometry.Analysis.Convex.lipschitzWith_gaugeRescale (g := triGauge) (c := 2) (L := 2)
+    triGauge_nonneg triGauge_le abs_triGauge_sub_le
+  have hconst : (2 * 2 + 2 : ℝ≥0) = 6 := by norm_num
+  rw [hconst] at h
+  change LipschitzWith 6 (fun x : ℂ => (triGauge x / ‖x‖) • x)
+  exact h
 
 def sectorMap (ℓ : ℂ →L[ℝ] ℝ) (z : ℂ) : ℂ := (ℓ z / ‖z‖) • z
 
@@ -249,76 +217,35 @@ def sectorInv (ℓ : ℂ →L[ℝ] ℝ) (w : ℂ) : ℂ := (‖w‖ / ℓ w) •
 
 theorem contDiffAt_sectorMap (ℓ : ℂ →L[ℝ] ℝ) {z : ℂ} (hz : z ≠ 0) :
     ContDiffAt ℝ ∞ (sectorMap ℓ) z := by
-  unfold sectorMap
-  exact ((ℓ.contDiff.contDiffAt).div (contDiffAt_norm ℝ hz) (norm_ne_zero_iff.mpr hz)).smul
-    contDiffAt_id
+  change ContDiffAt ℝ ∞ (DifferentialGeometry.Analysis.sectorMap ℓ) z
+  exact DifferentialGeometry.Analysis.contDiffAt_sectorMap ℓ hz
 
 theorem contDiffOn_sectorMap (ℓ : ℂ →L[ℝ] ℝ) :
-    ContDiffOn ℝ ∞ (sectorMap ℓ) {z : ℂ | z ≠ 0} :=
-  fun _ hz => (contDiffAt_sectorMap ℓ hz).contDiffWithinAt
+    ContDiffOn ℝ ∞ (sectorMap ℓ) {z : ℂ | z ≠ 0} := by
+  change ContDiffOn ℝ ∞ (DifferentialGeometry.Analysis.sectorMap ℓ) {z : ℂ | z ≠ 0}
+  exact DifferentialGeometry.Analysis.contDiffOn_sectorMap ℓ
 
 theorem contDiffAt_sectorInv (ℓ : ℂ →L[ℝ] ℝ) {w : ℂ} (hw : w ≠ 0) (hℓ : ℓ w ≠ 0) :
     ContDiffAt ℝ ∞ (sectorInv ℓ) w := by
-  unfold sectorInv
-  exact ((contDiffAt_norm ℝ hw).div ℓ.contDiff.contDiffAt hℓ).smul contDiffAt_id
+  change ContDiffAt ℝ ∞ (DifferentialGeometry.Analysis.sectorInv ℓ) w
+  exact DifferentialGeometry.Analysis.contDiffAt_sectorInv ℓ hw hℓ
 
 theorem sectorInv_sectorMap (ℓ : ℂ →L[ℝ] ℝ) {z : ℂ} (hz : 0 < ℓ z) :
     sectorInv ℓ (sectorMap ℓ z) = z := by
-  have hz0 : z ≠ 0 := by rintro rfl; simp at hz
-  have hzn : 0 < ‖z‖ := norm_pos_iff.mpr hz0
-  have hℓψ : ℓ (sectorMap ℓ z) = ℓ z / ‖z‖ * ℓ z := by
-    rw [sectorMap, map_smul, smul_eq_mul]
-  have hnψ : ‖sectorMap ℓ z‖ = ℓ z := by
-    rw [sectorMap, norm_smul, Real.norm_of_nonneg (div_nonneg hz.le hzn.le)]
-    field_simp
-  unfold sectorInv
-  rw [hnψ, hℓψ, sectorMap, smul_smul]
-  rw [show ℓ z / (ℓ z / ‖z‖ * ℓ z) * (ℓ z / ‖z‖) = 1 by field_simp, one_smul]
+  change DifferentialGeometry.Analysis.sectorInv ℓ
+    (DifferentialGeometry.Analysis.sectorMap ℓ z) = z
+  exact DifferentialGeometry.Analysis.sectorInv_sectorMap ℓ hz
 
 theorem injective_fderiv_sectorMap (ℓ : ℂ →L[ℝ] ℝ) {z : ℂ} (hz : 0 < ℓ z) :
     Function.Injective (fderiv ℝ (sectorMap ℓ) z) := by
-  have hz0 : z ≠ 0 := by rintro rfl; simp at hz
-  have hzn : 0 < ‖z‖ := norm_pos_iff.mpr hz0
-  have hψ := contDiffAt_sectorMap ℓ hz0
-  have hℓψ : 0 < ℓ (sectorMap ℓ z) := by
-    have : ℓ (sectorMap ℓ z) = ℓ z / ‖z‖ * ℓ z := by
-      rw [sectorMap, map_smul, smul_eq_mul]
-    rw [this]; positivity
-  have hψ0 : sectorMap ℓ z ≠ 0 := by intro h; rw [h] at hℓψ; simp at hℓψ
-  have hχ := contDiffAt_sectorInv ℓ hψ0 hℓψ.ne'
-  have hev : (sectorInv ℓ ∘ sectorMap ℓ) =ᶠ[𝓝 z] id := by
-    have hopen : IsOpen {z' : ℂ | 0 < ℓ z'} := isOpen_lt continuous_const ℓ.continuous
-    filter_upwards [hopen.mem_nhds hz] with z' hz'
-    exact sectorInv_sectorMap ℓ hz'
-  have hcomp := fderiv_comp z (hχ.differentiableAt (by simp)) (hψ.differentiableAt (by simp))
-  rw [hev.fderiv_eq, fderiv_id] at hcomp
-  intro v₁ v₂ h
-  have e1 : (ContinuousLinearMap.id ℝ ℂ) v₁ =
-      (fderiv ℝ (sectorInv ℓ) (sectorMap ℓ z)) (fderiv ℝ (sectorMap ℓ) z v₁) := by
-    rw [hcomp]; rfl
-  have e2 : (ContinuousLinearMap.id ℝ ℂ) v₂ =
-      (fderiv ℝ (sectorInv ℓ) (sectorMap ℓ z)) (fderiv ℝ (sectorMap ℓ) z v₂) := by
-    rw [hcomp]; rfl
-  rw [← h] at e2
-  exact e1.trans e2.symm
+  change Function.Injective (fderiv ℝ (DifferentialGeometry.Analysis.sectorMap ℓ) z)
+  exact DifferentialGeometry.Analysis.injective_fderiv_sectorMap ℓ hz
 
 theorem mem_frontier_sublevel {X : Type*} [NormedAddCommGroup X] [NormedSpace ℝ X]
     {F : X → ℝ} (hF : Continuous F) (hhom : ∀ (t : ℝ) (x : X), 0 ≤ t → F (t • x) = t * F x)
     {x : X} (hx : F x = 1) : x ∈ frontier {y : X | F y ≤ 1} := by
-  have hclosed : IsClosed {y : X | F y ≤ 1} := isClosed_le hF continuous_const
-  refine ⟨subset_closure (show x ∈ {y : X | F y ≤ 1} from hx.le), fun hint => ?_⟩
-  have hnhds : {y : X | F y ≤ 1} ∈ 𝓝 x := mem_interior_iff_mem_nhds.mp hint
-  have hcont : ContinuousAt (fun t : ℝ => t • x) 1 :=
-    (continuous_id.smul continuous_const).continuousAt
-  have hpre : {t : ℝ | t • x ∈ {y : X | F y ≤ 1}} ∈ 𝓝 (1 : ℝ) :=
-    hcont.preimage_mem_nhds (by simpa using hnhds)
-  obtain ⟨ε, hε, hball⟩ := Metric.mem_nhds_iff.mp hpre
-  have hmem : (1 + ε / 2) ∈ ball (1 : ℝ) ε := by
-    rw [mem_ball, Real.dist_eq, abs_lt]
-    constructor <;> linarith
-  have h2 : F ((1 + ε / 2) • x) ≤ 1 := hball hmem
-  rw [hhom _ _ (by linarith), hx] at h2
-  linarith
+  have _ : Continuous F := hF
+  exact mem_frontier_sublevel_of_positively_homogeneous hhom hx
 
 theorem affineIndependent_triple {E : Type*} [AddCommGroup E] [Module ℝ E] [DecidableEq E]
     {a b c : E} (h : AffineIndependent ℝ ![a, b, c]) :
@@ -485,16 +412,10 @@ theorem triGauge_convex {a b : ℝ} (ha : 0 ≤ a) (hb : 0 ≤ b) (x y : ℂ) :
 theorem triGauge_eq_on_hull {s : Finset ℂ} {ℓ : ℂ →L[ℝ] ℝ}
     (hle : ∀ z, ℓ z ≤ triGauge z) (hv : ∀ v ∈ s, triGauge v = ℓ v) :
     ∀ z ∈ convexHull ℝ (s : Set ℂ), triGauge z = ℓ z := by
-  have hsub : convexHull ℝ (s : Set ℂ) ⊆ {z | triGauge z ≤ ℓ z} := by
-    refine convexHull_min (fun v hv' => ?_) ?_
-    · rw [mem_ofPred_eq]; exact (hv v hv').le
-    · intro x hx y hy a b ha hb hab
-      rw [mem_ofPred_eq] at hx hy ⊢
-      refine (triGauge_convex ha hb x y).trans ?_
-      rw [map_add, map_smul, map_smul, smul_eq_mul, smul_eq_mul]
-      nlinarith [mul_le_mul_of_nonneg_left hx ha, mul_le_mul_of_nonneg_left hy hb]
-  intro z hz
-  exact le_antisymm (hsub hz) (hle z)
+  refine ConvexOn.eqOn_convexHull_of_le_affine (g := triGauge)
+    (ℓ := ℓ.toLinearMap.toAffineMap) ?_ hle hv
+  exact ⟨convex_univ, fun x _ y _ a b ha hb hab => by
+    simpa only [smul_eq_mul] using triGauge_convex ha hb x y⟩
 
 theorem triFace_sector {σ : Finset ℂ} (hσ : σ ∈ triBoundary.faces) :
     ∃ ℓ : ℂ →L[ℝ] ℝ, (∀ z, ℓ z ≤ triGauge z) ∧

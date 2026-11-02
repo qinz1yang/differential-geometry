@@ -102,7 +102,7 @@ private lemma orientedBallChartIsotopyConcat_symm_apply_eq_of_notMem {U : Type u
   change (J (Real.smoothTransition t)).symm ((J' (Real.smoothTransition t)).symm x) = x
   rw [h1, h2]
 
-theorem orientedBallChartIsotopicAwayFromCompact.trans {U : Type u} [TopologicalSpace U]
+protected theorem orientedBallChartIsotopicAwayFromCompact.trans {U : Type u} [TopologicalSpace U]
     [ChartedSpace ThreeSpace U] [IsManifold ThreeModel ∞ U]
     {o : ManifoldOrientation ThreeModel U 3} {b b₀ b' : OrientedBallEmbedding U o} {C : Set U}
     (h : orientedBallChartIsotopicAwayFromCompact o b b₀ C)

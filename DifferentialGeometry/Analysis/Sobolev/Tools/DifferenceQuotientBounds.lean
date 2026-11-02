@@ -66,7 +66,7 @@ theorem exists_uniform_translate_diffQuot_bound_on_compact
     (hc : ∀ i, ContDiffOn ℝ 1 (c i) Ω) (hK : IsCompact K) (hKs : K ⊆ Ω) :
     ∃ δ : ℝ, 0 < δ ∧ ∃ L : ℝ, 0 ≤ L ∧ cthickening δ K ⊆ Ω ∧
       ∀ (i : ι) (k : Fin d) (s : ℝ), |s| ≤ δ → ∀ x ∈ K,
-        |translate k s (c i) x| ≤ L ∧ |diffQuot k s (c i) x| ≤ L := by
+        |Sobolev.translate k s (c i) x| ≤ L ∧ |diffQuot k s (c i) x| ≤ L := by
   classical
   let _ := Fintype.ofFinite ι
   obtain ⟨δ, hδ, hδΩ⟩ := hK.exists_cthickening_subset_open hΩ hKs
@@ -107,7 +107,7 @@ theorem exists_uniform_translate_diffQuot_bound_on_compact_family
     (hDc : ∀ i, ContinuousOn (fun p : Z × E => fderiv ℝ (c i p.1) p.2) (J ×ˢ Ω)) :
     ∃ δ : ℝ, 0 < δ ∧ ∃ L : ℝ, 0 ≤ L ∧ cthickening δ K ⊆ Ω ∧
       ∀ (i : ι) (t : Z), t ∈ J → ∀ (k : Fin d) (s : ℝ), |s| ≤ δ → ∀ x ∈ K,
-        |translate k s (c i t) x| ≤ L ∧ |diffQuot k s (c i t) x| ≤ L := by
+        |Sobolev.translate k s (c i t) x| ≤ L ∧ |diffQuot k s (c i t) x| ≤ L := by
   classical
   let _ := Fintype.ofFinite ι
   obtain ⟨δ, hδ, hδΩ⟩ := hK.exists_cthickening_subset_open hΩ hKs

@@ -23,7 +23,7 @@ open DifferentialGeometry.Geometry.Curvature
 namespace DifferentialGeometry.Analysis.Spectral
 
 open Bundle
-open scoped Manifold ContDiff
+open scoped _root_.Manifold ContDiff
 open MeasureTheory
 open DifferentialGeometry.Integral.Measure
 open DifferentialGeometry.Integral.L2

@@ -2,6 +2,7 @@ import DifferentialGeometry.Geometry.Comparison.FiniteDimensionalLocalCompactnes
 import DifferentialGeometry.Geometry.Comparison.LocalChartCovering
 import DifferentialGeometry.Geometry.Comparison.NearbyPairedChart
 import DifferentialGeometry.Topology.MetricSpace.ChartNetBound
+import DifferentialGeometry.Geometry.Comparison.BoundedCurvatureCovering
 
 set_option autoImplicit false
 
@@ -21,31 +22,8 @@ theorem exists_closedBall_net_of_local_comparison_and_dimH
     ∃ T : Finset X,
       T.card ≤ (1 + ⌈4 * (pairedChartDistortion n) ^ 2 * sqrt n * sinh (2 * R) / ε⌉₊) ^ n ∧
       (T : Set X) ⊆ closedBall o R ∧ ∀ x ∈ closedBall o R, ∃ y ∈ T, dist x y < ε := by
-  classical
-  rcases subsingleton_or_nontrivial X with hsub | hnontriv
-  · refine ⟨{o}, ?_, ?_, ?_⟩
-    · simp only [Finset.card_singleton]
-      have hpos : 0 < (1 + ⌈4 * (pairedChartDistortion n) ^ 2 * sqrt n * sinh (2 * R) / ε⌉₊) ^ n :=
-        pow_pos (by omega) _
-      omega
-    · intro x hx
-      have hx' : x = o := Finset.mem_singleton.mp hx
-      subst x
-      simpa only [mem_closedBall, dist_self] using hR.le
-    · intro x hx
-      refine ⟨o, Finset.mem_singleton_self o, ?_⟩
-      rw [Subsingleton.elim x o, dist_self]
-      exact hε
-  · let : LocallyCompactSpace (ball o (256 * R)) :=
-      locallyCompactSpace_of_local_comparison_and_dimH hcurves isOpen_ball hdim hlocal
-    have ho : o ∈ ball o (256 * R) := mem_ball_self (by positivity)
-    obtain ⟨m, hm1, hmn, q, hq, a, _, r, hr, _, φ, _, hzero, hlo, hhi⟩ :=
-      exists_centered_chart_near_of_local_comparison hcurves isOpen_ball hn hdim ho
-        (hlocal o ho) (by positivity : 0 < R / 2)
-    obtain ⟨T, hcard, hT, hnet⟩ := exists_closedBall_net_of_local_256_comparison_and_chart
-      hcurves o hR hlocal hq.2 (by omega : 0 < m) (one_le_pairedChartDistortion hn)
-      hr hε φ hzero hlo hhi
-    exact ⟨T, hcard.trans (chart_net_bound_mono_dimension hmn hR.le hε), hT, hnet⟩
+  exact exists_closedBall_net_of_local_curvature_comparison_and_dimH (κ := 1) hcurves o
+    zero_le_one le_rfl hR hε hn hdim hlocal
 
 theorem exists_closedBall_net_of_intrinsic_local_comparison_and_dimH
     {X : Type*} [MetricSpace X] [CompleteSpace X]
@@ -62,7 +40,8 @@ theorem exists_closedBall_net_of_intrinsic_local_comparison_and_dimH
     ∃ T : Finset X,
       T.card ≤ (1 + ⌈4 * (pairedChartDistortion n) ^ 2 * sqrt n * sinh (2 * R) / ε⌉₊) ^ n ∧
       (T : Set X) ⊆ closedBall o R ∧ ∀ x ∈ closedBall o R, ∃ y ∈ T, dist x y < ε := by
-  apply exists_closedBall_net_of_local_comparison_and_dimH hcurves o hR hε hn hdim
+  apply exists_closedBall_net_of_local_curvature_comparison_and_dimH (κ := 1) hcurves o
+    zero_le_one le_rfl hR hε hn hdim
   intro p hp
   exact (exists_local_fourPointComparison_intrinsicBall_iff hcurves o
     (by positivity : 0 < 256 * R) ⟨p, hp⟩).mp (hlocal ⟨p, hp⟩)

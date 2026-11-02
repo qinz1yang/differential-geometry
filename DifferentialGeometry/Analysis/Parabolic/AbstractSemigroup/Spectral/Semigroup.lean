@@ -1,6 +1,7 @@
 import Mathlib.Analysis.InnerProductSpace.l2Space
 import Mathlib.Analysis.SpecialFunctions.Exp
 import DifferentialGeometry.Analysis.Parabolic.QuasiLinear.Semigroup.BoundedC0Semigroup
+import Mathlib.Analysis.InnerProductSpace.Adjoint
 
 noncomputable section
 
@@ -299,6 +300,67 @@ theorem abstractSpectralSemigroup_apply_basis (b : HilbertBasis ι ℝ X)
     · simp [hji]
     · simp [hji]
   rw [h_sum_eq, tsum_ite_eq i]
+
+theorem abstractSpectralSemigroup_isSelfAdjoint (b : HilbertBasis ι ℝ X)
+    {lam : ι → ℝ} (hlam : ∀ i, 0 ≤ lam i) {t : ℝ} (ht : 0 ≤ t) :
+    IsSelfAdjoint (abstractSpectralSemigroup b hlam t) := by
+  rw [ContinuousLinearMap.isSelfAdjoint_iff_isSymmetric]
+  intro u v
+  change ⟪abstractSpectralSemigroup b hlam t u, v⟫_ℝ =
+    ⟪u, abstractSpectralSemigroup b hlam t v⟫_ℝ
+  rw [abstractSpectralSemigroup_apply_of_nonneg b hlam ht u,
+    abstractSpectralSemigroup_apply_of_nonneg b hlam ht v]
+  let φv : X →L[ℝ] ℝ := (innerSL ℝ).flip v
+  let φu : X →L[ℝ] ℝ := innerSL ℝ u
+  have h_lhs : ⟪∑' i : ι, heatCoeff lam t i • ⟪b i, u⟫_ℝ • b i, v⟫_ℝ =
+      ∑' i : ι, heatCoeff lam t i * ⟪b i, u⟫_ℝ * ⟪b i, v⟫_ℝ := by
+    have h_summable := summable_heatTerm b hlam ht u
+    have h_hsum := h_summable.hasSum
+    have h_inner_hsum := h_hsum.mapL φv
+    have h_summand_eq : ∀ i : ι,
+        φv (heatCoeff lam t i • ⟪b i, u⟫_ℝ • b i) =
+          heatCoeff lam t i * ⟪b i, u⟫_ℝ * ⟪b i, v⟫_ℝ := by
+      intro i
+      change ⟪heatCoeff lam t i • ⟪b i, u⟫_ℝ • b i, v⟫_ℝ = _
+      rw [real_inner_smul_left, real_inner_smul_left]
+      ring
+    have h_inner_hsum' : HasSum (fun i =>
+        heatCoeff lam t i * ⟪b i, u⟫_ℝ * ⟪b i, v⟫_ℝ)
+        (φv (∑' i, heatCoeff lam t i • ⟪b i, u⟫_ℝ • b i)) := by
+      convert h_inner_hsum using 1
+      funext i
+      exact (h_summand_eq i).symm
+    have h_apply : φv (∑' i : ι,
+          heatCoeff lam t i • ⟪b i, u⟫_ℝ • b i) =
+        ⟪∑' i, heatCoeff lam t i • ⟪b i, u⟫_ℝ • b i, v⟫_ℝ := rfl
+    rw [h_apply] at h_inner_hsum'
+    exact h_inner_hsum'.tsum_eq.symm
+  have h_rhs : ⟪u, ∑' i : ι,
+        heatCoeff lam t i • ⟪b i, v⟫_ℝ • b i⟫_ℝ =
+      ∑' i : ι, heatCoeff lam t i * ⟪b i, u⟫_ℝ * ⟪b i, v⟫_ℝ := by
+    have h_summable := summable_heatTerm b hlam ht v
+    have h_hsum := h_summable.hasSum
+    have h_inner_hsum := h_hsum.mapL φu
+    have h_summand_eq : ∀ i : ι,
+        φu (heatCoeff lam t i • ⟪b i, v⟫_ℝ • b i) =
+          heatCoeff lam t i * ⟪b i, u⟫_ℝ * ⟪b i, v⟫_ℝ := by
+      intro i
+      change ⟪u, heatCoeff lam t i • ⟪b i, v⟫_ℝ • b i⟫_ℝ = _
+      rw [real_inner_smul_right, real_inner_smul_right,
+          show ⟪u, b i⟫_ℝ = ⟪b i, u⟫_ℝ from real_inner_comm _ _]
+      ring
+    have h_inner_hsum' : HasSum (fun i =>
+        heatCoeff lam t i * ⟪b i, u⟫_ℝ * ⟪b i, v⟫_ℝ)
+        (φu (∑' i, heatCoeff lam t i • ⟪b i, v⟫_ℝ • b i)) := by
+      convert h_inner_hsum using 1
+      funext i
+      exact (h_summand_eq i).symm
+    have h_apply : φu (∑' i : ι,
+          heatCoeff lam t i • ⟪b i, v⟫_ℝ • b i) =
+        ⟪u, ∑' i, heatCoeff lam t i • ⟪b i, v⟫_ℝ • b i⟫_ℝ := rfl
+    rw [h_apply] at h_inner_hsum'
+    exact h_inner_hsum'.tsum_eq.symm
+  rw [h_lhs, h_rhs]
 
 end Parabolic
 end Analysis

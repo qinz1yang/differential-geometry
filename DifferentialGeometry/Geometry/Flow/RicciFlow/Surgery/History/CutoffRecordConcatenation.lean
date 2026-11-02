@@ -637,7 +637,7 @@ structure RawInitialPrefix (H J : RetainedCoreHistory.{u}) where
   event_heq : ∀ j : Fin H.eventCount,
     HEq (J.coreEvent (j.castLE count_le)) (H.coreEvent j)
 
-def RawInitialPrefix.refl (H : RetainedCoreHistory.{u}) : RawInitialPrefix H H where
+protected def RawInitialPrefix.refl (H : RetainedCoreHistory.{u}) : RawInitialPrefix H H where
   count_le := le_rfl
   time_eq := fun _ => rfl
   stage_eq := fun _ => rfl

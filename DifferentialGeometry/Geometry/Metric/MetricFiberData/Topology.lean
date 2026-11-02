@@ -21,7 +21,7 @@ def innerCLM (D : MetricFiberData V) : V →L[ℝ] V →L[ℝ] ℝ :=
 @[simp] theorem innerCLM_apply (D : MetricFiberData V) (v w : V) :
     D.innerCLM v w = D.inner v w := rfl
 
-theorem continuous_inner (D : MetricFiberData V) :
+protected theorem continuous_inner (D : MetricFiberData V) :
     Continuous (fun p : V × V => D.inner p.1 p.2) := by
   let _ : IsModuleTopology ℝ V := isModuleTopologyOfFiniteDimensional
   exact IsModuleTopology.continuous_bilinear_of_finite_left D.flat.toLinearMap

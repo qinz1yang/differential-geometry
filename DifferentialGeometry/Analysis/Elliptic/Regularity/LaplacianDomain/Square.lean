@@ -188,7 +188,7 @@ private theorem smoothMulH1Compl_mem_pow_two_of_gradInnerCLM_mem_image_aux
   refine ⟨f, ?_⟩
   rw [iteratedResolventL2_one]
   have h1 : (smoothMulH1Compl (I := I) (M := M) g φ u_h : H1Compl g) =
-      resolvent (I := I) (M := M) g
+      Laplacian.resolvent (I := I) (M := M) g
         (laplacianDomain.preimage (I := I) (M := M) g
           ⟨smoothMulH1Compl (I := I) (M := M) g φ u_h,
             smoothMulH1Compl_mem_laplacianDomain (I := I) (M := M) g φ hu_dom⟩) := by

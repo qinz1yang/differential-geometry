@@ -5,6 +5,7 @@ import DifferentialGeometry.Analysis.Spectral.Intrinsic.HeatSemigroup.Galerkin.E
 import DifferentialGeometry.Analysis.Spectral.Intrinsic.HeatSemigroup.Spectral.SmoothRepresentativeRealization
 import DifferentialGeometry.Analysis.Spectral.Tensor.SobolevScale.Pairing.CrossScaleCauchySchwarz
 import DifferentialGeometry.Analysis.Spectral.Intrinsic.DeTurck.Remainder.TameLipschitz.ConnectionLaplacianJetBounds
+import DifferentialGeometry.Analysis.FunctionalAnalysis.CompositionBounds
 
 open DifferentialGeometry.Geometry.Curvature
 
@@ -198,21 +199,13 @@ theorem galerkinCoordField_lipschitzWith
     (S : Finset (TensorEigenIdx (I := I) (M := M) g₀ 0 2)) :
     ∃ K : ℝ≥0, LipschitzWith K (galerkinCoordField (I := I) (M := M) g₀ g_bg a S) := by
   obtain ⟨K₀, hK₀⟩ := deTurckSobolevNHa2_lipschitzWith (I := I) (M := M) g₀ g_bg a ha_super
-  refine ⟨‖galerkinCoordDiag (I := I) (M := M) g₀ S‖₊ +
-    ‖galerkinCoordRestrict (I := I) (M := M) g₀ a S‖₊ * K₀ *
-      ‖galerkinCoordEmbed (I := I) (M := M) g₀ a S‖₊, ?_⟩
-  have hdiag : LipschitzWith ‖galerkinCoordDiag (I := I) (M := M) g₀ S‖₊
-      (galerkinCoordDiag (I := I) (M := M) g₀ S) :=
-    (galerkinCoordDiag (I := I) (M := M) g₀ S).lipschitzWith
-  have hnonlin : LipschitzWith
-      (‖galerkinCoordRestrict (I := I) (M := M) g₀ a S‖₊ * K₀ *
-        ‖galerkinCoordEmbed (I := I) (M := M) g₀ a S‖₊)
-      (fun w => galerkinCoordRestrict (I := I) (M := M) g₀ a S
-        (deTurckSobolevNonlinearity (I := I) (M := M) g₀ g_bg a
-          (galerkinCoordEmbed (I := I) (M := M) g₀ a S w))) :=
-    ((galerkinCoordRestrict (I := I) (M := M) g₀ a S).lipschitzWith.comp hK₀).comp
-      (galerkinCoordEmbed (I := I) (M := M) g₀ a S).lipschitzWith
-  exact hdiag.add hnonlin
+  obtain ⟨K', hLip, _⟩ := lipschitzWith_add_comp
+    (D := galerkinCoordDiag (I := I) (M := M) g₀ S)
+    (Rmap := galerkinCoordRestrict (I := I) (M := M) g₀ a S)
+    (E := galerkinCoordEmbed (I := I) (M := M) g₀ a S)
+    (N := deTurckSobolevNonlinearity (I := I) (M := M) g₀ g_bg a)
+    (K := K₀) hK₀
+  exact ⟨K', hLip⟩
 
 theorem galerkinCoordField_affineBound
     (g₀ g_bg : SmoothRiemannianMetric I M) (a : ℕ)
@@ -221,57 +214,23 @@ theorem galerkinCoordField_affineBound
     ∃ (C : ℝ) (K : ℝ≥0), 0 ≤ C ∧ ∀ w : EuclideanSpace ℝ {i // i ∈ S},
       ‖galerkinCoordField (I := I) (M := M) g₀ g_bg a S w‖ ≤ C + (K : ℝ) * ‖w‖ := by
   obtain ⟨K₀, hK₀⟩ := deTurckSobolevNHa2_lipschitzWith (I := I) (M := M) g₀ g_bg a ha_super
-  set Rst := galerkinCoordRestrict (I := I) (M := M) g₀ a S with hRst
-  set Emb := galerkinCoordEmbed (I := I) (M := M) g₀ a S with hEmb
-  set Diag := galerkinCoordDiag (I := I) (M := M) g₀ S with hDiag
-  set N0 : ℝ := ‖deTurckSobolevNonlinearity (I := I) (M := M) g₀ g_bg a
-    (0 : TensorHs (I := I) (M := M) g₀ 0 2 ((a : ℝ) + 2))‖ with hN0
-  refine ⟨‖Rst‖ * N0, ‖Diag‖₊ + ‖Rst‖₊ * K₀ * ‖Emb‖₊,
-    by positivity, ?_⟩
+  obtain ⟨_, _, hBd⟩ := lipschitzWith_add_comp
+    (D := galerkinCoordDiag (I := I) (M := M) g₀ S)
+    (Rmap := galerkinCoordRestrict (I := I) (M := M) g₀ a S)
+    (E := galerkinCoordEmbed (I := I) (M := M) g₀ a S)
+    (N := deTurckSobolevNonlinearity (I := I) (M := M) g₀ g_bg a)
+    (K := K₀) hK₀
+  refine ⟨‖galerkinCoordRestrict (I := I) (M := M) g₀ a S‖ *
+      ‖deTurckSobolevNonlinearity (I := I) (M := M) g₀ g_bg a 0‖,
+    ‖galerkinCoordDiag (I := I) (M := M) g₀ S‖₊ +
+      ‖galerkinCoordRestrict (I := I) (M := M) g₀ a S‖₊ * K₀ *
+        ‖galerkinCoordEmbed (I := I) (M := M) g₀ a S‖₊, by positivity, ?_⟩
   intro w
-  have hdecomp : galerkinCoordField (I := I) (M := M) g₀ g_bg a S w =
-      Diag w + Rst (deTurckSobolevNonlinearity (I := I) (M := M) g₀ g_bg a (Emb w)) := rfl
-  rw [hdecomp]
-  have hdiag_bd : ‖Diag w‖ ≤ ‖Diag‖ * ‖w‖ := Diag.le_opNorm w
-  have hN_bd : ‖deTurckSobolevNonlinearity (I := I) (M := M) g₀ g_bg a (Emb w)‖ ≤
-      N0 + (K₀ : ℝ) * ‖Emb w‖ := by
-    have hlip2 : ‖deTurckSobolevNonlinearity (I := I) (M := M) g₀ g_bg a (Emb w) -
-        deTurckSobolevNonlinearity (I := I) (M := M) g₀ g_bg a 0‖ ≤ (K₀ : ℝ) * ‖Emb w‖ := by
-      have hd := hK₀.dist_le_mul (Emb w) (0 : TensorHs (I := I) (M := M) g₀ 0 2 ((a : ℝ) + 2))
-      rw [dist_eq_norm, dist_eq_norm, sub_zero] at hd
-      exact hd
-    have htri : ‖deTurckSobolevNonlinearity (I := I) (M := M) g₀ g_bg a (Emb w)‖ ≤
-        ‖deTurckSobolevNonlinearity (I := I) (M := M) g₀ g_bg a (Emb w) -
-          deTurckSobolevNonlinearity (I := I) (M := M) g₀ g_bg a 0‖ +
-        ‖deTurckSobolevNonlinearity (I := I) (M := M) g₀ g_bg a 0‖ := by
-      calc ‖deTurckSobolevNonlinearity (I := I) (M := M) g₀ g_bg a (Emb w)‖
-          = ‖(deTurckSobolevNonlinearity (I := I) (M := M) g₀ g_bg a (Emb w) -
-              deTurckSobolevNonlinearity (I := I) (M := M) g₀ g_bg a 0) +
-              deTurckSobolevNonlinearity (I := I) (M := M) g₀ g_bg a 0‖ := by
-            rw [sub_add_cancel]
-        _ ≤ _ := norm_add_le _ _
-    rw [hN0]; linarith [htri, hlip2]
-  have hRst_bd : ‖Rst (deTurckSobolevNonlinearity (I := I) (M := M) g₀ g_bg a (Emb w))‖ ≤
-      ‖Rst‖ * ‖deTurckSobolevNonlinearity (I := I) (M := M) g₀ g_bg a (Emb w)‖ :=
-    Rst.le_opNorm _
-  have hEmb_bd : ‖Emb w‖ ≤ ‖Emb‖ * ‖w‖ := Emb.le_opNorm w
-  have hRst_nn : 0 ≤ ‖Rst‖ := norm_nonneg Rst
-  have hK₀_nn : 0 ≤ (K₀ : ℝ) := K₀.coe_nonneg
-  calc ‖Diag w + Rst (deTurckSobolevNonlinearity (I := I) (M := M) g₀ g_bg a (Emb w))‖
-      ≤ ‖Diag w‖ + ‖Rst (deTurckSobolevNonlinearity (I := I) (M := M) g₀ g_bg a (Emb w))‖ :=
-        norm_add_le _ _
-    _ ≤ ‖Diag‖ * ‖w‖ +
-          ‖Rst‖ * (N0 + (K₀ : ℝ) * ‖Emb w‖) := by
-        gcongr
-        exact le_trans hRst_bd (mul_le_mul_of_nonneg_left hN_bd hRst_nn)
-    _ ≤ ‖Diag‖ * ‖w‖ + ‖Rst‖ * (N0 + (K₀ : ℝ) * (‖Emb‖ * ‖w‖)) := by
-        gcongr
-    _ = ‖Rst‖ * N0 +
-          (‖Diag‖ + ‖Rst‖ * (K₀ : ℝ) * ‖Emb‖) * ‖w‖ := by ring
-    _ = ‖Rst‖ * N0 +
-          ((‖Diag‖₊ + ‖Rst‖₊ * K₀ * ‖Emb‖₊ : ℝ≥0) : ℝ) * ‖w‖ := by
-        push_cast [coe_nnnorm]
-        ring
+  change ‖(galerkinCoordDiag (I := I) (M := M) g₀ S) w +
+      (galerkinCoordRestrict (I := I) (M := M) g₀ a S)
+        (deTurckSobolevNonlinearity (I := I) (M := M) g₀ g_bg a
+          ((galerkinCoordEmbed (I := I) (M := M) g₀ a S) w))‖ ≤ _ + _ * ‖w‖
+  exact hBd w
 
 open scoped Classical in
 theorem exists_deTurckGalerkin_solution_on_finset

@@ -184,19 +184,19 @@ theorem tensor0SSpace_ext (s : ℕ) (x : M)
 
 omit [FiniteDimensional 𝕜 E] in
 @[simp]
-theorem Tensor0SSpace.zero_apply (s : ℕ) (x : M)
+protected theorem Tensor0SSpace.zero_apply (s : ℕ) (x : M)
     (v : Fin s → TangentSpace I x) :
     (0 : Tensor0SSpace s I x) v = 0 := rfl
 
 omit [FiniteDimensional 𝕜 E] in
 @[simp]
-theorem Tensor0SSpace.add_apply (s : ℕ) (x : M)
+protected theorem Tensor0SSpace.add_apply (s : ℕ) (x : M)
     (A B : Tensor0SSpace s I x) (v : Fin s → TangentSpace I x) :
     (A + B) v = A v + B v := rfl
 
 omit [FiniteDimensional 𝕜 E] in
 @[simp]
-theorem Tensor0SSpace.smul_apply (s : ℕ) (x : M)
+protected theorem Tensor0SSpace.smul_apply (s : ℕ) (x : M)
     (c : 𝕜) (A : Tensor0SSpace s I x) (v : Fin s → TangentSpace I x) :
     (c • A) v = c • A v := rfl
 
@@ -207,21 +207,21 @@ theorem Tensor0SSpace.nsmul_apply (s : ℕ) (x : M)
     (n • A) v = n • A v := rfl
 
 omit [FiniteDimensional 𝕜 E] in
-theorem Tensor0SSpace.neg_apply (s : ℕ) (x : M)
+protected theorem Tensor0SSpace.neg_apply (s : ℕ) (x : M)
     (A : Tensor0SSpace s I x) (v : Fin s → TangentSpace I x) :
     (-A) v = -A v := by
   rw [show -A = (-1 : 𝕜) • A by exact (neg_one_smul 𝕜 A).symm,
     Tensor0SSpace.smul_apply, neg_one_smul]
 
 omit [FiniteDimensional 𝕜 E] in
-theorem Tensor0SSpace.sub_apply (s : ℕ) (x : M)
+protected theorem Tensor0SSpace.sub_apply (s : ℕ) (x : M)
     (A B : Tensor0SSpace s I x) (v : Fin s → TangentSpace I x) :
     (A - B) v = A v - B v := by
   rw [sub_eq_add_neg, Tensor0SSpace.add_apply, Tensor0SSpace.neg_apply,
     sub_eq_add_neg]
 
 omit [FiniteDimensional 𝕜 E] in
-theorem Tensor0SSpace.sum_apply {α : Type*} (t : Finset α) (s : ℕ) (x : M)
+protected theorem Tensor0SSpace.sum_apply {α : Type*} (t : Finset α) (s : ℕ) (x : M)
     (A : α → Tensor0SSpace s I x) (v : Fin s → TangentSpace I x) :
     (∑ i ∈ t, A i) v = ∑ i ∈ t, A i v := by
   classical
@@ -269,7 +269,7 @@ theorem Tensor0SSpace.map_smul_univ {s : ℕ} {x : M}
   ContinuousMultilinearMap.map_smul_univ A c v
 
 omit [FiniteDimensional 𝕜 E] in
-theorem Tensor0SSpace.map_sum {s : ℕ} {x : M}
+protected theorem Tensor0SSpace.map_sum {s : ℕ} {x : M}
     (A : Tensor0SSpace s I x) {α : Fin s → Type*}
     [∀ i, Fintype (α i)]
     (g : ∀ i, α i → TangentSpace I x) :
@@ -483,6 +483,15 @@ theorem finrank_tensorRSSpace [CompleteSpace 𝕜] (r s : ℕ) (x : M) :
       (Module.finrank 𝕜 E) ^ (r + s)
   rw [e.finrank_eq, Module.finrank_linearMap 𝕜 𝕜,
     finrank_tensor0SSpace r x, finrank_tensor0SSpace s x, ← pow_add]
+
+noncomputable def TensorRSModel.congrLinearEquiv
+    [NormedSpace ℝ E] [FiniteDimensional ℝ E]
+    (L : E ≃L[ℝ] E) (r s : ℕ) :
+    TensorRSModel r s ℝ E ≃L[ℝ] TensorRSModel r s ℝ E :=
+  (ContinuousLinearEquiv.continuousMultilinearMapCongrLeft
+      (F := ℝ) (fun _ : Fin r => L)).arrowCongr
+    (ContinuousLinearEquiv.continuousMultilinearMapCongrLeft
+      (F := ℝ) (fun _ : Fin s => L))
 
 omit [FiniteDimensional 𝕜 E] in
 private theorem tensor0SSpace_type_eq (s : ℕ) (x : M) :
@@ -1023,17 +1032,17 @@ theorem tensor0SSpaceFiberContinuousLinearEquiv_symm_apply (s : ℕ) (x : M)
     (tensor0SSpaceFiberContinuousLinearEquiv (I := I) (M := M) s x).symm T = T := rfl
 
 omit [FiniteDimensional 𝕜 E] in
-theorem TensorRSSpace.zero_apply (r s : ℕ) (x : M)
+protected theorem TensorRSSpace.zero_apply (r s : ℕ) (x : M)
     (A : Tensor0SSpace r I x) :
     (0 : TensorRSSpace r s I x) A = 0 := rfl
 
 omit [FiniteDimensional 𝕜 E] in
-theorem TensorRSSpace.add_apply (r s : ℕ) (x : M)
+protected theorem TensorRSSpace.add_apply (r s : ℕ) (x : M)
     (T U : TensorRSSpace r s I x) (A : Tensor0SSpace r I x) :
     (T + U) A = T A + U A := rfl
 
 omit [FiniteDimensional 𝕜 E] in
-theorem TensorRSSpace.smul_apply (r s : ℕ) (x : M)
+protected theorem TensorRSSpace.smul_apply (r s : ℕ) (x : M)
     (c : 𝕜) (T : TensorRSSpace r s I x) (A : Tensor0SSpace r I x) :
     (c • T) A = c • T A := rfl
 

@@ -2,6 +2,7 @@ import DifferentialGeometry.Geometry.Connection.MetricTrace.CovariantDerivative
 import DifferentialGeometry.Geometry.Connection.MetricTrace.NormBound
 import DifferentialGeometry.Geometry.Metric.Convergence.CovariantDerivative.Components
 import DifferentialGeometry.Geometry.Metric.TensorInner.Estimates.TensorProductNorm
+import DifferentialGeometry.Geometry.Metric.Tensor.TraceDerivativeBounds
 
 set_option autoImplicit false
 
@@ -34,27 +35,11 @@ theorem exists_iterCov_metricTrace
         metricTraceFirstTwoField (I := I) g
           (Tensor0SField.domDomCongr (∞ : WithTop ℕ∞) e
             (iterCov (I := I) g (r + 2) A k)) := by
-  classical
-  induction k with
-  | zero =>
-      refine ⟨Equiv.refl _, ?_⟩
-      refine DFunLike.ext _ _ fun x => ?_
-      exact tensor0SSpace_ext (I := I) r x fun v => rfl
-  | succ k ih =>
-      obtain ⟨e, he⟩ := ih
-      let cov := leviCivitaConnectionOfMetric (I := I) g
-      have hmc : IsMetricCompatible (I := I) cov g :=
-        leviCivitaConnectionOfMetric_isMetricCompatible (I := I) g
-      have hA := iterCov_realizes (I := I) g A k
-      have hreindex := totalNabla0SRealizes_domDomCongr (I := I) cov e _ _ hA
-      have htrace := nablaRealizes_metricTraceFirstTwo (I := I)
-        (s := r + k) cov g hmc _ _ hreindex
-      rw [← he] at htrace
-      have hbase := iterCov_realizes (I := I) g (metricTraceFirstTwoField (I := I) g A) k
-      have hout := Tensor0SBundle.totalNabla0SRealizes_unique (I := I) hbase htrace
-      refine ⟨(frontExtendEquiv e).trans (traceNablaShuffle (r + k)), ?_⟩
-      rw [← Tensor0SField.domDomCongr_trans]
-      exact hout
+  let _ : IsManifold I 2 M := inferInstance
+  obtain ⟨e, he⟩ :=
+    DifferentialGeometry.Geometry.Tensor.exists_iter_cov_metric_trace_first_two
+      (I := I) (M := M) r k
+  exact ⟨e, he g A⟩
 
 theorem iterCov_metricTrace_normSq_le
     (g : SmoothRiemannianMetric I M) {r : ℕ}

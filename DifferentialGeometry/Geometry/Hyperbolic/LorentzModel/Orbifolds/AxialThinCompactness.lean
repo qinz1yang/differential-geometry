@@ -4,6 +4,7 @@ Authors: Hongzhou Lin
 -/
 import DifferentialGeometry.Geometry.Hyperbolic.LorentzModel.Cusps.CrossSections
 import DifferentialGeometry.Geometry.Hyperbolic.LorentzModel.Geodesic.Normal
+import DifferentialGeometry.Topology.Frontier
 
 noncomputable section
 
@@ -23,29 +24,8 @@ theorem exists_frontier_ge_of_eventually_notMem
     {X : Type*} [TopologicalSpace X] {Z : Set X} (hZ : IsClosed Z)
     {q : ℝ → X} (hq : Continuous q) {s : ℝ} (hs : q s ∈ Z)
     (hexit : ∀ᶠ t : ℝ in atTop, q t ∉ Z) :
-    ∃ t : ℝ, s ≤ t ∧ q t ∈ frontier Z := by
-  let A : Set ℝ := q ⁻¹' Z ∩ Ici s
-  have hA : IsClosed A := (hZ.preimage hq).inter isClosed_Ici
-  have hAne : A.Nonempty := ⟨s, hs, by simp⟩
-  obtain ⟨T, hT⟩ := eventually_atTop.mp hexit
-  have hAb : BddAbove A := ⟨T, fun t ht =>
-    le_of_not_ge (fun h => hT t h ht.1)⟩
-  let t := sSup A
-  have htA : t ∈ A := hA.csSup_mem hAne hAb
-  refine ⟨t, htA.2, subset_closure htA.1, ?_⟩
-  intro hint
-  obtain ⟨d, hd, hball⟩ := Metric.mem_nhds_iff.mp
-    (hq.continuousAt.preimage_mem_nhds (isOpen_interior.mem_nhds hint))
-  have htd : t + d / 2 ∈ Metric.ball t d := by
-    rw [Metric.mem_ball, Real.dist_eq, add_sub_cancel_left, abs_of_pos (half_pos hd)]
-    linarith
-  have hqt : q (t + d / 2) ∈ Z :=
-    interior_subset (show q (t + d / 2) ∈ interior Z from hball htd)
-  have hst : s ≤ t := htA.2
-  have hm : t + d / 2 ∈ A :=
-    ⟨hqt, by change s ≤ t + d / 2; linarith⟩
-  have hle : t + d / 2 ≤ t := le_csSup hAb hm
-  linarith
+    ∃ t : ℝ, s ≤ t ∧ q t ∈ frontier Z :=
+  DifferentialGeometry.Topology.exists_mem_frontier_of_eventually_notMem hZ hq hs hexit
 
 theorem pair_of_image_eq (hn : 1 ≤ n) (g : PO n 1) (ξ η : BoundaryH n)
     (he : (fun ζ : BoundaryH n => (poBoundaryMulAction hn).smul g ζ) '' {ξ, η} = {ξ, η}) :
@@ -75,7 +55,7 @@ theorem exists_frontier_on_normal (hn : 1 ≤ n)
     filter_upwards [hfinite] with t ht
     rw [he]
     exact fun h => h ht
-  exact exists_frontier_ge_of_eventually_notMem
+  exact DifferentialGeometry.Topology.exists_mem_frontier_of_eventually_notMem
     (isClosed_thinRegion hn Γ hΓ r hgeom {ξ, η}) (continuous_geodFromTo (hd := hy))
       (by simpa only [geodFromTo_dist] using hyT) hexit
 

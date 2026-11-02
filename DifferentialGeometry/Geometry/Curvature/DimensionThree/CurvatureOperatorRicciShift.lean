@@ -109,6 +109,20 @@ private theorem exists_ricciEigenframe
   obtain ⟨B, r1, r2, r3, hB, hdiag⟩ := ricciEigen3 g (metricRicciAt g x) hdim hsymm
   exact ⟨B, r1, r2, r3, hB, fun i j => by simpa only [ricciCompAt_apply] using hdiag.2 i j⟩
 
+private theorem exists_ordered_ricciEigenframe
+    (g : SmoothRiemannianMetric I M) (x : M)
+    (hdim : Module.finrank ℝ (TangentSpace I x) = 3) :
+    ∃ (B : Module.Basis (Fin 3) ℝ (TangentSpace I x)) (r1 r2 r3 : ℝ),
+      OrthonormalBasisAt g x B ∧ r2 ≤ r1 ∧ r3 ≤ r2 ∧
+        ∀ i j : Fin 3,
+          metricRicciAt g x (vec2 (I := I) (B i) (B j)) = ricciDiag3 r1 r2 r3 i j := by
+  have hsymm : RicciSymAt (I := I) (metricRicciAt g x) :=
+    fun v w => metricRicciAt_symm g x v w
+  obtain ⟨B, r1, r2, r3, hB, h21, h32, hdiag⟩ :=
+    ricciEigen3_ordered g (metricRicciAt g x) hdim hsymm
+  exact ⟨B, r1, r2, r3, hB, h21, h32,
+    fun i j => by simpa only [ricciCompAt_apply] using hdiag.2 i j⟩
+
 omit [T2Space M] in
 private theorem quad_expansion
     (g : SmoothRiemannianMetric I M) (x : M)
@@ -233,6 +247,78 @@ theorem sectionalBoundedBelowAt_iff_metricRicciAt_le
   ⟨fun hsec v => metricRicciAt_le_of_sectionalBoundedBelowAt hdim hsec v,
     fun hRic => sectionalBoundedBelowAt_of_curvatureOperatorLowerBoundAt
       (curvatureOperatorLowerBoundAt_of_metricRicciAt_le hdim hRic)⟩
+
+theorem _root_.DifferentialGeometry.Geometry.Curvature.leastCurvatureOperatorEigenvalue_eq_least_shiftedRicci
+    (g : SmoothRiemannianMetric I M) (x : M)
+    (hdim : Module.finrank ℝ (TangentSpace I x) = 3) :
+    leastCurvatureOperatorEigenvalueAt g x (metricAlgebraicCurvatureTensorAt g x) =
+      sInf (Set.range fun v : {v : TangentSpace I x // v ≠ 0} =>
+        ((metricScalarAt g x / 2) * g.inner x v.1 v.1 -
+          metricRicciAt g x (vec2 (I := I) v.1 v.1)) / g.inner x v.1 v.1) := by
+  classical
+  obtain ⟨B, r1, r2, r3, hB, h21, h32, hdiag⟩ :=
+    exists_ordered_ricciEigenframe g x hdim
+  let f : {v : TangentSpace I x // v ≠ 0} → ℝ := fun v =>
+    ((metricScalarAt g x / 2) * g.inner x v.1 v.1 -
+      metricRicciAt g x (vec2 (I := I) v.1 v.1)) / g.inner x v.1 v.1
+  have hB0 : B 0 ≠ 0 := B.ne_zero 0
+  have hg0 : g.inner x (B 0) (B 0) = 1 := by
+    simpa [delta3] using hB 0 0
+  have hRic0 : metricRicciAt g x (vec2 (I := I) (B 0) (B 0)) = r1 := by
+    simpa [ricciDiag3] using hdiag 0 0
+  have hf0 : f ⟨B 0, hB0⟩ = metricScalarAt g x / 2 - r1 := by
+    simp only [f, hRic0, hg0, mul_one, div_one]
+  have hRicLe (v : TangentSpace I x) :
+      metricRicciAt g x (vec2 (I := I) v v) ≤ r1 * g.inner x v v := by
+    obtain ⟨hRic, hg⟩ := quad_expansion g x B hB r1 r2 r3 hdiag v
+    rw [hRic, hg]
+    nlinarith [mul_nonneg (sq_nonneg (B.repr v 1)) (sub_nonneg.mpr h21),
+      mul_nonneg (sq_nonneg (B.repr v 2)) (sub_nonneg.mpr (h32.trans h21))]
+  have hpoint (v : {v : TangentSpace I x // v ≠ 0}) :
+      metricScalarAt g x / 2 - r1 ≤ f v := by
+    dsimp [f]
+    rw [le_div_iff₀ (g.pos x v.1 v.property)]
+    nlinarith [hRicLe v.1]
+  have hnonempty : (Set.range f).Nonempty :=
+    ⟨f ⟨B 0, hB0⟩, Set.mem_range_self _⟩
+  have hbdd : BddBelow (Set.range f) :=
+    ⟨metricScalarAt g x / 2 - r1, by
+      rintro y ⟨v, rfl⟩
+      exact hpoint v⟩
+  have hinf : sInf (Set.range f) = metricScalarAt g x / 2 - r1 := by
+    apply le_antisymm
+    · calc
+        sInf (Set.range f) ≤ f ⟨B 0, hB0⟩ :=
+          csInf_le hbdd (Set.mem_range_self _)
+        _ = metricScalarAt g x / 2 - r1 := hf0
+    · exact le_csInf hnonempty (by
+        rintro y ⟨v, rfl⟩
+        exact hpoint v)
+  have hboundiff (K : ℝ) :
+      curvatureOperatorLowerBoundAt g x (metricAlgebraicCurvatureTensorAt g x) K ↔
+        -(metricScalarAt g x / 2 - r1) ≤ K := by
+    constructor
+    · intro hK
+      have hsec := sectionalBoundedBelowAt_of_curvatureOperatorLowerBoundAt hK
+      have hRicB := metricRicciAt_le_of_sectionalBoundedBelowAt hdim hsec (B 0)
+      have hRic0' : metricRicciAt g x (vec2 (I := I) (B 0) (B 0)) = r1 := by
+        simpa [ricciDiag3] using hdiag 0 0
+      rw [hRic0', hg0, mul_one] at hRicB
+      linarith
+    · intro hK
+      apply curvatureOperatorLowerBoundAt_of_metricRicciAt_le hdim
+      intro v
+      have hcoeff : r1 ≤ metricScalarAt g x / 2 + K := by linarith
+      exact (hRicLe v).trans
+        (mul_le_mul_of_nonneg_right hcoeff (metric_inner_self_nonneg g x v))
+  have hset :
+      {K : ℝ | curvatureOperatorLowerBoundAt g x (metricAlgebraicCurvatureTensorAt g x) K} =
+        Set.Ici (-(metricScalarAt g x / 2 - r1)) := by
+    ext K
+    simpa only [Set.mem_ofPred_eq, Set.mem_Ici] using hboundiff K
+  unfold leastCurvatureOperatorEigenvalueAt
+  rw [hset, csInf_Ici, hinf]
+  ring
 
 theorem sectionalBoundedBelowAt_iff_curvatureOperatorLowerBoundAt
     {g : SmoothRiemannianMetric I M} {x : M}

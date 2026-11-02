@@ -1,4 +1,5 @@
 import DifferentialGeometry.Geometry.Collapse.SublevelCore.OpenBallDiffeomorph
+import DifferentialGeometry.Geometry.Metric.BallComparison
 
 set_option autoImplicit false
 
@@ -36,7 +37,8 @@ theorem exists_open_distance_ball_diffeomorph_symm {m : ℕ} (hdim : Module.finr
       J.target = Metric.ball p ρ ∧ (∀ y ∈ J.target, dist (J.symm y) y < 3 * e / (1 - ε)) ∧
       ∀ y, dist p y < ρ - 3 * e → y ∈ J.target ∧ J.symm y = y := by
   obtain ⟨J, hJs, hJt, hJid, hJd, -⟩ :=
-    exists_open_distance_ball_diffeomorph hdim g hEnorm hε he hclose hlip hW hCW hηW hgrad hρ
+    DifferentialGeometry.Geometry.Metric.exists_open_distance_ball_diffeomorph hdim g hEnorm
+      hε he hclose hlip hW hCW hηW hgrad hρ
   refine ⟨J, hJs, hJt, fun y hy => ?_, fun y hy => ?_⟩
   · have hx : J.symm y ∈ J.source := J.map_target' hy
     have hJx : J (J.symm y) = y := J.right_inv' hy

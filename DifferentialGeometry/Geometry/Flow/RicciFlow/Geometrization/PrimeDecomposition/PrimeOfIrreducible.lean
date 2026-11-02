@@ -4,6 +4,7 @@ import DifferentialGeometry.Topology.ThreeManifold.Geometrization.StandardPrimes
 import DifferentialGeometry.Topology.ThreeManifold.PrimeDecomposition.IrreducibleOfPrime
 import DifferentialGeometry.Topology.ThreeManifold.PrimeDecomposition.Transport
 import DifferentialGeometry.Topology.ThreeManifold.PrimeDecomposition.PrimeOfIrreducible
+import DifferentialGeometry.Topology.Homotopy.SimplyConnected
 
 set_option autoImplicit false
 
@@ -140,25 +141,37 @@ private theorem simplyConnectedSpace_of_range_eq_image_closedBall {P Y : Type*}
     (ι : P → Y) (hι : Continuous ι) (hinj : Injective ι)
     (G : PartialDiffeomorph (𝓡 3) (𝓡 3) E³ Y ∞) (hG : closedBall (0 : E³) 1 ⊆ G.source)
     (heq : range ι = G '' closedBall (0 : E³) 1) : SimplyConnectedSpace P := by
-  let g : closedBall (0 : E³) 1 → Y := fun x => G x
-  have hg : Continuous g :=
-    G.contMDiffOn_toFun.continuousOn.comp_continuous continuous_subtype_val fun x => hG x.2
-  have hginj : Injective g := fun x y hxy => Subtype.ext (G.injOn (hG x.2) (hG y.2) hxy)
-  have hrange : range g = G '' closedBall (0 : E³) 1 := by
-    ext y
+  have htarget : ∀ p, ι p ∈ G.target := by
+    intro p
+    have hmem : ι p ∈ G '' closedBall (0 : E³) 1 := heq ▸ Set.mem_range_self p
+    obtain ⟨x, hx, hxeq⟩ := hmem
+    rw [← hxeq]
+    exact G.map_source' (hG hx)
+  let f : P → E³ := fun p => G.invFun (ι p)
+  have hf : Continuous f :=
+    G.contMDiffOn_invFun.continuousOn.comp_continuous hι htarget
+  have hfinj : Injective f := by
+    intro p q hpq
+    change G.invFun (ι p) = G.invFun (ι q) at hpq
+    apply hinj
+    rw [← G.right_inv' (htarget p), ← G.right_inv' (htarget q), hpq]
+  have hfrange : range f = closedBall (0 : E³) 1 := by
+    ext x
     constructor
-    · rintro ⟨x, rfl⟩
-      exact ⟨x.1, x.2, rfl⟩
-    · rintro ⟨x, hx, rfl⟩
-      exact ⟨⟨x, hx⟩, rfl⟩
-  have : ContractibleSpace (closedBall (0 : E³) 1) :=
-    (convex_closedBall (0 : E³) 1).contractibleSpace ⟨0, mem_closedBall_self zero_le_one⟩
-  let e₁ : P ≃ₜ range ι := (hι.isClosedEmbedding hinj).isEmbedding.toHomeomorph
-  let e₂ : closedBall (0 : E³) 1 ≃ₜ range g :=
-    (hg.isClosedEmbedding hginj).isEmbedding.toHomeomorph
-  let e : P ≃ₜ closedBall (0 : E³) 1 :=
-    (e₁.trans (Homeomorph.setCongr (heq.trans hrange.symm))).trans e₂.symm
-  exact e.toHomotopyEquiv.simplyConnectedSpace_iff.mpr inferInstance
+    · rintro ⟨p, rfl⟩
+      change G.invFun (ι p) ∈ closedBall (0 : E³) 1
+      have hmem : ι p ∈ G '' closedBall (0 : E³) 1 := heq ▸ Set.mem_range_self p
+      obtain ⟨y, hy, hyeq⟩ := hmem
+      have : G.invFun (ι p) = y := by
+        rw [← hyeq]
+        exact G.left_inv' (hG hy)
+      rw [this]
+      exact hy
+    · intro hx
+      have hmem : G x ∈ range ι := heq ▸ ⟨x, hx, rfl⟩
+      obtain ⟨p, hp⟩ := hmem
+      exact ⟨p, by change G.invFun (ι p) = x; rw [hp]; exact G.left_inv' (hG hx)⟩
+  exact simplyConnectedSpace_of_continuous_injective_range_closedBall f hf hfinj hfrange
 
 private theorem image_ball_eq_of_subset {Y : Type*} [TopologicalSpace Y] [T2Space Y]
     [ChartedSpace E³ Y] (G : PartialDiffeomorph (𝓡 3) (𝓡 3) E³ Y ∞)
@@ -194,7 +207,7 @@ private theorem image_closedBall_eq {Y : Type*} [TopologicalSpace Y]
   rw [← image_union, ball_union_sphere]
 
 theorem isPrime_of_isIrreducible (M : ConnectedClosedOrientedManifold.{u} 3)
-    (h : IsIrreducible M) : IsPrime M := by
+    (h : ThreeManifold.IsIrreducible M) : IsPrime M := by
   intro A B ⟨D⟩
   let c := (orientedBallChart A).toBallChart
   let d := (orientedBallChart B).toBallChart
@@ -329,7 +342,7 @@ private theorem isPrime_sphereTwoTimesCircleLift_ulift :
 
 theorem isPrime_iff_isIrreducible_or_sphereTwoTimesCircle
     (M : ConnectedClosedOrientedManifold.{u} 3) :
-    IsPrime M ↔ IsIrreducible M ∨
+    IsPrime M ↔ ThreeManifold.IsIrreducible M ∨
       Nonempty (ClosedOrientedManifold.OrientedDiffeomorph M.toClosedOrientedManifold
         sphereTwoTimesCircleLift.ulift.{0, u}.toClosedOrientedManifold) ∨
       Nonempty (ClosedOrientedManifold.OrientedDiffeomorph M.toClosedOrientedManifold

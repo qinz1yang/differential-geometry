@@ -71,18 +71,8 @@ theorem partialDiffeomorph_image_trans {n : WithTop ℕ∞}
 theorem homeomorph_image_connectedComponent {P : Type*} [TopologicalSpace P]
     {M : Type*} [TopologicalSpace M] (e : P ≃ₜ M) (p : P) :
     e '' connectedComponent p = connectedComponent (e p) := by
-  refine subset_antisymm ?_ ?_
-  · exact IsPreconnected.subset_connectedComponent
-      (isPreconnected_connectedComponent.image e e.continuous.continuousOn)
-      ⟨p, mem_connectedComponent, rfl⟩
-  · have hcomp : e '' (e.symm '' connectedComponent (e p)) = connectedComponent (e p) := by
-      rw [Set.image_image]
-      have hid : (fun x => e (e.symm x)) = id := funext fun y => e.apply_symm_apply y
-      rw [hid, Set.image_id]
-    rw [← hcomp]
-    exact Set.image_mono (IsPreconnected.subset_connectedComponent
-      (isPreconnected_connectedComponent.image e.symm e.symm.continuous.continuousOn)
-      ⟨e p, mem_connectedComponent, e.symm_apply_apply p⟩)
+  simpa [connectedComponentIn_univ] using
+    e.image_connectedComponentIn (s := univ) (x := p) (mem_univ p)
 
 theorem diffeomorph_image_connectedComponent {P : Type*} [TopologicalSpace P]
     [ChartedSpace ThreeSpace P]

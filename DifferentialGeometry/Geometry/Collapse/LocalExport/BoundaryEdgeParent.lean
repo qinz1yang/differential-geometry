@@ -1,5 +1,6 @@
 import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryChainEExits
 import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryInterfaceBaseSplitting
+import DifferentialGeometry.Analysis.LinearAlgebra.Rank
 
 set_option autoImplicit false
 
@@ -30,36 +31,7 @@ theorem finrank_range_prod_eq_two {V H : Type*} [AddCommGroup V] [Module ℝ V]
     (h1 : Module.finrank ℝ (LinearMap.range L) = 1)
     (hs : Function.Surjective (fun v => (μ' (L v), ℓ v))) :
     Module.finrank ℝ (LinearMap.range (L.prod ℓ)) = 2 := by
-  have hfin1 : Module.Finite ℝ (LinearMap.range L) := Module.finite_of_finrank_pos (by omega)
-  have hmem : ∀ x : LinearMap.range (L.prod ℓ), x.1.1 ∈ LinearMap.range L := by
-    rintro ⟨_, v, rfl⟩
-    exact ⟨v, rfl⟩
-  let f : LinearMap.range (L.prod ℓ) →ₗ[ℝ] (LinearMap.range L) × ℝ :=
-    (LinearMap.codRestrict (LinearMap.range L)
-      (LinearMap.fst ℝ H ℝ ∘ₗ (LinearMap.range (L.prod ℓ)).subtype) hmem).prod
-      (LinearMap.snd ℝ H ℝ ∘ₗ (LinearMap.range (L.prod ℓ)).subtype)
-  have hf : Function.Injective f := by
-    intro x y hxy
-    have h1' := congrArg (fun z : (LinearMap.range L) × ℝ => z.1.1) hxy
-    have h2' := congrArg (fun z : (LinearMap.range L) × ℝ => z.2) hxy
-    exact Subtype.ext (Prod.ext h1' h2')
-  have hle : Module.finrank ℝ (LinearMap.range (L.prod ℓ)) ≤ 2 := by
-    have := LinearMap.finrank_le_finrank_of_injective hf
-    rw [Module.finrank_prod, h1, Module.finrank_self] at this
-    exact this
-  have hfin : Module.Finite ℝ (LinearMap.range (L.prod ℓ)) := Module.Finite.of_injective f hf
-  let Φ : H × ℝ →ₗ[ℝ] ℝ × ℝ := μ'.prodMap LinearMap.id
-  let f2 : LinearMap.range (L.prod ℓ) →ₗ[ℝ] ℝ × ℝ := Φ ∘ₗ (LinearMap.range (L.prod ℓ)).subtype
-  have hf2 : LinearMap.range f2 = ⊤ := by
-    rw [eq_top_iff]
-    rintro y -
-    obtain ⟨v, rfl⟩ := hs y
-    exact ⟨⟨(L.prod ℓ) v, v, rfl⟩, rfl⟩
-  have hge : 2 ≤ Module.finrank ℝ (LinearMap.range (L.prod ℓ)) := by
-    have h := LinearMap.finrank_range_le f2
-    rw [hf2, finrank_top, Module.finrank_prod, Module.finrank_self] at h
-    omega
-  omega
+  exact DifferentialGeometry.Analysis.finrank_range_prod_eq_two_of_surjective_comp L ℓ μ' h1 hs
 
 theorem mvfderiv_pair {E H' M : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
     [TopologicalSpace H'] {I : ModelWithCorners ℝ E H'} [TopologicalSpace M] [ChartedSpace H' M]
@@ -141,7 +113,7 @@ theorem edgePairRank_eq_two_of_surjective (p : W.Carrier)
             BoundaryAmbient S.IntTag (Fin S.packet.cusp.count)) :
         TangentSpace W.model p →ₗ[ℝ]
           BoundaryAmbient S.IntTag (Fin S.packet.cusp.count))) = 1 := hrk
-  have key := finrank_range_prod_eq_two _ _ _ hrk' hsurj'
+  have key := DifferentialGeometry.Analysis.finrank_range_prod_eq_two_of_surjective_comp _ _ _ hrk' hsurj'
   have hc := congrArg (fun L : TangentSpace W.model p →L[ℝ]
       BoundaryAmbient S.IntTag (Fin S.packet.cusp.count) × ℝ =>
     Module.finrank ℝ (LinearMap.range (L : TangentSpace W.model p →ₗ[ℝ]

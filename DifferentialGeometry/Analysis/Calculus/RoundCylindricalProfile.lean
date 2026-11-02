@@ -61,52 +61,52 @@ private theorem transitionWidth_pos : 0 < transitionWidth := by
   unfold transitionWidth
   nlinarith [Real.pi_gt_three]
 
-def slope (r : ℝ) : ℝ :=
+protected def slope (r : ℝ) : ℝ :=
   1 - Real.smoothTransition ((r - 1) / transitionWidth)
 
-theorem contDiff_slope : ContDiff ℝ (⊤ : ℕ∞) slope := by
-  unfold slope transitionWidth
+theorem contDiff_slope : ContDiff ℝ (⊤ : ℕ∞) RoundCylindricalProfile.slope := by
+  unfold RoundCylindricalProfile.slope transitionWidth
   fun_prop
 
-theorem slope_eq_one_of_le {r : ℝ} (hr : r ≤ 1) : slope r = 1 := by
-  unfold slope
+theorem slope_eq_one_of_le {r : ℝ} (hr : r ≤ 1) : RoundCylindricalProfile.slope r = 1 := by
+  unfold RoundCylindricalProfile.slope
   rw [Real.smoothTransition.zero_of_nonpos]
   · ring
   · exact div_nonpos_of_nonpos_of_nonneg (sub_nonpos.mpr hr) transitionWidth_pos.le
 
-theorem slope_eq_zero_of_le {r : ℝ} (hr : 2 * Real.pi - 1 ≤ r) : slope r = 0 := by
-  unfold slope
+theorem slope_eq_zero_of_le {r : ℝ} (hr : 2 * Real.pi - 1 ≤ r) : RoundCylindricalProfile.slope r = 0 := by
+  unfold RoundCylindricalProfile.slope
   rw [Real.smoothTransition.one_of_one_le]
   · ring
   · rw [le_div_iff₀ transitionWidth_pos]
     unfold transitionWidth
     linarith
 
-theorem slope_mem_Icc (r : ℝ) : slope r ∈ Set.Icc (0 : ℝ) 1 := by
+theorem slope_mem_Icc (r : ℝ) : RoundCylindricalProfile.slope r ∈ Set.Icc (0 : ℝ) 1 := by
   constructor
-  · unfold slope
+  · unfold RoundCylindricalProfile.slope
     linarith [Real.smoothTransition.le_one ((r - 1) / transitionWidth)]
-  · unfold slope
+  · unfold RoundCylindricalProfile.slope
     linarith [Real.smoothTransition.nonneg ((r - 1) / transitionWidth)]
 
-theorem antitone_slope : Antitone slope := by
+theorem antitone_slope : Antitone RoundCylindricalProfile.slope := by
   intro a b hab
-  unfold slope
+  unfold RoundCylindricalProfile.slope
   have harg : (a - 1) / transitionWidth ≤ (b - 1) / transitionWidth := by
     rw [div_le_div_iff_of_pos_right transitionWidth_pos]
     linarith
   linarith [Real.smoothTransition.monotone harg]
 
 def phase (r : ℝ) : ℝ :=
-  ∫ s in (0 : ℝ)..r, slope s
+  ∫ s in (0 : ℝ)..r, RoundCylindricalProfile.slope s
 
-theorem hasDerivAt_phase (r : ℝ) : HasDerivAt phase (slope r) r := by
+theorem hasDerivAt_phase (r : ℝ) : HasDerivAt phase (RoundCylindricalProfile.slope r) r := by
   exact intervalIntegral.integral_hasDerivAt_right
     (contDiff_slope.continuous.intervalIntegrable 0 r)
     contDiff_slope.continuous.aestronglyMeasurable.stronglyMeasurableAtFilter
     contDiff_slope.continuous.continuousAt
 
-theorem deriv_phase : deriv phase = slope :=
+theorem deriv_phase : deriv phase = RoundCylindricalProfile.slope :=
   funext fun r => (hasDerivAt_phase r).deriv
 
 theorem contDiff_phase : ContDiff ℝ (⊤ : ℕ∞) phase := by
@@ -124,7 +124,7 @@ theorem concaveOn_phase : ConcaveOn ℝ Set.univ phase := by
 theorem phase_eq_self_of_le {r : ℝ} (hr : r ≤ 1) : phase r = r := by
   unfold phase
   calc
-    (∫ x in (0 : ℝ)..r, slope x) = ∫ _x in (0 : ℝ)..r, (1 : ℝ) := by
+    (∫ x in (0 : ℝ)..r, RoundCylindricalProfile.slope x) = ∫ _x in (0 : ℝ)..r, (1 : ℝ) := by
       apply intervalIntegral.integral_congr
       intro x hx
       apply slope_eq_one_of_le
@@ -155,10 +155,10 @@ theorem transitionEnd_pos : 0 < transitionEnd := by
 
 theorem phase_transitionEnd : phase transitionEnd = Real.pi := by
   have hcont := contDiff_slope.continuous
-  have hfirst : (∫ x in (0 : ℝ)..1, slope x) = 1 :=
+  have hfirst : (∫ x in (0 : ℝ)..1, RoundCylindricalProfile.slope x) = 1 :=
     phase_eq_self_of_le le_rfl
-  have hsecond : (∫ x in (1 : ℝ)..transitionEnd, slope x) = Real.pi - 1 := by
-    unfold slope
+  have hsecond : (∫ x in (1 : ℝ)..transitionEnd, RoundCylindricalProfile.slope x) = Real.pi - 1 := by
+    unfold RoundCylindricalProfile.slope
     rw [show transitionWidth = transitionEnd - 1 by
       unfold transitionWidth transitionEnd
       ring]
@@ -177,9 +177,9 @@ theorem phase_transitionEnd : phase transitionEnd = Real.pi := by
 
 theorem phase_eq_pi_of_le {r : ℝ} (hr : transitionEnd ≤ r) : phase r = Real.pi := by
   have hcont := contDiff_slope.continuous
-  have hzero : (∫ x in transitionEnd..r, slope x) = 0 := by
+  have hzero : (∫ x in transitionEnd..r, RoundCylindricalProfile.slope x) = 0 := by
     calc
-      (∫ x in transitionEnd..r, slope x) = ∫ _x in transitionEnd..r, (0 : ℝ) := by
+      (∫ x in transitionEnd..r, RoundCylindricalProfile.slope x) = ∫ _x in transitionEnd..r, (0 : ℝ) := by
         apply intervalIntegral.integral_congr
         intro x hx
         apply slope_eq_zero_of_le
@@ -189,7 +189,7 @@ theorem phase_eq_pi_of_le {r : ℝ} (hr : transitionEnd ≤ r) : phase r = Real.
   unfold phase
   rw [← intervalIntegral.integral_add_adjacent_intervals
     (hcont.intervalIntegrable 0 transitionEnd) (hcont.intervalIntegrable transitionEnd r)]
-  rw [show (∫ x in (0 : ℝ)..transitionEnd, slope x) = Real.pi from phase_transitionEnd,
+  rw [show (∫ x in (0 : ℝ)..transitionEnd, RoundCylindricalProfile.slope x) = Real.pi from phase_transitionEnd,
     hzero, add_zero]
 
 theorem monotone_phase : Monotone phase := by
@@ -210,13 +210,13 @@ theorem radius_eq_cylinderRadius_of_le {r : ℝ} (hr : transitionEnd ≤ r) :
   simp [radius, cylinderRadius, phase_eq_pi_of_le hr]
 
 theorem hasDerivAt_radius (r : ℝ) :
-    HasDerivAt radius (Real.cos (phase r / 2) * slope r) r := by
+    HasDerivAt radius (Real.cos (phase r / 2) * RoundCylindricalProfile.slope r) r := by
   have hphase := (hasDerivAt_phase r).div_const 2
   have hsin := hphase.sin.const_mul 2
   convert hsin using 1 <;> first | rfl | ring
 
 theorem deriv_radius (r : ℝ) :
-    deriv radius r = Real.cos (phase r / 2) * slope r :=
+    deriv radius r = Real.cos (phase r / 2) * RoundCylindricalProfile.slope r :=
   (hasDerivAt_radius r).deriv
 
 theorem deriv_radius_mem_Icc {r : ℝ} (hr : 0 ≤ r) :
@@ -230,7 +230,7 @@ theorem deriv_radius_mem_Icc {r : ℝ} (hr : 0 ≤ r) :
   constructor
   · exact mul_nonneg hcos0 hs.1
   · calc
-      Real.cos (phase r / 2) * slope r ≤ 1 * slope r :=
+      Real.cos (phase r / 2) * RoundCylindricalProfile.slope r ≤ 1 * RoundCylindricalProfile.slope r :=
         mul_le_mul_of_nonneg_right hcos1 hs.1
       _ ≤ 1 * 1 := mul_le_mul_of_nonneg_left hs.2 zero_le_one
       _ = 1 := mul_one 1

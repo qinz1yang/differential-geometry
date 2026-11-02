@@ -69,7 +69,7 @@ theorem compactSpace [T2Space M] [CompactSpace M] : CompactSpace (SameBaseUnitTa
     (isClosed_eq (hb.comp continuous_fst) (hb.comp continuous_snd)).isCompact
 
 omit [FiniteDimensional ℝ E] in
-theorem continuous_inner : Continuous (fun p : SameBaseUnitTangentPair g =>
+protected theorem continuous_inner : Continuous (fun p : SameBaseUnitTangentPair g =>
     g.inner (base g p) (first g p) (second g p)) := by
   have h := Continuous.clm_bundle_apply₂ (𝕜 := ℝ) (E₃ := fun _ : M => ℝ) (F₁ := E) (F₂ := E) (F₃ := ℝ)
     (g.contMDiff.continuous.comp (continuous_base g)) (continuous_first g) (continuous_second g)

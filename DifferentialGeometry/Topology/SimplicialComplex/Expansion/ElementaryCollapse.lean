@@ -55,7 +55,7 @@ theorem subset (h : FiniteSimplexExpansion A C) : A ⊆ C := by
   | refl => exact subset_rfl
   | snoc _ _ ih => exact ih.trans subset_union_left
 
-theorem trans (h₁ : FiniteSimplexExpansion A C) (h₂ : FiniteSimplexExpansion C D) :
+protected theorem trans (h₁ : FiniteSimplexExpansion A C) (h₂ : FiniteSimplexExpansion C D) :
     FiniteSimplexExpansion A D := by
   induction h₂ with
   | refl => exact h₁
@@ -91,7 +91,7 @@ theorem forget (h : FiniteSimplexExpansionIn K A C) : FiniteSimplexExpansion A C
 
 theorem subset (h : FiniteSimplexExpansionIn K A C) : A ⊆ C := h.forget.subset
 
-theorem trans (h₁ : FiniteSimplexExpansionIn K A C) (h₂ : FiniteSimplexExpansionIn K C D) :
+protected theorem trans (h₁ : FiniteSimplexExpansionIn K A C) (h₂ : FiniteSimplexExpansionIn K C D) :
     FiniteSimplexExpansionIn K A D := by
   induction h₂ with
   | refl => exact h₁

@@ -2,6 +2,7 @@ import Mathlib.Geometry.Manifold.MFDeriv.NormedSpace
 import Mathlib.LinearAlgebra.Dimension.StrongRankCondition
 import DifferentialGeometry.Geometry.MinimalSurface.Variation.ImmersedDiskDivergence
 import DifferentialGeometry.Geometry.MinimalSurface.Plateau.TransverseHalfDisk
+import DifferentialGeometry.Geometry.Submanifold.Conormal
 
 set_option autoImplicit false
 noncomputable section
@@ -174,64 +175,30 @@ theorem paired_halfdisk_inward_conormals_ne_zero_of_transverse
   have hT₁ : D₁ 1 ≠ 0 := by
     intro h
     exact one_ne_zero (hi₁ (h.trans D₁.map_zero.symm))
-  have hT₂ : D₂ 1 ≠ 0 := by
-    rw [← hsame]
-    exact hT₁
-  have hunit₂ := (inwardConormalWithin_geometry g (U := F₂) (S := H) (z := 0) hi₂).1
-  have hν₂ : (ν₂ : E) ≠ 0 := by
-    intro h
-    change (inwardConormalWithin g F₂ H 0 : E) = 0 at h
-    rw [h, map_zero] at hunit₂
-    exact zero_ne_one hunit₂
-  have hsum : ν₁ + ν₂ ≠ 0 := by
-    intro hcancel
-    let R : Submodule ℝ E := LinearMap.range D₁.toLinearMap
-    have hR₁ (z : ℂ) : D₁ z ∈ R := ⟨z, rfl⟩
-    have hν₁R : (ν₁ : E) ∈ R := by
-      change (Real.sqrt (gramWithin g F₁ H 0 1 1) * densityWithin g F₁ H 0)⁻¹ •
-        (gramWithin g F₁ H 0 1 1 • D₁ Complex.I -
-          gramWithin g F₁ H 0 1 Complex.I • D₁ 1) ∈ R
-      exact R.smul_mem _ (R.sub_mem (R.smul_mem _ (hR₁ Complex.I))
-        (R.smul_mem _ (hR₁ 1)))
-    have hν₂R : (ν₂ : E) ∈ R := by
-      have hc : (ν₁ : E) + ν₂ ∈ R := hcancel.symm ▸ R.zero_mem
-      have hcancelE : (ν₁ : E) + (ν₂ : E) - (ν₁ : E) = (ν₂ : E) :=
-        add_sub_cancel_left (ν₁ : E) (ν₂ : E)
-      exact hcancelE ▸ R.sub_mem hc hν₁R
-    let a₂ : ℝ := gramWithin g F₂ H 0 1 1
-    let b₂ : ℝ := gramWithin g F₂ H 0 1 Complex.I
-    let c₂ : ℝ := (Real.sqrt a₂ * densityWithin g F₂ H 0)⁻¹
-    have ha₂ : 0 < a₂ := g.pos (F₂ 0) (D₂ 1) hT₂
-    have hform : (ν₂ : E) = c₂ • (a₂ • D₂ Complex.I - b₂ • D₂ 1) := rfl
-    have hc₂ : c₂ ≠ 0 := by
-      intro h
-      have hz : c₂ • (a₂ • D₂ Complex.I - b₂ • D₂ 1 : E) = (0 : E) := by
-        rw [h]
-        exact zero_smul ℝ _
-      exact hν₂ (hform.trans hz)
-    have hT₂R : D₂ 1 ∈ R := hsame ▸ hR₁ 1
-    have hN₂R : D₂ Complex.I ∈ R := by
-      apply (R.smul_mem_iff ha₂.ne').mp
-      rw [hform] at hν₂R
-      have hdiff := (R.smul_mem_iff hc₂).mp hν₂R
-      simpa only [sub_add_cancel] using R.add_mem hdiff (R.smul_mem b₂ hT₂R)
-    have hR₂ (z : ℂ) : D₂ z ∈ R := by
-      have hz : z = z.re • (1 : ℂ) + z.im • Complex.I := by
-        simpa only [Complex.real_smul, mul_one] using (Complex.re_add_im z).symm
-      rw [hz, map_add, map_smul, map_smul]
-      exact R.add_mem (R.smul_mem _ hT₂R) (R.smul_mem _ hN₂R)
-    have honto : Function.Surjective D₁ := by
-      intro v
-      obtain ⟨⟨x, y⟩, hxy⟩ := hsurj v
-      change D₁ x + -(D₂ y) = v at hxy
-      have hmem : v ∈ R := hxy ▸ R.add_mem (hR₁ x) (R.neg_mem (hR₂ y))
-      exact hmem
-    have hdimle := LinearMap.finrank_le_finrank_of_surjective
-      (f := D₁.toLinearMap) honto
-    have hcomplex : Module.finrank ℝ ℂ = 2 := by
-      rw [Module.finrank_eq_card_basis Complex.basisOneI, Fintype.card_fin]
-    rw [hdim, hcomplex] at hdimle
-    norm_num at hdimle
-  exact ⟨hbase, hsame, hT₁, hi₁, hi₂, hsurj, hsum, g.pos (F₁ 0) (ν₁ + ν₂) hsum⟩
+  have hcomplex : Module.finrank ℝ ℂ = 2 := by
+    rw [Module.finrank_eq_card_basis Complex.basisOneI, Fintype.card_fin]
+  have hcodim : Module.finrank ℝ E = Module.finrank ℝ ℂ + 1 := by
+    rw [hcomplex, hdim]
+  have hi₁' : Function.Injective (mfderivWithin 𝓘(ℝ, ℂ) 𝓘(ℝ, E) F₁ H 0) := by
+    change Function.Injective D₁
+    exact hi₁
+  have hi₂' : Function.Injective (mfderivWithin 𝓘(ℝ, ℂ) 𝓘(ℝ, E) F₂ H 0) := by
+    change Function.Injective D₂
+    exact hi₂
+  have hsame' : mfderivWithin 𝓘(ℝ, ℂ) 𝓘(ℝ, E) F₁ H 0 (1 : ℂ) =
+      mfderivWithin 𝓘(ℝ, ℂ) 𝓘(ℝ, E) F₂ H 0 (1 : ℂ) := by
+    change D₁ 1 = D₂ 1
+    exact hsame
+  have htrans' : Function.Surjective
+      ((mfderivWithin 𝓘(ℝ, ℂ) 𝓘(ℝ, E) F₁ H 0).coprod
+        (-(mfderivWithin 𝓘(ℝ, ℂ) 𝓘(ℝ, E) F₂ H 0))) := by
+    change Function.Surjective (D₁.coprod (-D₂))
+    exact hsurj
+  have hres := inwardConormal_add_ne_zero_of_transverse
+    (g := g) (F₁ := F₁) (F₂ := F₂) (S := H) (z := 0)
+    hi₁' hi₂' hsame' htrans' hcodim
+  have hres' : ν₁ + ν₂ ≠ 0 ∧ 0 < g.inner (F₁ 0) (ν₁ + ν₂) (ν₁ + ν₂) := by
+    simpa only [ν₁, ν₂] using hres
+  exact ⟨hbase, hsame, hT₁, hi₁, hi₂, hsurj, hres'.1, hres'.2⟩
 
 end DifferentialGeometry.Geometry

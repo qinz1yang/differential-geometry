@@ -7,6 +7,7 @@ import DifferentialGeometry.Geometry.Exponential.HyperbolicComparisonFirstJet
 import DifferentialGeometry.Geometry.Hyperbolic.Hyperboloid.ModelAtlas
 import DifferentialGeometry.Geometry.Hyperbolic.Rigidity
 import DifferentialGeometry.Topology.Manifold.PartialDiffeomorph
+import DifferentialGeometry.Geometry.Thurston.ConstantCurvatureAtlas
 
 set_option autoImplicit false
 
@@ -364,10 +365,11 @@ def hyperbolicGeometricStructure_HGI2
   metric := scaleMetric (1 / 4 : ℝ) (by norm_num) g
   complete := hcomplete.scaleMetric _ (by norm_num)
   atlas := by
-    apply has_hyperbolic_atlas_of_curvature_neg_one
-    intro p v w hvw
-    rw [Geometry.Riemannian.sectionalCurvature_scaleMetric, hcurvature p v w hvw]
-    norm_num
+    apply DifferentialGeometry.Geometry.hasThurstonAtlas_hyperbolic_of_hasConstantSectionalCurvature
+    · exact hcomplete.scaleMetric _ (by norm_num)
+    · intro p v w hvw
+      rw [Geometry.Riemannian.sectionalCurvature_scaleMetric, hcurvature p v w hvw]
+      norm_num
   hyperbolic_finite_volume := by
     intro _
     rw [Integral.Measure.volume_scale_apply]

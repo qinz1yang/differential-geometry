@@ -18,7 +18,7 @@ universe u
 
 theorem isIrreducible_or_sphereTwoTimesCircle_of_isPrime
     {M : ConnectedClosedOrientedManifold.{u} 3} (hM : IsPrime M) :
-    IsIrreducible M ∨
+    ThreeManifold.IsIrreducible M ∨
       Nonempty (ClosedOrientedManifold.OrientedDiffeomorph M.toClosedOrientedManifold
         sphereTwoTimesCircleLift.ulift.{0, u}.toClosedOrientedManifold) ∨
       Nonempty (ClosedOrientedManifold.OrientedDiffeomorph M.toClosedOrientedManifold

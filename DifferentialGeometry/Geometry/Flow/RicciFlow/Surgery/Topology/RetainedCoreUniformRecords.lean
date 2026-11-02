@@ -23,21 +23,8 @@ theorem upperRightDiniLE_of_slopeBound {W : ℝ → ℝ} {c t : ℝ} (hc : 0 < c
 
 theorem upperRightDiniSlopeBound_linearWeight {H : ℝ} {c t : ℝ} (hc : 0 < c)
     (hcpi : 2 * Real.pi ≤ c) (ht : t ∈ Icc (0 : ℝ) H) :
-    UpperRightDiniSlopeBound (fun s : ℝ => c * (H - s)) c t := by
-  refine ⟨-3 / (4 * (t + c)), le_rfl, ?_⟩
-  intro ε hε
-  refine ⟨1, one_pos, ?_⟩
-  intro h hh
-  have hslope : (c * (H - (t + h)) - c * (H - t)) / h = -c := by
-    field_simp [ne_of_gt hh.1]
-    ring
-  rw [hslope]
-  have hden : 0 < 4 * (t + c) := by linarith [ht.1, hc]
-  have hm : -3 / (4 * (t + c)) ≤ 0 :=
-    div_nonpos_of_nonpos_of_nonneg (by norm_num) hden.le
-  have hprod : 0 ≤ -(-3 / (4 * (t + c))) * (c * (H - t)) :=
-    mul_nonneg (neg_nonneg.mpr hm) (mul_nonneg hc.le (by linarith [ht.2]))
-  linarith [hε, hcpi, hprod]
+    UpperRightDiniSlopeBound (fun s : ℝ => c * (H - s)) c t :=
+  DifferentialGeometry.Analysis.Calculus.upperRightDiniSlopeBound_linear hc hcpi ht
 
 theorem scalarComparisonHypotheses_of_slopeBound {c H : ℝ} {E : Set ℝ} {W : ℝ → ℝ}
     (hc : 0 < c) (hH : 0 < H) (hfinite : E.Finite) (hsub : E ⊆ Ioc 0 H)

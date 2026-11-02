@@ -1,6 +1,7 @@
 import Mathlib.Analysis.Normed.Module.Ball.RadialEquiv
 import Mathlib.Analysis.InnerProductSpace.EuclideanDist
 import DifferentialGeometry.Topology.Attachment.Union
+import DifferentialGeometry.Topology.Attachment.RadialCap
 
 set_option autoImplicit false
 noncomputable section
@@ -95,6 +96,11 @@ theorem retainedCylinderHomeomorphShell_symm_snd {L B : ℝ} (hL : 0 < L)
     (x : Shell L B) :
     ((retainedCylinderHomeomorphShell hL).symm x).2.val = ‖x.val.val‖ - L := rfl
 
+private theorem retainedCylinderHomeomorphShell_eq_attachment {L B : ℝ} (hL : 0 < L) :
+    retainedCylinderHomeomorphShell (B := B) hL =
+      DifferentialGeometry.Topology.Attachment.retainedCylinderHomeomorphShell
+        (n := 3) (B := B) hL := rfl
+
 private def capInclusion {L B : ℝ} (hB : 0 < B) : Cap L → Ball L B :=
   fun x => ⟨x.val, by linarith [x.property]⟩
 
@@ -178,5 +184,15 @@ theorem radialCapAttachmentHomeomorph_retained {L B : ℝ} (hL : 0 < L) (hB : 0 
     (radialCapAttachmentHomeomorph hL hB
       (adjunctionLower (i := radialCapBoundary hL) (retainedBoundary hB) q) : E3) =
       (L + q.2.val) • (q.1 : E3) := rfl
+
+private theorem radialCapAttachmentHomeomorph_eq_attachment {L B : ℝ} (hL : 0 < L) (hB : 0 < B) :
+    radialCapAttachmentHomeomorph hL hB =
+      (DifferentialGeometry.Topology.Attachment.radialCapAttachmentHomeomorph
+        (n := 3) hL hB).trans
+        (Homeomorph.setCongr (by
+          ext x
+          change ‖x‖ < L + B ↔ dist x 0 < L + B
+          rw [dist_zero_right])).symm := by
+  rfl
 
 end DifferentialGeometry.Topology.Manifold.Attachment

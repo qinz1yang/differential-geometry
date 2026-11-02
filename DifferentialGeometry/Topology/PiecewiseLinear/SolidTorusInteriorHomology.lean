@@ -5,6 +5,7 @@ Authors: DifferentialGeometry contributors
 -/
 import DifferentialGeometry.External.CanonicalTopology.Topology.Homology.Integral
 import DifferentialGeometry.Topology.PiecewiseLinear.NontrivialKernelInSolidTorus
+import DifferentialGeometry.Topology.Manifold.Boundary.InteriorHomology
 
 open Set Topology
 
@@ -73,19 +74,7 @@ theorem IsTopologicalSolidTorus.integralSingularHomologyMap_interior_injective
         change (φ.symm (⟨_, hball 1 x⟩, (φ (i x)).2) : E3) =
           φ.symm (⟨0, h0⟩, (φ (i x)).2)
         rw [hv] }
-  have hleft : (integralSingularHomologyMap 1 j).comp
-      (integralSingularHomologyMap 1 q) = LinearMap.id := by
-    rw [← integralSingularHomologyMap_comp,
-      ← integralSingularHomologyMap_homotopic 1 ⟨F⟩,
-      integralSingularHomologyMap_id]
-  change Function.Injective (integralSingularHomologyMap 1 i)
-  intro a b hab
-  have hq : integralSingularHomologyMap 1 q a = integralSingularHomologyMap 1 q b := by
-    change integralSingularHomologyMap 1 (qS.comp i) a =
-      integralSingularHomologyMap 1 (qS.comp i) b
-    rw [integralSingularHomologyMap_comp]
-    exact congrArg (integralSingularHomologyMap 1 qS) hab
-  have hj := congrArg (integralSingularHomologyMap 1 j) hq
-  simpa only [← LinearMap.comp_apply, hleft, LinearMap.id_apply] using hj
+  exact DifferentialGeometry.Topology.injective_integralSingularHomologyMap_of_homotopy_leftInverse
+    i qS j 1 ⟨F⟩
 
 end DifferentialGeometry.Topology.PiecewiseLinear

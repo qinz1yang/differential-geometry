@@ -27,6 +27,7 @@ import DifferentialGeometry.Geometry.Metric.Convergence.Metric.TensorError
 import DifferentialGeometry.Geometry.Metric.Convergence.Time.Lipschitz
 import DifferentialGeometry.Geometry.Metric.Variation.TimeDerivativeBounds
 import DifferentialGeometry.Topology.Equicontinuity
+import DifferentialGeometry.Analysis.Convex.Quadratic
 
 open DifferentialGeometry.Geometry.Curvature
 open DifferentialGeometry.Geometry.Connection
@@ -223,26 +224,13 @@ private theorem convex_bilinear_sublevel
     (hsymm : ∀ v w, B v w = B w v)
     (hnonneg : ∀ v, 0 ≤ B v v) (t : Real) :
     Convex Real {v : E | B v v ≤ t} := by
-  rw [convex_iff_add_mem]
-  intro x hx y hy a b ha hb hab
-  change B x x ≤ t at hx
-  change B y y ≤ t at hy
-  change B (a • x + b • y) (a • x + b • y) ≤ t
-  calc
-    B (a • x + b • y) (a • x + b • y) =
-        a * B x x + b * B y y - a * b * B (x - y) (x - y) := by
-      simp only [map_add, map_smul, map_sub, add_apply, sub_apply,
-        smul_apply, smul_eq_mul]
-      rw [hsymm y x]
-      have hb_eq : b = 1 - a := by linarith only [hab]
-      rw [hb_eq]
-      ring
-    _ ≤ a * B x x + b * B y y :=
-      sub_le_self _ (mul_nonneg (mul_nonneg ha hb) (hnonneg (x - y)))
-    _ ≤ a * t + b * t :=
-      add_le_add (mul_le_mul_of_nonneg_left hx ha)
-        (mul_le_mul_of_nonneg_left hy hb)
-    _ = t := by rw [← add_mul, hab, one_mul]
+  let B' : E →ₗ[ℝ] E →ₗ[ℝ] ℝ :=
+    LinearMap.mk₂ ℝ (fun v w => B v w)
+      (fun v₁ v₂ w => by rw [map_add, add_apply])
+      (fun a v w => by rw [map_smul, smul_apply])
+      (fun v w₁ w₂ => by rw [map_add])
+      (fun a v w => by rw [map_smul])
+  exact DifferentialGeometry.Analysis.Convex.convex_setOf_bilinear_le B' hsymm hnonneg t
 
 theorem MetricCompactnessAssumptions.exists_live_cores
     (inp : MetricCompactnessAssumptions (I := I) X)

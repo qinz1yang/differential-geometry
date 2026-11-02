@@ -438,15 +438,15 @@ theorem H1ComplToLp_isCompactOperator (g : SmoothRiemannianMetric I M) :
 theorem resolventL2_isCompactOperator (g : SmoothRiemannianMetric I M) :
     IsCompactOperator (resolventL2 (I := I) (M := M) g) := by
   have h_eq : (resolventL2 (I := I) (M := M) g : _ → _) =
-      (H1ComplToLp (I := I) (M := M) g) ∘ (resolvent (I := I) (M := M) g) := by
+      (H1ComplToLp (I := I) (M := M) g) ∘ (Laplacian.resolvent (I := I) (M := M) g) := by
     funext f
     rw [resolventL2_apply]
     rfl
   rw [show (resolventL2 (I := I) (M := M) g : _ → _) =
         (fun v => (H1ComplToLp (I := I) (M := M) g) v) ∘
-          (fun f => (resolvent (I := I) (M := M) g) f) from h_eq]
+          (fun f => (Laplacian.resolvent (I := I) (M := M) g) f) from h_eq]
   exact (H1ComplToLp_isCompactOperator (I := I) (M := M) g).comp_clm
-    (resolvent (I := I) (M := M) g)
+    (Laplacian.resolvent (I := I) (M := M) g)
 
 theorem resolventEigenspace_finiteDim_of_eigenvalue_ne_zero
     (g : SmoothRiemannianMetric I M)

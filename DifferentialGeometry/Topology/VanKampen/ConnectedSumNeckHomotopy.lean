@@ -944,17 +944,31 @@ theorem pathConnectedSpace_connectedSumNeckLeft
     [PathConnectedSpace K]
     (leftBoundary : CellBoundary 3 → K) (hleft : Continuous leftBoundary)
     (rightBoundary : CellBoundary 3 → L) (glue : CellBoundary 3 ≃ₜ CellBoundary 3) :
-    PathConnectedSpace ↑(connectedSumNeckLeft leftBoundary rightBoundary glue) :=
-  pathConnectedSpace_of_homotopyEquiv
-    (connectedSumNeckLeftHomotopyEquiv leftBoundary hleft rightBoundary glue)
+    PathConnectedSpace ↑(connectedSumNeckLeft leftBoundary rightBoundary glue) := by
+  let _ : Nonempty (CellBoundary 3) := ⟨connectedSumNeckBoundaryBasepoint⟩
+  exact pathConnectedSpace_of_homotopyEquiv
+    ((DoubleMappingCylinder.left_homotopy_equiv (B := CellBoundary 3) (K := K) (L := L)
+        leftBoundary hleft (fun b => rightBoundary (glue b))).trans
+      ((connectedSumNeckDoubleMappingCylinderHomeomorph
+        leftBoundary rightBoundary glue).subtype
+        (fun z => connectedSumNeckDoubleMappingCylinderHomeomorph_mem_left
+          leftBoundary rightBoundary glue z)).toHomotopyEquiv)
 
 theorem pathConnectedSpace_connectedSumNeckRight
     {K L : Type u} [TopologicalSpace K] [TopologicalSpace L]
     [PathConnectedSpace L]
     (leftBoundary : CellBoundary 3 → K) (rightBoundary : CellBoundary 3 → L)
     (hright : Continuous rightBoundary) (glue : CellBoundary 3 ≃ₜ CellBoundary 3) :
-    PathConnectedSpace ↑(connectedSumNeckRight leftBoundary rightBoundary glue) :=
-  pathConnectedSpace_of_homotopyEquiv
-    (connectedSumNeckRightHomotopyEquiv leftBoundary rightBoundary hright glue)
+    PathConnectedSpace ↑(connectedSumNeckRight leftBoundary rightBoundary glue) := by
+  let _ : Nonempty (CellBoundary 3) := ⟨connectedSumNeckBoundaryBasepoint⟩
+  exact pathConnectedSpace_of_homotopyEquiv
+    ((DoubleMappingCylinder.left_homotopy_equiv (B := CellBoundary 3) (K := L) (L := K)
+        rightBoundary hright (fun b => leftBoundary (glue.symm b))).trans
+      ((connectedSumNeckDoubleMappingCylinderHomeomorph
+        rightBoundary leftBoundary glue.symm).subtype
+        (fun z => connectedSumNeckDoubleMappingCylinderHomeomorph_mem_left
+          rightBoundary leftBoundary glue.symm z)).toHomotopyEquiv
+      |>.trans (connectedSumNeckRightToSwappedLeftHomeomorph
+        leftBoundary rightBoundary glue).symm.toHomotopyEquiv)
 
 end DifferentialGeometry.Topology.ThreeManifold

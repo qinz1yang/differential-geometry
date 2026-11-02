@@ -549,229 +549,6 @@ private theorem tensor0S_curry_apply_cons
         (Fin.cons X tail)
   rw [continuousMultilinearCurryLeftEquiv_apply]
 
-theorem normSq0S_two_eq_coord
-    {Idx : Type*} [Fintype Idx] [DecidableEq Idx]
-    (g : SmoothRiemannianMetric I M) (x : M)
-    (basis : Module.Basis Idx Real (TangentSpace I x))
-    (gInv : Idx -> Idx -> Real)
-    (hinv : MetricInverseInBasis (I := I) g x basis gInv)
-    (A : Tensor0SSpace 2 I x) :
-    normSq0S (I := I) g x 2 A =
-      ∑ i : Idx, ∑ j : Idx, ∑ k : Idx, ∑ l : Idx,
-        gInv i k * gInv j l *
-          A (fun a : Fin 2 => if a = 0 then basis i else basis j) *
-            A (fun a : Fin 2 => if a = 0 then basis k else basis l) := by
-  classical
-  have hTopAdd1 : IsTopologicalAddGroup (Tensor0SSpace 1 I x) :=
-    Bundle.continuousMultilinearMap.instIsTopologicalAddGroup
-      (𝕜 := Real) (F := E) (E := TangentSpace I) 1 x
-  have : IsTopologicalAddGroup (Tensor0SSpace 1 I x) := hTopAdd1
-  have hContSMul1 : ContinuousSMul Real (Tensor0SSpace 1 I x) :=
-    Bundle.continuousMultilinearMap.instContinuousSMul
-      (𝕜 := Real) (F := E) (E := TangentSpace I) 1 x
-  have : ContinuousSMul Real (Tensor0SSpace 1 I x) := hContSMul1
-  have hContAdd1 : ContinuousAdd (Tensor0SSpace 1 I x) :=
-    IsTopologicalAddGroup.toContinuousAdd
-  have : ContinuousAdd (Tensor0SSpace 1 I x) := hContAdd1
-  have : ContinuousConstSMul Real (Tensor0SSpace 1 I x) := inferInstance
-  let : TopologicalSpace (TangentSpace I x →L[Real] Tensor0SSpace 1 I x) :=
-    @ContinuousLinearMap.topologicalSpace
-      Real Real inferInstance inferInstance (RingHom.id Real)
-      (TangentSpace I x) (Tensor0SSpace 1 I x)
-      inferInstance inferInstance inferInstance inferInstance
-      inferInstance inferInstance hTopAdd1
-  let : AddCommGroup (TangentSpace I x →L[Real] Tensor0SSpace 1 I x) :=
-    @ContinuousLinearMap.addCommGroup
-      Real inferInstance Real inferInstance
-      (TangentSpace I x) inferInstance inferInstance
-      (Tensor0SSpace 1 I x) inferInstance inferInstance
-      inferInstance inferInstance (RingHom.id Real) hTopAdd1
-  let : Module Real (TangentSpace I x →L[Real] Tensor0SSpace 1 I x) :=
-    @ContinuousLinearMap.module
-      Real Real Real inferInstance inferInstance inferInstance
-      (TangentSpace I x) inferInstance inferInstance inferInstance
-      (Tensor0SSpace 1 I x) inferInstance inferInstance
-      inferInstance inferInstance inferInstance inferInstance
-      (RingHom.id Real) hContAdd1
-  let : FiniteDimensional Real (TangentSpace I x →L[Real] Tensor0SSpace 1 I x) :=
-    (@LinearMap.toContinuousLinearMap
-      Real inferInstance
-      (TangentSpace I x) inferInstance inferInstance inferInstance inferInstance inferInstance
-      (Tensor0SSpace 1 I x) inferInstance inferInstance inferInstance hTopAdd1 hContSMul1
-      inferInstance inferInstance inferInstance).finiteDimensional
-  unfold normSq0S inner0S MetricFiberData.inner
-  change
-    (tensor0SMetricStep (I := I) g x 1 (cotangentMetricData (I := I) g x)).flat A A =
-      ∑ i : Idx, ∑ j : Idx, ∑ k : Idx, ∑ l : Idx,
-        gInv i k * gInv j l *
-          A (fun a : Fin 2 => if a = 0 then basis i else basis j) *
-            A (fun a : Fin 2 => if a = 0 then basis k else basis l)
-  unfold tensor0SMetricStep MetricFiberData.pullback MetricFiberData.homCLM
-    MetricFiberData.hom
-  change
-    (MetricFiberData.hom
-      (tangentMetricData (I := I) g x).metric
-      (cotangentMetricData (I := I) g x)).inner
-      ((tensor0SCurry (I := I) (𝕜 := Real) (M := M) 1 x A).toLinearMap)
-      ((tensor0SCurry (I := I) (𝕜 := Real) (M := M) 1 x A).toLinearMap) =
-      ∑ i : Idx, ∑ j : Idx, ∑ k : Idx, ∑ l : Idx,
-        gInv i k * gInv j l *
-          A (fun a : Fin 2 => if a = 0 then basis i else basis j) *
-            A (fun a : Fin 2 => if a = 0 then basis k else basis l)
-  rw [hom_normSq_eq_basis (I := I) g x basis gInv hinv
-    (cotangentMetricData (I := I) g x)
-    ((tensor0SCurry (I := I) (𝕜 := Real) (M := M) 1 x A).toLinearMap)]
-  calc
-    (∑ i : Idx, ∑ k : Idx,
-        gInv i k *
-          (cotangentMetricData (I := I) g x).inner
-            ((tensor0SCurry (I := I) (𝕜 := Real) (M := M) 1 x A) (basis i))
-            ((tensor0SCurry (I := I) (𝕜 := Real) (M := M) 1 x A) (basis k)))
-        = ∑ i : Idx, ∑ k : Idx, ∑ j : Idx, ∑ l : Idx,
-            gInv i k *
-              (gInv j l *
-                A (fun a : Fin 2 => if a = 0 then basis i else basis j) *
-                  A (fun a : Fin 2 => if a = 0 then basis k else basis l)) := by
-          apply Finset.sum_congr rfl
-          intro i _
-          apply Finset.sum_congr rfl
-          intro k _
-          rw [cotangentMetricData_inner_eq_coord (I := I) g x basis gInv hinv]
-          rw [Finset.mul_sum]
-          apply Finset.sum_congr rfl
-          intro j _
-          rw [Finset.mul_sum]
-          apply Finset.sum_congr rfl
-          intro l _
-          rw [cotangentToDual_apply, cotangentToDual_apply]
-          rw [tensor0S_curry_one_apply, tensor0S_curry_one_apply]
-    _ = ∑ i : Idx, ∑ j : Idx, ∑ k : Idx, ∑ l : Idx,
-        gInv i k * gInv j l *
-          A (fun a : Fin 2 => if a = 0 then basis i else basis j) *
-            A (fun a : Fin 2 => if a = 0 then basis k else basis l) := by
-          apply Finset.sum_congr rfl
-          intro i _
-          rw [Finset.sum_comm]
-          apply Finset.sum_congr rfl
-          intro j _
-          apply Finset.sum_congr rfl
-          intro k _
-          apply Finset.sum_congr rfl
-          intro l _
-          ring
-
-theorem inner0S_two_eq_coord
-    {Idx : Type*} [Fintype Idx] [DecidableEq Idx]
-    (g : SmoothRiemannianMetric I M) (x : M)
-    (basis : Module.Basis Idx Real (TangentSpace I x))
-    (gInv : Idx -> Idx -> Real)
-    (hinv : MetricInverseInBasis (I := I) g x basis gInv)
-    (A B : Tensor0SSpace 2 I x) :
-    inner0S (I := I) g x 2 A B =
-      ∑ i : Idx, ∑ j : Idx, ∑ k : Idx, ∑ l : Idx,
-        gInv i k * gInv j l *
-          A (fun a : Fin 2 => if a = 0 then basis i else basis j) *
-            B (fun a : Fin 2 => if a = 0 then basis k else basis l) := by
-  classical
-  have hTopAdd1 : IsTopologicalAddGroup (Tensor0SSpace 1 I x) :=
-    Bundle.continuousMultilinearMap.instIsTopologicalAddGroup
-      (𝕜 := Real) (F := E) (E := TangentSpace I) 1 x
-  have : IsTopologicalAddGroup (Tensor0SSpace 1 I x) := hTopAdd1
-  have hContSMul1 : ContinuousSMul Real (Tensor0SSpace 1 I x) :=
-    Bundle.continuousMultilinearMap.instContinuousSMul
-      (𝕜 := Real) (F := E) (E := TangentSpace I) 1 x
-  have : ContinuousSMul Real (Tensor0SSpace 1 I x) := hContSMul1
-  have hContAdd1 : ContinuousAdd (Tensor0SSpace 1 I x) :=
-    IsTopologicalAddGroup.toContinuousAdd
-  have : ContinuousAdd (Tensor0SSpace 1 I x) := hContAdd1
-  have : ContinuousConstSMul Real (Tensor0SSpace 1 I x) := inferInstance
-  let : TopologicalSpace (TangentSpace I x →L[Real] Tensor0SSpace 1 I x) :=
-    @ContinuousLinearMap.topologicalSpace
-      Real Real inferInstance inferInstance (RingHom.id Real)
-      (TangentSpace I x) (Tensor0SSpace 1 I x)
-      inferInstance inferInstance inferInstance inferInstance
-      inferInstance inferInstance hTopAdd1
-  let : AddCommGroup (TangentSpace I x →L[Real] Tensor0SSpace 1 I x) :=
-    @ContinuousLinearMap.addCommGroup
-      Real inferInstance Real inferInstance
-      (TangentSpace I x) inferInstance inferInstance
-      (Tensor0SSpace 1 I x) inferInstance inferInstance
-      inferInstance inferInstance (RingHom.id Real) hTopAdd1
-  let : Module Real (TangentSpace I x →L[Real] Tensor0SSpace 1 I x) :=
-    @ContinuousLinearMap.module
-      Real Real Real inferInstance inferInstance inferInstance
-      (TangentSpace I x) inferInstance inferInstance inferInstance
-      (Tensor0SSpace 1 I x) inferInstance inferInstance
-      inferInstance inferInstance inferInstance inferInstance
-      (RingHom.id Real) hContAdd1
-  let : FiniteDimensional Real (TangentSpace I x →L[Real] Tensor0SSpace 1 I x) :=
-    (@LinearMap.toContinuousLinearMap
-      Real inferInstance
-      (TangentSpace I x) inferInstance inferInstance inferInstance inferInstance inferInstance
-      (Tensor0SSpace 1 I x) inferInstance inferInstance inferInstance hTopAdd1 hContSMul1
-      inferInstance inferInstance inferInstance).finiteDimensional
-  unfold inner0S MetricFiberData.inner
-  change
-    (tensor0SMetricStep (I := I) g x 1 (cotangentMetricData (I := I) g x)).flat A B =
-      ∑ i : Idx, ∑ j : Idx, ∑ k : Idx, ∑ l : Idx,
-        gInv i k * gInv j l *
-          A (fun a : Fin 2 => if a = 0 then basis i else basis j) *
-            B (fun a : Fin 2 => if a = 0 then basis k else basis l)
-  unfold tensor0SMetricStep MetricFiberData.pullback MetricFiberData.homCLM
-    MetricFiberData.hom
-  change
-    (MetricFiberData.hom
-      (tangentMetricData (I := I) g x).metric
-      (cotangentMetricData (I := I) g x)).inner
-      ((tensor0SCurry (I := I) (𝕜 := Real) (M := M) 1 x A).toLinearMap)
-      ((tensor0SCurry (I := I) (𝕜 := Real) (M := M) 1 x B).toLinearMap) =
-      ∑ i : Idx, ∑ j : Idx, ∑ k : Idx, ∑ l : Idx,
-        gInv i k * gInv j l *
-          A (fun a : Fin 2 => if a = 0 then basis i else basis j) *
-            B (fun a : Fin 2 => if a = 0 then basis k else basis l)
-  rw [hom_inner_eq_basis (I := I) g x basis gInv hinv
-    (cotangentMetricData (I := I) g x)
-    ((tensor0SCurry (I := I) (𝕜 := Real) (M := M) 1 x A).toLinearMap)
-    ((tensor0SCurry (I := I) (𝕜 := Real) (M := M) 1 x B).toLinearMap)]
-  calc
-    (∑ i : Idx, ∑ k : Idx,
-        gInv i k *
-          (cotangentMetricData (I := I) g x).inner
-            ((tensor0SCurry (I := I) (𝕜 := Real) (M := M) 1 x A) (basis i))
-            ((tensor0SCurry (I := I) (𝕜 := Real) (M := M) 1 x B) (basis k)))
-        = ∑ i : Idx, ∑ k : Idx, ∑ j : Idx, ∑ l : Idx,
-            gInv i k *
-              (gInv j l *
-                A (fun a : Fin 2 => if a = 0 then basis i else basis j) *
-                  B (fun a : Fin 2 => if a = 0 then basis k else basis l)) := by
-          apply Finset.sum_congr rfl
-          intro i _
-          apply Finset.sum_congr rfl
-          intro k _
-          rw [cotangentMetricData_inner_eq_coord (I := I) g x basis gInv hinv]
-          rw [Finset.mul_sum]
-          apply Finset.sum_congr rfl
-          intro j _
-          rw [Finset.mul_sum]
-          apply Finset.sum_congr rfl
-          intro l _
-          rw [cotangentToDual_apply, cotangentToDual_apply]
-          rw [tensor0S_curry_one_apply, tensor0S_curry_one_apply]
-    _ = ∑ i : Idx, ∑ j : Idx, ∑ k : Idx, ∑ l : Idx,
-        gInv i k * gInv j l *
-          A (fun a : Fin 2 => if a = 0 then basis i else basis j) *
-            B (fun a : Fin 2 => if a = 0 then basis k else basis l) := by
-          apply Finset.sum_congr rfl
-          intro i _
-          rw [Finset.sum_comm]
-          apply Finset.sum_congr rfl
-          intro j _
-          apply Finset.sum_congr rfl
-          intro k _
-          apply Finset.sum_congr rfl
-          intro l _
-          ring
-
 private theorem inner0S_zero_eq
     (g : SmoothRiemannianMetric I M) (x : M)
     (A B : Tensor0SSpace 0 I x) :
@@ -1078,6 +855,54 @@ theorem normSq0S_eq_coord
     normSq0S (I := I) g x s A =
       coordInner0S (I := I) (x := x) s gInv A A basis := by
   rw [normSq0S_eq_inner, inner0S_eq_coord (I := I) g x s basis gInv hinv]
+
+private theorem sum_fin_two_fun {Idx : Type*} [Fintype Idx]
+    {α : Type*} [AddCommMonoid α]
+    (F : (Fin 2 -> Idx) -> α) :
+    (∑ I0 : Fin 2 -> Idx, F I0) =
+      ∑ i : Idx, ∑ j : Idx, F (fun a : Fin 2 => if a = 0 then i else j) := by
+  classical
+  rw [Fintype.sum_equiv (finTwoArrowEquiv Idx) F
+    (fun p : Idx × Idx => F (fun a : Fin 2 => if a = 0 then p.1 else p.2))]
+  · rw [Fintype.sum_prod_type]
+  · intro I0
+    congr
+    funext a
+    fin_cases a <;> simp [finTwoArrowEquiv]
+
+theorem normSq0S_two_eq_coord
+    {Idx : Type*} [Fintype Idx] [DecidableEq Idx]
+    (g : SmoothRiemannianMetric I M) (x : M)
+    (basis : Module.Basis Idx Real (TangentSpace I x))
+    (gInv : Idx -> Idx -> Real)
+    (hinv : MetricInverseInBasis (I := I) g x basis gInv)
+    (A : Tensor0SSpace 2 I x) :
+    normSq0S (I := I) g x 2 A =
+      ∑ i : Idx, ∑ j : Idx, ∑ k : Idx, ∑ l : Idx,
+        gInv i k * gInv j l *
+          A (fun a : Fin 2 => if a = 0 then basis i else basis j) *
+            A (fun a : Fin 2 => if a = 0 then basis k else basis l) := by
+  rw [normSq0S_eq_coord (I := I) g x 2 basis gInv hinv A]
+  unfold coordInner0S
+  simp only [sum_fin_two_fun]
+  simp [tensor0SComponent, Fin.prod_univ_two, apply_ite]
+
+theorem inner0S_two_eq_coord
+    {Idx : Type*} [Fintype Idx] [DecidableEq Idx]
+    (g : SmoothRiemannianMetric I M) (x : M)
+    (basis : Module.Basis Idx Real (TangentSpace I x))
+    (gInv : Idx -> Idx -> Real)
+    (hinv : MetricInverseInBasis (I := I) g x basis gInv)
+    (A B : Tensor0SSpace 2 I x) :
+    inner0S (I := I) g x 2 A B =
+      ∑ i : Idx, ∑ j : Idx, ∑ k : Idx, ∑ l : Idx,
+        gInv i k * gInv j l *
+          A (fun a : Fin 2 => if a = 0 then basis i else basis j) *
+            B (fun a : Fin 2 => if a = 0 then basis k else basis l) := by
+  rw [inner0S_eq_coord (I := I) g x 2 basis gInv hinv A B]
+  unfold coordInner0S
+  simp only [sum_fin_two_fun]
+  simp [tensor0SComponent, Fin.prod_univ_two, apply_ite]
 
 theorem coord_normSq0S_eq_coord
     {Idx₁ Idx₂ : Type*} [Fintype Idx₁] [DecidableEq Idx₁]

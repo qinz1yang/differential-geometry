@@ -1,6 +1,7 @@
 import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.FixedRadiusDisj
 import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.S7Embed
 import DifferentialGeometry.Topology.ThreeManifold.EventData
+import DifferentialGeometry.Analysis.ParameterSelection.SlowRadius
 
 set_option autoImplicit false
 
@@ -226,13 +227,18 @@ theorem hstep {P : OrientedThreeStage.{u}} {g : P.Metric}
       ∀ p ∈ riemannianBallOf H.metric H.basepoint (2 * (αH t)⁻¹),
         ckErr_O21 H (postMetric F.observation t) t⁻¹ (mapH t ht) k p < αH t := c7
   have hlow := HLOW H sH hsH αH ΩH mapH c1 c3 c4 c5 c6 c7'
-  obtain ⟨L, U, hU, hUt, hLpos, hLmono, hLinf, hLa, Td, hTd⟩ := exists_slow_radius H hsH αH c1 c2 c3
-    (fun R t => ∀ (i : Fin count) (hi : start i ≤ t) (hn : sH ≤ t),
-      Disjoint (map i t hi '' (sourceSlice (Ω i) t : Set (model i).Carrier))
-        (mapH t hn '' riemannianBallOf H.metric H.basepoint R))
-    (fun R => by
-      obtain ⟨T, hT⟩ := hR0 H sH hsH αH ΩH mapH c1 c3 c4 c6 c9 cesc R (hlow R)
-      exact ⟨T, fun t ht i hi hn => hT t i hi hn ht⟩)
+  obtain ⟨L, U, hU, hUt, hLpos, hLmono, hLinf, hLa, Td, hTd⟩ :=
+    DifferentialGeometry.Analysis.ParameterSelection.exists_slow_radius
+      (fun R => riemannianBallOf H.metric H.basepoint R)
+      (fun R => isOpen_riemannianBallOf H R)
+      (fun R R' hRR' => riemannianBallOf_mono H.metric H.basepoint hRR')
+      hsH αH c1 c2 c3
+      (fun R t => ∀ (i : Fin count) (hi : start i ≤ t) (hn : sH ≤ t),
+        Disjoint (map i t hi '' (sourceSlice (Ω i) t : Set (model i).Carrier))
+          (mapH t hn '' riemannianBallOf H.metric H.basepoint R))
+      (fun R => by
+        obtain ⟨T, hT⟩ := hR0 H sH hsH αH ΩH mapH c1 c3 c4 c6 c9 cesc R (hlow R)
+        exact ⟨T, fun t ht i hi hn => hT t i hi hn ht⟩)
   let Ωn : TopologicalSpace.Opens (ℝ × H.Carrier) := ΩH ⊓ ⟨U, hU⟩
   have hsub : ∀ t, (sourceSlice Ωn t : Set H.Carrier) ⊆ sourceSlice ΩH t :=
     fun t x hx => hx.1

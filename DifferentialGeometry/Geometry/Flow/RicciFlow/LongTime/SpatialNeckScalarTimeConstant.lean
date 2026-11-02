@@ -6,6 +6,7 @@ import DifferentialGeometry.Geometry.Flow.RicciFlow.Uniqueness.Forward.Data.Unif
 import DifferentialGeometry.Geometry.Metric.BilinearPerturbation
 import DifferentialGeometry.Geometry.Neck.SpatialNormalization
 import DifferentialGeometry.Geometry.Neck.FiniteHornGeometry
+import DifferentialGeometry.Geometry.Flow.RicciFlow.Estimates.ScalarDerivativeBounds
 
 set_option autoImplicit false
 
@@ -164,33 +165,47 @@ theorem exists_spatial_neck_scalar_time_constant :
   obtain ⟨hR0, hR2⟩ := hbound M (S.base.metric t) eps x nk
   change curvDerivNorm 0 (S.base.metric t) x ≤ B0 * Q at hR0
   change curvDerivNorm 2 (S.base.metric t) x ≤ B2 * Q ^ 2 at hR2
-  have hzero : nablaKRm04NormSqIntrinsic S 0 t x ≤ (B0 * Q) ^ 2 := by
-    rw [nablaKRm04NormSqIntrinsic_eq_curvDerivNorm_sq]
-    exact (sq_le_sq₀ (Real.sqrt_nonneg _) (mul_nonneg hB0.le hQ.le)).mpr hR0
+  have hzero : curvDerivNormSq 0 (S.base.metric t) x ≤ (B0 * Q) ^ 2 := by
+    have hR0' : Real.sqrt (curvDerivNormSq 0 (S.base.metric t) x) ≤ B0 * Q := by
+      simpa only [curvDerivNorm] using hR0
+    have hnn : 0 ≤ curvDerivNormSq 0 (S.base.metric t) x := by
+      simpa [curvDerivNormSq] using
+        normSq0S_nonneg (I := I3) (M := M) (S.base.metric t) x (0 + 4)
+          (curvCovDeriv (I := I3) (M := M) (S.base.metric t) 0 x)
+    have hsq := (sq_le_sq₀ (Real.sqrt_nonneg _) (mul_nonneg hB0.le hQ.le)).mpr hR0'
+    rwa [Real.sq_sqrt hnn] at hsq
+  have hsecond : curvDerivNormSq 2 (S.base.metric t) x ≤ (B2 * Q ^ 2) ^ 2 := by
+    have hR2' : Real.sqrt (curvDerivNormSq 2 (S.base.metric t) x) ≤ B2 * Q ^ 2 := by
+      simpa only [curvDerivNorm] using hR2
+    have hnn : 0 ≤ curvDerivNormSq 2 (S.base.metric t) x := by
+      simpa [curvDerivNormSq] using
+        normSq0S_nonneg (I := I3) (M := M) (S.base.metric t) x (2 + 4)
+          (curvCovDeriv (I := I3) (M := M) (S.base.metric t) 2 x)
+    have hsq := (sq_le_sq₀ (Real.sqrt_nonneg _)
+      (mul_nonneg hB2.le (sq_nonneg Q))).mpr hR2'
+    rwa [Real.sq_sqrt hnn] at hsq
+  have hsd := abs_deriv_scalar_le_of_curvature_jets S hS ht x
+    (B₀ := (B0 * Q) ^ 2) (B₂ := (B2 * Q ^ 2) ^ 2) hzero hsecond
+  have hdim : Module.finrank ℝ ThreeSpace = 3 := by simp [ThreeSpace]
+  rw [hdim] at hsd
   have hevol := scalar_curvature_evolution S hS ⟨t, ht⟩ x
   have hd := (hevol.hasDerivAt (D.regular_mem_nhds ht)).hasDerivWithinAt.derivWithin
     (uniqueDiffWithinAt_Iic t)
-  have hlap := CanonicalNeighborhood.abs_laplacian_scalar_le_second_curvature S t x
-  rw [sqrt_nablaKRm04NormSqIntrinsic_eq_curvDerivNorm] at hlap
-  have hric := ricciSq_le_rm04 (S.base.metric t) (S.base.metric t) x
-  have hdim : Module.finrank ℝ ThreeSpace = 3 := by simp [ThreeSpace]
-  rw [hdim] at hlap hric
-  have hlap' : |laplacianAt (flowG S) t (S.scalar t) x| ≤ 3 ^ 6 * (B2 * Q ^ 2) :=
-    hlap.trans (mul_le_mul_of_nonneg_left hR2 (by norm_num))
-  have hric' : normSq0S (S.family.metric t) x 2 (S.ricci t x) ≤
-      3 ^ 4 * (B0 * Q) ^ 2 :=
-    hric.trans (mul_le_mul_of_nonneg_left hzero (by norm_num))
-  have hric0 := normSq0S_nonneg (S.family.metric t) x 2 (S.ricci t x)
-  rw [hd]
+  have hdWithinDeriv : derivWithin (fun r => S.scalar r x) (Iic t) t =
+      deriv (fun s => S.scalar s x) t := by
+    rw [hd]
+    exact (hevol.hasDerivAt (D.regular_mem_nhds ht)).deriv.symm
   calc
-    _ ≤ |laplacianAt (flowG S) t (S.scalar t) x| +
-        |2 * normSq0S (S.family.metric t) x 2 (S.ricci t x)| := abs_add_le _ _
-    _ ≤ 3 ^ 6 * (B2 * Q ^ 2) + 2 * (3 ^ 4 * (B0 * Q) ^ 2) := by
-      rw [abs_of_nonneg (mul_nonneg (by norm_num) hric0)]
-      exact add_le_add hlap' (mul_le_mul_of_nonneg_left hric' (by norm_num))
-    _ = (3 ^ 6 * B2 + 2 * 3 ^ 4 * B0 ^ 2) * S.scalar t x ^ 2 :=
-      spatial_neck_scalar_coefficient_CXSP B0 B2 Q
-
+    |derivWithin (fun r => S.scalar r x) (Iic t) t| = |deriv (fun s => S.scalar s x) t| := by
+      rw [hdWithinDeriv]
+    _ ≤ 3 ^ 6 * Real.sqrt ((B2 * Q ^ 2) ^ 2) + 2 * 3 ^ 4 * (B0 * Q) ^ 2 := hsd
+    _ = (3 ^ 6 * B2 + 2 * 3 ^ 4 * B0 ^ 2) * Q ^ 2 := by
+      rw [Real.sqrt_sq (mul_nonneg hB2.le (sq_nonneg Q))]
+      calc
+        3 ^ 6 * (B2 * Q ^ 2) + 2 * 3 ^ 4 * (B0 * Q) ^ 2 =
+            3 ^ 6 * (B2 * Q ^ 2) + 2 * (3 ^ 4 * (B0 * Q) ^ 2) := by ring
+        _ = (3 ^ 6 * B2 + 2 * 3 ^ 4 * B0 ^ 2) * Q ^ 2 :=
+          spatial_neck_scalar_coefficient_CXSP B0 B2 Q
 end DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHorn
 
 end

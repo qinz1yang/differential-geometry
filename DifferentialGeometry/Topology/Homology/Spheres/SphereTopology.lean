@@ -34,7 +34,7 @@ lemma northPole_ne_southPole (n : ℕ) : northPole n ≠ southPole n := by
   simp at this
   norm_num at this
 
-lemma isOpen_compl_singleton {n : ℕ} (x : unitSphere n) : IsOpen ({x}ᶜ : Set (unitSphere n)) :=
+protected lemma isOpen_compl_singleton {n : ℕ} (x : unitSphere n) : IsOpen ({x}ᶜ : Set (unitSphere n)) :=
   _root_.isOpen_compl_singleton
 
 lemma cover (n : ℕ) : ({northPole n}ᶜ : Set (unitSphere n)) ∪ {southPole n}ᶜ = univ := by

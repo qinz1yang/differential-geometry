@@ -1,5 +1,6 @@
 import DifferentialGeometry.Geometry.Compactness.CheegerGromov.NormalCoordinates.Phase.Endpoint
 import DifferentialGeometry.Geometry.Compactness.CheegerGromov.Gluing.MetricBounds
+import DifferentialGeometry.Analysis.Calculus.Compactness.BoundedOnBall
 
 set_option autoImplicit false
 
@@ -33,76 +34,55 @@ theorem exists_quarterBall_bound_not_uniform :
         ∀ z ∈ Metric.ball (0 : Real) (1 / 4), ‖F j z‖ ≤ C) ∧
       ¬ ∃ C : Real, ∀ j : Nat, ∀ z ∈ Metric.ball (0 : Real) (1 / 4),
         ‖F j z‖ ≤ C := by
-  refine ⟨fun j z => ((j : Real) * (|z - 1 / 2|)⁻¹) •
-    ContinuousLinearMap.mul Real Real, ?_, ?_⟩
-  · intro j
-    refine ⟨4 * (j : Real) * ‖ContinuousLinearMap.mul Real Real‖,
-      by positivity, ?_⟩
-    intro z hz
-    rw [Metric.mem_ball, Real.dist_eq, sub_zero] at hz
-    have hzlt : z < 1 / 4 := (abs_lt.mp hz).2
-    have habs : |z - 1 / 2| = 1 / 2 - z := by
-      rw [abs_of_neg (by linarith)]
-      ring
-    have hge : (1 / 4 : Real) ≤ |z - 1 / 2| := by
-      rw [habs]
-      linarith
-    have hpos : 0 < |z - 1 / 2| := lt_of_lt_of_le (by norm_num) hge
-    have hinv : (|z - 1 / 2|)⁻¹ ≤ 4 := by
-      have h := one_div_le_one_div_of_le (a := (1 / 4 : Real)) (by norm_num) hge
+  classical
+  obtain ⟨F, hFball, -⟩ :=
+    DifferentialGeometry.Analysis.exists_boundedOn_ball_not_boundedOn_ball
+  let L : Real →L[Real] Real →L[Real] Real := ContinuousLinearMap.mul Real Real
+  have hL : L ≠ 0 := by
+    intro hzero
+    have hval : L 1 1 = 1 := by simp [L]
+    rw [hzero] at hval
+    simp at hval
+  let c : Real := if F 0 + L = 0 then 2 else 1
+  have hc_nonneg : 0 ≤ c := by
+    dsimp [c]
+    split_ifs <;> norm_num
+  have hc_ne : F 0 + c • L ≠ 0 := by
+    by_cases h : F 0 + L = 0
+    · have hc : c = 2 := by simp [c, h]
+      have hF0 : F 0 = -L := eq_neg_of_add_eq_zero_left h
+      rw [hc, hF0]
+      simpa [two_smul] using hL
+    · have hc : c = 1 := by simp [c, h]
+      rw [hc]
       simpa using h
-    have hcoef : ‖((j : Real) * (|z - 1 / 2|)⁻¹)‖ =
-        (j : Real) * (|z - 1 / 2|)⁻¹ := by
-      rw [Real.norm_eq_abs,
-        abs_of_nonneg (mul_nonneg (Nat.cast_nonneg j) (inv_nonneg.mpr hpos.le))]
-    rw [norm_smul, hcoef]
-    have hj : (0 : Real) ≤ (j : Real) := Nat.cast_nonneg j
-    have hL : (0 : Real) ≤ ‖ContinuousLinearMap.mul Real Real‖ := norm_nonneg _
-    nlinarith [hinv, mul_nonneg hj hL, hj, hL]
+  obtain ⟨C0, hC0, hB⟩ := hFball
+  refine ⟨fun n z => (n : Real) • (F z + c • L), ?_, ?_⟩
+  · intro n
+    refine ⟨(n : Real) * (C0 + |c| * ‖L‖), by positivity, ?_⟩
+    intro z hz
+    rw [norm_smul, Real.norm_eq_abs, abs_of_nonneg (Nat.cast_nonneg n)]
+    have hz' : ‖F z + c • L‖ ≤ C0 + |c| * ‖L‖ := by
+      calc
+        ‖F z + c • L‖ ≤ ‖F z‖ + ‖c • L‖ := norm_add_le _ _
+        _ ≤ C0 + |c| * ‖L‖ := by
+          rw [norm_smul, Real.norm_eq_abs]
+          exact add_le_add (hB z hz) le_rfl
+    exact mul_le_mul_of_nonneg_left hz' (Nat.cast_nonneg n)
   · rintro ⟨C, hC⟩
-    have hL1 : (1 : Real) ≤ ‖ContinuousLinearMap.mul Real Real‖ := by
-      have hval : ContinuousLinearMap.mul Real Real 1 1 = 1 := by simp
-      have h1 : ‖ContinuousLinearMap.mul Real Real 1 1‖ ≤
-          ‖ContinuousLinearMap.mul Real Real 1‖ * ‖(1 : Real)‖ :=
-        ContinuousLinearMap.le_opNorm (ContinuousLinearMap.mul Real Real 1) 1
-      have h2 : ‖ContinuousLinearMap.mul Real Real 1‖ ≤
-          ‖ContinuousLinearMap.mul Real Real‖ * ‖(1 : Real)‖ :=
-        ContinuousLinearMap.le_opNorm (ContinuousLinearMap.mul Real Real) 1
-      rw [hval, norm_one, mul_one] at h1
-      rw [norm_one, mul_one] at h2
-      linarith
-    let j : Nat := Nat.ceil (max C 0) + 1
-    have hj1 : (1 : Real) ≤ (j : Real) := by
-      have h0 : (0 : Real) ≤ (Nat.ceil (max C 0) : Real) := Nat.cast_nonneg _
-      simp only [j]
-      push_cast
-      linarith
-    have hjC : C < (j : Real) := by
-      have hceil : max C 0 ≤ (Nat.ceil (max C 0) : Real) := Nat.le_ceil _
-      have h0 : (0 : Real) ≤ (Nat.ceil (max C 0) : Real) := Nat.cast_nonneg _
-      simp only [j]
-      push_cast
-      linarith [le_max_left C 0]
-    have hz : (0 : Real) ∈ Metric.ball (0 : Real) (1 / 4) := by
+    have hzero : (0 : Real) ∈ Metric.ball (0 : Real) (1 / 4) := by
       rw [Metric.mem_ball, Real.dist_eq, sub_zero]
       norm_num
-    have hbound := hC j 0 hz
-    have hnorm : ‖(fun j z => ((j : Real) * (|z - 1 / 2|)⁻¹) •
-        ContinuousLinearMap.mul Real Real) j 0‖ =
-        2 * (j : Real) * ‖ContinuousLinearMap.mul Real Real‖ := by
-      have hc : ‖(((j : Real) * (|(0 : Real) - 1 / 2|)⁻¹) : Real)‖ =
-          2 * (j : Real) := by
-        have h0 : |(0 : Real) - 1 / 2| = 1 / 2 := by norm_num
-        rw [Real.norm_eq_abs, h0, show ((1 / 2 : Real))⁻¹ = 2 by norm_num,
-          abs_of_nonneg (by positivity)]
-        ring
-      rw [norm_smul, hc]
+    have hvpos : 0 < ‖F 0 + c • L‖ := norm_pos_iff.mpr hc_ne
+    obtain ⟨n, hn⟩ := exists_nat_gt (C / ‖F 0 + c • L‖)
+    have hnC : C < (n : Real) * ‖F 0 + c • L‖ := by
+      have h := (div_lt_iff₀ hvpos).mp hn
+      simpa [mul_comm] using h
+    have hbound := hC n 0 hzero
+    have hnorm : ‖(fun n z => (n : Real) • (F z + c • L)) n 0‖ =
+        (n : Real) * ‖F 0 + c • L‖ := by
+      rw [norm_smul, Real.norm_eq_abs, abs_of_nonneg (Nat.cast_nonneg n)]
     rw [hnorm] at hbound
-    have hstep : 2 * (j : Real) ≤
-        2 * (j : Real) * ‖ContinuousLinearMap.mul Real Real‖ := by
-      have h := mul_le_mul_of_nonneg_left hL1 (by linarith : (0 : Real) ≤ 2 * (j : Real))
-      rw [mul_one] at h
-      exact h
     linarith
 
 namespace SeqBallNormalChartData

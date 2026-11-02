@@ -1,6 +1,7 @@
 import DifferentialGeometry.Analysis.Parabolic.QuasiLinear.TensorMaximalRegularity.Solution.HeatEvolutionFinite
 import DifferentialGeometry.Analysis.Parabolic.TimeSobolev.Operator.Basic
 import DifferentialGeometry.Analysis.Parabolic.TimeSobolev.Operator.L2
+import DifferentialGeometry.Analysis.Parabolic.RegularityScale
 
 noncomputable section
 open MeasureTheory Filter
@@ -24,12 +25,22 @@ private def timeResponse
     (C * ‖f‖₊) (hC f)
 
 omit [CompleteSpace W] in
+private theorem timeResponse_eq
+    (L : X →L[ℝ] timeL2 Z T) (J : Z →L[ℝ] Y)
+    (C : ℝ≥0) (hC : ∀ f, ∀ᵐ t ∂timeMeasure T, ‖J (L f t)‖ ≤ (C : ℝ) * ‖f‖)
+    (A : ℝ → Y →L[ℝ] W) (hA : MemLp A 2 (timeMeasure T)) (f : X) :
+    timeResponse L J C hC A hA f =
+      DifferentialGeometry.Analysis.Parabolic.ParabolicScale.timeResponse
+        L J C hC A hA f := rfl
+
+omit [CompleteSpace W] in
 private theorem timeResponse_ae
     (L : X →L[ℝ] timeL2 Z T) (J : Z →L[ℝ] Y)
     (C : ℝ≥0) (hC : ∀ f, ∀ᵐ t ∂timeMeasure T, ‖J (L f t)‖ ≤ (C : ℝ) * ‖f‖)
     (A : ℝ → Y →L[ℝ] W) (hA : MemLp A 2 (timeMeasure T)) (f : X) :
-    timeResponse L J C hC A hA f =ᵐ[timeMeasure T] fun t => A t (J (L f t)) :=
-  timeOpL2_apply_ae _ _ _ _ _ _
+    timeResponse L J C hC A hA f =ᵐ[timeMeasure T] fun t => A t (J (L f t)) := by
+  simpa only [timeResponse_eq] using
+    DifferentialGeometry.Analysis.Parabolic.ParabolicScale.timeResponse_ae L J C hC A hA f
 
 omit [CompleteSpace W] in
 private theorem timeResponse_sub
@@ -38,15 +49,8 @@ private theorem timeResponse_sub
     (A : ℝ → Y →L[ℝ] W) (hA : MemLp A 2 (timeMeasure T)) (f f' : X) :
     timeResponse L J C hC A hA f - timeResponse L J C hC A hA f' =
       timeResponse L J C hC A hA (f - f') := by
-  apply Lp.ext
-  filter_upwards [Lp.coeFn_sub (timeResponse L J C hC A hA f)
-      (timeResponse L J C hC A hA f'),
-    timeResponse_ae L J C hC A hA f,
-    timeResponse_ae L J C hC A hA f',
-    timeResponse_ae L J C hC A hA (f - f'),
-    Lp.coeFn_sub (L f) (L f')] with t hout hf hf' hdiff hfield
-  rw [hout, Pi.sub_apply, hf, hf', hdiff, map_sub L, hfield, Pi.sub_apply,
-    map_sub J, map_sub]
+  simpa only [timeResponse_eq] using
+    DifferentialGeometry.Analysis.Parabolic.ParabolicScale.timeResponse_sub L J C hC A hA f f'
 
 omit [CompleteSpace W] in
 private theorem timeResponse_norm_le
@@ -54,11 +58,8 @@ private theorem timeResponse_norm_le
     (C : ℝ≥0) (hC : ∀ f, ∀ᵐ t ∂timeMeasure T, ‖J (L f t)‖ ≤ (C : ℝ) * ‖f‖)
     (A : ℝ → Y →L[ℝ] W) (hA : MemLp A 2 (timeMeasure T)) (f : X) :
     ‖timeResponse L J C hC A hA f‖ ≤ (C : ℝ) * ‖hA.toLp A‖ * ‖f‖ := by
-  apply (timeOpL2_norm_le A hA (fun t => J (L f t))
-    (J.continuous.comp_aestronglyMeasurable (Lp.aestronglyMeasurable (L f)))
-    (C * ‖f‖₊) (hC f)).trans_eq
-  simp only [NNReal.coe_mul, coe_nnnorm]
-  ring
+  simpa only [timeResponse_eq] using
+    DifferentialGeometry.Analysis.Parabolic.ParabolicScale.timeResponse_norm_le L J C hC A hA f
 
 private theorem exists_fixed_timeResponse
     (L : timeL2 W T →L[ℝ] timeL2 Z T) (J : Z →L[ℝ] Y)
@@ -71,29 +72,9 @@ private theorem exists_fixed_timeResponse
     (hsmall : (C2 : ℝ) * B + C * ‖hA1.toLp A1‖ < 1) :
     ∃! f : timeL2 W T,
       f = timeOp A2 hA2 C2 hC2 (L f) + timeResponse L J C hC A1 hA1 f + f0 := by
-  let P := (timeOp A2 hA2 C2 hC2).comp L
-  let R := timeResponse L J C hC A1 hA1
-  have hP : ‖P‖ ≤ (C2 : ℝ) * B :=
-    (ContinuousLinearMap.opNorm_comp_le _ _).trans
-      (mul_le_mul (timeOp_norm_le A2 hA2 C2 hC2) hL (norm_nonneg _) C2.coe_nonneg)
-  have hR (f f' : timeL2 W T) :
-      dist (R f) (R f') ≤ ((C : ℝ) * ‖hA1.toLp A1‖) * dist f f' := by
-    simp only [R, dist_eq_norm, timeResponse_sub]
-    exact timeResponse_norm_le L J C hC A1 hA1 (f - f')
-  let K : ℝ≥0 := ⟨(C2 : ℝ) * B + C * ‖hA1.toLp A1‖, by positivity⟩
-  let G : timeL2 W T → timeL2 W T := fun f => P f + R f + f0
-  have hcontr : ContractingWith K G := by
-    refine ⟨hsmall, LipschitzWith.of_dist_le_mul (fun f f' => ?_)⟩
-    change dist (P f + R f + f0) (P f' + R f' + f0) ≤
-      ((C2 : ℝ) * B + C * ‖hA1.toLp A1‖) * dist f f'
-    rw [dist_add_right, add_mul]
-    apply (dist_add_add_le _ _ _ _).trans
-    exact add_le_add ((P.dist_le_opNorm f f').trans
-      (mul_le_mul_of_nonneg_right hP dist_nonneg)) (hR f f')
-  refine ⟨ContractingWith.fixedPoint G hcontr,
-    (ContractingWith.fixedPoint_isFixedPt hcontr).symm, ?_⟩
-  intro f hf
-  exact hcontr.fixedPoint_unique hf.symm
+  simpa only [timeResponse_eq] using
+    DifferentialGeometry.Analysis.Parabolic.ParabolicScale.exists_fixed_timeResponse
+      L J B C hL hC A2 hA2 C2 hC2 A1 hA1 f0 hsmall
 
 omit [CompleteSpace W] in
 private theorem timeResponse_forcing_norm_le

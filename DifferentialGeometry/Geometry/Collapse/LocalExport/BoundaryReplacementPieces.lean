@@ -1,5 +1,6 @@
 import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryReplacementInterface
 import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryReplacementOriginal
+import DifferentialGeometry.Geometry.Collapse.EdgeChart
 
 set_option autoImplicit false
 
@@ -179,7 +180,7 @@ theorem isCompact_edgePiece (Kc : BoundaryCompactSlimChoice Bs ZC) (hΔ : 2 ≤ 
     have hic : i ∈ S.family.edgeB.centres := hi
     rw [heta i hic] at hηi
     rw [hht] at hti
-    have henc := (S.family.toLocalPacketsOnB.edgeB_enclosure hΔ0 hμ hτ hlam hic
+    have henc := (dist_lt_of_coord_height_le S.family.toLocalPacketsOnB hΔ0 hμ hτ hlam hic
       (a := 401 / 100) (by norm_num) (by norm_num) (mem_ball.mpr hqi) hηi.le hti.le).2
       (by norm_num)
     exact ⟨hxM, hxX'.2, i, hic, henc.le, hηi.le, hti.le⟩

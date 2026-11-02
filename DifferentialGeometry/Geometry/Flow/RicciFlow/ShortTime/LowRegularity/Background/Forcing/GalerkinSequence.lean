@@ -1,6 +1,7 @@
 import DifferentialGeometry.Analysis.Spectral.Intrinsic.HeatSemigroup.Galerkin.TameSolutionProjection
 import DifferentialGeometry.Analysis.Spectral.Intrinsic.HeatSemigroup.Regularity.Solution
 import DifferentialGeometry.Geometry.Flow.RicciFlow.ShortTime.LowRegularity.Background.Solution.Pointwise
+import DifferentialGeometry.Analysis.Parabolic.Galerkin.ProjectedFixedPoint
 
 noncomputable section
 
@@ -68,6 +69,7 @@ theorem exists_galerkin_projected_forcing_sequence_background (g₀ g_bg : Smoot
                   (0 : TensorHs (I := I) (M := M) g₀ 0 2 (((1 : ℕ) : ℝ) + 2))
                   (fseq N)) + fseq N ∧
           ‖fseq N‖ ≤ lowRegularityStateRadius K.top K.slope K.outer K.realize / 4 := by
+  classical
   set R : ℝ := lowRegularityStateRadius K.top K.slope K.outer K.realize with hRdef
   have hRpos : 0 < R := lowRegularityStateRadius_pos
     K.top_nonneg K.slope_nonneg K.outer_pos K.realize_pos
@@ -117,7 +119,7 @@ theorem exists_galerkin_projected_forcing_sequence_background (g₀ g_bg : Smoot
     exact le_trans hlo.time_le_horizon (le_trans (min_le_right _ _) (min_le_left _ _))
   have hex : ∀ N : ℕ,
       ∃ gforce : timeL2 (TensorHs (I := I) (M := M) g₀ 0 2 ((1 : ℕ) : ℝ)) T,
-        (timeL2EigenProj (I := I) (M := M) g₀ ((1 : ℕ) : ℝ) T N gforce =
+        timeL2EigenProj (I := I) (M := M) g₀ ((1 : ℕ) : ℝ) T N gforce =
             gforce ∧
           (∀ᵐ t ∂(timeMeasure T),
             maximalRegularityDuhamelSolutionField (I := I) (M := M) ((1 : ℕ) : ℝ) hT
@@ -139,10 +141,7 @@ theorem exists_galerkin_projected_forcing_sequence_background (g₀ g_bg : Smoot
                 (maximalRegularityDuhamelSolutionField (I := I) (M := M) ((1 : ℕ) : ℝ) hT
                   (0 : TensorHs (I := I) (M := M) g₀ 0 2 (((1 : ℕ) : ℝ) + 2))
                   gforce) + gforce ∧
-          ‖gforce‖ ≤ R / 4) ∧
-        ‖gforce - fLo‖ ≤
-          2 * ‖timeL2EigenProj (I := I) (M := M) g₀ ((1 : ℕ) : ℝ) T N fLo -
-            fLo‖ := by
+          ‖gforce‖ ≤ R / 4 := by
     intro N
     obtain ⟨T₀, hT₀eq, _hT₀pos, hsol⟩ :=
       exists_tame_projected_partial_solution
@@ -154,16 +153,133 @@ theorem exists_galerkin_projected_forcing_sequence_background (g₀ g_bg : Smoot
     obtain ⟨u, gforce, hu, hstate, hgE, htr, hpde, hgball⟩ :=
       hsol hT hTT₀
     subst hu
-    refine ⟨gforce, ⟨?_, hstate, hgE, htr, hpde, hgball⟩, ?_⟩
+    refine ⟨gforce, ?_, hstate, hgE, htr, hpde, hgball⟩
     · exact projForce_fixed (I := I) (M := M) g₀ 1 N gforce
         (fun t => aeSetLift (zero_mem_lowerState (I := I) (M := M) g₀ 1 hRpos.le)
           (maximalRegularityDuhamelSolutionField (I := I) (M := M) ((1 : ℕ) : ℝ) hT
             (0 : TensorHs (I := I) (M := M) g₀ 0 2 (((1 : ℕ) : ℝ) + 2)) gforce) t)
         hgE
-    · exact projFixTame_le_two (I := I) (M := M) g₀ 1 hRpos N hlo.remainder_continuous hsingle
-        hsmallA hsmallC hT hT1 hTB fLo gforce hlo.forcing_norm_le_quarter_radius hgball hlo.forcing_ae_eq_remainder hgE
-  choose fseq hpack hK using hex
-  exact ⟨fseq, projFix_tendsto (I := I) (M := M) g₀ (K := 2) fLo fseq hK, hpack⟩
+  choose fseq hpack using hex
+  let field : timeL2 (TensorHs (I := I) (M := M) g₀ 0 2 ((1 : ℕ) : ℝ)) T →
+      timeL2 (TensorHs (I := I) (M := M) g₀ 0 2 (((1 : ℕ) : ℝ) + 2)) T :=
+    fun f => maximalRegularityDuhamelSolutionField (I := I) (M := M) ((1 : ℕ) : ℝ) hT
+      (0 : TensorHs (I := I) (M := M) g₀ 0 2 (((1 : ℕ) : ℝ) + 2)) f
+  let F : timeL2 (TensorHs (I := I) (M := M) g₀ 0 2 ((1 : ℕ) : ℝ)) T →
+      timeL2 (TensorHs (I := I) (M := M) g₀ 0 2 ((1 : ℕ) : ℝ)) T :=
+    fun f => if hf : ∀ᵐ t ∂(timeMeasure T),
+        field f t ∈ lowerState (I := I) (M := M) g₀ 1 R
+      then nemytskiiTame (I := I) (M := M) g₀ 1 hRpos.le
+        hlo.remainder_continuous hsingle (field f) hf
+      else 0
+  have hstateLo : ∀ᵐ t ∂(timeMeasure T),
+      field fLo t ∈ lowerState (I := I) (M := M) g₀ 1 R :=
+    field_mem_lower (I := I) (M := M) g₀ 1 (T := T) (ρ := R / 4)
+      hT hT1 (by linarith) fLo hlo.forcing_norm_le_quarter_radius
+  have hFvalLo : F fLo = nemytskiiTame (I := I) (M := M) g₀ 1 hRpos.le
+      hlo.remainder_continuous hsingle (field fLo) hstateLo := by
+    dsimp only [F]
+    rw [dite_eq_left hstateLo]
+  have hFfixLo : F fLo = fLo := by
+    rw [hFvalLo]
+    refine MeasureTheory.Lp.ext ?_
+    exact (nemytskiiTame_coeFn (I := I) (M := M) g₀ 1 hRpos.le
+      hlo.remainder_continuous hsingle (field fLo) hstateLo).trans
+      hlo.forcing_ae_eq_remainder.symm
+  have hstateN : ∀ N : ℕ, ∀ᵐ t ∂(timeMeasure T),
+      field (fseq N) t ∈ lowerState (I := I) (M := M) g₀ 1 R := fun N =>
+    field_mem_lower (I := I) (M := M) g₀ 1 (T := T) (ρ := R / 4)
+      hT hT1 (by linarith) (fseq N) (hpack N).2.2.2.2.2
+  have hFvalN : ∀ N : ℕ, F (fseq N) = nemytskiiTame (I := I) (M := M) g₀ 1
+      hRpos.le hlo.remainder_continuous hsingle (field (fseq N)) (hstateN N) := by
+    intro N
+    dsimp only [F]
+    rw [dite_eq_left (hstateN N)]
+  have hfixN : ∀ N : ℕ,
+      timeL2EigenProj (I := I) (M := M) g₀ ((1 : ℕ) : ℝ) T N (F (fseq N)) = fseq N := by
+    intro N
+    rw [hFvalN N]
+    rw [← projN_nemytskiiTame (I := I) (M := M) g₀ 1 hRpos.le N
+      hlo.remainder_continuous hsingle (field (fseq N)) (hstateN N)]
+    refine MeasureTheory.Lp.ext ?_
+    have hcoe := nemytskiiTame_coeFn (I := I) (M := M) g₀ 1 hRpos.le
+      (projN_cont (I := I) (M := M) g₀ 1 N hlo.remainder_continuous)
+      (projN_tame (I := I) (M := M) g₀ 1 N hsingle)
+      (field (fseq N)) (hstateN N)
+    exact hcoe.trans ((hpack N).2.2.1).symm
+  have hΛhalf : (A : ℝ) * R * (1 + T) + (B : ℝ) * (2 * Real.sqrt T) +
+      2 * (C : ℝ) * (R / 4) * Real.sqrt (1 + T) * (1 + T) ≤ 1 / 2 := by
+    have h1T : (1 : ℝ) + T ≤ 2 := by linarith
+    have hsqrt1T : Real.sqrt (1 + T) ≤ 2 := by
+      have hsq : Real.sqrt (1 + T) ≤ 1 + T := by
+        calc
+          Real.sqrt (1 + T) ≤ Real.sqrt ((1 + T) ^ 2) :=
+            Real.sqrt_le_sqrt (by nlinarith [sq_nonneg (1 + T)])
+          _ = 1 + T := Real.sqrt_sq (by linarith)
+      linarith
+    have harm1 : (A : ℝ) * R * (1 + T) ≤ 1 / 8 := by
+      have hARnn : 0 ≤ (A : ℝ) * R := mul_nonneg A.coe_nonneg hRpos.le
+      calc
+        (A : ℝ) * R * (1 + T) ≤ (A : ℝ) * R * 2 :=
+          mul_le_mul_of_nonneg_left h1T hARnn
+        _ ≤ (1 / 16 : ℝ) * 2 := mul_le_mul_of_nonneg_right hsmallA (by positivity)
+        _ = 1 / 8 := by norm_num
+    have hsqrtT : Real.sqrt T ≤ 1 / (8 * ((B : ℝ) + 1)) := by
+      rw [show (1 : ℝ) / (8 * ((B : ℝ) + 1)) =
+        Real.sqrt ((1 / (8 * ((B : ℝ) + 1))) ^ 2) from
+          (Real.sqrt_sq (by positivity)).symm]
+      refine Real.sqrt_le_sqrt (le_trans hTB ?_)
+      rw [div_pow, one_pow, mul_pow]
+      norm_num
+    have harm2 : (B : ℝ) * (2 * Real.sqrt T) ≤ 1 / 4 := by
+      calc
+        (B : ℝ) * (2 * Real.sqrt T) = 2 * (B : ℝ) * Real.sqrt T := by ring
+        _ ≤ 2 * (B : ℝ) * (1 / (8 * ((B : ℝ) + 1))) :=
+          mul_le_mul_of_nonneg_left hsqrtT (by positivity)
+        _ = (B : ℝ) / ((B : ℝ) + 1) * (1 / 4) := by
+          field_simp
+          ring
+        _ ≤ 1 / 4 := by
+          have hfrac : (B : ℝ) / ((B : ℝ) + 1) ≤ 1 := by
+            rw [div_le_one (by positivity)]
+            linarith [B.coe_nonneg]
+          nlinarith [hfrac,
+            div_nonneg B.coe_nonneg (by positivity : (0 : ℝ) ≤ (B : ℝ) + 1)]
+    have harm3 :
+        2 * (C : ℝ) * (R / 4) * Real.sqrt (1 + T) * (1 + T) ≤ 1 / 8 := by
+      calc
+        2 * (C : ℝ) * (R / 4) * Real.sqrt (1 + T) * (1 + T) ≤
+            2 * (C : ℝ) * (R / 4) * 2 * 2 := by
+          gcongr
+        _ = 2 * ((C : ℝ) * R) := by ring
+        _ ≤ 2 * (1 / 16 : ℝ) := mul_le_mul_of_nonneg_left hsmallC (by positivity)
+        _ = 1 / 8 := by norm_num
+    linarith
+  have hLip : ∀ N : ℕ, ‖F (fseq N) - F fLo‖ ≤
+      ((1 / 2 : ℝ≥0) : ℝ) * ‖fseq N - fLo‖ := by
+    intro N
+    dsimp only [F]
+    rw [dite_eq_left (hstateN N), dite_eq_left hstateLo]
+    have hdist := tameMap_dist_le (I := I) (M := M) g₀ 1 hRpos.le
+      (A := A) (B := B) (C := C) hlo.remainder_continuous hsingle
+      (T := T) (ρ := R / 4) hT hT1 (fseq N) fLo
+      (hpack N).2.2.2.2.2 hlo.forcing_norm_le_quarter_radius (hstateN N) hstateLo
+    calc ‖nemytskiiTame (I := I) (M := M) g₀ 1 hRpos.le hlo.remainder_continuous
+          hsingle (field (fseq N)) (hstateN N) -
+        nemytskiiTame (I := I) (M := M) g₀ 1 hRpos.le hlo.remainder_continuous
+          hsingle (field fLo) hstateLo‖
+        ≤ ((A : ℝ) * R * (1 + T) + (B : ℝ) * (2 * Real.sqrt T) +
+            2 * (C : ℝ) * (R / 4) * Real.sqrt (1 + T) * (1 + T)) *
+          ‖fseq N - fLo‖ := hdist
+      _ ≤ (1 / 2 : ℝ) * ‖fseq N - fLo‖ :=
+          mul_le_mul_of_nonneg_right hΛhalf (norm_nonneg _)
+  have hconv : Tendsto fseq atTop (𝓝 fLo) := by
+    refine tendsto_of_projected_fixed_points
+      (P := fun N => timeL2EigenProj (I := I) (M := M) g₀ ((1 : ℕ) : ℝ) T N)
+      (F := F) (u := fLo) (uN := fseq)
+      (fun x => timeL2EigenProj_tendsto (I := I) (M := M) g₀ ((1 : ℕ) : ℝ) T x)
+      (fun N => norm_timeL2EigenProj_le_one (I := I) (M := M) g₀ ((1 : ℕ) : ℝ) T N)
+      hFfixLo hfixN (L := (1 / 2 : ℝ≥0)) (by norm_num) hLip
+  exact ⟨fseq, hconv, hpack⟩
 
 theorem exists_galerkin_projected_forcing_sequence_with_mode_convergence_background (g₀ g_bg : SmoothRiemannianMetric I M)
     (K : LowRegularityBoundParameters) {Rcap T : ℝ}

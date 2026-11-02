@@ -142,7 +142,7 @@ instance : CoeFun (ChartMetricPerturbation E)
   ⟨ChartMetricPerturbation.toFun⟩
 
 omit [NeZero (Module.finrank ℝ E)] in
-lemma symm (h : ChartMetricPerturbation E) (i j : Fin (Module.finrank ℝ E)) (y : E) :
+protected lemma symm (h : ChartMetricPerturbation E) (i j : Fin (Module.finrank ℝ E)) (y : E) :
     h i j y = h j i y := h.symmetric i j y
 
 omit [NeZero (Module.finrank ℝ E)] in
@@ -165,7 +165,7 @@ instance : Zero (ChartMetricPerturbation E) :=
      contDiff := fun _ _ => contDiff_const }⟩
 
 omit [NeZero (Module.finrank ℝ E)] in
-@[simp] lemma zero_apply (i j : Fin (Module.finrank ℝ E)) (y : E) :
+@[simp] protected lemma zero_apply (i j : Fin (Module.finrank ℝ E)) (y : E) :
     (0 : ChartMetricPerturbation E) i j y = 0 := rfl
 
 omit [NeZero (Module.finrank ℝ E)] in

@@ -204,7 +204,7 @@ lemma InteriorSmoothScalar.continuous_inner_grad
     (gradGWithBoundarySection (I := I_half n) g h.smooth h.interior_support)
 
 omit [T2Space M] [CompactSpace M] in
-lemma InteriorSmoothScalar.continuous_mul
+protected lemma InteriorSmoothScalar.continuous_mul
     {g : SmoothRiemannianMetric (I_half n) M} (f h : InteriorSmoothScalar g) :
     Continuous (fun x : M => f.toFun x * h.toFun x) :=
   f.smooth.continuous.mul h.smooth.continuous

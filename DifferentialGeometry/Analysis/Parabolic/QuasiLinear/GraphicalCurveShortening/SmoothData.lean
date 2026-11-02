@@ -1,5 +1,7 @@
 import DifferentialGeometry.Analysis.Parabolic.QuasiLinear.GraphicalCurveShortening.Regularity
 import DifferentialGeometry.Analysis.Parabolic.QuasiLinear.GraphicalCurveShortening.Uniqueness
+import DifferentialGeometry.Analysis.Calculus.IntervalIntegral.ParametricFTC
+import DifferentialGeometry.Analysis.Sobolev.Time.FundamentalTheorem
 
 noncomputable section
 open Set MeasureTheory Filter
@@ -65,13 +67,7 @@ private theorem hasDerivWithinAt_of_integral_equation
     (hint : ∀ t ∈ Icc 0 T, IntervalIntegrable q volume 0 t ∧
       f t = f 0 + ∫ s in 0..t, q s) :
     ∀ t ∈ Icc 0 T, HasDerivWithinAt f (q t) (Icc 0 T) t := by
-  intro t ht
-  let _ : Fact (t ∈ Icc 0 T) := ⟨ht⟩
-  have hm : StronglyMeasurableAtFilter q (𝓝[Icc 0 T] t) volume :=
-    ⟨Icc 0 T, self_mem_nhdsWithin, hq.aestronglyMeasurable measurableSet_Icc⟩
-  have hd : HasDerivWithinAt (fun z => f 0 + ∫ s in 0..z, q s) (q t) (Icc 0 T) t :=
-    (intervalIntegral.integral_hasDerivWithinAt_right (hint t ht).1 hm (hq t ht)).const_add _
-  exact hd.congr (fun s hs => (hint s hs).2) (hint t ht).2
+  exact DifferentialGeometry.Analysis.Calculus.hasDerivWithinAt_of_integral_equation f q hq hint
 
 private theorem hasDerivWithinAt_of_joint_integral_equation
     {X Y : Type*} [TopologicalSpace X]
@@ -82,16 +78,7 @@ private theorem hasDerivWithinAt_of_joint_integral_equation
     (hint : ∀ x t, t ∈ Icc 0 T → IntervalIntegrable (fun s => q s x) volume 0 t ∧
       f t x = f₀ x + ∫ s in 0..t, q s x) :
     ∀ t ∈ Icc 0 T, ∀ x, HasDerivWithinAt (fun s => f s x) (q t x) (Icc 0 T) t := by
-  intro t ht x
-  have hslice : ContinuousOn (fun s => q s x) (Icc 0 T) :=
-    hq.comp (continuous_id.prodMk continuous_const).continuousOn
-      (fun _ hs => ⟨hs, mem_univ _⟩)
-  apply hasDerivWithinAt_of_integral_equation (fun s => f s x) (fun s => q s x) hslice _ t ht
-  intro s hs
-  obtain ⟨hi, heq⟩ := hint x s hs
-  refine ⟨hi, ?_⟩
-  rw [hinit]
-  exact heq
+  exact DifferentialGeometry.Analysis.Calculus.hasDerivWithinAt_of_joint_integral_equation f q f₀ hinit hq hint
 
 private theorem integral_eq_of_timeH1_ae_derivative
     {X Y : Type*} [NormedAddCommGroup X] [NormedSpace ℝ X] [CompleteSpace X]
@@ -102,29 +89,7 @@ private theorem integral_eq_of_timeH1_ae_derivative
       HasDerivAt (fun s => L (v + u.toFun s)) (q t) t) :
     ∀ t ∈ Icc 0 T, IntervalIntegrable q volume 0 t ∧
       L (v + u.toFun t) = L (v + u.toFun 0) + ∫ s in 0..t, q s := by
-  have hmem : ∀ᵐ t ∂timeMeasure T, t ∈ Ioo 0 T := by
-    unfold timeMeasure
-    rw [← restrict_Ioo_eq_restrict_Icc]
-    exact ae_restrict_mem measurableSet_Ioo
-  have hrep : q =ᵐ[timeMeasure T] fun s => L (u.deriv s) := by
-    filter_upwards [hq, u.ae_hasDerivWithinAt_toFun, hmem] with t hqt hut ht
-    exact hqt.unique (L.hasFDerivAt.comp_hasDerivAt t
-      ((hut.hasDerivAt (Icc_mem_nhds ht.1 ht.2)).const_add v))
-  intro t ht
-  have hd := u.intervalIntegrable_deriv (show 0 ∈ Icc 0 T from ⟨le_rfl, hT.le⟩) ht
-  have hsub : uIoc 0 t ⊆ Icc 0 T := by
-    rw [uIoc_of_le ht.1]
-    exact Ioc_subset_Icc_self.trans (Icc_subset_Icc le_rfl ht.2)
-  have hae : q =ᵐ[volume.restrict (uIoc 0 t)] fun s => L (u.deriv s) :=
-    hrep.filter_mono (ae_mono (Measure.restrict_mono hsub le_rfl))
-  have hi : IntervalIntegrable (fun s => L (u.deriv s)) volume 0 t :=
-    ⟨L.integrable_comp hd.1, L.integrable_comp hd.2⟩
-  refine ⟨hi.congr_ae hae.symm, ?_⟩
-  rw [intervalIntegral.integral_congr_ae (ae_imp_of_ae_restrict hae),
-    L.intervalIntegral_comp_comm hd]
-  have hu := u.toFun_sub_toFun (show 0 ∈ Icc 0 T from ⟨le_rfl, hT.le⟩) ht
-  rw [← hu, map_sub, map_add, map_add]
-  abel
+  exact DifferentialGeometry.Analysis.Sobolev.integral_eq_of_timeH1_ae_derivative hT u L v q hq
 
 private theorem continuousOn_iteratedDeriv_of_circle_h3_representative
     {ι X : Type*} [Fintype ι] [TopologicalSpace X]

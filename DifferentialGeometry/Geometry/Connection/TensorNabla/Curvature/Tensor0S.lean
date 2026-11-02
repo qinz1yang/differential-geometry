@@ -1,5 +1,6 @@
 import DifferentialGeometry.Geometry.Connection.MetricCompatibility.Tensor.CovariantCompatibility
 import DifferentialGeometry.Geometry.Curvature.CurvatureOperator.TensorAction.HomBundleLeibniz
+import DifferentialGeometry.Geometry.Curvature.TensorPowerAction
 
 open DifferentialGeometry.Geometry.Curvature
 
@@ -48,72 +49,12 @@ theorem riemannSec_tensor0SCov_zero_eq_zero
   classical
   apply tensor0SSpace_ext (𝕜 := ℝ) 0 x
   intro u
-  rw [show u = (fun i : Fin 0 => i.elim0) from funext (fun i => i.elim0)]
-  have hval : riemannSec (tensor0SCovariantDerivative I M 0 (LeviCivita (I := I) g))
-        (fun b => X b) (fun b => W b) A x (fun i : Fin 0 => i.elim0) =
-      scalarFn I M
-        (fun y => riemannSec (tensor0SCovariantDerivative I M 0 (LeviCivita (I := I) g))
-          (fun b => X b) (fun b => W b) A y) x := by
-    rw [scalarFn_eq_apply_zero]
-    rfl
-  rw [show ((0 : Tensor0SSpace 0 I x) :
-        ContinuousMultilinearMap ℝ (fun _ : Fin 0 => TangentSpace I x) ℝ)
-      (fun i : Fin 0 => i.elim0) = 0 from rfl]
-  rw [hval]
-  have hf : ContMDiffAt I 𝓘(ℝ, ℝ) 2 (scalarFn I M A) x := by
-    have hsm : ContMDiff I 𝓘(ℝ, ℝ) ∞ (scalarFn I M A) :=
-      (contMDiff_scalarFn_iff_section I M A).mpr hA
-    have h2le : (2 : WithTop ℕ∞) ≤ ∞ := by
-      have h1 : ((2 : ℕ∞) : WithTop ℕ∞) ≤ ((⊤ : ℕ∞) : WithTop ℕ∞) := by
-        exact_mod_cast (le_top : (2 : ℕ∞) ≤ ⊤)
-      exact h1
-    exact (hsm.contMDiffAt).of_le h2le
-  have hint : extChartAt I x x ∈ interior ((extChartAt I x).target : Set E) :=
-    Integral.DivergenceTheorem.extChartAt_target_subset_interior_of_boundaryless
-      (I := I) x (mem_extChartAt_target (I := I) x)
-  have hXm : MDiffAt (T% fun b => X b) x :=
-    X.contMDiff.contMDiffAt.mdifferentiableAt (by simp)
-  have hWm : MDiffAt (T% fun b => W b) x :=
-    W.contMDiff.contMDiffAt.mdifferentiableAt (by simp)
-  have hschwarz := mvfderiv_apply_mlieBracket (I := I) (x := x)
-    (X := fun b => X b) (Y := fun b => W b) hXm hWm
-    (f := scalarFn I M A) hf hint
-  rw [scalarFn_apply, riemannSec_def, map_sub, map_sub]
-  rw [show (tensor0Iso I M x)
-        ((tensor0SCovariantDerivative I M 0 (LeviCivita (I := I) g)).toFun
-          (covApply (tensor0SCovariantDerivative I M 0 (LeviCivita (I := I) g))
-            (fun b => W b) A) x (X x)) =
-      mvfderiv (I := I)
-        (scalarFn I M (covApply (tensor0SCovariantDerivative I M 0 (LeviCivita (I := I) g))
-          (fun b => W b) A)) x (X x) from by
-    rw [tensor0SCovariantDerivative_apply_zero]
-    exact (tensor0Iso I M x).apply_symm_apply _]
-  rw [show (tensor0Iso I M x)
-        ((tensor0SCovariantDerivative I M 0 (LeviCivita (I := I) g)).toFun
-          (covApply (tensor0SCovariantDerivative I M 0 (LeviCivita (I := I) g))
-            (fun b => X b) A) x (W x)) =
-      mvfderiv (I := I)
-        (scalarFn I M (covApply (tensor0SCovariantDerivative I M 0 (LeviCivita (I := I) g))
-          (fun b => X b) A)) x (W x) from by
-    rw [tensor0SCovariantDerivative_apply_zero]
-    exact (tensor0Iso I M x).apply_symm_apply _]
-  rw [show (tensor0Iso I M x)
-        ((tensor0SCovariantDerivative I M 0 (LeviCivita (I := I) g)).toFun
-          A x (VectorField.mlieBracket I (fun b => X b) (fun b => W b) x)) =
-      mvfderiv (I := I) (scalarFn I M A) x
-        (VectorField.mlieBracket I (fun b => X b) (fun b => W b) x) from by
-    rw [tensor0SCovariantDerivative_apply_zero]
-    exact (tensor0Iso I M x).apply_symm_apply _]
-  have hW_eq : scalarFn I M (covApply (tensor0SCovariantDerivative I M 0 (LeviCivita (I := I) g))
-        (fun b => W b) A) =
-      fun b => mvfderiv (I := I) (scalarFn I M A) b (W b) :=
-    funext (fun b => scalarFn_covApply_tensor0SCov_zero (I := I) g A (fun b => W b) b)
-  have hX_eq : scalarFn I M (covApply (tensor0SCovariantDerivative I M 0 (LeviCivita (I := I) g))
-        (fun b => X b) A) =
-      fun b => mvfderiv (I := I) (scalarFn I M A) b (X b) :=
-    funext (fun b => scalarFn_covApply_tensor0SCov_zero (I := I) g A (fun b => X b) b)
-  rw [hW_eq, hX_eq, hschwarz]
-  ring
+  change Tensor0SSpace.eval
+    (riemannSec (tensor0SCovariantDerivative I M 0 (LeviCivita (I := I) g))
+      (fun b => X b) (fun b => W b) A x) u = 0
+  simpa using
+    CovariantDerivative.riemannSec_tensorPower_apply (I := I) (M := M)
+      (cov := LeviCivita (I := I) g) 0 X W A hA x u
 
 def baseSlotCurv
     (g : SmoothRiemannianMetric I M)
@@ -250,37 +191,9 @@ theorem riemannSec_tensor0SCov_succ_consEval
               (smoothExtensionTangent (I := I) x u₀ b)) x) u' -
         Tensor0SSpace.eval (A x)
           (Fin.cons (baseSlotCurv (I := I) g X W x u₀) u') := by
-  classical
-  set Y : Cₛ^∞⟮I; E, (TangentSpace I : M → Type _)⟯ :=
-    ContMDiffSection.mk (smoothExtensionTangent (I := I) x u₀)
-      (smoothExtensionTangent_contMDiff (I := I) x u₀) with hY_def
-  have hYx : (Y : Π b : M, TangentSpace I b) x = u₀ := smoothExtensionTangent_eq (I := I) x u₀
-  set Acurry : Cₛ^∞⟮I; E →L[ℝ] Tensor0SModel s ℝ E,
-      (fun x : M => TangentSpace I x →L[ℝ] Tensor0SSpace s I x)⟯ :=
-    ContMDiffSection.mk (curriedSection I M A)
-      ((contMDiff_curriedSection_iff_section I M A).mp hA) with hAcurry_def
-  rw [← TensorMultilinear.tensor0S_curry_apply_eval (I := I) (M := M)
-    (T := riemannSec (tensor0SCovariantDerivative I M (s + 1) (LeviCivita (I := I) g))
-      (fun b => X b) (fun b => W b) A x) (v0 := u₀) (vs := u')]
-  rw [tensor0S_curry_riemannSec_tensor0SCov_succ_eq (I := I) (M := M) g s X W A hA x]
-  rw [show (u₀ : TangentSpace I x) = (Y : Π b : M, TangentSpace I b) x from hYx.symm]
-  rw [show riemannSec (tangentHomTensorCovariantDerivative (I := I) (M := M) g s) (fun b => X b) (fun b => W b)
-        (curriedSection I M A) x =
-      riemannSec (HomConnection.homBundleCovariantDerivative I M E
-          (TangentSpace I : M → Type _) (Tensor0SModel s ℝ E)
-          (fun x : M => Tensor0SSpace s I x)
-          (LeviCivita (I := I) g)
-          (tensor0SCovariantDerivative I M s (LeviCivita (I := I) g)))
-        (fun b => X b) (fun b => W b) (fun b => Acurry b) x from rfl]
-  rw [HomConnection.riemannSec_homBundle_apply_eq I M E
-    (TangentSpace I : M → Type _) (Tensor0SModel s ℝ E)
-    (fun x : M => Tensor0SSpace s I x)
-    (LeviCivita (I := I) g)
-    (tensor0SCovariantDerivative I M s (LeviCivita (I := I) g)) X W
-    Acurry Y x]
-  rw [Tensor0SSpace.eval_sub]
-  rw [hYx]
-  congr 1
+  simpa [baseSlotCurv, baseSlotCurvOf] using
+    riemannSec_tensor0SCov_succ_consEval_of_connection (I := I) (M := M)
+      (cov := LeviCivita (I := I) g) s X W A hA x u₀ u'
 
 omit [CompleteSpace E] in
 omit [NeZero (Module.finrank ℝ E)] in
@@ -295,66 +208,10 @@ theorem riemannSec_tensor0SCov_apply_eval
         - ∑ k : Fin t,
             Tensor0SSpace.eval (A x)
               (Function.update u k (baseSlotCurv (I := I) g X W x (u k))) := by
-  induction t with
-  | zero =>
-      intro A hA x u
-      rw [riemannSec_tensor0SCov_zero_eq_zero (I := I) g X W A hA x]
-      simp
-  | succ s ih =>
-      intro A hA x u
-      classical
-      have hpaired_smooth : TensorSmooth (I := I) s
-          (fun b => curriedSection I M A b (smoothExtensionTangent (I := I) x (u 0) b)) :=
-        ContMDiff.clm_bundle_apply (b := id)
-          ((contMDiff_curriedSection_iff_section I M A).mp hA)
-          (smoothExtensionTangent_contMDiff (I := I) x (u 0))
-      rw [show u = Fin.cons (u 0) (Fin.tail u) from (Fin.cons_self_tail u).symm]
-      have hsucc :=
-        riemannSec_tensor0SCov_succ_consEval (I := I) g s X W A hA x (u 0) (Fin.tail u)
-      rw [hsucc]
-      have hih := ih (fun b => curriedSection I M A b (smoothExtensionTangent (I := I) x (u 0) b))
-        hpaired_smooth x (Fin.tail u)
-      rw [hih]
-      have hpx : ∀ v : Fin s → TangentSpace I x,
-          Tensor0SSpace.eval
-              (curriedSection I M A x (smoothExtensionTangent (I := I) x (u 0) x)) v =
-            Tensor0SSpace.eval (A x) (Fin.cons (u 0) v) := by
-        intro v
-        rw [curriedSection_apply, smoothExtensionTangent_eq (I := I) x (u 0),
-          TensorMultilinear.tensor0S_curry_apply_eval (I := I) (M := M)
-            (T := A x) (v0 := u 0) (vs := v)]
-      rw [Finset.sum_congr rfl (fun k _ => by
-        rw [hpx (Function.update (Fin.tail u) k (baseSlotCurv (I := I) g X W x (Fin.tail u k)))])]
-      have hcons_lead :
-          Fin.cons (baseSlotCurv (I := I) g X W x (u 0)) (Fin.tail u) =
-            Function.update u 0 (baseSlotCurv (I := I) g X W x (u 0)) := by
-        rw [← Fin.update_cons_zero (x := u 0) (p := Fin.tail u)
-          (z := baseSlotCurv (I := I) g X W x (u 0)), Fin.cons_self_tail]
-      have hcons_succ : ∀ (k : Fin s),
-          Fin.cons (u 0) (Function.update (Fin.tail u) k
-              (baseSlotCurv (I := I) g X W x (Fin.tail u k))) =
-            Function.update u k.succ (baseSlotCurv (I := I) g X W x (u k.succ)) := by
-        intro k
-        have htk : Fin.tail u k = u k.succ := rfl
-        rw [htk, Fin.cons_update (x := u 0) (p := Fin.tail u) (i := k)
-          (y := baseSlotCurv (I := I) g X W x (u k.succ)), Fin.cons_self_tail]
-      rw [Finset.sum_congr rfl (fun k _ => by rw [hcons_succ k]), hcons_lead]
-      rw [show (- ∑ k : Fin s,
-            Tensor0SSpace.eval (A x)
-              (Function.update u k.succ (baseSlotCurv (I := I) g X W x (u k.succ)))) -
-          Tensor0SSpace.eval (A x) (Function.update u 0 (baseSlotCurv (I := I) g X W x (u 0))) =
-          - (Tensor0SSpace.eval (A x) (Function.update u 0 (baseSlotCurv (I := I) g X W x (u 0)))
-            +
-              ∑ k : Fin s,
-                Tensor0SSpace.eval (A x)
-                  (Function.update u k.succ (baseSlotCurv (I := I) g X W x (u k.succ)))) from by
-        ring]
-      rw [Fin.cons_self_tail]
-      congr 1
-      rw [Fin.sum_univ_succ
-        (f := fun k : Fin (s + 1) =>
-          Tensor0SSpace.eval (A x)
-            (Function.update u k (baseSlotCurv (I := I) g X W x (u k))))]
+  intro A hA x u
+  simpa [baseSlotCurv, baseSlotCurvOf] using
+    CovariantDerivative.riemannSec_tensorPower_apply (I := I) (M := M)
+      (cov := LeviCivita (I := I) g) t X W A hA x u
 
 end Connection
 end Geometry

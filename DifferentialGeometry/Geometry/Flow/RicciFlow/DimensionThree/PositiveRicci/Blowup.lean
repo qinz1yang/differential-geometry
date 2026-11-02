@@ -4,6 +4,8 @@ import DifferentialGeometry.Geometry.Flow.RicciFlow.Preservation.RicciPinching
 import DifferentialGeometry.Geometry.Flow.RicciFlow.Scaling.Parabolic
 import DifferentialGeometry.Geometry.Metric.Pullback.Cross
 import DifferentialGeometry.Geometry.Metric.SolutionBasic
+import DifferentialGeometry.Analysis.Calculus.PowerScale
+import DifferentialGeometry.Topology.Compactness.ExtremalSequence
 
 open DifferentialGeometry.Analysis.Spectral
 open DifferentialGeometry.RicciFlow
@@ -159,29 +161,8 @@ private theorem scaled_pinch_le
     (hR : 0 < R) (hr : 0 < r) (hr1 : r ≤ 1)
     (hC : 0 ≤ C) (hepsilon0 : 0 < epsilon) (hepsilon1 : epsilon < 1)
     (hpinch : q / r ^ 2 ≤ C * (R * r) ^ (-epsilon)) :
-    q ≤ C * R ^ (-epsilon) := by
-  have hr2 : 0 < r ^ 2 := sq_pos_of_pos hr
-  have hmain :
-      q ≤ (C * (R * r) ^ (-epsilon)) * r ^ 2 :=
-    (div_le_iff₀ hr2).mp hpinch
-  have hrewrite :
-      (C * (R * r) ^ (-epsilon)) * r ^ 2 =
-        (C * R ^ (-epsilon)) * r ^ (2 - epsilon) := by
-    rw [Real.mul_rpow hR.le hr.le, ← Real.rpow_two r]
-    calc
-      C * (R ^ (-epsilon) * r ^ (-epsilon)) * r ^ (2 : Real) =
-          (C * R ^ (-epsilon)) *
-            (r ^ (-epsilon) * r ^ (2 : Real)) := by ring
-      _ = (C * R ^ (-epsilon)) * r ^ (2 - epsilon) := by
-        rw [← Real.rpow_add hr]
-        congr 2
-        ring
-  rw [hrewrite] at hmain
-  have hrpow : r ^ (2 - epsilon) ≤ 1 :=
-    Real.rpow_le_one hr.le hr1 (by linarith)
-  have hcoef : 0 ≤ C * R ^ (-epsilon) :=
-    mul_nonneg hC (Real.rpow_nonneg hR.le _)
-  exact hmain.trans (by simpa using mul_le_mul_of_nonneg_left hrpow hcoef)
+    q ≤ C * R ^ (-epsilon) :=
+  DifferentialGeometry.Analysis.le_mul_rpow_of_div_sq_le hR hr hr1 hC hepsilon0 hepsilon1 hpinch
 
 omit [NeZero (Module.finrank ℝ E)] in
 omit [SigmaCompactSpace M] in
@@ -269,7 +250,7 @@ theorem hamilton_rescaled_tracefree_ricci_norm_sq_at_zero_bound
       DifferentialGeometry.RicciFlow.parabolicTime_zero, hscalarOld_eq,
       DifferentialGeometry.RicciFlow.pinchWeight] using
       hest (Q.time i) htimeMem x
-  exact scaled_pinch_le hR hr hr1 hC hepsilon0 hepsilon1 hratio_le
+  exact DifferentialGeometry.Analysis.le_mul_rpow_of_div_sq_le hR hr hr1 hC hepsilon0 hepsilon1 hratio_le
 
 def hamiltonWindow
     {g0 : SmoothRiemannianMetric I M}
@@ -484,183 +465,135 @@ theorem exists_hamilton_blowup_point_sequence
   have hhalf_pos : 0 < half := by
     dsimp [half]
     linarith
-  have hhalf_nonneg : 0 <= half := le_of_lt hhalf_pos
   have hhalf_lt_omega : half < omega := by
     dsimp [half]
     linarith
-  have hcont_half :
+  have hcont : ∀ T : Real, T < omega ->
       ContinuousOn
         (fun p : Real × M => hamiltonScalar (I := I) P p.1 p.2)
-        (DifferentialGeometry.Analysis.Parabolic.spacetimeSlab (M := M) half) :=
-    hamilton_scalar_slab_continuous_on (I := I) (M := M) h0ω P hD half hhalf_lt_omega
+        (Set.Icc 0 T ×ˢ (Set.univ : Set M)) := by
+    intro T hT
+    simpa only [DifferentialGeometry.Analysis.Parabolic.spacetimeSlab] using
+      hamilton_scalar_slab_continuous_on (I := I) (M := M) h0ω P hD T hT
   have hbounded_half :
       DifferentialGeometry.RicciFlow.ScalarBoundedAboveOnSlab
         (M := M) (hamiltonScalar (I := I) P) half :=
     DifferentialGeometry.RicciFlow.ScalarBoundedAboveOnSlab.of_continuousOn
-      (M := M) hcont_half
+      (M := M) (by
+        simpa only [DifferentialGeometry.Analysis.Parabolic.spacetimeSlab] using
+          hcont half hhalf_lt_omega)
   rcases hbounded_half with ⟨Bhalf, hBhalf⟩
-  let level : Nat -> Real := fun i => hamiltonPointLevel Bhalf i
-  have hraw : ∀ i : Nat, ∃ t : Real, ∃ x : M,
-      t ∈ P.D.carrier /\ level i < hamiltonScalar (I := I) P t x := by
+  have hunbounded : ∀ A : Real, ∃ t ∈ Set.Ioo 0 omega, ∃ x : M,
+      A < hamiltonScalar (I := I) P t x := by
+    intro A
+    obtain ⟨t, x, htD, hgt⟩ := hscalarBlowup (max A Bhalf)
+    have htmem : t ∈ Set.Ico 0 omega := by
+      rw [hD] at htD
+      exact htD
+    have htpos : 0 < t := by
+      by_contra hnot
+      have htle : t <= 0 := le_of_not_gt hnot
+      have ht0 : t = 0 := le_antisymm htle htmem.1
+      have hbound : hamiltonScalar (I := I) P t x <= Bhalf :=
+        hBhalf t ⟨by rw [ht0], by rw [ht0]; exact hhalf_pos.le⟩ x
+      have hBlt : Bhalf < hamiltonScalar (I := I) P t x :=
+        lt_of_le_of_lt (le_max_right A Bhalf) hgt
+      exact (not_lt_of_ge hbound) hBlt
+    exact ⟨t, ⟨htpos, htmem.2⟩, x, lt_of_le_of_lt (le_max_left A Bhalf) hgt⟩
+  obtain ⟨t, y, ht, htend, hmax, hvalue⟩ :=
+    DifferentialGeometry.Topology.exists_maximizing_sequence_of_unbounded_continuousOn
+      (X := M) (f := fun t x => hamiltonScalar (I := I) P t x)
+      h0ω hcont hunbounded
+  obtain ⟨N, hN⟩ := Filter.eventually_atTop.1
+    (hvalue.eventually (Filter.eventually_gt_atTop 0))
+  let Q : HamiltonBlowup M :=
+    ⟨fun i => y (i + N), fun i => t (i + N)⟩
+  have hscale_pos : ∀ i, 0 < hamiltonBlowupScale (I := I) P Q i := by
     intro i
-    exact hscalarBlowup (level i)
-  let rawTime : Nat -> Real := fun i => Classical.choose (hraw i)
-  let rawPoint : Nat -> M := fun i =>
-    Classical.choose (Classical.choose_spec (hraw i))
-  have hraw_spec : ∀ i : Nat,
-      rawTime i ∈ P.D.carrier /\
-        level i < hamiltonScalar (I := I) P (rawTime i) (rawPoint i) := by
+    change 0 < hamiltonScalar (I := I) P (t (i + N)) (y (i + N))
+    exact hN (i + N) (Nat.le_add_left N i)
+  have htime_pos : ∀ i, 0 < Q.time i := by
     intro i
-    simpa [rawTime, rawPoint] using
-      Classical.choose_spec (Classical.choose_spec (hraw i))
-  have hraw_nonneg : ∀ i : Nat, 0 <= rawTime i := by
-    intro i
-    have hmem : rawTime i ∈
-        (DifferentialGeometry.Geometry.Curvature.RealTimeInterval.closedOpen 0 omega
-          h0ω).carrier := by
-      simpa [hD] using (hraw_spec i).1
-    exact hmem.1
-  have hraw_lt_omega : ∀ i : Nat, rawTime i < omega := by
-    intro i
-    have hmem : rawTime i ∈
-        (DifferentialGeometry.Geometry.Curvature.RealTimeInterval.closedOpen 0 omega
-          h0ω).carrier := by
-      simpa [hD] using (hraw_spec i).1
-    exact hmem.2
-  have hmax_exists : ∀ i : Nat, ∃ tmax : Real, ∃ xmax : M,
-      tmax ∈ Set.Icc 0 (rawTime i) ∧
-        ∀ s : Real, s ∈ Set.Icc 0 (rawTime i) -> ∀ y : M,
-          hamiltonScalar (I := I) P s y <=
-            hamiltonScalar (I := I) P tmax xmax := by
-    intro i
-    exact slab_max_of_continuousOn (M := M)
-      (f := fun p : Real × M => hamiltonScalar (I := I) P p.1 p.2)
-      (T := rawTime i) (t := rawTime i) (x := rawPoint i)
-      (hamilton_scalar_slab_continuous_on (I := I) (M := M) h0ω P hD (rawTime i) (hraw_lt_omega i))
-      ⟨hraw_nonneg i, le_rfl⟩
-  let qTime : Nat -> Real := fun i => Classical.choose (hmax_exists i)
-  let qPoint : Nat -> M := fun i =>
-    Classical.choose (Classical.choose_spec (hmax_exists i))
-  have hq_spec : ∀ i : Nat,
-      qTime i ∈ Set.Icc 0 (rawTime i) ∧
-        ∀ s : Real, s ∈ Set.Icc 0 (rawTime i) -> ∀ y : M,
-          hamiltonScalar (I := I) P s y <=
-            hamiltonScalar (I := I) P (qTime i) (qPoint i) := by
-    intro i
-    simpa [qTime, qPoint] using
-      Classical.choose_spec (Classical.choose_spec (hmax_exists i))
-  let Q : HamiltonBlowup M := ⟨qPoint, qTime⟩
-  refine ⟨Q, ?_⟩
-  have hscale_lower : ∀ i : Nat,
-      level i < hamiltonBlowupScale (I := I) P Q i := by
-    intro i
-    have hraw_le :=
-      (hq_spec i).2 (rawTime i) ⟨hraw_nonneg i, le_rfl⟩ (rawPoint i)
-    exact lt_of_lt_of_le (hraw_spec i).2 hraw_le
-  have hscale_pos : ∀ i : Nat, 0 < hamiltonBlowupScale (I := I) P Q i := by
-    intro i
-    exact lt_trans (hamiltonPointLevel_pos Bhalf i) (hscale_lower i)
-  have hq_gt_half : ∀ i : Nat, half < Q.time i := by
-    intro i
-    by_contra hnot
-    have hle : Q.time i <= half := le_of_not_gt hnot
-    have hmem_half : Q.time i ∈ Set.Icc 0 half :=
-      ⟨(hq_spec i).1.1, hle⟩
-    have hupper := hBhalf (Q.time i) hmem_half (Q.point i)
-    have hB_lt_level : Bhalf < level i :=
-      hamiltonPointLevel_gt_bound Bhalf i
-    exact not_lt_of_ge hupper (lt_trans hB_lt_level (hscale_lower i))
-  have htime_pos : ∀ i : Nat, 0 < Q.time i := by
-    intro i
-    exact lt_trans hhalf_pos (hq_gt_half i)
-  have htime_mem : ∀ i : Nat, Q.time i ∈ P.D.carrier := by
+    change 0 < t (i + N)
+    exact (ht (i + N)).1
+  have htime_mem : ∀ i, Q.time i ∈ P.D.carrier := by
     intro i
     rw [hD]
-    exact ⟨(hq_spec i).1.1,
-      lt_of_le_of_lt (hq_spec i).1.2 (hraw_lt_omega i)⟩
-  refine ⟨hscale_pos, htime_pos, htime_mem, ?_, ?_, ?_⟩
-  · intro A
-    obtain ⟨N, hN⟩ := exists_nat_ge (A / half)
-    refine ⟨N, ?_⟩
+    exact ⟨(ht (i + N)).1.le, (ht (i + N)).2⟩
+  have htime_tend : Filter.Tendsto Q.time Filter.atTop (nhds omega) :=
+    htend.comp (Filter.tendsto_add_atTop_nat N)
+  have hscale_tend :
+      Filter.Tendsto (fun i => hamiltonBlowupScale (I := I) P Q i) Filter.atTop Filter.atTop :=
+    hvalue.comp (Filter.tendsto_add_atTop_nat N)
+  have hprod : ∀ A : Real, ∃ N' : Nat, ∀ i, N' <= i ->
+      A <= hamiltonBlowupScale (I := I) P Q i * Q.time i := by
+    intro A
+    have hhalfomega : 0 < omega / 2 := by linarith
+    have hhalf_lt : omega / 2 < omega := by linarith
+    have htime_large : ∀ᶠ i in Filter.atTop, omega / 2 < Q.time i :=
+      (tendsto_order.1 htime_tend).1 (omega / 2) hhalf_lt
+    have hscale_large : ∀ᶠ i in Filter.atTop,
+        max (A / (omega / 2)) 1 < hamiltonBlowupScale (I := I) P Q i :=
+      hscale_tend.eventually_gt_atTop (max (A / (omega / 2)) 1)
+    obtain ⟨N₁, hN₁⟩ := Filter.eventually_atTop.1 htime_large
+    obtain ⟨N₂, hN₂⟩ := Filter.eventually_atTop.1 hscale_large
+    refine ⟨max N₁ N₂, ?_⟩
     intro i hi
-    have hNi : (N : Real) <= i := by exact_mod_cast hi
-    have hA_le_Nhalf : A <= (N : Real) * half := by
-      have hm := mul_le_mul_of_nonneg_right hN hhalf_nonneg
-      simpa [div_mul_cancel₀ A (ne_of_gt hhalf_pos)] using hm
-    have hNhalf_le_ihalf : (N : Real) * half <= (i : Real) * half :=
-      mul_le_mul_of_nonneg_right hNi hhalf_nonneg
-    have hihalf_le_i1half : (i : Real) * half <= ((i : Real) + 1) * half := by
-      nlinarith [hhalf_nonneg]
-    have hi1half_le_levelhalf :
-        ((i : Real) + 1) * half <= level i * half :=
-      mul_le_mul_of_nonneg_right
-        (hamiltonPointLevel_ge_index Bhalf i) hhalf_nonneg
-    have hprod_gt : level i * half <
-        hamiltonBlowupScale (I := I) P Q i * Q.time i := by
-      nlinarith [hscale_lower i, hq_gt_half i,
-        le_of_lt (hamiltonPointLevel_pos Bhalf i), hhalf_pos]
-    exact le_of_lt
-      (lt_of_le_of_lt
-        (le_trans hA_le_Nhalf
-          (le_trans hNhalf_le_ihalf
-            (le_trans hihalf_le_i1half hi1half_le_levelhalf)))
-        hprod_gt)
-  · intro i
-    have hscale_ne : hamiltonBlowupScale (I := I) P Q i ≠ 0 :=
-      ne_of_gt (hscale_pos i)
-    have htime0 : hamiltonRescaledTime (I := I) P Q i 0 = Q.time i := by
-      dsimp [hamiltonRescaledTime]
-      field_simp [hscale_ne]
-      ring
-    have hscalar0 :
-        hamiltonScalar (I := I) P
-            (hamiltonRescaledTime (I := I) P Q i 0) (Q.point i) =
-          hamiltonBlowupScale (I := I) P Q i := by
-      rw [htime0]
-      rfl
-    dsimp [hamiltonRescaledScalar]
-    rw [hscalar0]
-    field_simp [hscale_ne]
-  · intro i s x hsleft hsright
-    have hscale_ne : hamiltonBlowupScale (I := I) P Q i ≠ 0 :=
-      ne_of_gt (hscale_pos i)
-    have htau_mem : hamiltonRescaledTime (I := I) P Q i s ∈
-        Set.Icc 0 (Q.time i) := by
+    have hi₁ : N₁ <= i := le_trans (le_max_left N₁ N₂) hi
+    have hi₂ : N₂ <= i := le_trans (le_max_right N₁ N₂) hi
+    have hti : omega / 2 < Q.time i := hN₁ i hi₁
+    have hsi : max (A / (omega / 2)) 1 < hamiltonBlowupScale (I := I) P Q i :=
+      hN₂ i hi₂
+    have hsnn : 0 <= hamiltonBlowupScale (I := I) P Q i := by
+      have h1 : (1 : Real) <= max (A / (omega / 2)) 1 := le_max_right _ _
+      linarith
+    have hAle : A <= hamiltonBlowupScale (I := I) P Q i * (omega / 2) := by
+      have h1 : A / (omega / 2) <= hamiltonBlowupScale (I := I) P Q i :=
+        le_trans (le_max_left _ _) (le_of_lt hsi)
+      have h2 := mul_le_mul_of_nonneg_right h1 hhalfomega.le
+      have h3 : (A / (omega / 2)) * (omega / 2) = A := by
+        field_simp [ne_of_gt hhalfomega]
+      rwa [h3] at h2
+    exact le_trans hAle (mul_le_mul_of_nonneg_left hti.le hsnn)
+  have hscale_one :
+      ∀ i, hamiltonRescaledScalar (I := I) P Q i 0 (Q.point i) = 1 := by
+    intro i
+    have hne : hamiltonBlowupScale (I := I) P Q i ≠ 0 := ne_of_gt (hscale_pos i)
+    simp only [hamiltonRescaledScalar, hamiltonRescaledTime, zero_div, add_zero,
+      hamiltonBlowupScale]
+    exact inv_mul_cancel₀ hne
+  have hscaled_bound : ∀ (i : Nat) (s : Real) (x : M),
+      -(hamiltonBlowupScale (I := I) P Q i * Q.time i) <= s -> s <= 0 ->
+        hamiltonRescaledScalar (I := I) P Q i s x <= 1 := by
+    intro i s x hsleft hsright
+    have hspos : 0 < hamiltonBlowupScale (I := I) P Q i := hscale_pos i
+    have hne : hamiltonBlowupScale (I := I) P Q i ≠ 0 := ne_of_gt hspos
+    have htau : hamiltonRescaledTime (I := I) P Q i s ∈ Set.Icc 0 (Q.time i) := by
       constructor
-      · dsimp [hamiltonRescaledTime]
-        have hdiv :
-            -Q.time i <= s / hamiltonBlowupScale (I := I) P Q i := by
-          have hdiv' :
-              -(hamiltonBlowupScale (I := I) P Q i * Q.time i) /
-                  hamiltonBlowupScale (I := I) P Q i <=
-                s / hamiltonBlowupScale (I := I) P Q i :=
-            div_le_div_of_nonneg_right hsleft (le_of_lt (hscale_pos i))
-          have hleft :
-              -(hamiltonBlowupScale (I := I) P Q i * Q.time i) /
-                  hamiltonBlowupScale (I := I) P Q i = -Q.time i := by
-            field_simp [hscale_ne]
-          simpa [hleft] using hdiv'
+      · have hdiv : -(hamiltonBlowupScale (I := I) P Q i * Q.time i) /
+            hamiltonBlowupScale (I := I) P Q i <=
+            s / hamiltonBlowupScale (I := I) P Q i :=
+          div_le_div_of_nonneg_right hsleft hspos.le
+        have hleft : -(hamiltonBlowupScale (I := I) P Q i * Q.time i) /
+            hamiltonBlowupScale (I := I) P Q i = -Q.time i := by
+          field_simp [hne]
+        dsimp [hamiltonRescaledTime]
         linarith
-      · dsimp [hamiltonRescaledTime]
-        have hdiv : s / hamiltonBlowupScale (I := I) P Q i <= 0 := by
-          exact div_nonpos_of_nonpos_of_nonneg hsright (le_of_lt (hscale_pos i))
+      · have hdiv : s / hamiltonBlowupScale (I := I) P Q i <= 0 :=
+          div_nonpos_of_nonpos_of_nonneg hsright hspos.le
+        dsimp [hamiltonRescaledTime]
         linarith
-    have htau_raw : hamiltonRescaledTime (I := I) P Q i s ∈
-        Set.Icc 0 (rawTime i) :=
-      ⟨htau_mem.1, le_trans htau_mem.2 (hq_spec i).1.2⟩
-    have hscalar_le :
-        hamiltonScalar (I := I) P (hamiltonRescaledTime (I := I) P Q i s) x <=
-          hamiltonBlowupScale (I := I) P Q i :=
-      (hq_spec i).2 (hamiltonRescaledTime (I := I) P Q i s) htau_raw x
+    have hle : hamiltonScalar (I := I) P
+          (hamiltonRescaledTime (I := I) P Q i s) x <=
+        hamiltonBlowupScale (I := I) P Q i := by
+      simpa only [Q, hamiltonBlowupScale] using
+        hmax (i + N) (hamiltonRescaledTime (I := I) P Q i s) htau x
     dsimp [hamiltonRescaledScalar]
-    have hmul :=
-      mul_le_mul_of_nonneg_left hscalar_le
-        (inv_nonneg.mpr (le_of_lt (hscale_pos i)))
-    have hone :
-        (hamiltonBlowupScale (I := I) P Q i)⁻¹ *
-            hamiltonBlowupScale (I := I) P Q i = 1 := by
-      field_simp [hscale_ne]
+    have hmul := mul_le_mul_of_nonneg_left hle (inv_nonneg.mpr hspos.le)
+    have hone : (hamiltonBlowupScale (I := I) P Q i)⁻¹ *
+        hamiltonBlowupScale (I := I) P Q i = 1 := inv_mul_cancel₀ hne
     simpa [hone] using hmul
+  exact ⟨Q, hscale_pos, htime_pos, htime_mem, hprod, hscale_one, hscaled_bound⟩
 
 omit [NeZero (Module.finrank ℝ E)] in
 theorem hamilton_fixed_pinching

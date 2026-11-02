@@ -2,6 +2,7 @@ import DifferentialGeometry.Analysis.Parabolic.RicciLinearization.CovariantJetDe
 import DifferentialGeometry.Analysis.Sobolev.TensorHilbert.DeTurckLie.FirstOrderTerm.BackgroundCoefficientBounds
 import DifferentialGeometry.Analysis.Spectral.Tensor.ChartTensor.Components.BasisEvaluation
 import DifferentialGeometry.Analysis.Spectral.Tensor.CovGrad.RicciDeTurck.LieCoefficientApplication
+import DifferentialGeometry.Geometry.Metric.TensorInner.FrameComparison
 
 open DifferentialGeometry.Analysis.Sobolev
 open DifferentialGeometry.Analysis.Spectral
@@ -316,40 +317,8 @@ private lemma lieFirstOrder_cometricTrace_eq_chartInvGram (g₁ : SmoothRiemanni
       ∑ k : Fin (Module.finrank ℝ E), ∑ l : Fin (Module.finrank ℝ E),
         chartInvGramMatrix (I := I) g₁ x x k l •
           F ((DifferentialGeometry.Tensor.Coordinates.chartModelBasis E) l) ((DifferentialGeometry.Tensor.Coordinates.chartModelBasis E) k) := by
-  classical
-  set L₁ : (E →L[ℝ] ℝ) →L[ℝ] E :=
-    (cometricLmodel (I := I) g₁ x).comp
-      (Tensor0SBundle.modelCovectorOfCLM (𝕜 := ℝ) (E := E)) with hL₁
-  set F' : (E →L[ℝ] ℝ) →L[ℝ] E →L[ℝ] ℝ := F.comp L₁ with hF'
-  have hFapp : ∀ (φ : E →L[ℝ] ℝ) (v : E),
-      F' φ v = F (cometricLmodel (I := I) g₁ x
-          (Tensor0SBundle.modelCovectorOfCLM (𝕜 := ℝ) (E := E) φ)) v := by
-    intro φ v
-    rfl
-  have htrace :=
-    (DifferentialGeometry.Analysis.Parabolic.TensorSpectral.cDualBasis_trace_basis_indep
-      (E := E) (DifferentialGeometry.Tensor.Coordinates.chartModelBasis E) F').symm
-  rw [show (∑ k : Fin (Module.finrank ℝ E),
-        F (cometricLmodel (I := I) g₁ x
-            (Tensor0SBundle.modelCovectorOfCLM (𝕜 := ℝ) (E := E)
-              ((Module.finBasis ℝ E).cDualBasis k)))
-          ((Module.finBasis ℝ E) k)) =
-      ∑ k : Fin (Module.finrank ℝ E),
-        F' ((Module.finBasis ℝ E).cDualBasis k) ((Module.finBasis ℝ E) k) from
-    Finset.sum_congr rfl (fun k _ => (hFapp _ _).symm)]
-  rw [htrace]
-  refine Finset.sum_congr rfl (fun k _ => ?_)
-  rw [hFapp ((DifferentialGeometry.Tensor.Coordinates.chartModelBasis E).cDualBasis k) (DifferentialGeometry.Tensor.Coordinates.chartModelBasis E k)]
-  rw
-    [cometricLmodel_covectorOfCLM_cDualBasis_eq_chartBasis_sum
-    (I := I) g₁ x k]
-  change F (tangentSpaceModelContinuousLinearEquiv (I := I) x
-      (∑ l : Fin (Module.finrank ℝ E),
-        chartInvGramMatrix (I := I) g₁ x x k l • DifferentialGeometry.Tensor.Coordinates.centeredChartTangentBasis (I := I) x l))
-      ((DifferentialGeometry.Tensor.Coordinates.chartModelBasis E) k) = _
-  rw [map_sum, map_sum, sum_apply]
-  refine Finset.sum_congr rfl (fun l _ => ?_)
-  rw [map_smul, map_smul, smul_apply, DifferentialGeometry.Tensor.Coordinates.tangent_model_equiv_centered_chart_basis]
+  exact DifferentialGeometry.TensorMetric.cometricBasis_trace_eq_chartInvGram
+    (I := I) (M := M) g₁ x F
 
 omit [CompactSpace M] [I.Boundaryless] in
 omit [NeZero (Module.finrank ℝ E)] in
@@ -365,12 +334,16 @@ private lemma lieFirstOrder_deTurckVF_cometric_trace (g₁ gB : SmoothRiemannian
         Π y : M, TangentSpace I y) x := by
   classical
   refine g1_inner_injective (I := I) g₁ x (fun u => ?_)
-  set F : E →L[ℝ] E →L[ℝ] ℝ :=
+  let CD : E →L[ℝ] E →L[ℝ] E :=
+    (RicciFlow.DeTurck.connectionDifference (I := I) g₁ gB x :
+      TangentSpace I x →L[ℝ] TangentSpace I x →L[ℝ] TangentSpace I x)
+  let A : E →L[ℝ] E →L[ℝ] ℝ :=
     (ContinuousLinearMap.compL ℝ E E ℝ
-        (show E →L[ℝ] ℝ from (g₁.inner x u : TangentSpace I x →L[ℝ] ℝ))).comp
-      (show E →L[ℝ] E →L[ℝ] E from
-        (RicciFlow.DeTurck.connectionDifference (I := I) g₁ gB x :
-          TangentSpace I x →L[ℝ] TangentSpace I x →L[ℝ] TangentSpace I x)) with hFdef
+        (show E →L[ℝ] ℝ from (g₁.inner x u : TangentSpace I x →L[ℝ] ℝ))).comp CD
+  have hAapp : ∀ v w : E,
+      A v w = g₁.inner x (show TangentSpace I x from CD v w) u := by
+    intro v w
+    exact (g₁.symm x (show TangentSpace I x from CD v w) u).symm
   have h1 : g₁.inner x
       (∑ k : Fin (Module.finrank ℝ E),
         (RicciFlow.DeTurck.connectionDifference (I := I) g₁ gB x
@@ -379,7 +352,7 @@ private lemma lieFirstOrder_deTurckVF_cometric_trace (g₁ gB : SmoothRiemannian
               ((Module.finBasis ℝ E).cDualBasis k)))
           ((Module.finBasis ℝ E) k) : TangentSpace I x)) u =
       ∑ k : Fin (Module.finrank ℝ E),
-        F (cometricLmodel (I := I) g₁ x
+        A (cometricLmodel (I := I) g₁ x
             (Tensor0SBundle.modelCovectorOfCLM (𝕜 := ℝ) (E := E)
               ((Module.finBasis ℝ E).cDualBasis k)))
           ((Module.finBasis ℝ E) k) := by
@@ -387,52 +360,53 @@ private lemma lieFirstOrder_deTurckVF_cometric_trace (g₁ gB : SmoothRiemannian
     refine Finset.sum_congr rfl (fun k _ => ?_)
     rw [g₁.symm x _ u]
     rfl
-  rw [h1, lieFirstOrder_cometricTrace_eq_chartInvGram (I := I) g₁ x F]
-  have h2 : ∀ k l : Fin (Module.finrank ℝ E),
-      F ((DifferentialGeometry.Tensor.Coordinates.chartModelBasis E) l) ((DifferentialGeometry.Tensor.Coordinates.chartModelBasis E) k) =
-        F ((DifferentialGeometry.Tensor.Coordinates.chartModelBasis E) k) ((DifferentialGeometry.Tensor.Coordinates.chartModelBasis E) l) := by
-    intro k l
-    change (g₁.inner x u : TangentSpace I x →L[ℝ] ℝ)
-        (RicciFlow.DeTurck.connectionDifference (I := I) g₁ gB x
-          ((tangentSpaceModelContinuousLinearEquiv (I := I) x).symm ((DifferentialGeometry.Tensor.Coordinates.chartModelBasis E) l))
-          ((tangentSpaceModelContinuousLinearEquiv (I := I) x).symm ((DifferentialGeometry.Tensor.Coordinates.chartModelBasis E) k))) =
-      (g₁.inner x u : TangentSpace I x →L[ℝ] ℝ)
-        (RicciFlow.DeTurck.connectionDifference (I := I) g₁ gB x
-          ((tangentSpaceModelContinuousLinearEquiv (I := I) x).symm ((DifferentialGeometry.Tensor.Coordinates.chartModelBasis E) k))
-          ((tangentSpaceModelContinuousLinearEquiv (I := I) x).symm ((DifferentialGeometry.Tensor.Coordinates.chartModelBasis E) l)))
-    rw [RicciFlow.DeTurck.connectionDifference_symm (I := I) g₁ gB x
-      ((tangentSpaceModelContinuousLinearEquiv (I := I) x).symm ((DifferentialGeometry.Tensor.Coordinates.chartModelBasis E) l))
-      ((tangentSpaceModelContinuousLinearEquiv (I := I) x).symm ((DifferentialGeometry.Tensor.Coordinates.chartModelBasis E) k))]
-  have h3 : g₁.inner x
-      ((RicciFlow.DeTurck.deTurckVF (I := I) g₁ gB : Π y : M, TangentSpace I y) x) u =
+  rw [h1, DifferentialGeometry.TensorMetric.cometricBasis_trace_eq_chartInvGram
+    (I := I) (M := M) g₁ x A]
+  simp only [smul_eq_mul]
+  have hCDsym : ∀ v w : E,
+      (show TangentSpace I x from CD v w) =
+        (show TangentSpace I x from CD w v) := by
+    intro v w
+    exact RicciFlow.DeTurck.connectionDifference_symm (I := I) g₁ gB x v w
+  have hsym : ∀ v w : E, A v w = A w v := by
+    intro v w
+    calc A v w = g₁.inner x (show TangentSpace I x from CD v w) u := hAapp v w
+      _ = g₁.inner x (show TangentSpace I x from CD w v) u := by rw [hCDsym v w]
+      _ = A w v := (hAapp w v).symm
+  have hcent : ∀ k : Fin (Module.finrank ℝ E),
+      (DifferentialGeometry.Tensor.Coordinates.centeredChartTangentBasis (I := I) x k :
+        TangentSpace I x) =
+        (DifferentialGeometry.Tensor.Coordinates.chartModelBasis E k : TangentSpace I x) := by
+    intro k
+    rw [DifferentialGeometry.Tensor.Coordinates.centeredChartTangentBasis_apply,
+      DifferentialGeometry.Tensor.Coordinates.centeredChartTangentEquiv_symm_apply]
+  have hchart : (∑ k : Fin (Module.finrank ℝ E), ∑ l : Fin (Module.finrank ℝ E),
+        chartInvGramMatrix (I := I) g₁ x x k l *
+          A ((DifferentialGeometry.Tensor.Coordinates.chartModelBasis E) l)
+            ((DifferentialGeometry.Tensor.Coordinates.chartModelBasis E) k)) =
       ∑ k : Fin (Module.finrank ℝ E), ∑ l : Fin (Module.finrank ℝ E),
-        chartInvGramMatrix (I := I) g₁ x x k l •
-          F ((DifferentialGeometry.Tensor.Coordinates.chartModelBasis E) k) ((DifferentialGeometry.Tensor.Coordinates.chartModelBasis E) l) := by
-    rw [show ((RicciFlow.DeTurck.deTurckVF (I := I) g₁ gB : Π y : M, TangentSpace I y) x) =
-        (RicciFlow.DeTurck.deTurckVF (I := I) g₁ gB :
-          Cₛ^∞⟮I; E, (TangentSpace I : M → Type _)⟯) x from rfl]
-    rw [RicciFlow.DeTurck.deTurckVF_apply_eq (I := I) g₁ gB x]
-    rw [map_sum, sum_apply]
-    refine Finset.sum_congr rfl (fun k _ => ?_)
-    rw [map_sum, sum_apply]
-    refine Finset.sum_congr rfl (fun l _ => ?_)
-    rw [map_smul, smul_apply]
-    rw [chartBasisVecFiber_self (I := I) x k, chartBasisVecFiber_self (I := I) x l]
-    refine congrArg (fun r : ℝ =>
-      chartInvGramMatrix (I := I) g₁ x x k l • r) ?_
-    rw [g₁.symm x _ u]
-    change (g₁.inner x u)
-        (RicciFlow.DeTurck.connectionDifference (I := I) g₁ gB x
-          (DifferentialGeometry.Tensor.Coordinates.centeredChartTangentBasis (I := I) x k)
-          (DifferentialGeometry.Tensor.Coordinates.centeredChartTangentBasis (I := I) x l)) =
-      (g₁.inner x u)
-        (RicciFlow.DeTurck.connectionDifference (I := I) g₁ gB x
-          ((tangentSpaceModelContinuousLinearEquiv (I := I) x).symm ((DifferentialGeometry.Tensor.Coordinates.chartModelBasis E) k))
-          ((tangentSpaceModelContinuousLinearEquiv (I := I) x).symm ((DifferentialGeometry.Tensor.Coordinates.chartModelBasis E) l)))
-    rw [DifferentialGeometry.Tensor.Coordinates.tangent_model_equiv_symm_chart_basis, DifferentialGeometry.Tensor.Coordinates.tangent_model_equiv_symm_chart_basis]
-  rw [h3]
-  refine Finset.sum_congr rfl (fun k _ => Finset.sum_congr rfl (fun l _ => ?_))
-  rw [h2 k l]
+        chartInvGramMatrix (I := I) g₁ x x k l *
+          A (show E from DifferentialGeometry.Tensor.Coordinates.centeredChartTangentBasis (I := I) x k)
+            (show E from DifferentialGeometry.Tensor.Coordinates.centeredChartTangentBasis (I := I) x l) := by
+    refine Finset.sum_congr rfl (fun k _ => Finset.sum_congr rfl (fun l _ => ?_))
+    rw [hcent k, hcent l, hsym]
+  rw [hchart]
+  obtain ⟨n, e, bse, hn, hbse, horth, hpars, hrepr, hsum⟩ :=
+    DifferentialGeometry.TensorMetric.exists_tangent_orthonormalBasis_with_norm_sum
+      (I := I) (M := M) g₁ x
+  subst hn
+  rw [show (∑ k : Fin (Module.finrank ℝ E), ∑ l : Fin (Module.finrank ℝ E),
+        chartInvGramMatrix (I := I) g₁ x x k l *
+          A (show E from DifferentialGeometry.Tensor.Coordinates.centeredChartTangentBasis (I := I) x k)
+            (show E from DifferentialGeometry.Tensor.Coordinates.centeredChartTangentBasis (I := I) x l)) =
+      ∑ i : Fin (Module.finrank ℝ E), A (e i) (e i) from
+    (DifferentialGeometry.Geometry.Curvature.orthonormal_basis_bilin_trace
+      (I := I) (M := M) g₁ (x := x)
+      (A : TangentSpace I x →L[ℝ] TangentSpace I x →L[ℝ] ℝ) e horth).symm]
+  rw [RicciFlow.DeTurck.deTurckVF_eq_orthonormal_trace (I := I) g₁ gB x e horth]
+  rw [map_sum, sum_apply]
+  refine Finset.sum_congr rfl (fun i _ => ?_)
+  exact hAapp (show E from e i) (show E from e i)
 
 omit [CompactSpace M] [I.Boundaryless] in
 omit [NeZero (Module.finrank ℝ E)] in

@@ -260,19 +260,19 @@ def ChartPushedAEEq
       chartPushed (I := I) (M := M)
         (DifferentialGeometry.Integral.Measure.chartAtlasPOU I M) α v
 
-theorem ChartPushedAEEq.rfl
+protected theorem ChartPushedAEEq.rfl
     [T2Space M] [SigmaCompactSpace M] (u : M → ℝ) :
     ChartPushedAEEq (I := I) (M := M) u u := by
   intro α
   exact Filter.EventuallyEq.rfl
 
-theorem ChartPushedAEEq.symm
+protected theorem ChartPushedAEEq.symm
     [T2Space M] [SigmaCompactSpace M] {u v : M → ℝ} (h : ChartPushedAEEq (I := I) (M := M) u v) :
     ChartPushedAEEq (I := I) (M := M) v u := by
   intro α
   exact (h α).symm
 
-theorem ChartPushedAEEq.trans
+protected theorem ChartPushedAEEq.trans
     [T2Space M] [SigmaCompactSpace M] {u v w : M → ℝ}
     (huv : ChartPushedAEEq (I := I) (M := M) u v)
     (hvw : ChartPushedAEEq (I := I) (M := M) v w) :

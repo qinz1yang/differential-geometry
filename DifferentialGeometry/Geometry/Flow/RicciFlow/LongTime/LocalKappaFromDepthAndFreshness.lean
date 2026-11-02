@@ -1,6 +1,8 @@
 import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.KappaSeedWindow
 import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.LocalKappaFromDepth
 import DifferentialGeometry.Topology.ThreeManifold.EventData
+import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.DepthExtendable
+import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.KappaNoncollapsing
 
 set_option autoImplicit false
 
@@ -185,52 +187,9 @@ theorem hJ11F_loc_of_depthExt {P : OrientedThreeStage.{u}} {g : P.Metric}
               ((Ho n).toHistory.stageMetric ((Ho n).toHistory.activeStage v) v))
               (tr.point ((Ho n).toHistory.activeStage v) le_rfl
                 ((Ho n).toHistory.activeStage_mono hvt)) ϱ)) := by
-  intro A hA ind Ho Tno pTo r hr hk h2r hsmo hvolo c hc K Kh Tn pT aSeed haT hclock h1 hsm
-    hlate seedTrace σ y R hsT has L hRdef hRpos hRr hQR hL hsel hgood hwin hwin' hRt hradii hRρ
-    hroom hball hdistσ hev hlt Qs p recP hcanP _ haccP hradP hordP _ hscP
-  have hA0 : (0 : ℝ) < A := lt_trans zero_lt_one hA
-  have hDext := hDextJF A hA ind Tno pTo r hr hk h2r hsmo hvolo aSeed haT hclock h1 hsm hlate
-    seedTrace σ y R hsT has L hRdef hRpos hRr hQR hL hsel hgood hwin hwin' hRt hradii hRρ hroom
-    hball hdistσ hev hlt
-  have hσH : ∀ k, (σ k : ℝ) < (Kh k).horizon := fun k => (hev k).2
-  have hfinE := hdistσ.mono fun k hk =>
-    ne_top_of_le_ne_top ENNReal.ofReal_ne_top (le_trans le_self_add hk)
-  have hRQ : ∀ n, R n ≤ c n * Qs n := fun n => by
-    have h := hRρ n
-    have hTn : c n * (Tn n : ℝ) = Tno n := (Ho n).mul_rescaleTime (hc n) (Tno n)
-    rw [RetainedCoreHistory.neckRadius_rescale_inv_sq (hc n) q, hTn] at h
-    exact h.trans (mul_le_mul_of_nonneg_left (le_max_right _ _) (hc n).le)
-  have hT₀K : ∀ T : ℝ, 0 < T → ∀ᶠ n in atTop, max 1 (c n * (aSeed n : ℝ) / c n) ≤
-      (σ n : ℝ) - T / R n :=
-    fun T hT => (hwin T hT).mono fun n hn =>
-      max_le ((h1 n).trans hn)
-        (le_trans ((div_le_iff₀ (hc n)).mpr (le_of_eq (mul_comm (c n) (aSeed n : ℝ)))) hn)
-  have hstayK := ObservedHistory.hstayK_of_drv (Cg := 4) (haT := haT) hC2 K hclock h1 hsm
-    seedTrace σ y R hsT has L hRpos hRr hL hgood hσH hfinE
-    (fun k τ x => ObservedHistory.hpin_rescaled_of_records F records ind c hc k τ x)
-    (fun n => (p n).rescale (c n) (hc n)) (fun n => max 1 (c n * (aSeed n : ℝ) / c n))
-    (fun n => (Ho n).recordsKRescale (hc n) (recP n))
-    (hsepK_of_scale hc recP σ hRpos hRQ hscP) hT₀K
-    (fun n => (Ho n).hcanK_rescale (hc n) (recP n) (hcanP n)) haccP hradP hordP
-  have hfpL := ObservedHistory.hfpL_hPN_of_depthExt (haT := haT) seedTrace σ y R hsT has L
-    hRpos hL hstayK hDext hdistσ
-  obtain ⟨κ, hκ, Tf, hsup⟩ := hfresh (A + 3) (add_pos hA0 (by norm_num))
-  have hsupK := DifferentialGeometry.RicciFlow.LongTime.fresh_rescale_adapter hsup ind c hc
-  have hR1 : ∀ k, (1 : ℝ) ≤ R k := fun k =>
-    (le_add_of_nonneg_left (Nat.cast_nonneg (α := ℝ) k)).trans (hRr k)
-  have hprep0 := fun k => ObservedHistory.freshK_prep hanti (Ho k) (Tno k) (pTo k) (hr k)
-    hA0 (Tno k).2.1 (h2r k) (hvolo k) (hR1 k) (hRρ k)
-  have hTf : ∀ᶠ k in atTop, Tf / c k ≤ (Tn k : ℝ) := by
-    obtain ⟨N, hN⟩ := exists_nat_ge Tf
-    filter_upwards [eventually_ge_atTop N] with k hkN
-    have h1' : (N : ℝ) ≤ k := by exact_mod_cast hkN
-    show Tf / c k ≤ (Tno k : ℝ) / c k
-    exact div_le_div_of_nonneg_right
-      ((hN.trans h1').trans ((le_add_of_nonneg_right zero_le_one).trans (hk k))) (hc k).le
-  exact hJ11_of_fresh_fpL (Ho := Ho) (c := c) (haT := haT) hc seedTrace σ y R hsT hκ hRpos
-    (fun k w => q.neckRadius (4 * (c k * w) / 3) / Real.sqrt (c k)) (fun k => Tf / c k)
-    hsupK hTf (fun k => (hprep0 k).2.1) hsm (fun k => (hprep0 k).2.2.1)
-    (fun k => (hprep0 k).2.2.2) hclock hwin hwin' hradii hfpL
+  exact DifferentialGeometry.PDE.RicciFlow.Surgery.Topology.ObservedHistory.exists_subsequence_depthExtendable_of_local_trace_bound
+    (Cg := 4) (ε' := ε) (C1' := C1) (C2' := C2) (Ctime' := Ctime)
+    hanti hfresh hC2 records hDextJF
 
 theorem hJ11F8_loc_of_depthExt {P : OrientedThreeStage.{u}} {g : P.Metric}
     {F : DifferentialGeometry.RicciFlow.Surgery.RawSurgery P g} {q : CutoffParameters} {ε C1 C2 : ℝ} {Ctime : ℝ≥0}
@@ -400,52 +359,12 @@ theorem hJ11F8_loc_of_depthExt {P : OrientedThreeStage.{u}} {g : P.Metric}
               ((Ho n).toHistory.stageMetric ((Ho n).toHistory.activeStage v) v))
               (tr.point ((Ho n).toHistory.activeStage v) le_rfl
                 ((Ho n).toHistory.activeStage_mono hvt)) ϱ)) := by
-  intro A hA ind Ho Tno pTo r hr hk h2r hsmo hvolo c hc K Kh Tn pT aSeed haT hclock h1 hsm
-    hlate seedTrace σ y R hsT has L hRdef hRpos hRr hQR hL hsel hgood hwin hwin' hRt hradii hRρ
-    hroom hball hdistσ hev hlt Qs p recP hcanP _ haccP hradP hordP _ hscP
-  have hA0 : (0 : ℝ) < A := lt_trans zero_lt_one hA
-  have hDext := hDextJF A hA ind Tno pTo r hr hk h2r hsmo hvolo aSeed haT hclock h1 hsm hlate
-    seedTrace σ y R hsT has L hRdef hRpos hRr hQR hL hsel hgood hwin hwin' hRt hradii hRρ hroom
-    hball hdistσ hev hlt
-  have hσH : ∀ k, (σ k : ℝ) < (Kh k).horizon := fun k => (hev k).2
-  have hfinE := hdistσ.mono fun k hk =>
-    ne_top_of_le_ne_top ENNReal.ofReal_ne_top (le_trans le_self_add hk)
-  have hRQ : ∀ n, R n ≤ c n * Qs n := fun n => by
-    have h := hRρ n
-    have hTn : c n * (Tn n : ℝ) = Tno n := (Ho n).mul_rescaleTime (hc n) (Tno n)
-    rw [RetainedCoreHistory.neckRadius_rescale_inv_sq (hc n) q, hTn] at h
-    exact h.trans (mul_le_mul_of_nonneg_left (le_max_right _ _) (hc n).le)
-  have hT₀K : ∀ T : ℝ, 0 < T → ∀ᶠ n in atTop, max 1 (c n * (aSeed n : ℝ) / c n) ≤
-      (σ n : ℝ) - T / R n :=
-    fun T hT => (hwin T hT).mono fun n hn =>
-      max_le ((h1 n).trans hn)
-        (le_trans ((div_le_iff₀ (hc n)).mpr (le_of_eq (mul_comm (c n) (aSeed n : ℝ)))) hn)
-  have hstayK := ObservedHistory.hstayK_of_drv (Cg := 8) (haT := haT) hC2 K hclock h1 hsm
-    seedTrace σ y R hsT has L hRpos hRr hL hgood hσH hfinE
-    (fun k τ x => ObservedHistory.hpin_rescaled_of_records F records ind c hc k τ x)
-    (fun n => (p n).rescale (c n) (hc n)) (fun n => max 1 (c n * (aSeed n : ℝ) / c n))
-    (fun n => (Ho n).recordsKRescale (hc n) (recP n))
-    (hsepK_of_scale hc recP σ hRpos hRQ hscP) hT₀K
-    (fun n => (Ho n).hcanK_rescale (hc n) (recP n) (hcanP n)) haccP hradP hordP
-  have hfpL := ObservedHistory.hfpL_hPN_of_depthExt (haT := haT) seedTrace σ y R hsT has L
-    hRpos hL hstayK hDext hdistσ
-  obtain ⟨κ, hκ, Tf, hsup⟩ := hfresh (A + 3) (add_pos hA0 (by norm_num))
-  have hsupK := DifferentialGeometry.RicciFlow.LongTime.fresh_rescale_adapter hsup ind c hc
-  have hR1 : ∀ k, (1 : ℝ) ≤ R k := fun k =>
-    (le_add_of_nonneg_left (Nat.cast_nonneg (α := ℝ) k)).trans (hRr k)
-  have hprep0 := fun k => ObservedHistory.freshK_prep hanti (Ho k) (Tno k) (pTo k) (hr k)
-    hA0 (Tno k).2.1 (h2r k) (hvolo k) (hR1 k) (hRρ k)
-  have hTf : ∀ᶠ k in atTop, Tf / c k ≤ (Tn k : ℝ) := by
-    obtain ⟨N, hN⟩ := exists_nat_ge Tf
-    filter_upwards [eventually_ge_atTop N] with k hkN
-    have h1' : (N : ℝ) ≤ k := by exact_mod_cast hkN
-    show Tf / c k ≤ (Tno k : ℝ) / c k
-    exact div_le_div_of_nonneg_right
-      ((hN.trans h1').trans ((le_add_of_nonneg_right zero_le_one).trans (hk k))) (hc k).le
-  exact hJ11_of_fresh_fpL (Ho := Ho) (c := c) (haT := haT) hc seedTrace σ y R hsT hκ hRpos
-    (fun k w => q.neckRadius (4 * (c k * w) / 3) / Real.sqrt (c k)) (fun k => Tf / c k)
-    hsupK hTf (fun k => (hprep0 k).2.1) hsm (fun k => (hprep0 k).2.2.1)
-    (fun k => (hprep0 k).2.2.2) hclock hwin hwin' hradii hfpL
+  exact DifferentialGeometry.PDE.RicciFlow.Surgery.Topology.ObservedHistory.exists_subsequence_depthExtendable_of_local_trace_bound
+    (Cg := 8) (ε' := LongTime.p6FineEta ε)
+    (C1' := LongTime.p6CoarseC.{u} (LongTime.p6FineEta ε))
+    (C2' := LongTime.p6CoarseC.{u} (LongTime.p6FineEta ε))
+    (Ctime' := (LongTime.p6CoarseC.{u} (LongTime.p6FineEta ε)).toNNReal)
+    hanti hfresh hC2 records hDextJF
 
 theorem hJ15F_loc_of_fresh {P : OrientedThreeStage.{u}} {g : P.Metric}
     {F : DifferentialGeometry.RicciFlow.Surgery.RawSurgery P g} {q : CutoffParameters} {ε C1 C2 : ℝ} {Ctime : ℝ≥0}
@@ -578,26 +497,8 @@ theorem hJ15F_loc_of_fresh {P : OrientedThreeStage.{u}} {g : P.Metric}
   intro A hA ind Ho Tno pTo r hr hk h2r hsmo hvolo c hc K Kh Tn pT aSeed haT hclock h1 hsm hlate
     seedTrace σ y R hsT has L hRdef hRpos hRr hQR hL hsel hgood hwin hwin' hRt hradii hRρ hroom
     hball hdistσ hev hlt Qs p recordsK _ _ _ _ _ _ _
-  have hA0 : (0 : ℝ) < A := lt_trans zero_lt_one hA
-  obtain ⟨κ, hκ, Tf, hsup⟩ := hfresh (A + 3) (add_pos hA0 (by norm_num))
-  have hsupK := DifferentialGeometry.RicciFlow.LongTime.fresh_rescale_adapter hsup ind c hc
-  have hprep : ∀ᶠ n : ℕ in atTop, _ := (RetainedCoreHistory.eventually_nat_add_one_ge Tf).mono fun n hn =>
-    DifferentialGeometry.RicciFlow.Surgery.Topology.ObservedHistory.freshK_prep hanti (Ho n) (Tno n) (pTo n) (hr n) hA0
-      (hn.trans (hk n)) (h2r n) (hvolo n)
-      ((le_add_of_nonneg_left (Nat.cast_nonneg (α := ℝ) n)).trans (hRr n)) (hRρ n)
-  refine ⟨κ, fun _ => 1 / 200, hκ, hradii, ?_, ?_⟩
-  · exact hprep.mono fun n hn => by
-      intro j c0 U a t ρU ha ht hUρ hfoot τ haτ hτt hjτ hτj z hz zz hzz b hb hbρ hctrl
-      exact volume_lower_bound_of_seed_window_footprint (hsupK n) (Tn n) (pT n) hn.1 hn.2.1 (hsm n) hn.2.2.1 hn.2.2.2
-        (aSeed n) (haT n) (hclock n) (seedTrace n) c0 U ha ht τ haτ hτt
-        ((K n).activeStage_eq_of_mem_slab_P6X j τ hjτ.le hτj) (hUρ τ haτ hτt hjτ hτj)
-        (hfoot τ haτ hτt hjτ hτj) z hz zz hzz b hb hbρ hctrl hκ
-  · exact hprep.mono fun n hn => by
-      intro c0 U a t ρU ha ht hUρ hfoot τ haτ hτt hjτ hτj z hz zz hzz b hb hbρ hctrl
-      exact volume_lower_bound_of_seed_window_footprint (hsupK n) (Tn n) (pT n) hn.1 hn.2.1 (hsm n) hn.2.2.1 hn.2.2.2
-        (aSeed n) (haT n) (hclock n) (seedTrace n) c0 U ha ht τ haτ hτt
-        ((Kh n).activeStage_eq_last_of_time_last_le τ hjτ.le) (hUρ τ haτ hτt hjτ hτj)
-        (hfoot τ haτ hτt hjτ hτj) z hz zz hzz b hb hbρ hctrl hκ
+  exact DifferentialGeometry.PDE.RicciFlow.Surgery.Topology.ObservedHistory.exists_volume_lower_bound_on_slabs_of_fresh
+    hanti hfresh A hA ind Tno pTo r hr hk h2r hsmo hvolo aSeed haT hclock h1 hsm seedTrace R hRr hRρ
 
 theorem hJ15F8_loc_of_fresh {P : OrientedThreeStage.{u}} {g : P.Metric}
     {F : DifferentialGeometry.RicciFlow.Surgery.RawSurgery P g} {q : CutoffParameters} {ε C1 C2 : ℝ} {Ctime : ℝ≥0}
@@ -733,26 +634,8 @@ theorem hJ15F8_loc_of_fresh {P : OrientedThreeStage.{u}} {g : P.Metric}
   intro A hA ind Ho Tno pTo r hr hk h2r hsmo hvolo c hc K Kh Tn pT aSeed haT hclock h1 hsm hlate
     seedTrace σ y R hsT has L hRdef hRpos hRr hQR hL hsel hgood hwin hwin' hRt hradii hRρ hroom
     hball hdistσ hev hlt Qs p recordsK _ _ _ _ _ _ _
-  have hA0 : (0 : ℝ) < A := lt_trans zero_lt_one hA
-  obtain ⟨κ, hκ, Tf, hsup⟩ := hfresh (A + 3) (add_pos hA0 (by norm_num))
-  have hsupK := DifferentialGeometry.RicciFlow.LongTime.fresh_rescale_adapter hsup ind c hc
-  have hprep : ∀ᶠ n : ℕ in atTop, _ := (RetainedCoreHistory.eventually_nat_add_one_ge Tf).mono fun n hn =>
-    DifferentialGeometry.RicciFlow.Surgery.Topology.ObservedHistory.freshK_prep hanti (Ho n) (Tno n) (pTo n) (hr n) hA0
-      (hn.trans (hk n)) (h2r n) (hvolo n)
-      ((le_add_of_nonneg_left (Nat.cast_nonneg (α := ℝ) n)).trans (hRr n)) (hRρ n)
-  refine ⟨κ, fun _ => 1 / 200, hκ, hradii, ?_, ?_⟩
-  · exact hprep.mono fun n hn => by
-      intro j c0 U a t ρU ha ht hUρ hfoot τ haτ hτt hjτ hτj z hz zz hzz b hb hbρ hctrl
-      exact volume_lower_bound_of_seed_window_footprint (hsupK n) (Tn n) (pT n) hn.1 hn.2.1 (hsm n) hn.2.2.1 hn.2.2.2
-        (aSeed n) (haT n) (hclock n) (seedTrace n) c0 U ha ht τ haτ hτt
-        ((K n).activeStage_eq_of_mem_slab_P6X j τ hjτ.le hτj) (hUρ τ haτ hτt hjτ hτj)
-        (hfoot τ haτ hτt hjτ hτj) z hz zz hzz b hb hbρ hctrl hκ
-  · exact hprep.mono fun n hn => by
-      intro c0 U a t ρU ha ht hUρ hfoot τ haτ hτt hjτ hτj z hz zz hzz b hb hbρ hctrl
-      exact volume_lower_bound_of_seed_window_footprint (hsupK n) (Tn n) (pT n) hn.1 hn.2.1 (hsm n) hn.2.2.1 hn.2.2.2
-        (aSeed n) (haT n) (hclock n) (seedTrace n) c0 U ha ht τ haτ hτt
-        ((Kh n).activeStage_eq_last_of_time_last_le τ hjτ.le) (hUρ τ haτ hτt hjτ hτj)
-        (hfoot τ haτ hτt hjτ hτj) z hz zz hzz b hb hbρ hctrl hκ
+  exact DifferentialGeometry.PDE.RicciFlow.Surgery.Topology.ObservedHistory.exists_volume_lower_bound_on_slabs_of_fresh
+    hanti hfresh A hA ind Tno pTo r hr hk h2r hsmo hvolo aSeed haT hclock h1 hsm seedTrace R hRr hRρ
 
 end ObservedHistory
 

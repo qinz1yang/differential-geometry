@@ -6,6 +6,7 @@ import DifferentialGeometry.Geometry.Metric.Convergence.Metric.Parameter
 import DifferentialGeometry.Geometry.Metric.Distance.Ball
 import DifferentialGeometry.Geometry.Metric.Family.JointSmoothness
 import DifferentialGeometry.Geometry.Metric.SmoothMapLipschitz
+import DifferentialGeometry.Geometry.Metric.Comparison.DistanceContinuity
 
 noncomputable section
 
@@ -110,83 +111,8 @@ theorem continuousAt_riemannianEDistOf_center
     (g : ℝ → SmoothRiemannianMetric I M) {K : Set ℝ} {t : ℝ}
     (ht : K ∈ 𝓝 t) (hquad : Continuous (metricTimeBundleQuad g K)) (O : M) :
     ContinuousAt (fun p : ℝ × M => riemannianEDistOf (g p.1) O p.2) (t, O) := by
-  let e := extChartAt I O
-  let s : Set E := e.target
-  let y : E := e O
-  have hy : y ∈ s := mem_extChartAt_target O
-  have htK : t ∈ K := mem_of_mem_nhds ht
-  let P := {t : ℝ // t ∈ K} × s
-  let qnorm : P → Seminorm ℝ E := fun p =>
-    pullbackSeminormWithin (g p.1.1) e.symm s p.2.1
-  have hψ : ContMDiffOn 𝓘(ℝ, E) I 1 e.symm s := contMDiffOn_extChartAt_symm O
-  have hqcont : Continuous (fun q : P × E => qnorm q.1 q.2) :=
-    continuous_pullbackSeminormWithin g hquad hψ (uniqueDiffOn_extChartAt_target O)
-  obtain ⟨L, hL, hbound⟩ := SeminormFamily.exists_eventually_le_mul_norm qnorm
-    (p₀ := (⟨t, htK⟩, ⟨y, hy⟩)) hqcont.continuousAt
-  rw [nhds_prod_eq, Filter.Eventually, Filter.mem_prod_iff] at hbound
-  obtain ⟨U, hU, V, hV, hUV⟩ := hbound
-  obtain ⟨T, hT, hTU⟩ := (mem_nhds_subtype K ⟨t, htK⟩ U).mp hU
-  obtain ⟨W, hW, hWV⟩ := (mem_nhds_subtype s ⟨y, hy⟩ V).mp hV
-  have htime : K ∩ T ∈ 𝓝 t := inter_mem ht hT
-  have hcontrol (τ : ℝ) (hτ : τ ∈ K ∩ T) (w : E) (hw : w ∈ s ∩ W) (v : E) :
-      Real.sqrt ((g τ).inner (e.symm w)
-        (mfderivWithin 𝓘(ℝ, E) I e.symm s w v)
-        (mfderivWithin 𝓘(ℝ, E) I e.symm s w v)) ≤ L * ‖v‖ := by
-    have hp : (⟨τ, hτ.1⟩, ⟨w, hw.1⟩) ∈ U ×ˢ V :=
-      ⟨hTU hτ.2, hWV hw.2⟩
-    have hb := hUV hp v
-    simpa only [qnorm, pullbackSeminormWithin_apply] using hb
-  have hlocal : s ∩ W ∈ 𝓝[range I] y :=
-    inter_mem (extChartAt_target_mem_nhdsWithin O) (nhdsWithin_le_nhds hW)
-  obtain ⟨r, hr, hrcontrol⟩ := Metric.mem_nhdsWithin_iff.mp hlocal
-  have hLpos : 0 < L := zero_lt_one.trans_le hL
-  change Tendsto (fun p : ℝ × M => riemannianEDistOf (g p.1) O p.2)
-    (𝓝 (t, O)) (𝓝 (riemannianEDistOf (g t) O O))
-  rw [riemannianEDistOf_self]
-  apply ENNReal.tendsto_nhds_zero.2
-  intro eps heps
-  by_cases hepstop : eps = ⊤
-  · exact Eventually.of_forall fun _ => by simp [hepstop]
-  have hepsreal : 0 < eps.toReal := ENNReal.toReal_pos heps.ne' hepstop
-  let delta : ℝ := min (r / 2) (eps.toReal / (2 * L))
-  have hdelta : 0 < delta := lt_min (half_pos hr)
-    (div_pos hepsreal (mul_pos (by norm_num) hLpos))
-  have hdelta_r : delta < r := (min_le_left _ _).trans_lt (half_lt_self hr)
-  have hball : Metric.ball y delta ∩ range I ∈ 𝓝[range I] y :=
-    inter_mem (nhdsWithin_le_nhds (Metric.ball_mem_nhds y hdelta)) self_mem_nhdsWithin
-  have hspace : e ⁻¹' (Metric.ball y delta ∩ range I) ∈ 𝓝 O :=
-    extChartAt_preimage_mem_nhds_of_mem_nhdsWithin (I := I)
-      (x := O) (mem_extChartAt_source (I := I) O) hball
-  filter_upwards [prod_mem_nhds htime
-    (inter_mem hspace (extChartAt_source_mem_nhds (I := I) O))] with p hp
-  let z : E := e p.2
-  have hz : z ∈ Metric.ball y delta ∩ range I := hp.2.1
-  let A : Set E := Metric.ball y r ∩ range I
-  have hzA : z ∈ A := ⟨Metric.mem_ball.mpr ((Metric.mem_ball.mp hz.1).trans hdelta_r), hz.2⟩
-  have hyA : y ∈ A := ⟨Metric.mem_ball_self hr, extChartAt_target_subset_range O hy⟩
-  have hseg : segment ℝ y z ⊆ A := ((convex_ball y r).inter I.convex_range).segment_subset hyA hzA
-  let : RiemannianBundle (TangentSpace I : M → Type _) := ⟨(g p.1).toRiemannianMetric⟩
-  have hspeed : ∀ w ∈ A, ∀ v : E,
-      ‖mfderivWithin 𝓘(ℝ, E) I e.symm s w v‖ₑ ≤ ENNReal.ofReal (L * ‖v‖) := by
-    intro w hw v
-    rw [← ofReal_norm, norm_eq_sqrt_real_inner]
-    exact ENNReal.ofReal_le_ofReal (hcontrol p.1 hp.1 w (hrcontrol hw) v)
-  have hdist := riemannianEDist_le_of_mfderivWithin_le
-    hψ (fun _ hw => (hrcontrol hw).1) hspeed hseg
-  have hcenter : e.symm y = O := e.left_inv (mem_extChartAt_source O)
-  have hend : e.symm z = p.2 := e.left_inv hp.2.2
-  change Manifold.riemannianEDist I O p.2 ≤ eps
-  rw [← hcenter, ← hend]
-  apply hdist.trans
-  have hzdist : dist y z < delta := by simpa only [Metric.mem_ball, dist_comm] using hz.1
-  have hmul : L * dist y z < eps.toReal := by
-    calc
-      L * dist y z < L * delta := mul_lt_mul_of_pos_left hzdist hLpos
-      _ ≤ L * (eps.toReal / (2 * L)) :=
-        mul_le_mul_of_nonneg_left (min_le_right _ _) hLpos.le
-      _ = eps.toReal / 2 := by field_simp
-      _ < eps.toReal := by linarith
-  exact ((ENNReal.ofReal_lt_iff_lt_toReal (mul_nonneg hLpos.le dist_nonneg) hepstop).2 hmul).le
+  exact DifferentialGeometry.continuousAt_riemannianEDistOf_center_of_continuous_metric
+    g ht hquad O
 
 end DifferentialGeometry
 

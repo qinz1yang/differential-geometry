@@ -1,4 +1,5 @@
 import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.StandardSolution.MetricCompatibleTimeDerivative
+import DifferentialGeometry.Analysis.Calculus.Multilinear
 
 set_option autoImplicit false
 noncomputable section
@@ -55,9 +56,24 @@ theorem hasDerivWithinAt_tensor0S_domDomCongr {s s' : ℕ} {x : M}
     (hT : ∀ v : Fin s → TangentSpace I x,
       HasDerivWithinAt (fun r => T r v) (Tdot v) J t) :
     HasDerivWithinAt (fun r => (T r).domDomCongr e) (Tdot.domDomCongr e) J t := by
-  apply hasDerivWithinAt_tensor0S_of_eval
-  intro v
-  simpa only [Tensor0SSpace.domDomCongr_apply] using hT (fun i => v (e i))
+  let c := tensor0SSpaceFiberContinuousLinearEquiv (I := I) s' x
+  have hc : HasDerivWithinAt (fun r => c ((T r).domDomCongr e))
+      (c (Tdot.domDomCongr e)) J t :=
+    ContinuousMultilinearMap.hasDerivWithinAt_of_basis_eval
+      (Module.finBasis ℝ (TangentSpace I x))
+      (fun m => by
+        convert hT (fun i => Module.finBasis ℝ (TangentSpace I x) (m (e i))) using 1
+        · funext r
+          simp only [c, tensor0SSpaceFiberContinuousLinearEquiv_apply_apply,
+            Tensor0SSpace.domDomCongr_apply]
+        · simp only [c, tensor0SSpaceFiberContinuousLinearEquiv_apply_apply,
+            Tensor0SSpace.domDomCongr_apply])
+  have hh := c.symm.toContinuousLinearMap.hasFDerivAt.comp_hasDerivWithinAt t hc
+  convert hh using 1
+  · rfl
+  · funext r
+    rfl
+  · rfl
 
 theorem ricciTimeCorrection_domDomCongr {s s' : ℕ} {x : M}
     (g : SmoothRiemannianMetric I M) (T : Tensor0SSpace s I x) (e : Fin s ≃ Fin s') :

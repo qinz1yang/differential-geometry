@@ -1,4 +1,5 @@
 import DifferentialGeometry.Geometry.Collapse.BoundaryRegisterValidity
+import DifferentialGeometry.Analysis.Integration.Measure.Riemannian.VolumePushforward
 
 set_option autoImplicit false
 
@@ -217,47 +218,10 @@ theorem map_riemannianVolumeMeasure_pullbackMetricCross
     (ψ : W₀.Carrier ≃ₘ⟮W₀.model, W.model⟯ W.Carrier) :
     Measure.map ψ (riemannianVolumeMeasure W₀.model W₀.Carrier
       (Diffeomorph.pullbackMetricCross g ψ)) = riemannianVolumeMeasure W.model W.Carrier g := by
-  let μ₀ : Measure W₀.Carrier := riemannianVolumeMeasure W₀.model W₀.Carrier
-    (Diffeomorph.pullbackMetricCross g ψ)
-  let μ : Measure W.Carrier := riemannianVolumeMeasure W.model W.Carrier g
-  change Measure.map ψ μ₀ = μ
-  obtain ⟨S, hSc, hS⟩ : ∃ S : Set W.Carrier, S.Countable ∧
-      ⋃ x ∈ S, (chartAt W.kind.Space x).source = univ :=
-    countable_cover_nhds_of_sigmaCompact (fun x => chart_source_mem_nhds W.kind.Space x)
-  have : Countable S := hSc.to_subtype
-  refine Measure.ext_of_iUnion_eq_univ (s := fun o : Option S =>
-    o.elim (W.model.boundary W.Carrier)
-      (fun α => (chartAt W.kind.Space α.1).source ∩ W.model.interior W.Carrier)) ?_ ?_
-  · refine eq_univ_of_forall fun x => ?_
-    rcases W.model.isInteriorPoint_or_isBoundaryPoint x with hx | hx
-    · have hxS : x ∈ ⋃ α ∈ S, (chartAt W.kind.Space α).source := hS ▸ mem_univ x
-      obtain ⟨α, hα, hxα⟩ : ∃ α ∈ S, x ∈ (chartAt W.kind.Space α).source := by
-        simpa only [mem_iUnion, exists_prop] using hxS
-      exact mem_iUnion.mpr ⟨some ⟨α, hα⟩, hxα, hx⟩
-    · exact mem_iUnion.mpr ⟨none, hx⟩
-  · rintro (_ | α)
-    · have hb : MeasurableSet (W.model.boundary W.Carrier) :=
-        (W.model.isClosed_boundary (by simp : (∞ : WithTop ℕ∞) ≠ 0)).measurableSet
-      change (Measure.map ψ μ₀).restrict (W.model.boundary W.Carrier) =
-        μ.restrict (W.model.boundary W.Carrier)
-      have htarget : μ (W.model.boundary W.Carrier) = 0 :=
-        CompactCarrier.riemannianVolumeMeasure_boundary_eq_zero W g
-      have hsource : Measure.map ψ μ₀ (W.model.boundary W.Carrier) = 0 := by
-        rw [Measure.map_apply ψ.continuous.measurable hb, ψ.preimage_boundary (by simp)]
-        exact CompactCarrier.riemannianVolumeMeasure_boundary_eq_zero W₀ _
-      exact (Measure.restrict_eq_zero.mpr hsource).trans
-        (Measure.restrict_eq_zero.mpr htarget).symm
-    · apply Measure.ext
-      intro B hB
-      have hs : MeasurableSet ((chartAt W.kind.Space α.1).source ∩ W.model.interior W.Carrier) :=
-        ((chartAt W.kind.Space α.1).open_source.inter
-          (W.model.isOpen_interior (by simp : (∞ : WithTop ℕ∞) ≠ 0))).measurableSet
-      change (Measure.map ψ μ₀).restrict ((chartAt W.kind.Space α.1).source ∩
-          W.model.interior W.Carrier) B =
-        μ.restrict ((chartAt W.kind.Space α.1).source ∩ W.model.interior W.Carrier) B
-      rw [Measure.restrict_apply hB, Measure.restrict_apply hB,
-        Measure.map_apply ψ.continuous.measurable (hB.inter hs)]
-      exact riemannianVolumeMeasure_preimage_patch g ψ α.1 (hB.inter hs) inter_subset_right
+  exact DifferentialGeometry.Integral.Measure.map_riemannianVolumeMeasure_pullbackMetricCross g ψ
+    (CompactCarrier.riemannianVolumeMeasure_boundary_eq_zero W g)
+    (CompactCarrier.riemannianVolumeMeasure_boundary_eq_zero W₀
+      (Diffeomorph.pullbackMetricCross g ψ))
 
 end CarrierVolume
 

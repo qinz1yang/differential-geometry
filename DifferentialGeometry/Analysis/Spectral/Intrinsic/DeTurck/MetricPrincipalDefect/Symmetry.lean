@@ -1,6 +1,7 @@
 import DifferentialGeometry.Analysis.Spectral.Intrinsic.DeTurck.MetricPrincipalDefect.Defs
 import DifferentialGeometry.Analysis.Spectral.Tensor.CovGrad.Curvature.GradientSlot
 import DifferentialGeometry.Analysis.Spectral.Tensor.CovGrad.RicciDeTurck.LieCoefficientApplication
+import DifferentialGeometry.Geometry.Curvature.HessianContraction
 
 open DifferentialGeometry.Analysis.Spectral
 open DifferentialGeometry.Geometry.Curvature
@@ -200,68 +201,22 @@ theorem metricPrincipalDefect_curvature_contraction
       operatorFieldApply (I := I) (M := M) g₀ 2 2 (metricPrincipalDefectCurvCoeff (I := I) g₀ g)
         (iteratedCovGrad (I := I) g₀ 0 2 0 S) := by
   classical
-  set Φd : SmoothCcTensor g₀ 4 2 :=
+  let Φd : SmoothCcTensor g₀ 4 2 :=
     deTurckMetricPrincipalDefectTotal (I := I) (M := M) g₀ g
       - DifferentialGeometry.Analysis.Parabolic.TensorSpectral.cometricDoubleTraceCoefficient
-          (I := I) (M := M) g₀ g with hΦd_def
-  set W : SmoothCcTensor g₀ 0 4 := iteratedCovGrad (I := I) g₀ 0 2 2 S with hW_def
-  set Wsw : SmoothCcTensor g₀ 0 4 :=
-    DifferentialGeometry.Analysis.Parabolic.TensorSpectral.domDomCongrSection (I := I) g₀
-      (Equiv.swap (0 : Fin 4) 1) W with hWsw_def
-  have hsplit : W = (1 / 2 : ℝ) • (W + Wsw) + (1 / 2 : ℝ) • (W - Wsw) := by
-    have h : (1 / 2 : ℝ) • (W + Wsw) + (1 / 2 : ℝ) • (W - Wsw) =
-        ((1 / 2 : ℝ) + (1 / 2 : ℝ)) • W +
-          ((1 / 2 : ℝ) - (1 / 2 : ℝ)) • Wsw := by
-      rw [smul_add, smul_sub, add_smul, sub_smul]
-      abel
-    rw [h]
-    norm_num
-  have hsym : ∀ (x : M) (u₀ u₁ u₂ u₃ : E),
-      unitModel (I := I) (M := M) g₀ 4 (W + Wsw) x ![u₀, u₁, u₂, u₃] =
-        unitModel (I := I) (M := M) g₀ 4 (W + Wsw) x ![u₁, u₀, u₂, u₃] := by
-    intro x u₀ u₁ u₂ u₃
-    have hv : ∀ a b : E,
-        (fun i => (![a, b, u₂, u₃] : Fin 4 → E)
-          ((Equiv.swap (0 : Fin 4) 1) i)) = ![b, a, u₂, u₃] := by
-      intro a b
-      funext i
-      fin_cases i <;> rfl
-    rw [DifferentialGeometry.Analysis.Parabolic.TensorSpectral.unitModel_add (I := I) g₀ 4 W Wsw x,
-      add_apply, add_apply,
-      hWsw_def,
-      DifferentialGeometry.Analysis.Parabolic.TensorSpectral.domDomCongrSection_unitModel
-        (I := I) g₀ (Equiv.swap (0 : Fin 4) 1) W x,
-      ContinuousMultilinearMap.domDomCongr_apply, ContinuousMultilinearMap.domDomCongr_apply,
-      hv u₀ u₁, hv u₁ u₀]
-    exact add_comm _ _
-  have hkill : operatorFieldApply (I := I) (M := M) g₀ 4 2 Φd
-      ((1 / 2 : ℝ) • (W + Wsw)) = 0 := by
-    rw [operatorFieldApplication_smul_right, hΦd_def, metricPrincipalDefect_symm_zero (I := I) (M := M) g₀ g
-      (W + Wsw) hsym, smul_zero]
-  calc
-    operatorFieldApply (I := I) (M := M) g₀ 4 2 Φd W =
-        operatorFieldApply (I := I) (M := M) g₀ 4 2 Φd
-          ((1 / 2 : ℝ) • (W + Wsw) + (1 / 2 : ℝ) • (W - Wsw)) := by rw [← hsplit]
-    _ = operatorFieldApply (I := I) (M := M) g₀ 4 2 Φd ((1 / 2 : ℝ) • (W + Wsw))
-        + operatorFieldApply (I := I) (M := M) g₀ 4 2 Φd ((1 / 2 : ℝ) • (W - Wsw)) :=
-      operatorFieldApplication_add_right (I := I) (M := M) g₀ 4 2 Φd _ _
-    _ = operatorFieldApply (I := I) (M := M) g₀ 4 2 Φd ((1 / 2 : ℝ) • (W - Wsw)) := by
-      rw [hkill, zero_add]
-    _ = (1 / 2 : ℝ) • operatorFieldApply (I := I) (M := M) g₀ 4 2 Φd (W - Wsw) :=
-      operatorFieldApplication_smul_right (I := I) (M := M) g₀ 4 2 (1 / 2 : ℝ) Φd _
-    _ = (1 / 2 : ℝ) • operatorFieldApply (I := I) (M := M) g₀ 4 2 Φd
-        (ccOperatorFieldComp (I := I) (M := M) g₀ 0 2 4 (gradSwapCurvCoeff (I := I) g₀) S) := by
-      rw [hW_def, hWsw_def, hW_def, gradSwapCurv_spec (I := I) (M := M) g₀ S]
-    _ = (1 / 2 : ℝ) • operatorFieldApply (I := I) (M := M) g₀ 2 2
-        (ccOperatorFieldComp (I := I) (M := M) g₀ 2 4 2 Φd
-          (gradSwapCurvCoeff (I := I) g₀)) S := by
-      rw [operatorFieldComposition_zero_eq_operatorFieldApply, operatorFieldApply_assoc]
-    _ = operatorFieldApply (I := I) (M := M) g₀ 2 2
-        ((1 / 2 : ℝ) • ccOperatorFieldComp (I := I) (M := M) g₀ 2 4 2 Φd
-          (gradSwapCurvCoeff (I := I) g₀)) S := by
-      rw [operatorFieldApplication_smul_left]
-    _ = operatorFieldApply (I := I) (M := M) g₀ 2 2 (metricPrincipalDefectCurvCoeff (I := I) g₀ g)
-        (iteratedCovGrad (I := I) g₀ 0 2 0 S) := by
-      rw [iteratedCovGrad_zero, metricPrincipalDefectCurvCoeff, hΦd_def]
+          (I := I) (M := M) g₀ g
+  have hA : ∀ W : SmoothCcTensor g₀ 0 4,
+      (∀ (x : M) (u₀ u₁ u₂ u₃ : E),
+        unitModel (I := I) (M := M) g₀ 4 W x ![u₀, u₁, u₂, u₃] =
+          unitModel (I := I) (M := M) g₀ 4 W x ![u₁, u₀, u₂, u₃]) →
+      operatorFieldApply (I := I) (M := M) g₀ 4 2 Φd W = 0 := by
+    intro W hW
+    exact metricPrincipalDefect_symm_zero (I := I) (M := M) g₀ g W hW
+  have h :=
+    operatorFieldApply_iteratedCovGrad_two_eq_curvatureContractionCoefficient_of_annihilates_slot01Symm
+      (I := I) (M := M) g₀ Φd hA S
+  simpa [iteratedCovGrad_zero, metricPrincipalDefectCurvCoeff, gradSwapCurvCoeff,
+    curvatureContractionCoefficient] using h
+
 
 end DifferentialGeometry.Analysis.Spectral

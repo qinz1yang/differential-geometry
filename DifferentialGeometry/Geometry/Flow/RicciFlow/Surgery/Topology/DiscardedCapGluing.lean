@@ -1,10 +1,12 @@
 import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.DiscardedCapMaps
+import DifferentialGeometry.Topology.Attachment.ClosedCoverGluing
 
 set_option autoImplicit false
 
 noncomputable section
 
 open Set Function
+open DifferentialGeometry.Topology
 
 namespace DifferentialGeometry.RicciFlow.Surgery.Topology.CutCapTopology
 
@@ -124,11 +126,154 @@ theorem exists_unique_continuousMap_discarded_of_boundary_eq
     ∃! f : C(D, Y),
       (∀ x, f (E.discardedCoreInclusion x) = fCore x) ∧
       ∀ b x, f (E.discardedCap b.1 b.2 x) = fCap b x := by
-  refine ⟨E.discardedDesc fCore fCap hboundary, ⟨?_, ?_⟩, ?_⟩
-  · exact E.discardedDesc_core fCore fCap hboundary
-  · exact E.discardedDesc_cap fCore fCap hboundary
-  · intro f hf
-    exact E.discardedDesc_unique fCore fCap hboundary f hf.1 hf.2
+  let eCore := E.discardedCoreInclusion_isEmbedding.toHomeomorph
+  let eCap : (b : {b : E.tubes.Boundary // E.capDiscarded b}) →
+      ThreeBall ≃ₜ Set.range (E.discardedCap b.1 b.2) :=
+    fun b => (E.discardedCap_isEmbedding b.1 b.2).toHomeomorph
+  let ι := Unit ⊕ {b : E.tubes.Boundary // E.capDiscarded b}
+  let s : ι → Set D := fun i =>
+    match i with
+    | Sum.inl _ => Set.range E.discardedCoreInclusion
+    | Sum.inr b => Set.range (E.discardedCap b.1 b.2)
+  let f : ∀ i, C(s i, Y) := by
+    intro i
+    rcases i with _ | b
+    · change C(Set.range E.discardedCoreInclusion, Y)
+      exact fCore.comp eCore.symm
+    · change C(Set.range (E.discardedCap b.1 b.2), Y)
+      exact (fCap b).comp (eCap b).symm
+  have hclosed : ∀ i, IsClosed (s i) := by
+    intro i
+    rcases i with _ | b
+    · exact (isCompact_range E.discardedCoreInclusion.continuous).isClosed
+    · exact (isCompact_range (E.discardedCap b.1 b.2).continuous).isClosed
+  have hcover : ⋃ i, s i = univ := by
+    rw [Set.iUnion_sum]
+    simp only [s, ι]
+    change (⋃ _ : Unit, Set.range E.discardedCoreInclusion) ∪
+      (⋃ b : {b : E.tubes.Boundary // E.capDiscarded b},
+        Set.range (E.discardedCap b.1 b.2)) = univ
+    rw [Set.iUnion_const]
+    exact E.discardedCoreInclusion_union_discardedCaps
+  have hcompat : ∀ (i j : ι) (x : D) (hi : x ∈ s i) (hj : x ∈ s j),
+      f i ⟨x, hi⟩ = f j ⟨x, hj⟩ := by
+    intro i j x hi hj
+    rcases i with _ | b <;> rcases j with _ | c
+    · change x ∈ Set.range E.discardedCoreInclusion at hi
+      change x ∈ Set.range E.discardedCoreInclusion at hj
+      have hcore : E.discardedCoreInclusion (eCore.symm ⟨x, hi⟩) = x :=
+        congrArg Subtype.val (eCore.apply_symm_apply ⟨x, hi⟩)
+      have hcore' : E.discardedCoreInclusion (eCore.symm ⟨x, hj⟩) = x :=
+        congrArg Subtype.val (eCore.apply_symm_apply ⟨x, hj⟩)
+      have hxy : E.discardedCoreInclusion (eCore.symm ⟨x, hi⟩) =
+          E.discardedCoreInclusion (eCore.symm ⟨x, hj⟩) := hcore.trans hcore'.symm
+      have h := E.discardedPieceFunction_factorsThrough fCore fCap hboundary
+        (a := Sum.inl (eCore.symm ⟨x, hi⟩))
+        (b := Sum.inl (eCore.symm ⟨x, hj⟩)) hxy
+      change fCore (eCore.symm ⟨x, hi⟩) = fCore (eCore.symm ⟨x, hj⟩) at h
+      change fCore (eCore.symm ⟨x, hi⟩) = fCore (eCore.symm ⟨x, hj⟩)
+      exact h
+    · change x ∈ Set.range E.discardedCoreInclusion at hi
+      change x ∈ Set.range (E.discardedCap c.1 c.2) at hj
+      have hcore : E.discardedCoreInclusion (eCore.symm ⟨x, hi⟩) = x :=
+        congrArg Subtype.val (eCore.apply_symm_apply ⟨x, hi⟩)
+      have hcap : E.discardedCap c.1 c.2 ((eCap c).symm ⟨x, hj⟩) = x :=
+        congrArg Subtype.val ((eCap c).apply_symm_apply ⟨x, hj⟩)
+      have hxy : E.discardedCoreInclusion (eCore.symm ⟨x, hi⟩) =
+          E.discardedCap c.1 c.2 ((eCap c).symm ⟨x, hj⟩) := hcore.trans hcap.symm
+      have h := E.discardedPieceFunction_factorsThrough fCore fCap hboundary
+        (a := Sum.inl (eCore.symm ⟨x, hi⟩))
+        (b := Sum.inr ⟨c, (eCap c).symm ⟨x, hj⟩⟩) hxy
+      change fCore (eCore.symm ⟨x, hi⟩) = fCap c ((eCap c).symm ⟨x, hj⟩) at h
+      change fCore (eCore.symm ⟨x, hi⟩) = fCap c ((eCap c).symm ⟨x, hj⟩)
+      exact h
+    · change x ∈ Set.range (E.discardedCap b.1 b.2) at hi
+      change x ∈ Set.range E.discardedCoreInclusion at hj
+      have hcore : E.discardedCoreInclusion (eCore.symm ⟨x, hj⟩) = x :=
+        congrArg Subtype.val (eCore.apply_symm_apply ⟨x, hj⟩)
+      have hcap : E.discardedCap b.1 b.2 ((eCap b).symm ⟨x, hi⟩) = x :=
+        congrArg Subtype.val ((eCap b).apply_symm_apply ⟨x, hi⟩)
+      have hxy : E.discardedCoreInclusion (eCore.symm ⟨x, hj⟩) =
+          E.discardedCap b.1 b.2 ((eCap b).symm ⟨x, hi⟩) := hcore.trans hcap.symm
+      have h := E.discardedPieceFunction_factorsThrough fCore fCap hboundary
+        (a := Sum.inl (eCore.symm ⟨x, hj⟩))
+        (b := Sum.inr ⟨b, (eCap b).symm ⟨x, hi⟩⟩) hxy
+      change fCore (eCore.symm ⟨x, hj⟩) = fCap b ((eCap b).symm ⟨x, hi⟩) at h
+      change fCap b ((eCap b).symm ⟨x, hi⟩) = fCore (eCore.symm ⟨x, hj⟩)
+      exact h.symm
+    · change x ∈ Set.range (E.discardedCap b.1 b.2) at hi
+      change x ∈ Set.range (E.discardedCap c.1 c.2) at hj
+      by_cases hbc : b = c
+      · subst c
+        have h1 : E.discardedCap b.1 b.2 ((eCap b).symm ⟨x, hi⟩) = x :=
+          congrArg Subtype.val ((eCap b).apply_symm_apply ⟨x, hi⟩)
+        have h2 : E.discardedCap b.1 b.2 ((eCap b).symm ⟨x, hj⟩) = x :=
+          congrArg Subtype.val ((eCap b).apply_symm_apply ⟨x, hj⟩)
+        have hxy : E.discardedCap b.1 b.2 ((eCap b).symm ⟨x, hi⟩) =
+            E.discardedCap b.1 b.2 ((eCap b).symm ⟨x, hj⟩) := h1.trans h2.symm
+        have h := E.discardedPieceFunction_factorsThrough fCore fCap hboundary
+          (a := Sum.inr ⟨b, (eCap b).symm ⟨x, hi⟩⟩)
+          (b := Sum.inr ⟨b, (eCap b).symm ⟨x, hj⟩⟩) hxy
+        change fCap b ((eCap b).symm ⟨x, hi⟩) = fCap b ((eCap b).symm ⟨x, hj⟩) at h
+        change fCap b ((eCap b).symm ⟨x, hi⟩) = fCap b ((eCap b).symm ⟨x, hj⟩)
+        exact h
+      · exfalso
+        exact Set.disjoint_left.mp (E.pairwise_disjoint_discardedCaps hbc) hi hj
+  obtain ⟨F, hF, huniq⟩ :=
+    exists_unique_continuousMap_of_finite_closed_cover hclosed hcover f hcompat
+  refine ⟨F, ⟨?_, ?_⟩, ?_⟩
+  · intro x
+    have h := hF (Sum.inl Unit.unit)
+      ⟨E.discardedCoreInclusion x, mem_range_self x⟩
+    have hf : f (Sum.inl Unit.unit)
+        ⟨E.discardedCoreInclusion x, mem_range_self x⟩ = fCore x := by
+      change fCore (eCore.symm ⟨E.discardedCoreInclusion x, mem_range_self x⟩) = fCore x
+      rw [show eCore.symm ⟨E.discardedCoreInclusion x, mem_range_self x⟩ = x from by
+        simp [eCore]]
+    exact h.trans hf
+  · intro b x
+    have h := hF (Sum.inr b)
+      ⟨E.discardedCap b.1 b.2 x, mem_range_self x⟩
+    have hf : f (Sum.inr b)
+        ⟨E.discardedCap b.1 b.2 x, mem_range_self x⟩ = fCap b x := by
+      change fCap b ((eCap b).symm ⟨E.discardedCap b.1 b.2 x, mem_range_self x⟩) = fCap b x
+      rw [show (eCap b).symm ⟨E.discardedCap b.1 b.2 x, mem_range_self x⟩ = x from by
+        simp [eCap]]
+    exact h.trans hf
+  · intro g hg
+    apply huniq g
+    intro i x
+    rcases i with _ | b
+    · let y : {x : E.tubes.core // x ∉ E.retainedCore} := eCore.symm x
+      have hxval : E.discardedCoreInclusion y = (x : D) :=
+        congrArg Subtype.val (eCore.apply_symm_apply x)
+      have hx : x = ⟨E.discardedCoreInclusion y, by simp [s]⟩ :=
+        Subtype.ext hxval.symm
+      have hf : f (Sum.inl Unit.unit)
+          ⟨E.discardedCoreInclusion y, mem_range_self y⟩ = fCore y := by
+        change fCore (eCore.symm ⟨E.discardedCoreInclusion y, mem_range_self y⟩) = fCore y
+        rw [show eCore.symm ⟨E.discardedCoreInclusion y, mem_range_self y⟩ = y from by
+          simp [eCore]]
+      rw [hx, hg.1 y, hf]
+    · let y : ThreeBall := (eCap b).symm x
+      have hxval : E.discardedCap b.1 b.2 y = (x : D) :=
+        congrArg Subtype.val ((eCap b).apply_symm_apply x)
+      have hx : x = ⟨E.discardedCap b.1 b.2 y, by simp [s]⟩ :=
+        Subtype.ext hxval.symm
+      have hf : f (Sum.inr b) ⟨E.discardedCap b.1 b.2 y, mem_range_self y⟩ = fCap b y := by
+        change fCap b ((eCap b).symm ⟨E.discardedCap b.1 b.2 y, mem_range_self y⟩) = fCap b y
+        rw [show (eCap b).symm ⟨E.discardedCap b.1 b.2 y, mem_range_self y⟩ = y from by
+          simp [eCap]]
+      rw [hx, hg.2 b y, hf]
+
+private theorem discardedDesc_eq_existsUnique
+    [CompactSpace {x : E.tubes.core // x ∉ E.retainedCore}] [T2Space D] :
+    E.discardedDesc fCore fCap hboundary =
+      (E.exists_unique_continuousMap_discarded_of_boundary_eq fCore fCap hboundary).choose := by
+  exact ((ExistsUnique.choose_eq_iff
+    (E.exists_unique_continuousMap_discarded_of_boundary_eq fCore fCap hboundary)).mpr
+    ⟨E.discardedDesc_core fCore fCap hboundary,
+      E.discardedDesc_cap fCore fCap hboundary⟩).symm
 
 theorem exists_unique_continuousMap_discarded_of_compact_core
     [CompactSpace E.tubes.core] [T2Space D] :

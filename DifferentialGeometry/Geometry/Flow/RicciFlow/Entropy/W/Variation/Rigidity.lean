@@ -1,4 +1,5 @@
 import DifferentialGeometry.Geometry.Flow.RicciFlow.Entropy.W.Variation.Monotonicity
+import DifferentialGeometry.Analysis.Integration.Measure.PositiveWeight
 
 set_option autoImplicit false
 
@@ -30,26 +31,6 @@ variable [T2Space M]
 private local instance : CompleteSpace E := FiniteDimensional.complete Real E
 private local instance : MeasurableSpace M := borel M
 private local instance : BorelSpace M := ⟨rfl⟩
-
-omit [T2Space M] in
-private theorem eq_zero_of_integral_mul_pos_weight_eq_zero
-    (μ : Measure M) [μ.IsOpenPosMeasure]
-    (ρ Sq : M -> Real)
-    (hρc : Continuous ρ) (hρpos : ∀ x : M, 0 < ρ x)
-    (hSqc : Continuous Sq) (hSq0 : ∀ x : M, 0 ≤ Sq x)
-    (hint : Integrable (fun x : M => ρ x * Sq x) μ)
-    (hzero : (∫ x, ρ x * Sq x ∂μ) = 0) :
-    ∀ x : M, Sq x = 0 := by
-  have hprod : Continuous (fun x : M => ρ x * Sq x) := hρc.mul hSqc
-  have hae : (fun x : M => ρ x * Sq x) =ᵐ[μ] 0 :=
-    (integral_eq_zero_iff_of_nonneg
-      (fun x : M => mul_nonneg (hρpos x).le (hSq0 x)) hint).mp hzero
-  intro x
-  have hall : ρ x * Sq x = 0 :=
-    congrFun (Measure.eq_of_ae_eq hae hprod continuous_const) x
-  rcases mul_eq_zero.mp hall with h | h
-  · exact absurd h (hρpos x).ne'
-  · exact h
 
 theorem wEntropyFirstVariation_eq_neg_two_mul_tau_integral_square
     [I.Boundaryless] [CompactSpace M]
@@ -221,7 +202,9 @@ theorem wEntropyFirstVariation_eq_zero_iff_soliton_equation
       exact (mul_eq_zero.mp hzero).resolve_left hne
     let : μ.IsOpenPosMeasure :=
       riemannianVolumeMeasure_isOpenPosMeasure (I := I) (M := M) g
-    have hall := eq_zero_of_integral_mul_pos_weight_eq_zero μ ρ Sq hρc hρpos hSqc hSq0 hint hI
+    have hall :=
+      DifferentialGeometry.Analysis.Integration.Measure.eq_zero_of_integral_mul_pos_weight_eq_zero
+        (μ := μ) (ρ := ρ) (Sq := Sq) hρc hρpos hSqc hSq0 hint hI
     intro x
     have hallx : Sq x = 0 := hall x
     change normSq0S (I := I) g x 2 (A x) = 0 at hallx

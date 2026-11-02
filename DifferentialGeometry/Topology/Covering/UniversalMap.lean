@@ -63,7 +63,7 @@ theorem map_basePoint (u : C(X, Y)) (x₀ : X) :
   apply heq_of_eq
   rfl
 
-theorem map_smul (u : C(X, Y)) (x₀ : X)
+protected theorem map_smul (u : C(X, Y)) (x₀ : X)
     (g : FundamentalGroup X x₀) (p : @UniversalCover X _ ⟨x₀⟩) :
     letI : MulAction (FundamentalGroup X x₀) (@UniversalCover X _ ⟨x₀⟩) :=
       @deckMulAction X _ ⟨x₀⟩

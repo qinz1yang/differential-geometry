@@ -42,13 +42,13 @@ theorem continuous_map : Continuous P.map :=
 theorem mdifferentiable_map : MDifferentiable (𝓡∂ 3) W.model P.map :=
   P.smooth.mdifferentiable (by simp)
 
-theorem isCompact_range : IsCompact (range P.map) :=
+protected theorem isCompact_range : IsCompact (range P.map) :=
   _root_.isCompact_range P.continuous_map
 
 theorem isClosed_range : IsClosed (range P.map) :=
   P.isCompact_range.isClosed
 
-theorem isConnected_range : IsConnected (range P.map) :=
+protected theorem isConnected_range : IsConnected (range P.map) :=
   _root_.isConnected_range P.continuous_map
 
 theorem range_nonempty : (range P.map).Nonempty :=

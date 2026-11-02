@@ -388,7 +388,7 @@ theorem posPart_qCancellationField {y : Fin n → ℝ} (hy : morseNorm n y ^ 2 <
   · rw [c.posPart_qRestrictedTransverseField_of_mem hy hT]
     simp only [qDampingCoefficient]
     module
-  · rw [c.qRestrictedTransverseField_of_notMem hT, posPart_zero, smul_zero]
+  · rw [c.qRestrictedTransverseField_of_notMem hT, CancelModel.posPart_zero, smul_zero]
     simp only [qDampingCoefficient, k.qTransverseWeight_of_notMem hT]
     module
 

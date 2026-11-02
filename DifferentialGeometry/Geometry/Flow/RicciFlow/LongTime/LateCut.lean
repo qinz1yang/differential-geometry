@@ -143,6 +143,10 @@ theorem exists_late_cut_family {P : OrientedThreeStage.{u}} {g : P.Metric}
                     (met j C i) 0)))) :
     Nonempty (LateCutFamily F K slices) := by
   classical
+  have hK_keep := hK
+  have hAdm_keep := hadm
+  have hDec_keep := hdec
+  have hNonempty_keep := hnonempty
   set first : ℕ := ⌈B.start⌉₊ with hfirst_def
   have hfirst : ∀ j, first ≤ j → B.start ≤ (slices j).time := fun j hj =>
     ((Nat.le_ceil B.start).trans (by exact_mod_cast hj)).trans (htimes j).le

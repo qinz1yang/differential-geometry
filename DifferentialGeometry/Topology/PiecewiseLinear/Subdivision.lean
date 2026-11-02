@@ -19,7 +19,7 @@ namespace IsSubdivision
 
 variable {K K' K'' : Geometry.SimplicialComplex ℝ E}
 
-theorem refl (K : Geometry.SimplicialComplex ℝ E) : IsSubdivision K K :=
+protected theorem refl (K : Geometry.SimplicialComplex ℝ E) : IsSubdivision K K :=
   ⟨rfl, fun s hs => ⟨s, hs, subset_rfl⟩⟩
 
 theorem space_eq (h : IsSubdivision K' K) : K'.space = K.space := h.1
@@ -27,7 +27,7 @@ theorem space_eq (h : IsSubdivision K' K) : K'.space = K.space := h.1
 theorem exists_face_subset (h : IsSubdivision K' K) {s : Finset E} (hs : s ∈ K'.faces) :
     ∃ t ∈ K.faces, convexHull ℝ (s : Set E) ⊆ convexHull ℝ (t : Set E) := h.2 s hs
 
-theorem trans (h₁ : IsSubdivision K'' K') (h₂ : IsSubdivision K' K) : IsSubdivision K'' K := by
+protected theorem trans (h₁ : IsSubdivision K'' K') (h₂ : IsSubdivision K' K) : IsSubdivision K'' K := by
   refine ⟨h₁.1.trans h₂.1, fun s hs => ?_⟩
   obtain ⟨t, ht, hst⟩ := h₁.exists_face_subset hs
   obtain ⟨u, hu, htu⟩ := h₂.exists_face_subset ht

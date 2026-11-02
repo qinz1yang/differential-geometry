@@ -2,6 +2,7 @@ import DifferentialGeometry.Analysis.ODE.TimeDependentFlow.BoundaryExtension.See
 import DifferentialGeometry.Analysis.ODE.TimeDependentFlow.ManifoldOrbit.Uniqueness
 import DifferentialGeometry.Analysis.ODE.TimeDependentFlow.SmoothDependence.GlobalClosedManifold
 import DifferentialGeometry.Analysis.ODE.TimeDependentFlow.SmoothInSpace.VariationalODE.ForwardIntegralCurveUniqueness
+import DifferentialGeometry.Analysis.ODE.TimeDependentFlow.CutoffExtension
 
 open DifferentialGeometry.Geometry.Curvature
 
@@ -57,6 +58,7 @@ omit [IsManifold I ∞ M] [BoundarylessManifold I M] [I.Boundaryless] [T2Space M
 theorem timeWindowBump_section_contMDiff (a b δ : ℝ) :
     ContMDiff (𝓘(ℝ, ℝ).prod I) 𝓘(ℝ, ℝ) ∞ (fun q : ℝ × M => timeWindowBump a b δ q.1) :=
   (timeWindowBump_contDiff a b δ).contMDiff.comp contMDiff_fst
+
 omit [FiniteDimensional ℝ E] [CompleteSpace E] [CompactSpace M] [BoundarylessManifold I M]
     [I.Boundaryless] [T2Space M] [SigmaCompactSpace M] in
 theorem smul_tangentBundleSection_contMDiffWithinAt
@@ -96,35 +98,8 @@ theorem smul_tangentBundleSection_contMDiff
     ContMDiff (𝓘(ℝ, ℝ).prod I) (I.prod 𝓘(ℝ, E)) ∞
       (fun q : ℝ × M =>
         (TotalSpace.mk' E q.2 (η q.1 • X q.1 q.2) : TangentBundle I M)) := by
-  set U : Set (ℝ × M) := Set.Ioo (0 : ℝ) T ×ˢ (Set.univ : Set M) with hU
-  set V : Set (ℝ × M) := (tsupport (fun q : ℝ × M => η q.1))ᶜ with hV
-  have hUopen : IsOpen U := isOpen_Ioo.prod isOpen_univ
-  have hVopen : IsOpen V := (isClosed_tsupport _).isOpen_compl
-  have honU : ContMDiffOn (𝓘(ℝ, ℝ).prod I) (I.prod 𝓘(ℝ, E)) ∞
-      (fun q : ℝ × M =>
-        (TotalSpace.mk' E q.2 (η q.1 • X q.1 q.2) : TangentBundle I M)) U :=
-    fun q hq => smul_tangentBundleSection_contMDiffWithinAt X η (hηsm.contMDiffOn q hq) (hX q hq)
-  have honV : ContMDiffOn (𝓘(ℝ, ℝ).prod I) (I.prod 𝓘(ℝ, E)) ∞
-      (fun q : ℝ × M =>
-        (TotalSpace.mk' E q.2 (η q.1 • X q.1 q.2) : TangentBundle I M)) V := by
-    have hzero : ContMDiffOn (𝓘(ℝ, ℝ).prod I) (I.prod 𝓘(ℝ, E)) ∞
-        (fun q : ℝ × M =>
-          (TotalSpace.mk' E q.2 (0 : TangentSpace I q.2) : TangentBundle I M)) V :=
-      ((Bundle.contMDiff_zeroSection ℝ (TangentSpace I (M := M))).comp
-        contMDiff_snd).contMDiffOn
-    refine hzero.congr ?_
-    intro q hq
-    have hη0 : η q.1 = 0 := by
-      have hnotsupp : q ∉ Function.support (fun q : ℝ × M => η q.1) :=
-        fun hc => hq (subset_tsupport _ hc)
-      simpa [Function.mem_support] using hnotsupp
-    simp [hη0]
-  have hcover : U ∪ V = Set.univ := by
-    refine Set.eq_univ_of_forall (fun q => ?_)
-    by_cases h : q ∈ tsupport (fun q : ℝ × M => η q.1)
-    · exact Or.inl (htsupp h)
-    · exact Or.inr h
-  exact contMDiff_of_contMDiffOn_union_of_isOpen honU honV hcover hUopen hVopen
+  exact contMDiff_smul_tangentBundleSection_of_tsupport_subset X η T hηsm hX htsupp
+
 omit [FiniteDimensional ℝ E] [CompleteSpace E] [CompactSpace M] [BoundarylessManifold I M]
     [I.Boundaryless] [T2Space M] [SigmaCompactSpace M] in
 theorem interior_field_global_cutoff_extension_local
@@ -138,60 +113,12 @@ theorem interior_field_global_cutoff_extension_local
       ContMDiff (𝓘(ℝ, ℝ).prod I) (I.prod 𝓘(ℝ, E)) ∞
         (fun q : ℝ × M => (TotalSpace.mk' E q.2 (Xt q.1 q.2) : TangentBundle I M)) ∧
       AutonomizedFieldJointC1 (I := I) Xt := by
-  set δ : ℝ := min a (T - b) / 3 with hδ_def
-  have hTb : 0 < T - b := by linarith
-  have hmin_pos : 0 < min a (T - b) := lt_min hab hTb
-  have hle_a : min a (T - b) ≤ a := min_le_left _ _
-  have hle_Tb : min a (T - b) ≤ T - b := min_le_right _ _
-  have hδ_pos : 0 < δ := by rw [hδ_def]; positivity
-  have hlo : 0 < a - 2 * δ := by
-    rw [hδ_def]
-    have : 2 * (min a (T - b) / 3) ≤ 2 * (a / 3) :=
-      mul_le_mul_of_nonneg_left (by linarith) (by norm_num)
-    linarith
-  have hhi : b + 2 * δ < T := by
-    rw [hδ_def]
-    have : 2 * (min a (T - b) / 3) ≤ 2 * ((T - b) / 3) :=
-      mul_le_mul_of_nonneg_left (by linarith) (by norm_num)
-    linarith
-  refine ⟨fun s x => timeWindowBump a b δ s • X_DT s x, δ, hδ_pos, ?_, ?_, ?_⟩
-  · intro s hs x
-    simp only [timeWindowBump_eq_one a b δ s hδ_pos hs, one_smul]
-  · have hηsm : ContMDiff (𝓘(ℝ, ℝ).prod I) 𝓘(ℝ, ℝ) ∞
-        (fun q : ℝ × M => timeWindowBump a b δ q.1) := timeWindowBump_section_contMDiff a b δ
-    have htsupp : tsupport (fun q : ℝ × M => timeWindowBump a b δ q.1) ⊆
-        Set.Ioo (0 : ℝ) T ×ˢ (Set.univ : Set M) := by
-      have hclosed : IsClosed (Set.Icc (a - 2 * δ) (b + 2 * δ) ×ˢ (Set.univ : Set M)) :=
-        isClosed_Icc.prod isClosed_univ
-      have hsupp_sub : Function.support (fun q : ℝ × M => timeWindowBump a b δ q.1) ⊆
-          Set.Icc (a - 2 * δ) (b + 2 * δ) ×ˢ (Set.univ : Set M) := by
-        intro q hq
-        rw [Function.mem_support] at hq
-        exact ⟨timeWindowBump_mem_Icc_of_ne_zero a b δ q.1 hδ_pos hq, Set.mem_univ _⟩
-      refine (closure_minimal hsupp_sub hclosed).trans ?_
-      refine Set.prod_mono (fun x hx => ?_) (subset_refl _)
-      exact ⟨by linarith [hx.1], by linarith [hx.2]⟩
-    exact smul_tangentBundleSection_contMDiff X_DT (timeWindowBump a b δ) T hηsm hint htsupp
-  · have hsm : ContMDiff (𝓘(ℝ, ℝ).prod I) (I.prod 𝓘(ℝ, E)) ∞
-        (fun q : ℝ × M =>
-          (TotalSpace.mk' E q.2 (timeWindowBump a b δ q.1 • X_DT q.1 q.2) :
-            TangentBundle I M)) := by
-      have hηsm : ContMDiff (𝓘(ℝ, ℝ).prod I) 𝓘(ℝ, ℝ) ∞
-          (fun q : ℝ × M => timeWindowBump a b δ q.1) := timeWindowBump_section_contMDiff a b δ
-      have htsupp : tsupport (fun q : ℝ × M => timeWindowBump a b δ q.1) ⊆
-          Set.Ioo (0 : ℝ) T ×ˢ (Set.univ : Set M) := by
-        have hclosed : IsClosed (Set.Icc (a - 2 * δ) (b + 2 * δ) ×ˢ (Set.univ : Set M)) :=
-          isClosed_Icc.prod isClosed_univ
-        have hsupp_sub : Function.support (fun q : ℝ × M => timeWindowBump a b δ q.1) ⊆
-            Set.Icc (a - 2 * δ) (b + 2 * δ) ×ˢ (Set.univ : Set M) := by
-          intro q hq
-          rw [Function.mem_support] at hq
-          exact ⟨timeWindowBump_mem_Icc_of_ne_zero a b δ q.1 hδ_pos hq, Set.mem_univ _⟩
-        refine (closure_minimal hsupp_sub hclosed).trans ?_
-        refine Set.prod_mono (fun x hx => ?_) (subset_refl _)
-        exact ⟨by linarith [hx.1], by linarith [hx.2]⟩
-      exact smul_tangentBundleSection_contMDiff X_DT (timeWindowBump a b δ) T hηsm hint htsupp
-    exact autonomizedFieldJointC1_of_contMDiff (fun s x => timeWindowBump a b δ s • X_DT s x) hsm
+  obtain ⟨Xt, δ, hδ, heq, hcont, -⟩ :=
+    exists_global_contMDiff_extension_of_contMDiffOn_Ioo (T := T) (a := a) (b := b)
+      X_DT hint hab hbT
+  exact ⟨Xt, δ, hδ, fun s hs x => congrFun (heq s hs) x, hcont,
+    autonomizedFieldJointC1_of_contMDiff Xt hcont⟩
+
 omit [FiniteDimensional ℝ E] [CompleteSpace E] [IsManifold I ∞ M] [CompactSpace M]
     [BoundarylessManifold I M] [I.Boundaryless] [T2Space M] [SigmaCompactSpace M] in
 theorem contMDiff_timeSlice_of_jointlyContMDiffOn
@@ -306,8 +233,11 @@ theorem exists_local_flow_anchored_at_interior_time
           ((1 : ℝ →L[ℝ] ℝ).smulRight (X t (W p t)))) := by
   obtain ⟨lo, hlo0, hlot₀⟩ := exists_between ht₀.1
   obtain ⟨hi, ht₀hi, hhiT⟩ := exists_between ht₀.2
-  obtain ⟨Xt, δ, hδ, hXt_eq, hXt_cont, hXt_auto⟩ :=
-    interior_field_global_cutoff_extension_local X T hint hlo0 hhiT
+  obtain ⟨Xt, δ, hδ, hXt_eq, hXt_cont, -⟩ :=
+    exists_global_contMDiff_extension_of_contMDiffOn_Ioo (T := T) (a := lo) (b := hi)
+      X hint hlo0 hhiT
+  have hXt_auto : AutonomizedFieldJointC1 (I := I) Xt :=
+    autonomizedFieldJointC1_of_contMDiff Xt hXt_cont
   obtain ⟨Tg, hTg, Φ, hΦ_initial, hΦ_smooth, hΦ_bare⟩ :=
     global_flow_jointContMDiffOn_on_closed_manifold Xt hXt_cont t₀
   set T' : ℝ := min (min Tg (t₀ - (lo - δ))) (min ((hi + δ) - t₀) (min t₀ (T - t₀))) with hT'_def
@@ -337,7 +267,7 @@ theorem exists_local_flow_anchored_at_interior_time
       linarith
   have hXtX : ∀ t ∈ Set.Ioo (t₀ - T') (t₀ + T'), ∀ p, Xt t p = X t p := by
     intro t ht p
-    exact hXt_eq t (hwin_aδ ht) p
+    exact congrFun (hXt_eq t (hwin_aδ ht)) p
   refine ⟨T', Φ, hT'_pos, hwin_0T, hΦ_initial, ?_, ?_⟩
   · exact (hΦ_smooth).mono (Set.prod_mono hwin_Tg (subset_refl _))
   · intro p t ht
@@ -368,8 +298,11 @@ theorem integralCurves_eqOn_Icc_of_agree_at_left
   have hlo0 : 0 < lo := by rw [hlo]; linarith
   have hlohi : lo < hi := by rw [hlo, hhi]; linarith
   have hhiT : hi < T := by rw [hhi]; linarith
-  obtain ⟨Xt, δ, hδ, hXt_eq, hXt_cont, hXt_auto⟩ :=
-    interior_field_global_cutoff_extension_local X T hint hlo0 hhiT
+  obtain ⟨Xt, δ, hδ, hXt_eq, hXt_cont, -⟩ :=
+    exists_global_contMDiff_extension_of_contMDiffOn_Ioo (T := T) (a := lo) (b := hi)
+      X hint hlo0 hhiT
+  have hXt_auto : AutonomizedFieldJointC1 (I := I) Xt :=
+    autonomizedFieldJointC1_of_contMDiff Xt hXt_cont
   have hlo_a : lo < a := by rw [hlo]; linarith
   have hb_hi : b < hi := by rw [hhi]; linarith
   have hsub : Set.Icc a b ⊆ Set.Ioo (lo - δ) (hi + δ) := by
@@ -379,12 +312,12 @@ theorem integralCurves_eqOn_Icc_of_agree_at_left
       HasMFDerivWithinAt 𝓘(ℝ, ℝ) I (fun u : ℝ => Φ u x) (Set.Icc a b) t
         ((1 : ℝ →L[ℝ] ℝ).smulRight (Xt t (Φ t x))) := by
     intro t ht
-    rw [hXt_eq t (hsub ht) (Φ t x)]; exact hflow t ht
+    rw [congrFun (hXt_eq t (hsub ht)) (Φ t x)]; exact hflow t ht
   have hflowXt' : ∀ t ∈ Set.Icc a b,
       HasMFDerivWithinAt 𝓘(ℝ, ℝ) I (fun u : ℝ => Φ' u x') (Set.Icc a b) t
         ((1 : ℝ →L[ℝ] ℝ).smulRight (Xt t (Φ' t x'))) := by
     intro t ht
-    rw [hXt_eq t (hsub ht) (Φ' t x')]; exact hflow' t ht
+    rw [congrFun (hXt_eq t (hsub ht)) (Φ' t x')]; exact hflow' t ht
   exact forward_integral_curves_eqOn_of_jointC1 Xt hXt_auto Φ Φ' x x' hflowXt hflowXt' hstart
 
 omit [CompactSpace M]
@@ -527,7 +460,9 @@ theorem exists_uniformRadius_local_flow_cover_of_compact_Icc
     isCompact_Icc.prod isCompact_univ
   have hKcover : (Set.Icc a b ×ˢ (Set.univ : Set M)) ⊆ ⋃ p : ℝ × M, U p :=
     fun q _ => Set.mem_iUnion.mpr ⟨q, hUmem q⟩
-  obtain ⟨S, hScover⟩ := hKcompact.elim_finite_subcover U hUopen hKcover
+  obtain ⟨S, hScover, Tmin, hTmin_pos, hTmin_le⟩ :=
+    DifferentialGeometry.Topology.exists_finset_uniform_positive_le_of_compact
+      (K := Set.Icc a b ×ˢ (Set.univ : Set M)) hKcompact U hUopen hKcover Tnb hTnb_pos
   set rcap : ℝ := min (min a (T - b)) (min (a - lo) (hi - b)) with hrcap_def
   have hrcap_pos : 0 < rcap := by
     rw [hrcap_def]
@@ -537,114 +472,96 @@ theorem exists_uniformRadius_local_flow_cover_of_compact_Icc
   have hrcap_le_Tb : rcap ≤ T - b := le_trans (min_le_left _ _) (min_le_right _ _)
   have hrcap_le_alo : rcap ≤ a - lo := le_trans (min_le_right _ _) (min_le_left _ _)
   have hrcap_le_hib : rcap ≤ hi - b := le_trans (min_le_right _ _) (min_le_right _ _)
-  by_cases hSne : S.Nonempty
-  · set Tmin : ℝ := S.inf' hSne Tnb with hTmin_def
-    have hTmin_pos : 0 < Tmin := by
-      rw [hTmin_def, Finset.lt_inf'_iff]; exact fun p _ => hTnb_pos p
-    have hTmin_le : ∀ p ∈ S, Tmin ≤ Tnb p := fun p hp => Finset.inf'_le _ hp
-    set r : ℝ := min rcap Tmin with hr_def
-    have hr_pos : 0 < r := lt_min hrcap_pos hTmin_pos
-    have hr_le_cap : r ≤ rcap := min_le_left _ _
-    have hr_le_Tmin : r ≤ Tmin := min_le_right _ _
-    have hr_le_a : r ≤ a := le_trans hr_le_cap hrcap_le_a
-    have hr_le_Tb : r ≤ T - b := le_trans hr_le_cap hrcap_le_Tb
-    have hr_le_alo : r ≤ a - lo := le_trans hr_le_cap hrcap_le_alo
-    have hr_le_hib : r ≤ hi - b := le_trans hr_le_cap hrcap_le_hib
-    refine ⟨r, hr_pos, fun e he => ?_⟩
-    have he_a : a ≤ e := he.1
-    have he_b : e ≤ b := he.2
-    have hsub0T : Set.Ioo (e - r) (e + r) ⊆ Set.Ioo (0 : ℝ) T := by
-      apply Set.Ioo_subset_Ioo <;> · linarith
-    have hsubAgree : Set.Ioo (e - r) (e + r) ⊆ Set.Ioo (lo - δc) (hi + δc) := by
-      apply Set.Ioo_subset_Ioo <;> · linarith
-    have hmem : ∀ q : M, ∃ p₀ ∈ S, ((e, q) : ℝ × M) ∈ U p₀ := by
-      intro q
-      have hmemK : ((e, q) : ℝ × M) ∈ Set.Icc a b ×ˢ (Set.univ : Set M) :=
-        ⟨he, Set.mem_univ _⟩
-      rcases Set.mem_iUnion₂.mp (hScover hmemK) with ⟨p₀, hp₀S, hp₀U⟩
-      exact ⟨p₀, hp₀S, hp₀U⟩
-    choose p0 hp0S hp0U using hmem
-    set c : M → ℝ → (ℝ × M) := fun q s => Ψ (p0 q) (e, q) s with hc_def
-    have hwin : ∀ q : M, ∀ τ ∈ Set.Ioo (-r) r,
-        τ ∈ Set.Ioo (0 - Tnb (p0 q)) (0 + Tnb (p0 q)) := by
-      intro q τ hτ
-      have hle : r ≤ Tnb (p0 q) := le_trans hr_le_Tmin (hTmin_le _ (hp0S q))
-      exact ⟨by simp only [zero_sub]; linarith [hτ.1],
-        by simp only [zero_add]; linarith [hτ.2]⟩
-    have hgbare : ∀ q : M, ∀ s ∈ Set.Ioo (-r) r,
-        HasMFDerivAt 𝓘(ℝ, ℝ) (𝓘(ℝ, ℝ).prod I) (c q) s
-          ((1 : ℝ →L[ℝ] ℝ).smulRight (autonomizedFlowVF Xt (c q s))) := by
-      intro q s hs
-      exact hΨbare (p0 q) (e, q) (hp0U q) s (hwin q s hs)
-    have htimeid : ∀ q : M, ∀ s ∈ Set.Ioo (-r) r, (c q s).1 = e + s := by
-      intro q
-      have hfst : ∀ s ∈ Set.Ioo (-r) r, HasDerivAt (fun u => (c q u).1) 1 s :=
-        fun s hs => autonomizedFlow_fst_hasDerivAt Xt (c q) s (hgbare q s hs)
-      have hval : (c q 0).1 = e := by
-        simp only [hc_def]
-        rw [hΨinitial (p0 q) (e, q) (hp0U q)]
-      have h0mem : (0 : ℝ) ∈ Set.Ioo (-r) r := ⟨by linarith, hr_pos⟩
-      have hconst : ∀ s ∈ Set.Ioo (-r) r,
-          HasDerivAt (fun u => (c q u).1 - u) (0 : ℝ) s := by
-        intro u hu
-        exact (((hfst u hu).sub (hasDerivAt_id u)).congr_of_eventuallyEq
-          (Filter.Eventually.of_forall fun _ => rfl)).congr_deriv (sub_self 1)
-      intro s hs
-      have hkey : (fun u => (c q u).1 - u) s = (fun u => (c q u).1 - u) 0 := by
-        apply Convex.is_const_of_fderivWithin_eq_zero (𝕜 := ℝ) (convex_Ioo (-r) r)
-          (f := fun u => (c q u).1 - u) (s := Set.Ioo (-r) r)
-        · intro u hu; exact (hconst u hu).differentiableAt.differentiableWithinAt
-        · intro u hu
-          have huniq : UniqueDiffWithinAt ℝ (Set.Ioo (-r) r) u :=
-            isOpen_Ioo.uniqueDiffWithinAt hu
-          have hfd : HasFDerivWithinAt (fun u => (c q u).1 - u)
-              (ContinuousLinearMap.smulRight (1 : ℝ →L[ℝ] ℝ) (0 : ℝ)) (Set.Ioo (-r) r) u :=
-            ((hconst u hu).hasDerivWithinAt).hasFDerivWithinAt
-          rw [hfd.fderivWithin huniq]; ext1; simp
-        · exact hs
-        · exact h0mem
-      simp only at hkey; rw [hval] at hkey; linarith
-    have hXtX : ∀ q : M, ∀ s ∈ Set.Ioo (e - r) (e + r), ∀ x : M, Xt s x = X s x :=
-      fun q s hs x => hXt_eq s (hsubAgree hs) x
-    refine ⟨fun q t => (c q (t - e)).2, hsub0T, ?_, ?_⟩
-    · intro q
-      simp only [hc_def, sub_self]
-      exact congrArg Prod.snd (hΨinitial (p0 q) (e, q) (hp0U q))
-    · intro q t ht
-      have hte : (t - e) ∈ Set.Ioo (-r) r := ⟨by linarith [ht.1], by linarith [ht.2]⟩
-      have hsnd := autonomizedFlow_snd_hasMFDerivAt Xt (c q) (t - e) (hgbare q (t - e) hte)
-      have htime : (c q (t - e)).1 = t := by rw [htimeid q (t - e) hte]; ring
-      rw [htime] at hsnd
-      have hXeq : Xt t ((c q (t - e)).2) = X t ((c q (t - e)).2) :=
-        hXtX q t ht ((c q (t - e)).2)
-      rw [hXeq] at hsnd
-      have hshift : HasMFDerivAt 𝓘(ℝ, ℝ) 𝓘(ℝ, ℝ) (fun s : ℝ => s - e) t (1 : ℝ →L[ℝ] ℝ) := by
-        have h2 := ((hasDerivAt_id t).sub_const e).hasFDerivAt
-        have he1 : (ContinuousLinearMap.toSpanSingleton ℝ (1 : ℝ)) = (1 : ℝ →L[ℝ] ℝ) := by
-          ext1; simp
-        rw [← he1]
-        exact h2.hasMFDerivAt
-      have hcomp := hsnd.comp t hshift
-      have hfun : ((fun s => (c q s).2) ∘ fun s : ℝ => s - e)
-          = (fun s => (c q (s - e)).2) := rfl
-      rw [hfun] at hcomp
-      refine hcomp.congr_mfderiv ?_
-      apply ContinuousLinearMap.ext
-      intro z
-      rfl
-  · refine ⟨rcap, hrcap_pos, fun e he => ?_⟩
-    have hMempty : IsEmpty M := by
-      rw [isEmpty_iff]
-      intro q
-      have hmemK : ((e, q) : ℝ × M) ∈ Set.Icc a b ×ˢ (Set.univ : Set M) :=
-        ⟨he, Set.mem_univ _⟩
-      rcases Set.mem_iUnion₂.mp (hScover hmemK) with ⟨p₀, hp₀S, _⟩
-      exact hSne ⟨p₀, hp₀S⟩
-    refine ⟨fun p _ => p, ?_, fun p => (hMempty.false p).elim,
-      fun p => (hMempty.false p).elim⟩
-    have he_a : a ≤ e := he.1
-    have he_b : e ≤ b := he.2
+  set r : ℝ := min rcap Tmin with hr_def
+  have hr_pos : 0 < r := lt_min hrcap_pos hTmin_pos
+  have hr_le_cap : r ≤ rcap := min_le_left _ _
+  have hr_le_Tmin : r ≤ Tmin := min_le_right _ _
+  have hr_le_a : r ≤ a := le_trans hr_le_cap hrcap_le_a
+  have hr_le_Tb : r ≤ T - b := le_trans hr_le_cap hrcap_le_Tb
+  have hr_le_alo : r ≤ a - lo := le_trans hr_le_cap hrcap_le_alo
+  have hr_le_hib : r ≤ hi - b := le_trans hr_le_cap hrcap_le_hib
+  refine ⟨r, hr_pos, fun e he => ?_⟩
+  have he_a : a ≤ e := he.1
+  have he_b : e ≤ b := he.2
+  have hsub0T : Set.Ioo (e - r) (e + r) ⊆ Set.Ioo (0 : ℝ) T := by
     apply Set.Ioo_subset_Ioo <;> · linarith
+  have hsubAgree : Set.Ioo (e - r) (e + r) ⊆ Set.Ioo (lo - δc) (hi + δc) := by
+    apply Set.Ioo_subset_Ioo <;> · linarith
+  have hmem : ∀ q : M, ∃ p₀ ∈ S, ((e, q) : ℝ × M) ∈ U p₀ := by
+    intro q
+    have hmemK : ((e, q) : ℝ × M) ∈ Set.Icc a b ×ˢ (Set.univ : Set M) :=
+      ⟨he, Set.mem_univ _⟩
+    rcases Set.mem_iUnion₂.mp (hScover hmemK) with ⟨p₀, hp₀S, hp₀U⟩
+    exact ⟨p₀, hp₀S, hp₀U⟩
+  choose p0 hp0S hp0U using hmem
+  set c : M → ℝ → (ℝ × M) := fun q s => Ψ (p0 q) (e, q) s with hc_def
+  have hwin : ∀ q : M, ∀ τ ∈ Set.Ioo (-r) r,
+      τ ∈ Set.Ioo (0 - Tnb (p0 q)) (0 + Tnb (p0 q)) := by
+    intro q τ hτ
+    have hle : r ≤ Tnb (p0 q) := le_trans hr_le_Tmin (hTmin_le _ (hp0S q))
+    exact ⟨by simp only [zero_sub]; linarith [hτ.1],
+      by simp only [zero_add]; linarith [hτ.2]⟩
+  have hgbare : ∀ q : M, ∀ s ∈ Set.Ioo (-r) r,
+      HasMFDerivAt 𝓘(ℝ, ℝ) (𝓘(ℝ, ℝ).prod I) (c q) s
+        ((1 : ℝ →L[ℝ] ℝ).smulRight (autonomizedFlowVF Xt (c q s))) := by
+    intro q s hs
+    exact hΨbare (p0 q) (e, q) (hp0U q) s (hwin q s hs)
+  have htimeid : ∀ q : M, ∀ s ∈ Set.Ioo (-r) r, (c q s).1 = e + s := by
+    intro q
+    have hfst : ∀ s ∈ Set.Ioo (-r) r, HasDerivAt (fun u => (c q u).1) 1 s :=
+      fun s hs => autonomizedFlow_fst_hasDerivAt Xt (c q) s (hgbare q s hs)
+    have hval : (c q 0).1 = e := by
+      simp only [hc_def]
+      rw [hΨinitial (p0 q) (e, q) (hp0U q)]
+    have h0mem : (0 : ℝ) ∈ Set.Ioo (-r) r := ⟨by linarith, hr_pos⟩
+    have hconst : ∀ s ∈ Set.Ioo (-r) r,
+        HasDerivAt (fun u => (c q u).1 - u) (0 : ℝ) s := by
+      intro u hu
+      exact (((hfst u hu).sub (hasDerivAt_id u)).congr_of_eventuallyEq
+        (Filter.Eventually.of_forall fun _ => rfl)).congr_deriv (sub_self 1)
+    intro s hs
+    have hkey : (fun u => (c q u).1 - u) s = (fun u => (c q u).1 - u) 0 := by
+      apply Convex.is_const_of_fderivWithin_eq_zero (𝕜 := ℝ) (convex_Ioo (-r) r)
+        (f := fun u => (c q u).1 - u) (s := Set.Ioo (-r) r)
+      · intro u hu; exact (hconst u hu).differentiableAt.differentiableWithinAt
+      · intro u hu
+        have huniq : UniqueDiffWithinAt ℝ (Set.Ioo (-r) r) u :=
+          isOpen_Ioo.uniqueDiffWithinAt hu
+        have hfd : HasFDerivWithinAt (fun u => (c q u).1 - u)
+            (ContinuousLinearMap.smulRight (1 : ℝ →L[ℝ] ℝ) (0 : ℝ)) (Set.Ioo (-r) r) u :=
+          ((hconst u hu).hasDerivWithinAt).hasFDerivWithinAt
+        rw [hfd.fderivWithin huniq]; ext1; simp
+      · exact hs
+      · exact h0mem
+    simp only at hkey; rw [hval] at hkey; linarith
+  have hXtX : ∀ q : M, ∀ s ∈ Set.Ioo (e - r) (e + r), ∀ x : M, Xt s x = X s x :=
+    fun q s hs x => hXt_eq s (hsubAgree hs) x
+  refine ⟨fun q t => (c q (t - e)).2, hsub0T, ?_, ?_⟩
+  · intro q
+    simp only [hc_def, sub_self]
+    exact congrArg Prod.snd (hΨinitial (p0 q) (e, q) (hp0U q))
+  · intro q t ht
+    have hte : (t - e) ∈ Set.Ioo (-r) r := ⟨by linarith [ht.1], by linarith [ht.2]⟩
+    have hsnd := autonomizedFlow_snd_hasMFDerivAt Xt (c q) (t - e) (hgbare q (t - e) hte)
+    have htime : (c q (t - e)).1 = t := by rw [htimeid q (t - e) hte]; ring
+    rw [htime] at hsnd
+    have hXeq : Xt t ((c q (t - e)).2) = X t ((c q (t - e)).2) :=
+      hXtX q t ht ((c q (t - e)).2)
+    rw [hXeq] at hsnd
+    have hshift : HasMFDerivAt 𝓘(ℝ, ℝ) 𝓘(ℝ, ℝ) (fun s : ℝ => s - e) t (1 : ℝ →L[ℝ] ℝ) := by
+      have h2 := ((hasDerivAt_id t).sub_const e).hasFDerivAt
+      have he1 : (ContinuousLinearMap.toSpanSingleton ℝ (1 : ℝ)) = (1 : ℝ →L[ℝ] ℝ) := by
+        ext1; simp
+      rw [← he1]
+      exact h2.hasMFDerivAt
+    have hcomp := hsnd.comp t hshift
+    have hfun : ((fun s => (c q s).2) ∘ fun s : ℝ => s - e)
+        = (fun s => (c q (s - e)).2) := rfl
+    rw [hfun] at hcomp
+    refine hcomp.congr_mfderiv ?_
+    apply ContinuousLinearMap.ext
+    intro z
+    rfl
 
 private def existsForwardIntegralCurveUpTo (X : ℝ → ∀ x : M, TangentSpace I x) (x : M) (s : ℝ) :
     Prop :=

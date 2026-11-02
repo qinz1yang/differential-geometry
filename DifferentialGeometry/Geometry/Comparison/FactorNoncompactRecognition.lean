@@ -1,5 +1,6 @@
 import DifferentialGeometry.Geometry.Comparison.FactorGeometry
 import DifferentialGeometry.Geometry.Comparison.NoncompactRecognition
+import DifferentialGeometry.Geometry.Comparison.FactorGlobalModels
 
 set_option autoImplicit false
 
@@ -9,6 +10,18 @@ open DifferentialGeometry.Geometry.Comparison.Toponogov
 namespace IsometryEquiv
 
 variable {X E Y : Type*} [MetricSpace X] [MetricSpace E] [MetricSpace Y]
+
+private noncomputable def factorIsometryEquivOfFstEq {Z : Type*} [MetricSpace Z]
+    (e : X ≃ᵢ WithLp 2 (E × Y)) (F : X ≃ᵢ WithLp 2 (E × Z)) (p : X)
+    (hF : ∀ x, (F x).fst = (e x).fst) : Y ≃ᵢ Z := by
+  let u := (e p).fst
+  let g : {x : X // (e x).fst = u} ≃ᵢ {x : X // (F x).fst = u} :=
+    { toFun := fun x => ⟨x.1, by rw [hF x.1]; exact x.2⟩
+      invFun := fun x => ⟨x.1, by rw [← hF x.1]; exact x.2⟩
+      left_inv := fun _ => rfl
+      right_inv := fun _ => rfl
+      isometry_toFun := fun _ _ => rfl }
+  exact (e.l2ProductSlice u).trans (g.trans (F.l2ProductSlice u).symm)
 
 theorem exists_line_or_ray_product_of_noncompact_factor [CompleteSpace X]
     (e : X ≃ᵢ WithLp 2 (E × Y))
@@ -20,16 +33,33 @@ theorem exists_line_or_ray_product_of_noncompact_factor [CompleteSpace X]
     (∃ F : X ≃ᵢ WithLp 2 (E × ℝ), (F p).snd = 0 ∧ ∀ x, (F x).fst = (e x).fst) ∨
     (∃ a : ℝ, 0 ≤ a ∧ ∃ F : X ≃ᵢ WithLp 2 (E × Ici (0 : ℝ)),
       ((F p).snd : ℝ) = a ∧ ∀ x, (F x).fst = (e x).fst) := by
-  let := e.completeSpace_l2_product_factor (e p).fst
-  rcases exists_line_or_ray_isometry_of_not_isCompact_of_geodesic_dimH_le_one
-      (e.exists_segment_l2_product_factor (e p).fst hsegments)
-      (fourPointComparison_l2_product_factor hcomp e (e p).fst) hdim hnot (e p).snd with
-    ⟨φ, hφ⟩ | ⟨a, ha, φ, hφ⟩
-  · let F : X ≃ᵢ WithLp 2 (E × ℝ) :=
-      e.trans (withLpProdCongr 2 (IsometryEquiv.refl E) φ)
-    exact Or.inl ⟨F, hφ, fun _ => rfl⟩
-  · let F : X ≃ᵢ WithLp 2 (E × Ici (0 : ℝ)) :=
-      e.trans (withLpProdCongr 2 (IsometryEquiv.refl E) φ)
-    exact Or.inr ⟨a, ha, F, hφ, fun _ => rfl⟩
+  rcases e.exists_product_model_of_dimH_factor_le_one hsegments hcomp hdim p with
+    ⟨F, hF⟩ | ⟨F, hF0, hF⟩ | ⟨a, ha, F, hFa, hF⟩ |
+      ⟨L, hL, a, ha, F, hFa, hF⟩ | ⟨L, hL, F, hF0, hF⟩
+  · let F' : X ≃ᵢ WithLp 2 (E × EuclideanSpace ℝ (Fin 0)) :=
+      F.trans (withLpProdUnique 2 E (EuclideanSpace ℝ (Fin 0))).symm
+    have hF' : ∀ x, (F' x).fst = (e x).fst := by
+      intro x
+      simp only [F', IsometryEquiv.trans_apply,
+        IsometryEquiv.withLpProdUnique_symm_apply, WithLp.toLp_fst]
+      exact hF x
+    have hY : Y ≃ᵢ EuclideanSpace ℝ (Fin 0) := factorIsometryEquivOfFstEq e F' p hF'
+    have hc : IsCompact (univ : Set Y) := by
+      let : CompactSpace Y := hY.symm.toHomeomorph.compactSpace
+      exact isCompact_univ
+    exact absurd hc hnot
+  · exact Or.inl ⟨F, hF0, hF⟩
+  · exact Or.inr ⟨a, ha, F, hFa, hF⟩
+  · have hY : Y ≃ᵢ Icc (0 : ℝ) L := factorIsometryEquivOfFstEq e F p hF
+    have hc : IsCompact (univ : Set Y) := by
+      let : CompactSpace Y := hY.symm.toHomeomorph.compactSpace
+      exact isCompact_univ
+    exact absurd hc hnot
+  · let : Fact (0 < L) := ⟨hL⟩
+    have hY : Y ≃ᵢ AddCircle L := factorIsometryEquivOfFstEq e F p hF
+    have hc : IsCompact (univ : Set Y) := by
+      let : CompactSpace Y := hY.symm.toHomeomorph.compactSpace
+      exact isCompact_univ
+    exact absurd hc hnot
 
 end IsometryEquiv

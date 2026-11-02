@@ -4,6 +4,7 @@ import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.CanonicalNeighborho
 import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.CanonicalNeighborhood.RoundModelCoveringBall
 import DifferentialGeometry.Geometry.Neck.FiniteHornGeometry
 import DifferentialGeometry.Geometry.Neck.PinchingDatum
+import DifferentialGeometry.Geometry.Metric.IntermediateValueDistance
 
 set_option autoImplicit false
 noncomputable section
@@ -77,73 +78,13 @@ theorem exists_scalar_eq_of_metricDistance_le {M : Type u}
     ∃ w : M, S.scalar s w = B ∧
       metricDistance (S.base.metric s) z w ≤ D₀ + 1 ∧
       metricDistance (S.base.metric s) w y ≤ D₀ + 1 := by
-  classical
-  let : Bundle.RiemannianBundle (TangentSpace I3 : M → Type _) :=
-    ⟨(S.base.metric s).toRiemannianMetric⟩
-  have hgfin : DifferentialGeometry.riemannianEDistOf (I := I3) (S.base.metric s) z y ≠ ⊤ :=
-    DifferentialGeometry.riemannianEDistOf_ne_top (I := I3) (S.base.metric s) z y
-  have hball : y ∈ riemannianClosedBallOf (I := I3) (S.base.metric s) z D₀ :=
-    (ENNReal.le_ofReal_iff_toReal_le hgfin hD₀).mpr hd
-  obtain ⟨gam, hsm, hg0, hg1, hlen⟩ :=
-    exists_path_lintegral_speed_lt_of_mem_closedBall (I := I3) (S.base.metric s) hD₀
-      one_pos hball
-  have hcont : ContinuousOn (fun u : ℝ => S.scalar s (gam u)) (Set.Icc 0 1) :=
-    (((DifferentialGeometry.RicciFlow.scalarSmoothOfSolution (I := I3) S s).continuous).comp
-      hsm.continuous).continuousOn
-  have hmem : B ∈ Set.Icc ((fun u : ℝ => S.scalar s (gam u)) 0)
-      ((fun u : ℝ => S.scalar s (gam u)) 1) := by
-    constructor
-    · change S.scalar s (gam 0) ≤ B
-      rw [hg0]
-      exact le_of_lt (lt_of_le_of_lt hA hAB)
-    · change B ≤ S.scalar s (gam 1)
-      rw [hg1]
-      exact hBy
-  obtain ⟨u₀, hu₀, hval⟩ :=
-    intermediate_value_Icc (by norm_num : (0 : ℝ) ≤ 1) hcont hmem
-  have hval' : S.scalar s (gam u₀) = B := hval
-  have hpl : ∀ a b : ℝ, 0 ≤ a → a ≤ b → b ≤ 1 →
-      metricDistance (S.base.metric s) (gam a) (gam b) ≤ D₀ + 1 := by
-    intro a b ha hab hb1
-    have hsub : Set.Icc a b ⊆ Set.Icc (0 : ℝ) 1 := Set.Icc_subset_Icc ha hb1
-    have hmono : (∫⁻ tau in Set.Icc a b, ENNReal.ofReal (Real.sqrt
-          ((S.base.metric s).inner (gam tau)
-            (mfderiv 𝓘(ℝ, ℝ) I3 gam tau
-              (DifferentialGeometry.Analysis.Calculus.realTangentOne tau))
-            (mfderiv 𝓘(ℝ, ℝ) I3 gam tau
-              (DifferentialGeometry.Analysis.Calculus.realTangentOne tau))))) ≤
-        ∫⁻ tau in Set.Icc (0 : ℝ) 1, ENNReal.ofReal (Real.sqrt
-          ((S.base.metric s).inner (gam tau)
-            (mfderiv 𝓘(ℝ, ℝ) I3 gam tau
-              (DifferentialGeometry.Analysis.Calculus.realTangentOne tau))
-            (mfderiv 𝓘(ℝ, ℝ) I3 gam tau
-              (DifferentialGeometry.Analysis.Calculus.realTangentOne tau)))) :=
-      MeasureTheory.lintegral_mono_set hsub
-    have hlenab : (∫⁻ tau in Set.Icc a b, ENNReal.ofReal (Real.sqrt
-          ((S.base.metric s).inner (gam tau)
-            (mfderiv 𝓘(ℝ, ℝ) I3 gam tau
-              (DifferentialGeometry.Analysis.Calculus.realTangentOne tau))
-            (mfderiv 𝓘(ℝ, ℝ) I3 gam tau
-              (DifferentialGeometry.Analysis.Calculus.realTangentOne tau))))) <
-        ENNReal.ofReal (D₀ + 1) := lt_of_le_of_lt hmono hlen
-    have hpl : Manifold.pathELength I3 gam a b ≤ ENNReal.ofReal (D₀ + 1) := by
-      rw [Manifold.pathELength_eq_lintegral_mfderiv_Icc]
-      refine le_trans (le_of_eq ?_) hlenab.le
-      refine MeasureTheory.lintegral_congr fun tau => ?_
-      rw [← ofReal_norm, norm_eq_sqrt_real_inner]
-      congr 2
-    have hed : DifferentialGeometry.riemannianEDistOf (I := I3) (S.base.metric s) (gam a)
-        (gam b) ≤ Manifold.pathELength I3 gam a b := by
-      exact Manifold.riemannianEDist_le_pathELength (I := I3) (γ := gam) (a := a) (b := b)
-        (hsm.contMDiffOn.mono (Set.subset_univ _)) rfl rfl hab
-    have := ENNReal.toReal_mono (show (ENNReal.ofReal (D₀ + 1)) ≠ ⊤ by simp)
-      (le_trans hed hpl)
-    simpa only [metricDistance,
-      ENNReal.toReal_ofReal (by linarith : (0 : ℝ) ≤ D₀ + 1)] using this
-  refine ⟨gam u₀, hval', ?_, ?_⟩
-  · have := hpl 0 u₀ le_rfl hu₀.1 hu₀.2
-    simpa only [hg0] using this
-  · simpa only [hg1] using hpl u₀ 1 hu₀.1 hu₀.2 le_rfl
+  obtain ⟨w, hw, hzw, hwy⟩ :=
+    DifferentialGeometry.Geometry.Metric.exists_eq_of_le_of_le_of_metricDistance_le
+      (S.base.metric s)
+      (DifferentialGeometry.RicciFlow.scalarSmoothOfSolution (I := I3) S s).continuous
+      hA hAB hBy hD₀ (by simpa only [metricDistance] using hd)
+  exact ⟨w, hw, by simpa only [metricDistance] using hzw,
+    by simpa only [metricDistance] using hwy⟩
 
 end Crossing
 

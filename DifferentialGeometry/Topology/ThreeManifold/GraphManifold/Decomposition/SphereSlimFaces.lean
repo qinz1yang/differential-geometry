@@ -1,6 +1,7 @@
 import DifferentialGeometry.Topology.Manifold.HalfSpaceCenteredChart
 import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition.Junctions
 import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition.SphereSlim
+import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition.GraphManifoldPieces
 
 set_option autoImplicit false
 
@@ -127,12 +128,8 @@ def slimEndFaceEquiv : Bool ≃ ModelBoundaryFace sphereSlimPiece :=
   Equiv.ofBijective slimEndFace ⟨slimEndFace_injective, slimEndFace_exhausted⟩
 
 theorem modelBoundaryFace_eq_of_isPreconnected {P : PieceEmbedding sphereW}
-    (h : IsPreconnected ((𝓡∂ 3).boundary P.Piece)) (F G : ModelBoundaryFace P) : F = G := by
-  obtain ⟨C, x, hx, rfl⟩ := F
-  obtain ⟨D, y, hy, rfl⟩ := G
-  apply Subtype.ext
-  change connectedComponentIn _ x = connectedComponentIn _ y
-  rw [h.connectedComponentIn hx, h.connectedComponentIn hy]
+    (h : IsPreconnected ((𝓡∂ 3).boundary P.Piece)) (F G : ModelBoundaryFace P) : F = G :=
+  DifferentialGeometry.Topology.ThreeManifold.modelBoundaryFace_eq_of_isPreconnected h F G
 
 theorem eq_innerBallFace (F : ModelBoundaryFace sphereInnerBall) : F = innerBallFace :=
   modelBoundaryFace_eq_of_isPreconnected isPreconnected_innerBall_boundary F innerBallFace

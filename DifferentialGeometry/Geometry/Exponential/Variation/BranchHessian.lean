@@ -3,6 +3,8 @@ import DifferentialGeometry.Geometry.Comparison.Variation.Jacobi.PairPositivity
 import DifferentialGeometry.Geometry.Exponential.Intrinsic.Agreement
 import DifferentialGeometry.Geometry.Exponential.Intrinsic.Geodesic.Smoothness
 import DifferentialGeometry.Geometry.Exponential.Inverse.Radius
+import DifferentialGeometry.Geometry.Comparison.Variation.EndpointShape
+import DifferentialGeometry.Geometry.Comparison.Variation.FirstVariation.Basic
 
 open DifferentialGeometry.Geometry.Curvature
 open DifferentialGeometry.Geometry.Connection
@@ -209,15 +211,11 @@ theorem intrinsicJacobi_diff
         intrinsicJacobi (I := I) g hEnorm p u w := by
     funext r
     rfl
-  constructor
-  · have h :=
-      variationField_chartRep_differentiableAt (I := I) F hF t
-    rw [hbase, hfield] at h
-    exact h
-  · have h :=
-      variationField_covDeriv_chartRep_differentiableAt (I := I) g F hF t
-    rw [hbase, hfield] at h
-    exact h
+  have h :=
+    DifferentialGeometry.Geometry.Comparison.variationField_and_covDeriv_chartRep_differentiableAt
+      (I := I) g F hF t
+  rw [hbase, hfield] at h
+  exact h
 
 theorem intrinsicJacobi_perp
     (g : SmoothRiemannianMetric I M)
@@ -494,6 +492,7 @@ theorem endpointJacobi_eq
   dsimp only
   let F : Real → Real → M := fun s t =>
     intrinsicGeodesic (I := I) g hEnorm p (u + s • w) t
+  let γ : Real → M := fun t => F 0 t
   let η : Real → M := fun s => F s 1
   let V : ∀ s, TangentSpace I (η s) := fun s =>
     (intrinsicVelocityLift (I := I) g hEnorm p (u + s • w) 1).snd
@@ -505,94 +504,60 @@ theorem endpointJacobi_eq
     exact
       (intrinsicVar_smooth (I := I) g hEnorm p (u : E) (w : E)).of_le
         ENat.LEInfty.out
-  have hVdiff : DifferentiableAt Real
-      (chartRepAt (I := I) η V 0) 0 := by
-    change DifferentiableAt Real
-      (chartRepAt (I := I) (fun s : Real => F s 1)
-        (fun s : Real =>
-          mfderiv 𝓘(Real, Real) I (fun t : Real => F s t) 1 (1 : Real)) 0) 0
-    exact slice_longitudinalField_transverse_chartRep_differentiableAt
-      (I := I) F hF 1
-  have hsq := hasDerivAt_inner_add_smul_zero (I := I) g p (u : E) (w : E)
-  have ha : HasDerivAt a
-      ((2 * g.inner p u w) /
-        (2 * Real.sqrt (g.inner p u u))) 0 := by
-    have hsq_ne :
-        g.inner p (u + (0 : Real) • w) (u + (0 : Real) • w) ≠ 0 := by
-      simpa only [zero_smul, add_zero] using hu_pos.ne'
-    change HasDerivAt
-      (fun s => Real.sqrt (g.inner p (u + s • w) (u + s • w)))
-      ((2 * g.inner p u w) / (2 * Real.sqrt (g.inner p u u))) 0
-    have hzero :
-        Real.sqrt (g.inner p (u + (0 : Real) • w) (u + (0 : Real) • w)) =
-          Real.sqrt (g.inner p u u) := by
-      rw [zero_smul, add_zero]
-    rw [← hzero]
-    exact hsq.sqrt hsq_ne
-  have ha0 : a 0 ≠ 0 := by
-    simpa only [a, zero_smul, add_zero] using
-      Real.sqrt_ne_zero'.mpr hu_pos
-  have hainv : HasDerivAt (fun s => (a s)⁻¹)
-      (-((2 * g.inner p u w) /
-          (2 * Real.sqrt (g.inner p u u))) / (a 0) ^ 2) 0 :=
-    ha.inv ha0
-  have hsmul :=
-    covDerivAlong_smulFun (I := I) g η (fun s => (a s)⁻¹) V 0
-      hainv.differentiableAt hVdiff
-  have hcomm := commute_ds_dt_intrinsic (I := I) g F hF 1
-  rw [hainv.deriv] at hsmul
-  have hfield :
-      (fun v : Real =>
-        mfderiv 𝓘(Real, Real) I (fun s : Real => F s v) 0 (1 : Real)) =
-        intrinsicJacobi (I := I) g hEnorm p u w := by
+  have hF0 : ∀ s : ℝ, F s 0 = p := by
+    intro s
+    exact intrinsicGeodesic_zero (I := I) g hEnorm p (u + s • w)
+  have hV0 : ∀ s : ℝ,
+      mfderiv (𝓘(ℝ, ℝ)) I (fun t : ℝ => F s t) 0 (1 : ℝ) = u + s • w := by
+    intro s
+    exact intrinsicGeodesic_mfderiv_zero (I := I) g hEnorm p (u + s • w)
+  have hgeo : ∀ s : ℝ, IsGeodesic (I := I) g (fun t : ℝ => F s t) := by
+    intro s
+    exact intrinsicGeodesic_isGeodesic (I := I) g hEnorm p (u + s • w)
+  have hnorm : ∀ s : ℝ,
+      Real.sqrt (g.inner (F s 1) (V s) (V s)) = a s := by
+    intro s
+    have hslice : ContMDiffOn 𝓘(ℝ, ℝ) I 1 (fun t : ℝ => F s t) Set.univ := by
+      have hincl : ContMDiff (𝓘(ℝ, ℝ)) (𝓘(ℝ, ℝ).prod 𝓘(ℝ, ℝ)) 8
+          (fun t : ℝ => (s, t)) :=
+        contMDiff_const.prodMk contMDiff_id
+      exact ((hF : ContMDiff _ _ _ _).comp hincl).contMDiffOn.of_le (by norm_num)
+    have hconst := DifferentialGeometry.Geometry.Riemannian.HopfRinow.isGeodesicOn_speedSq_const (I := I) g
+      (γ := fun t : ℝ => F s t) (s := Set.univ) (t₀ := 1) (t₁ := 0)
+      isOpen_univ (fun t _ => hgeo s t) hslice (by simp)
+    have hval : g.inner (F s 1) (V s) (V s) =
+        g.inner p (u + s • w) (u + s • w) := by
+      change g.inner (F s 1)
+          (mfderiv (𝓘(ℝ, ℝ)) I (fun t : ℝ => F s t) 1 (1 : ℝ))
+          (mfderiv (𝓘(ℝ, ℝ)) I (fun t : ℝ => F s t) 1 (1 : ℝ)) =
+        g.inner p (u + s • w) (u + s • w)
+      calc
+        _ = g.inner (F s 0)
+            (mfderiv (𝓘(ℝ, ℝ)) I (fun t : ℝ => F s t) 0 (1 : ℝ))
+            (mfderiv (𝓘(ℝ, ℝ)) I (fun t : ℝ => F s t) 0 (1 : ℝ)) := hconst
+        _ = g.inner p (u + s • w) (u + s • w) := by
+          rw [hF0 s]
+          exact congrArg₂ (fun x y => g.inner p x y) (hV0 s) (hV0 s)
+    simp only [a, hval]
+  have hgen :=
+    DifferentialGeometry.Geometry.Comparison.covDerivAlong_normalized_longitudinal_eq
+      (I := I) (g := g) (F := F) (p := p) (u := u) (w := w)
+      hF hF0 hV0 hgeo hu_pos
+  rw [show (fun s : ℝ => (a s)⁻¹ • V s) =
+      fun s => (Real.sqrt (g.inner (F s 1) (V s) (V s)))⁻¹ • V s by
+    funext s
+    rw [hnorm]]
+  have hVeq : ∀ s : ℝ, V s =
+      mfderiv (𝓘(ℝ, ℝ)) I (fun t : ℝ => F s t) 1 (1 : ℝ) := fun s => rfl
+  have hJeq : (fun t : ℝ => intrinsicJacobi (I := I) g hEnorm p u w t) =
+      fun t => mfderiv (𝓘(ℝ, ℝ)) I (fun s : ℝ => F s t) 0 (1 : ℝ) := by
     funext t
     rfl
-  have hcomm' :
-      covDerivAlong (I := I) g η V 0 =
-        covDerivAlong (I := I) g
-          (fun t => F 0 t)
-          (intrinsicJacobi (I := I) g hEnorm p u w) 1 := by
-    rw [hfield] at hcomm
-    change
-      covDerivAlong (I := I) g (fun s : Real => F s 1)
-          (fun s : Real =>
-            mfderiv 𝓘(Real, Real) I (fun t : Real => F s t) 1 (1 : Real)) 0 =
-        covDerivAlong (I := I) g
-          (fun t => F 0 t)
-          (intrinsicJacobi (I := I) g hEnorm p u w) 1
-    exact hcomm
-  have ha0_eq :
-      a 0 = Real.sqrt (g.inner p u u) := by
-    simp only [a, zero_smul, add_zero]
-  simp only [ha0_eq] at hsmul
-  have hroot_ne : Real.sqrt (g.inner p u u) ≠ 0 :=
-    Real.sqrt_ne_zero'.mpr hu_pos
-  have hcoef :
-      -((2 * g.inner p u w) /
-          (2 * Real.sqrt (g.inner p u u))) /
-          (Real.sqrt (g.inner p u u)) ^ 2 =
-        -(g.inner p u w /
-          (Real.sqrt (g.inner p u u)) ^ 3) := by
-    field_simp [hroot_ne]
-  have halgebra :
-      (-((2 * g.inner p u w) / (2 * Real.sqrt (g.inner p u u))) /
-          (Real.sqrt (g.inner p u u)) ^ 2) • V 0 +
-          (Real.sqrt (g.inner p u u))⁻¹ •
-            covDerivAlong (I := I) g η V 0 =
-        (Real.sqrt (g.inner p u u))⁻¹ •
-            covDerivAlong (I := I) g η V 0 -
-          (g.inner p u w / (Real.sqrt (g.inner p u u)) ^ 3) • V 0 := by
-    rw [hcoef, neg_smul]
-    abel
-  calc
-    _ = (-((2 * g.inner p u w) / (2 * Real.sqrt (g.inner p u u))) /
-          (Real.sqrt (g.inner p u u)) ^ 2) • V 0 +
-          (Real.sqrt (g.inner p u u))⁻¹ •
-            covDerivAlong (I := I) g η V 0 := hsmul
-    _ = (Real.sqrt (g.inner p u u))⁻¹ •
-            covDerivAlong (I := I) g η V 0 -
-          (g.inner p u w / (Real.sqrt (g.inner p u u)) ^ 3) • V 0 := halgebra
-    _ = _ := by rw [hcomm']
+  have hvel : ∀ s : ℝ,
+      (intrinsicVelocityLift (I := I) g hEnorm p (u + s • w) 1).snd =
+        mfderiv (𝓘(ℝ, ℝ)) I (fun t : ℝ => F s t) 1 (1 : ℝ) := fun s => rfl
+  simp only [F, hVeq, hJeq, hvel] at hgen ⊢
+  simpa only [zero_smul, add_zero] using hgen
 
 theorem branchEnergy_hess
     {g : SmoothRiemannianMetric I M}
@@ -800,7 +765,7 @@ theorem branchEnergy_hess
   simp only [q, J, expMapIntrinsic_def] at hhess hpair ⊢
   exact hhess.trans hpair
 
-theorem branchHess_jacobi
+theorem branchHess_eq_covDeriv_endpoint
     {g : SmoothRiemannianMetric I M}
     {hEnorm : IsMetricNorm (I := I) (M := M) g}
     {p : M}
@@ -812,16 +777,16 @@ theorem branchHess_jacobi
       intrinsicGeodesic (I := I) g hEnorm p u
     let J := fun w =>
       intrinsicJacobi (I := I) g hEnorm p u w
-    let a := Real.sqrt (g.inner p u u)
     hessFun (I := I) g
         (branchRadius (I := I) g B)
         (γ 1) (J w₁ 1) (J w₂ 1)
       =
         g.inner (γ 1)
           (covDerivAlong (I := I) g γ (J w₁) 1)
-          (J w₂ 1) / a
+          (J w₂ 1) / Real.sqrt (g.inner p u u)
         -
-        (g.inner p u w₁ * g.inner p u w₂) / a ^ 3 := by
+        (g.inner p u w₁ * g.inner p u w₂) /
+          (Real.sqrt (g.inner p u u)) ^ 3 := by
   dsimp only
   let F : Real → Real → M := fun s t =>
     intrinsicGeodesic (I := I) g hEnorm p (u + s • w₁) t
@@ -1058,6 +1023,33 @@ theorem branchHess_jacobi
       r⁻¹ * A - b / r ^ 3 * c = A / r - (b * c) / r ^ 3 := by
     field_simp [hr]
   exact halgebra _ _ _ _ hroot_ne
+
+
+theorem branchHess_jacobi
+    {g : SmoothRiemannianMetric I M}
+    {hEnorm : IsMetricNorm (I := I) (M := M) g}
+    {p : M}
+    (B : ExponentialInverseBranch (I := I) g hEnorm p)
+    {u w₁ w₂ : TangentSpace I p}
+    (hu : tangentSpaceModelContinuousLinearEquiv (I := I) p u ∈ B.hom.source)
+    (hu_pos : 0 < g.inner p u u) :
+    let γ : Real → M :=
+      intrinsicGeodesic (I := I) g hEnorm p u
+    let J := fun w =>
+      intrinsicJacobi (I := I) g hEnorm p u w
+    let a := Real.sqrt (g.inner p u u)
+    hessFun (I := I) g
+        (branchRadius (I := I) g B)
+        (γ 1) (J w₁ 1) (J w₂ 1)
+      =
+        g.inner (γ 1)
+          (covDerivAlong (I := I) g γ (J w₁) 1)
+          (J w₂ 1) / a
+        -
+        (g.inner p u w₁ * g.inner p u w₂) / a ^ 3 := by
+  dsimp only
+  simpa only using
+    branchHess_eq_covDeriv_endpoint (I := I) B hu hu_pos
 
 theorem branchHess_shape
     {g : SmoothRiemannianMetric I M}

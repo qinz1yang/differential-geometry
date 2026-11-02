@@ -4,6 +4,8 @@ import Mathlib.LinearAlgebra.QuadraticForm.Real
 import Mathlib.LinearAlgebra.QuadraticForm.Signature
 import DifferentialGeometry.Topology.ThreeManifold.Geometrization.TorusGluing
 import DifferentialGeometry.Topology.ThreeManifold.StandardSphere
+import Mathlib.Geometry.Manifold.Instances.Sphere
+import DifferentialGeometry.Topology.ThreeManifold.StandardSphere.Clifford
 
 set_option autoImplicit false
 noncomputable section
@@ -139,17 +141,23 @@ theorem contMDiffOn_of_sphereFirst_sphereSecond {F G X : Type*} [NormedAddCommGr
     (hs : IsOpen s) (h₁ : ContMDiffOn J 𝓘(ℝ, ℂ) ∞ (fun x => sphereFirst (g x)) s)
     (h₂ : ContMDiffOn J 𝓘(ℝ, ℂ) ∞ (fun x => sphereSecond (g x)) s) :
     ContMDiffOn J (𝓡 3) ∞ g s := by
-  have hval : ContMDiffOn J 𝓘(ℝ, EuclideanSpace ℝ (Fin 4)) ∞
-      (fun x => (sphereDownPoint (g x) : EuclideanSpace ℝ (Fin 4))) s := by
-    have heq : (fun x => (sphereDownPoint (g x) : EuclideanSpace ℝ (Fin 4))) =
-        fun x => pairCoordinates.symm (sphereFirst (g x), sphereSecond (g x)) := by
-      funext x
-      exact (pairCoordinates.symm_apply_apply (sphereDown (g x))).symm
-    rw [heq]
-    exact pairCoordinates.symm.contDiff.contMDiff.comp_contMDiffOn (h₁.prodMk_space h₂)
-  have hs' := contMDiffOn_sphere_of_val (k := 3) hs hval
-  have hc := standardThreeSphereLiftDiffeomorph.{u}.contMDiff.comp_contMDiffOn hs'
-  simpa only [Function.comp_def, sphereDownPoint, Diffeomorph.apply_symm_apply] using hc
+  have hcoords : ContMDiffOn J 𝓘(ℝ, ℂ) ∞
+      (fun x => (pairCoordinates (sphereDownPoint (g x) : EuclideanSpace ℝ (Fin 4))).1) s ∧
+      ContMDiffOn J 𝓘(ℝ, ℂ) ∞
+        (fun x => (pairCoordinates (sphereDownPoint (g x) : EuclideanSpace ℝ (Fin 4))).2) s := by
+    constructor
+    · simpa [sphereFirst, sphereDown] using h₁
+    · simpa [sphereSecond, sphereDown] using h₂
+  have hg' : ContMDiffOn J (𝓡 3) ∞ (fun x => sphereDownPoint (g x)) s :=
+    (DifferentialGeometry.Topology.ThreeManifold.contMDiffOn_sphere_iff_coordinates
+      (e := pairCoordinates) hs).2 hcoords
+  have hc := standardThreeSphereLiftDiffeomorph.contMDiff.comp_contMDiffOn hg'
+  change ContMDiffOn J (𝓡 3) ∞
+    (fun x => standardThreeSphereLiftDiffeomorph (sphereDownPoint (g x))) s at hc
+  have hfun : (fun x => standardThreeSphereLiftDiffeomorph (sphereDownPoint (g x))) = g := by
+    funext x
+    exact Diffeomorph.apply_symm_apply standardThreeSphereLiftDiffeomorph (g x)
+  rwa [hfun] at hc
 
 def unitOfNe (z : ℂ) (hz : z ≠ 0) : Circle :=
   ⟨(‖z‖⁻¹ : ℝ) • z, by

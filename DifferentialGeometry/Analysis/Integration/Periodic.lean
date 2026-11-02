@@ -2,8 +2,13 @@ import Mathlib.MeasureTheory.Integral.IntervalIntegral.Periodic
 import Mathlib.MeasureTheory.Integral.IntervalIntegral.FundThmCalculus
 import Mathlib.Topology.Order.IntermediateValue
 import Mathlib.Tactic.Linarith
+import Mathlib.Analysis.Calculus.ContDiff.Basic
+import Mathlib.Analysis.Calculus.ContDiff.Operations
+import Mathlib.Analysis.Calculus.ContDiff.Deriv
+import Mathlib.Analysis.Calculus.Deriv.Shift
 
 open Set MeasureTheory
+open scoped ContDiff Topology
 
 namespace Function.Periodic
 
@@ -63,3 +68,38 @@ theorem exists_centered_intervalIntegral_eq {f : ℝ → ℝ} {T a r : ℝ}
   linarith
 
 end Function.Periodic
+
+
+namespace DifferentialGeometry.Analysis
+
+theorem intervalIntegral_ds_ds_mul_speed_eq_zero {F σ : ℝ → ℝ}
+    (hF : ContDiff ℝ ∞ F) (hFper : Function.Periodic F 1)
+    (hσ : ContDiff ℝ ∞ σ) (hσpos : ∀ x, 0 < σ x) (hσper : Function.Periodic σ 1) :
+    (∫ x in (0 : ℝ)..1, (σ x)⁻¹ * deriv (fun y => (σ y)⁻¹ * deriv F y) x * σ x) = 0 := by
+  set ψ : ℝ → ℝ := fun x => (σ x)⁻¹ * deriv F x with hψ
+  have hderivper : Function.Periodic (deriv F) 1 := by
+    intro x
+    have hfun : (fun y : ℝ => F (y + 1)) = F := funext hFper
+    calc deriv F (x + 1) = deriv (fun y : ℝ => F (y + 1)) x := by
+          rw [deriv_comp_add_const]
+      _ = deriv F x := by rw [hfun]
+  have hψper : Function.Periodic ψ 1 := by
+    intro x
+    simp only [hψ, hσper x, hderivper x]
+  have hσne : ∀ x, σ x ≠ 0 := fun x => ne_of_gt (hσpos x)
+  have hψsmooth : ContDiff ℝ ∞ ψ := by
+    exact (hσ.inv hσne).mul (hF.iterate_deriv 1)
+  have hcongr : ∀ x ∈ uIcc (0 : ℝ) 1,
+      (σ x)⁻¹ * deriv (fun y => (σ y)⁻¹ * deriv F y) x * σ x = deriv ψ x := by
+    intro x hx
+    simp only [hψ]
+    field_simp [hσne x]
+  have hderiveq : (∫ x in (0 : ℝ)..1, deriv ψ x) = ψ 1 - ψ 0 :=
+    intervalIntegral.integral_deriv_eq_sub
+      (fun x _ => hψsmooth.differentiable (by simp) x)
+      ((hψsmooth.continuous_deriv (by simp)).continuousOn.intervalIntegrable)
+  rw [intervalIntegral.integral_congr hcongr, hderiveq]
+  have h10 : ψ 1 = ψ 0 := by simpa using hψper 0
+  rw [h10, sub_self]
+
+end DifferentialGeometry.Analysis

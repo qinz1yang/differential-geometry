@@ -1,5 +1,6 @@
 import Mathlib.Topology.Connected.Clopen
 import DifferentialGeometry.Topology.SphereSeparation.ComplementPair
+import DifferentialGeometry.Topology.Separation.TwoSided
 
 set_option autoImplicit false
 
@@ -125,34 +126,23 @@ theorem both_components_approach_of_locallyTwoSided
     [ConnectedSpace X] (p : ComplementPair S) (hS : IsConnected S)
     (hlocal : LocallyTwoSided S) :
     S ⊆ closure p.left ∧ S ⊆ closure p.right := by
-  let _ : ConnectedSpace S := Subtype.connectedSpace hS
-  have hLeftNonempty :
-      ({x : S | (x : X) ∈ closure p.left} : Set S).Nonempty := by
-    obtain ⟨x, hxS, hxCl⟩ := p.separator_inter_closure_left_nonempty
-    exact ⟨⟨x, hxS⟩, hxCl⟩
-  have hLeftUniv : {x : S | (x : X) ∈ closure p.left} = Set.univ :=
-    IsClopen.eq_univ
-      ⟨p.incident_isClosed, p.incident_isOpen hlocal⟩ hLeftNonempty
-  have hRightNonempty :
-      ({x : S | (x : X) ∈ closure p.right} : Set S).Nonempty := by
-    obtain ⟨x, hxS, hxCl⟩ := p.separator_inter_closure_right_nonempty
-    exact ⟨⟨x, hxS⟩, hxCl⟩
-  have hRightUniv : {x : S | (x : X) ∈ closure p.right} = Set.univ :=
-    IsClopen.eq_univ
-      ⟨p.swap.incident_isClosed, p.swap.incident_isOpen hlocal⟩ hRightNonempty
-  constructor
-  · intro x hxS
-    have hx : (⟨x, hxS⟩ : S) ∈
-        ({y : S | (y : X) ∈ closure p.left} : Set S) := by
-      rw [hLeftUniv]
-      exact Set.mem_univ _
-    exact hx
-  · intro x hxS
-    have hx : (⟨x, hxS⟩ : S) ∈
-        ({y : S | (y : X) ∈ closure p.right} : Set S) := by
-      rw [hRightUniv]
-      exact Set.mem_univ _
-    exact hx
+  let hlocal' : _root_.DifferentialGeometry.Topology.IsLocallyTwoSided S := by
+    intro x hx
+    obtain ⟨q⟩ := hlocal x hx
+    exact ⟨{ neighborhood := q.neighborhood
+             negative := q.negative
+             positive := q.positive
+             isOpen_neighborhood := q.isOpen_neighborhood
+             mem_neighborhood := q.mem_neighborhood
+             isConnected_negative := q.isConnected_negative
+             isConnected_positive := q.isConnected_positive
+             disjoint := q.disjoint
+             punctured_eq := q.punctured_eq
+             central_subset_closure_negative := q.central_subset_closure_negative
+             central_subset_closure_positive := q.central_subset_closure_positive }⟩
+  exact _root_.DifferentialGeometry.Topology.both_subset_closure_of_isLocallyTwoSided
+    hS p.isOpen_left p.isOpen_right p.isConnected_left p.isConnected_right
+    p.disjoint p.union_eq_compl hlocal'
 
 end ComplementPair
 

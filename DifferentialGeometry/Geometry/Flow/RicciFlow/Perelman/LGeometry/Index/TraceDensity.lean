@@ -3,6 +3,8 @@ import DifferentialGeometry.Geometry.Curvature.CurvatureOperator.Identities.Cont
 import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.LGeometry.Index.Regularized
 import DifferentialGeometry.Geometry.Metric.Defs
 import DifferentialGeometry.Geometry.Metric.SolutionBasic
+import DifferentialGeometry.Geometry.Curvature.MetricPairing
+import DifferentialGeometry.Geometry.Metric.OrthonormalBasis
 
 set_option autoImplicit false
 
@@ -30,44 +32,8 @@ variable {M : Type u} [TopologicalSpace M] [ChartedSpace H M]
   [IsManifold I ∞ M] [T2Space M] [SigmaCompactSpace M]
 variable {D : RealTimeInterval}
 
-omit [FiniteDimensional Real E] [InnerProductSpace Real E]
-  [I.Boundaryless] [T2Space M] [SigmaCompactSpace M] in
-private theorem basis_eq_gON
-    (g : SmoothRiemannianMetric I M) (x : M)
-    (e : Fin (Module.finrank Real E) → TangentSpace I x)
-    (hON : ∀ i j, g.inner x (e i) (e j) = if i = j then 1 else 0) :
-    ∃ basis : Module.Basis (Fin (Module.finrank Real E)) Real (TangentSpace I x),
-      ∀ i, basis i = e i := by
-  classical
-  let cd : InnerProductSpace.Core Real (TangentSpace I x) :=
-    g.toRiemannianMetric.toCore x
-  have hc : ContinuousAt (fun v : TangentSpace I x ↦ cd.inner v v) 0 :=
-    g.toRiemannianMetric.continuousAt x
-  have hbnd : Bornology.IsVonNBounded Real
-      {v : TangentSpace I x | RCLike.re (cd.inner v v) < 1} :=
-    g.toRiemannianMetric.isVonNBounded x
-  let : NormedAddCommGroup (TangentSpace I x) :=
-    cd.toNormedAddCommGroupOfTopology hc hbnd
-  let : InnerProductSpace Real (TangentSpace I x) :=
-    InnerProductSpace.ofCoreOfTopology cd hc hbnd
-  have : Nonempty (Fin (Module.finrank Real E)) :=
-    ⟨⟨0, NeZero.pos _⟩⟩
-  have hon : Orthonormal Real e := by
-    rw [orthonormal_iff_ite]
-    intro i j
-    change g.inner x (e i) (e j) = _
-    exact hON i j
-  have hcard : Fintype.card (Fin (Module.finrank Real E)) =
-      Module.finrank Real (TangentSpace I x) := by
-    rw [Fintype.card_fin]
-    rfl
-  let basis : Module.Basis (Fin (Module.finrank Real E)) Real
-      (TangentSpace I x) := basisOfOrthonormalOfCardEqFinrank hon hcard
-  refine ⟨basis, fun i ↦ ?_⟩
-  exact congrFun (coe_basisOfOrthonormalOfCardEqFinrank hon hcard) i
-
-omit [InnerProductSpace Real E] [I.Boundaryless] [T2Space M]
-  [SigmaCompactSpace M] in
+omit [InnerProductSpace Real E] [NeZero (Module.finrank Real E)] [I.Boundaryless]
+  [T2Space M] [SigmaCompactSpace M] in
 private theorem sum_diag_eq_trace
     (g : SmoothRiemannianMetric I M) (x : M)
     (e : Fin (Module.finrank Real E) → TangentSpace I x)
@@ -75,7 +41,9 @@ private theorem sum_diag_eq_trace
     (B : Tensor0SSpace 2 I x) :
     ∑ i, B (vec2 (e i) (e i)) = metricTracePair0SAt (I := I) g B := by
   classical
-  obtain ⟨basis, hbasis⟩ := basis_eq_gON (I := I) g x e hON
+  obtain ⟨basis, hbasis⟩ :=
+    DifferentialGeometry.Geometry.Riemannian.exists_basis_of_metric_orthonormal
+      (I := I) g x e hON
   have hONbasis : ∀ i j,
       g.inner x (basis i) (basis j) = if i = j then 1 else 0 := by
     intro i j
@@ -86,7 +54,8 @@ private theorem sum_diag_eq_trace
     (identityInvMetric (Idx := Fin (Module.finrank Real E))) hinv]
   simp [identityInvMetric, diagonalInvMetric, hbasis]
 
-omit [InnerProductSpace Real E] [SigmaCompactSpace M] in
+omit [InnerProductSpace Real E] [NeZero (Module.finrank Real E)]
+  [SigmaCompactSpace M] in
 private theorem sum_ricciSharp_sq
     (g : SmoothRiemannianMetric I M) (x : M)
     (e : Fin (Module.finrank Real E) → TangentSpace I x)
@@ -95,7 +64,9 @@ private theorem sum_ricciSharp_sq
         (ricciSharp (I := I) g x (e i)) =
       normSq0S (I := I) g x 2 (metricRicci (I := I) (M := M) g x) := by
   classical
-  obtain ⟨basis, hbasis⟩ := basis_eq_gON (I := I) g x e hON
+  obtain ⟨basis, hbasis⟩ :=
+    DifferentialGeometry.Geometry.Riemannian.exists_basis_of_metric_orthonormal
+      (I := I) g x e hON
   have hONbasis : ∀ i j,
       g.inner x (basis i) (basis j) = if i = j then 1 else 0 := by
     intro i j
@@ -129,25 +100,16 @@ private theorem sum_rm04_diag
     ∑ i, metricRm04 (I := I) (M := M) g x (vec4 (e i) A A (e i)) =
       metricRicci (I := I) (M := M) g x (vec2 A A) := by
   classical
-  obtain ⟨Asec, hAsec⟩ := ContMDiffSection.exists_eq_at
-    (I := I) (F := E) (V := TangentSpace I) (n := (⊤ : ℕ∞)) x A
   rw [metricRicci_apply, metricRicciAt_apply_eq_ricciTensor]
   rw [ricciTensor_eq_orthonormal_trace (I := I) g x A A e hON]
-  apply Finset.sum_congr rfl
+  refine Finset.sum_congr rfl ?_
   intro i _
-  obtain ⟨Esec, hEsec⟩ := ContMDiffSection.exists_eq_at
-    (I := I) (F := E) (V := TangentSpace I) (n := (⊤ : ℕ∞)) x (e i)
-  have hRm :=
-    (metricCurvatureSections (I := I) (M := M) g).rm04Realizes Esec Asec Asec Esec x
-  have hop := riemannOp_apply_smooth (cov := LeviCivita (I := I) g) (x := x)
-    Esec.contMDiff Asec.contMDiff Asec.contMDiff
-  rw [hEsec, hAsec] at hRm hop
-  change (metricCurvatureSections (I := I) (M := M) g).rm04 x
-      (vec4 (e i) A A (e i)) = _
-  rw [hRm, hop]
-  exact g.symm x _ _
+  rw [metricRm04_apply]
+  exact DifferentialGeometry.RicciFlow.metricRm04At_inner
+    (I := I) g x (e i) A A (e i)
 
-omit [InnerProductSpace Real E] [I.Boundaryless] [SigmaCompactSpace M] in
+omit [InnerProductSpace Real E] [NeZero (Module.finrank Real E)] [I.Boundaryless]
+  [SigmaCompactSpace M] in
 private theorem sum_hessian_diag
     (g : SmoothRiemannianMetric I M) (x : M) (f : M → Real)
     (hf : ContMDiff I (modelWithCornersSelf Real Real) ∞ f)

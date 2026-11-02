@@ -55,7 +55,7 @@ theorem map_fromBase_apply (e : HomotopyEquivUnder toBase fromBase) (x : X) :
     e.invFun (fromBase x) = toBase x :=
   congrArg (fun f : C(X, Y) => f x) e.map_fromBase
 
-noncomputable def refl {toBase fromBase : C(X, Y)} (h : toBase = fromBase) :
+protected noncomputable def refl {toBase fromBase : C(X, Y)} (h : toBase = fromBase) :
     HomotopyEquivUnder toBase fromBase where
   toFun := ContinuousMap.id Y
   invFun := ContinuousMap.id Y
@@ -68,7 +68,7 @@ noncomputable def refl {toBase fromBase : C(X, Y)} (h : toBase = fromBase) :
   rightInv := by
     simpa using (ContinuousMap.HomotopyRel.refl (ContinuousMap.id Y) (Set.range fromBase))
 
-noncomputable def symm (e : HomotopyEquivUnder toBase fromBase) :
+protected noncomputable def symm (e : HomotopyEquivUnder toBase fromBase) :
     HomotopyEquivUnder fromBase toBase where
   toFun := e.invFun
   invFun := e.toFun
@@ -90,7 +90,7 @@ theorem symm_symm (e : HomotopyEquivUnder toBase fromBase) : e.symm.symm = e := 
   cases e
   rfl
 
-noncomputable def trans {X₁ Y₁ Z₁ W : Type*} [TopologicalSpace X₁] [TopologicalSpace Y₁]
+protected noncomputable def trans {X₁ Y₁ Z₁ W : Type*} [TopologicalSpace X₁] [TopologicalSpace Y₁]
     [TopologicalSpace Z₁] [TopologicalSpace W]
     {toBase₁ : C(X₁, Y₁)} {fromBase₁ : C(X₁, Z₁)}
     {toBase₂ : C(X₁, Z₁)} {fromBase₂ : C(X₁, W)}
@@ -183,7 +183,7 @@ theorem toHomotopyEquiv_symm (e : HomotopyEquivUnder toBase fromBase) :
 
 @[simp]
 theorem toHomotopyEquiv_refl {toBase fromBase : C(X, Y)} (h : toBase = fromBase) :
-    (refl h).toHomotopyEquiv = ContinuousMap.HomotopyEquiv.refl Y := by
+    (HomotopyEquivUnder.refl h).toHomotopyEquiv = ContinuousMap.HomotopyEquiv.refl Y := by
   rfl
 
 @[simp]

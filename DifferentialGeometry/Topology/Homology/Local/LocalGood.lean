@@ -31,7 +31,7 @@ theorem eq_zero (h : localGood R X n A) {α : relativeHomology R X Aᶜ n}
     (hα : ∀ x (hx : x ∈ A), relativeHomologyMap R (𝟙 X) (compl_mapsTo hx) n α = 0) : α = 0 :=
   h.2 α hα
 
-theorem of_eq (h : localGood R X n A) {A' : Set X} (e : A = A') : localGood R X n A' :=
+protected theorem of_eq (h : localGood R X n A) {A' : Set X} (e : A = A') : localGood R X n A' :=
   e ▸ h
 
 theorem empty (X : TopCat.{u}) (n : ℕ) : localGood R X n (∅ : Set X) := by

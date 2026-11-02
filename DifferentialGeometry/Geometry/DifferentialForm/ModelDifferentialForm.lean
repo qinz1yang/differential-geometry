@@ -94,16 +94,16 @@ instance instModule : Module ℝ (Ω^n⟮E, F⟯) :=
     mul_smul := fun c d a => by ext x v; exact mul_smul c d ((a x) v)
     one_smul := fun a => by ext x v; exact one_smul ℝ ((a x) v) }
 
-noncomputable def extDeriv (ω : Ω^n⟮E, F⟯) : Ω^(n + 1)⟮E, F⟯ :=
+protected noncomputable def extDeriv (ω : Ω^n⟮E, F⟯) : Ω^(n + 1)⟮E, F⟯ :=
   ⟨fun x => _root_.extDeriv ω x, by
     rw [← contDiffOn_univ]
     exact DifferentialGeometry.DifferentialForm.contDiffOn_extDeriv ω.toFun
       (by simpa [contDiffOn_univ] using ω.smooth) isOpen_univ⟩
 
 @[simp]
-theorem extDeriv_apply (ω : Ω^n⟮E, F⟯) (x : E) : (extDeriv ω) x = _root_.extDeriv ω x := rfl
+protected theorem extDeriv_apply (ω : Ω^n⟮E, F⟯) (x : E) : (ModelDifferentialForm.extDeriv ω) x = _root_.extDeriv ω x := rfl
 
-theorem extDeriv_extDeriv (ω : Ω^n⟮E, F⟯) : extDeriv (extDeriv ω) = 0 := by
+protected theorem extDeriv_extDeriv (ω : Ω^n⟮E, F⟯) : ModelDifferentialForm.extDeriv (ModelDifferentialForm.extDeriv ω) = 0 := by
   apply ModelDifferentialForm.ext
   intro x
   change _root_.extDeriv (_root_.extDeriv ω.toFun) x = 0
@@ -169,12 +169,12 @@ theorem pullback_apply {E' : Type*} [NormedAddCommGroup E'] [NormedSpace ℝ E']
     (f : E → E') (hf : ContDiff ℝ ⊤ f) (ω : Ω^n⟮E', F⟯) (x : E) :
     (pullback f hf ω) x = (ω (f x)).compContinuousLinearMap (fderiv ℝ f x) := rfl
 
-theorem extDeriv_pullback {E' : Type*} [NormedAddCommGroup E'] [NormedSpace ℝ E']
+protected theorem extDeriv_pullback {E' : Type*} [NormedAddCommGroup E'] [NormedSpace ℝ E']
     (f : E → E') (hf : ContDiff ℝ ⊤ f) (ω : Ω^n⟮E', F⟯) :
-    pullback f hf (extDeriv ω) = extDeriv (pullback f hf ω) := by
+    pullback f hf (ModelDifferentialForm.extDeriv ω) = ModelDifferentialForm.extDeriv (pullback f hf ω) := by
   apply ModelDifferentialForm.ext
   intro x
-  change (extDeriv ω (f x)).compContinuousLinearMap (fderiv ℝ f x) =
+  change (ModelDifferentialForm.extDeriv ω (f x)).compContinuousLinearMap (fderiv ℝ f x) =
     _root_.extDeriv (fun y => (ω (f y)).compContinuousLinearMap (fderiv ℝ f y)) x
   exact (_root_.extDeriv_pullback (𝕜 := ℝ) (E := E) (F := E') (G := F) (n := n)
     (ω := ω.toFun) (f := f) (x := x)

@@ -5,6 +5,7 @@ Authors: DifferentialGeometry contributors
 -/
 import DifferentialGeometry.Topology.PiecewiseLinear.CompactDualBoundary
 import DifferentialGeometry.Topology.PiecewiseLinear.CompactResidualRecognition
+import DifferentialGeometry.Topology.Frontier
 
 open Set Topology
 
@@ -65,9 +66,9 @@ theorem compactDualVertexBall_inter_residual_subset_boundary
     apply closure_minimal
     · exact fun _ hx hxi => hx.2 (interior_subset hxi)
     · exact isOpen_interior.isClosed_compl
-  rintro x ⟨hxV, hxR⟩
-  exact ⟨subset_closure hxV, fun hxi => havoid hxR
-    (interior_mono (compactDualVertexBall_subset_neighborhood M K w) hxi)⟩
+  exact DifferentialGeometry.Topology.inter_subset_frontier_of_subset_of_disjoint_interior
+    (compactDualVertexBall_subset_neighborhood M K w)
+    (Set.disjoint_left.mpr fun x hxR hxi => havoid hxR hxi)
 
 theorem compactDualResidualCell_inter_neighborhood_subset_boundary
     (M K : Geometry.SimplicialComplex ℝ E3) [Finite M.faces]

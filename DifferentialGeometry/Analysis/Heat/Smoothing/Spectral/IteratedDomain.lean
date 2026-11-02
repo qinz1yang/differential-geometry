@@ -162,7 +162,7 @@ theorem exists_laplacianDomainPow_succ_lift_of_weighted_coeff_summable
         H1ComplToLp (I := I) (M := M) g u_h = u := by
   obtain ⟨v, hv⟩ := exists_iteratedResolventL2_preimage_of_weighted_coeff_summable
     (I := I) (M := M) g u (k + 1) hsum
-  refine ⟨resolvent (I := I) (M := M) g
+  refine ⟨Laplacian.resolvent (I := I) (M := M) g
       (iteratedResolventL2 (I := I) (M := M) g k v), ?_, ?_⟩
   · rw [laplacianDomainPow_succ_mem_iff]
     exact ⟨v, rfl⟩
@@ -314,12 +314,12 @@ theorem heatSemigroup_mem_laplacianDomainPow_all
   intro k
   rcases Nat.eq_zero_or_pos k with hk0 | hk_pos
   · subst hk0
-    refine ⟨resolvent (I := I) (M := M) g
+    refine ⟨Laplacian.resolvent (I := I) (M := M) g
       (oneMinusLapHeat (I := I) (M := M) g 1 t u_0), ?_, ?_⟩
     · rw [laplacianDomainPow_zero]
       exact Submodule.mem_top
     · rw [show H1ComplToLp (I := I) (M := M) g
-            (resolvent (I := I) (M := M) g
+            (Laplacian.resolvent (I := I) (M := M) g
               (oneMinusLapHeat (I := I) (M := M) g 1 t u_0)) =
           resolventL2 (I := I) (M := M) g
             (oneMinusLapHeat (I := I) (M := M) g 1 t u_0) from
@@ -331,13 +331,13 @@ theorem heatSemigroup_mem_laplacianDomainPow_all
       · exact iteratedResolventL2_oneMinusLapHeat_apply (I := I) (M := M) g 1 ht u_0
       · rw [iteratedResolventL2_one]
   · obtain ⟨k', rfl⟩ : ∃ k', k = k' + 1 := ⟨k - 1, by omega⟩
-    refine ⟨resolvent (I := I) (M := M) g
+    refine ⟨Laplacian.resolvent (I := I) (M := M) g
       (iteratedResolventL2 (I := I) (M := M) g k'
         (oneMinusLapHeat (I := I) (M := M) g (k' + 1) t u_0)), ?_, ?_⟩
     · rw [laplacianDomainPow_succ_mem_iff]
       exact ⟨oneMinusLapHeat (I := I) (M := M) g (k' + 1) t u_0, rfl⟩
     · have h_step1 : H1ComplToLp (I := I) (M := M) g
-            (resolvent (I := I) (M := M) g
+            (Laplacian.resolvent (I := I) (M := M) g
               (iteratedResolventL2 (I := I) (M := M) g k'
                 (oneMinusLapHeat (I := I) (M := M) g (k' + 1) t u_0))) =
           resolventL2 (I := I) (M := M) g

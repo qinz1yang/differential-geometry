@@ -61,10 +61,10 @@ theorem H1ComplToLp_injOn_laplacianDomain
   classical
   set f₁ := laplacianDomain.preimage (I := I) (M := M) g ⟨w₁, hw₁⟩ with hf₁_def
   set f₂ := laplacianDomain.preimage (I := I) (M := M) g ⟨w₂, hw₂⟩ with hf₂_def
-  have hw₁_eq : w₁ = resolvent (I := I) (M := M) g f₁ := by
+  have hw₁_eq : w₁ = Laplacian.resolvent (I := I) (M := M) g f₁ := by
     rw [hf₁_def]
     exact (resolvent_laplacianDomain_preimage_eq (I := I) (M := M) g ⟨w₁, hw₁⟩).symm
-  have hw₂_eq : w₂ = resolvent (I := I) (M := M) g f₂ := by
+  have hw₂_eq : w₂ = Laplacian.resolvent (I := I) (M := M) g f₂ := by
     rw [hf₂_def]
     exact (resolvent_laplacianDomain_preimage_eq (I := I) (M := M) g ⟨w₂, hw₂⟩).symm
   have h_var₁ : ∀ v : H1Compl g,

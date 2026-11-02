@@ -101,7 +101,7 @@ lemma transitionCoeffOnEuclid_contDiffOn
   have h_chart_symm : ContMDiffOn 𝓘(ℝ, EuclN) I ∞
       (fun y : EuclN => (extChartAt I α).symm ((toEuclidean (E := E)).symm y))
       (chartTargetEuclid (I := I) (M := M) α) :=
-    contMDiffOn_chart_symm (I := I) α
+    Laplacian.MetricExtension.contMDiffOn_chart_symm (I := I) α
   have h_tc : ContMDiffOn I 𝓘(ℝ, ℝ) ∞
       (transitionCoeff (E := E) (I := I) (M := M) r s α β P₀ Q)
       ((chartAt H α).source ∩ (chartAt H β).source) :=

@@ -1,5 +1,6 @@
 import Mathlib.Analysis.Calculus.MeanValue
 import Mathlib.Analysis.SpecialFunctions.Pow.Deriv
+import DifferentialGeometry.Analysis.ODE.Gronwall.IntegratingFactor
 
 set_option autoImplicit false
 
@@ -98,3 +99,40 @@ theorem metric_variation {gv rv : ℝ → ℝ} {t u η : ℝ} (ht : 0 < t) (htu 
       have := (abs_le.mp (hbd s hs)).2; linarith)
 
 end DifferentialGeometry.RicciFlow.LongTime
+
+
+namespace DifferentialGeometry.Analysis.ODE
+
+theorem exp_neg_mul_le_of_abs_deriv_le_mul {u u' : ℝ → ℝ} {a b K : ℝ}
+    (_hab : a ≤ b) (hK : 0 ≤ K) (hpos : ∀ t ∈ Set.Icc a b, 0 < u t)
+    (hcont : ContinuousOn u (Set.Icc a b))
+    (hderiv : ∀ t ∈ Set.Ioo a b, HasDerivAt u (u' t) t)
+    (hbound : ∀ t ∈ Set.Ioo a b, |u' t| ≤ K * u t) {t : ℝ} (ht : t ∈ Set.Icc a b) :
+    Real.exp (-(K * (t - a))) * u a ≤ u t ∧
+      u t ≤ Real.exp (K * (t - a)) * u a := by
+  have hsub : Set.Icc a t ⊆ Set.Icc a b := Set.Icc_subset_Icc le_rfl ht.2
+  have hmain := DifferentialGeometry.Analysis.gronwall_integrating_factor
+    (φ := u) (φ' := u') (A := fun _ : ℝ => K) (a := a) (b := t)
+    ht.1 (hcont.mono hsub)
+    (fun s hs => hderiv s ⟨hs.1, hs.2.trans_le ht.2⟩)
+    continuousOn_const
+    (fun s hs => mul_nonneg hK (hpos s (hsub hs)).le)
+    (fun s hs => hbound s ⟨hs.1, hs.2.trans_le ht.2⟩)
+  have hint : (∫ s in a..t, K) = K * (t - a) := by
+    simp [intervalIntegral.integral_const, smul_eq_mul]
+    ring
+  rw [hint] at hmain
+  constructor
+  · have hcancel : Real.exp (-(K * (t - a))) * Real.exp (K * (t - a)) = 1 := by
+      rw [← Real.exp_add]
+      ring_nf
+      simp
+    calc
+      Real.exp (-(K * (t - a))) * u a
+          ≤ Real.exp (-(K * (t - a))) *
+              (Real.exp (K * (t - a)) * u t) :=
+            mul_le_mul_of_nonneg_left hmain.2 (Real.exp_pos _).le
+      _ = u t := by rw [← mul_assoc, hcancel, one_mul]
+  · exact hmain.1
+
+end DifferentialGeometry.Analysis.ODE

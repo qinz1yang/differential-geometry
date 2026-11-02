@@ -15,6 +15,11 @@ namespace DifferentialGeometry.Topology.SphereSeparation
 noncomputable def heightLift (t : ℝ) (z : EuclideanThree) : EuclideanThree :=
   (EuclideanSpace.equivProdLast 2).symm ((EuclideanSpace.equivProdLast 2 z).1, t)
 
+private theorem heightLift_eq_general (t : ℝ) (z : EuclideanThree) :
+    heightLift t z =
+      (EuclideanSpace.equivProdLast 2).symm
+        (Manifold.heightLift t (EuclideanSpace.equivProdLast 2 z)) := rfl
+
 @[simp] theorem heightLift_height (t : ℝ) (z : EuclideanThree) : heightLift t z 2 = t := by
   exact EuclideanSpace.equivProdLast_symm_last 2 _
 

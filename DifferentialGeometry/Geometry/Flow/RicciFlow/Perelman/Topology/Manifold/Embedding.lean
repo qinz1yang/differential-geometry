@@ -33,7 +33,7 @@ private theorem isSmoothEmbedding_restrict_open
     [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimensional ℝ E]
     [TopologicalSpace H] {I J : ModelWithCorners ℝ E H}
     [TopologicalSpace M] [ChartedSpace H M] [IsManifold I ∞ M]
-    [TopologicalSpace N] [ChartedSpace H N] [IsManifold J ∞ N]
+    [TopologicalSpace N] [ChartedSpace H N]
     [I.Boundaryless] [J.Boundaryless]
     (f : M → N) (U V : Opens M) (hVU : V ≤ U)
     (hf : IsSmoothEmbedding I J ∞ (fun x : U => f x)) :

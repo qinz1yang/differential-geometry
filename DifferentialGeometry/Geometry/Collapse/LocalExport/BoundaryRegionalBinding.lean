@@ -1,6 +1,7 @@
 import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryInteriorOrientation
 import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryPointData
 import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryRegionalFamily
+import DifferentialGeometry.Geometry.Metric.DistanceToBoundary
 
 set_option autoImplicit false
 
@@ -61,38 +62,42 @@ theorem ofReal_ten_lt_of_near
   have hD10 : distanceToBoundary W g v ≤ ENNReal.ofReal 10 := not_lt.mp h10
   have htop : distanceToBoundary W g v ≠ ⊤ := ne_top_of_le_ne_top ENNReal.ofReal_ne_top hD10
   set d := (distanceToBoundary W g v).toReal with hd
-  have hd0 : 0 ≤ d := ENNReal.toReal_nonneg
   have hd10 : d ≤ 10 := by
     rw [hd, ← ENNReal.ofReal_le_ofReal_iff (by norm_num), ENNReal.ofReal_toReal htop]
     exact hD10
-  have hdpos : 0 < d := by
-    by_contra hd0'
-    have hd00 : d = 0 := le_antisymm (not_lt.mp hd0') hd0
-    rw [hd00] at hbcp
-    simp at hbcp
-  have hnρ : n * ρv < d + 3 := by
+  have hd0 : 0 ≤ d := ENNReal.toReal_nonneg
+  have hnρ : n * ρv < 13 := by
     rw [div_lt_div_iff₀ (by linarith) hρv] at hbcp
     nlinarith
   have hVρ : V * ρv < m := by
-    have h13 : n * ρv < 13 := by linarith
-    by_cases hV0 : V = 0
-    · rw [hV0, zero_mul]; exact hm
-    have hVpos : 0 < V := lt_of_le_of_ne hV (Ne.symm hV0)
-    have hn : 0 < n := by nlinarith
-    nlinarith
-  have : Nonempty (W.pieceInterior ⊤) := ⟨v⟩
+    have hV0 : 0 ≤ V := hV
+    have h1 : 13 * (V * ρv) ≤ m * (n * ρv) := by
+      nlinarith [mul_le_mul_of_nonneg_right hVn hρv.le]
+    have h2 : m * (n * ρv) < m * 13 := mul_lt_mul_of_pos_left hnρ hm
+    nlinarith [hV0]
   have hdist := (riemannianEDistOf_val_le_completion W g ĝ hle v z).trans_lt hvz
-  have htri := distanceToBoundary_le_add W g z.val v.val
-  rw [riemannianEDistOf_comm] at htri
-  have hlt : distanceToBoundary W g z < ENNReal.ofReal (10 + m) := by
-    calc distanceToBoundary W g z ≤ distanceToBoundary W g v + riemannianEDistOf g v.val z.val :=
-          htri
-      _ < ENNReal.ofReal 10 + ENNReal.ofReal m := by
-          exact ENNReal.add_lt_add_of_le_of_lt htop hD10
-            (hdist.trans_le (ENNReal.ofReal_le_ofReal hVρ.le))
-      _ = ENNReal.ofReal (10 + m) := by
-          rw [← ENNReal.ofReal_add (by norm_num) hm.le]
-  exact (lt_irrefl _) (hz.trans_lt hlt)
+  let em : PseudoEMetricSpace W.Carrier := (inducedEMetricSpace g).toPseudoEMetricSpace
+  have hbd (x : W.Carrier) :
+      @Metric.infEDist W.Carrier em x (W.model.boundary W.Carrier) =
+        distanceToBoundary W g x := by
+    rw [Metric.infEDist, distanceToBoundary]
+    simp only [iInf_subtype]
+    rfl
+  have hz' : ENNReal.ofReal (10 + m) ≤
+      @Metric.infEDist W.Carrier em z.val (W.model.boundary W.Carrier) := by
+    rw [hbd]
+    exact hz
+  have hv' : @edist W.Carrier em.toEDist v.val z.val < ENNReal.ofReal m := by
+    change riemannianEDistOf g v.val z.val < ENNReal.ofReal m
+    exact hdist.trans_le (ENNReal.ofReal_le_ofReal hVρ.le)
+  have hres := @DifferentialGeometry.Geometry.Metric.lt_infEDist_of_le_infEDist_of_edist_lt
+    W.Carrier em (W.model.boundary W.Carrier) z.val v.val (10 + m) m
+    hm (by linarith) hz' hv'
+  have hres' : ENNReal.ofReal 10 < distanceToBoundary W g v.val := by
+    rw [← hbd]
+    have hc : 10 + m - m = (10 : ℝ) := by ring
+    simpa only [hc] using hres
+  exact h10 hres'
 
 theorem margin_completion
     (hle : ∀ (x : W.pieceInterior ⊤) (v : TangentSpace (𝓡 3) x),

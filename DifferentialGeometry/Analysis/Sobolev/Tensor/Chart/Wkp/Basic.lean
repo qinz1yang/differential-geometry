@@ -519,7 +519,7 @@ def TensorAEEq
     secChartComp (I := I) (M := M) r s T α Idx Jdx
 
 omit [NeZero (Module.finrank ℝ E)] [CompactSpace M] [I.Boundaryless] in
-theorem TensorAEEq.rfl
+protected theorem TensorAEEq.rfl
     {r s : ℕ}
     (S : RSTensorSection I M r s) :
     TensorAEEq (I := I) (M := M) S S := by
@@ -527,7 +527,7 @@ theorem TensorAEEq.rfl
   exact Filter.EventuallyEq.rfl
 
 omit [NeZero (Module.finrank ℝ E)] [CompactSpace M] [I.Boundaryless] in
-theorem TensorAEEq.symm
+protected theorem TensorAEEq.symm
     {r s : ℕ}
     {S T : RSTensorSection I M r s}
     (h : TensorAEEq (I := I) (M := M) S T) :
@@ -536,7 +536,7 @@ theorem TensorAEEq.symm
   exact (h α Idx Jdx).symm
 
 omit [NeZero (Module.finrank ℝ E)] [CompactSpace M] [I.Boundaryless] in
-theorem TensorAEEq.trans
+protected theorem TensorAEEq.trans
     {r s : ℕ}
     {S T U : RSTensorSection I M r s}
     (hST : TensorAEEq (I := I) (M := M) S T)

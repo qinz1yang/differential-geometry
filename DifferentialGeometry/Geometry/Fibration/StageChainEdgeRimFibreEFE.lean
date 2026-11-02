@@ -1,6 +1,7 @@
 import DifferentialGeometry.Geometry.Collapse.EdgeDisk.FibreSaturation
 import DifferentialGeometry.Geometry.Fibration.StageChainCircleBundleBaseEFE
 import DifferentialGeometry.Geometry.Fibration.StageChainEdgeFibreDiskEFE
+import DifferentialGeometry.Topology.Manifold.OneManifold.Embedding
 
 set_option autoImplicit false
 
@@ -32,11 +33,9 @@ variable {X : Type} [mX : MetricSpace X] [ChartedSpace E3 X] [IsManifold 𝓘(�
   {Kj : ℕ} {Ξ Γ S eg c cw : Fin 3 → ℝ} {cadj : ℝ}
 
 theorem cellBoundaryInclusion_isEmbedding (n : ℕ) :
-    Topology.IsEmbedding (cellBoundaryInclusion n) := by
-  refine Topology.IsEmbedding.of_comp ?_ continuous_subtype_val
-    (g := (Subtype.val : ClosedCell n → EuclideanSpace ℝ (Fin n))) ?_
-  · exact continuous_induced_rng.2 continuous_subtype_val
-  · exact Topology.IsEmbedding.subtypeVal
+    Topology.IsEmbedding (cellBoundaryInclusion n) :=
+  (continuous_cellBoundaryInclusion n).isClosedEmbedding
+    (injective_cellBoundaryInclusion n) |>.isEmbedding
 
 theorem circle_range_eq_boundary {Y : Type*} [TopologicalSpace Y] {f : Circle → Y}
     {d : CellBoundary 2 → Y} (hf : Topology.IsEmbedding f) (hd : Topology.IsEmbedding d)
@@ -54,8 +53,10 @@ theorem circle_range_eq_boundary {Y : Type*} [TopologicalSpace Y] {f : Circle �
       ext x
       simp
     exact isConnected_iff_connectedSpace.mp h'
-  exact EdgeDisk.range_eq_of_range_subset_of_isEmbedding (F := EuclideanSpace ℝ (Fin 1))
-    (P := Circle) (Q := CellBoundary 2) hf.continuous hf.injective hd hsub
+  let _ := hconn
+  exact DifferentialGeometry.Topology.Manifold.OneManifold.range_eq_of_range_subset_of_isEmbedding
+    (F := EuclideanSpace ℝ (Fin 1)) (P := Circle) (Q := CellBoundary 2)
+    hf.continuous hf.injective hd hsub
 
 namespace Gaf02Chain
 

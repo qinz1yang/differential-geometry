@@ -5,6 +5,35 @@ noncomputable section
 open Set Function TopologicalSpace Manifold
 open scoped Manifold ContDiff Topology
 open DifferentialGeometry.Geometry.Neck DifferentialGeometry.Topology.Manifold
+
+namespace ModelWithCorners
+
+variable {E H : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
+variable [TopologicalSpace H] (I : ModelWithCorners ℝ E H) [I.Boundaryless]
+
+noncomputable def diffeomorphOfContinuousLinearEquivEuclideanProd
+    {n : ℕ} {F : Type*} [NormedAddCommGroup F] [NormedSpace ℝ F]
+    (L : E ≃L[ℝ] (EuclideanSpace ℝ (Fin n) × F)) :
+    Diffeomorph I ((𝓡 n).prod (𝓘(ℝ, F))) H
+      (EuclideanSpace ℝ (Fin n) × F) ∞ := by
+  refine
+    { toEquiv := (I.toHomeomorph.trans L.toHomeomorph).toEquiv
+      contMDiff_toFun := ?_
+      contMDiff_invFun := ?_ }
+  · have hL : ContDiff ℝ ∞ L := L.contDiff
+    exact (hL.fst.contMDiff.comp I.contMDiff).prodMk
+      (hL.snd.contMDiff.comp I.contMDiff)
+  · have hs : ContMDiff 𝓘(ℝ, E) I ∞ I.symm := by
+      rw [← contMDiffOn_univ, ← I.range_eq_univ]
+      exact I.contMDiffOn_symm
+    have hid : ContMDiff ((𝓡 n).prod (𝓘(ℝ, F)))
+        𝓘(ℝ, EuclideanSpace ℝ (Fin n) × F) ∞
+        (id : EuclideanSpace ℝ (Fin n) × F → EuclideanSpace ℝ (Fin n) × F) :=
+      contMDiff_fst.prodMk_space contMDiff_snd
+    exact hs.comp (L.symm.contDiff.contMDiff.comp hid)
+
+end ModelWithCorners
+
 namespace DifferentialGeometry.Topology.ThreeManifold.Surgery
 private abbrev InteriorE2 := EuclideanSpace ℝ (Fin 2)
 private abbrev InteriorIR := (𝓡 2).prod (𝓡∂ 1)
@@ -15,19 +44,15 @@ variable [TopologicalSpace H] (I : ModelWithCorners ℝ E H) [I.Boundaryless]
 variable (hdim : Module.finrank ℝ E = 3)
 
 def coreInteriorModelDiffeomorph : H ≃ₘ⟮I, InteriorIC⟯ (InteriorE2 × ℝ) where
-  toEquiv := (I.toHomeomorph.trans
-    ((LinearEquiv.ofFinrankEq (R := ℝ) E (InteriorE2 × ℝ) (by simpa using hdim)).toContinuousLinearEquiv.toHomeomorph)).toEquiv
-  contMDiff_toFun := by
-    let L := (LinearEquiv.ofFinrankEq (R := ℝ) E (InteriorE2 × ℝ) (by simpa using hdim)).toContinuousLinearEquiv
-    have hL : ContDiff ℝ ∞ L := L.contDiff
-    exact (hL.fst.contMDiff.comp I.contMDiff).prodMk (hL.snd.contMDiff.comp I.contMDiff)
-  contMDiff_invFun := by
-    have hs : ContMDiff 𝓘(ℝ, E) I ∞ I.symm := by
-      rw [← contMDiffOn_univ, ← I.range_eq_univ]
-      exact I.contMDiffOn_symm
-    have hid : ContMDiff InteriorIC 𝓘(ℝ, InteriorE2 × ℝ) ∞ (id : InteriorE2 × ℝ → InteriorE2 × ℝ) :=
-      contMDiff_fst.prodMk_space contMDiff_snd
-    exact hs.comp (((LinearEquiv.ofFinrankEq (R := ℝ) E (InteriorE2 × ℝ) (by simpa using hdim)).toContinuousLinearEquiv.symm.contDiff.contMDiff).comp hid)
+  toEquiv := (ModelWithCorners.diffeomorphOfContinuousLinearEquivEuclideanProd I
+    (LinearEquiv.ofFinrankEq (R := ℝ) E (InteriorE2 × ℝ)
+      (by simpa using hdim)).toContinuousLinearEquiv).toEquiv
+  contMDiff_toFun := (ModelWithCorners.diffeomorphOfContinuousLinearEquivEuclideanProd I
+    (LinearEquiv.ofFinrankEq (R := ℝ) E (InteriorE2 × ℝ)
+      (by simpa using hdim)).toContinuousLinearEquiv).contMDiff_toFun
+  contMDiff_invFun := (ModelWithCorners.diffeomorphOfContinuousLinearEquivEuclideanProd I
+    (LinearEquiv.ofFinrankEq (R := ℝ) E (InteriorE2 × ℝ)
+      (by simpa using hdim)).toContinuousLinearEquiv).contMDiff_invFun
 
 variable {M : Type*} [TopologicalSpace M] [ChartedSpace H M]
 variable {ι : Type*} {precision : ι → ℝ}

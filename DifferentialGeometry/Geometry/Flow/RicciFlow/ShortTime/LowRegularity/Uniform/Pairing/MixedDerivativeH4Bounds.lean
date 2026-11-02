@@ -4,6 +4,9 @@ import DifferentialGeometry.Geometry.Flow.RicciFlow.Compactness.Bounds.Uniform.S
 import DifferentialGeometry.Analysis.Sobolev.Embedding.Tensor.H1L6
 import DifferentialGeometry.Geometry.Flow.RicciFlow.ShortTime.LowRegularity.Uniform.Coefficients.TopOrderH3Bounds
 import DifferentialGeometry.Geometry.Flow.RicciFlow.ShortTime.LowRegularity.Uniform.Pairing.TopOrderPermutationH4Bounds
+import DifferentialGeometry.Analysis.Integration.L2.Pairing.PointwiseDomination
+import DifferentialGeometry.Analysis.Spectral.Tensor.Estimates.OperatorField.LpProduct
+import DifferentialGeometry.Analysis.Spectral.Tensor.SobolevScale.Jet.Bounds.IteratedCovariantDerivative
 
 set_option autoImplicit false
 
@@ -111,15 +114,7 @@ theorem iteratedCovGrad_comp_normSq_eq
     ‖iteratedCovGrad (I := I) g r (s + l) m
         (iteratedCovGrad (I := I) g r s l S)‖ ^ 2 =
       ‖iteratedCovGrad (I := I) g r s (l + m) S‖ ^ 2 := by
-  simp only [SmoothCcTensor.norm_def]
-  rw [tensorL2Norm_sq_toFun_eq_integral_riemannianFiberNormSq_rs
-      (I := I) (M := M) g r ((s + l) + m),
-    tensorL2Norm_sq_toFun_eq_integral_riemannianFiberNormSq_rs
-      (I := I) (M := M) g r (s + (l + m))]
-  refine MeasureTheory.integral_congr_ae (Filter.Eventually.of_forall (fun x => ?_))
-  simpa only [Nat.add_assoc] using
-    riemannianFiberNormSq_iteratedCovGrad_comp
-      (I := I) (M := M) g r s l m S x
+  rw [iteratedCovGrad_comp_norm_rs (I := I) (M := M) (r := r) g s l m S]
 
 omit [CompactSpace M] in
 omit [NeZero (Module.finrank ℝ E)] [BoundarylessManifold I M] in
@@ -131,22 +126,7 @@ theorem sum_iteratedCovGrad_covGrad_normSq_le_sum_iteratedCovGrad_normSq
         (covGrad (I := I) (M := M) g r s S)‖ ^ 2) ≤
       ∑ j ∈ Finset.range 4,
         ‖iteratedCovGrad (I := I) g r s j S‖ ^ 2 := by
-  simp only [Finset.sum_range_succ, Finset.sum_range_zero, zero_add,
-    iteratedCovGrad_zero]
-  change ‖iteratedCovGrad (I := I) g r s 1 S‖ ^ 2 +
-      ‖iteratedCovGrad (I := I) g r (s + 1) 1
-        (covGrad (I := I) (M := M) g r s S)‖ ^ 2 +
-      ‖iteratedCovGrad (I := I) g r (s + 1) 2
-        (covGrad (I := I) (M := M) g r s S)‖ ^ 2 ≤ _
-  rw [show ‖iteratedCovGrad (I := I) g r (s + 1) 1
-      (covGrad (I := I) (M := M) g r s S)‖ ^ 2 =
-      ‖iteratedCovGrad (I := I) g r s 2 S‖ ^ 2 by
-        exact iteratedCovGrad_comp_normSq_eq (I := I) (M := M) g r s 1 1 S,
-    show ‖iteratedCovGrad (I := I) g r (s + 1) 2
-      (covGrad (I := I) (M := M) g r s S)‖ ^ 2 =
-      ‖iteratedCovGrad (I := I) g r s 3 S‖ ^ 2 by
-        exact iteratedCovGrad_comp_normSq_eq (I := I) (M := M) g r s 1 2 S]
-  norm_num
+  exact sum_iteratedCovGrad_covGrad_le_four_jet (I := I) (M := M) g r s S
 
 omit [CompactSpace M] in
 omit [NeZero (Module.finrank ℝ E)] [BoundarylessManifold I M] in
@@ -182,24 +162,9 @@ private theorem inner_fiber_l632_le
           (riemannianVolumeMeasure (I := I) (M := M) g) *
         lpNorm (fiberLpFun g rC sC C) 3
           (riemannianVolumeMeasure (I := I) (M := M) g) * ‖V‖) := by
-  have hholder := fiber_mul3_l632 (I := I) (M := M) g
-    rA sA rC sC r s A C V
-  calc
-    _ = |Inner.inner ℝ Q V| := congrArg abs (real_inner_comm Q V)
-    _ ≤ K * ∫ p,
-        fiberLpFun g rA sA A p * fiberLpFun g r s V p *
-          fiberLpFun g rC sC C p
-        ∂(riemannianVolumeMeasure (I := I) (M := M) g) :=
-      abs_inner_le_integral_fiberLpFun_mul (I := I) (M := M) g r s Q V
-        rA sA rC sC A C K hQ
-    _ = K * ∫ p,
-        fiberLpFun g rA sA A p * fiberLpFun g rC sC C p *
-          fiberLpFun g r s V p
-        ∂(riemannianVolumeMeasure (I := I) (M := M) g) := by
-      congr 1
-      apply MeasureTheory.integral_congr_ae
-      exact Filter.Eventually.of_forall (fun p => by ring)
-    _ ≤ _ := mul_le_mul_of_nonneg_left hholder hK
+  have h := DifferentialGeometry.Analysis.Spectral.abs_inner_le_lpNorm_six_mul_three_mul_two
+    (I := I) (M := M) g r s Q V rA sA rC sC A C K hK hQ
+  simpa only [real_inner_comm] using h
 
 omit [NeZero (Module.finrank ℝ E)] [I.Boundaryless]
     [BoundarylessManifold I M] in
@@ -213,17 +178,9 @@ private theorem inner_fiber_linf22_le
         K * fiberLpFun g rA sA A p * fiberLpFun g rC sC C p)
     (hA : ∀ p : M, fiberLpFun g rA sA A p ≤ KA) :
     |Inner.inner ℝ V Q| ≤ K * (KA * ‖V‖ * ‖C‖) := by
-  have hholder := fiber_mul3_linf22 (I := I) (M := M) g
-    rA sA r s rC sC A V C KA hKA hA
-  calc
-    _ = |Inner.inner ℝ Q V| := congrArg abs (real_inner_comm Q V)
-    _ ≤ K * ∫ p,
-        fiberLpFun g rA sA A p * fiberLpFun g r s V p *
-          fiberLpFun g rC sC C p
-        ∂(riemannianVolumeMeasure (I := I) (M := M) g) :=
-      abs_inner_le_integral_fiberLpFun_mul (I := I) (M := M) g r s Q V
-        rA sA rC sC A C K hQ
-    _ ≤ _ := mul_le_mul_of_nonneg_left hholder hK
+  have h := DifferentialGeometry.Analysis.Spectral.abs_inner_le_of_pointwise_fiberNorm_le_mul_linf
+    (I := I) (M := M) g r s Q V rA sA rC sC A C K KA hK hKA hQ hA
+  simpa only [real_inner_comm] using h
 
 set_option backward.isDefEq.respectTransparency false in
 theorem mixed_derivative_action_pairing_h4_uniform_bound

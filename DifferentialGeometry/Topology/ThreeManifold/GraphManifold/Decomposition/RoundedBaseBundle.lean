@@ -1,4 +1,5 @@
 import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition.CertificateSphereFaces
+import DifferentialGeometry.Topology.FiberBundle.Proper
 
 set_option autoImplicit false
 
@@ -73,31 +74,9 @@ theorem isCompact_proj_preimage {K : Set R.Base} (hK : IsCompact K) :
     IsCompact (R.proj ⁻¹' K) := by
   have : LocallyCompactSpace R.Base :=
     ChartedSpace.locallyCompactSpace (EuclideanSpace ℝ (Fin 2)) R.Base
-  have hloc : ∀ b, ∃ C : Set R.Base, IsCompact C ∧ b ∈ interior C ∧ C ⊆ R.neighborhood b :=
-    fun b => exists_compact_subset (R.neighborhood b).isOpen (R.mem_neighborhood b)
-  choose C hCc hCb hCsub using hloc
-  obtain ⟨t, ht⟩ := hK.elim_finite_subcover (fun b => interior (C b)) (fun b => isOpen_interior)
-    fun b hb => mem_iUnion.mpr ⟨b, hCb b⟩
-  have hcov : R.proj ⁻¹' K = ⋃ b ∈ t, R.proj ⁻¹' (K ∩ C b) := by
-    ext x
-    simp only [mem_preimage, mem_iUnion, mem_inter_iff, exists_prop]
-    constructor
-    · intro hx
-      obtain ⟨b, hb, hxb⟩ := mem_iUnion₂.mp (ht hx)
-      exact ⟨b, hb, hx, interior_subset hxb⟩
-    · rintro ⟨b, -, hx, -⟩
-      exact hx
-  rw [hcov]
-  refine t.isCompact_biUnion fun b _ => ?_
-  have hsub : K ∩ C b ⊆ R.neighborhood b := inter_subset_right.trans (hCsub b)
-  rw [R.proj_preimage_eq_image_trivialization_symm b hsub]
-  have hM : IsCompact (Subtype.val ⁻¹' (K ∩ C b) : Set (R.neighborhood b)) := by
-    rw [Subtype.isCompact_iff, image_preimage_eq_of_subset (by
-      rw [Subtype.range_coe_subtype]
-      exact hsub)]
-    exact hK.inter_right (hCc b).isClosed
-  exact ((hM.prod isCompact_univ).image (R.trivialization b).symm.continuous).image
-    continuous_subtype_val
+  exact DifferentialGeometry.Topology.FiberBundle.isCompact_preimage_of_locallyTrivial R.proj.continuous (fun b => by
+    refine ⟨R.neighborhood b, (R.neighborhood b).isOpen.mem_nhds (R.mem_neighborhood b), ?_⟩
+    exact ⟨(R.trivialization b).toHomeomorph, fun x => R.projection_trivialization b x⟩) hK
 
 theorem isCompact_rounded : IsCompact R.rounded :=
   (R.isCompact_proj_preimage R.rounded_compact).image continuous_subtype_val

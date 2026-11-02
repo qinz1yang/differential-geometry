@@ -108,6 +108,24 @@ omit [NeZero (Module.finrank ℝ E)] in
 
 omit [SigmaCompactSpace M] in
 omit [NeZero (Module.finrank ℝ E)] in
+lemma weightedL2IsometryEquiv_basisVec
+    (i : EigenIdx (I := I) (M := M) g) :
+    weightedL2IsometryEquiv (I := I) (M := M) (g := g) (σ := σ)
+        (basisVec (I := I) (M := M) g σ i) =
+      _root_.DifferentialGeometry.Analysis.WeightedL2.basisVec
+        (fun j : EigenIdx (I := I) (M := M) g =>
+          scalarSobolevWeight (I := I) (M := M) j σ) i := by
+  ext j
+  change (basisVec (I := I) (M := M) g σ i).coeff j =
+    (_root_.DifferentialGeometry.Analysis.WeightedL2.basisVec
+      (fun j : EigenIdx (I := I) (M := M) g =>
+        scalarSobolevWeight (I := I) (M := M) j σ) i).coeff j
+  rw [basisVec_coeff,
+    _root_.DifferentialGeometry.Analysis.WeightedL2.basisVec_coeff]
+  by_cases h : j = i <;> simp [h]
+
+omit [SigmaCompactSpace M] in
+omit [NeZero (Module.finrank ℝ E)] in
 theorem hasSum_smul_basisVec_of_finite
     (T : ScalarHs (I := I) (M := M) g σ)
     (hT : T ∈ finiteSupportSubmodule (I := I) (M := M) g σ) :
@@ -165,26 +183,19 @@ theorem hasSum_smul_basisVec
     (T : ScalarHs (I := I) (M := M) g σ) :
     HasSum (fun i : EigenIdx (I := I) (M := M) g =>
       T.coeff i • basisVec (I := I) (M := M) g σ i) T := by
-  classical
-  rw [← ContinuousLinearEquiv.hasSum'
-    (e := (rescaleEquivL2 (I := I) (M := M)
-      (g := g) (σ := σ)).toContinuousLinearEquiv)]
-  have h_l2 : HasSum
+  let e := weightedL2IsometryEquiv (I := I) (M := M) (g := g) (σ := σ)
+  have hgen := _root_.DifferentialGeometry.Analysis.WeightedL2.hasSum_smul_basisVec
+    (fun i : EigenIdx (I := I) (M := M) g =>
+      scalarSobolevWeight (I := I) (M := M) i σ)
+    (fun i => scalarSobolevWeight_pos (I := I) (M := M) i σ) (e T)
+  have hmap : HasSum
       (fun i : EigenIdx (I := I) (M := M) g =>
-        lp.single 2 i
-          (Real.sqrt (scalarSobolevWeight (I := I) (M := M) i σ) *
-            T.coeff i))
-      (rescaleEquivL2 (I := I) (M := M)
-        (g := g) (σ := σ) T) := by
-    have h := lp.hasSum_single (α := EigenIdx (I := I) (M := M) g)
-      (E := fun _ => ℝ) (p := 2) (by norm_num)
-      (rescaleEquivL2 (I := I) (M := M)
-        (g := g) (σ := σ) T)
-    refine h.congr_fun (fun i => ?_)
-    rw [rescaleEquivL2_apply]
-  refine h_l2.congr_fun (fun i => ?_)
-  rw [LinearIsometryEquiv.coe_toContinuousLinearEquiv,
-    rescaleEquivL2_smul_basisVec]
+        e (T.coeff i • basisVec (I := I) (M := M) g σ i)) (e T) := by
+    refine hgen.congr_fun (fun i => ?_)
+    rw [LinearIsometryEquiv.map_smul (e := e),
+      weightedL2IsometryEquiv_basisVec]
+    rfl
+  exact (e.toContinuousLinearEquiv.hasSum').mp hmap
 
 omit [SigmaCompactSpace M] in
 omit [NeZero (Module.finrank ℝ E)] in
@@ -210,24 +221,50 @@ end ScalarHs
 
 omit [SigmaCompactSpace M] in
 omit [NeZero (Module.finrank ℝ E)] in
+private lemma finiteSupportSubmodule_dense_of_generic
+    {g : SmoothRiemannianMetric I M} {σ : ℝ} :
+    Dense (ScalarHs.finiteSupportSubmodule (I := I) (M := M) g σ :
+      Set (ScalarHs (I := I) (M := M) g σ)) := by
+  have h := _root_.DifferentialGeometry.Analysis.WeightedL2.dense_finiteSupport
+    (fun i : EigenIdx (I := I) (M := M) g =>
+      scalarSobolevWeight (I := I) (M := M) (g := g) i σ)
+    (fun i => scalarSobolevWeight_pos (I := I) (M := M) i σ)
+  let e := ScalarHs.weightedL2IsometryEquiv (I := I) (M := M) (g := g) (σ := σ)
+  have hd : Dense (e ⁻¹'
+      (_root_.DifferentialGeometry.Analysis.WeightedL2.finiteSupportSubmodule
+        (fun i : EigenIdx (I := I) (M := M) g =>
+          scalarSobolevWeight (I := I) (M := M) (g := g) i σ) :
+        Set (_root_.DifferentialGeometry.Analysis.WeightedL2
+          (fun i : EigenIdx (I := I) (M := M) g =>
+            scalarSobolevWeight (I := I) (M := M) (g := g) i σ)))) :=
+    h.preimage e.toContinuousLinearEquiv.isOpenMap
+  convert hd using 1
+  ext T
+  change T ∈ ScalarHs.finiteSupportSubmodule g σ ↔
+    e T ∈ _root_.DifferentialGeometry.Analysis.WeightedL2.finiteSupportSubmodule
+      (fun i : EigenIdx (I := I) (M := M) g =>
+        scalarSobolevWeight (I := I) (M := M) (g := g) i σ)
+  rw [ScalarHs.mem_finiteSupportSubmodule,
+    _root_.DifferentialGeometry.Analysis.WeightedL2.mem_finiteSupportSubmodule]
+  rfl
+
+omit [SigmaCompactSpace M] in
+omit [NeZero (Module.finrank ℝ E)] in
 theorem ScalarHs.finiteSupportSubmodule_topologicalClosure_eq_top
     {g : SmoothRiemannianMetric I M} {σ : ℝ} :
     (ScalarHs.finiteSupportSubmodule (I := I) (M := M)
-        g σ).topologicalClosure = ⊤ := by
-  rw [eq_top_iff]
-  intro T _
-  rw [← SetLike.mem_coe, Submodule.topologicalClosure_coe]
-  exact ScalarHs.mem_closure_finiteSupportSubmodule (I := I) (M := M) T
+        g σ).topologicalClosure = ⊤ :=
+  (Submodule.dense_iff_topologicalClosure_eq_top).mp
+    (finiteSupportSubmodule_dense_of_generic (I := I) (M := M) (g := g) (σ := σ))
 
 omit [SigmaCompactSpace M] in
 omit [NeZero (Module.finrank ℝ E)] in
 theorem ScalarHs.finiteSupportSubmodule_dense
     {g : SmoothRiemannianMetric I M} {σ : ℝ} :
     Dense (ScalarHs.finiteSupportSubmodule (I := I) (M := M) g σ :
-      Set (ScalarHs (I := I) (M := M) g σ)) := by
-  rw [Submodule.dense_iff_topologicalClosure_eq_top]
-  exact ScalarHs.finiteSupportSubmodule_topologicalClosure_eq_top
-    (I := I) (M := M)
+      Set (ScalarHs (I := I) (M := M) g σ)) :=
+  finiteSupportSubmodule_dense_of_generic
+    (I := I) (M := M) (g := g) (σ := σ)
 
 end Hs
 end Sobolev

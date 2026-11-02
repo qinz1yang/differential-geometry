@@ -1,5 +1,6 @@
 import DifferentialGeometry.Analysis.Spectral.Tensor.CovGrad.ConnectionDifference.RaisedKoszul.CometricRaise
 import DifferentialGeometry.Analysis.Spectral.Tensor.CovGrad.OperatorField.Calculus.SlotInsertion
+import DifferentialGeometry.Geometry.Operator.SymmetricEndomorphism
 
 noncomputable section
 set_option backward.isDefEq.respectTransparency false
@@ -77,14 +78,57 @@ omit [NeZero (Module.finrank ℝ E)] [CompactSpace M] [I.Boundaryless] [T2Space 
   rfl
 
 omit [BoundarylessManifold I M] in
+omit [FiniteDimensional ℝ E] [NeZero (Module.finrank ℝ E)] [CompactSpace M] [I.Boundaryless] [T2Space M] [SigmaCompactSpace M] in
+private lemma innerBilin_nondegenerate (g : SmoothRiemannianMetric I M) (x : M) :
+    (DifferentialGeometry.Geometry.Operator.continuousBilinFormToBilin
+      (TangentSpace I x) (g.inner x)).Nondegenerate := by
+  constructor
+  · intro v hv
+    by_contra hne
+    have hpos : 0 < g.inner x v v := g.pos x v hne
+    have h0 : g.inner x v v = 0 := by
+      simpa only [DifferentialGeometry.Geometry.Operator.continuousBilinFormToBilin,
+        LinearMap.mk₂_apply] using hv v
+    linarith
+  · intro w hw
+    by_contra hne
+    have hpos : 0 < g.inner x w w := g.pos x w hne
+    have h0 : g.inner x w w = 0 := by
+      simpa only [DifferentialGeometry.Geometry.Operator.continuousBilinFormToBilin,
+        LinearMap.mk₂_apply] using hw w
+    linarith
+
+omit [BoundarylessManifold I M] in
+omit [NeZero (Module.finrank ℝ E)] [CompactSpace M] [I.Boundaryless] [T2Space M] [SigmaCompactSpace M] in
+private lemma symmRaiseEndoFib_eq_symmRaiseEndoOfForm
+    (g : SmoothRiemannianMetric I M) (T : SmoothCcTensor g 0 2) (x : M) :
+    symmRaiseEndoFib (I := I) (M := M) g T x =
+      DifferentialGeometry.Geometry.Operator.symmRaiseEndoOfForm
+        (g.inner x) (innerBilin_nondegenerate (I := I) g x)
+        ⟨ccTensorBilinSymm (I := I) g T x, fun v w =>
+          ccTensorBilinSymm_symm (I := I) g T x v w⟩ := by
+  apply ContinuousLinearMap.ext
+  intro v
+  apply (metricFlatMap (I := I) g x).injective
+  ext w
+  rw [metricFlatMap_apply, metricFlatMap_apply, symmRaiseEndoFib_apply,
+    inner_metricSharp]
+  exact (DifferentialGeometry.Geometry.Operator.symmRaiseEndoOfForm_inner
+    (g.inner x) (innerBilin_nondegenerate (I := I) g x)
+    ⟨ccTensorBilinSymm (I := I) g T x, fun v w =>
+      ccTensorBilinSymm_symm (I := I) g T x v w⟩ v w).symm
+
+omit [BoundarylessManifold I M] in
 omit [NeZero (Module.finrank ℝ E)] [CompactSpace M] [I.Boundaryless] [T2Space M] [SigmaCompactSpace M] in
 lemma inner_symmRaiseEndo (g : SmoothRiemannianMetric I M)
     (T : SmoothCcTensor g 0 2) (x : M) (v w : TangentSpace I x) :
     g.inner x (symmRaiseEndoFib (I := I) (M := M) g T x v) w =
       ccTensorBilinSymm (I := I) g T x v w := by
-  rw [symmRaiseEndoFib_apply]
-  exact DifferentialGeometry.Geometry.Operator.inner_metricSharp (I := I) g x
-    (ccTensorBilinSymm (I := I) g T x v).toLinearMap w
+  rw [symmRaiseEndoFib_eq_symmRaiseEndoOfForm]
+  exact DifferentialGeometry.Geometry.Operator.symmRaiseEndoOfForm_inner
+    (g.inner x) (innerBilin_nondegenerate (I := I) g x)
+    ⟨ccTensorBilinSymm (I := I) g T x, fun v w =>
+      ccTensorBilinSymm_symm (I := I) g T x v w⟩ v w
 
 omit [SigmaCompactSpace M] in
 omit [I.Boundaryless] in
@@ -201,21 +245,24 @@ lemma symmRaiseEndo_add (g : SmoothRiemannianMetric I M)
         symmRaiseEndo (I := I) (M := M) g U := by
   apply ContMDiffSection.ext
   intro x
-  apply ContinuousLinearMap.ext
-  intro v
-  apply (metricFlatMap (I := I) g x).injective
-  ext w
-  rw [metricFlatMap_apply, metricFlatMap_apply]
-  rw [show ((symmRaiseEndo (I := I) (M := M) g T +
-      symmRaiseEndo (I := I) (M := M) g U) x) =
-      symmRaiseEndo (I := I) (M := M) g T x +
-        symmRaiseEndo (I := I) (M := M) g U x from by
-    rw [ContMDiffSection.coe_add]
-    rfl]
-  rw [add_apply, map_add]
-  simp only [symmRaiseEndo_apply, inner_symmRaiseEndo]
-  rw [add_apply, ccBilinSymm_add]
-  rw [inner_symmRaiseEndo, inner_symmRaiseEndo]
+  rw [ContMDiffSection.coe_add]
+  change symmRaiseEndoFib (I := I) (M := M) g (T + U) x =
+    symmRaiseEndoFib (I := I) (M := M) g T x +
+      symmRaiseEndoFib (I := I) (M := M) g U x
+  rw [symmRaiseEndoFib_eq_symmRaiseEndoOfForm,
+    symmRaiseEndoFib_eq_symmRaiseEndoOfForm,
+    symmRaiseEndoFib_eq_symmRaiseEndoOfForm]
+  rw [show (⟨ccTensorBilinSymm (I := I) g (T + U) x, fun v w =>
+        ccTensorBilinSymm_symm (I := I) g (T + U) x v w⟩ : SymmetricBilinForm (TangentSpace I x)) =
+      ⟨ccTensorBilinSymm (I := I) g T x, fun v w =>
+        ccTensorBilinSymm_symm (I := I) g T x v w⟩ +
+      ⟨ccTensorBilinSymm (I := I) g U x, fun v w =>
+        ccTensorBilinSymm_symm (I := I) g U x v w⟩ by
+    apply Subtype.ext
+    ext v w
+    exact ccBilinSymm_add (I := I) g T U x v w]
+  exact DifferentialGeometry.Geometry.Operator.symmRaiseEndoOfForm_add
+    (g.inner x) (innerBilin_nondegenerate (I := I) g x) _ _
 
 omit [SigmaCompactSpace M] in
 omit [I.Boundaryless] in
@@ -227,19 +274,20 @@ lemma symmRaiseEndo_smul (g : SmoothRiemannianMetric I M) (a : ℝ)
       a • symmRaiseEndo (I := I) (M := M) g T := by
   apply ContMDiffSection.ext
   intro x
-  apply ContinuousLinearMap.ext
-  intro v
-  apply (metricFlatMap (I := I) g x).injective
-  ext w
-  rw [metricFlatMap_apply, metricFlatMap_apply]
-  rw [show ((a • symmRaiseEndo (I := I) (M := M) g T) x) =
-      a • symmRaiseEndo (I := I) (M := M) g T x from by
-    rw [ContMDiffSection.coe_smul]
-    rfl]
-  rw [smul_apply, map_smul]
-  simp only [symmRaiseEndo_apply, inner_symmRaiseEndo]
-  rw [smul_apply, ccTensorBilinSymm_smul]
-  rw [inner_symmRaiseEndo, smul_eq_mul]
+  rw [ContMDiffSection.coe_smul]
+  change symmRaiseEndoFib (I := I) (M := M) g (a • T) x =
+    a • symmRaiseEndoFib (I := I) (M := M) g T x
+  rw [symmRaiseEndoFib_eq_symmRaiseEndoOfForm,
+    symmRaiseEndoFib_eq_symmRaiseEndoOfForm]
+  rw [show (⟨ccTensorBilinSymm (I := I) g (a • T) x, fun v w =>
+        ccTensorBilinSymm_symm (I := I) g (a • T) x v w⟩ : SymmetricBilinForm (TangentSpace I x)) =
+      a • (⟨ccTensorBilinSymm (I := I) g T x, fun v w =>
+        ccTensorBilinSymm_symm (I := I) g T x v w⟩ : SymmetricBilinForm (TangentSpace I x)) by
+    apply Subtype.ext
+    ext v w
+    exact ccTensorBilinSymm_smul (I := I) g a T x v w]
+  exact DifferentialGeometry.Geometry.Operator.symmRaiseEndoOfForm_smul
+    (g.inner x) (innerBilin_nondegenerate (I := I) g x) a _
 
 omit [NeZero (Module.finrank ℝ E)] in
 omit [CompactSpace M] [I.Boundaryless] [BoundarylessManifold I M] [T2Space M] [SigmaCompactSpace M] in

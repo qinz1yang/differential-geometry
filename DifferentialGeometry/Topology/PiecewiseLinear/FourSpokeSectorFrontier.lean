@@ -4,6 +4,7 @@ Released under Apache 2.0 license as described in the file LICENSE.
 Authors: DifferentialGeometry contributors
 -/
 import DifferentialGeometry.Topology.PiecewiseLinear.FourSpokeSector
+import DifferentialGeometry.Topology.Frontier
 
 open Set
 
@@ -179,20 +180,9 @@ theorem inter_frontier_eq_of_frontier_union_eq {D S T₁ T₂ A : Set Plane} {a 
     (hS : IsClosed S) (hSD : S ⊆ D) (hfr : frontier S = T₁ ∪ A ∪ T₂)
     (hT₁ : T₁ ∩ frontier D = {a}) (hT₂ : T₂ ∩ frontier D = {b})
     (ha : a ∈ A) (hb : b ∈ A) (hAD : A ⊆ frontier D) :
-    S ∩ frontier D = A := by
-  refine Subset.antisymm (fun x hx => ?_) (fun x hx => ?_)
-  · have hxfr : x ∈ frontier S := ⟨subset_closure hx.1, fun h => hx.2.2 (interior_mono hSD h)⟩
-    rw [hfr] at hxfr
-    rcases hxfr with h | h
-    · rcases h with h | h
-      · have hxa : x = a := hT₁.subset ⟨h, hx.2⟩
-        rw [hxa]
-        exact ha
-      · exact h
-    · have hxb : x = b := hT₂.subset ⟨h, hx.2⟩
-      rw [hxb]
-      exact hb
-  · exact ⟨hS.frontier_subset (by rw [hfr]; exact Or.inl (Or.inr hx)), hAD hx⟩
+    S ∩ frontier D = A :=
+  DifferentialGeometry.Topology.inter_frontier_eq_of_frontier_union_eq
+    hS hSD hfr hT₁ hT₂ ha hb hAD
 
 theorem arc_inter_subset_singleton_of_notMem {S T : Set Plane} {c w : Plane}
     (hS : IsClosed S) (harc : IsArcBetween T c w)

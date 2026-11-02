@@ -53,17 +53,6 @@ private theorem rotateForm_norm_le (Q : E ≃ₗᵢ[ℝ] E) : ‖rotateForm Q‖
 
 variable [CompleteSpace E]
 
-private theorem gramCLM_norm_le : ‖(IsCoercive.gramCLM :
-    (E →L[ℝ] E →L[ℝ] ℝ) →L[ℝ] E →L[ℝ] E)‖ ≤ 1 := by
-  apply ContinuousLinearMap.opNorm_le_bound _ zero_le_one
-  intro B
-  rw [one_mul]
-  apply ContinuousLinearMap.opNorm_le_bound _ (norm_nonneg B)
-  intro v
-  change ‖(InnerProductSpace.toDual ℝ E).symm (B v)‖ ≤ ‖B‖ * ‖v‖
-  rw [LinearIsometryEquiv.norm_map]
-  exact B.le_opNorm v
-
 theorem inverse_gram_norm_le_of_coercive {B : E →L[ℝ] E →L[ℝ] ℝ}
     (hB : ∀ v : E, (1 / 2 : ℝ) * ‖v‖ ^ 2 ≤ B v v) :
     IsUnit (IsCoercive.gramCLM B) ∧ ‖Ring.inverse (IsCoercive.gramCLM B)‖ ≤ 2 := by
@@ -103,25 +92,9 @@ private theorem inverse_metric_derivative_le
     ContDiffOn ℝ K (fun x => Ring.inverse (IsCoercive.gramCLM (B x))) U ∧
       ∀ k, k ≤ K → ∀ x ∈ U,
         ‖iteratedFDeriv ℝ k (fun y => Ring.inverse (IsCoercive.gramCLM (B y))) x‖ ≤
-          (K.factorial : ℝ) * ((K.factorial : ℝ) * 2 ^ (K + 1)) * max D 1 ^ K := by
-  let G : E → E →L[ℝ] E := fun x => IsCoercive.gramCLM (B x)
-  have hG : ContDiff ℝ ∞ G := (IsCoercive.gramCLM (F := E)).contDiff.comp hB
-  have hGderiv : ∀ k, 1 ≤ k → k ≤ K → ∀ x ∈ U,
-      ‖iteratedFDeriv ℝ k G x‖ ≤ D := by
-    intro k _ hk x hx
-    have hb := IsCoercive.gramCLM.norm_iteratedFDeriv_comp_left
-      (x := x) hB.contDiffAt (show (k : ℕ∞ω) ≤ ∞ from by simp)
-    refine hb.trans ((mul_le_mul_of_nonneg_right gramCLM_norm_le (norm_nonneg _)).trans ?_)
-    simpa only [one_mul] using hderiv k hk x hx
-  have h := Analysis.uniform_iteratedFDeriv_ringInverse_bound K 2 D
-    (fun _ : Unit => G) U hU
-    (fun _ => hG.contDiffOn.of_le (by simp))
-    (fun _ x hx => (inverse_gram_norm_le_of_coercive (hlower x hx)).1)
-    (fun _ x hx => (inverse_gram_norm_le_of_coercive (hlower x hx)).2)
-    (fun _ => hGderiv)
-  refine ⟨h.1 (), ?_⟩
-  intro k hk x hx
-  simpa only [max_eq_left (by norm_num : (1 : ℝ) ≤ 2)] using h.2 () k hk x hx
+          (K.factorial : ℝ) * ((K.factorial : ℝ) * 2 ^ (K + 1)) * max D 1 ^ K :=
+  contDiffOn_ringInverse_gramCLM K D hU
+    (hB.contDiffOn.of_le (show (K : ℕ∞ω) ≤ ∞ from by simp)) hlower hderiv
 
 end
 

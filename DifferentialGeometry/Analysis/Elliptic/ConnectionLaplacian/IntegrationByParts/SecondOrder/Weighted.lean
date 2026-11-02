@@ -1,5 +1,6 @@
 import DifferentialGeometry.Analysis.Elliptic.ConnectionLaplacian.IntegrationByParts.SecondOrder.Basic
 import DifferentialGeometry.Analysis.Integration.Measure.Chart.Localization
+import DifferentialGeometry.Geometry.Operator.DirectionalDerivative
 
 open DifferentialGeometry.TensorMetric (covariantTensorInnerPointwise)
 open DifferentialGeometry.Analysis.Elliptic
@@ -39,32 +40,22 @@ theorem pou_tangentSectionAction_finset_sum_eq_zero
     (ρ : SmoothPartitionOfUnity M I M Set.univ) (S : Finset M)
     (hsum_one : ∀ y : M, ∑ α ∈ S, (ρ α : M → ℝ) y = 1) (x : M) :
     ∑ α ∈ S, tangentSectionAction (I := I) X ((ρ α : M → ℝ)) x = 0 := by
-  classical
-  have hMDiff_each : ∀ α ∈ S,
-      MDifferentiableAt I 𝓘(ℝ) ((ρ α : M → ℝ)) x :=
-    fun α _ => (ρ α).contMDiff.mdifferentiable (by simp) x
-  rw [← tangentSectionAction_finset_sum (I := I) X S
-    (fun α => ((ρ α : M → ℝ))) x hMDiff_each]
-  have h_eq_one : (fun y : M => ∑ α ∈ S, (ρ α : M → ℝ) y) =ᶠ[𝓝 x]
-      (fun _ : M => (1 : ℝ)) :=
-    Filter.Eventually.of_forall hsum_one
-  unfold tangentSectionAction
-  have h_fun_eq : (∑ α ∈ S, (fun β => (ρ β : M → ℝ)) α) =
-      fun y : M => ∑ α ∈ S, (ρ α : M → ℝ) y := by
-    funext y; rw [Finset.sum_apply]
-  rw [h_fun_eq, Filter.EventuallyEq.mfderiv_eq h_eq_one, mfderiv_const]
-  rfl
+  exact sum_tangentSectionAction_eq_zero_of_sum_eq_const (I := I) X
+    (s := S) (f := fun α => ((ρ α : M → ℝ))) (c := 1)
+    (fun α _ => (ρ α).contMDiff.contMDiffAt)
+    (Filter.Eventually.of_forall hsum_one)
 
 theorem chartAtlasPOU_tangentSectionAction_finset_sum_eq_zero
     (X : Cₛ^∞⟮I; E, (TangentSpace I : M → Type _)⟯) (x : M) :
     ∑ α ∈ chartAtlasPOUFinset (I := I) (M := M),
         tangentSectionAction (I := I) X
           ((chartAtlasPOU I M α : M → ℝ)) x = 0 := by
-  classical
-  have hsum_one := chartAtlasPOU_finset_sum_eq_one (I := I) (M := M)
-  set ρ : SmoothPartitionOfUnity M I M Set.univ := chartAtlasPOU I M with hρ_def
-  set S : Finset M := chartAtlasPOUFinset (I := I) (M := M) with hS_def
-  exact pou_tangentSectionAction_finset_sum_eq_zero (I := I) X ρ S hsum_one x
+  exact sum_tangentSectionAction_eq_zero_of_sum_eq_const (I := I) X
+    (s := chartAtlasPOUFinset (I := I) (M := M))
+    (f := fun α => ((chartAtlasPOU I M α : M → ℝ))) (c := 1)
+    (fun α _ => (chartAtlasPOU I M α).contMDiff.contMDiffAt)
+    (Filter.Eventually.of_forall
+      (chartAtlasPOU_finset_sum_eq_one (I := I) (M := M)))
 
 end PouGradientCancellation
 

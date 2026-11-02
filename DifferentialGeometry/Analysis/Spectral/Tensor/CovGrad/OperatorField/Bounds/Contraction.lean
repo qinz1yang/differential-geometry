@@ -2,6 +2,7 @@ import DifferentialGeometry.Analysis.Spectral.Tensor.CovGrad.OperatorField.Calcu
 import DifferentialGeometry.Analysis.Spectral.Tensor.UniformChartBounds.FiberNorm.UniformBound
 import DifferentialGeometry.Geometry.Metric.TensorInner.FiberNorm.OrthonormalFrame.TensorRS
 import DifferentialGeometry.Geometry.Metric.TensorInner.TensorRS.Pairing
+import DifferentialGeometry.Analysis.FunctionalAnalysis.ContinuousLinearMap.FrobeniusNorm
 
 open DifferentialGeometry.TensorMetric (coframeS coframeS_apply covariantTensorInnerPointwise
   exists_tangent_orthonormalBasisRS_with_norm_sum fiberNormSqComponent fiberNormSqSummand
@@ -256,16 +257,13 @@ theorem riemannianFiberNormSq_comp_le_mul
             fiberNormSqComponent (I := I) (M := M) g x r s Φx n e P J :=
     fun J => fiberNormSqComponent_comp_eq (I := I) (M := M) g r s x Φx Wx e bse hbse horth K₀ J
   rw [Finset.sum_congr rfl (fun J (_ : J ∈ Finset.univ) => by rw [hcomp_eq J])]
-  refine le_trans (Finset.sum_le_sum (fun J (_ : J ∈ Finset.univ) =>
-    Finset.sum_mul_sq_le_sq_mul_sq (R := ℝ) Finset.univ
-      (fun P : Fin r → Fin n => fiberNormSqComponent (I := I) (M := M) g x 0 r Wx n e K₀ P)
-      (fun P : Fin r → Fin n => fiberNormSqComponent (I := I) (M := M) g x r s Φx n e P J))) ?_
-  rw [← Finset.mul_sum, mul_comm, hWrepr]
-  rw [show (∑ J : Fin s → Fin n,
-        ∑ P : Fin r → Fin n, (fiberNormSqComponent (I := I) (M := M) g x r s Φx n e P J) ^ 2) =
-      ∑ P : Fin r → Fin n, ∑ J : Fin s → Fin n,
-        (fiberNormSqComponent (I := I) (M := M) g x r s Φx n e P J) ^ 2 from Finset.sum_comm,
-    hΦrepr]
+  have hmat := ContinuousLinearMap.finset_sum_mul_sq_le_sum_sq_mul_sum_sq
+    (ι := Unit) (κ := Fin r → Fin n) (μ := Fin s → Fin n)
+    (B := fun _ (P : Fin r → Fin n) =>
+      fiberNormSqComponent (I := I) (M := M) g x 0 r Wx n e K₀ P)
+    (A := fun (P : Fin r → Fin n) (J : Fin s → Fin n) =>
+      fiberNormSqComponent (I := I) (M := M) g x r s Φx n e P J)
+  simpa [hWrepr, hΦrepr, mul_comm, mul_left_comm, mul_assoc] using hmat
 
 omit [CompleteSpace E] in
 omit [NeZero (Module.finrank ℝ E)] [I.Boundaryless] [BoundarylessManifold I M] in

@@ -4,6 +4,7 @@ import DifferentialGeometry.Analysis.Integration.PolarAnnulus
 import DifferentialGeometry.Geometry.Measure.Area.DirectionalEnergy
 import DifferentialGeometry.Geometry.MinimalSurface.Plateau.Energy.Affine
 import DifferentialGeometry.Geometry.MinimalSurface.Plateau.Energy.Lipschitz
+import DifferentialGeometry.Analysis.LinearAlgebra.PlanarBilinear
 
 section
 
@@ -21,24 +22,41 @@ theorem diskMapPartial_inner_self_le
     (g : SmoothRiemannianMetric 𝓘(ℝ, E) M) (U : ℂ → M) (z v : ℂ) :
     g.inner (U z) (diskMapPartial U z v) (diskMapPartial U z v) ≤
       2 * ‖v‖ ^ 2 * diskMapEnergyDensity g U z := by
-  have hv : v = v.re • (1 : ℂ) + v.im • Complex.I := by
-    apply Complex.ext <;> simp [Complex.real_smul]
-  have hpartial : diskMapPartial (E := E) U z v =
-      v.re • diskMapPartial U z 1 + v.im • diskMapPartial U z Complex.I := by
-    unfold diskMapPartial
-    erw [← map_smul, ← map_smul, ← map_add]
-    exact congrArg (fun q : ℂ => (mfderiv 𝓘(ℝ, ℂ) 𝓘(ℝ, E) U z q : E)) hv
-  let w : TangentSpace 𝓘(ℝ, E) (U z) :=
-    v.im • diskMapPartial U z 1 - v.re • diskMapPartial U z Complex.I
-  have hsum :
-      g.inner (U z) (diskMapPartial U z v) (diskMapPartial U z v) +
-        g.inner (U z) w w = 2 * ‖v‖ ^ 2 * diskMapEnergyDensity g U z := by
-    rw [hpartial]
-    simp only [w, diskMapEnergyDensity, map_add, map_sub, map_smul,
-      add_apply, sub_apply, smul_apply, smul_eq_mul]
-    rw [← Complex.normSq_eq_norm_sq, Complex.normSq_apply]
-    ring
-  exact (le_add_of_nonneg_right (metric_inner_self_nonneg g (U z) w)).trans_eq hsum
+  classical
+  let D := g.toRiemannianMetric.toCore (U z)
+  have hc : ContinuousAt
+      (fun w : TangentSpace 𝓘(ℝ, E) (U z) => D.inner w w) 0 :=
+    g.toRiemannianMetric.continuousAt (U z)
+  have hb : Bornology.IsVonNBounded ℝ
+      {w : TangentSpace 𝓘(ℝ, E) (U z) | RCLike.re (D.inner w w) < 1} :=
+    g.toRiemannianMetric.isVonNBounded (U z)
+  refine
+    letI : NormedAddCommGroup (TangentSpace 𝓘(ℝ, E) (U z)) :=
+      D.toNormedAddCommGroupOfTopology hc hb
+    letI : InnerProductSpace ℝ (TangentSpace 𝓘(ℝ, E) (U z)) :=
+      InnerProductSpace.ofCoreOfTopology D hc hb
+    ?_
+  have hnorm : ∀ w : TangentSpace 𝓘(ℝ, E) (U z),
+      ‖w‖ = Real.sqrt (g.inner (U z) w w) := by
+    intro w
+    rw [norm_eq_sqrt_real_inner]
+    rfl
+  let L : ℂ →L[ℝ] TangentSpace 𝓘(ℝ, E) (U z) :=
+    mfderiv 𝓘(ℝ, ℂ) 𝓘(ℝ, E) U z
+  have hterm (w : ℂ) : ‖L w‖ ^ 2 =
+      g.inner (U z) (diskMapPartial U z w) (diskMapPartial U z w) := by
+    rw [hnorm, Real.sq_sqrt (metric_inner_self_nonneg g (U z) _)]
+    rfl
+  have hsum : (∑ i : Fin 2, ‖L (Complex.orthonormalBasisOneI i)‖ ^ 2) =
+      g.inner (U z) (diskMapPartial U z 1) (diskMapPartial U z 1) +
+        g.inner (U z) (diskMapPartial U z Complex.I) (diskMapPartial U z Complex.I) := by
+    rw [Fin.sum_univ_two]
+    simp [Complex.coe_orthonormalBasisOneI, hterm]
+  have h := DifferentialGeometry.Analysis.norm_sq_apply_le_norm_sq_mul_sum_norm_sq L
+    Complex.orthonormalBasisOneI v
+  rw [hterm v, hsum] at h
+  rw [diskMapEnergyDensity]
+  nlinarith only [h]
 
 theorem riemannianCurveSpeed_sq_comp_le_diskMapEnergyDensity
     (g : SmoothRiemannianMetric 𝓘(ℝ, E) M) {U : ℂ → M} {c : ℝ → ℂ} {t : ℝ}

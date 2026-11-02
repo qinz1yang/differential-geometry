@@ -48,7 +48,7 @@ theorem backward_induction (r t : ℝ) (hrt : r ≤ t) (S : Set ℝ) (ht : t ∈
   have hrT : r ∈ T := hmeq ▸ hmT
   exact hrT.2 s hs
 
-theorem ball_add (Hold : FiniteVolumeHyperbolicModel.{u}) (Rold : ℝ) {q' : Hold.Carrier}
+protected theorem ball_add (Hold : FiniteVolumeHyperbolicModel.{u}) (Rold : ℝ) {q' : Hold.Carrier}
     (hq' : q' ∈ riemannianBallOf Hold.metric Hold.basepoint Rold) {ρ : ℝ} (hρ : ρ ≤ 1 / 2) :
     riemannianClosedBallOf Hold.metric q' ρ ⊆ riemannianBallOf Hold.metric Hold.basepoint (Rold + 1 / 2) := by
   intro y hy
@@ -135,7 +135,7 @@ theorem hdrift_one {P : OrientedThreeStage.{u}} {g : P.Metric} (F : Differential
       _ < 2 * α r * 1 := mul_lt_mul_of_pos_left hlog2 (mul_pos (by norm_num) hαr0)
       _ < 1 / 2 := by linarith only [hαr14]
   have hρ0 : 0 ≤ ρ := by positivity
-  have hρR := ball_add Hold Rold hq' hρ12.le
+  have hρR := LongTime.ball_add Hold Rold hq' hρ12.le
   let S : Set ℝ := {s | ∃ (hs : s ∈ Icc r t) (x : Hold.Carrier),
     mold s (hri.trans hs.1) x = w s (hW hs) ∧
     riemannianEDistOf Hold.metric q' x ≤ ENNReal.ofReal (2 * α r * Real.log (t / s))}

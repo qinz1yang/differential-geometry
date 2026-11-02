@@ -181,7 +181,7 @@ private theorem radial_smul_div_lipschitz
   · simpa only [norm_sub_rev] using hordered y hy x hx hyx
 
 private theorem radial_lipschitz_inputs
-    {E : Type*} [NormedAddCommGroup E] [NormedSpace ℂ E]
+    {E : Type*} [NormedAddCommGroup E]
     {α : ℝ → ℂ} {R : ℝ} {L : ℝ≥0}
     (hαLip : LipschitzOnWith L α (Set.Icc 0 R)) :
     LipschitzOnWith L (fun w : E => α ‖w‖) (Metric.closedBall 0 R) ∧

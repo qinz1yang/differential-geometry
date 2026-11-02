@@ -2,6 +2,7 @@ import DifferentialGeometry.Geometry.Hyperbolic.Hyperboloid.BoundaryOrbit
 import DifferentialGeometry.Geometry.Hyperbolic.Hyperboloid.Margulis
 import DifferentialGeometry.Geometry.Hyperbolic.Hyperboloid.Nilpotent
 import DifferentialGeometry.Topology.Algebra.Group.FiniteOrbit
+import DifferentialGeometry.Geometry.Hyperbolic.GroupAction.Nilpotent
 
 noncomputable section
 
@@ -18,39 +19,8 @@ theorem exists_finite_boundary_orbit_of_isNilpotent_of_finiteIndex
     ∃ ξ : Metric.sphere (0 : E) 1,
       (Set.range (fun γ : Γ => boundaryHomeomorph
         (γ : Hyperboloid E ≃ᵢ Hyperboloid E) ξ)).Finite := by
-  let K := H.map Γ.subtype
-  let e : H ≃* K := H.equivMapOfInjective Γ.subtype Γ.subtype_injective
-  let _ : Group.IsNilpotent K := (Group.isNilpotent_congr e).mp inferInstance
-  have hfreeK (k : K) (hk : k ≠ 1) (x : Hyperboloid E) :
-      (k : Hyperboloid E ≃ᵢ Hyperboloid E) x ≠ x := by
-    have hne : e.symm k ≠ 1 := by
-      intro heq
-      apply hk
-      calc
-        k = e (e.symm k) := (e.apply_symm_apply k).symm
-        _ = 1 := by rw [heq, map_one]
-    have hcoe : ((e.symm k : Γ) : Hyperboloid E ≃ᵢ Hyperboloid E) =
-        (k : Hyperboloid E ≃ᵢ Hyperboloid E) :=
-      congrArg Subtype.val (e.apply_symm_apply k)
-    rw [← hcoe]
-    exact hfree (e.symm k) hne x
-  obtain ⟨ξ, hξ⟩ := exists_boundary_orbit_encard_le_two_of_isNilpotent K hfreeK
-  let _ : MulAction Γ (Metric.sphere (0 : E) 1) :=
-    { smul := fun γ ξ => boundaryHomeomorph (γ : Hyperboloid E ≃ᵢ Hyperboloid E) ξ
-      one_smul := fun ξ => by
-        change boundaryHomeomorph (IsometryEquiv.refl (Hyperboloid E)) ξ = ξ
-        rw [boundaryHomeomorph_refl]
-        rfl
-      mul_smul := fun γ δ ξ => by
-        change boundaryHomeomorph ((δ : Hyperboloid E ≃ᵢ Hyperboloid E).trans
-          (γ : Hyperboloid E ≃ᵢ Hyperboloid E)) ξ = _
-        rw [boundaryHomeomorph_trans]
-        rfl }
-  have hfinite : (MulAction.orbit H ξ).Finite := by
-    apply (Set.finite_of_encard_le_coe hξ).subset
-    rintro y ⟨h, rfl⟩
-    exact ⟨e h, rfl⟩
-  exact ⟨ξ, MulAction.finite_orbit_of_finiteIndex H ξ hfinite⟩
+  exact DifferentialGeometry.Geometry.Hyperbolic.exists_finite_boundary_orbit_of_isNilpotent_of_finiteIndex
+    Γ.subtype Γ.subtype_injective H hfree
 
 theorem exists_pos_forall_exists_finite_boundary_orbit_small_displacement :
     ∃ ε : ℝ, 0 < ε ∧

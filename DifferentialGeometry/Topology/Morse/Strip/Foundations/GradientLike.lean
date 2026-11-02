@@ -151,7 +151,7 @@ def push (Y : (Fin n → ℝ) → Fin n → ℝ) : (x : M) → TangentSpace I x 
     (fun x => tangentLinearMapToModel (mfderiv 𝓘(ℝ, Fin n → ℝ) I d.χ (d.χ.symm x))
       (Y (d.χ.symm x))) x : Fin n → ℝ)
 
-def pushFun (b : (Fin n → ℝ) → ℝ) : M → ℝ :=
+protected def pushFun (b : (Fin n → ℝ) → ℝ) : M → ℝ :=
   Set.indicator (d.χ '' Metric.ball 0 d.R') (fun x => b (d.χ.symm x))
 
 variable {d}
@@ -189,12 +189,12 @@ theorem support_push_subset {Y : (Fin n → ℝ) → Fin n → ℝ} {K : Set (Fi
 
 theorem pushFun_apply_chart (b : (Fin n → ℝ) → ℝ) {y : Fin n → ℝ}
     (hy : y ∈ Metric.ball (0 : Fin n → ℝ) d.R') : d.pushFun b (d.χ y) = b y := by
-  unfold pushFun
+  unfold MorseNormalChart.pushFun
   rw [Set.indicator_of_mem (mem_image_of_mem _ hy), d.χ.left_inv (d.hball hy)]
 
 theorem pushFun_apply_of_notMem (b : (Fin n → ℝ) → ℝ) {x : M}
     (hx : x ∉ d.χ '' Metric.ball 0 d.R') : d.pushFun b x = 0 := by
-  unfold pushFun
+  unfold MorseNormalChart.pushFun
   rw [Set.indicator_of_notMem hx]
 
 theorem pushFun_eq_zero_of_notMem_image {b : (Fin n → ℝ) → ℝ} {K : Set (Fin n → ℝ)}
@@ -258,7 +258,7 @@ theorem contMDiff_pushFun [T2Space M] {b : (Fin n → ℝ) → ℝ} (hb : ContDi
   by_cases hx₀ : x₀ ∈ d.χ '' Metric.ball 0 d.R'
   · refine ContMDiffAt.congr_of_eventuallyEq (contMDiffAt_comp_symm hx₀ hb.contDiffAt) ?_
     filter_upwards [d.isOpen_image_ball.mem_nhds hx₀] with x hx
-    unfold pushFun
+    unfold MorseNormalChart.pushFun
     rw [Set.indicator_of_mem hx]
   · have hC : IsClosed (d.χ '' K) :=
       (hK.image_of_continuousOn (d.χ.continuousOn.mono (hKb.trans d.hball))).isClosed
@@ -446,13 +446,13 @@ theorem support_push_modelY_subset :
   support_push_subset fun _ hy => d.modelY_eq_zero_of_notMem hy
 
 theorem pushFun_bumpY_nonneg (x : M) : 0 ≤ d.pushFun d.bumpY x := by
-  unfold pushFun
+  unfold MorseNormalChart.pushFun
   by_cases hx : x ∈ d.χ '' Metric.ball 0 d.R'
   · rw [Set.indicator_of_mem hx]; exact d.bumpY_nonneg _
   · rw [Set.indicator_of_notMem hx]
 
 theorem pushFun_bumpY_le_one (x : M) : d.pushFun d.bumpY x ≤ 1 := by
-  unfold pushFun
+  unfold MorseNormalChart.pushFun
   by_cases hx : x ∈ d.χ '' Metric.ball 0 d.R'
   · rw [Set.indicator_of_mem hx]; exact d.bumpY_le_one _
   · rw [Set.indicator_of_notMem hx]; exact zero_le_one

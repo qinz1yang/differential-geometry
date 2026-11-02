@@ -5,6 +5,76 @@ set_option autoImplicit false
 open scoped Manifold ContDiff Topology ENNReal
 open Set Function Bundle Filter Metric
 noncomputable section
+
+namespace DifferentialGeometry.Geometry.Riemannian.Exponential
+
+open _root_.DifferentialGeometry.RicciFlow.LongTime
+
+attribute [-instance] DifferentialGeometry.Tensor0SBundle.tangentSpaceNormedAddCommGroup
+  DifferentialGeometry.Tensor0SBundle.tangentSpaceNormedSpace
+
+variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimensional ℝ E]
+  {H : Type*} [TopologicalSpace H] {I : ModelWithCorners ℝ E H} [I.Boundaryless]
+  {M : Type*} [TopologicalSpace M] [ChartedSpace H M] [IsManifold I ∞ M]
+  [NeZero (Module.finrank ℝ E)] [T2Space M] [SigmaCompactSpace M]
+  [RiemannianBundle (fun x : M ↦ TangentSpace I x)]
+  [PseudoEMetricSpace M] [IsRiemannianManifold I M] [CompleteSpace M]
+  [IsContinuousRiemannianBundle E (fun x : M ↦ TangentSpace I x)] [LocallyCompactSpace M]
+
+variable (g : SmoothRiemannianMetric I M) (hEnorm : IsMetricNorm g)
+
+theorem exists_ambientIsotopy_of_smallDisplacement
+    {X : ∀ y : M, TangentSpace I y}
+    (hX : ContMDiff I I.tangent ∞ (secBundle X))
+    {D U : Set M} (hD : IsCompact D) (hU : IsOpen U) (hDU : D ⊆ U)
+    (hsmall : ∀ t : ℝ, |t| ≤ 2 →
+      (∀ x ∈ U, Function.Injective
+        (mfderiv I I (scaledExp g hEnorm X t) x)) ∧
+      InjOn (scaledExp g hEnorm X t) D) :
+    ∃ (Ψ : ℝ → ℝ → M → M) (C : Set M), IsCompact C ∧
+      ContMDiff ((𝓘(ℝ, ℝ).prod 𝓘(ℝ, ℝ)).prod I) I ∞
+        (fun q : (ℝ × ℝ) × M => Ψ q.1.1 q.1.2 q.2) ∧
+      (∀ s y, Ψ s s y = y) ∧ (∀ s t u y, Ψ t u (Ψ s t y) = Ψ s u y) ∧
+      (∀ s t y, y ∉ C → Ψ s t y = y) ∧
+      (∀ t ∈ Icc (0 : ℝ) 1, ∀ x ∈ D,
+        Ψ 0 t x = expMapIntrinsic g hEnorm x (t • X x)) ∧
+      (∀ t ∈ Icc (0 : ℝ) 1, ∀ x ∈ D, Manifold.riemannianEDist I x (Ψ 0 t x) ≤
+        ENNReal.ofReal (tanLen g (secBundle X x))) ∧
+      (∀ s t : ℝ, 0 ≤ s → s ≤ t → t ≤ 1 → ∀ x ∈ D,
+        Manifold.riemannianEDist I (Ψ 0 s x) (Ψ 0 t x) ≤
+          ENNReal.ofReal (tanLen g (secBundle X x) * (t - s))) := by
+  set F : ℝ × M → M := fun q => scaledExp g hEnorm X q.1 q.2 with hF
+  have hFs : ContMDiff (𝓘(ℝ, ℝ).prod I) I ∞ F :=
+    contMDiff_scaledExp (J := 𝓘(ℝ, ℝ).prod I) g hEnorm
+      (fun q : ℝ × M => secBundle X q.2) (fun q : ℝ × M => q.1)
+      (hX.comp contMDiff_snd) contMDiff_fst
+  have hJ : IsOpen (Ioo (-2 : ℝ) 2) := isOpen_Ioo
+  obtain ⟨Ψ, C, hC, hsm, hself, hcoc, hsupp, hΨF⟩ := transfer_ambient_isotopy (I := I)
+    (F := F) (J := Ioo (-2 : ℝ) 2) (U := U) hJ hU hD hDU (a := 0) (b := 1) zero_le_one
+    (fun t ht => ⟨by linarith [ht.1], by linarith [ht.2]⟩) ⟨le_rfl, zero_le_one⟩
+    hFs.contMDiffOn
+    (fun t ht x hx => (hsmall t (abs_le.mpr ⟨ht.1.le, ht.2.le⟩)).1 x hx)
+    (fun t ht => (hsmall t (abs_le.mpr ⟨ht.1.le, ht.2.le⟩)).2)
+    (fun x _ => by
+      simp only [hF, scaledExp, zero_smul]
+      exact expMapIntrinsic_zero g hEnorm x)
+  refine ⟨Ψ, C, hC, hsm, hself, hcoc, hsupp, ?_, ?_, ?_⟩
+  · intro t ht x hx
+    rw [hΨF t ht x hx]
+    simp only [hF, scaledExp]
+  · intro t ht x hx
+    rw [hΨF t ht x hx]
+    refine (edist_scaledExp_le g hEnorm X t x).trans (ENNReal.ofReal_le_ofReal ?_)
+    have hn : 0 ≤ tanLen g (secBundle X x) := Real.sqrt_nonneg _
+    rw [abs_of_nonneg ht.1]
+    nlinarith [ht.2]
+  · intro s t hs hst ht x hx
+    rw [hΨF s ⟨hs, hst.trans ht⟩ x hx, hΨF t ⟨hs.trans hst, ht⟩ x hx]
+    simp only [hF, scaledExp, expMapIntrinsic_def, intrinsicGeodesic_smul]
+    exact intrinsicGeodesic_riemannianEDist_le g hEnorm x (X x) hst
+
+end DifferentialGeometry.Geometry.Riemannian.Exponential
+
 namespace DifferentialGeometry.RicciFlow.LongTime
 
 open DifferentialGeometry DifferentialGeometry.Geometry.Riemannian
@@ -46,37 +116,9 @@ theorem transfer_isotopy_of_field (A : CkAtlas I M) {D : Set M} (hD : IsCompact 
             ENNReal.ofReal (tanLen g (secBundle X x) * (t - s))) := by
   obtain ⟨ε, hε, hgood⟩ := transfer_family_good g hEnorm A hD hDA
   refine ⟨ε, hε, fun X hX hsmall => ?_⟩
-  set F : ℝ × M → M := fun q => scaledExp g hEnorm X q.1 q.2 with hF
-  have hFs : ContMDiff (𝓘(ℝ, ℝ).prod I) I ∞ F :=
-    contMDiff_scaledExp (J := 𝓘(ℝ, ℝ).prod I) g hEnorm (fun q : ℝ × M => secBundle X q.2)
-      (fun q : ℝ × M => q.1) (hX.comp contMDiff_snd) contMDiff_fst
-  have hJ : IsOpen (Ioo (-2 : ℝ) 2) := isOpen_Ioo
-  have hU : IsOpen A.cover := isOpen_iUnion fun i => A.isOpen_U i
-  obtain ⟨Ψ, C, hC, hsm, hself, hcoc, hsupp, hΨF⟩ := transfer_ambient_isotopy (I := I)
-    (F := F) (J := Ioo (-2 : ℝ) 2) (U := A.cover) hJ hU hD hDA (a := 0) (b := 1) zero_le_one
-    (fun t ht => ⟨by linarith [ht.1], by linarith [ht.2]⟩) ⟨le_rfl, zero_le_one⟩
-    hFs.contMDiffOn
-    (fun t ht x hx => (hgood X hX hsmall t (abs_le.mpr ⟨ht.1.le, ht.2.le⟩)).1 x hx)
-    (fun t ht => (hgood X hX hsmall t (abs_le.mpr ⟨ht.1.le, ht.2.le⟩)).2)
-    (fun x _ => by
-      simp only [hF, scaledExp, zero_smul]
-      exact expMapIntrinsic_zero g hEnorm x)
-  refine ⟨Ψ, C, hC, hsm, hself, hcoc, hsupp, ?_, ?_, ?_⟩
-  · intro t ht x hx
-    rw [hΨF t ht x hx]
-    simp only [hF, scaledExp]
-  · intro t ht x hx
-    rw [hΨF t ht x hx]
-    refine (edist_scaledExp_le g hEnorm X t x).trans (ENNReal.ofReal_le_ofReal ?_)
-    have hn : 0 ≤ tanLen g (secBundle X x) := Real.sqrt_nonneg _
-    rw [abs_of_nonneg ht.1]
-    nlinarith [ht.2]
-  · intro s t hs hst ht x hx
-    rw [hΨF s ⟨hs, hst.trans ht⟩ x hx, hΨF t ⟨hs.trans hst, ht⟩ x hx]
-    simp only [hF]
-    rw [scaledExp_eq_geodesic, scaledExp_eq_geodesic]
-    exact intrinsicGeodesic_riemannianEDist_le g hEnorm x (X x) hst |>.trans
-      (le_of_eq rfl)
+  exact DifferentialGeometry.Geometry.Riemannian.Exponential.exists_ambientIsotopy_of_smallDisplacement
+    g hEnorm hX hD (isOpen_iUnion fun i => A.isOpen_U i) hDA
+    (fun t ht => hgood X hX hsmall t ht)
 
 def secOf (v : M → TangentBundle I M) : ∀ y : M, TangentSpace I y :=
   fun y => show TangentSpace I y from (v y).snd

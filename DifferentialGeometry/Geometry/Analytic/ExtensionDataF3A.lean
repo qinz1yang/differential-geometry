@@ -1,6 +1,7 @@
 import Mathlib.Geometry.Manifold.PartitionOfUnity
 import DifferentialGeometry.Geometry.Analytic.ChartIndependenceF3A
 import DifferentialGeometry.Geometry.Metric.Pullback.Coefficients
+import DifferentialGeometry.Analysis.Calculus.SmoothGluing
 
 set_option autoImplicit false
 
@@ -124,15 +125,8 @@ def AnalyticExtensionData.ofOmega [IsManifold 𝓘(ℝ, E) ω M] {F : Type*}
 
 theorem contDiff_smul_of_tsupport_subset {F : Type*} [NormedAddCommGroup F] [NormedSpace ℝ F]
     {χ : E → ℝ} {B : E → F} {U : Set E} (hU : IsOpen U) (hχ : ContDiff ℝ ∞ χ)
-    (hB : ContDiffOn ℝ ∞ B U) (hsupp : tsupport χ ⊆ U) : ContDiff ℝ ∞ (fun z => χ z • B z) := by
-  rw [contDiff_iff_contDiffAt]
-  intro z
-  by_cases hz : z ∈ U
-  · exact hχ.contDiffAt.smul (hB.contDiffAt (hU.mem_nhds hz))
-  · have h0 : χ =ᶠ[𝓝 z] 0 := notMem_tsupport_iff_eventuallyEq.mp fun h => hz (hsupp h)
-    refine contDiffAt_const (c := (0 : F)).congr_of_eventuallyEq ?_
-    filter_upwards [h0] with w hw
-    simp only [hw, Pi.zero_apply, zero_smul]
+    (hB : ContDiffOn ℝ ∞ B U) (hsupp : tsupport χ ⊆ U) : ContDiff ℝ ∞ (fun z => χ z • B z) :=
+  DifferentialGeometry.Analysis.contDiff_smul_of_tsupport_subset hχ hB hU hsupp
 
 theorem nonempty_analyticExtensionData_of_chart [IsManifold 𝓘(ℝ, E) ω M]
     [FiniteDimensional ℝ E] (G : SmoothRiemannianMetric 𝓘(ℝ, E) M)
@@ -156,7 +150,8 @@ theorem nonempty_analyticExtensionData_of_chart [IsManifold 𝓘(ℝ, E) ω M]
     exact hVU
   refine ⟨AnalyticExtensionData.ofOmega G hP e₀
     ((contMDiffOn_of_mem_maximalAtlas he₀).mono hPs) (fun z => χ z • B z)
-    (contDiff_smul_of_tsupport_subset e₀.open_target hχ hB hsupp) ?_⟩
+    (DifferentialGeometry.Analysis.contDiff_smul_of_tsupport_subset
+      (hρ := hχ) (hg := hB) (hO := e₀.open_target) (hsub := hsupp)) ?_⟩
   intro x hx v w
   have hxs : x ∈ e₀.source := hPs hx
   have hmd : e₀.MDifferentiable 𝓘(ℝ, E) 𝓘(ℝ, E) :=

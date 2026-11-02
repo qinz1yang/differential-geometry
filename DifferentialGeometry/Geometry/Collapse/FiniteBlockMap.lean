@@ -35,6 +35,17 @@ theorem blockMap_apply_fst (p : M) (i : κ) :
 theorem blockMap_apply_snd (p : M) (i : κ) :
     (blockMap R ζ η p i).snd = R i p * ζ i p := rfl
 
+theorem blockMap_marker_one {M : Type*} (R ζ : κ → M → ℝ) (η : ∀ i, M → V i) {i : κ}
+    {x y : M} (hR : R i x = R i y) (hR0 : R i y ≠ 0) (hy : ζ i y = 1)
+    (h : blockMap R ζ η x i = blockMap R ζ η y i) : ζ i x = 1 ∧ η i x = η i y := by
+  have h2 : (blockMap R ζ η x i).snd = (blockMap R ζ η y i).snd := by rw [h]
+  have h1 : (blockMap R ζ η x i).fst = (blockMap R ζ η y i).fst := by rw [h]
+  rw [blockMap_apply_snd, blockMap_apply_snd, hR, hy, mul_one] at h2
+  have hx : ζ i x = 1 := mul_left_cancel₀ hR0 (h2.trans (mul_one _).symm)
+  refine ⟨hx, ?_⟩
+  rw [blockMap_apply_fst, blockMap_apply_fst, hR, hy, hx] at h1
+  exact smul_right_injective _ (by rwa [mul_one]) h1
+
 theorem blockMap_congr_of_eqOn [TopologicalSpace M] {U : κ → Set M} {η' : ∀ i, M → V i}
     (hsupp : ∀ i, tsupport (ζ i) ⊆ U i) (hη : ∀ i, EqOn (η i) (η' i) (U i)) :
     blockMap R ζ η = blockMap R ζ η' := by
@@ -61,6 +72,32 @@ theorem norm_blockMap_fst_le {p : M} {i : κ} {C : ℝ} (hR : 0 ≤ R i p) (hζ 
     exact mul_le_mul_of_nonneg_left (hC h0) (mul_nonneg hR hζ)
 
 end Basic
+
+theorem fderiv_apply_own_block {κ E : Type*} [Finite κ] [NormedAddCommGroup E]
+    [NormedSpace ℝ E] {V : κ → Type*} [(i : κ) → NormedAddCommGroup (V i)]
+    [(i : κ) → InnerProductSpace ℝ (V i)] (f : E → BlockSpace V) (t : κ)
+    (L : E →L[ℝ] V t) (c : ℝ) (hown : ∀ u, f u t = WithLp.toLp 2 (L u, c))
+    (u₀ : E) (hd : DifferentiableAt ℝ f u₀) (v : E) :
+    fderiv ℝ f u₀ v t = WithLp.toLp 2 (L v, 0) := by
+  have := Fintype.ofFinite κ
+  let proj : BlockSpace V →L[ℝ] WithLp 2 (V t × ℝ) :=
+    PiLp.proj (𝕜 := ℝ) 2 (fun i => WithLp 2 (V i × ℝ)) t
+  have hp : HasFDerivAt (fun y : E => ((L y, c) : V t × ℝ))
+      (L.prod (0 : E →L[ℝ] ℝ)) u₀ :=
+    L.hasFDerivAt.prodMk (hasFDerivAt_const c u₀)
+  have h2 := ((WithLp.prodContinuousLinearEquiv 2 ℝ (V t) ℝ).symm :
+    (V t × ℝ) →L[ℝ] WithLp 2 (V t × ℝ)).hasFDerivAt.comp u₀ hp
+  have h1 : HasFDerivAt (fun u => proj (f u)) (proj.comp (fderiv ℝ f u₀)) u₀ :=
+    proj.hasFDerivAt.comp _ hd.hasFDerivAt
+  have heq : (fun u => proj (f u)) =
+      (((WithLp.prodContinuousLinearEquiv 2 ℝ (V t) ℝ).symm :
+        (V t × ℝ) →L[ℝ] WithLp 2 (V t × ℝ)) ∘
+        fun y : E => ((L y, c) : V t × ℝ)) := by
+    funext u
+    exact hown u
+  rw [heq] at h1
+  have h3 := congrArg (fun L' : E →L[ℝ] WithLp 2 (V t × ℝ) => L' v) (h1.unique h2)
+  simpa [proj] using h3
 
 section Smooth
 

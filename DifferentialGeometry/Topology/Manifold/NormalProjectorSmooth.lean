@@ -45,18 +45,25 @@ theorem actualEmbeddingTangentCoordinate_eq (p x : Z)
     (DifferentialGeometry.Topology.Manifold.preferredChartTangentEquiv_symm_apply
       𝓘(ℝ, Fin k → ℝ) p x hx v).symm)
 
-def actualEmbeddingTangentCoordinates (k : ℕ) (Z : Set H)
+end DifferentialGeometry.MetricGeometry
+
+namespace DifferentialGeometry.Geometry
+
+variable {H : Type*} [NormedAddCommGroup H] [InnerProductSpace ℝ H]
+  {k : ℕ} {Z : Set H} [ChartedSpace (Fin k → ℝ) Z]
+  [IsManifold 𝓘(ℝ, Fin k → ℝ) ∞ Z]
+
+def embeddingTangentCoordinates (k : ℕ) (Z : Set H)
     [ChartedSpace (Fin k → ℝ) Z] [IsManifold 𝓘(ℝ, Fin k → ℝ) ∞ Z]
     (p x : Z) : EuclideanSpace ℝ (Fin k) →L[ℝ] H :=
   (inTangentCoordinates 𝓘(ℝ, Fin k → ℝ) 𝓘(ℝ, H) id (Subtype.val : Z → H)
     (mfderiv 𝓘(ℝ, Fin k → ℝ) 𝓘(ℝ, H) Subtype.val) p x).comp
       (PiLp.continuousLinearEquiv 2 ℝ (fun _i : Fin k => ℝ)).toContinuousLinearMap
 
-omit [FiniteDimensional ℝ H] in
-theorem actualEmbeddingTangentCoordinates_range (p x : Z)
+theorem embeddingTangentCoordinates_range (p x : Z)
     (hx : x ∈ (chartAt (Fin k → ℝ) p).source) :
-    LinearMap.range (actualEmbeddingTangentCoordinates k Z p x).toLinearMap =
-      actualZeroSetTangentSpace k Z x := by
+    LinearMap.range (embeddingTangentCoordinates k Z p x).toLinearMap =
+      DifferentialGeometry.MetricGeometry.actualZeroSetTangentSpace k Z x := by
   let D : (Fin k → ℝ) →L[ℝ] H :=
     mfderiv 𝓘(ℝ, Fin k → ℝ) 𝓘(ℝ, H) (Subtype.val : Z → H) x
   let e := DifferentialGeometry.Topology.Manifold.preferredChartTangentEquiv
@@ -67,22 +74,55 @@ theorem actualEmbeddingTangentCoordinates_range (p x : Z)
       ((e.symm : (Fin k → ℝ) →L[ℝ] (Fin k → ℝ)).comp l.toContinuousLinearMap) := by
     change Function.Surjective (fun v => e.symm (l v))
     exact e.symm.surjective.comp l.surjective
-  unfold actualEmbeddingTangentCoordinates
-  rw [actualEmbeddingTangentCoordinate_eq p x hx]
+  unfold embeddingTangentCoordinates
+  rw [DifferentialGeometry.MetricGeometry.actualEmbeddingTangentCoordinate_eq p x hx]
   change LinearMap.range (D.toLinearMap.comp (e.symm.toLinearMap.comp l.toLinearMap)) = _
   exact LinearMap.range_comp_of_range_eq_top _ (LinearMap.range_eq_top.mpr he)
+
+theorem embeddingTangentCoordinates_injective
+    (hemb : IsSmoothEmbedding 𝓘(ℝ, Fin k → ℝ) 𝓘(ℝ, H) ∞ (Subtype.val : Z → H))
+    (p x : Z) (hx : x ∈ (chartAt (Fin k → ℝ) p).source) :
+    Function.Injective (embeddingTangentCoordinates k Z p x) := by
+  unfold embeddingTangentCoordinates
+  rw [DifferentialGeometry.MetricGeometry.actualEmbeddingTangentCoordinate_eq p x hx]
+  exact ((hemb.isImmersion.mfderiv_injective (by simp) x).comp
+    (DifferentialGeometry.Topology.Manifold.preferredChartTangentEquiv
+      𝓘(ℝ, Fin k → ℝ) p x hx).symm.injective).comp
+        (PiLp.continuousLinearEquiv 2 ℝ (fun _i : Fin k => ℝ)).injective
+
+end DifferentialGeometry.Geometry
+
+namespace DifferentialGeometry.MetricGeometry
+
+variable {H : Type*} [NormedAddCommGroup H] [InnerProductSpace ℝ H]
+  [FiniteDimensional ℝ H] {k : ℕ} {Z : Set H} [ChartedSpace (Fin k → ℝ) Z]
+  [IsManifold 𝓘(ℝ, Fin k → ℝ) ∞ Z]
+
+abbrev actualEmbeddingTangentCoordinates (k : ℕ) (Z : Set H)
+    [ChartedSpace (Fin k → ℝ) Z] [IsManifold 𝓘(ℝ, Fin k → ℝ) ∞ Z]
+    (p x : Z) : EuclideanSpace ℝ (Fin k) →L[ℝ] H :=
+  DifferentialGeometry.Geometry.embeddingTangentCoordinates k Z p x
+
+omit [FiniteDimensional ℝ H] in
+theorem actualEmbeddingTangentCoordinates_eq (p x : Z) :
+    (inTangentCoordinates 𝓘(ℝ, Fin k → ℝ) 𝓘(ℝ, H) id (Subtype.val : Z → H)
+      (mfderiv 𝓘(ℝ, Fin k → ℝ) 𝓘(ℝ, H) Subtype.val) p x).comp
+        (PiLp.continuousLinearEquiv 2 ℝ (fun _i : Fin k => ℝ)).toContinuousLinearMap =
+      DifferentialGeometry.Geometry.embeddingTangentCoordinates k Z p x := rfl
+
+omit [FiniteDimensional ℝ H] in
+theorem actualEmbeddingTangentCoordinates_range (p x : Z)
+    (hx : x ∈ (chartAt (Fin k → ℝ) p).source) :
+    LinearMap.range (actualEmbeddingTangentCoordinates k Z p x).toLinearMap =
+      actualZeroSetTangentSpace k Z x := by
+  exact DifferentialGeometry.Geometry.embeddingTangentCoordinates_range p x hx
 
 omit [FiniteDimensional ℝ H] in
 theorem actualEmbeddingTangentCoordinates_injective
     (hemb : IsSmoothEmbedding 𝓘(ℝ, Fin k → ℝ) 𝓘(ℝ, H) ∞ (Subtype.val : Z → H))
     (p x : Z) (hx : x ∈ (chartAt (Fin k → ℝ) p).source) :
     Function.Injective (actualEmbeddingTangentCoordinates k Z p x) := by
-  unfold actualEmbeddingTangentCoordinates
-  rw [actualEmbeddingTangentCoordinate_eq p x hx]
-  exact ((hemb.isImmersion.mfderiv_injective (by simp) x).comp
-    (DifferentialGeometry.Topology.Manifold.preferredChartTangentEquiv
-      𝓘(ℝ, Fin k → ℝ) p x hx).symm.injective).comp
-        (PiLp.continuousLinearEquiv 2 ℝ (fun _i : Fin k => ℝ)).injective
+  exact DifferentialGeometry.Geometry.embeddingTangentCoordinates_injective hemb p x hx
 
 theorem actualNormalProjector_eq_normalGram
     (hemb : IsSmoothEmbedding 𝓘(ℝ, Fin k → ℝ) 𝓘(ℝ, H) ∞ (Subtype.val : Z → H))

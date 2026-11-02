@@ -941,13 +941,13 @@ theorem cellInclusionStep_one {n k : ℕ} (hk : k ≤ n) (c ε : ℝ)
   dsimp [cellInclusionStepFun]
   exact cellRetractionStep_decompose hk z.1
 
-theorem continuous_negPart {n k : ℕ} (hk : k ≤ n) :
+protected theorem continuous_negPart {n k : ℕ} (hk : k ≤ n) :
     Continuous (fun y : MorseModel n => negPart hk y) := by
   have h : Continuous (fun y : MorseModel n => EuclideanSplit.negPart hk (WithLp.toLp 2 y)) :=
     (EuclideanSplit.continuous_negPart hk).comp
       (PiLp.continuous_toLp (p := (2 : ENNReal)) (β := fun _ : Fin n => ℝ))
   simpa [negPart_eq_split] using h
-theorem continuous_posPart {n k : ℕ} (hk : k ≤ n) :
+protected theorem continuous_posPart {n k : ℕ} (hk : k ≤ n) :
     Continuous (fun y : MorseModel n => posPart hk y) := by
   have h : Continuous (fun y : MorseModel n => EuclideanSplit.posPart hk (WithLp.toLp 2 y)) :=
     (EuclideanSplit.continuous_posPart hk).comp
@@ -967,11 +967,11 @@ theorem continuous_cellRetractionStep {n k : ℕ} (hk : k ≤ n) :
       cellRetractionStep hk (p.1 : ℝ) p.2) := by
   dsimp [cellRetractionStep]
   have hneg' : Continuous (fun p : Set.Icc (0 : ℝ) 1 × MorseModel n => negPart hk p.2) :=
-    (continuous_negPart hk).comp continuous_snd
+    (CellAttachment.continuous_negPart hk).comp continuous_snd
   have hpair1 : Continuous (fun p : Set.Icc (0 : ℝ) 1 × MorseModel n =>
       ((p.1 : ℝ), posPart hk p.2)) :=
     (continuous_subtype_val.comp continuous_fst).prodMk
-      ((continuous_posPart hk).comp continuous_snd)
+      ((CellAttachment.continuous_posPart hk).comp continuous_snd)
   have hsmul : Continuous (fun p : ℝ × EuclideanSpace ℝ (Fin (n - k)) => p.1 • p.2) :=
     continuous_smul
   have hpos' : Continuous (fun p : Set.Icc (0 : ℝ) 1 × MorseModel n =>
@@ -984,7 +984,7 @@ theorem continuous_cellRetractionStep {n k : ℕ} (hk : k ≤ n) :
 theorem continuous_spineMap {n k : ℕ} (hk : k ≤ n) :
     Continuous (fun y : MorseModel n => spineMap hk y) := by
   dsimp [spineMap]
-  exact continuous_recombine hk |>.comp ((continuous_negPart hk).prodMk continuous_const)
+  exact continuous_recombine hk |>.comp ((CellAttachment.continuous_negPart hk).prodMk continuous_const)
 
 theorem continuous_cellMap {n k : ℕ} (r : ℝ) :
     Continuous (fun x : ClosedCell k => (cellMap r (x : EuclideanSpace ℝ (Fin k)) : MorseModel n)) := by
@@ -1059,9 +1059,9 @@ theorem isClosed_sublevel_normalForm {n k : ℕ} (hk : k ≤ n) (c a : ℝ) :
       funext y
       exact morseNormalForm_split hk c y]
     have hposc : Continuous (fun y : MorseModel n => ‖posPart hk y‖ ^ 2) :=
-      (continuous_norm.comp (continuous_posPart hk)).pow 2
+      (continuous_norm.comp (CellAttachment.continuous_posPart hk)).pow 2
     have hnegc : Continuous (fun y : MorseModel n => ‖negPart hk y‖ ^ 2) :=
-      (continuous_norm.comp (continuous_negPart hk)).pow 2
+      (continuous_norm.comp (CellAttachment.continuous_negPart hk)).pow 2
     exact (continuous_const.add ((continuous_const.mul (hposc.sub hnegc))))
   exact (isClosed_Iic.preimage hcont)
 
@@ -5869,10 +5869,10 @@ theorem continuous_modelSharpUnionRound {n k : ℕ} (hk : k ≤ n) (ε r δ : �
       modelSharpUnionBound ε r (‖negPart hk y‖ ^ 2))
   have hl : Continuous hlfun := by
     have hsc : Continuous (fun y : MorseModel n => smoothCap ε r δ (‖negPart hk y‖ ^ 2)) :=
-      (smoothCap_contDiff ε r δ).continuous.comp ((continuous_norm.comp (continuous_negPart hk)).pow 2)
+      (smoothCap_contDiff ε r δ).continuous.comp ((continuous_norm.comp (CellAttachment.continuous_negPart hk)).pow 2)
     have hB : Continuous (fun y : MorseModel n => modelSharpUnionBound ε r (‖negPart hk y‖ ^ 2)) :=
       (continuous_const.max
-        (((continuous_norm.comp (continuous_negPart hk)).pow 2).sub continuous_const))
+        (((continuous_norm.comp (CellAttachment.continuous_negPart hk)).pow 2).sub continuous_const))
     have hBpos : ∀ y : MorseModel n, 0 < modelSharpUnionBound ε r (‖negPart hk y‖ ^ 2) := fun y =>
       modelSharpUnionBound_pos (hr := by
         intro h
@@ -5882,7 +5882,7 @@ theorem continuous_modelSharpUnionRound {n k : ℕ} (hk : k ≤ n) (ε r δ : �
       (fun _ => rfl)
   have hpair : Continuous (fun y : MorseModel n =>
       (negPart hk y, hlfun y • posPart hk y)) :=
-    (continuous_negPart hk).prodMk (hl.smul (continuous_posPart hk))
+    (CellAttachment.continuous_negPart hk).prodMk (hl.smul (CellAttachment.continuous_posPart hk))
   have hmain : Continuous (fun y : MorseModel n =>
       recombine hk (negPart hk y) (hlfun y • posPart hk y)) :=
     (continuous_recombine hk).comp hpair
@@ -5898,17 +5898,17 @@ theorem continuous_modelSharpUnionUnround {n k : ℕ} (hk : k ≤ n) (ε r δ : 
       smoothCap ε r δ (‖negPart hk y‖ ^ 2))
   have hm : Continuous hmfun := by
     have hsc : Continuous (fun y : MorseModel n => smoothCap ε r δ (‖negPart hk y‖ ^ 2)) :=
-      (smoothCap_contDiff ε r δ).continuous.comp ((continuous_norm.comp (continuous_negPart hk)).pow 2)
+      (smoothCap_contDiff ε r δ).continuous.comp ((continuous_norm.comp (CellAttachment.continuous_negPart hk)).pow 2)
     have hB : Continuous (fun y : MorseModel n => modelSharpUnionBound ε r (‖negPart hk y‖ ^ 2)) :=
       (continuous_const.max
-        (((continuous_norm.comp (continuous_negPart hk)).pow 2).sub continuous_const))
+        (((continuous_norm.comp (CellAttachment.continuous_negPart hk)).pow 2).sub continuous_const))
     have hscpos : ∀ y : MorseModel n, 0 < smoothCap ε r δ (‖negPart hk y‖ ^ 2) := fun y =>
       smoothCap_pos hδ0 hδr
     exact (Real.continuous_sqrt.comp (hB.div hsc (fun y => ne_of_gt (hscpos y)))).congr
       (fun _ => rfl)
   have hpair : Continuous (fun y : MorseModel n =>
       (negPart hk y, hmfun y • posPart hk y)) :=
-    (continuous_negPart hk).prodMk (hm.smul (continuous_posPart hk))
+    (CellAttachment.continuous_negPart hk).prodMk (hm.smul (CellAttachment.continuous_posPart hk))
   have hmain : Continuous (fun y : MorseModel n =>
       recombine hk (negPart hk y) (hmfun y • posPart hk y)) :=
     (continuous_recombine hk).comp hpair

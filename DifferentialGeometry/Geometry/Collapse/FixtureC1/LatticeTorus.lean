@@ -15,6 +15,7 @@ import Mathlib.LinearAlgebra.Multilinear.FiniteDimensional
 import Mathlib.Tactic
 import Mathlib.Topology.Homotopy.Lifting
 import DifferentialGeometry.Topology.Manifold.Quotient
+import DifferentialGeometry.Geometry.Metric.FlatTorus.Net
 
 set_option autoImplicit false
 
@@ -53,8 +54,13 @@ theorem toInts_ofInts (Λ : TorusPeriods) (m : Fin 3 → ℤ) :
 def latticeVec (Λ : TorusPeriods) (n : TorusGroup Λ) : E3 :=
   WithLp.toLp 2 fun i => ((n.toInts i : ℤ) : ℝ) * Λ.L i
 
+private theorem latticeVec_eq_general (Λ : TorusPeriods) (n : TorusGroup Λ) :
+    latticeVec Λ n = DifferentialGeometry.FlatTorus.latticeVec Λ.L n.toInts := rfl
+
 theorem latticeVec_apply (Λ : TorusPeriods) (n : TorusGroup Λ) (i : Fin 3) :
-    latticeVec Λ n i = ((n.toInts i : ℤ) : ℝ) * Λ.L i := rfl
+    latticeVec Λ n i = ((n.toInts i : ℤ) : ℝ) * Λ.L i := by
+  simpa only [latticeVec_eq_general] using
+    DifferentialGeometry.FlatTorus.latticeVec_apply Λ.L n.toInts i
 
 theorem latticeVec_one (Λ : TorusPeriods) : latticeVec Λ 1 = 0 := by
   ext i

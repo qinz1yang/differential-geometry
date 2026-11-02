@@ -7,7 +7,7 @@ open Set
 
 namespace DifferentialGeometry.Topology.Flow
 
-private theorem first_return_to_closedSet
+theorem exists_first_return_to_closedSet
     {X : Type*} [TopologicalSpace X] {γ : ℝ → X} (hγ : Continuous γ)
     {K : Set X} (hK : IsClosed K) {δ : ℝ} (hδ : 0 < δ)
     (hshort : ∀ t ∈ Ioo 0 δ, γ t ∉ K) (hreturn : ∃ t > 0, γ t ∈ K) :
@@ -45,7 +45,7 @@ theorem exists_first_return_to_transverse_segment
     simpa only [Function.comp_def, id_eq, he, φ.map_zero_apply] using hcont
   have hclosed : IsClosed (σ '' Icc (-r) r) :=
     (isCompact_Icc.image_of_continuousOn hσ).isClosed
-  apply first_return_to_closedSet (φ.continuous continuous_id continuous_const) hclosed hε
+  apply exists_first_return_to_closedSet (φ.continuous continuous_id continuous_const) hclosed hε
     (hreturn := hreturn)
   intro t ht hmem
   obtain ⟨b, hb, hbe⟩ := hmem

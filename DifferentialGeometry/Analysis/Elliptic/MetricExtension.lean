@@ -34,6 +34,224 @@ private local instance : BorelSpace M := ⟨rfl⟩
 
 local notation "EuclN" => EuclideanSpace ℝ (Fin (Module.finrank ℝ E))
 
+private lemma matrix_smul_add_quad_decomp {d : ℕ}
+    (A : Matrix (Fin d) (Fin d) ℝ) (t : ℝ) (ξ : EuclideanSpace ℝ (Fin d)) :
+    ⟪ξ, DeGiorgi.matMulE
+      (t • A + (1 - t) • (1 : Matrix (Fin d) (Fin d) ℝ)) ξ⟫_ℝ =
+      t * ⟪ξ, DeGiorgi.matMulE A ξ⟫_ℝ + (1 - t) * ‖ξ‖ ^ 2 := by
+  classical
+  have h_ext : ⟪ξ, DeGiorgi.matMulE
+      (t • A + (1 - t) • (1 : Matrix (Fin d) (Fin d) ℝ)) ξ⟫_ℝ =
+      ∑ i : Fin d, ∑ j : Fin d,
+        (t * A i j + (1 - t) * (if i = j then 1 else 0)) *
+          ξ.ofLp i * ξ.ofLp j := by
+    change (DeGiorgi.matMulE _ ξ).ofLp ⬝ᵥ star ξ.ofLp = _
+    rw [DeGiorgi.matMulE_ofLp]
+    have hstar : star ξ.ofLp = ξ.ofLp := by funext i; exact star_trivial _
+    rw [hstar]
+    simp only [dotProduct, Matrix.mulVec, Matrix.add_apply, Matrix.smul_apply,
+      Matrix.one_apply]
+    refine Finset.sum_congr rfl ?_
+    intro i _
+    rw [Finset.sum_mul]
+    refine Finset.sum_congr rfl ?_
+    intro j _
+    ring
+  have h_A : ⟪ξ, DeGiorgi.matMulE A ξ⟫_ℝ =
+      ∑ i : Fin d, ∑ j : Fin d, A i j * ξ.ofLp i * ξ.ofLp j := by
+    change (DeGiorgi.matMulE A ξ).ofLp ⬝ᵥ star ξ.ofLp = _
+    rw [DeGiorgi.matMulE_ofLp]
+    have hstar : star ξ.ofLp = ξ.ofLp := by funext i; exact star_trivial _
+    rw [hstar]
+    simp only [dotProduct, Matrix.mulVec]
+    refine Finset.sum_congr rfl ?_
+    intro i _
+    rw [Finset.sum_mul]
+    refine Finset.sum_congr rfl ?_
+    intro j _
+    ring
+  have h_norm_sq : ‖ξ‖ ^ 2 =
+      ∑ i : Fin d, (ξ.ofLp i) ^ 2 := by
+    rw [EuclideanSpace.norm_sq_eq]
+    refine Finset.sum_congr rfl ?_
+    intro i _
+    rw [Real.norm_eq_abs, sq_abs]
+  rw [h_ext, h_A, h_norm_sq]
+  rw [Finset.mul_sum]
+  rw [show (1 - t) * ∑ i : Fin d, (ξ.ofLp i) ^ 2 =
+      ∑ i : Fin d, (1 - t) * (ξ.ofLp i) ^ 2 from
+        (Finset.mul_sum _ _ _)]
+  rw [show (∑ i : Fin d,
+        t * ∑ j : Fin d, A i j * ξ.ofLp i * ξ.ofLp j) +
+      ∑ i : Fin d, (1 - t) * (ξ.ofLp i) ^ 2 =
+      ∑ i : Fin d,
+        (t * ∑ j : Fin d, A i j * ξ.ofLp i * ξ.ofLp j +
+          (1 - t) * (ξ.ofLp i) ^ 2) from
+        (Finset.sum_add_distrib).symm]
+  refine Finset.sum_congr rfl ?_
+  intro i _
+  rw [show ∑ j : Fin d,
+        (t * A i j + (1 - t) * (if i = j then 1 else 0)) *
+            ξ.ofLp i * ξ.ofLp j =
+      ∑ j : Fin d,
+        ((t * A i j * ξ.ofLp i * ξ.ofLp j) +
+          ((1 - t) * (if i = j then 1 else 0) * ξ.ofLp i * ξ.ofLp j)) from by
+    refine Finset.sum_congr rfl ?_
+    intro j _
+    ring]
+  rw [Finset.sum_add_distrib]
+  congr 1
+  · rw [Finset.mul_sum]
+    refine Finset.sum_congr rfl ?_
+    intro j _
+    ring
+  · rw [Finset.sum_eq_single i]
+    · rw [ite_eq_left rfl]
+      ring
+    · intro j _ hji
+      rw [ite_eq_right (Ne.symm hji)]
+      ring
+    · intro h_not_mem
+      exact absurd (Finset.mem_univ i) h_not_mem
+
+theorem exists_smooth_coercive_matrix_extension
+    {d : ℕ} [NeZero d]
+    {U : Set (EuclideanSpace ℝ (Fin d))} (hU : IsOpen U)
+    {K : Set (EuclideanSpace ℝ (Fin d))} (hK : IsCompact K) (hKU : K ⊆ U)
+    (A : EuclideanSpace ℝ (Fin d) → Matrix (Fin d) (Fin d) ℝ)
+    (hA : ∀ i j, ContDiffOn ℝ ∞ (fun x => A x i j) U)
+    (hpos : ∀ x ∈ U, (A x).PosDef) :
+    ∃ B : EuclideanSpace ℝ (Fin d) → Matrix (Fin d) (Fin d) ℝ,
+      (∀ i j, ContDiff ℝ ∞ (fun x => B x i j)) ∧
+      (∀ x, (B x).IsHermitian) ∧
+      (∀ x ∈ K, B x = A x) ∧
+      ∃ lam : ℝ, 0 < lam ∧
+        ∀ x (ξ : EuclideanSpace ℝ (Fin d)),
+          lam * ‖ξ‖ ^ 2 ≤ ⟪ξ, DeGiorgi.matMulE (B x) ξ⟫_ℝ := by
+  classical
+  obtain ⟨χ, hχ_smooth, hχ_compact, hχ_one, hχ_support, hχ_range⟩ :=
+    DifferentialGeometry.Analysis.exists_bump_compact hK hU hKU
+  have hχ_one' : ∀ x ∈ K, χ x = 1 := fun _ hx =>
+    hχ_one.self_of_nhdsSet hx
+  have hχ_tsupport_compact : IsCompact (tsupport χ) := hχ_compact
+  obtain ⟨lamA, hlamA_pos, hlamA_bound⟩ :=
+    DifferentialGeometry.Analysis.Schauder.exists_uniform_matrix_quadratic_lower_bound
+      hχ_tsupport_compact A
+      (fun i j => (hA i j).continuousOn.mono hχ_support)
+      (fun x hx => hpos x (hχ_support hx))
+  have hlamA_inner : ∀ x ∈ tsupport χ, ∀ ξ : EuclideanSpace ℝ (Fin d),
+      lamA * ‖ξ‖ ^ 2 ≤ ⟪ξ, DeGiorgi.matMulE (A x) ξ⟫_ℝ := by
+    intro x hx ξ
+    have h := hlamA_bound x hx ξ
+    change lamA * ‖ξ‖ ^ 2 ≤
+      (DeGiorgi.matMulE (A x) ξ).ofLp ⬝ᵥ star ξ.ofLp
+    rw [DeGiorgi.matMulE_ofLp, dotProduct_comm]
+    exact h
+  let B : EuclideanSpace ℝ (Fin d) → Matrix (Fin d) (Fin d) ℝ :=
+    fun x => χ x • A x + (1 - χ x) • (1 : Matrix (Fin d) (Fin d) ℝ)
+  have hB_smooth : ∀ i j, ContDiff ℝ ∞ (fun x => B x i j) := by
+    intro i j
+    set f : EuclideanSpace ℝ (Fin d) → ℝ := fun x => B x i j with hf_def
+    set s : Set (EuclideanSpace ℝ (Fin d)) := U with hs_def
+    set t : Set (EuclideanSpace ℝ (Fin d)) := (tsupport χ)ᶜ with ht_def
+    have hcov : s ∪ t = Set.univ := by
+      refine Set.eq_univ_of_forall ?_
+      intro x
+      by_cases hx : x ∈ tsupport χ
+      · exact Or.inl (hχ_support hx)
+      · exact Or.inr hx
+    have hf_s : ContDiffOn ℝ ∞ f s := by
+      change ContDiffOn ℝ ∞ (fun x =>
+        χ x * A x i j + (1 - χ x) * (if i = j then 1 else 0)) s
+      refine ContDiffOn.add ?_ ?_
+      · exact hχ_smooth.contDiffOn.mul (hA i j)
+      · exact (contDiffOn_const.sub hχ_smooth.contDiffOn).mul contDiffOn_const
+    have hf_t : ContDiffOn ℝ ∞ f t := by
+      have hconst : ∀ x ∈ t, f x =
+          (if i = j then (1 : ℝ) else 0) := by
+        intro x hx
+        have hχ_zero : χ x = 0 := image_eq_zero_of_notMem_tsupport hx
+        change χ x * A x i j + (1 - χ x) * (if i = j then 1 else 0) = _
+        rw [hχ_zero]
+        ring
+      exact contDiffOn_const.congr hconst
+    exact contDiff_of_contDiffOn_union_of_isOpen hf_s hf_t hcov hU
+      (isClosed_tsupport χ).isOpen_compl
+  have hB_herm : ∀ x, (B x).IsHermitian := by
+    intro x
+    by_cases hx : x ∈ tsupport χ
+    · have hAherm : (A x).IsHermitian := (hpos x (hχ_support hx)).isHermitian
+      refine Matrix.IsHermitian.ext ?_
+      intro i j
+      have hsym : A x i j = A x j i := by
+        simpa using (hAherm.apply i j).symm
+      have h_one : (1 : Matrix (Fin d) (Fin d) ℝ) i j =
+          (1 : Matrix (Fin d) (Fin d) ℝ) j i := by
+        by_cases hij : i = j
+        · subst hij
+          rfl
+        · rw [Matrix.one_apply, Matrix.one_apply, ite_eq_right hij,
+            ite_eq_right (Ne.symm hij)]
+      change star (χ x * A x j i + (1 - χ x) *
+          (1 : Matrix (Fin d) (Fin d) ℝ) j i) =
+        χ x * A x i j + (1 - χ x) *
+          (1 : Matrix (Fin d) (Fin d) ℝ) i j
+      rw [h_one, hsym]
+      simp
+    · have hB_one : B x = 1 := by
+        ext i j
+        have hχ_zero : χ x = 0 := image_eq_zero_of_notMem_tsupport hx
+        simp [B, hχ_zero]
+      rw [hB_one]
+      exact Matrix.isHermitian_one
+  have hB_agree : ∀ x ∈ K, B x = A x := by
+    intro x hx
+    ext i j
+    have hχ_one_x : χ x = 1 := hχ_one' x hx
+    simp [B, hχ_one_x]
+  refine ⟨B, hB_smooth, hB_herm, hB_agree, min 1 lamA,
+    lt_min one_pos hlamA_pos, ?_⟩
+  intro x ξ
+  by_cases hx : x ∈ tsupport χ
+  · have hq := matrix_smul_add_quad_decomp (A x) (χ x) ξ
+    have hχ_mem : χ x ∈ Set.Icc (0 : ℝ) 1 := hχ_range (Set.mem_range_self x)
+    have hχ_nn : 0 ≤ χ x := hχ_mem.1
+    have hχ_le : χ x ≤ 1 := hχ_mem.2
+    have hAcoer : min 1 lamA * ‖ξ‖ ^ 2 ≤
+        ⟪ξ, DeGiorgi.matMulE (A x) ξ⟫_ℝ := by
+      exact (mul_le_mul_of_nonneg_right (min_le_right 1 lamA)
+        (sq_nonneg ‖ξ‖)).trans (hlamA_inner x hx ξ)
+    have hnorm : min 1 lamA * ‖ξ‖ ^ 2 ≤ ‖ξ‖ ^ 2 := by
+      simpa using mul_le_mul_of_nonneg_right (min_le_left 1 lamA) (sq_nonneg ‖ξ‖)
+    have h1 : χ x * (min 1 lamA * ‖ξ‖ ^ 2) ≤
+        χ x * ⟪ξ, DeGiorgi.matMulE (A x) ξ⟫_ℝ :=
+      mul_le_mul_of_nonneg_left hAcoer hχ_nn
+    have h2 : (1 - χ x) * (min 1 lamA * ‖ξ‖ ^ 2) ≤
+        (1 - χ x) * ‖ξ‖ ^ 2 :=
+      mul_le_mul_of_nonneg_left hnorm (sub_nonneg.mpr hχ_le)
+    rw [show B x = χ x • A x + (1 - χ x) •
+      (1 : Matrix (Fin d) (Fin d) ℝ) from rfl, hq]
+    calc
+      min 1 lamA * ‖ξ‖ ^ 2 =
+          χ x * (min 1 lamA * ‖ξ‖ ^ 2) +
+            (1 - χ x) * (min 1 lamA * ‖ξ‖ ^ 2) := by ring
+      _ ≤ χ x * ⟪ξ, DeGiorgi.matMulE (A x) ξ⟫_ℝ +
+            (1 - χ x) * ‖ξ‖ ^ 2 := add_le_add h1 h2
+  · have hB_one : B x = 1 := by
+      ext i j
+      have hχ_zero : χ x = 0 := image_eq_zero_of_notMem_tsupport hx
+      simp [B, hχ_zero]
+    have hq : ⟪ξ, DeGiorgi.matMulE (B x) ξ⟫_ℝ = ‖ξ‖ ^ 2 := by
+      rw [hB_one]
+      have hmul1 : DeGiorgi.matMulE
+          (1 : Matrix (Fin d) (Fin d) ℝ) ξ = ξ := by
+        apply WithLp.ofLp_injective 2
+        rw [DeGiorgi.matMulE_ofLp]
+        exact Matrix.one_mulVec _
+      rw [hmul1, real_inner_self_eq_norm_sq]
+    rw [hq]
+    simpa using mul_le_mul_of_nonneg_right (min_le_left 1 lamA) (sq_nonneg ‖ξ‖)
+
 def chartTargetEuclid (α : M) : Set EuclN :=
   toEuclidean '' (extChartAt I α).target
 
@@ -74,7 +292,7 @@ def weightedInvGramOnEuclid (g : SmoothRiemannianMetric I M) (α : M)
   densityOnEuclid (I := I) g α y * invGramOnEuclid (I := I) g α i j y
 
 omit [NeZero (Module.finrank ℝ E)] in
-lemma contMDiffOn_chart_symm (α : M) :
+protected lemma contMDiffOn_chart_symm (α : M) :
     ContMDiffOn 𝓘(ℝ, EuclN) I ∞
       (fun y : EuclN => (extChartAt I α).symm ((toEuclidean (E := E)).symm y))
       (chartTargetEuclid (I := I) (M := M) α) := by
@@ -116,7 +334,7 @@ lemma gramOnEuclid_contDiffOn
   have h_chart : ContMDiffOn 𝓘(ℝ, EuclN) I ∞
       (fun y : EuclN => (extChartAt I α).symm ((toEuclidean (E := E)).symm y))
       (chartTargetEuclid (I := I) (M := M) α) :=
-    contMDiffOn_chart_symm (I := I) α
+    MetricExtension.contMDiffOn_chart_symm (I := I) α
   have h_g : ContMDiffOn I 𝓘(ℝ) ∞
       (fun x : M => DifferentialGeometry.Tensor.Coordinates.chartGramMatrix g α x i j)
       (trivializationAt E (TangentSpace I) α).baseSet :=
@@ -137,7 +355,7 @@ lemma invGramOnEuclid_contDiffOn
   have h_chart : ContMDiffOn 𝓘(ℝ, EuclN) I ∞
       (fun y : EuclN => (extChartAt I α).symm ((toEuclidean (E := E)).symm y))
       (chartTargetEuclid (I := I) (M := M) α) :=
-    contMDiffOn_chart_symm (I := I) α
+    MetricExtension.contMDiffOn_chart_symm (I := I) α
   have h_g : ContMDiffOn I 𝓘(ℝ) ∞
       (fun x : M => chartInvGramMatrix g α x i j)
       (trivializationAt E (TangentSpace I) α).baseSet :=
@@ -157,7 +375,7 @@ lemma densityOnEuclid_contDiffOn
   have h_chart : ContMDiffOn 𝓘(ℝ, EuclN) I ∞
       (fun y : EuclN => (extChartAt I α).symm ((toEuclidean (E := E)).symm y))
       (chartTargetEuclid (I := I) (M := M) α) :=
-    contMDiffOn_chart_symm (I := I) α
+    MetricExtension.contMDiffOn_chart_symm (I := I) α
   have h_dens : ContMDiffOn I 𝓘(ℝ) ∞
       (chartDensity g α)
       (trivializationAt E (TangentSpace I) α).baseSet :=
@@ -655,87 +873,38 @@ theorem exists_smooth_metric_extension
   have hΩ'_open : IsOpen Ω' := Metric.isOpen_thickening
   have hK'_compact : IsCompact K' := hK.cthickening (r := δ)
   have h_K_in_Ω' : K ⊆ Ω' := Metric.self_subset_thickening δ_pos K
-  have h_Ω'_in_K' : Ω' ⊆ K' := Metric.thickening_subset_cthickening δ K
-  have h_K'_in_chart : K' ⊆ chartTargetEuclid (I := I) (M := M) α := hδ_subset
   have h_closure_Ω'_in_K' : closure Ω' ⊆ K' :=
     Metric.closure_thickening_subset_cthickening δ K
   have h_closure_compact : IsCompact (closure Ω') :=
     hK'_compact.of_isClosed_subset isClosed_closure h_closure_Ω'_in_K'
   have h_closure_in_chart : closure Ω' ⊆ chartTargetEuclid (I := I) (M := M) α :=
-    h_closure_Ω'_in_K'.trans h_K'_in_chart
-  obtain ⟨χ, hχ_smooth, hχ_support, hχ_one_nhds, hχ_tsupp, hχ_range⟩ :=
-    DifferentialGeometry.Analysis.exists_bump_compact
-      (K := K) (U := Ω') hK hΩ'_open h_K_in_Ω'
-  have hχ_one : ∀ x ∈ K, χ x = 1 := fun _ hx =>
-    hχ_one_nhds.self_of_nhdsSet hx
-  have hχ_tsupp_chart : tsupport χ ⊆ chartTargetEuclid (I := I) (M := M) α := by
-    intro y hy
-    have h1 : y ∈ Ω' := hχ_tsupp hy
-    exact (h_Ω'_in_K'.trans h_K'_in_chart) h1
-  have hχ_tsupp_compact : IsCompact (tsupport χ) := hχ_support
-  obtain ⟨lamK0, hlamK0_pos, hlamK0_bound⟩ :=
-    exists_uniform_lower_bound_on_compact (I := I) g α hχ_tsupp_compact hχ_tsupp_chart
-  set lamK : ℝ := min 1 lamK0 with hlamK_def
-  have hlamK_pos : 0 < lamK := lt_min one_pos hlamK0_pos
-  have hlamK_le_one : lamK ≤ 1 := min_le_left _ _
-  have hlamK_le_lamK0 : lamK ≤ lamK0 := min_le_right _ _
-  have hlamK0_bound_for_lamK : ∀ y ∈ tsupport χ, ∀ ξ : EuclN,
-      lamK * ‖ξ‖ ^ 2 ≤
-        ⟪ξ, DeGiorgi.matMulE
-          (Matrix.of (fun i j : Fin (Module.finrank ℝ E) =>
-            weightedInvGramOnEuclid (I := I) g α i j y)) ξ⟫_ℝ := by
-    intro y hy ξ
-    have h0 := hlamK0_bound y hy ξ
-    have h_norm_sq_nn : 0 ≤ ‖ξ‖ ^ 2 := sq_nonneg _
-    have h_le : lamK * ‖ξ‖ ^ 2 ≤ lamK0 * ‖ξ‖ ^ 2 :=
-      mul_le_mul_of_nonneg_right hlamK_le_lamK0 h_norm_sq_nn
-    linarith
-  let aFun : EuclN → Matrix (Fin (Module.finrank ℝ E)) (Fin (Module.finrank ℝ E)) ℝ :=
-    fun y => Matrix.of (fun i j : Fin (Module.finrank ℝ E) =>
-      extendedMatrix (I := I) g α χ i j y)
-  have h_a_smooth : ∀ i j : Fin (Module.finrank ℝ E),
-      ContDiff ℝ (⊤ : ℕ∞) (fun y : EuclN => aFun y i j) := by
-    intro i j
-    change ContDiff ℝ (⊤ : ℕ∞) (extendedMatrix (I := I) g α χ i j)
-    exact extendedMatrix_contDiff (I := I) g α
-      (χ := χ) hχ_smooth hχ_tsupp_chart i j
-  have h_a_symm : ∀ y i j, aFun y i j = aFun y j i := by
-    intro y i j
-    change extendedMatrix (I := I) g α χ i j y =
-      extendedMatrix (I := I) g α χ j i y
-    exact extendedMatrix_symm (I := I) g α
-      (χ := χ) hχ_tsupp_chart i j y
-  have h_a_coercive : ∀ y ∈ (Set.univ : Set EuclN), ∀ ξ : EuclN,
-      lamK * ‖ξ‖ ^ 2 ≤ ⟪ξ, DeGiorgi.matMulE (aFun y) ξ⟫_ℝ := by
-    intro y _ ξ
-    change lamK * ‖ξ‖ ^ 2 ≤
-      ⟪ξ, DeGiorgi.matMulE
-        (Matrix.of (fun i j : Fin (Module.finrank ℝ E) =>
-          extendedMatrix (I := I) g α χ i j y)) ξ⟫_ℝ
-    exact extendedMatrix_coercive (I := I) g α
-      (χ := χ) hχ_range hχ_tsupp_chart hlamK_le_one
-      hlamK0_bound_for_lamK y ξ
+    h_closure_Ω'_in_K'.trans hδ_subset
+  obtain ⟨Bmat, hB_smooth, hB_herm, hB_agree, lam, hlam_pos, hB_coercive⟩ :=
+    exists_smooth_coercive_matrix_extension
+      (U := chartTargetEuclid (I := I) (M := M) α) hO hK hK_target
+      (fun y => Matrix.of (fun i j : Fin (Module.finrank ℝ E) =>
+        weightedInvGramOnEuclid (I := I) g α i j y))
+      (fun i j => weightedInvGramOnEuclid_contDiffOn (I := I) g α i j)
+      (fun y hy => weightedInvGramOnEuclid_posDef (I := I) g α hy)
   let B : SmoothEllipticBilinearForm (Module.finrank ℝ E) (Set.univ : Set EuclN) :=
-    { a := aFun
+    { a := Bmat
       c := fun _ => 0
-      symm := h_a_symm
-      smooth_a := h_a_smooth
+      symm := fun y i j => by
+        have h := (hB_herm y).apply i j
+        simpa using h.symm
+      smooth_a := hB_smooth
       smooth_c := contDiff_const
-      lam := lamK
-      capLam := max lamK 1
-      ellipticity_pos := hlamK_pos
-      ellipticity_le_upper := le_max_left _ _
-      coercive := h_a_coercive }
-  have h_agree : ∀ y ∈ K, ∀ i j : Fin (Module.finrank ℝ E),
-      B.a y i j = weightedInvGramOnEuclid (I := I) g α i j y := by
-    intro y hy i j
-    change extendedMatrix (I := I) g α χ i j y =
-      weightedInvGramOnEuclid (I := I) g α i j y
-    have hχ_y : χ y = 1 := hχ_one y hy
-    unfold extendedMatrix
-    rw [hχ_y]
-    ring
-  refine ⟨Ω', hΩ'_open, h_K_in_Ω', h_closure_compact, h_closure_in_chart, B, h_agree, rfl⟩
+      lam := lam
+      capLam := lam
+      ellipticity_pos := hlam_pos
+      ellipticity_le_upper := le_rfl
+      coercive := fun y _ ξ => hB_coercive y ξ }
+  refine ⟨Ω', hΩ'_open, h_K_in_Ω', h_closure_compact, h_closure_in_chart,
+    B, ?_, rfl⟩
+  intro y hy i j
+  change Bmat y i j = weightedInvGramOnEuclid (I := I) g α i j y
+  rw [hB_agree y hy]
+  rfl
 
 end MetricExtension
 end Laplacian
@@ -838,53 +1007,30 @@ theorem exists_smooth_metric_extension_of_subset_interior
     (toEuclidean (E := E)).toHomeomorph.isOpenMap _ isOpen_interior
   have hU_target : U ⊆ chartTargetEuclid (I := I) (M := M) α :=
     image_mono interior_subset
-  obtain ⟨χ, hχ_smooth, hχ_compact, hχ_one_nhds, hχ_support, hχ_range⟩ :=
-    DifferentialGeometry.Analysis.exists_bump_compact hK hU hK_target
-  have hχ_one : ∀ y ∈ K, χ y = 1 := fun _ hy =>
-    hχ_one_nhds.self_of_nhdsSet hy
-  have hχ_target : tsupport χ ⊆ chartTargetEuclid (I := I) (M := M) α :=
-    hχ_support.trans hU_target
-  obtain ⟨lamK, hlamK_pos, hlamK_bound⟩ :=
-    exists_uniform_lower_bound_on_compact (I := I) g α hχ_compact hχ_target
-  have hbound : ∀ y ∈ tsupport χ, ∀ ξ : EuclN,
-      min 1 lamK * ‖ξ‖ ^ 2 ≤
-        inner ℝ ξ (DeGiorgi.matMulE
-          (Matrix.of (fun i j : Fin (Module.finrank ℝ E) =>
-            weightedInvGramOnEuclid (I := I) g α i j y)) ξ) := by
-    intro y hy ξ
-    exact (mul_le_mul_of_nonneg_right (min_le_right 1 lamK)
-      (sq_nonneg ‖ξ‖)).trans (hlamK_bound y hy ξ)
-  let aFun : EuclN → Matrix (Fin (Module.finrank ℝ E)) (Fin (Module.finrank ℝ E)) ℝ :=
-    fun y => Matrix.of (fun i j => extendedMatrix (I := I) g α χ i j y)
-  have h_a_smooth : ∀ i j : Fin (Module.finrank ℝ E),
-      ContDiff ℝ (⊤ : ℕ∞) (fun y : EuclN => aFun y i j) := by
-    intro i j
-    have hproduct : ContDiff ℝ (⊤ : ℕ∞)
-        (fun y : EuclN => χ y * weightedInvGramOnEuclid (I := I) g α i j y) := by
-      simpa only [smul_eq_mul] using DifferentialGeometry.Analysis.contDiff_cutoff_smul
-        hU hχ_smooth hχ_support
-        ((weightedInvGramOnEuclid_contDiffOn (I := I) g α i j).mono hU_target)
-    change ContDiff ℝ (⊤ : ℕ∞) (extendedMatrix (I := I) g α χ i j)
-    unfold extendedMatrix
-    exact hproduct.add ((contDiff_const.sub hχ_smooth).mul contDiff_const)
+  obtain ⟨Bmat, hB_smooth, hB_herm, hB_agree, lam, hlam_pos, hB_coercive⟩ :=
+    exists_smooth_coercive_matrix_extension (U := U) hU hK hK_target
+      (fun y => Matrix.of (fun i j : Fin (Module.finrank ℝ E) =>
+        weightedInvGramOnEuclid (I := I) g α i j y))
+      (fun i j => (weightedInvGramOnEuclid_contDiffOn (I := I) g α i j).mono hU_target)
+      (fun y hy => weightedInvGramOnEuclid_posDef (I := I) g α (hU_target hy))
   let B : SmoothEllipticBilinearForm (Module.finrank ℝ E) (Set.univ : Set EuclN) :=
-    { a := aFun
+    { a := Bmat
       c := fun _ => 0
-      symm := fun y i j => extendedMatrix_symm (I := I) g α hχ_target i j y
-      smooth_a := h_a_smooth
+      symm := fun y i j => by
+        have h := (hB_herm y).apply i j
+        simpa using h.symm
+      smooth_a := hB_smooth
       smooth_c := contDiff_const
-      lam := min 1 lamK
-      capLam := 1
-      ellipticity_pos := lt_min one_pos hlamK_pos
-      ellipticity_le_upper := min_le_left _ _
-      coercive := fun y _ ξ => extendedMatrix_coercive (I := I) g α
-        hχ_range hχ_target (min_le_left 1 lamK) hbound y ξ }
+      lam := lam
+      capLam := lam
+      ellipticity_pos := hlam_pos
+      ellipticity_le_upper := le_rfl
+      coercive := fun y _ ξ => hB_coercive y ξ }
   refine ⟨B, ?_, rfl⟩
   intro y hy i j
-  change extendedMatrix (I := I) g α χ i j y =
-    weightedInvGramOnEuclid (I := I) g α i j y
-  unfold extendedMatrix
-  simp only [hχ_one y hy, one_mul, sub_self, zero_mul, add_zero]
+  change Bmat y i j = weightedInvGramOnEuclid (I := I) g α i j y
+  rw [hB_agree y hy]
+  rfl
 
 end DifferentialGeometry.Analysis.Laplacian.MetricExtension
 

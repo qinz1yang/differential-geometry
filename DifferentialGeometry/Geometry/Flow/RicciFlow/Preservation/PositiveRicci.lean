@@ -2301,7 +2301,7 @@ theorem scalarMetric1Sec_realizes
       mvfderiv (I := I) (fun y : M => f y * mfun y) x (X x) =
         f x * mvfderiv (I := I) mfun x (X x) +
           mvfderiv (I := I) f x (X x) * mfun x := by
-    exact mvfderiv_mul (I := I) (f := f) (h := mfun) (X x) hf hm
+    exact Geometry.Operator.mvfderiv_mul (I := I) (f := f) (h := mfun) (X x) hf hm
   have hmetricReal :
       TotalNabla0SRealizes (𝕜 := Real) (E := E) (H := H) (I := I) (M := M)
         2 (S.base.connection t) metricSec
@@ -2436,7 +2436,7 @@ theorem scalarMetric2Sec_realizes
       mvfderiv (I := I) (fun y : M => afun y * mfun y) x (X x) =
         afun x * mvfderiv (I := I) mfun x (X x) +
           mvfderiv (I := I) afun x (X x) * mfun x := by
-    exact mvfderiv_mul (I := I) (f := afun) (h := mfun) (X x) ha hm
+    exact Geometry.Operator.mvfderiv_mul (I := I) (f := afun) (h := mfun) (X x) ha hm
   have hmetricReal :
       TotalNabla0SRealizes (𝕜 := Real) (E := E) (H := H) (I := I) (M := M)
         2 (S.base.connection t) metricSec

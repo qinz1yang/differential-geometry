@@ -2,6 +2,9 @@ import DifferentialGeometry.Geometry.Measure.Area.EuclideanDisk
 import DifferentialGeometry.Geometry.MinimalSurface.Plateau.PreparedSheetComplexTriangleFIX
 import DifferentialGeometry.Topology.PiecewiseLinear.ConvexPolytope
 import DifferentialGeometry.Topology.PiecewiseLinear.GeneralPosition
+import DifferentialGeometry.Analysis.Convex.SupportingHyperplane
+import DifferentialGeometry.Topology.MetricSpace.Sublevel
+import DifferentialGeometry.Topology.PiecewiseLinear.ConvexCone
 
 set_option autoImplicit false
 noncomputable section
@@ -117,29 +120,12 @@ theorem pz_eq_zero_of_mem_face {σ : Finset Euclidean3} (hσ : σ ∈ Kflat.face
     (Kflat.convexHull_subset_space hσ (subset_convexHull ℝ _ (Finset.mem_coe.mpr hv)))
 
 theorem isConeBase_Kflat {a : Euclidean3} (ha : pzCLM a ≠ 0) : IsConeBase a Kflat where
-  notMem_space := fun h => ha (pz_eq_zero_of_mem_Kflat h)
-  indep := by
-    intro σ hσ
-    have haσ : a ∉ σ := fun h => ha (pz_eq_zero_of_mem_face hσ h)
-    have h := (affineIndependent_insert_iff haσ (Kflat.indep hσ)).mpr (by
-      rintro ⟨c, -, hc⟩
-      have h2 := congrArg pzCLM hc
-      rw [map_sum] at h2
-      refine ha (h2.symm.trans (Finset.sum_eq_zero fun v hv => ?_))
-      rw [map_smul, pz_eq_zero_of_mem_face hσ hv, smul_zero])
-    refine AffineIndependent.mono (t := ((insert a σ : Finset Euclidean3) : Set Euclidean3)) h ?_
-    rw [Finset.coe_insert]
-  radial := by
-    intro x hx y hy t _ hyx
-    have h1 := congrArg pzCLM hyx
-    rw [map_add, map_smul, map_sub, pz_eq_zero_of_mem_Kflat hx, pz_eq_zero_of_mem_Kflat hy,
-      smul_eq_mul] at h1
-    have ht : t = 1 := by
-      have : (1 - t) * pzCLM a = 0 := by linarith
-      rcases mul_eq_zero.mp this with h | h
-      · linarith
-      · exact absurd h ha
-    rw [hyx, ht, one_smul, add_sub_cancel]
+  notMem_space := (isConeBase_of_forall_eq_zero_of_ne Kflat pzCLM.toLinearMap
+    (fun x hx => pz_eq_zero_of_mem_Kflat hx) (by simpa using ha)).notMem_space
+  indep := (isConeBase_of_forall_eq_zero_of_ne Kflat pzCLM.toLinearMap
+    (fun x hx => pz_eq_zero_of_mem_Kflat hx) (by simpa using ha)).indep
+  radial := (isConeBase_of_forall_eq_zero_of_ne Kflat pzCLM.toLinearMap
+    (fun x hx => pz_eq_zero_of_mem_Kflat hx) (by simpa using ha)).radial
 
 theorem pz_ne_zero_apex {ε : ℝ} (hε : ε ≠ 0) : pzCLM (mk3 0 0 ε) ≠ 0 := by
   rw [pz_mk3]; exact hε
@@ -150,28 +136,13 @@ def coneKflat (ε : ℝ) (hε : ε ≠ 0) : Geometry.SimplicialComplex ℝ Eucli
 theorem mem_hull_filter {E : Type*} [AddCommGroup E] [Module ℝ E]
     (lam : E →ₗ[ℝ] ℝ) {s : Finset E} (hs : ∀ v ∈ s, 0 ≤ lam v) {p : E}
     (hp : p ∈ convexHull ℝ (s : Set E)) (hlam : lam p = 0) :
-    p ∈ convexHull ℝ ((s.filter (fun v => lam v = 0) : Finset E) : Set E) := by
-  obtain ⟨w, hw0, hw1, hwp⟩ := mem_convexHull_iff_exists_weights.mp hp
-  have hsum : ∑ v ∈ s, w v * lam v = 0 := by
-    rw [← hlam, ← hwp, map_sum]
-    exact Finset.sum_congr rfl fun v _ => by rw [map_smul, smul_eq_mul]
-  have hzero : ∀ v ∈ s, w v * lam v = 0 :=
-    (Finset.sum_eq_zero_iff_of_nonneg fun v hv => mul_nonneg (hw0 v hv) (hs v hv)).mp hsum
-  have hw : ∀ v ∈ s, w v ≠ 0 → lam v = 0 := fun v hv hne =>
-    (mul_eq_zero.mp (hzero v hv)).resolve_left hne
-  refine mem_convexHull_iff_exists_weights.mpr ⟨w, fun v hv => hw0 v (Finset.mem_filter.mp hv).1,
-    ?_, ?_⟩
-  · rw [Finset.sum_filter_of_ne fun v hv hne => hw v hv hne, hw1]
-  · rw [Finset.sum_filter_of_ne fun v hv hne => hw v hv (fun h => hne (by rw [h, zero_smul])), hwp]
+    p ∈ convexHull ℝ ((s.filter (fun v => lam v = 0) : Finset E) : Set E) :=
+  DifferentialGeometry.Analysis.Convex.convexHull_filter_eq_zero_of_linear_nonneg lam hs hp hlam
 
 theorem lam_nonneg_of_mem_hull {E : Type*} [AddCommGroup E] [Module ℝ E]
     (lam : E →ₗ[ℝ] ℝ) {s : Finset E} (hs : ∀ v ∈ s, 0 ≤ lam v) {p : E}
-    (hp : p ∈ convexHull ℝ (s : Set E)) : 0 ≤ lam p := by
-  obtain ⟨w, hw0, -, hwp⟩ := mem_convexHull_iff_exists_weights.mp hp
-  rw [← hwp, map_sum]
-  exact Finset.sum_nonneg fun v hv => by
-    rw [map_smul, smul_eq_mul]
-    exact mul_nonneg (hw0 v hv) (hs v hv)
+    (hp : p ∈ convexHull ℝ (s : Set E)) : 0 ≤ lam p :=
+  DifferentialGeometry.Analysis.Convex.linear_nonneg_of_mem_convexHull lam hs hp
 
 theorem coneKflat_face {ε : ℝ} (hε : ε ≠ 0) {s : Finset Euclidean3}
     (hs : s ∈ (coneKflat ε hε).faces) :
@@ -590,8 +561,8 @@ theorem flat_mem_interior {z : ℂ} (hz : ‖z‖ < 1) :
 
 theorem flat_mem_frontier {w : ℂ} (hw : ‖w‖ = 1) :
     flatCLM w ∈ frontier realizationImage := by
-  refine mem_frontier_sublevel (F := fun q : Euclidean3 => ‖proj12 q‖ + |pzCLM q|)
-    continuous_realizationGauge (fun t q ht => ?_) ?_
+  refine mem_frontier_sublevel_of_positively_homogeneous
+    (F := fun q : Euclidean3 => ‖proj12 q‖ + |pzCLM q|) (fun t q ht => ?_) ?_
   · simp only [smul, map_smul, smul_eq_mul, norm_smul, abs_mul, Real.norm_eq_abs,
       abs_of_nonneg ht]
     ring

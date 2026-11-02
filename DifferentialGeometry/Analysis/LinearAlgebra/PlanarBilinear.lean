@@ -3,6 +3,8 @@ import Mathlib.Analysis.Normed.Operator.Bilinear
 import Mathlib.Tactic.FieldSimp
 import Mathlib.Tactic.LinearCombination
 import Mathlib.Tactic.Ring
+import Mathlib.Analysis.InnerProductSpace.PiL2
+import DifferentialGeometry.Analysis.InnerProductSpace.BilinearOperatorNorm
 
 noncomputable section
 
@@ -11,6 +13,24 @@ namespace DifferentialGeometry.Analysis
 theorem complex_eq_real_smul_add (z : ℂ) :
     z = z.re • (1 : ℂ) + z.im • Complex.I := by
   apply Complex.ext <;> simp [Complex.real_smul]
+
+theorem norm_sq_apply_le_norm_sq_mul_sum_norm_sq
+    {V F : Type*} [NormedAddCommGroup V] [InnerProductSpace ℝ V] [FiniteDimensional ℝ V]
+    [NormedAddCommGroup F] [InnerProductSpace ℝ F] (L : V →L[ℝ] F)
+    (b : OrthonormalBasis (Fin 2) ℝ V) (v : V) :
+    ‖L v‖ ^ 2 ≤ ‖v‖ ^ 2 * ∑ i, ‖L (b i)‖ ^ 2 := by
+  classical
+  have hLv : L v = ∑ i : Fin 2, inner ℝ (b i) v • L (b i) := by
+    conv_lhs => rw [← b.sum_repr' v]
+    simp only [map_sum, ContinuousLinearMap.map_smul]
+  rw [hLv]
+  calc
+    ‖∑ i : Fin 2, inner ℝ (b i) v • L (b i)‖ ^ 2 ≤
+        (∑ i : Fin 2, (inner ℝ (b i) v) ^ 2) * ∑ i : Fin 2, ‖L (b i)‖ ^ 2 :=
+      norm_sum_smul_sq_le_sum_sq_mul_sum_norm_sq
+        (fun i : Fin 2 => inner ℝ (b i) v) (fun i : Fin 2 => L (b i))
+    _ = ‖v‖ ^ 2 * ∑ i : Fin 2, ‖L (b i)‖ ^ 2 := by
+      rw [b.sum_sq_inner_right v]
 
 theorem bilinear_trace_unit_rotation
     (Q : ℂ →L[ℝ] ℂ →L[ℝ] ℝ) {e : ℂ} (he : ‖e‖ = 1) :

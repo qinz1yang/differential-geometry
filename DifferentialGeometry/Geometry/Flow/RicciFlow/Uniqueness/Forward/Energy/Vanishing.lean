@@ -1,5 +1,7 @@
 import DifferentialGeometry.Analysis.ODE.Gronwall.ClosedEdge
 import DifferentialGeometry.Geometry.Flow.RicciFlow.Uniqueness.Forward.Energy.Inequality
+import DifferentialGeometry.Analysis.Integration.Measure.PositiveWeight
+import DifferentialGeometry.Geometry.Metric.Basic
 
 set_option autoImplicit false
 
@@ -10,8 +12,8 @@ namespace DifferentialGeometry.RicciFlow
 open DifferentialGeometry.TensorMetric
   (metricDiffAt metricDiffAt_apply metricDiffAt_self metricDiffSq metricDiffSq_def)
 
-open Bundle Manifold MeasureTheory Set DifferentialGeometry.Tensor0SBundle
-open scoped Manifold Topology ContDiff BigOperators
+open Bundle _root_.Manifold MeasureTheory Set DifferentialGeometry.Tensor0SBundle
+open scoped _root_.Manifold _root_.Topology ContDiff BigOperators
 
 open DifferentialGeometry.Integral.Measure
 open DifferentialGeometry.Geometry.Curvature
@@ -162,16 +164,6 @@ end EnergyZero
 
 section IntegralZero
 
-omit [FiniteDimensional ℝ E] [NeZero (Module.finrank ℝ E)] [T2Space M] [CompactSpace M] [I.Boundaryless] in
-private theorem metricExtInner {g g' : SmoothRiemannianMetric I M}
-    (h : ∀ (x : M) (v w : TangentSpace I x), g.inner x v w = g'.inner x v w) : g = g' := by
-  obtain ⟨i₁, s₁, p₁, b₁, c₁⟩ := g
-  obtain ⟨i₂, s₂, p₂, b₂, c₂⟩ := g'
-  have hi : i₁ = i₂ :=
-    funext fun x => ContinuousLinearMap.ext fun v => ContinuousLinearMap.ext fun w => h x v w
-  subst hi
-  rfl
-
 omit [NeZero (Module.finrank ℝ E)] [I.Boundaryless] in
 theorem metric_eq_of_energy_zero (g₁ g₂ : ℝ → SmoothRiemannianMetric I M) {t : ℝ}
     (hdcont : Continuous (fun x => forwardUniqueDensity (I := I) g₁ g₂ t x))
@@ -179,24 +171,34 @@ theorem metric_eq_of_energy_zero (g₁ g₂ : ℝ → SmoothRiemannianMetric I M
       (riemannianMeasureFamily (I := I) (M := M) g₁ t))
     (hE : forwardUniqueEnergy (I := I) (M := M) g₁ g₂ t = 0) :
     g₁ t = g₂ t := by
+  let : MeasurableSpace M := borel M
+  let : BorelSpace M := ⟨rfl⟩
   rw [forwardUniqueEnergy] at hE
-  have hae : (fun x => forwardUniqueDensity (I := I) g₁ g₂ t x)
-      =ᵐ[riemannianMeasureFamily (I := I) (M := M) g₁ t] 0 :=
-    (MeasureTheory.integral_eq_zero_iff_of_nonneg
-      (fun x => density_nonneg (I := I) g₁ g₂ t x) hidens).mp hE
-  have : (riemannianMeasureFamily (I := I) (M := M) g₁ t).IsOpenPosMeasure := by
-    rw [riemannianMeasureFamily_def]
-    exact riemannianVolumeMeasure_isOpenPosMeasure (I := I) (M := M) (g₁ t)
-  have heq : (fun x => forwardUniqueDensity (I := I) g₁ g₂ t x) = 0 :=
-    (Continuous.ae_eq_iff_eq (riemannianMeasureFamily (I := I) (M := M) g₁ t)
-      hdcont continuous_const).mp hae
-  refine metricExtInner (I := I) fun x X Y => ?_
-  have hx : forwardUniqueDensity (I := I) g₁ g₂ t x = 0 := congrFun heq x
+  have hdenzero : ∀ x : M,
+      forwardUniqueDensity (I := I) g₁ g₂ t x = 0 := by
+    let : (riemannianMeasureFamily (I := I) (M := M) g₁ t).IsOpenPosMeasure := by
+      rw [riemannianMeasureFamily_def]
+      exact riemannianVolumeMeasure_isOpenPosMeasure (I := I) (M := M) (g₁ t)
+    apply DifferentialGeometry.Analysis.Integration.Measure.eq_zero_of_integral_mul_pos_weight_eq_zero
+      (μ := riemannianMeasureFamily (I := I) (M := M) g₁ t)
+      (ρ := fun _ => (1 : ℝ))
+      (Sq := fun x => forwardUniqueDensity (I := I) g₁ g₂ t x)
+      continuous_const (fun _ => zero_lt_one)
+      (by simpa only [one_mul] using hdcont)
+      (fun x => density_nonneg (I := I) g₁ g₂ t x)
+    · simpa only [one_mul] using hidens
+    · simpa only [one_mul] using hE
+  refine SmoothRiemannianMetric.ext_inner ?_
+  intro x X Y
+  have hx : forwardUniqueDensity (I := I) g₁ g₂ t x = 0 := hdenzero x
   have hmnn : (0 : ℝ) ≤ metricDiffSq (I := I) (g₁ t) (g₂ t) x := by
-    rw [metricDiffSq_def]; exact normSq0S_nonneg (I := I) (g₁ t) x 2 _
+    rw [metricDiffSq_def]
+    exact normSq0S_nonneg (I := I) (g₁ t) x 2 _
   have hmle := metricDiffSq_le_dens (I := I) g₁ g₂ t x
-  have hm : normSq0S (I := I) (g₁ t) x 2 (metricDiffAt (I := I) (g₁ t) (g₂ t) x) = 0 := by
-    rw [← metricDiffSq_def]; linarith
+  have hm : normSq0S (I := I) (g₁ t) x 2
+      (metricDiffAt (I := I) (g₁ t) (g₂ t) x) = 0 := by
+    rw [← metricDiffSq_def]
+    linarith
   have h0 : metricDiffAt (I := I) (g₁ t) (g₂ t) x = 0 :=
     eq_zero_of_normSq0S (I := I) (g₁ t) x 2 hm
   have hval := congrArg (fun A : Tensor0SSpace 2 I x =>

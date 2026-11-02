@@ -2,6 +2,8 @@ import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryEdgeBCutoff
 import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryPacketsBFRZ
 import DifferentialGeometry.Geometry.Fibration.BorderWitness
 import DifferentialGeometry.Geometry.Fibration.EdgeBuffer
+import DifferentialGeometry.Geometry.Boundary.Distance
+import DifferentialGeometry.Geometry.Collapse.EdgeChart
 
 set_option autoImplicit false
 
@@ -96,98 +98,8 @@ theorem LocalPacketsOnB.edgeB_enclosure
     {j : X} (hj : j ∈ F.edgeB.centres) {x : X} {a : ℝ} (ha0 : 0 ≤ a) (ha : a ≤ 5)
     (hx : x ∈ ball j (100 * Δ * ρ j)) (hfx : |F.edgeB.coord j x| ≤ a * Δ)
     (htx : F.edgeB.smoothing x / ρ x ≤ a * Δ) :
-    dist x j < 8 * Δ * ρ j ∧ (a ≤ 21 / 5 → dist x j < 6 * Δ * ρ j) := by
-  have hco := F.edgeB_coarse j hj
-  have hcen := F.edgeB.chart_center j hj
-  have hval := F.edgeB.smoothing_value j hj
-  have hlip := F.lipschitz_scale
-  have hrj := hρ j
-  have hrx := hρ x
-  have hd : (ρ j)⁻¹ * dist x j < 100 * Δ := inv_mul_dist_lt_of_mem_ball hrj hx
-  set A : Set X := closure
-    {y | @isEdgePoint.{0, 0} X (mX.rescale (ρ y)⁻¹ (inv_pos.mpr (hρ y))) y Δ b' s'} with hA
-  set lam : ℝ := 100 * Δ * (Real.toNNReal Λ : ℝ) with hlamdef
-  have hlam0 : 0 ≤ lam := by positivity
-  have hlam1 : lam ≤ 1 / 10 ^ 8 := by
-    rcases le_total 0 Λ with h | h
-    · rw [hlamdef, Real.coe_toNNReal _ h]
-      exact hlam
-    · rw [hlamdef, Real.toNNReal_of_nonpos h]
-      norm_num
-  have hρx : ρ x / ρ j ≤ 1 + lam := by
-    have h1 := hlip.dist_le_mul x j
-    rw [Real.dist_eq] at h1
-    have h2 : ((Real.toNNReal Λ : ℝ)) * dist x j ≤ (Real.toNNReal Λ : ℝ) * (100 * Δ * ρ j) := by
-      have hxj : dist x j < 100 * Δ * ρ j := hx
-      exact mul_le_mul_of_nonneg_left hxj.le (NNReal.coe_nonneg _)
-    rw [div_le_iff₀ hrj]
-    have he : (1 + lam) * ρ j = ρ j + (Real.toNNReal Λ : ℝ) * (100 * Δ * ρ j) := by
-      rw [hlamdef]
-      ring
-    rw [he]
-    linarith [(abs_le.mp (h1.trans h2)).2]
-  have hcoord : |F.edgeB.coord j x| ≤ a * Δ := hfx
-  rw [F.edgeB.coord_BAUGA_of_mem hj] at hcoord
-  unfold EdgeFamilyOn.coordOfMem at hcoord
-  have hFn : |F.edgeB.smoothing x / ρ j -
-      @infDist X (mX.rescale (ρ j)⁻¹ (inv_pos.mpr hrj)).toPseudoMetricSpace x A| ≤ μ * Δ := by
-    rw [infDist_rescale, div_eq_inv_mul, ← mul_sub, abs_mul, abs_of_pos (inv_pos.mpr hrj)]
-    have h := hval x
-    rw [← div_eq_inv_mul, div_le_iff₀ hrj]
-    linarith
-  have htn : F.edgeB.smoothing x / ρ j / (ρ x / ρ j) ≤ a * Δ := by
-    have hq : F.edgeB.smoothing x / ρ j / (ρ x / ρ j) = F.edgeB.smoothing x / ρ x := by
-      field_simp
-    rw [hq]
-    exact htx
-  let C := F.edgeB.chart j hj
-  let Fs := F.edgeB.smoothing
-  let hMc : CompleteSpace X := ‹CompleteSpace X›
-  let mR : MetricSpace X := mX.rescale (ρ j)⁻¹ (inv_pos.mpr (hρ j))
-  let bR := radialScaledBundle g (ρ j)⁻¹ (inv_pos.mpr (hρ j))
-  let cR : IsContinuousRiemannianBundle E3 (fun x : X => TangentSpace 𝓘(ℝ, E3) x) :=
-    radialScaledContinuous g (ρ j)⁻¹ (inv_pos.mpr (hρ j))
-  let iR : IsRiemannianManifold 𝓘(ℝ, E3) X :=
-    radialScaledManifold (m := mX) g hmetric (ρ j)⁻¹ (inv_pos.mpr (hρ j))
-  let kR : CompleteSpace X := (mX.rescale_completeSpace_iff (ρ j)⁻¹ (inv_pos.mpr (hρ j))).mpr hMc
-  have hcen' : C.center = j := hcen
-  obtain ⟨hQp, hdist, hheight, -, hborder, -⟩ := hco
-  have hxR : x ∈ ball j (100 * Δ) := hd
-  have hxC : x ∈ ball C.center (100 * Δ) := by rw [hcen']; exact hxR
-  have hf : |C.coord x - (C.Qn x).fst| ≤ μ * Δ := by
-    have hv := C.value x hxC
-    rw [← C.Qn_fst x] at hv
-    exact hv.le
-  have hpA : j ∈ A := by
-    have h := C.center_mem
-    rw [hcen'] at h
-    exact h
-  have henc := coarseBorder_slab_dist_le (Y := X) (Q := C.Qn) (p := j) (A := A)
-    (f := C.coord) (F := fun y => Fs y / ρ j) (ρ := fun y => ρ y / ρ j) hΔ ha0 ha
-    hμ hlam1 hQp hdist hheight hpA hborder hxR hf hFn (div_pos hrx hrj) hρx hcoord htn
-  have hdn : (ρ j)⁻¹ * @dist X mX.toDist x j ≤
-      Δ * (Real.sqrt ((a + μ) ^ 2 + (a * (1 + lam) + μ + 2 * τ) ^ 2) + τ) := henc
-  have hμ0 : 0 ≤ μ := by
-    by_contra h
-    push Not at h
-    nlinarith [abs_nonneg (C.coord x - (C.Qn x).fst)]
-  have hτ0 : 0 ≤ τ := by
-    have hjj : j ∈ ball j (200 * Δ) := mem_ball_self (by positivity)
-    have h := hdist j hjj j hjj
-    rw [dist_self, dist_self, sub_self, abs_zero] at h
-    by_contra h'
-    push Not at h'
-    nlinarith
-  obtain ⟨h8, h6⟩ := EdgeDisk.edgeDist_enclosure_lt ha0 hlam0 (by norm_num at hlam1 ⊢; exact hlam1)
-    hμ0 (by norm_num at hμ ⊢; exact hμ) hτ0 (by norm_num at hτ ⊢; exact hτ)
-  rw [inv_mul_le_iff₀ hrj] at hdn
-  refine ⟨?_, fun ha' => ?_⟩
-  · have := mul_lt_mul_of_pos_left (h8 ha) hΔ
-    change @dist X mX.toDist x j < 8 * Δ * ρ j
-    nlinarith
-  · have := mul_lt_mul_of_pos_left (h6 ha') hΔ
-    change @dist X mX.toDist x j < 6 * Δ * ρ j
-    nlinarith
+    dist x j < 8 * Δ * ρ j ∧ (a ≤ 21 / 5 → dist x j < 6 * Δ * ρ j) :=
+  dist_lt_of_coord_height_le F hΔ hμ hτ hlam hj ha0 ha hx hfx htx
 
 theorem LocalPacketsOnB.border_witness
     (F : LocalPacketsOnB X g hmetric ρ hρ Λ β Δ σs K σc μ b s b' s' ε γc βc Lmax τ γ δ εr e T V vs
@@ -201,126 +113,9 @@ theorem LocalPacketsOnB.border_witness
       |F.edgeB.coord i q' - F.edgeB.coord i q| < Δ / 100 ∧
       F.edgeB.smoothing q' / ρ q' < Δ / 100 := by
   obtain ⟨Q, hQ0, hQnn, hQd, hQlow, hQcov, hQval⟩ := F.exists_edgeB_border_chart hΔ hi
-  set A : Set X := closure
-    {y : X | @isEdgePoint.{0, 0} X (mX.rescale (ρ y)⁻¹ (inv_pos.mpr (hρ y))) y Δ b' s'} with hA
-  have hr : 0 < ρ i := hρ i
-  have hiA : i ∈ A := F.edgeB.mem_closure_weakEdge hi
-  have hval := F.edgeB.smoothing_value i hi
-  have hlip := F.lipschitz_scale
-  have hD : 0 < Δ * ρ i := mul_pos hΔ hr
-  have hμΔ : μ * Δ ≤ Δ / 10 ^ 8 := by
-    simpa only [div_eq_mul_inv, one_mul, mul_comm] using mul_le_mul_of_nonneg_right hμ hΔ.le
-  have hτΔ : τ * Δ ≤ Δ / 10 ^ 8 := by
-    simpa only [div_eq_mul_inv, one_mul, mul_comm] using mul_le_mul_of_nonneg_right hτ hΔ.le
-  have hμD : μ * (Δ * ρ i) ≤ 1 / 10 ^ 8 * (Δ * ρ i) :=
-    mul_le_mul_of_nonneg_right hμ hD.le
-  have hΛD : 100 * Δ * Λ * ρ i ≤ 1 / 10 ^ 8 * ρ i :=
-    mul_le_mul_of_nonneg_right hlam hr.le
-  have hqd : (ρ i)⁻¹ * dist q i < 100 * Δ := inv_mul_dist_lt_of_mem_ball hr hq
-  have hq200 : (ρ i)⁻¹ * dist q i < 200 * Δ := by linarith only [hqd, hΔ]
-  have hii : (ρ i)⁻¹ * dist i i < 200 * Δ := by rw [dist_self, mul_zero]; positivity
-  set t := (Q q).fst with htdef
-  have hqv : |F.edgeB.coord i q - t| < μ * Δ := hQval q hqd
-  have htb : |t| < 401 / 100 * Δ + μ * Δ := by
-    have h1 := abs_sub_abs_le_abs_sub t (F.edgeB.coord i q)
-    rw [abs_sub_comm] at h1
-    linarith only [h1, hqv, hηq]
-  obtain ⟨a, haA, haB, hat⟩ := hQcov t (by linarith only [htb, hμΔ, hΔ])
-  have ha200 : (ρ i)⁻¹ * dist a i < 200 * Δ := by linarith only [haB, hΔ]
-  have hai : (ρ i)⁻¹ * dist a i ≤ |t| + 2 * (τ * Δ) := by
-    have h1 := (abs_le.mp (hQd a i ha200 hii)).1
-    rw [hQ0] at h1
-    have h2 := dist_triangle (Q a) (WithLp.toLp 2 (t, (0 : ℝ))) 0
-    rw [dist_toLp_zero] at h2
-    linarith only [h1, h2, hat]
-  obtain ⟨q', hq'E, hq'a⟩ := Metric.mem_closure_iff.mp haA (Δ * ρ i / 1000) (by positivity)
-  have hq'a' : (ρ i)⁻¹ * dist q' a < Δ / 1000 := by
-    rw [dist_comm, inv_mul_lt_iff₀ hr]
-    linarith only [hq'a]
-  have hq'i : (ρ i)⁻¹ * dist q' i < 41 / 10 * Δ := by
-    have htri : (ρ i)⁻¹ * dist q' i ≤ (ρ i)⁻¹ * dist q' a + (ρ i)⁻¹ * dist a i := by
-      rw [← mul_add]
-      exact mul_le_mul_of_nonneg_left (dist_triangle q' a i) (inv_pos.mpr hr).le
-    linarith only [htri, hq'a', hai, htb, hμΔ, hτΔ, hΔ]
-  have hq'i' : dist q' i < 41 / 10 * Δ * ρ i := by
-    simpa only [mul_comm] using (inv_mul_lt_iff₀ hr).mp hq'i
-  have hq'100 : (ρ i)⁻¹ * dist q' i < 100 * Δ := by linarith only [hq'i, hΔ]
-  have hq'200 : (ρ i)⁻¹ * dist q' i < 200 * Δ := by linarith only [hq'i, hΔ]
-  have hcoord : |F.edgeB.coord i q' - F.edgeB.coord i q| < Δ / 100 := by
-    have h1 := hQval q' hq'100
-    have h2 : |(Q q').fst - (Q a).fst| ≤ (ρ i)⁻¹ * dist q' a + τ * Δ := by
-      have h := WithLp.dist_fst_le (Q q') (Q a)
-      rw [Real.dist_eq] at h
-      linarith only [h, (abs_le.mp (hQd q' a hq'200 ha200)).2]
-    have h3 : |(Q a).fst - t| ≤ τ * Δ := by
-      have h := WithLp.dist_fst_le (Q a) (WithLp.toLp 2 (t, (0 : ℝ)))
-      rw [Real.dist_eq] at h
-      exact h.trans hat
-    have h4 := abs_sub_le (F.edgeB.coord i q') ((Q q').fst) ((Q a).fst)
-    have h5 := abs_sub_le (F.edgeB.coord i q') ((Q a).fst) t
-    have h6 := abs_sub_le (F.edgeB.coord i q') t (F.edgeB.coord i q)
-    rw [abs_sub_comm t] at h6
-    linarith only [h1, h2, h3, h4, h5, h6, hqv, hq'a', hμΔ, hτΔ, hΔ]
-  have hρq : ρ q ≤ ρ i * (1 + 1 / 10 ^ 8) := by
-    have h1 := hlip.dist_le_mul q i
-    rw [Real.coe_toNNReal _ hΛ, Real.dist_eq] at h1
-    have h2 : Λ * dist q i ≤ Λ * (100 * Δ * ρ i) := mul_le_mul_of_nonneg_left (le_of_lt hq) hΛ
-    linarith only [(abs_le.mp (h1.trans h2)).2, hΛD]
-  have hinf : (ρ i)⁻¹ * infDist q A < 4011 / 1000 * Δ := by
-    have h1 := (abs_lt.mp (hval q)).1
-    have h2 : F.edgeB.smoothing q ≤ 401 / 100 * Δ * ρ q := by
-      rwa [div_le_iff₀ (hρ q)] at htq
-    have h3 : 401 / 100 * Δ * ρ q ≤ 401 / 100 * Δ * (ρ i * (1 + 1 / 10 ^ 8)) :=
-      mul_le_mul_of_nonneg_left hρq (by positivity)
-    rw [inv_mul_lt_iff₀ hr]
-    linarith only [h1, h2, h3, hμD, hD]
-  have hsnd : (Q q).snd ≤ 4011 / 1000 * Δ + 2 * (τ * Δ) := by
-    have hinf' : infDist q A < ρ i * (4011 / 1000 * Δ) := (inv_mul_lt_iff₀ hr).mp hinf
-    obtain ⟨z, hzA, hz⟩ := (infDist_lt_iff ⟨i, hiA⟩).mp hinf'
-    have hzq : (ρ i)⁻¹ * dist q z < 4011 / 1000 * Δ := by
-      rw [inv_mul_lt_iff₀ hr]
-      linarith only [hz]
-    have hzi : (ρ i)⁻¹ * dist z i < 190 * Δ := by
-      have htri := dist_triangle z q i
-      rw [dist_comm z q] at htri
-      have htri' : (ρ i)⁻¹ * dist z i ≤ (ρ i)⁻¹ * dist q z + (ρ i)⁻¹ * dist q i := by
-        rw [← mul_add]
-        exact mul_le_mul_of_nonneg_left htri (inv_pos.mpr hr).le
-      linarith only [htri', hzq, hqd, hΔ]
-    have hz200 : (ρ i)⁻¹ * dist z i < 200 * Δ := by linarith only [hzi, hΔ]
-    have h1 := (abs_le.mp (hQd q z hq200 hz200)).2
-    have h2 : (Q q).snd - (Q z).snd ≤ dist (Q q) (Q z) := by
-      have h := WithLp.dist_snd_le (Q q) (Q z)
-      rw [Real.dist_eq] at h
-      exact (le_abs_self _).trans h
-    linarith only [h1, h2, hQlow z hzA hzi, hzq]
-  have hqq' : dist q q' < 42 / 10 * Δ * ρ i := by
-    have h1 := (abs_le.mp (hQd q q' hq200 hq'200)).1
-    have h2 := dist_triangle (Q q) (WithLp.toLp 2 (t, (0 : ℝ))) (Q q')
-    have h3 := dist_triangle (WithLp.toLp 2 (t, (0 : ℝ))) (Q a) (Q q')
-    have h4 : dist (Q q) (WithLp.toLp 2 (t, (0 : ℝ))) = (Q q).snd := by
-      rw [htdef, dist_toLp_fst, abs_of_nonneg (hQnn q)]
-    have h5 := (abs_le.mp (hQd a q' ha200 hq'200)).2
-    rw [dist_comm a q'] at h5
-    rw [dist_comm] at hat
-    have h6 : (ρ i)⁻¹ * dist q q' < 42 / 10 * Δ := by
-      linarith only [h1, h2, h3, h4, h5, hat, hq'a', hsnd, hτΔ, hΔ]
-    simpa only [mul_comm] using (inv_mul_lt_iff₀ hr).mp h6
-  have htq' : F.edgeB.smoothing q' / ρ q' < Δ / 100 := by
-    have hq'A : q' ∈ A := subset_closure hq'E
-    have h1 := (abs_lt.mp (hval q')).2
-    rw [infDist_zero_of_mem hq'A] at h1
-    have hρq' : ρ i * (1 - 1 / 10 ^ 8) ≤ ρ q' := by
-      have h2 := hlip.dist_le_mul q' i
-      rw [Real.coe_toNNReal _ hΛ, Real.dist_eq] at h2
-      have h3 : Λ * dist q' i ≤ Λ * (41 / 10 * Δ * ρ i) :=
-        mul_le_mul_of_nonneg_left hq'i'.le hΛ
-      linarith only [(abs_le.mp (h2.trans h3)).1, hΛD, hr]
-    rw [div_lt_iff₀ (hρ q')]
-    have h6 : Δ / 100 * (ρ i * (1 - 1 / 10 ^ 8)) ≤ Δ / 100 * ρ q' :=
-      mul_le_mul_of_nonneg_left hρq' (by positivity)
-    linarith only [h1, hμD, h6, hD]
-  exact ⟨q', hq'E, hq'i', hqq', hcoord, htq'⟩
+  exact (fun _ : 0 ≤ Λ => exists_weak_edge_point_of_coarse_border_chart
+    (F := F.edgeB) (Λ := Λ) (hlip := F.lipschitz_scale) (hi := hi) (Q := Q)
+    hQ0 hQnn hQd hQlow hQcov hQval hΔ hμ hτ hlam hq hηq htq) hΛ
 
 theorem LocalPacketsOnBFRZ.strong_candidate
     (F : LocalPacketsOnBFRZ X g hmetric ρ hρ Λ β Δ σs K σc μ b s b' s' ε γc βc Lmax τ γ δ εr e
@@ -408,33 +203,15 @@ theorem distance_to_boundary_gt_of_dist_lt (W : CompactCarrier.{0}) [ConnectedSp
         ENNReal.ofReal (70 / 3) < distanceToBoundary W g a := by
   let _ : MetricSpace (W.pieceInterior ⊤) := inducedMetricSpace ĝ
   intro hqa hρ hreq h35
-  have : Nonempty (W.pieceInterior ⊤) := ⟨q⟩
-  have hdist : riemannianEDistOf g a.val q.val ≤ ENNReal.ofReal (dist a q) := by
-    rw [← inducedMetricSpace_hmetric ĝ a q]
-    exact riemannianEDistOf_val_le_completion W g ĝ hle a q
-  have htri := distanceToBoundary_le_add W g q.val a.val
-  rw [riemannianEDistOf_comm] at htri
-  have h2 : distanceToBoundary W g q ≤ distanceToBoundary W g a + ENNReal.ofReal (dist a q) :=
-    htri.trans (add_le_add_right hdist _)
-  by_cases hat : distanceToBoundary W g a = ⊤
-  · rw [hat]
-    exact ⟨ENNReal.ofReal_lt_top, ENNReal.ofReal_lt_top⟩
-  have hsum : distanceToBoundary W g a + ENNReal.ofReal (dist a q) ≠ ⊤ :=
-    ENNReal.add_ne_top.mpr ⟨hat, ENNReal.ofReal_ne_top⟩
-  have hqt : distanceToBoundary W g q ≠ ⊤ := ne_top_of_le_ne_top hsum h2
-  have h2r : (distanceToBoundary W g q).toReal ≤ (distanceToBoundary W g a).toReal + dist a q := by
-    have h := ENNReal.toReal_mono hsum h2
-    rwa [ENNReal.toReal_add hat ENNReal.ofReal_ne_top, ENNReal.toReal_ofReal dist_nonneg] at h
-  have h35r : 35 ≤ (distanceToBoundary W g q).toReal :=
-    (ENNReal.ofReal_le_iff_le_toReal hqt).mp h35
-  have hda : dist a q < 10 * Δ * ρq := by
-    rw [dist_comm]
-    nlinarith
-  have hlt : 2 / 3 * (distanceToBoundary W g q).toReal < (distanceToBoundary W g a).toReal := by
-    linarith
-  rw [← ENNReal.ofReal_toReal hat]
-  refine ⟨(ENNReal.ofReal_lt_ofReal_iff_of_nonneg (by positivity)).mpr hlt,
-    (ENNReal.ofReal_lt_ofReal_iff_of_nonneg (by positivity)).mpr (by linarith)⟩
+  have hD : ∀ p x : W.pieceInterior ⊤,
+      distanceToBoundary W g p.val ≤ distanceToBoundary W g x.val + ENNReal.ofReal (dist p x) := by
+    intro p x
+    have hdist : riemannianEDistOf g p.val x.val ≤ ENNReal.ofReal (dist p x) := by
+      rw [← inducedMetricSpace_hmetric ĝ p x]
+      exact riemannianEDistOf_val_le_completion W g ĝ hle p x
+    exact (distanceToBoundary_le_add W g p.val x.val).trans (add_le_add_right hdist _)
+  exact DifferentialGeometry.Geometry.Boundary.distance_to_boundary_gt_of_dist_lt
+    (fun x : W.pieceInterior ⊤ => distanceToBoundary W g x.val) hD q a hΔ hqa hρ hreq h35
 
 theorem LocalPacketsOnBFRZ.strong_witness (W : CompactCarrier.{0})
     [ConnectedSpace W.Carrier] (g : SmoothRiemannianMetric W.model W.Carrier)

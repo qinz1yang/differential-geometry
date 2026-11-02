@@ -4,6 +4,7 @@ import DifferentialGeometry.Topology.Covering.SmoothLift
 import DifferentialGeometry.Topology.ProjectiveSpace.SphereHalfTurnFrame
 import DifferentialGeometry.Geometry.Metric.RicciSoliton.NoncompactShrinkerCylinderReduction
 import DifferentialGeometry.Geometry.Metric.Euclidean.Curvature
+import DifferentialGeometry.Topology.Covering.UniversalCoverDiffeomorph
 
 set_option autoImplicit false
 
@@ -188,46 +189,8 @@ private theorem exists_universalCover_diffeomorph_lift
       (∀ x : Cylinder, UniversalCover.proj (Lift x) = cover x) ∧ Lift p₀ = n₀ := by
   let _ : SimplyConnectedSpace Cylinder :=
     DifferentialGeometry.Topology.simplyConnectedSpace_sphereTwo_prod_real
-  let _ : PathConnectedSpace M := PathConnectedSpace.of_locallyPathConnectedSpace
-  let _ : LocallyPathConnectedSpace Cylinder :=
-    DifferentialGeometry.Topology.Manifold.locallyPathConnectedSpace_of_modelWithCorners CylinderI
-  obtain ⟨F, hF0, hFproj, hFsmooth⟩ :=
-    DifferentialGeometry.Topology.exists_smooth_lift_of_simplyConnected
-      (UniversalCover.proj_isCoveringMap (X := M))
-      (UniversalCover.proj_localDiffeo (I := I))
-      cover hcoversmooth p₀ n₀ hn₀
-  obtain ⟨G, hG0, hGproj, hGsmooth⟩ :=
-    DifferentialGeometry.Topology.exists_smooth_lift_of_simplyConnected
-      hcovercov hcoverloc
-      (UniversalCover.proj (X := M)) (UniversalCover.proj_contMDiff (I := I))
-      n₀ p₀ hn₀.symm
-  have hfunF : (fun x : Cylinder => UniversalCover.proj (F x)) = cover :=
-    funext fun x => hFproj x
-  have hGF : (fun x : Cylinder => G (F x)) = id :=
-    hcovercov.eq_of_comp_eq
-      (G.continuous.comp F.continuous) continuous_id
-      (funext fun x => by
-        change cover (G (F x)) = cover x
-        rw [hGproj (F x), hFproj x])
-      p₀ (by change G (F p₀) = p₀; rw [hF0, hG0])
-  have hFG : (fun y : UniversalCover M => F (G y)) = id :=
-    (UniversalCover.proj_isCoveringMap (X := M)).eq_of_comp_eq
-      (F.continuous.comp G.continuous) continuous_id
-      (funext fun y => by
-        change UniversalCover.proj (F (G y)) = UniversalCover.proj y
-        rw [hFproj (G y), hGproj y])
-      n₀ (by change F (G n₀) = n₀; rw [hG0, hF0])
-  have hGF' : ∀ x : Cylinder, G (F x) = x := fun x => congrFun hGF x
-  have hFG' : ∀ y : UniversalCover M, F (G y) = y := fun y => congrFun hFG y
-  let Lift : Cylinder ≃ₘ⟮CylinderI, I⟯ UniversalCover M :=
-    { toFun := F
-      invFun := G
-      left_inv := hGF'
-      right_inv := hFG'
-      contMDiff_toFun := hFsmooth
-      contMDiff_invFun := hGsmooth }
-  have hLift_proj : ∀ x : Cylinder, UniversalCover.proj (Lift x) = cover x := fun x => hFproj x
-  exact ⟨Lift, hLift_proj, hF0⟩
+  exact DifferentialGeometry.Topology.exists_universalCover_diffeomorph_lift
+    cover hcovercov hcoverloc hcoversmooth p₀ n₀ hn₀
 
 omit [CompleteSpace E] [NoncompactSpace M] in
 theorem exists_universalCover_cylinder_isometry_of_solitonModelCovering

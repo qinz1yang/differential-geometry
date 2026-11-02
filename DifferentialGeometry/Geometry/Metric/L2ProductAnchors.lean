@@ -1,18 +1,10 @@
 import Mathlib.Tactic.Ring
 import DifferentialGeometry.Geometry.Metric.L2Product
+import DifferentialGeometry.Analysis.Calculus.SqrtApproximation
 
 set_option autoImplicit false
 
 namespace DifferentialGeometry.MetricGeometry
-
-private theorem square_root_defect_bound {A u r B : ℝ}
-    (hu : 0 < u) (hA : 0 ≤ A) (hr : 0 ≤ r) (hB : r ≤ B)
-    (hAsq : A ^ 2 = u ^ 2 + r ^ 2) :
-    0 ≤ A - u ∧ A - u ≤ B ^ 2 / (2 * u) := by
-  have huA : u ≤ A := by nlinarith [sq_nonneg r]
-  refine ⟨by linarith, ?_⟩
-  rw [le_div_iff₀ (by positivity)]
-  nlinarith [sq_nonneg (A - u), sq_le_sq₀ hr (hr.trans hB) |>.mpr hB]
 
 theorem product_positive_anchor_value_bound {Y : Type*} [MetricSpace Y]
     (y₀ : Y) (x : WithLp 2 (ℝ × Y)) {B s : ℝ}
@@ -29,7 +21,8 @@ theorem product_positive_anchor_value_bound {Y : Type*} [MetricSpace Y]
   simp only [WithLp.toLp_fst, WithLp.toLp_snd, Real.dist_eq, sq_abs] at hsq
   have hsq' : dist x (WithLp.toLp 2 (s, y₀)) ^ 2 =
       (s - x.fst) ^ 2 + dist x.snd y₀ ^ 2 := by nlinarith
-  obtain ⟨hlo, hup⟩ := square_root_defect_bound hts dist_nonneg dist_nonneg hr hsq'
+  obtain ⟨hlo, hup⟩ := DifferentialGeometry.Analysis.abs_sub_sqrt_sq_add_sq_le
+    hts dist_nonneg dist_nonneg hr hsq'
   have heq : |s - dist x (WithLp.toLp 2 (s, y₀)) - x.fst| =
       dist x (WithLp.toLp 2 (s, y₀)) - (s - x.fst) := by
     rw [abs_of_nonpos (by linarith)]

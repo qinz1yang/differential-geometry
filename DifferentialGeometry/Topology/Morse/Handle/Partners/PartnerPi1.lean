@@ -295,7 +295,7 @@ theorem exists_level_nullhomotopy [SigmaCompactSpace M] (h5 : 5 ≤ n) (hf : Mor
     exact hrid _ (hγlev 0)
 
 omit [IsManifold I ∞ M] [T2Space M] [I.Boundaryless] in
-theorem isLevelHomotopy.trans {c : ℝ} {H₁ H₂ : ℝ → ℝ → M} {γ β δ : ℝ → M}
+protected theorem isLevelHomotopy.trans {c : ℝ} {H₁ H₂ : ℝ → ℝ → M} {γ β δ : ℝ → M}
     (h₁ : isLevelHomotopy f c H₁ γ β) (h₂ : isLevelHomotopy f c H₂ β δ) :
     ∃ H : ℝ → ℝ → M, isLevelHomotopy f c H γ δ := by
   obtain ⟨hc₁, hper₁, hlev₁, h0₁, h1₁⟩ := h₁
@@ -325,7 +325,7 @@ theorem isLevelHomotopy.trans {c : ℝ} {H₁ H₂ : ℝ → ℝ → M} {γ β �
     norm_num [h1₂]
 
 omit [IsManifold I ∞ M] [T2Space M] [I.Boundaryless] in
-theorem isLevelHomotopy.symm {c : ℝ} {H : ℝ → ℝ → M} {γ β : ℝ → M}
+protected theorem isLevelHomotopy.symm {c : ℝ} {H : ℝ → ℝ → M} {γ β : ℝ → M}
     (h : isLevelHomotopy f c H γ β) : isLevelHomotopy f c (fun θ s => H θ (1 - s)) β γ := by
   obtain ⟨hc, hper, hlev, h0, h1⟩ := h
   refine ⟨?_, fun θ s => hper θ (1 - s), fun θ s => hlev θ (1 - s), fun θ => ?_, fun θ => ?_⟩

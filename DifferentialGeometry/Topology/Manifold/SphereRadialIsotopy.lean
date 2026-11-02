@@ -1,7 +1,8 @@
 import DifferentialGeometry.Topology.Manifold.SphereRadialDiffeomorph
+import DifferentialGeometry.Analysis.Calculus.Derivative.DeterminantSign
 
 noncomputable section
-open Set Metric Manifold Module
+open Set Metric Manifold Module Function
 open scoped ContDiff
 
 namespace DifferentialGeometry.Topology.Manifold
@@ -14,6 +15,7 @@ theorem det_fderiv_sphereRadialExtension_pos_of_isotopy
       (fun q : ℝ × sphere (0 : E) 1 ↦ D q.1 q.2))
     (hzero : D 0 = Diffeomorph.refl (𝓡 n) _ ∞) (p : ℝ) {x : E} (hx : x ≠ 0) :
     0 < (fderiv ℝ (sphereRadialExtension (D p)) x).toLinearMap.det := by
+  let _ : FiniteDimensional ℝ E := FiniteDimensional.of_fact_finrank_eq_succ n
   let F : ℝ × E → E := fun q ↦ sphereRadialExtension (D q.1) q.2
   let U : Set (ℝ × E) := {q | q.2 ≠ 0}
   have hU : IsOpen U := isOpen_compl_singleton.preimage continuous_snd
@@ -27,22 +29,31 @@ theorem det_fderiv_sphereRadialExtension_pos_of_isotopy
   have hcF : Continuous (fun t : ℝ ↦ fderiv ℝ F (t, x)) :=
     (hF.continuousOn_fderiv_of_isOpen hU (by simp)).comp_continuous
       (continuous_id.prodMk continuous_const) (fun _ ↦ hx)
-  let d : ℝ → ℝ := fun t ↦ (fderiv ℝ (sphereRadialExtension (D t)) x).toLinearMap.det
-  have hd : Continuous d := by
-    have heq : d = fun t ↦ ((fderiv ℝ F (t, x)).comp
-        (ContinuousLinearMap.inr ℝ ℝ E)).toLinearMap.det := funext (fun t ↦ by rw [← hder])
-    rw [heq]
-    exact ContinuousLinearMap.continuous_det.comp (hcF.clm_comp continuous_const)
-  have hd0 : d 0 = 1 := by
-    change (fderiv ℝ (sphereRadialExtension (D 0)) x).toLinearMap.det = 1
+  have hBij (t : ℝ) : Bijective (fderiv ℝ (sphereRadialExtension (D t)) x) := by
+    have hdet := det_fderiv_sphereRadialExtension_ne_zero (D t) hx
+    have hker : LinearMap.ker (fderiv ℝ (sphereRadialExtension (D t)) x).toLinearMap = ⊥ := by
+      by_contra h
+      exact hdet ((LinearMap.det_eq_zero_iff_ker_ne_bot).mpr h)
+    have hinj : Function.Injective (fderiv ℝ (sphereRadialExtension (D t)) x) :=
+      LinearMap.ker_eq_bot.mp hker
+    exact ⟨hinj, (LinearMap.injective_iff_surjective_of_finrank_eq_finrank rfl).mp hinj⟩
+  let L : ℝ → E ≃L[ℝ] E := fun t =>
+    ContinuousLinearEquiv.ofBijective (fderiv ℝ (sphereRadialExtension (D t)) x)
+      (LinearMap.ker_eq_bot.mpr (hBij t).1)
+      (LinearMap.range_eq_top.mpr (hBij t).2)
+  have hL : Continuous fun t => (L t : E →L[ℝ] E) := by
+    simpa [L, ContinuousLinearEquiv.coe_ofBijective, hder] using
+      (hcF.clm_comp continuous_const)
+  have hL0 : L 0 = ContinuousLinearEquiv.refl ℝ E := by
+    ext y
+    change (L 0 : E →L[ℝ] E) y = y
+    dsimp [L]
+    change fderiv ℝ (sphereRadialExtension (D 0)) x y = y
     rw [hzero]
-    change (fderiv ℝ (sphereRadialExtension id) x).toLinearMap.det = 1
+    change fderiv ℝ (sphereRadialExtension id) x y = y
     rw [sphereRadialExtension_id]
     simp
-  change 0 < d p
-  by_contra hp
-  obtain ⟨t, ht⟩ := intermediate_value_univ p 0 hd
-    (show (0 : ℝ) ∈ Icc (d p) (d 0) from ⟨le_of_not_gt hp, by rw [hd0]; exact zero_le_one⟩)
-  exact det_fderiv_sphereRadialExtension_ne_zero (D t) hx ht
+  have hpos := DifferentialGeometry.Analysis.det_pos_of_continuous_of_eq_refl hL hL0
+  simpa [L, ContinuousLinearMap.det, ContinuousLinearEquiv.coe_ofBijective] using hpos p
 
 end DifferentialGeometry.Topology.Manifold

@@ -17,6 +17,7 @@ import DifferentialGeometry.Geometry.Metric.TensorInner.Estimates.TensorProductN
 import DifferentialGeometry.Geometry.TensorField.Functoriality.Pullback
 import DifferentialGeometry.Geometry.Flow.RicciFlow.Evolution.Curvature.Derivatives.Commutator.FirstTermBound
 import DifferentialGeometry.Geometry.Flow.RicciFlow.StandardSolution.CanonicalCurvatureEvolution
+import DifferentialGeometry.Analysis.Calculus.Multilinear
 
 set_option autoImplicit false
 noncomputable section
@@ -93,7 +94,25 @@ theorem curvature_time_derivative_bound {D : RealTimeInterval}
   let L := metricTrace0S2TensorInBasis basis (identityInvMetric (Idx := Idx))
     (nablaKRm04Field S (t : ℝ) (k + 2) x)
   let U := covariantTimeDerivWithin S.base.metric T D.carrier (t : ℝ)
-  have hderiv := hasDerivWithinAt_of_forall_component0S_hasDerivWithinAt basis T (L + R x) D.carrier (t : ℝ) hdt
+  have hderiv : HasDerivWithinAt T (L + R x) D.carrier (t : ℝ) := by
+    let c := tensor0SSpaceFiberContinuousLinearEquiv (I := I) (4 + k) x
+    have hc : HasDerivWithinAt (fun r => c (T r)) (c (L + R x))
+        D.carrier (t : ℝ) :=
+      ContinuousMultilinearMap.hasDerivWithinAt_of_basis_eval basis
+        (fun m => by
+          convert hdt m using 1
+          · funext r
+            simp only [c, tensor0SSpaceFiberContinuousLinearEquiv_apply_apply,
+              tensor0SComponent_apply, T]
+          · simp only [c, tensor0SSpaceFiberContinuousLinearEquiv_apply_apply,
+              L, tensor0SComponent_apply]
+            rfl)
+    have hh := c.symm.toContinuousLinearMap.hasFDerivAt.comp_hasDerivWithinAt (t : ℝ) hc
+    convert hh using 1
+    · rfl
+    · funext r
+      rfl
+    · rfl
   have hJ : UniqueDiffWithinAt ℝ D.carrier (t : ℝ) := uniqueDiffWithinAt_of_mem_nhds (D.regular_mem_nhds t.2)
   have hU : U = (L + R x) + ricciTimeCorrection g (T (t : ℝ)) := by
     have he : derivWithin T D.carrier (t : ℝ) = L + R x := hderiv.derivWithin hJ

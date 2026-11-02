@@ -11,34 +11,17 @@ open scoped ContDiff Manifold Topology
 namespace DifferentialGeometry.Topology.Ehresmann
 
 open DifferentialGeometry.Analysis.ODE
+open DifferentialGeometry.Analysis.Calculus
 
 section Profile
 
 theorem sideProfile_monotone {r : ℝ} (hr : 0 < r) {u v : ℝ} (huv : u ≤ v) :
-    sideProfile r u ≤ sideProfile r v := by
-  unfold sideProfile
-  have h := Real.smoothTransition.monotone
-    (show u / r + 1 / 2 ≤ v / r + 1 / 2 by
-      have := div_le_div_of_nonneg_right huv hr.le
-      linarith)
-  linarith
+    sideProfile r u ≤ sideProfile r v :=
+  smoothSign_monotone hr huv
 
 theorem sideProfile_strictMonoOn {r : ℝ} (hr : 0 < r) :
-    StrictMonoOn (sideProfile r) (Icc (-(r / 2)) (r / 2)) := by
-  intro u hu v hv huv
-  unfold sideProfile
-  have hmem : ∀ w ∈ Icc (-(r / 2)) (r / 2), w / r + 1 / 2 ∈ Icc (0 : ℝ) 1 := by
-    intro w hw
-    have h1 : -(r / 2) / r ≤ w / r := div_le_div_of_nonneg_right hw.1 hr.le
-    have h2 : w / r ≤ (r / 2) / r := div_le_div_of_nonneg_right hw.2 hr.le
-    rw [neg_div, div_div_cancel_left' hr.ne'] at h1
-    rw [div_div_cancel_left' hr.ne'] at h2
-    constructor <;> linarith
-  have h := DifferentialGeometry.Analysis.smoothTransition_strictMonoOn (hmem u hu) (hmem v hv)
-    (show u / r + 1 / 2 < v / r + 1 / 2 by
-      have := div_lt_div_of_pos_right huv hr
-      linarith)
-  linarith
+    StrictMonoOn (sideProfile r) (Icc (-(r / 2)) (r / 2)) :=
+  smoothSign_strictMonoOn hr
 
 theorem eq_of_sideProfile_eq {r : ℝ} (hr : 0 < r) {u v : ℝ} (hu : |u| < r / 2)
     (h : sideProfile r v = sideProfile r u) : v = u := by
@@ -89,22 +72,28 @@ theorem exists_sideBoundary_transport_preserving {P B : M → ℝ}
       ∀ x, -(r / 4) ≤ B x → P x ∈ Icc a₀ b₀ → ∀ t ∈ Icc a₀ b₀, P (D (t - P x) x) = t := by
   classical
   set c₀ : ℝ := sideProfile r (-(r / 4)) with hc₀def
-  have hc₀lo : -(1 / 2) < c₀ := by
-    have h1 : 0 < Real.smoothTransition (-(r / 4) / r + 1 / 2) :=
-      Real.smoothTransition.pos_of_pos (by
-        rw [neg_div, div_div_cancel_left' hr.ne']
-        norm_num)
+  have hc₀bounds : -(1 / 2) < c₀ ∧ c₀ < 1 / 2 := by
     rw [hc₀def]
-    unfold sideProfile
-    linarith
-  have hc₀hi : c₀ < 1 / 2 := by
-    have h1 : Real.smoothTransition (-(r / 4) / r + 1 / 2) < 1 :=
-      Real.smoothTransition.lt_one_of_lt_one (by
-        rw [neg_div, div_div_cancel_left' hr.ne']
-        norm_num)
-    rw [hc₀def]
-    unfold sideProfile
-    linarith
+    have hneg : smoothSign r (-(r / 4)) < 0 := by
+      have h := smoothSign_strictMonoOn hr
+        (show -(r / 4) ∈ Icc (-(r / 2)) (r / 2) from ⟨by linarith, by linarith⟩)
+        (show (0 : ℝ) ∈ Icc (-(r / 2)) (r / 2) from ⟨by linarith, by linarith⟩)
+        (show -(r / 4) < 0 by linarith)
+      rwa [smoothSign_zero r] at h
+    have hpos : -(1 / 2) < smoothSign r (-(r / 4)) := by
+      have h := smoothSign_strictMonoOn hr
+        (show -(r / 2) ∈ Icc (-(r / 2)) (r / 2) from ⟨le_rfl, by linarith⟩)
+        (show -(r / 4) ∈ Icc (-(r / 2)) (r / 2) from ⟨by linarith, by linarith⟩)
+        (show -(r / 2) < -(r / 4) by linarith)
+      rwa [smoothSign_eq_neg_half hr le_rfl] at h
+    constructor
+    · exact hpos
+    · calc
+        sideProfile r (-(r / 4)) = smoothSign r (-(r / 4)) := rfl
+        _ < 0 := hneg
+        _ < 1 / 2 := by norm_num
+  have hc₀lo : -(1 / 2) < c₀ := hc₀bounds.1
+  have hc₀hi : c₀ < 1 / 2 := hc₀bounds.2
   set η : ℝ := min (a₀ - a₁) (b₁ - b₀) / 3 with hηdef
   have hη0 : 0 < η := by
     rw [hηdef]

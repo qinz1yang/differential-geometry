@@ -2,6 +2,7 @@ import Mathlib.Topology.MetricSpace.Thickening
 import DifferentialGeometry.Topology.Manifold.EuclideanCellCover
 import DifferentialGeometry.Topology.SimplicialComplex.Weights.DualSkeleton
 import DifferentialGeometry.Topology.SimplicialComplex.Weights.TwoSubcomplexesStretch
+import DifferentialGeometry.Topology.Engulfing.Stretch
 
 namespace DifferentialGeometry.Topology.Engulfing
 
@@ -213,20 +214,8 @@ theorem exists_connell_stretch_of_vertex_colors {M : Type*} [TopologicalSpace M]
       j '' R ⊆ H '' U ∪ V ∧
       ∀ s ∈ K.faces, H '' (j '' convexHull ℝ (s : Set E)) =
         j '' convexHull ℝ (s : Set E) := by
-  classical
-  apply exists_stretch_cover_in_chart hj K hK hconv (connellWeights K C)
-    (fun v _ => connellWeights_nonneg K C v)
-    (fun _ _ hv => connellWeights_boundary K C hv)
-    (facesMeeting K R) (fun _ hs => hs.1) hR hU hV
-  · intro x hx
-    obtain ⟨s, hs, hxs⟩ := SimplicialComplex.mem_space_iff.mp (hRK hx)
-    exact ⟨s, ⟨hs, x, hxs, hx⟩, hxs⟩
-  · intro s hs
-    rw [(connellWeights_filters K C (hinterior s hs)).1]
-    exact (image_mono (convexHull_filter_subset_vertexRestriction K C hs.1)).trans hlow
-  · intro s hs
-    rw [(connellWeights_filters K C (hinterior s hs)).2]
-    exact (image_mono (convexHull_filter_subset_vertexRestriction K Cᶜ hs.1)).trans hhigh
+  exact exists_homeomorph_engulfing_of_vertex_coloring hj K hK hconv C hR hRK hU hV
+    (fun s hs hne => hinterior s ⟨hs, hne⟩) hlow hhigh
 
 theorem exists_connell_stretch_of_skeleta {M : Type*} [TopologicalSpace M] [T2Space M]
     {j : E → M} (hj : IsOpenEmbedding j)

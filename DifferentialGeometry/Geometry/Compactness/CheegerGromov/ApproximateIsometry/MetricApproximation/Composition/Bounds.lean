@@ -24,7 +24,7 @@ section Composition
 
 open TopologicalSpace
 
-noncomputable def PartialDiffeomorphMetricApproximationBounds.trans
+protected noncomputable def PartialDiffeomorphMetricApproximationBounds.trans
     {P : Type u} [TopologicalSpace P] [ChartedSpace H P] [IsManifold I ∞ P]
     [T2Space N] [SigmaCompactSpace N] [T2Space P] [SigmaCompactSpace P]
     [IsManifold I 1 M] [IsManifold I 2 M] [IsManifold I ((∞ : WithTop ℕ∞) + 1) M]

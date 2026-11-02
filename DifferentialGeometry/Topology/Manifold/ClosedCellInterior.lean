@@ -14,7 +14,7 @@ attribute [local instance] Handle.closedCellChartedSpaceSucc Handle.closedCellIs
 
 variable (m : ℕ)
 
-private abbrev inside := intrinsicInterior (𝓡∂ (m + 1)) ∞ (by simp)
+private abbrev inside := Manifold.intrinsicInterior (𝓡∂ (m + 1)) ∞ (by simp)
   (M := ClosedCell (m + 1))
 private abbrev openBall :=
   (⟨Metric.ball (0 : EuclideanSpace ℝ (Fin (m + 1))) 1, Metric.isOpen_ball⟩ :
@@ -40,7 +40,7 @@ private def ballToInterior (x : openBall m) : inside m :=
     exact mem_ball_zero_iff.mp x.property⟩
 
 def closedCellInteriorDiffeomorph :
-    (intrinsicInterior (𝓡∂ (m + 1)) ∞ (by simp) (M := ClosedCell (m + 1)))
+    (Manifold.intrinsicInterior (𝓡∂ (m + 1)) ∞ (by simp) (M := ClosedCell (m + 1)))
       ≃ₘ⟮𝓡∂ (m + 1), 𝓡 (m + 1)⟯
         (⟨Metric.ball (0 : EuclideanSpace ℝ (Fin (m + 1))) 1, Metric.isOpen_ball⟩ :
           TopologicalSpace.Opens (EuclideanSpace ℝ (Fin (m + 1)))) where
@@ -58,7 +58,7 @@ def closedCellInteriorDiffeomorph :
     exact ⟨continuous_subtype_val.subtype_mk _, contMDiff_subtype_val⟩
 
 theorem closedCellInteriorDiffeomorph_apply
-    (x : intrinsicInterior (𝓡∂ (m + 1)) ∞ (by simp) (M := ClosedCell (m + 1))) :
+    (x : Manifold.intrinsicInterior (𝓡∂ (m + 1)) ∞ (by simp) (M := ClosedCell (m + 1))) :
     (closedCellInteriorDiffeomorph m x).val = x.val.val := rfl
 
 theorem closedCellInteriorDiffeomorph_symm_apply

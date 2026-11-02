@@ -1,5 +1,6 @@
 import DifferentialGeometry.Geometry.Connection.Laplacian.VectorBundle
 import DifferentialGeometry.Geometry.Connection.SubbundleRestriction
+import DifferentialGeometry.Geometry.Connection.Hessian.Restriction
 
 set_option autoImplicit false
 
@@ -34,27 +35,47 @@ theorem rawBundleConnLap_restrict_subtypeVal
   let _ := S.vector_bundle
   let _ := S.contMDiffVectorBundle
   intro σ x
-  have hD := cov.contMDiff_restrict S hS hcov
+  let τ : Cₛ^∞⟮I; F, V⟯ :=
+    ⟨fun y => (σ y : V y), (S.contMDiff_section_iff σ).mp σ.contMDiff⟩
+  have hD : ContMDiffCovariantDerivative (cov.restrict S hS) ∞ :=
+    cov.contMDiff_restrict S hS hcov
   have hDσ : ContMDiff I (I.prod 𝓘(ℝ, E →L[ℝ] (Fin S.rank → ℝ))) ∞
       (fun y => TotalSpace.mk' (E →L[ℝ] (Fin S.rank → ℝ)) y (cov.restrict S hS σ y)) :=
     contMDiffOn_univ.mp (hD.contMDiff.contMDiff (by simpa using σ.contMDiff.contMDiffOn))
-  rw [rawBundleConnLap_def, rawBundleConnLap_def, Submodule.coe_sum]
-  apply Finset.sum_congr rfl
-  intro i hi
-  let _ : NeZero (Module.finrank ℝ E) :=
-    ⟨Nat.ne_of_gt (lt_of_le_of_lt (Nat.zero_le i.val) i.isLt)⟩
-  let Z : Cₛ^∞⟮I; E, TangentSpace I⟯ :=
-    ⟨smoothOrthoFrame g x i, smoothOrthoFrame_smooth g x i⟩
-  let η : Cₛ^∞⟮I; Fin S.rank → ℝ, fun x => S.fiber x⟯ :=
-    ⟨fun y => cov.restrict S hS σ y (Z y), hDσ.clm_bundle_apply Z.contMDiff⟩
-  have hη : (fun y => (η y : V y)) =
-      fun y => cov (fun z => (σ z : V z)) y (Z y) := by
-    funext y
-    exact cov.restrict_subtypeVal S hS σ y (Z y)
-  rw [Submodule.coe_sub]
-  change (cov.restrict S hS η x (Z x) : V x) -
-    (cov.restrict S hS σ x (LeviCivita g Z x (Z x)) : V x) = _
-  rw [cov.restrict_subtypeVal S hS η, cov.restrict_subtypeVal S hS σ, hη]
-  rfl
+  have hDτ : ContMDiff I (I.prod 𝓘(ℝ, E →L[ℝ] F)) ∞
+      (fun y => TotalSpace.mk' (E →L[ℝ] F) y (cov τ y)) :=
+    contMDiffOn_univ.mp (hcov.contMDiff.contMDiff (by simpa using τ.contMDiff.contMDiffOn))
+  have hleft := congrArg (fun z : S.fiber x => (z : V x))
+    (rawBundleConnLap_eq_sum_hessian_of_mdifferentiableAt (I := I) g (cov.restrict S hS)
+      (s := fun y => σ y) (x := x) (hDσ.mdifferentiableAt (by simp)))
+  have hleft' : (rawBundleConnLap g (cov.restrict S hS) σ x : V x) =
+      ∑ i : Fin (Module.finrank ℝ E),
+        (((cov.restrict S hS).hessian (LeviCivita (I := I) g) σ x
+          (smoothOrthoFrame (I := I) g x i x))
+          (smoothOrthoFrame (I := I) g x i x) : V x) := by
+    simpa only [Submodule.coe_sum, Submodule.coe_sub] using hleft
+  calc
+    (rawBundleConnLap g (cov.restrict S hS) σ x : V x) =
+        ∑ i : Fin (Module.finrank ℝ E),
+          (((cov.restrict S hS).hessian (LeviCivita (I := I) g) σ x
+            (smoothOrthoFrame (I := I) g x i x))
+            (smoothOrthoFrame (I := I) g x i x) : V x) := hleft'
+    _ = ∑ i : Fin (Module.finrank ℝ E),
+          cov.hessian (LeviCivita (I := I) g) (fun y => (σ y : V y)) x
+            (smoothOrthoFrame (I := I) g x i x)
+            (smoothOrthoFrame (I := I) g x i x) := by
+      apply Finset.sum_congr rfl
+      intro i _
+      let _ : NeZero (Module.finrank ℝ E) :=
+        ⟨Nat.ne_of_gt (lt_of_le_of_lt (Nat.zero_le i.val) i.isLt)⟩
+      exact CovariantDerivative.restrict_hessian_subtypeVal cov S hS
+        (LeviCivita (I := I) g) σ x
+        (smoothOrthoFrame (I := I) g x i x)
+        (smoothOrthoFrame (I := I) g x i x)
+    _ = rawBundleConnLap g cov (fun y => (σ y : V y)) x := by
+      exact (rawBundleConnLap_eq_sum_hessian_of_mdifferentiableAt (I := I) g cov
+        (s := fun y => (σ y : V y)) (x := x)
+        (hDτ.mdifferentiableAt (by simp))).symm
+
 
 end DifferentialGeometry.Geometry.Connection

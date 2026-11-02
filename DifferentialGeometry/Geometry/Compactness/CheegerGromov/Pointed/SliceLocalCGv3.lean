@@ -4,6 +4,7 @@ import DifferentialGeometry.Geometry.Curvature.Metric.Scaling
 import DifferentialGeometry.Geometry.Curvature.PointedSectionalCurvature
 import DifferentialGeometry.Topology.Manifold.Background
 import DifferentialGeometry.Geometry.Metric.Distance.LocalBall
+import DifferentialGeometry.Geometry.Metric.Comparison.PartialDiffeomorphDistance
 
 set_option autoImplicit false
 
@@ -50,99 +51,9 @@ theorem dist_two_sided (gL : SmoothRiemannianMetric ThreeModel LM)
     (hD : (riemannianEDistOf gL O x).toReal ≤ D) (hDR : (1 + ε) * D < (1 - ε) * R) :
     riemannianEDistOf h (Φ O) (Φ x) ≠ ⊤ ∧
       |(riemannianEDistOf h (Φ O) (Φ x)).toReal - (riemannianEDistOf gL O x).toReal| ≤
-        ε * D := by
-  have : LocallyCompactSpace LM := Manifold.locallyCompact_of_finiteDimensional ThreeModel
-  have : LocallyCompactSpace N := Manifold.locallyCompact_of_finiteDimensional ThreeModel
-  set d := (riemannianEDistOf gL O x).toReal with hd_def
-  have hd0 : 0 ≤ d := ENNReal.toReal_nonneg
-  have hD0 : 0 ≤ D := hd0.trans hD
-  have hR0 : 0 < R := by nlinarith
-  have hDR' : D < R := by nlinarith
-  have hdR : riemannianEDistOf gL O x < ENNReal.ofReal R := by
-    rw [← ENNReal.ofReal_toReal hfin]
-    exact (ENNReal.ofReal_lt_ofReal_iff hR0).mpr (lt_of_le_of_lt hD hDR')
-  have hU := DifferentialGeometry.RicciFlow.Perelman.KappaSolutions.edistOf_map_le_of_metric_upper_on_ball
-    gL h Φ O x hR0 (Real.sqrt_pos.mpr (by linarith : (0 : ℝ) < 1 + ε)) hsub
-    (fun z hz v => by
-      rw [Real.sq_sqrt (by linarith)]
-      exact (hmet z (hsub hz) v).2) hdR
-  have hfinh : riemannianEDistOf h (Φ O) (Φ x) ≠ ⊤ :=
-    ne_top_of_le_ne_top (ENNReal.mul_ne_top ENNReal.ofReal_ne_top hfin) hU
-  set a := (riemannianEDistOf h (Φ O) (Φ x)).toReal with ha_def
-  have ha0 : 0 ≤ a := ENNReal.toReal_nonneg
-  have hsq1 : Real.sqrt (1 + ε) ≤ 1 + ε := by
-    calc Real.sqrt (1 + ε) ≤ Real.sqrt ((1 + ε) ^ 2) := Real.sqrt_le_sqrt (by nlinarith only [hε0])
-      _ = 1 + ε := Real.sqrt_sq (by linarith)
-  have hsq2 : 1 - ε ≤ Real.sqrt (1 - ε) := by
-    calc 1 - ε = Real.sqrt ((1 - ε) ^ 2) := (Real.sqrt_sq (by linarith)).symm
-      _ ≤ Real.sqrt (1 - ε) := Real.sqrt_le_sqrt (by nlinarith only [hε0, hε1])
-  have hau : a ≤ Real.sqrt (1 + ε) * d := by
-    have := ENNReal.toReal_mono (ENNReal.mul_ne_top ENNReal.ofReal_ne_top hfin) hU
-    rwa [ENNReal.toReal_mul, ENNReal.toReal_ofReal (Real.sqrt_nonneg _)] at this
-  set c := Real.sqrt (1 - ε) with hc_def
-  have hc0 : 0 < c := Real.sqrt_pos.mpr (by linarith)
-  have hstep : ∀ η : ℝ, 0 < η → (a + η) / c + 2 * η ≤ R → d ≤ (a + η) / c + 2 * η := by
-    intro η hη hηR
-    set R' := (a + η) / c + 2 * η with hR'_def
-    have hcpt' := isCompact_closedBall_of_le gL hcpt hηR
-    have hsub' : riemannianClosedBallOf gL O R' ⊆ Φ.source :=
-      fun z hz => hsub (le_trans hz (ENNReal.ofReal_le_ofReal hηR))
-    have hlower : ∀ z ∈ riemannianClosedBallOf gL O R', ∀ v : TangentSpace ThreeModel z,
-        gL.inner z v v ≤ (1 / c) ^ 2 * h.inner (Φ z)
-          (mfderiv ThreeModel ThreeModel (Φ : LM → N) z v)
-          (mfderiv ThreeModel ThreeModel (Φ : LM → N) z v) := by
-      intro z hz v
-      have h1 := (hmet z (hsub' hz) v).1
-      rw [div_pow, one_pow, hc_def, Real.sq_sqrt (by linarith), one_div_mul_eq_div,
-        le_div_iff₀ (by linarith)]
-      nlinarith only [h1]
-    have hO : O ∈ riemannianBallOf gL O η := by
-      change riemannianEDistOf gL O O < ENNReal.ofReal η
-      rw [riemannianEDistOf_self]
-      exact ENNReal.ofReal_pos.mpr hη
-    have himg := DifferentialGeometry.PartialDiffeomorph.riemannianBallOf_subset_image_of_metric_lower
-      gL h Φ (C := 1 / c) (A := a + η) (by positivity) hcpt' hsub' hlower hO
-      (by rw [hR'_def, one_div_mul_eq_div]; linarith)
-    have hmem : Φ x ∈ riemannianBallOf h (Φ O) (a + η) := by
-      change riemannianEDistOf h (Φ O) (Φ x) < ENNReal.ofReal (a + η)
-      rw [← ENNReal.ofReal_toReal hfinh]
-      exact (ENNReal.ofReal_lt_ofReal_iff (by linarith)).mpr (by linarith)
-    obtain ⟨z, hz, hzx⟩ := himg hmem
-    have hzx' : z = x := Φ.toPartialEquiv.injOn (hsub' hz) hx hzx
-    subst hzx'
-    have := ENNReal.toReal_mono ENNReal.ofReal_ne_top hz
-    rwa [ENNReal.toReal_ofReal (by positivity)] at this
-  have hac : a / c < R := by
-    have h1 : a ≤ (1 + ε) * D :=
-      hau.trans ((mul_le_mul_of_nonneg_right hsq1 hd0).trans
-        (mul_le_mul_of_nonneg_left hD (by linarith only [hε0])))
-    have h2 : (1 + ε) * D < c * R :=
-      hDR.trans_le (mul_le_mul_of_nonneg_right hsq2 hR0.le)
-    rw [div_lt_iff₀ hc0]
-    simpa only [mul_comm c R] using h1.trans_lt h2
-  have hlow : c * d ≤ a := by
-    have hle : d ≤ a / c := by
-      apply le_of_forall_pos_le_add
-      intro δ hδ
-      set K := 1 / c + 2 with hK
-      have hKpos : 0 < K := by positivity
-      set η := min δ (R - a / c) / K with hη_def
-      have hmin : 0 < min δ (R - a / c) := lt_min hδ (by linarith)
-      have hη : 0 < η := div_pos hmin hKpos
-      have hexp : (a + η) / c + 2 * η = a / c + min δ (R - a / c) := by
-        rw [hη_def, hK]; field_simp; ring
-      have := hstep η hη (by rw [hexp]; linarith [min_le_right δ (R - a / c)])
-      rw [hexp] at this
-      linarith [min_le_left δ (R - a / c)]
-    rwa [le_div_iff₀ hc0, mul_comm] at hle
-  have hεd : ε * d ≤ ε * D := mul_le_mul_of_nonneg_left hD hε0.le
-  have hau' : a ≤ (1 + ε) * d :=
-    hau.trans (mul_le_mul_of_nonneg_right hsq1 hd0)
-  have hal : (1 - ε) * d ≤ a :=
-    (mul_le_mul_of_nonneg_right hsq2 hd0).trans hlow
-  refine ⟨hfinh, abs_sub_le_iff.mpr ⟨?_, ?_⟩⟩
-  · nlinarith only [hau', hεd]
-  · nlinarith only [hal, hεd]
+        ε * D :=
+  DifferentialGeometry.Geometry.Metric.abs_edist_map_sub_le_of_metric_close
+    gL h Φ hε0 hε1 hcpt hsub hmet hx hfin hD hDR
 
 theorem exists_radius_of_compact (gL : SmoothRiemannianMetric ThreeModel LM) (x₀ : LM)
     {K : Set LM} (hK : IsCompact K) {ρ : ℝ} (hρ : 0 < ρ)

@@ -13,7 +13,7 @@ namespace Matrix
 
 variable {ι : Type*} [Fintype ι] [DecidableEq ι]
 
-theorem hasDerivWithinAt_inv
+protected theorem hasDerivWithinAt_inv
     {A B : ℝ → Matrix ι ι ℝ} {A' : Matrix ι ι ℝ} {J : Set ℝ} {t : ℝ}
     (hAB : ∀ r, A r * B r = 1) (hBA : ∀ r, B r * A r = 1)
     (hA : HasDerivWithinAt A A' J t) :

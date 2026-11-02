@@ -211,7 +211,7 @@ theorem recombine_injective {n k : ℕ} (hk : k ≤ n) :
   · have hpos := congrArg (posPart hk) h
     simpa only [posPart_recombine] using hpos
 
-theorem continuous_negPart {n k : ℕ} (hk : k ≤ n) :
+protected theorem continuous_negPart {n k : ℕ} (hk : k ≤ n) :
     Continuous (fun y : EuclideanSpace ℝ (Fin n) => negPart hk y) := by
   have h : Continuous
       (fun y : EuclideanSpace ℝ (Fin n) => WithLp.ofLp (finSplit hk y)) :=
@@ -221,7 +221,7 @@ theorem continuous_negPart {n k : ℕ} (hk : k ≤ n) :
     continuous_fst.comp h
   simpa only [finSplit_apply] using h'
 
-theorem continuous_posPart {n k : ℕ} (hk : k ≤ n) :
+protected theorem continuous_posPart {n k : ℕ} (hk : k ≤ n) :
     Continuous (fun y : EuclideanSpace ℝ (Fin n) => posPart hk y) := by
   have h : Continuous
       (fun y : EuclideanSpace ℝ (Fin n) => WithLp.ofLp (finSplit hk y)) :=
